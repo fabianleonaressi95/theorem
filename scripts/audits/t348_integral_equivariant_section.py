@@ -29,7 +29,7 @@ def domain_matrix(P):
     )
 
 
-def build_reduced_integral_system(generator_only=False):
+def build_reduced_integral_system(generator_only=False, generator_parameters=None):
     _, C, orbit = lsop_audit()
     _, R1, R2, R3 = quotient_relations(C)
     Q1, free1 = quotient_map(R1)
@@ -103,6 +103,14 @@ def build_reduced_integral_system(generator_only=False):
             for i in range(12)
         )
         actions = [actions_by_parameter[(1, 1)], actions_by_parameter[(-1, 0)]]
+    elif generator_parameters is not None:
+        # A caller may specify a generating set for a subgroup of D12.
+        # The exact subgroup closure and its order are audited by T351.
+        if len(set(generator_parameters)) != len(generator_parameters):
+            raise AssertionError("duplicate subgroup generator parameter")
+        if any(parameter not in actions_by_parameter for parameter in generator_parameters):
+            raise AssertionError("unknown D12 generator parameter")
+        actions = [actions_by_parameter[parameter] for parameter in generator_parameters]
 
     # Every integral right inverse is uniquely R = R0 + K*C, C in Z^(6x9).
     # Equivariance becomes a system of |S|*15*9 equations in 54 integers;
