@@ -23,4 +23,4 @@ jobs:
           python-version: "3.11"
       - run: python -m pip install numpy scipy pytest
       - run: python -m pytest -q tests/test_q6_cellular_sheaf.py
-      - run: python scripts/audit_t_q6_sheaf_001.py
+      - run: PYTHONPATH=. python scripts/audit_t_q6_sheaf_001.py
