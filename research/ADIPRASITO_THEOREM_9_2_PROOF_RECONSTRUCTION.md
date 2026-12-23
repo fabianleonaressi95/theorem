@@ -1032,9 +1032,9 @@ The relative nature of the left arrow still matters: the cone-II map is defined 
 
 **Source context:** Adiprasito v4, partitioned Weil-dual definition at PDF lines 1036–1064 and Lemma 7.6 at lines 2112–2147. The correction is a direct face-membership calculation for \(Y=(n*\Delta)\cup(s*\Sigma)\).
 
-## 21. Star-by-star naturality of the absolute cone-I map
+## 21. Local naturality of the absolute cone-I map
 
-The corrected indexing in §20 makes it possible to verify the partitioned-star transport for the **right-hand (absolute) cone-I arrow** of Lemma 7.6, rather than merely state it as an obligation.
+The corrected indexing in §20 permits a direct check of the **right-hand (absolute) cone-I arrow** of Lemma 7.6 on each external star. This is a local naturality result. It must be distinguished from the global partitioned-image statement, which also involves the interior-socle quotient.
 
 Let \(X=\operatorname{susp}\Sigma\), with north vertex \(n=e_{d+1}\), and let
 \[
@@ -1046,22 +1046,21 @@ S_\sigma:=\operatorname{st}_{n*\sigma}X
 =n*(\operatorname{st}_\sigma\Sigma).
 \tag{20.1}
 \]
-Its link at the cone vertex is exactly
+Its link at the cone vertex is
 \[
 \operatorname{lk}_{n}S_\sigma
 =\operatorname{st}_\sigma\Sigma.
 \tag{20.2}
 \]
-Thus cone lemma I applied to \(S_\sigma\) identifies
+Cone lemma I therefore gives the local graded-algebra isomorphism
 \[
 A^*(\operatorname{st}_\sigma\pi\Sigma)
-\cong
+\overset{\sim}{\longrightarrow}
 A^*(S_\sigma).
 \tag{20.3}
 \]
-Here \(\operatorname{st}_\sigma\pi\Sigma\) means the star in the projected link, with the projected coordinate system.
 
-### 20.1. The global coordinate map restricts to the local cone map
+### 21.1. The global coordinate map restricts to each local cone map
 
 Write each vertex \(w\) of \(\Sigma\) as
 \[
@@ -1074,7 +1073,7 @@ x_n\longmapsto-\sum_{w\in\Sigma^{(0)}}a_wx_w,
 x_w\longmapsto x_w.
 \tag{20.4}
 \]
-For a face \(\sigma\), restriction from the global face ring to the face ring of \(\operatorname{st}_\sigma\Sigma\) kills precisely the variables whose vertices are not in that star. Therefore restricting (20.4) gives
+Restriction to the star of \(\sigma\) kills variables outside that star. Hence (20.4) restricts to
 \[
 x_n\longmapsto
 -\sum_{w\in(\operatorname{st}_\sigma\Sigma)^{(0)}}a_wx_w,
@@ -1083,45 +1082,64 @@ x_w\longmapsto x_w
 \quad(w\in\operatorname{st}_\sigma\Sigma).
 \tag{20.5}
 \]
-But (20.5) is exactly the coordinate-elimination formula for the local cone
+This is the coordinate-elimination formula for the local cone
 \(n*\operatorname{st}_\sigma\Sigma\to
-\operatorname{st}_\sigma\pi\Sigma\).
-Hence the square of restriction maps commutes:
+\operatorname{st}_\sigma\pi\Sigma\). Consequently the restriction square
 \[
 \begin{array}{ccc}
 A^*(\pi\Sigma)&\xrightarrow{\ T_n\ }&A^*(n*\Sigma)\\
 \downarrow\rho_\sigma&&\downarrow\rho_{n*\sigma}\\
 A^*(\operatorname{st}_\sigma\pi\Sigma)&
 \xrightarrow{\ T_{n,\sigma}\ }&
-A^*(\operatorname{st}_{n*\sigma}X).
+A^*(\operatorname{st}_{n*\sigma}X)
 \end{array}
 \tag{20.6}
 \]
-Both vertical maps are the natural restrictions to the indicated star subcomplexes. The lower horizontal map is an isomorphism by cone lemma I, and it is the restriction of the upper horizontal map, not an independently chosen isomorphism.
+commutes for every \(\sigma\in\Sigma\). The lower map is the local cone-I isomorphism (20.3), and is the restriction of the global coordinate map.
 
-Since (20.6) holds for every \(\sigma\notin\Delta\), taking the generated spans proves
+Thus the following is established:
+
+- **PROVED (local absolute naturality):** the global cone-I coordinate map restricts to the cone-I map on every external star indexed by \(n*\sigma\).
+- **PROVED (local star isomorphisms):** each component map in (20.6) is a graded-algebra isomorphism.
+
+### 21.2. The global partitioned-image step is not yet proved
+
+The source-defined partitioned space is not merely a list of star algebras. It is the image of the map from the **interior-socle quotient**
+\[
+\mathcal B^*(M)\longrightarrow
+\bigoplus_{\tau\notin\Delta}
+\mathcal A^*(\operatorname{st}_\tau M).
+\]
+Accordingly, the local squares (20.6) do not by themselves prove
 \[
 T_n\bigl(\mathcal B^*(\pi\Sigma)|_{\pi\Delta}\bigr)
 =
-\mathcal B^*(n*\Sigma)|_{n*\Delta}
+\mathcal B^*(n*\Sigma)|_{n*\Delta}.
 \tag{20.7}
 \]
-for the partitioned star spaces on the absolute cone-I side. The statement concerns the span; it does not assert that the star summands form a direct sum.
+To deduce (20.7), one must first construct the induced global map
+\[
+\overline T_n:\mathcal B^*(\pi\Sigma)\longrightarrow
+\mathcal B^*(n*\Sigma)
+\]
+and prove all of the following:
 
-### 20.2. Socle quotient and scope
+1. \(T_n\) carries the precise interior-socle subspace defining the source quotient onto the corresponding interior-socle subspace in the cone algebra.
+2. The direct-sum map \(\bigoplus_{\sigma\notin\Delta}T_{n,\sigma}\) is compatible with the source-defined map from that quotient to the external-star direct sum.
+3. The induced square on the quotient and the direct-sum of star algebras commutes. For equality of partitioned images, the quotient map \(\overline T_n\) must be an isomorphism and the star-index correspondence \(\sigma\mapsto n*\sigma\) must be bijective, as established combinatorially in §20.
 
-The coordinate elimination is graded and preserves the irrelevant ideal. Its restriction to each star has the same property. It therefore preserves the socle and the degree truncation defining the interior-socle quotient on each of these absolute star algebras. Thus (20.6) descends to the corresponding absolute socle quotients.
+The coordinate formula proves the componentwise polynomial restriction identity. It does not, without these quotient and factorization checks, prove that the image of the global quotient map is carried onto the other global image. In particular, the implication “all component squares commute, therefore the images of the quotient maps agree” requires the quotient-level square and cannot be inserted as a bare span argument.
 
-This proves the star-generator naturality for the **right vertical arrow** in Lemma 7.6, under the projected-coordinate setup used in the source. It does not prove the left relative restriction square: that square involves the cone-II map into \(A^*(\operatorname{susp}\Sigma,s*\Sigma)\), and its target restriction must be formed in the relative category. Nor does (20.7) by itself establish the trace scalar for the Weil/Poincaré pairing.
+**Corrected status:**
+- **PROVED:** local absolute cone-I naturality and the external-star index bijection.
+- **OPEN:** global interior-socle descent for the cone-I map in the precise source quotient.
+- **OPEN:** compatibility of the quotient map with the full direct sum of external-star restrictions.
+- **OPEN:** global partitioned-image equality (20.7).
+- **OPEN:** the relative cone-II restriction square for the unbarred kernel module, the independent barred \(E_-\) transport, and the radial railway/§8 induction.
 
-**Status update:**
-- **PROVED (absolute star naturality):** the global cone-I coordinate map restricts to the cone-I map on every external star indexed by \(n*\sigma\), and the restriction square (20.6) commutes.
-- **PROVED (partitioned span, absolute side):** the right cone-I map carries the full partitioned star span to the corresponding partitioned star span, (20.7).
-- **OPEN:** the relative cone-II restriction square for the kernel modules \(\mathcal K^*\); its compatibility with the relative restriction target and interior-socle quotient.
-- **OPEN:** explicit trace normalization for the Weil pairing and the corresponding barred Hall–Laman statement.
-- **OPEN:** the radial railway injections (5′)–(6′) and the §8 induction needed for Theorem 9.2.
+This correction narrows the earlier §21 conclusion: its local coordinate calculation remains valid, but the previous claim that taking generated spans already proves (20.7) is withdrawn pending the three quotient-level checks above. Theorem 9.2 is not claimed independently proved.
 
-**Source check:** Adiprasito v4, cone lemma I and star/link definitions in §3.6 (PDF lines 614–634); partitioned Weil-dual definition (PDF lines 1036–1064); Lemma 7.6 and its absolute right cone arrow (PDF lines 2112–2147). Equations (20.1)–(20.7) are the star-restricted coordinate calculation for that arrow.
+**Source check:** Adiprasito v4, cone lemma I and star/link definitions in §3.6 (PDF lines 614–634); partitioned Weil-dual definition (PDF lines 1036–1064); suspension lemma 7.5 in the current 2020 paper / corresponding lemma 7.6 in v4. The distinction between the local star maps and the source-defined quotient image is required by those definitions.
 
 ## 22. Repository PR audit and index reconciliation
 
