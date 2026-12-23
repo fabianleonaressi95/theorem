@@ -1,0 +1,38 @@
+name: T295 Shape Power Fano Dirichlet audit
+
+on:
+  push:
+    branches: [research/T295-shape-power-fano-dirichlet]
+  pull_request:
+    paths:
+      - "audits/t295_shape_power_fano_dirichlet.py"
+      - "audits/t295_fuller_q6_synergetics.py"
+      - "audits/t295_mirror_spectral_commutant.py"
+      - "audits/t295_four_block_charpoly.py"
+      - "audits/t295_four_block_spectral_collisions.py"
+      - "tests/test_t295_shape_power_fano_dirichlet.py"
+      - "tests/test_t295_mirror_spectral_commutant.py"
+      - "tests/test_t295_four_block_charpoly.py"
+      - "tests/test_t295_four_block_spectral_collisions.py"
+      - ".github/workflows/t295-shape-power-fano-dirichlet.yml"
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install symbolic algebra dependency
+        run: python3 -m pip install 'sympy>=1.12'
+      - name: Run exact audit
+        run: python3 audits/t295_shape_power_fano_dirichlet.py
+      - name: Run Fuller–Q6 exact audit
+        run: python3 audits/t295_fuller_q6_synergetics.py
+      - name: Run mirror spectral commutant audit
+        run: python3 audits/t295_mirror_spectral_commutant.py
+      - name: Run exact spectral collision audit
+        run: python3 audits/t295_four_block_spectral_collisions.py
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -p "test_t295*.py" -v
