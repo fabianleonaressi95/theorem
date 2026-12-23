@@ -39,4 +39,4 @@ jobs:
       - name: Verify T306 Fano local S4 equals Jitterbug rotation group
         run: python3 scripts/audits/t312_t306_fano_jitterbug_s4_identification.py
 
-# Run all four exact audits on every matching branch or pull-request update.
+# Run all four exact audits, including the T306–T312 cross-identification.
