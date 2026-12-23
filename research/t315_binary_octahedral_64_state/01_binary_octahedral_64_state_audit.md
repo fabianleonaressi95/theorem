@@ -465,3 +465,70 @@ The audit is:
 It is part of the T316 CI workflow and computes the bridge-induced
 identifications, both cocycles, all four cohomology blocks, and the
 coboundary test for their difference using exact GF(2) row reduction.
+
+
+## 15. The scalar Ext obstruction is the tetrahedral sign character
+
+The remaining difference in the bridge-transported classes is not an
+unidentified scalar. It is the unique nonzero class in
+\[
+H^1(S_4,\mathbb F_2)
+=\operatorname{Hom}(S_4,\mathbb F_2)
+\cong\mathbb F_2.
+\]
+The isomorphism follows because the coefficient action on
+\(\operatorname{Hom}(\mathbf1,\mathbf1)=\mathbb F_2\) is trivial and
+\(S_4^{\rm ab}\cong C_2\). In this coefficient block every 1-coboundary
+is zero: \(\delta a(g)=g\cdot a-a=a-a=0\).
+
+The new exact audit checks the cube-face scalar cocycle pointwise, for all
+24 elements:
+\[
+\boxed{c^{11}_{\rm face}(g)=\epsilon(g)}
+\]
+where \(\epsilon(g)\) is the parity of the permutation of the four
+unoriented body-diagonal lines. There are 12 even and 12 odd elements.
+Consequently this is the nonzero class, not merely a cocycle with the
+correct cohomology dimension.
+
+Under the bridge-induced end identifications, the previous transported
+Ext audit found the Q6 scalar component to be zero. Since
+\(B^1(S_4,\mathbb F_2)=0\), this means its scalar cocycle is identically
+zero. Thus the sole difference
+\[
+[\xi_{\rm face}]-[\xi_{\rm Q6,T/T}]
+=(1,0,0,0)
+\]
+is precisely the tetrahedral orientation/sign character in the
+\(\operatorname{Hom}(1,1)\) block.
+
+There is also a useful group-set interpretation of the two six-point
+actions. The six directed cube-face normals form the transitive S4-set
+with stabilizer \(C_4\), hence are isomorphic to the conjugacy class of
+the six 4-cycles in S4 (whose conjugation stabilizer is \(C_4\)).
+The six Q6 2-subsets form the transitive S4-set with stabilizer
+\(V_4\), hence are isomorphic to the conjugacy class of the six
+transpositions (whose conjugation stabilizer is \(V_4\)). This recovers
+the earlier non-isomorphism from a group-theoretic viewpoint while
+explaining why the tetrahedral parity character is the natural scalar
+obstruction.
+
+### Relation to the already-audited boundary complex
+
+This section does **not** redo the Hom-space calculation or the
+boundary-squared checks. The integer cubical chain audits already establish
+\(\partial_1\partial_2=0\) and \(\partial_2\partial_3=0\). The
+orientation character above is the parity of the S4 action on the four
+tetrahedral labels; it is the one-dimensional orientation datum that
+appears in the integral oriented-simplex action. Equivariance of the
+simplicial boundary maps is compatible with that orientation action, and
+the boundary-squared identity guarantees the oriented face data form a
+chain complex. No new chain map from the tetrahedron boundary to the Q6
+cubical complex is asserted here.
+
+The exact pointwise check is:
+
+    python3 scripts/audits/t316_s4_hom11_sign_character.py
+
+It reuses the established T316 face-module and Ext helpers; it does not
+recompute the cross-Hom dimensions or the cubical boundary identities.
