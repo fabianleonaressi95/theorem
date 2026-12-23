@@ -278,6 +278,24 @@ def matrix_rank(matrix):
     return rank_gf2(rows, len(matrix[0]))
 
 
+def hom_isomorphism(source, target):
+    """Test every GF(2)-linear combination of a Hom-space basis."""
+    basis = hom_basis(source, target)
+    if not basis:
+        return False
+    m, n = len(target[0]), len(source[0])
+    for mask in range(1, 1 << len(basis)):
+        candidate = [[0] * n for _ in range(m)]
+        for k, matrix in enumerate(basis):
+            if (mask >> k) & 1:
+                for i in range(m):
+                    for j in range(n):
+                        candidate[i][j] ^= matrix[i][j]
+        if matrix_rank(candidate) == n == m:
+            return True
+    return False
+
+
 def module_dimensions(matrices, n):
     return sorted(dimension(sub) for sub in invariant_subspaces(matrices, n))
 
@@ -349,6 +367,7 @@ def main():
                 "quotient_split": quotient_split,
                 "sub_is_dual": sub_is_dual,
                 "quotient_is_natural": quotient_is_natural,
+                "sub_isomorphic_quotient": hom_isomorphism(sub_rep, quotient_rep),
             })
 
         # No invariant 3D submodule has an invariant 3D complement.
@@ -361,6 +380,7 @@ def main():
 
         if label == "face":
             assert records[0]["sub_split"] and records[0]["quotient_split"]
+            assert records[0]["sub_isomorphic_quotient"]
             assert not records[0]["sub_is_dual"]
             assert not records[0]["quotient_is_natural"]
         else:
@@ -372,6 +392,8 @@ def main():
             assert len(split_split) == 1
             assert all(not r["sub_split"] and not r["quotient_split"]
                        for r in dual_natural)
+            assert all(not r["sub_isomorphic_quotient"] for r in dual_natural)
+            assert split_split[0]["sub_isomorphic_quotient"]
         results[label] = records
 
     print("T316 explicit 6D-to-3D S4 subquotient audit: PASS")
