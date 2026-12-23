@@ -50,8 +50,9 @@ def test_laplacians_are_symmetric_positive_semidefinite():
         assert np.linalg.eigvalsh(dense).min() > -1e-9
 
 
-def test_flat_nontrivial_monodromy_has_zero_H0_for_no_fixed_vectors():
+def test_flat_nontrivial_coordinate_matrices_are_gauge_trivial():
     sheaf = Q6CellularLocalSystem(tuple(np.diag([2.0, 3.0]) for _ in range(6)))
     report = sheaf.summary()
-    assert report["harmonic_dimensions"][0] == 0
+    assert report["harmonic_dimensions"][0] == 2
     assert report["square_holonomy_max_fro_deviation"] < 1e-12
+    assert report["gauge_trivialization_max_edge_residual"] < 1e-12
