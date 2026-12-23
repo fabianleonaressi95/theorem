@@ -95,6 +95,15 @@ def circle_family():
     return tuple((i, eps) for i in range(4) for eps in (-1, 1))
 
 
+def circle_pair_min_distance_squared(i, eps, j, eta):
+    """Minimum norm squared on the intersection line of two section planes."""
+    if i == j:
+        return None  # distinct parallel planes with opposite offsets
+    # Gram([[v_i,v_j]]) = [[3,-1],[-1,3]].
+    # For constraints (eps, eta), b^T Gram^{-1} b=(3+eps*eta)/4.
+    return F(3 + eps * eta, 4)
+
+
 def audit():
     norms = tuple(dot(v, v) for v in VERTICES)
     gram = tuple(tuple(dot(a, b) for b in VERTICES) for a in VERTICES)
@@ -110,6 +119,21 @@ def audit():
     assert circle_radius_sq == F(8, 3)
     unit_sphere_circle_radius_sq = circle_radius_sq / 3
     assert unit_sphere_circle_radius_sq == F(8, 9)
+
+    intersecting_pairs = 0
+    disjoint_pairs = 0
+    for pos, (i, eps) in enumerate(circles):
+        for j, eta in circles[pos + 1:]:
+            min_d2 = circle_pair_min_distance_squared(i, eps, j, eta)
+            if min_d2 is None:
+                assert eps == -eta
+                disjoint_pairs += 1
+            else:
+                assert min_d2 in (F(1), F(1, 2))
+                assert min_d2 < F(3)  # two intersections with the sphere
+                intersecting_pairs += 1
+    assert intersecting_pairs == 24
+    assert disjoint_pairs == 4
 
     for j, vertex in enumerate(VERTICES):
         hits = tuple((i, eps) for i, eps in circles
@@ -166,6 +190,10 @@ def audit():
         "gram_diagonal": 3,
         "gram_off_diagonal": -1,
         "circle_count": 8,
+        "circle_intersection_graph": "K_{2,2,2,2}",
+        "intersecting_circle_pairs": 24,
+        "disjoint_circle_pairs": 4,
+        "intersection_points_per_intersecting_pair": 2,
         "source_face_triangle_edge_length_squared": "1",
         "source_circumsphere_radius_squared": "3/8",
         "source_face_circle_radius_squared": "1/3",
@@ -198,6 +226,7 @@ def audit():
             "EXACT_CERTIFICATE": [
                 "tetrahedron_metric_and_gram_matrix",
                 "eight_plane_sphere_sections_and_exact_radii_squared",
+                "K2222_circle_intersection_graph_with_two_points_per_adjacent_pair",
                 "three_circle_incidence_at_each_tetra_vertex_and_antipode",
                 "all_24_S4_matrices_orthogonal_with_determinant_sign",
                 "rho_equals_sign_times_Q_is_in_SO3_and_preserves_circle_family",
