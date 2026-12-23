@@ -1,0 +1,26 @@
+name: T316 Q6 wreath C2 module
+on:
+  push:
+    paths:
+      - "scripts/audits/t316_q6_wreath_c2_module.py"
+      - "tests/test_t316_q6_wreath_c2_module.py"
+      - "research/T316_Q6_WREATH_C2_MODULE.md"
+      - ".github/workflows/t316-q6-wreath-c2-module.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/t316_q6_wreath_c2_module.py"
+      - "tests/test_t316_q6_wreath_c2_module.py"
+      - "research/T316_Q6_WREATH_C2_MODULE.md"
+      - ".github/workflows/t316-q6-wreath-c2-module.yml"
+jobs:
+  exact-q6-wreath-c2-module:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run exact Q6 C2-module audit
+        run: python scripts/audits/t316_q6_wreath_c2_module.py
+      - name: Run unit tests
+        run: python -m unittest tests.test_t316_q6_wreath_c2_module -v
