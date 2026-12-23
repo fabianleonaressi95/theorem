@@ -32,7 +32,7 @@ def audit():
         raise AssertionError(f"unexpected affine locus ranks: {rank}, {aug_rank}")
     solution_set = __import__("sympy").linsolve((A, b), *params)
     solution = next(iter(solution_set))
-    free = sorted(set().union(*(x.free_symbols for x in solution)) - set(params), key=str)
+    free = sorted(set().union(*(x.free_symbols for x in solution)) & set(params), key=str)
     # Verify the complete parametrization, not merely one sample point.
     if len(free) != 7 or any(e.xreplace(dict(zip(params, solution))).expand() != 0 for e in exprs):
         raise AssertionError("affine parameterization failed")
