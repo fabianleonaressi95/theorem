@@ -75,7 +75,8 @@ The run completed successfully using the Python standard library. The enumeratio
 | Exhaustive enumeration over all 735471 Jessen 8-subsets | EXECUTED / PASS |
 | Number of matching Jessen subsets | EXACT_RESULT: 0 |
 | Number of signed-permutation orbits | EXACT_RESULT: 0 |
-| Exact graph of the supplied Kabai face-circle extract | EXACT_CERTIFICATE |\n| Independent verification against the complete Cloud notebook's final graphics assembly | CONDITIONAL / OPEN |
+| Exact graph of the supplied Kabai face-circle extract | EXACT_CERTIFICATE |
+| Independent verification against the complete Cloud notebook's final graphics assembly | CONDITIONAL / OPEN |
 | Möbius/projective equivalence with Kabai's actual construction | OPEN |
 | Equivariant S4 identification with Kabai's notebook | OPEN |
 
