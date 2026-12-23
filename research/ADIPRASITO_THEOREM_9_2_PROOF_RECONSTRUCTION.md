@@ -1801,3 +1801,78 @@ Thus there are two logically separate obligations:
 Equation (25.3), the adjointness of multiplication by \(x_n\) and \(\partial_n\), supplies the local duality needed to define candidate component maps. It does not prove (27.3), nor does it force the gluing defect (27.1) to vanish.
 
 **Status:** the Čech complex, the inclusion \(\operatorname{im}\rho\subseteq\ker\delta^0\), and the equivalence (27.2) are **PROVED FORMALLY**. The vanishing of the external gluing defect and the relative augmentation identity (27.3) are **OPEN**. Consequently the image equality in (21.12)/(26.9), the barred \(E_-\) transport, and the subsequent railway/§8 induction remain **OPEN**. Theorem 9.2 is not claimed proved.
+
+
+## 28. Exact finite-matrix audit for the relative augmentation square
+
+This section turns (27.3) into a reproducible finite-dimensional test without declaring the still-unknown relative augmentation to exist. It is an audit specification, not a proof of the source-specific square.
+
+Fix a degree and finite bases of the four spaces in (27.3):
+- (B_0=\mathcal B^*(\pi\Sigma)), the base ambient quotient;
+- (B_1=\mathcal B^{*+1}(X,s*\Sigma)), the relative suspension summand;
+- (C_0=C_F^0(\pi\Sigma)), the direct sum of base external-star stress spaces;
+- (C_1=C_{F_X}^0(X)), the direct sum of suspended external-star stress spaces.
+
+Write the matrices of the *source-defined* maps as
+\[
+R_0:B_0\to C_0,\qquad
+C_{II}:B_0\to B_1,\qquad
+T:C_0\to C_1,\qquad
+R_1:B_1\to C_1.
+\]
+The desired square is exactly
+\[
+\boxed{T R_0=R_1 C_{II}.}\tag{28.1}
+\]
+No map may be defined by setting (R_1:=T R_0 C_{II}^{-1}): that would assume the desired identity and would not identify the source's relative restriction map.
+
+### 28.1. Columnwise certificate
+
+Choose basis vectors (e_1,\ldots,e_m) of (B_0). Equality (28.1) holds if and only if the (m) exact column identities
+\[
+T(R_0e_j)=R_1(C_{II}e_j),\qquad 1\le j\le m,
+\tag{28.2}
+\]
+hold. Thus a certificate consists of:
+1. the source-derived basis and coordinate convention for each of the four spaces;
+2. exact matrices for (R_0,C_{II},T,R_1), with coefficient field stated;
+3. the zero matrix (D:=TR_0-R_1C_{II}), together with its dimensions and exact rank (0).
+
+A floating-point residual, equality of dimensions, equality of ranks of the two augmentation maps, or a numerical comparison of images is not a certificate of (28.1).
+
+### 28.2. Image consequence, with hypotheses exposed
+
+If (28.1) is established and (C_{II}) is surjective, then
+\[
+T(\operatorname{im}R_0)
+=T R_0(B_0)
+=R_1 C_{II}(B_0)
+=R_1(B_1)
+=\operatorname{im}R_1.
+\tag{28.3}
+\]
+Surjectivity of (C_{II}) is therefore an explicit additional hypothesis for this image conclusion; it must not be inferred merely from the name “relative Cone-II”. If (C_{II}) is only an isomorphism onto the identified relative summand, the target (B_1) in this paragraph must be that summand, not the whole relative module.
+
+Conversely, equality of the two images in (28.3) does not imply the square (28.1): it loses the pointwise correspondence between ambient classes. The square is the stronger, source-required naturality statement.
+
+### 28.3. Pairing-dual construction that must be checked
+
+The source pairing identifies stress maps as duals of face-module maps only after the relevant pairings are perfect and the domains/codomains have been fixed. In chosen bases, let (P_0,P_1) be the matrices of the base and relative perfect pairings. If (C_{II}^{\mathrm{face}}:V_0\to V_1) is the face-side Cone-II map, its stress adjoint (C_{II}^{\mathrm{stress}}:V_1^*\to V_0^*) must satisfy
+\[
+P_1 C_{II}^{\mathrm{face}}
+=(C_{II}^{\mathrm{stress}})^t P_0
+\tag{28.4}
+\]
+with the pairing matrices oriented according to the displayed domains. This is the matrix form of (25.3). It constructs the dual of the *given* face map; it does not by itself identify that dual with the selected-family relative augmentation (R_1). That final identification requires checking each external-star restriction component and the quotient by the interior socle.
+
+### 28.4. Required audit record and status
+
+The next executable audit must record, for each degree:
+- dimensions and exact coefficient field of (B_0,B_1,C_0,C_1);
+- bases induced by the source's face/stress pairing and the actual external-face order;
+- exact matrices (R_0,C_{II},T,R_1);
+- (operatorname{rank}(TR_0-R_1C_{II})), computed exactly;
+- the rank and image of (C_{II}), so the use of (28.3) is justified;
+- the induced check on the interior-socle quotient, not just on unreduced face modules.
+
+**Current status: OPEN.** The repository currently records the abstract maps and the adjointness identity (25.3), but does not yet supply these source-derived finite bases and matrices for the relative external family. Therefore no exact matrix test has been run and no commutativity claim is made. The next mathematical input needed is the explicit basis-level realization of the relative quotient and its restriction components from Adiprasito's definitions; only then can the rank-zero certificate be computed. Theorem 9.2 remains OPEN.
