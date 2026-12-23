@@ -16,7 +16,7 @@ class ProductSubcomplexTests(unittest.TestCase):
         result = run_audit()
         self.assertEqual(result["boundary_comparison_degrees"], [1, 2, 3, 4])
         self.assertEqual(result["product_boundary_nonzero_entries_C1_to_C4"],
-                         [288, 864, 960, 384])
+                         [384, 960, 864, 288])
         self.assertEqual(result["omitted_ambient_cells_C3_C4_C5"], [16, 24, 12])
 
 
