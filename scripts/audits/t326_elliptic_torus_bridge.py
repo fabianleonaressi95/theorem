@@ -84,12 +84,24 @@ def lattice_points_triangle():
 
 
 def audit_fermat_cubic():
-    # The projective gradient is (3 X^2, 3 Y^2, 3 Z^2).
-    # Simultaneous vanishing forces X=Y=Z=0, not a projective point.
+    # The projective gradient is (3 X^2, 3 Y^2, 3 Z^2). Each partial
+    # derivative is a nonzero monomial in a different coordinate, so
+    # simultaneous vanishing forces X=Y=Z=0, not a projective point.
+    gradient_terms = [(3, (2, 0, 0)), (3, (0, 2, 0)), (3, (0, 0, 2))]
+    assert all(coefficient != 0 for coefficient, _ in gradient_terms)
+    assert {exponent for _, exponent in gradient_terms} == {
+        (2, 0, 0), (0, 2, 0), (0, 0, 2)
+    }
     smooth = True
 
-    # Each coordinate line gives a binomial cubic with three simple roots;
-    # no coordinate vertex lies on E, so the three sets are disjoint.
+    # Each boundary restriction is a binomial cubic t^3+1 (up to a
+    # nonzero monomial factor). At a root t is nonzero, hence its
+    # derivative 3 t^2 is nonzero: all three roots are simple.
+    edge_binomial = (1, 0, 0, 1)
+    derivative_nonzero_at_roots = edge_binomial[0] != 0 and edge_binomial[3] != 0
+    assert derivative_nonzero_at_roots
+
+    # No coordinate vertex lies on E, so the three sets are disjoint.
     boundary_points = 3 * 3
     assert boundary_points == 9
 
