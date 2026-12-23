@@ -1,0 +1,31 @@
+name: T316 Q6 H2 sign-isotypic multiplicity
+
+on:
+  push:
+    branches:
+      - main
+      - "research/t316-*"
+    paths:
+      - "scripts/audits/t316_q6_sign_isotypic_multiplicity.py"
+      - "tests/test_t316_q6_sign_isotypic_multiplicity.py"
+      - "research/T316_Q6_H2_SIGN_ISOTYPIC_MULTIPLICITY.md"
+      - ".github/workflows/t316-q6-h2-sign-multiplicity.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/t316_q6_sign_isotypic_multiplicity.py"
+      - "tests/test_t316_q6_sign_isotypic_multiplicity.py"
+      - "research/T316_Q6_H2_SIGN_ISOTYPIC_MULTIPLICITY.md"
+      - ".github/workflows/t316-q6-h2-sign-multiplicity.yml"
+
+jobs:
+  exact-character-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact S4 character audit
+        run: python3 scripts/audits/t316_q6_sign_isotypic_multiplicity.py
+      - name: Run standard-library unit test
+        run: python3 -m unittest discover -s tests -p "test_t316_q6_sign_isotypic_multiplicity.py" -v
