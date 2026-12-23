@@ -27,9 +27,9 @@ def qmul(x, y):
     a,b,c,d=x; e,f,g,h=y
     return (
       sub(sub(sub(mul(a,e),mul(b,f)),mul(c,g)),mul(d,h)),
-      add(add(sub(mul(a,f),mul(b,e)),mul(c,h)),mul(d,g)),
-      add(sub(add(mul(a,g),mul(b,h)),mul(c,e)),mul(d,f)),
-      add(sub(add(mul(a,h),mul(c,f)),mul(b,g)),mul(d,e)))
+      sub(add(add(mul(a,f),mul(b,e)),mul(c,h)),mul(d,g)),
+      add(add(sub(mul(a,g),mul(b,h)),mul(c,e)),mul(d,f)),
+      add(add(sub(mul(a,h),mul(c,f)),mul(b,g)),mul(d,e)))
 def qnorm(q):
     total=ZERO
     for x in q: total=add(total,mul(x,x))
