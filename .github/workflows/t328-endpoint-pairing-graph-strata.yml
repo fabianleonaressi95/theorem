@@ -1,0 +1,20 @@
+name: T328 endpoint pairing graph strata
+
+on:
+  push:
+    branches:
+      - research/t328-endpoint-pairing-graph-strata
+  pull_request:
+    branches:
+      - research/t327-oriented-s4-pairing-equivariance
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run exhaustive endpoint pairing graph audit
+        run: python scripts/audits/t328_endpoint_pairing_graph_strata.py
