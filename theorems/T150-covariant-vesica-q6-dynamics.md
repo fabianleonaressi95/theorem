@@ -177,3 +177,38 @@ For \(c\), all 192 mapped edges reverse the stored orientation, but the residual
 The companion T148 face report independently confirms 240 coordinate faces, 24 flat faces at tolerance \(10^{-10}\), and exact numerical equality of paired face holonomies under \(p\) (SO(3) and SU(2) matrix residuals both zero). Its SO(3)/SU(2) double-cover angle relation has maximum residual \(8.881784197001252\times10^{-16}\).
 
 **Scope limitation.** This is a numerical audit of the tracked floating-point archive, not a symbolic proof for arbitrary exact-valued links. The identity-fibre failure for \(c\) does **not** rule out equivariance with a nontrivial vertex-dependent family \(K_g\); solving for such a family is a separate open problem. The result also does not identify a physical Anti-Twin law or derive the archived connection from Vesica/PSU geometry.
+
+## 11. Nontrivial fibre maps for the complement: holonomy obstruction
+
+The remaining question is whether the complement
+\[
+c(g)=g\oplus63
+\]
+can be made equivariant by a nontrivial family \(K_g\in SO(3)\) or \(K_g\in SU(2)\), rather than by the identity maps tested in Section 10. Write \(V=c^*U\) for the pulled-back connection:
+\[
+V_{gh}=U_{c(g),c(h)},
+\]
+with the stored edge orientation reversed by taking the inverse link when necessary. The desired equation is
+\[
+V_{gh}=K_gU_{gh}K_h^{-1}.
+\]
+
+For any based closed loop \(\gamma=(g_0,g_1,\ldots,g_m=g_0)\), this equation implies
+\[
+H_V(\gamma)=K_{g_0}H_U(\gamma)K_{g_0}^{-1}.
+\]
+Consequently,
+\[
+\operatorname{tr}H_V(\gamma)=\operatorname{tr}H_U(\gamma).
+\]
+For projective SU(2) equivalence, where the central sign is ignored, the necessary condition is equality of the absolute traces.
+
+The Q6 graph has cycle rank \(192-64+1=129\). A spanning tree therefore gives 129 fundamental cycles. The new audit compares the original and complement-pulled-back holonomy traces on this basis, in SO(3), SU(2), and SU(2) modulo its centre. **One mismatching trace is a rigorous obstruction to every possible vertex-dependent family \(K_g\)** in the corresponding group: no nonlinear optimization over the 64 unknown fibre maps is needed. Passing all 129 trace tests is only a necessary checkpoint, not a proof of simultaneous conjugacy; a full positive result would still require constructing a common conjugating fibre action and checking every edge.
+
+The audit uses the gauge-covariant loop product
+\[
+H_U(\gamma)=U_{g_0g_1}U_{g_1g_2}\cdots U_{g_{m-1}g_0},
+\]
+so the gauge factors telescope. This loop convention is stated separately from the face-report convention in T148.
+
+**Status:** the obstruction criterion and the 129-cycle construction are mathematical; the archived-data result is pending the newly added GitHub Actions run. No conclusion about existence or nonexistence of nontrivial \(K_g\) is asserted until its JSON report is inspected.
