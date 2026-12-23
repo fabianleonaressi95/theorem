@@ -12,8 +12,10 @@ on:
       - "tests/test_t326_elliptic_torus_bridge.py"
       - "scripts/audits/t326_rank_one_paired_subquotient.py"
       - "scripts/audits/t326_hesse_period_variation.py"
+      - "scripts/audits/t326_hesse_monodromy.py"
       - "tests/test_t326_rank_one_paired_subquotient.py"
       - "tests/test_t326_hesse_period_variation.py"
+      - "tests/test_t326_hesse_monodromy.py"
       - "scripts/audits/adiprasito_torus_c4_*.py"
       - ".github/workflows/t326-adiprasito-giesler-elliptic-torus.yml"
   workflow_dispatch:
@@ -44,6 +46,10 @@ jobs:
         run: python scripts/audits/t326_hesse_period_variation.py
       - name: Test Hesse pencil period variation
         run: python -m unittest discover -s tests -p "test_t326_hesse_period_variation.py" -v
+      - name: Audit projective Hesse discriminant and local monodromy
+        run: python scripts/audits/t326_hesse_monodromy.py
+      - name: Test Hesse monodromy classification
+        run: python -m unittest discover -s tests -p "test_t326_hesse_monodromy.py" -v
       - name: Recompute Adiprasito Artinian reduction
         run: python scripts/audits/adiprasito_torus_c4_artinian.py
       - name: Recompute Adiprasito degree-three pairing and socle
