@@ -1941,3 +1941,91 @@ Only after those bases exist should the audit form
 **Status:** disk envelope and its degree-two stress isomorphism —
 **EXACT_CERTIFICATE** (existing executable audit); relative Cone-II
 augmentation and Theorem 9.2 — **OPEN**.
+
+
+## 30. Source-defined relative bases: Cone Lemma II on the C4 disk
+
+The primary source fixes the relevant map in §3.6, Lemma 3.3 (Cone Lemma II): for a vertex (a),
+[
+x_a:mathcal A^{k+1}(operatorname{st}^{\circ}_a E)
+\xrightarrow{\sim}
+mathcal A^k(\operatorname{st}_a E),
+]
+where on the geometric stress side (x_a) acts as the partial derivative
+\(\partial/\partial x_a\). The face-ring-side map is its Weil-dual multiplication map. This is the source-defined local map; it is not the global relative augmentation square (27.3).
+
+For (E=C_4*\{a\}), one has
+\[
+\operatorname{st}_a E=E,\qquad
+\operatorname{st}^{\circ}_a E=(E,E-a)=(E,C_4).
+\]
+The relative face module is therefore the source-defined module
+\[
+\mathbb Q[(E,C_4)]
+=I_{C_4}/I_E,
+\]
+and is generated in degree one by (x_a). Use the proper rational coordinates already fixed in the C4 disk audit:
+\[
+\theta_1=x_0-x_2,\quad
+\theta_2=x_1-x_3,\quad
+\theta_3=x_a.
+\]
+
+### 30.1. Exact quotient bases
+
+In degree one, the absolute Artinian reduction has presentation matrix
+\[
+L_1=
+\begin{pmatrix}
+1&0&-1&0&0\\
+0&1&0&-1&0\\
+0&0&0&0&1
+\end{pmatrix},
+\]
+with column order \((x_0,x_1,x_2,x_3,x_a)\). Its rank is 3; choosing the free columns gives
+\[
+\mathcal A^1(E)=
+\langle[x_2],[x_3]\rangle_{\mathbb Q}.
+\]
+
+In degree two, the relative monomial order is
+\[
+(x_a^2,x_ax_0,x_ax_1,x_ax_2,x_ax_3).
+\]
+The relative relation matrix is
+\[
+L_{2,\mathrm{rel}}=
+\begin{pmatrix}
+0&1&0&-1&0\\
+0&0&1&0&-1\\
+1&0&0&0&0
+\end{pmatrix}.
+\]
+It also has rank 3, and hence
+\[
+\mathcal A^2(E,C_4)=
+\langle[x_ax_2],[x_ax_3]\rangle_{\mathbb Q}.
+\]
+
+### 30.2. The exact Cone-II matrix
+
+Multiplication by (x_a) sends the selected absolute basis to the relative basis:
+\[
+[x_2]\mapsto[x_ax_2],\qquad
+[x_3]\mapsto[x_ax_3].
+\]
+Thus its exact matrix is
+\[
+[M_{x_a}]=
+\begin{pmatrix}1&0\\0&1\end{pmatrix}.
+\]
+It is an isomorphism. Under the perfect Weil pairings, the dual stress-side map is the partial derivative
+\(\partial/\partial x_a\), and its matrix in the dual bases is also (I_2). This verifies both the basis orientation and the relative/absolute degree shift in the source's Cone Lemma II for this explicit disk.
+
+The audit is executable in `scripts/audits/adiprasipto_c4_cone_disk_envelope.py`; it checks the two rank-three relation matrices, the two quotient dimensions, the stated free-column bases, and the identity multiplication matrix over \(\mathbb Q\).
+
+### 30.3. Scope boundary
+
+This closes the local Cone-II basis calculation for the pair \((E,C_4)\). It does not establish the iterated suspension statement of Lemma 9.3 for a general manifold: in particular, it does not identify the barred Hall–Laman subspaces after quotienting by the interior socle, nor does it prove the railway homology injections (5′)–(6′). The general Lemma 9.3 transport and Theorem 9.2 therefore remain **OPEN**.
+
+**Status:** local Cone Lemma II on the C4 disk — **EXACT_CERTIFICATE**; global suspension-relative transport — **OPEN**.
