@@ -215,7 +215,7 @@ The workflow runs:
 2. the degree-three multiplication/socle audit;
 3. the geometric stress/restriction audit;
 4. the generic Lefschetz determinant witness;
-5. the new standard-library Newton polygon / Fermat cubic / toroidal-incidence audit.
+5. the Newton polygon / Fermat cubic / toroidal-incidence audit;\n6. the exact rational rank-one paired-subquotient audit and its regression tests;\n7. the Hesse j-variation and projective discriminant-factorization audits, with regression tests.
 
 Labels:
 - **EXACT_CERTIFICATE:** 4×3 toroidal triangulation incidence, coherent orientation, Newton polygon lattice counts, Fermat cubic smoothness and nine boundary points.
