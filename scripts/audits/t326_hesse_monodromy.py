@@ -36,6 +36,7 @@ def audit():
         "discriminant_up_to_nonzero_scalar": "s^3*(s^3-t^3)^3",
         "singular_parameter_count": 4,
         "discriminant_multiplicity_each": 3,
+        "j_pole_divisor_matches_discriminant": True,
         "fiber_configuration_after_resolving_base_points": "I3 + I3 + I3 + I3",
         "local_monodromy_conjugacy_class": "conjugate in SL(2,Z) to [[1,3],[0,1]]",
         "global_fundamental_group_relation": "product of four ordered positive local monodromies = I",
