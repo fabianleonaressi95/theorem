@@ -16,6 +16,8 @@ on:
       - "research/desargues/**"
       - "scripts/audits/audit_desargues_projective_coordinates.py"
       - "scripts/audits/audit_fano_desargues_degeneracy.py"
+      - "tests/test_fano_theorem.py"
+      - "scripts/audits/audit_fano_theorem.py"
       - "tests/test_desargues_projective_coordinates.py"
       - "tests/test_fano_desargues_degeneracy.py"
       - ".github/workflows/desargues-projective-coordinate-audit.yml"
