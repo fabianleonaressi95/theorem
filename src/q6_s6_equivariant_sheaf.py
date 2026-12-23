@@ -136,8 +136,8 @@ def equivariance_residuals(permutation: tuple[int, ...]) -> dict[str, float]:
         "d0_intertwining": _max_abs(d0f @ r0 - r1 @ d0f),
         "d1_intertwining": _max_abs(d1f @ r1 - r2 @ d1f),
         "d1d0": _max_abs(d1f @ d0f),
-        "fiber_orthogonality": float(np.max(np.abs(
-            rho.T @ rho - sparse.eye(FIBER_DIM)))),
+        "fiber_orthogonality": _max_abs(
+            rho.T @ rho - sparse.eye(FIBER_DIM)),
     }
 
 
