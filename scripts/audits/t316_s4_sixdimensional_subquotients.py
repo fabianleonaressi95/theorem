@@ -278,11 +278,11 @@ def matrix_rank(matrix):
     return rank_gf2(rows, len(matrix[0]))
 
 
-def hom_isomorphism(source, target):
-    """Test every GF(2)-linear combination of a Hom-space basis."""
+def find_isomorphism(source, target):
+    """Return an invertible intertwiner from the complete Hom-space."""
     basis = hom_basis(source, target)
     if not basis:
-        return False
+        return None
     m, n = len(target[0]), len(source[0])
     for mask in range(1, 1 << len(basis)):
         candidate = [[0] * n for _ in range(m)]
@@ -292,8 +292,12 @@ def hom_isomorphism(source, target):
                     for j in range(n):
                         candidate[i][j] ^= matrix[i][j]
         if matrix_rank(candidate) == n == m:
-            return True
-    return False
+            return tuple(tuple(row) for row in candidate)
+    return None
+
+
+def hom_isomorphism(source, target):
+    return find_isomorphism(source, target) is not None
 
 
 def module_dimensions(matrices, n):
@@ -355,8 +359,11 @@ def main():
             quotient_dims = module_dimensions(quotient_rep, 3)
             sub_split = split_three_dimensional(sub_rep)
             quotient_split = split_three_dimensional(quotient_rep)
-            sub_is_dual = hom_isomorphism(dual, sub_rep)
-            quotient_is_natural = hom_isomorphism(quotient_rep, natural)
+            sub_dual_map = find_isomorphism(dual, sub_rep)
+            quotient_natural_map = find_isomorphism(quotient_rep, natural)
+            sub_quotient_map = find_isomorphism(sub_rep, quotient_rep)
+            sub_is_dual = sub_dual_map is not None
+            quotient_is_natural = quotient_natural_map is not None
             records.append({
                 "basis": sub_basis,
                 "sub_dims": sub_dims,
@@ -365,7 +372,10 @@ def main():
                 "quotient_split": quotient_split,
                 "sub_is_dual": sub_is_dual,
                 "quotient_is_natural": quotient_is_natural,
-                "sub_isomorphic_quotient": hom_isomorphism(sub_rep, quotient_rep),
+                "sub_isomorphic_quotient": sub_quotient_map is not None,
+                "sub_dual_map": sub_dual_map,
+                "quotient_natural_map": quotient_natural_map,
+                "sub_quotient_map": sub_quotient_map,
             })
 
         # No invariant 3D submodule has an invariant 3D complement.
@@ -413,6 +423,9 @@ def main():
               "quotient dims", record["quotient_dims"],
               "E* submodule", record["sub_is_dual"],
               "E quotient", record["quotient_is_natural"])
+        for i, record in enumerate(results["pair"][:2]):
+            print("  explicit E* -> submodule intertwiner", i, record["sub_dual_map"])
+            print("  explicit quotient -> E intertwiner", i, record["quotient_natural_map"])
     print("Conclusion: the Q6 two-subset module has a concrete E*/E filtration;")
     print("the cube-face module has split 3D ends but a different nonsplit 6D extension.")
 
