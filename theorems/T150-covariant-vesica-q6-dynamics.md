@@ -1,0 +1,155 @@
+# T150 — Covariant Vesica–Q6 dynamics: gauge-invariant action and field equation
+
+**Classification:** exact finite-dimensional variational and gauge-covariance theorem, conditional only on the stated unitary-link and temporal-connection data.  
+**Status:** mathematical framework specified; no physical identification, fitted dynamics, or continuum limit is claimed.
+
+## 1. Purpose and relation to T144–T149
+
+T144 proves the exact scalar identity
+\[
+\|[L,M_f]\|_F^2=E(f)
+\]
+on the six-dimensional hypercube graph \(Q_6\), with \(L=6I-A\) and the doubled directed-edge convention. T145 computes the exact coordinate compression to the six Vesica support labels \(S=(3,5,9,4,2,14)\), with spectrum \(\{5,5,6,6,7,7\}\). Neither result supplies a preferred physical connection or a physical time evolution.
+
+T150 makes the next mathematical step explicit: formulate a field theory on the same finite graph in the presence of a background unitary connection on the edges and a temporal gauge potential at each vertex. The construction is an exact finite-dimensional model. It is not, by itself, a derivation of a PSU law or a relativistic theory.
+
+## 2. Graph, fibres, and connection data
+
+Let \(G=\{0,\ldots,63\}\), with \(g\sim h\) iff \(h=g\oplus2^i\) for one \(i\in\{0,\ldots,5\}\). Every vertex has degree six.
+
+Fix a fibre \(\mathbb C^r\). A field is
+\[
+\psi:G\times I\longrightarrow\mathbb C^r,
+\]
+where \(I\subseteq\mathbb R\) is a time interval. For every oriented edge choose
+\[
+U_{gh}(t)\in U(r),\qquad U_{hg}=U_{gh}^{\dagger}.
+\]
+At every vertex choose a temporal connection
+\[
+\mathcal A_g(t)^\dagger=-\mathcal A_g(t).
+\]
+Define
+\[
+D_t\psi_g=\dot\psi_g+\mathcal A_g\psi_g,
+\qquad
+(\Delta_U\psi)_g=6\psi_g-\sum_{h\sim g}U_{gh}\psi_h.
+\]
+The associated directed-edge energy is
+\[
+E_U(\psi)=\sum_{g\in G}\sum_{h\sim g}
+\|\psi_g-U_{gh}\psi_h\|^2.
+\]
+The sum is over both orientations of each undirected edge.
+
+With the standard Hermitian inner product,
+\[
+\boxed{E_U(\psi)=2\sum_{g\in G}\langle\psi_g,(\Delta_U\psi)_g\rangle.}
+\]
+In particular, \(\Delta_U\) is self-adjoint and positive semidefinite. This identity follows by expanding each directed-edge square, using \(U_{hg}=U_{gh}^\dagger\), and collecting the two orientations.
+
+## 3. Local gauge transformations
+
+Let \(G_g(t)\in U(r)\) be an arbitrary time-dependent gauge transformation at each vertex. Set
+\[
+\psi'_g=G_g\psi_g,
+\]
+\[
+U'_{gh}=G_gU_{gh}G_h^{-1},
+\qquad
+\mathcal A'_g=G_g\mathcal A_gG_g^{-1}-\dot G_gG_g^{-1}.
+\]
+Then
+\[
+D'_t\psi'_g=G_gD_t\psi_g,
+\qquad
+(\Delta_{U'}\psi')_g=G_g(\Delta_U\psi)_g,
+\]
+and
+\[
+\|\psi'_g-U'_{gh}\psi'_h\|
+=\|\psi_g-U_{gh}\psi_h\|.
+\]
+Thus the temporal kinetic density and the spatial edge energy are gauge invariant. These are exact algebraic identities; they do not depend on a continuum approximation.
+
+For a potential \(V:\mathbb C^r\to\mathbb R\), assume \(V(Gz)=V(z)\) for every \(G\in U(r)\). Then \(\sum_gV(\psi_g)\) is also gauge invariant.
+
+## 4. Gauge-invariant action and Euler–Lagrange equation
+
+For constants \(\mu>0\), \(\kappa\geq0\), define
+\[
+S[\psi;U,\mathcal A]=
+\int_I\left[
+\frac{\mu}{2}\sum_g\|D_t\psi_g\|^2
+-\frac{\kappa}{2}E_U(\psi)
+-\sum_gV(\psi_g)
+\right]dt.
+\]
+The links \(U\) and temporal potentials \(\mathcal A\) are background fields in this statement; they are not varied. Assume variations of \(\psi\) have compact support in the interior of \(I\).
+
+Using \(E_U(\psi)=2\langle\psi,\Delta_U\psi\rangle\), integration by parts with the anti-Hermitian temporal connection gives the field equation
+\[
+\boxed{
+\mu D_t^2\psi_g+2\kappa(\Delta_U\psi)_g+
+\nabla_{\mathbb R}V(\psi_g)=0,
+}
+\]
+where \(\mathbb C^r\) is regarded as a real vector space for the gradient and \(D_t^2=D_t\circ D_t\). The equation is gauge covariant provided the gradient of \(V\) is equivariant, which follows from the assumed \(U(r)\)-invariance of \(V\).
+
+The factor \(2\kappa\) is fixed by the doubled directed-edge convention. It must not be dropped by silently switching to an undirected-edge sum.
+
+**Special case:** for \(r=1\), \(U_{gh}=1\), \(\mathcal A_g=0\), and \(V=0\), the equation reduces to
+\[
+\mu\ddot\psi+2\kappa L\psi=0.
+\]
+For a real scalar field this is the graph-wave equation associated with the T144 Dirichlet form, with the normalization inherited from T144.
+
+## 5. Relation to plaquette holonomy and Anti-Twin data
+
+For an oriented coordinate square \(f=(g_0,g_1,g_2,g_3,g_0)\), define
+\[
+H_f=U_{g_0g_1}U_{g_1g_2}U_{g_2g_3}U_{g_3g_0}.
+\]
+Under a local gauge transformation,
+\[
+H'_f=G_{g_0}H_fG_{g_0}^{-1}.
+\]
+Consequently its conjugacy class and conjugacy-invariant functions (for example the trace in a fixed representation) are gauge invariant.
+
+This is the precise interface with a plaquette-curvature audit such as T148: the same link variables and orientation convention must be used before comparing \(H_f\) or its class angles. T148's archived SO(3)/SU(2) matrices are numerical input data, not automatically the \(U(r)\) variables of this general theorem. A representation choice and a verified identification of the archived links are required.
+
+Likewise, an Anti-Twin map \(p(g)=g\oplus7\) or the complement map \(c(g)=g\oplus63\) acts on the graph as a vertex permutation, but equivariance of a connection requires the additional edge condition
+\[
+U_{p(g),p(h)}=K_gU_{gh}K_h^{-1}
+\]
+for specified fibre maps \(K_g\). The vertex involution alone does not imply this condition. The two involutions \(p\) and \(c\) are distinct and must not be interchanged.
+
+## 6. Six-state Vesica reduction: exact compression, not an invariant dynamics
+
+Let \(S=(3,5,9,4,2,14)\), and let \(P:\mathbb C^{6r}\to\mathbb C^{64r}\) extend a six-site field by zero outside \(S\). The compressed covariant Laplacian is
+\[
+\Delta_{U,S}=P^\dagger\Delta_UP.
+\]
+Its diagonal blocks are \(6I_r\); its off-diagonal block in position \((j,k)\) is \(-U_{S_jS_k}\) if \(S_j\sim S_k\), and zero otherwise. T145 establishes that the only induced edges in this ordered support are \(3\sim2\) and \(5\sim4\). Thus the compressed operator has exactly those two off-diagonal link blocks, while all six diagonal degree blocks remain \(6I_r\).
+
+This compression is an exact operator identity. It does **not** show that the six-site subspace is invariant under the full 64-site dynamics: in general, \(\Delta_U P\neq P\Delta_{U,S}\), because edges from \(S\) to its complement couple the support to the other 58 vertices. A closed six-state dynamics requires an additional invariant-subspace condition, a justified elimination of the complement, or a separately specified effective theory.
+
+## 7. What is proved and what remains open
+
+- **PROVED (finite-dimensional algebra):** positivity and the identity \(E_U=2\langle\psi,\Delta_U\psi\rangle\).
+- **PROVED (gauge covariance):** transformation laws for \(D_t\), \(\Delta_U\), and plaquette holonomy; invariance of the action for a gauge-invariant potential.
+- **PROVED (variational statement):** the Euler–Lagrange equation for fixed background \(U,\mathcal A\), with the stated directed-edge normalization.
+- **EXACT_COMBINATORIAL (support compression):** the six-site compression has off-diagonal links only on the two T145 support edges; the degree-six diagonal is retained.
+- **OPEN:** deriving the connection from Vesica/PSU geometry; proving Anti-Twin equivariance for a specified fibre action; identifying the archived T148 matrices with this model; making \(U\) and \(\mathcal A\) dynamical; deriving conservation laws for a fully coupled gauge-field action; proving a six-state invariant reduction; establishing a continuum or relativistic limit; and obtaining testable physical predictions.
+
+## 8. Next mathematically meaningful checkpoints
+
+1. Specify the fibre representation for the archived SO(3) or SU(2) links and verify the orientation/gauge conventions against the original data.
+2. Test the Anti-Twin edge-equivariance equation separately for \(p(g)=g\oplus7\) and \(c(g)=g\oplus63\).
+3. Determine whether the six-site support is reducing for the chosen covariant operator. If not, quantify the off-support coupling rather than calling the compression a closed dynamics.
+4. Only after these checks, consider varying the connection and adding a gauge-field action; then derive the associated discrete Noether identities.
+5. Treat any continuum limit as a separate theorem with an explicit scaling, interpolation, and convergence statement.
+
+## 9. Reproducibility
+
+The statements in this document are finite-dimensional algebra and calculus. They can be checked directly from the definitions; no numerical fitting, external archive, Lean formalization, or physical assumption is needed for the theorem as stated. This document does not claim that a test run or external-data audit has been performed.
