@@ -226,6 +226,8 @@ def audit():
             "EXACT_CERTIFICATE": [
                 "tetrahedron_metric_and_gram_matrix",
                 "eight_plane_sphere_sections_and_exact_radii_squared",
+                "similarity_factor_2_sqrt2_from_supplied_Kabai_face_construction_to_T308_scale",
+                "source_face_triangle_metric_and_common_circumsphere_radii",
                 "K2222_circle_intersection_graph_with_two_points_per_adjacent_pair",
                 "three_circle_incidence_at_each_tetra_vertex_and_antipode",
                 "all_24_S4_matrices_orthogonal_with_determinant_sign",
