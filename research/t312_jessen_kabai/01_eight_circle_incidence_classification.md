@@ -145,7 +145,7 @@ Reproduce with:
 The script uses integer matrices and exact finite enumeration only; it checks group closure, the induced S4 permutation action, regularity on all 24 Jessen vertices, transitivity on the eight Kabai circles, preservation of \(K_{2,2,2,2}\), and the eight 24-element diagonal orbits.
 
 
-## 7. Exact S4 phase cocycle on the eight Jitterbug panels and 24 edge states
+## 6. Exact S4 phase cocycle on the eight Jitterbug panels and 24 edge states
 
 T307's panel frame is intrinsic once the oriented tetrahedral axis is fixed. Write
 \[
@@ -190,7 +190,7 @@ An individual edge remembers which of the three sides of the triangle is selecte
 \[
 \alpha=\gamma+\frac{2\pi j}{3}\pmod{2\pi}.
 \]
-The edge-state space is a three-fold cover of the unlabelled panel phase circle. The three nonidentity rotations in the oriented-axis stabilizer shift \(\alpha\) by 120 or 240 degrees and cycle the three edges; no nonidentity element fixes an individual edge state. Hence
+The edge-state space is a three-fold cover of the unlabelled panel phase circle. The two nonidentity rotations in the oriented-axis stabilizer shift \(\alpha\) by 120 or 240 degrees and cycle the three edges; no nonidentity element fixes an individual edge state. Hence
 \[
 \boxed{|\operatorname{Orb}_{S_4}(\text{one edge state})|=24,\quad
 |\operatorname{Stab}_{S_4}(\text{one edge state})|=1.}
@@ -208,7 +208,7 @@ The integer-only audit verifies group closure, all six phase values, the cocycle
 - **PROVED_FROM_PARAMETRIZATION:** the phase action on panel vertices and edges follows from the displayed moving-frame equations.
 - **OPEN:** identification of this panel family with the full mechanical linkage including all bars/hinges, and a direct panel-to-Kabai-circle correspondence. The phase cocycle alone does not establish such an identification.
 
-## 6. Epistemic labels
+## 7. Epistemic labels
 
 | Statement | Status |
 |---|---|
@@ -222,6 +222,9 @@ The integer-only audit verifies group closure, all six phase values, the cocycle
 | Möbius/projective equivalence with Kabai's actual construction | OPEN |
 | Equivariant S4 action on the supplied Kabai face-circle model and Jessen/EJ vertex set | EXACT_CERTIFICATE |
 | Fixed S4-equivariant action on the generic continuous EJ vertex branch | EXACT_CERTIFICATE |
+| Exact S4 phase cocycle on T307 panel frames | EXACT_CERTIFICATE |
+| S4 orbit of one panel configuration (size 8, stabilizer 3) | EXACT_CERTIFICATE |
+| S4 orbit of one individual edge state (size 24, stabilizer 1) | EXACT_CERTIFICATE |
 | Identification of moving panels/hinges with Kabai circles | OPEN |
 
 No full geometric equivalence or physical interpretation is asserted.
