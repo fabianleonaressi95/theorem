@@ -5,6 +5,7 @@ on:
     branches:
       - research/t316-cube-pennant-spin-cover
       - research/t316-s4-module-extension-audit
+      - research/t316-face-q6-hom-bridge
   pull_request:
     branches:
       - research/t314-psu-kabai-quaternionic-spin
@@ -32,3 +33,5 @@ jobs:
         run: python scripts/audits/t316_s4_sixdimensional_subquotients.py
       - name: Compute the S4 extension class in Ext1
         run: python scripts/audits/t316_s4_extension_class.py
+      - name: Compute cross-Hom bridge between face and Q6 modules
+        run: python scripts/audits/t316_s4_cross_hom_bridge.py
