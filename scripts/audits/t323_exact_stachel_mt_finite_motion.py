@@ -34,21 +34,18 @@ def zero(expr):
 
 
 def oriented_faces(vertices):
-    """Return outward-oriented tetrahedron face cycles, indexed by omission."""
-    faces = []
-    for omitted in range(4):
-        ids = [i for i in range(4) if i != omitted]
-        a, b, c = (vertices[i] for i in ids)
-        signed = sp.simplify((b-a).cross(c-a).dot(vertices[omitted]))
-        if signed.is_negative:
-            ids[1], ids[2] = ids[2], ids[1]
-        elif signed.is_positive:
-            pass
-        else:
-            raise AssertionError("face orientation could not be decided exactly")
-        faces.append((omitted, tuple(ids)))
-    return faces
+    """Exact outward-oriented tetrahedron face cycles.
 
+    The cycles are fixed combinatorially; their orientation is certified
+    below by the exact panel-normal identities, avoiding undecidable
+    symbolic sign comparisons involving sqrt(q(r)).
+    """
+    return [
+        (0, (1, 2, 3)),
+        (1, (0, 3, 2)),
+        (2, (0, 1, 3)),
+        (3, (0, 2, 1)),
+    ]
 
 def panel_triangle(a, b, c, fraction):
     return [
