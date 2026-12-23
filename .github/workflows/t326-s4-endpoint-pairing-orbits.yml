@@ -1,0 +1,20 @@
+name: T326 S4 endpoint pairing orbits
+
+on:
+  push:
+    branches:
+      - research/t326-s4-endpoint-pairing-orbits
+  pull_request:
+    branches:
+      - research/t325-mt-endpoint-incidence-pairings
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run exhaustive S4 orbit audit
+        run: python scripts/audits/t326_s4_endpoint_pairing_orbits.py
