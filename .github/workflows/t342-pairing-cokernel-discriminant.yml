@@ -7,6 +7,9 @@ on:
     paths:
       - "scripts/audits/t342_pairing_cokernel_discriminant.py"
       - "scripts/audits/t341_integral_perfect_pairing.py"
+      - "scripts/audits/t340_integral_carrier_lattice.py"
+      - "scripts/audits/t326_rank_one_paired_subquotient.py"
+      - "scripts/audits/adiprasito_torus_c4_degree3_pairing.py"
       - "tests/test_t342_*.py"
       - "research/t342_pairing_cokernel_discriminant/**"
       - ".github/workflows/t342-pairing-cokernel-discriminant.yml"
@@ -26,4 +29,4 @@ jobs:
       - name: Run T342 exact cokernel audit
         run: python scripts/audits/t342_pairing_cokernel_discriminant.py
       - name: Run T342 regression test
-        run: python -m unittest tests/test_t342_pairing_cokernel_discriminant.py
+        run: python -m unittest discover -s tests -p 'test_t342_*.py'
