@@ -11,7 +11,6 @@ cannot change the Smith invariants. Saturating the image inside Z^9
 replaces it by Z^9; it does not make the original map surjective and
 does not prove an integral perfect pairing for the original lattices.
 """
-from collections import defaultdict
 from math import prod
 from sympy import Matrix, ZZ, factorint
 from sympy.matrices.normalforms import hermite_normal_form, smith_normal_form
