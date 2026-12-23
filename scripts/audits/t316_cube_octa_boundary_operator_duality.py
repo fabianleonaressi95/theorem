@@ -35,15 +35,12 @@ def run_audit():
 
     # Reindexing by the natural labels gives the two dual incidence identities.
     cube_edge_index = {e: i for i, e in enumerate(edges)}
-    oct_edge_index = {e: i for i, e in enumerate(oct_edges)}
     assert len(vertices) == 8 and len(edges) == 12 and len(faces) == 6
     assert len(oct_vertices) == 6 and len(oct_edges) == 12 and len(oct_faces) == 8
 
     # Face of octahedron (cube vertex) -- edge of octahedron (cube edge).
     for vi, v in enumerate(vertices):
         for oe_i, oe in enumerate(oct_edges):
-            ce = tuple(sorted((tuple(1 if k == oe[0][0] else oe[0][1] for k in range(3)),
-                               tuple(1 if k == oe[1][0] else oe[1][1] for k in range(3))))
             # Each octahedral edge joins two signed coordinate directions;
             # its dual cube edge is the intersection of the corresponding faces.
             fixed = {oe[0][0]: oe[0][1], oe[1][0]: oe[1][1]}
