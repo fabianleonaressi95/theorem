@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Independent GF(2) replay of the embedded W36 factor-swap certificate.
 
-The JSON input is exported by scripts/audits/q6_representation_swap_embedded.g
+The line-oriented bit input is exported by scripts/audits/q6_representation_swap_embedded.g
 after the pinned Peter Webb reps.g audit has reconstructed the quotient.
 """
 from __future__ import annotations
@@ -12,9 +12,22 @@ from pathlib import Path
 from q6_swap_w36 import identity, mm, rank_gf2, solve_swap_intertwiner
 
 CHECKER_DIR = Path(__file__).resolve().parent
-DATA = CHECKER_DIR / "data" / "Q6_REP_001_embedded_swap.json"
+DATA = CHECKER_DIR / "data" / "Q6_REP_001_embedded_swap.bits"
 GENERATORS = CHECKER_DIR / "data" / "Q6_REP_001_generators.json"
 SWAP = (2, 3, 0, 1)
+
+
+def _decode_bit_rows(matrix, name):
+    if not isinstance(matrix, list):
+        raise ValueError(f"{name} must be a list of binary rows")
+    if all(isinstance(row, list) for row in matrix):
+        if any(any(type(bit) is not int or bit not in (0, 1) for bit in row)
+               for row in matrix):
+            raise ValueError(f"{name} contains a non-binary entry")
+        return matrix
+    if any(not isinstance(row, str) or set(row) - {"0", "1"} for row in matrix):
+        raise ValueError(f"{name} must contain binary integer rows or binary strings")
+    return [[int(bit) for bit in row] for row in matrix]
 
 
 def _shape(matrix, rows, cols, name):
@@ -26,14 +39,26 @@ def _shape(matrix, rows, cols, name):
 
 def audit(data=None, generators=None):
     if data is None:
-        data = json.loads(DATA.read_text(encoding="utf-8"))
+        rows = DATA.read_text(encoding="ascii").splitlines()
+        expected_rows = 36 + 60 + 36 + 4 * 60
+        if len(rows) != expected_rows:
+            raise ValueError(f"bit export has {len(rows)} rows, expected {expected_rows}")
+        data = {
+            "B36": rows[:36],
+            "S_Q": rows[36:96],
+            "T_actual": rows[96:132],
+            "rho_Q": [rows[132 + 60*i:192 + 60*i] for i in range(4)],
+        }
     if generators is None:
         generators = json.loads(GENERATORS.read_text(encoding="utf-8"))
 
-    b = data["B36"]
-    s = data["S_Q"]
-    t_actual = data["T_actual"]
-    rho_q = data["rho_Q"]
+    b = _decode_bit_rows(data["B36"], "B36")
+    s = _decode_bit_rows(data["S_Q"], "S_Q")
+    t_actual = _decode_bit_rows(data["T_actual"], "T_actual")
+    rho_q = [
+        _decode_bit_rows(matrix, f"rho_Q[{i}]")
+        for i, matrix in enumerate(data["rho_Q"])
+    ]
     rho_w = generators["rho_W"]
 
     _shape(b, 36, 60, "B36")

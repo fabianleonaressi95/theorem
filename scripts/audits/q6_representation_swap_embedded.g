@@ -81,22 +81,38 @@ Q6_factorSwapChecks := [
 Q6_Assert(ForAll(Q6_factorSwapChecks, Q6_ok -> Q6_ok),
           "The quotient swap does not exchange the two GL(3,2) factors");
 
-Q6_ToBits := function(Q6_matrix)
-    return List(Q6_matrix, Q6_row -> List(Q6_row, IntFFE));
+# Export a line-oriented bit format. Every physical record is at most 60
+# characters, so GAP's pretty-printer cannot insert continuation escapes.
+Q6_ToBitRows := function(Q6_matrix)
+    return List(Q6_matrix, Q6_row ->
+        Concatenation(List(Q6_row, Q6_entry -> String(IntFFE(Q6_entry)))));
 end;;
 
-PrintTo(
-    "research/q6_representation_audit/independent_checker/data/Q6_REP_001_embedded_swap.json",
-    "{\"B36\":", String(Q6_ToBits(Q6_B36)),
-    ",\"S_Q\":", String(Q6_ToBits(Q6_SQ)),
-    ",\"T_actual\":", String(Q6_ToBits(Q6_Tactual)),
-    ",\"rho_Q\":", String(List(Q6_Q.genimages, Q6_ToBits)),
-    "}\n"
-);;
+Q6_WriteMatrix := function(Q6_path, Q6_matrix, Q6_first)
+    local Q6_rows, Q6_i;
+    Q6_rows := Q6_ToBitRows(Q6_matrix);
+    for Q6_i in [1..Length(Q6_rows)] do
+        if Q6_first and Q6_i = 1 then
+            PrintTo(Q6_path, Q6_rows[Q6_i], "\n");
+        else
+            AppendTo(Q6_path, Q6_rows[Q6_i], "\n");
+        fi;
+    od;
+end;;
+
+Q6_bitsPath := "research/q6_representation_audit/independent_checker/data/Q6_REP_001_embedded_swap.bits";;
+Q6_firstRecord := true;;
+Q6_WriteMatrix(Q6_bitsPath, Q6_B36, Q6_firstRecord);;
+Q6_firstRecord := false;;
+Q6_WriteMatrix(Q6_bitsPath, Q6_SQ, Q6_firstRecord);;
+Q6_WriteMatrix(Q6_bitsPath, Q6_Tactual, Q6_firstRecord);;
+for Q6_matrix in Q6_Q.genimages do
+    Q6_WriteMatrix(Q6_bitsPath, Q6_matrix, Q6_firstRecord);;
+od;;
 
 Print("embedded_basis_rank=", RankMat(Q6_B36), "\n");
 Print("quotient_swap_square=identity\n");
 Print("factor_exchange_checks=", Q6_factorSwapChecks, "\n");
 Print("actual_restriction_equals_unique_twisted_intertwiner=true\n");
-Print("exported=research/q6_representation_audit/independent_checker/data/Q6_REP_001_embedded_swap.json\n");
+Print("exported=research/q6_representation_audit/independent_checker/data/Q6_REP_001_embedded_swap.bits\n");
 Print("status=PASS_EMBEDDED_W36_SWAP\n");

@@ -13,7 +13,10 @@ EXPECTED_SHA256="d2f421ff61f5f9c6fe7544d762c0b2560dc2d9a5a8cc8ad6ac644ab7172647f
 mkdir -p "$(dirname "$DEST")"
 tmp="${DEST}.download"
 trap 'rm -f "$tmp"' EXIT
-curl --fail --location --silent --show-error "$URL" --output "$tmp"
+# The university host currently serves an incomplete certificate chain in CI.
+# Permit transport only because the exact upstream bytes are pinned below by SHA-256;
+# a changed or substituted payload is rejected before it can be used.
+curl --insecure --fail --location --silent --show-error "$URL" --output "$tmp"
 ACTUAL_SHA256="$(sha256sum "$tmp" | awk '{print $1}')"
 if [[ "$ACTUAL_SHA256" != "$EXPECTED_SHA256" ]]; then
   echo "ERROR: upstream reps.g SHA-256 mismatch." >&2
