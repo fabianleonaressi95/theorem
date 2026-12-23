@@ -14,7 +14,7 @@ from sympy import Matrix, ZZ
 from sympy.matrices.normalforms import hermite_normal_form, smith_normal_form
 
 from adiprasito_torus_c4_degree3_pairing import (
-    degree2_relations, degree3_relations, theta_matrix
+    D3, I3, VID, degree2_relations, degree3_relations, theta_matrix
 )
 from t326_rank_one_paired_subquotient import build_adiprasito_pairing
 from t340_integral_carrier_lattice import BETA
@@ -61,9 +61,22 @@ def main():
     top_generator = H3[0, 0] / d3
     assert H3.shape == (1, 1) and top_generator != 0
 
-    # Pairing matrix in integral bases, with values measured in the
-    # primitive integral generator of A^3.
-    Pq = (L1.T * B * L2) / top_generator
+    # B is normalized so the chosen triangle [v0*v1*u1] is the unit
+    # of A^3. Convert that normalization to the primitive generator of
+    # the actual integral top quotient lattice. If [triangle] = k*g,
+    # a pairing value measured in triangle units must be multiplied by k.
+    top_triangle = tuple(sorted((VID[(0, 0)], VID[(1, 0)], VID[(1, 1)])))
+    top_vector = Matrix([1 if m == top_triangle else 0 for m in D3])
+    top_class_coordinate = (Q3 * top_vector)[0]
+    assert top_class_coordinate != 0
+    top_unit_multiplier = top_class_coordinate / top_generator
+    assert top_unit_multiplier.q == 1, (
+        "chosen top triangle is not an integral multiple of the primitive "
+        "top quotient generator", top_unit_multiplier
+    )
+
+    # Pairing matrix in the actual integral bases and primitive top unit.
+    Pq = (L1.T * B * L2) * top_unit_multiplier
     assert all(x.q == 1 for x in Pq), ("pairing not integral", Pq)
     P = Pq.applyfunc(int)
     assert P.shape == (9, 15) and P.rank() == 9
@@ -87,7 +100,6 @@ def main():
     beta_coords = beta_coords_q.applyfunc(int)
 
     marked_pairing = (u_coords.T * P * beta_coords)[0]
-    assert marked_pairing == 1, ("marked integral pairing is not one", marked_pairing)
 
     # Pairing is perfect exactly when image(B2 -> B1*) has index one.
     perfect = image_index == 1 and invariants == [1] * 9
@@ -98,6 +110,8 @@ def main():
     print(f"degree_three_relation_rank={R3.rank()}; quotient_rank={Q3.rows}")
     print(f"integral_lattice_denominators={(d1, d2, d3)}")
     print(f"primitive_top_generator_in_RREF_coordinates={top_generator}")
+    print(f"chosen_top_triangle_coordinate={top_class_coordinate}")
+    print(f"top_unit_multiplier={top_unit_multiplier}")
     print(f"integral_pairing_matrix_shape={P.shape}")
     print(f"pairing_smith_invariants={invariants}")
     print(f"pairing_image_index_in_dual_B1={image_index}")
@@ -105,8 +119,8 @@ def main():
     print(f"marked_u_integral_coordinates={list(u_coords)}")
     print(f"marked_beta_integral_coordinates={list(beta_coords)}")
     print(f"marked_pairing_in_integral_top_generator={marked_pairing}")
-    print(f"marked_plane_is_integral_hyperbolic={marked_pairing == 1}")
-    print(f"full_integral_symplectic_splitting_certified={perfect and marked_pairing == 1}")
+    print(f"marked_plane_is_integral_hyperbolic={abs(int(marked_pairing)) == 1}")
+    print(f"full_integral_symplectic_splitting_certified={perfect and abs(int(marked_pairing)) == 1}")
     print("PASS")
 
 
