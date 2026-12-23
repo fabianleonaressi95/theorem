@@ -12,21 +12,12 @@ from __future__ import annotations
 
 import itertools
 import json
-import sys
-from pathlib import Path
-
-ROOT = Path(__file__).resolve().parents[2]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
-
-from scripts.audit_vesica_jitterbug_stachel_mt_reconstruction import (
-    oriented_faces, tetrahedron,
-)
 
 
 def audit():
-    vertices = tetrahedron()
-    faces = oriented_faces(vertices)
+    # Four tetrahedron faces, represented by their vertex-label triples.
+    # Orientation is immaterial for midpoint incidence and perfect matchings.
+    faces = list(itertools.combinations(range(4), 3))
     incidences = {}
     for face_index, face in enumerate(faces):
         for branch in (0, 1):
