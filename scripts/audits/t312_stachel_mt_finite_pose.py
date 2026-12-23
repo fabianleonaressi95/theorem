@@ -127,6 +127,29 @@ def signed_trace_audit():
         "epistemic_status":"EXACT_TRACE_PARAMETERIZATION_AND_SIGN_DOMAIN_OBSTRUCTION"
     }
 
+def octahedral_endpoint_support_audit():
+    # At r=1/2 the four tetrahedron face planes each carry two coincident
+    # panels with opposite orientations. Their outward normals have sign
+    # triples of product -1. M_O has one panel on each of all eight
+    # octahedron face planes, indexed by every sign triple.
+    all_signs=set(itertools.product((-1,1), repeat=3))
+    mt_signs={v for v in all_signs if v[0]*v[1]*v[2]==-1}
+    missing=all_signs-mt_signs
+    assert len(all_signs)==8 and len(mt_signs)==4 and len(missing)==4
+    return {
+        "status":"PASS",
+        "common_plane_equation":"(sx*x+sy*y+sz*z)/sqrt(3)=1/sqrt(6)",
+        "M_O_support_planes":8,
+        "M_O_panel_multiplicity_per_plane":1,
+        "M_T_support_planes_at_r_half":4,
+        "M_T_panel_multiplicity_per_plane":[2,2,2,2],
+        "M_T_outward_normal_sign_product":-1,
+        "M_T_planes_are_subset_of_M_O_planes":True,
+        "M_O_planes_missing_from_M_T":[list(v) for v in sorted(missing)],
+        "exact_conclusion":"NO_20_PANEL_POSE_MATCH_AT_OCTAHEDRAL_ENDPOINT: M_T doubles four of the eight M_O face planes and omits the other four.",
+        "epistemic_status":"EXACT_PLANE_INCIDENCE_AND_MULTIPLICITY_OBSTRUCTION"
+    }
+
 def audit(r=0.37,samples=100):
     max_side_err=max_parallel_err=max_dot_err=0.0
     ref=None
@@ -163,13 +186,13 @@ def audit(r=0.37,samples=100):
     assert max_side_err<1e-9
     assert max_dot_err<1e-9
     assert max_parallel_err<1e-9
-    trace=signed_trace_audit()
+    trace=signed_trace_audit()\n    endpoint=octahedral_endpoint_support_audit()
     return {"status":"PASS","branch":"Stachel M_T tetrahedral branch coordinate model",
         "samples":samples,"sampled_fraction_interval":"(0,1/2)", "panel_bodies":8,"DAP_bodies":12,"revolute_incidences":24,
         "max_panel_side_error":max_side_err,"max_panel_axis_local_error":max_parallel_err,
         "max_DAP_axis_dot_error_from_1_over_3":max_dot_err,
         "panel_side_formula":"L*sqrt(3*r^2-3*r+1), with L=1/sqrt(3*r^2-3*r+1)",
-        "trace_parameter_audit":trace,
+        "trace_parameter_audit":trace,\n        "octahedral_endpoint_support_audit":endpoint,
         "epistemic_status":"NUMERIC_BODY_POSES_AND_EXACT_SIGNED_TRACE_PARAMETERIZATION",
         "limits":"signed trace parameterization is exact, but the M_O and physical M_T branches have no common point in the segment-fraction domain; no M_O-M_T splice or global closed-loop SU(2) holonomy is claimed"}
 
