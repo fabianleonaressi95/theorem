@@ -223,8 +223,9 @@ def main():
     expected_dims=(1,7,10,36,57)
     for (name,degree),expected in zip(specs,expected_dims):
         cols=projector_image(actions,CHARS[name],degree)
-        print("projector rank",name,len(cols),"expected",expected)
-        assert len(cols)==expected
+        actual=len(cols[0]) if cols else 0
+        print("projector rank",name,actual,"expected",expected)
+        assert actual==expected
         blocks.append(cols)
 
     # Concatenate the five isotypic bases; this is the explicit basis-change T.
