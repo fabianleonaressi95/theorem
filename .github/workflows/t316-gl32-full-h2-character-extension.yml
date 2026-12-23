@@ -1,0 +1,25 @@
+name: T316 full H2 GL(3,2) character extension
+
+on:
+  pull_request:
+    paths:
+      - "scripts/audits/t316_gl32_full_h2_character_extension.py"
+      - "scripts/audits/t316_q6_sign_isotypic_multiplicity.py"
+      - "tests/test_t316_gl32_full_h2_character_extension.py"
+      - ".github/workflows/t316-gl32-full-h2-character-extension.yml"
+  push:
+    branches:
+      - research/t316-gl32-full-h2-character-extension
+
+jobs:
+  exact-character-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run exact GL3 to S4 character restriction
+        run: python3 scripts/audits/t316_gl32_full_h2_character_extension.py
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -p "test_t316_gl32_full_h2_character_extension.py" -v
