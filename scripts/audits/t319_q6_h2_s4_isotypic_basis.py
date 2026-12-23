@@ -223,6 +223,7 @@ def main():
     expected_dims=(1,7,10,36,57)
     for (name,degree),expected in zip(specs,expected_dims):
         cols=projector_image(actions,CHARS[name],degree)
+        print("projector rank",name,len(cols),"expected",expected)
         assert len(cols)==expected
         blocks.append(cols)
 
