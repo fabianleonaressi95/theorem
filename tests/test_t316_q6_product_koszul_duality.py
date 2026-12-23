@@ -15,9 +15,11 @@ class ProductKoszulDualityTests(unittest.TestCase):
         result = run_audit()
         self.assertEqual(result["koszul_rule"],
                          "left factor term multiplied by (-1)^q; right factor term has sign +1")
+        self.assertEqual(result["orientation_shuffle"],
+                         "(-1)^(q*(2-p)) for primal bidegree (p,q)")
+        self.assertEqual(result["dual_boundary_nonzero_entries"],
+                         [288, 864, 960, 384])
         self.assertEqual(result["boundary_squared_zero_checks"], 3)
-        self.assertEqual(result["dual_boundary_nonzero_entries"], [0, 0, 0, 0][0]
-                         if False else result["dual_boundary_nonzero_entries"])
 
 
 if __name__ == "__main__":
