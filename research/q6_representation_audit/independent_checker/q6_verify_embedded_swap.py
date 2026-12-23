@@ -11,9 +11,9 @@ from pathlib import Path
 
 from q6_swap_w36 import identity, mm, rank_gf2, solve_swap_intertwiner
 
-ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "data" / "Q6_REP_001_embedded_swap.json"
-GENERATORS = ROOT / "data" / "Q6_REP_001_generators.json"
+CHECKER_DIR = Path(__file__).resolve().parent
+DATA = CHECKER_DIR / "data" / "Q6_REP_001_embedded_swap.json"
+GENERATORS = CHECKER_DIR / "data" / "Q6_REP_001_generators.json"
 SWAP = (2, 3, 0, 1)
 
 
