@@ -139,6 +139,33 @@ With rows indexed by the six directed face normals and columns by the eight vert
 \]
 The Python audit checks that this matrix is equivariant under all 24 proper cube rotations. Thus the incidence map between the 8-point vertex permutation module and the 6-point face-normal permutation module has rank 4 over \(\mathbb F_2\), kernel dimension 4 and cokernel dimension 2. These are statements about this incidence map, not a decomposition of the Q6 64-dimensional module.
 
+## 7. Exact comparison with the S4 action in the Q6 GAP bridge
+
+There are two different transitive six-point actions of the same abstract group S4, and they must not be identified.
+
+1. **Cube face normals:** the six directed normals {±e_x, ±e_y, ±e_z}. The stabilizer of one directed normal in the proper rotation group is cyclic C4.
+2. **Q6 augmentation restriction:** the six 2-subsets of {1,2,3,4}, used in the existing binary-octahedral/Klein bridge. The stabilizer of one 2-subset is S2×S2 ≅ V4.
+
+These stabilizers have different group structure, so the two transitive S4-sets are not isomorphic. The corresponding permutation modules over GF(2) are not isomorphic either. An exact witness is a 4-cycle σ=(1234): its permutation on the six directed face normals has cycle type (4,1,1), whereas its permutation on the six 2-subsets has cycle type (4,2). For a permutation module over GF(2), the fixed-space dimension is the number of cycles. Hence
+\[
+\dim_{\mathbb F_2} V_{\mathrm{faces}}^{\sigma}=3,
+\qquad
+\dim_{\mathbb F_2} V_{\mathrm{2-subsets}}^{\sigma}=2.
+\]
+The matrices are explicitly constructed and checked in scripts/audits/t316_s4_permutation_module_comparison.py, which is included in the T316 CI workflow.
+
+The existing [Q6 binary-octahedral bridge, PR #1681](https://github.com/fabianleonaressi95/theorem/pull/1681), identifies the 6D augmentation restriction with the **2-subset action**. Thus it is not the same 6D permutation module as the six directed cube-face normals. The common dimension six is insufficient to identify them.
+
+The other orbit stabilizers are also now stated precisely:
+- the eight **oriented cube vertices** form a transitive S4-set with stabilizer C3, so the orbit is S4/C3;
+- the four **unoriented body-diagonal lines** form the 4-point action with stabilizer S3;
+- the 24 face–vertex incidence flags form the regular S4-set, with trivial stabilizer.
+
+In particular, the eight cube vertices are **not** S4/S3. That 4-point coset action belongs to the four body-diagonal lines. The exact audit checks the 24 proper signed coordinate-permutation matrices, the induced permutation matrices on all four sets, stabilizer orders and element structures, and the fixed-space dimensions for the witness 4-cycle.
+
+This corrects a tempting but false shortcut: T316 and the Q6 GAP bridge share the binary-octahedral group and the abstract quotient S4, but their six-point permutation representations are distinct. A further module bridge would need an explicit intertwiner for the actual actions; none is claimed here.
+
+
 ## 7. What this does and does not establish
 
 **Established:** a concrete, equivariant, finite 64-state construction tied to the six cube-face pennants and eight cube vertices; the central spin sign is a free deck involution.
