@@ -57,9 +57,12 @@ def q6_edges():
     return np.asarray(edges, dtype=int)
 
 
-def z_rotation(theta):
-    c, s = np.cos(theta), np.sin(theta)
-    return np.array([[c, -s, 0.0], [s, c, 0.0], [0.0, 0.0, 1.0]])
+def axis_rotation(axis, theta):
+    axis = np.asarray(axis, dtype=float)
+    axis = axis / np.linalg.norm(axis)
+    x, y, z = axis
+    k = np.array([[0, -z, y], [z, 0, -x], [-y, x, 0]], dtype=float)
+    return np.eye(3) + np.sin(theta) * k + (1 - np.cos(theta)) * (k @ k)
 
 
 class T150ComplementGaugeObstructionTests(unittest.TestCase):
@@ -71,7 +74,8 @@ class T150ComplementGaugeObstructionTests(unittest.TestCase):
     def test_cycle_traces_are_invariant_under_vertex_gauge(self):
         edges = q6_edges()
         identity = np.repeat(np.eye(3)[None, :, :], len(edges), axis=0)
-        gauges = [z_rotation(0.013 * g) for g in range(64)]
+        axes = ([1, 0, 0], [0, 1, 0], [0, 0, 1], [1, 2, 3])
+        gauges = [axis_rotation(axes[g % 4], 0.013 * g) for g in range(64)]
         transformed = np.asarray([
             gauges[g] @ gauges[h].T for g, h, _ in edges
         ])
@@ -84,7 +88,7 @@ class T150ComplementGaugeObstructionTests(unittest.TestCase):
         edges = q6_edges()
         identity = np.repeat(np.eye(3)[None, :, :], len(edges), axis=0)
         changed = identity.copy()
-        changed[0] = z_rotation(0.37)
+        changed[0] = axis_rotation([1, 2, 3], 0.37)
         result = compare_connection_traces(edges, identity, changed, spin=False)
         self.assertGreater(result["direct_trace_max_residual"], 1e-6)
         self.assertTrue(result["SO3_or_SU2_direct_gauge_equivalence_ruled_out"])
