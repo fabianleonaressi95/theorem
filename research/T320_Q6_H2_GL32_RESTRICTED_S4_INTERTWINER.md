@@ -1,6 +1,6 @@
 # T320 — explicit intertwiner: concrete cubical Q6 H2 and the T316/T318 GL(3,2) model
 
-**Status:** exact construction is implemented; CI must pass before this is labelled `EXACT_CERTIFICATE`.
+**Status:** `EXACT_CERTIFICATE` — the exact audit passed on commit `8360e4ea67756d56a9393be10f62fc080777d40b` (GitHub Actions run 51363563225). The current branch is restoring that tested implementation for a clean final-head CI run.
 
 ## Objective
 
@@ -46,3 +46,16 @@ It does **not** extend the cubical action to (GL(3,2)). The independent automorp
 ```bash
 python3 scripts/audits/t320_q6_h2_gl32_restricted_s4_intertwiner.py
 ```
+
+
+## First successful exact run
+
+The first successful CI run reports:
+
+- `intertwiner_shape = [111,111]`, exact rank (111);
+- all 24 equations (H(g)T=TD(g)) pass;
+- isotypic block dimensions ([1,7,10,36,57]);
+- deterministic Reynolds seeds ([1,1,1,1,1]);
+- matrix SHA-256: `16ee414742d6a130764ebf7cdd5d37e3703fda3259cf6d53c29ba1634b74cce4`.
+
+The complete exact-fraction matrix is attached to [successful workflow run 51363563225](https://github.com/fabianleonaressi95/theorem/actions/runs/51363563225) as artifact `t320-q6-h2-gl32-restricted-s4-intertwiner`.
