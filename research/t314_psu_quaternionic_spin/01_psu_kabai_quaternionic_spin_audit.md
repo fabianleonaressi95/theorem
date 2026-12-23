@@ -41,6 +41,8 @@ These equalities are exact consequences of the stated definitions. They do **not
 
 The counting formula is a density/normalization prescription. The packing and physical interpretation require independent evidence.
 
+The article additionally states that the result supports a 64-tetrahedron grid representation of space and shows an illustration associated with that grid. The algebra above establishes the two counts eta=R=64; it does not construct 64 tetrahedra, specify their incidence relations, or prove that this particular tetrahedral grid follows from the PSU count. T314 therefore records the 64-tetrahedron-grid statement as a separate source claim whose geometric certificate is OPEN.
+
 The article also associates this radius with the Schwarzschild radius of a Planck mass. Under the conventional Planck mass definition, r_s = 2 G m_P/c^2 = 2 l_P. This algebraic relation is standard; it does not validate the additional PSU interpretation.
 
 ## 3. Exact relation to Q6: cardinality only
