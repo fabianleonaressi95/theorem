@@ -8,8 +8,10 @@ on:
       - 'scripts/audits/t312_t306_fano_jitterbug_s4_identification.py'
       - 'scripts/audits/t312_binary_octahedral_spin_lift.py'
       - 'scripts/audits/t312_continuous_panel_spin_monodromy.py'
+      - 'scripts/audits/t312_stachel_mo_t307_incidence_bridge.py'
       - 'research/t312_jessen_kabai/01_eight_circle_incidence_classification.md'
       - 'research/t312_jessen_kabai/02_continuous_panel_spin_monodromy.md'
+      - 'research/t312_jessen_kabai/03_stachel_mo_t307_incidence_bridge.md'
       - '.github/workflows/t312-jessen-kabai.yml'
   pull_request:
     paths:
@@ -19,14 +21,14 @@ on:
       - 'scripts/audits/t312_t306_fano_jitterbug_s4_identification.py'
       - 'scripts/audits/t312_binary_octahedral_spin_lift.py'
       - 'scripts/audits/t312_continuous_panel_spin_monodromy.py'
+      - 'scripts/audits/t312_stachel_mo_t307_incidence_bridge.py'
       - 'research/t312_jessen_kabai/01_eight_circle_incidence_classification.md'
       - 'research/t312_jessen_kabai/02_continuous_panel_spin_monodromy.md'
+      - 'research/t312_jessen_kabai/03_stachel_mo_t307_incidence_bridge.md'
       - '.github/workflows/t312-jessen-kabai.yml'
   workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
   t312:
     runs-on: ubuntu-latest
@@ -48,5 +50,6 @@ jobs:
         run: python3 scripts/audits/t312_binary_octahedral_spin_lift.py
       - name: Verify continuous 2pi panel loop and SU(2) monodromy
         run: python3 scripts/audits/t312_continuous_panel_spin_monodromy.py
-
-# Run all six exact/algebraic and numerical audits for the T306–T312 bridge.
+      - name: Verify Stachel M_O / T307 eight-panel incidence bridge
+        run: python3 scripts/audits/t312_stachel_mo_t307_incidence_bridge.py
+# Run all seven T306–T312 exact/algebraic and numerical audits.
