@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Independent GF(2) replay of the embedded W36 factor-swap certificate.
 
-The JSON input is exported by scripts/audits/q6_representation_swap_embedded.g
+The line-oriented bit input is exported by scripts/audits/q6_representation_swap_embedded.g
 after the pinned Peter Webb reps.g audit has reconstructed the quotient.
 """
 from __future__ import annotations
