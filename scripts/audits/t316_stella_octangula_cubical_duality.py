@@ -83,7 +83,7 @@ def audit():
     octa_vertices = face_centres
     octa_edges = {
         frozenset((f, g)) for f, g in combinations(sorted(octa_vertices), 2)
-        if sum(x != 0 and y != 0 for x, y in zip(f, g)) == 2
+        if sum((x != 0) or (y != 0) for x, y in zip(f, g)) == 2
     }
     assert len(octa_edges) == 12
 
@@ -117,8 +117,15 @@ def audit():
     tetra_volume = Fraction(abs(det3(*vectors)), 6)
     assert tetra_volume == Fraction(8, 3)
 
-    # The central octahedron is conv{±e1,±e2,±e3}, volume 4/3.
-    octa_volume = Fraction(4, 3)
+    # Triangulate the octahedron into eight tetrahedra from the origin.
+    # Each face determinant has absolute value 1, hence volume 1/6.
+    octa_volume = Fraction(0, 1)
+    for face in octa_faces:
+        a, b, c = tuple(face)
+        face_det = abs(det3(a, b, c))
+        assert face_det == 1
+        octa_volume += Fraction(face_det, 6)
+    assert octa_volume == Fraction(4, 3)
     cube_volume = Fraction(8, 1)
     assert tetra_volume / cube_volume == Fraction(1, 3)
     assert octa_volume / cube_volume == Fraction(1, 6)
