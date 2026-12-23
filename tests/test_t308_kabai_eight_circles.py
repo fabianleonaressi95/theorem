@@ -28,6 +28,12 @@ class T308KabaiEightCirclesTests(unittest.TestCase):
             self.result["unit_sphere_normalized_circle_radius_squared"], "8/9"
         )
 
+    def test_kabai_circle_intersection_graph_is_k2222(self):
+        self.assertEqual(self.result['circle_intersection_graph'], 'K_{2,2,2,2}')
+        self.assertEqual(self.result['intersecting_circle_pairs'], 24)
+        self.assertEqual(self.result['disjoint_circle_pairs'], 4)
+        self.assertEqual(self.result['intersection_points_per_intersecting_pair'], 2)
+
     def test_three_circle_incidence_at_each_tetra_vertex(self):
         circles = circle_family()
         for j, vertex in enumerate(VERTICES):
