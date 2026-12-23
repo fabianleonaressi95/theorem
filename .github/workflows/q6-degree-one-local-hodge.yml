@@ -1,0 +1,23 @@
+name: Q6 degree-one local Hodge operator
+
+on:
+  pull_request:
+    paths:
+      - "src/q6_degree_one_local_hodge.py"
+      - "src/q6_degree_one_cubical_weitzenboeck.py"
+      - "src/q6_sheaf_vision.py"
+      - "tests/test_q6_degree_one_local_hodge.py"
+      - ".github/workflows/q6-degree-one-local-hodge.yml"
+  workflow_dispatch:
+
+jobs:
+  local-degree-one:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --upgrade pip numpy pytest
+      - run: python -m py_compile src/q6_degree_one_local_hodge.py src/q6_degree_one_cubical_weitzenboeck.py
+      - run: python -m pytest -q tests/test_q6_degree_one_local_hodge.py
