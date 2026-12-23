@@ -1,0 +1,47 @@
+{
+  "status": "ORIGINAL_ARCHIVE_Q6_PLAQUETTE_CURVATURE_MEASURED",
+  "workflow_run_id": 51362442420,
+  "source": "data/psu_fibre_connection_matrices.npz",
+  "flat_tolerance": 1e-10,
+  "face_count": 240,
+  "SO3_rotation_angle_radians": {
+    "flat_count": 24,
+    "min": 1.6730591099963093e-16,
+    "median": 0.4737621441612968,
+    "mean": 0.6692474379429243,
+    "max": 3.0209126547104455,
+    "rms": 1.0062929279515103
+  },
+  "SU2_lift_angle_radians": {
+    "flat_count": 24,
+    "min": 0.0,
+    "median": 0.23688107208064818,
+    "mean": 0.36987954241038196,
+    "max": 2.275912795573293,
+    "rms": 0.6032543411557643
+  },
+  "SU2_projective_rotation_angle_radians": {
+    "flat_count": 24,
+    "min": 0.0,
+    "median": 0.23688107208064818,
+    "mean": 0.33462371897146215,
+    "max": 1.5104563273552227,
+    "rms": 0.5031464639757551
+  },
+  "central_SU2_minus_identity_count": 0,
+  "antitwin_face_holonomy": {
+    "SO3_matrix_max_frobenius_residual": 0.0,
+    "SU2_matrix_direct_max_frobenius_residual": 0.0,
+    "SO3_angle_max_difference": 0.0,
+    "SU2_lift_angle_max_difference": 0.0
+  },
+  "SO3_SU2_double_cover_angle_relation_max_residual": 8.881784197001252e-16,
+  "checks": {
+    "all_240_faces": true,
+    "antitwin_SO3_equivariant": true,
+    "antitwin_SU2_direct_equivariant": true,
+    "double_cover_angle_relation": true
+  },
+  "checks_pass": true,
+  "epistemic_status": "NUMERIC archive measurements; combinatorial face enumeration exact"
+}
