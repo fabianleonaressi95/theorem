@@ -40,7 +40,7 @@ and each plane carries two coincident triangular panels with opposite material n
 n_s\cdot x=1/\sqrt6.
 \]
 
-At the M_O octahedral endpoint t=1/2, the eight triangular panels are indexed by all sign triples s in {±1}^3 and occupy the eight planes with the same equation n_s·x=1/√6. There is one M_O panel on each plane.
+At the M_O octahedral endpoint t→0+ (equivalently t→1−), the eight triangular panels are indexed by all sign triples s in {±1}^3 and occupy the eight planes with the same equation n_s·x=1/√6. There is one M_O panel on each plane. The midpoint t=1/2 of M_O is instead the cuboctahedral configuration, and is not the endpoint used in this comparison.
 
 Therefore the M_T endpoint support is exactly four of the eight M_O face planes, with multiplicity two on each selected plane; the other four M_O planes are absent. This is an exact plane-incidence/multiplicity obstruction to identifying the two endpoints as the same 8-panel pose, even before comparing DAP origins or the full 24 joint incidences.
 
