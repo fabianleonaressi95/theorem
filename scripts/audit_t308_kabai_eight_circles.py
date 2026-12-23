@@ -191,6 +191,7 @@ def audit():
                 "three_circle_incidence_at_each_tetra_vertex_and_antipode",
                 "all_24_S4_matrices_orthogonal_with_determinant_sign",
                 "rho_equals_sign_times_Q_is_in_SO3_and_preserves_circle_family",
+                "all_576_S4_representation_product_checks",
             ],
             "CONDITIONAL": [
                 "identification_of_this_exact_model_with_Kabai_2023_illustration",
