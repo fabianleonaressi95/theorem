@@ -115,7 +115,15 @@ def rank_mod(matrix):
 def build_exact_tangent():
     if len(TANGENT_COEFFS) != 120:
         raise AssertionError("the seventh-mode vector must have 120 entries")
-    return [fadd(fscale(ONE,a),fscale(SQRT2,b)) for a,b in TANGENT_COEFFS]
+    # The last two DAP translation blocks are fixed by the point-velocity
+    # equations (rows 110:113 and 115:118), not by the angular constraints.
+    # Their exact residuals for the seed vector are (-1,2,-1)*sqrt(2).
+    corrected = list(TANGENT_COEFFS)
+    for dap_id in (10, 11):
+        for component, delta in enumerate((-1, 2, -1)):
+            a, b = corrected[6*dap_id + component]
+            corrected[6*dap_id + component] = (a, b + delta)
+    return [fadd(fscale(ONE,a),fscale(SQRT2,b)) for a,b in corrected]
 
 
 def verify_exact_jacobian_annihilation(v):
