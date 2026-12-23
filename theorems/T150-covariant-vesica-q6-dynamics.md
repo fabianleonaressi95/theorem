@@ -211,4 +211,26 @@ H_U(\gamma)=U_{g_0g_1}U_{g_1g_2}\cdots U_{g_{m-1}g_0},
 \]
 so the gauge factors telescope. This loop convention is stated separately from the face-report convention in T148.
 
-**Status:** the obstruction criterion and the 129-cycle construction are mathematical; the archived-data result is pending the newly added GitHub Actions run. No conclusion about existence or nonexistence of nontrivial \(K_g\) is asserted until its JSON report is inspected.
+**NUMERIC — original archived data, tolerance \(10^{-10}\).** The T148/T150 workflow run [#51](https://github.com/fabianleonaressi95/theorem/actions/runs/51372115074) completed successfully and published the report \`T150_complement_gauge_obstruction.json\`. All 129 fundamental cycles were checked. The report found:
+
+| Group / comparison | Maximum trace residual | Mismatching cycles |
+|---|---:|---:|
+| SO(3), direct trace | 3.507515114733733 | 112 / 129 |
+| SU(2), direct trace | 1.8557517578067706 | 112 / 129 |
+| SU(2), absolute trace (mod centre) | 1.7926214537406626 | 112 / 129 |
+
+Already the first reported witness, the closed walk
+\[
+\gamma=(0,8,10,2,0),
+\]
+is decisive at the numerical tolerance:
+\[
+\operatorname{tr}H_U^{SO(3)}(\gamma)=1.498296865326294,
+\qquad
+\operatorname{tr}H_{c^*U}^{SO(3)}(\gamma)=1.7931379472049613,
+\]
+with residual \(0.2948410818786673\). In SU(2), the corresponding traces are \(1.5806001598526729\) and \(1.671268364807089\), with residual \(0.09066820495441608\). Their absolute values also differ, so passing to SU(2) modulo its centre does not remove the obstruction.
+
+**Conclusion for the archived numerical connection:** there is no vertex-dependent family \(K_g\in SO(3)\) satisfying the complement-equivariance equation to tolerance \(10^{-10}\). There is likewise no such family in SU(2), even allowing the central sign. This is stronger than the identity-fibre failure in Section 10: it excludes every possible fibre gauge in the tested groups, by a gauge-invariant loop obstruction.
+
+**Epistemic boundary:** the archive consists of floating-point matrices. The trace gaps are large compared with the stated tolerance, but this remains a NUMERIC obstruction for the archived data, not a symbolic theorem about an unknown exact reconstruction of those matrices. The 129-cycle trace test is a necessary-condition audit: a mismatch proves failure; matching all traces would not alone prove simultaneous gauge equivalence.
