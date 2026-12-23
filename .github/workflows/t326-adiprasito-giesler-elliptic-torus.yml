@@ -10,6 +10,8 @@ on:
       - "research/T326_ADIPRASITO_GIESLER_ELLIPTIC_TORUS_BRIDGE.md"
       - "scripts/audits/t326_elliptic_torus_bridge.py"
       - "tests/test_t326_elliptic_torus_bridge.py"
+      - "scripts/audits/t326_rank_one_paired_subquotient.py"
+      - "tests/test_t326_rank_one_paired_subquotient.py"
       - "scripts/audits/adiprasito_torus_c4_*.py"
       - ".github/workflows/t326-adiprasito-giesler-elliptic-torus.yml"
   workflow_dispatch:
