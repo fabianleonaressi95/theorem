@@ -15,6 +15,7 @@ needs an action on 8 points with orbit structure {1,7}.
 """
 import json
 from itertools import product
+from pathlib import Path
 
 
 def audit():
@@ -69,11 +70,9 @@ def audit():
 
 if __name__ == "__main__":
     result = audit()
-    out = "/home/fabianleo/theorem/audits/q6_deviation_partition.json"
-    import os
-    os.makedirs(os.path.dirname(out), exist_ok=True)
-    with open(out, "w") as f:
-        json.dump(result, f, indent=2)
+    out = Path(__file__).resolve().parents[1] / "audits" / "q6_deviation_partition.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(result, indent=2) + "\\n", encoding="utf-8")
     print(json.dumps({k: result[k] for k in
                       ("partition_sizes", "sum", "identity",
                        "swap_symmetric", "status")}, indent=2))
