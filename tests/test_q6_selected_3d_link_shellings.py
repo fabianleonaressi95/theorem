@@ -1,6 +1,5 @@
 from scripts.audits.q6_selected_3d_link_shellings import (
     audit_selected_3d_link_shellings,
-    is_disk_patch,
     build_link_families,
     is_disk_patch,
     find_shelling,
@@ -36,6 +35,8 @@ def test_all_selected_3d_link_thresholds_are_accounted_for():
         "PARTIAL_SHELLING_CERTIFICATE",
     }
     assert "not classified as non-balls" in report["scope"]
+
+
 def test_all_ambient_2_face_link_families_reconstruct():
     links = build_link_families()
     assert len(links) == 54832

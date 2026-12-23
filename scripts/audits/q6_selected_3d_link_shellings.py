@@ -11,7 +11,6 @@ This is a sufficient certificate only: failure of this fixed order is not
 evidence that a selected complex is not a ball.
 """
 from collections import defaultdict
-from functools import lru_cache
 from itertools import combinations
 from pathlib import Path
 import sys
@@ -219,7 +218,6 @@ def find_shelling(tetrahedra, max_states=20):
     }
 
 
-@lru_cache(maxsize=1)
 def build_link_families():
     links = defaultdict(list)
     for ambient_facet in S6_FACETS:
@@ -234,8 +232,10 @@ def build_link_families():
     return links
 
 
-def audit_selected_3d_link_shellings():
+def audit_selected_3d_link_shellings(include_state_keys=False):
     links = build_link_families()
+    certified_state_keys = []
+    all_threshold_state_keys = []
     summary = {
         "ambient_2_faces": len(links),
         "threshold_states": 0,
@@ -268,7 +268,6 @@ def audit_selected_3d_link_shellings():
         if not threshold_ends:
             continue
 
-        previous_triangles = set()
         previous_triangle_incidence = defaultdict(int)
         previous_edges = set()
         previous_vertices = set()
@@ -278,7 +277,7 @@ def audit_selected_3d_link_shellings():
                 shared_triangles = [
                     tuple(sorted(face))
                     for face in combinations(tetra, 3)
-                    if tuple(sorted(face)) in previous_triangles
+                    if previous_triangle_incidence[tuple(sorted(face))] > 0
                 ]
                 # In a shelling, the intersection lies in the boundary of
                 # the preceding 3-ball: each shared triangle has one earlier
@@ -318,29 +317,35 @@ def audit_selected_3d_link_shellings():
                     break
 
             for tri in combinations(tetra, 3):
-                previous_triangles.add(tuple(sorted(tri)))
                 previous_triangle_incidence[tuple(sorted(tri))] += 1
             for e in combinations(tetra, 2):
                 previous_edges.add(tuple(sorted(e)))
             previous_vertices.update(tetra)
 
         for cut, end in threshold_ends:
+            all_threshold_state_keys.append((tau, cut))
             summary["threshold_states"] += 1
             if end == len(all_tetra):
                 # This threshold selects the complete ambient link, which is S^3
                 # by the ambient combinatorial S^6 certificate, not a 3-ball.
                 summary["full_ambient_sphere_states"] += 1
+                if include_state_keys:
+                    certified_state_keys.append((tau, cut) )
             else:
                 summary["proper_selected_states"] += 1
                 if failed_at is None or end < failed_at:
                     summary["fixed_order_shelling_certified_3_balls"] += 1
                     summary["shelling_certified_3_balls"] += 1
+                    if include_state_keys:
+                        certified_state_keys.append((tau, cut))
                 else:
                     alternative = find_shelling(all_tetra[:end], max_states=20)
                     summary["backtracking_states_explored"] += alternative["explored_states"]
                     if alternative["order"] is not None:
                         summary["backtracking_recovered_3_balls"] += 1
                         summary["shelling_certified_3_balls"] += 1
+                        if include_state_keys:
+                            certified_state_keys.append((tau, cut))
                     else:
                         summary["unresolved_threshold_states"] += 1
                         if alternative["budget_exhausted"]:
@@ -357,10 +362,14 @@ def audit_selected_3d_link_shellings():
         if summary["unresolved_threshold_states"] == 0
         else "PARTIAL_SHELLING_CERTIFICATE"
     )
+    if include_state_keys:
+        summary["certified_state_keys"] = [
+            [list(tau), cut] for tau, cut in certified_state_keys
+        ]
+        summary["threshold_state_keys"] = [
+            [list(tau), cut] for tau, cut in all_threshold_state_keys
+        ]
     summary["scope"] = (
-        "A successful fixed-order shelling proves each proper selected "
-        "3-complex is a PL 3-ball. Unresolved states are not classified as "
-        "non-balls; they require a different shelling order or another proof. "
         "A successful fixed-order or backtracking shelling proves each "
         "certified proper selected 3-complex is a PL 3-ball. Unresolved "
         "states are not classified as non-balls; they require a different "
