@@ -2096,3 +2096,139 @@ The global relation space is contained in ker(C2), checked by the exact identity
 Reproduction: scripts/audits/adiprasipto_torus_c4_vertex_star_kernel_degree2.py (SymPy exact arithmetic over Q). The audit is added to the same PR workflow as the degree-one calculation.
 
 **Status:** degree-one simultaneous star kernel — EXACT_CERTIFICATE; degree-two simultaneous star kernel on this specific 4x3 torus — EXACT_CERTIFICATE; higher degrees, source-relative augmentation square, barred Hall–Laman transport, iterated Lemma 9.3, railway injections (5′)–(6′), §8 induction, and Theorem 9.2 — OPEN. These two degree computations do not establish a general formula for ker^circ.
+
+
+## 33. Naturality criterion for the interior-socle quotient
+
+This section isolates the exact formal implication behind the phrase “the cone map descends through the interior socle”. It closes the abstract implication, while keeping the source-specific star squares as explicit hypotheses.
+
+Fix a degree \(r\). For each rational manifold \(M\), let
+\[
+R_M^r:\mathcal A^r(M)\longrightarrow
+\bigoplus_{v\in M^{(0)}}\mathcal A^r(\operatorname{st}_vM)
+\]
+be the simultaneous vertex-star restriction map, and put
+\[
+S_M^r:=\ker R_M^r.
+\]
+Write \(S_M^*=\bigoplus_r S_M^r\) for the graded interior-socle subspace in the source's convention.
+
+Let \(M,N\) be two such complexes. Suppose that in every degree there are isomorphisms
+\[
+f^r:\mathcal A^r(M)\xrightarrow{\sim}\mathcal A^r(N),
+\qquad
+g^r:\bigoplus_{v\in M^{(0)}}\mathcal A^r(\operatorname{st}_vM)
+\xrightarrow{\sim}
+\bigoplus_{w\in N^{(0)}}\mathcal A^r(\operatorname{st}_wN)
+\]
+such that the square commutes:
+\[
+R_N^r f^r=g^r R_M^r. \tag{33.1}
+\]
+
+**Lemma 33.1 (kernel naturality).** Under (33.1),
+\[
+f^r(S_M^r)=S_N^r.
+\]
+Consequently \(f^*=\bigoplus_r f^r\) induces a graded isomorphism
+\[
+\overline f:\mathcal A^*(M)/S_M^*
+\xrightarrow{\sim}
+\mathcal A^*(N)/S_N^*.
+\]
+
+**Proof.** If \(a\in S_M^r\), then \(R_M^r(a)=0\), so
+\(R_N^r(f^r(a))=g^r(R_M^r(a))=0\). Hence
+\(f^r(S_M^r)\subseteq S_N^r\). Conversely, for \(b\in S_N^r\), choose
+\(a=(f^r)^{-1}(b)\). Equation (33.1) gives
+\(g^r(R_M^r(a))=R_N^r(b)=0\). Since \(g^r\) is injective,
+\(R_M^r(a)=0\), so \(a\in S_M^r\) and \(b\in f^r(S_M^r)\).
+The equality of kernels makes the quotient map well-defined; applying the
+same argument to \((f^r)^{-1}\) gives its inverse. \(\square\)
+
+### 33.1. What must be checked for the north-cone map
+
+For the Lemma 7.5/Lemma 9.3 application, the map \(f\) is not an arbitrary
+vector-space isomorphism: it is the source-defined cone-I coordinate map
+(or its relative counterpart). To invoke Lemma 33.1 one must provide, for
+**every** vertex \(v\) in the source, the corresponding target vertex or
+star summand, the source-defined star map \(g_v\), and the commuting
+restriction identity
+\[
+\operatorname{res}_{w}\circ f
+=
+g_v\circ\operatorname{res}_{v}. \tag{33.2}
+\]
+The family must include the suspension vertices and the relative
+star/half-open-star terms occurring in the chosen pair. A bijection of
+external faces, equality of local dimensions, or a starwise coordinate
+calculation for only the north-cone external family does not establish
+(33.2) for the full simultaneous-star map.
+
+Thus Lemma 33.1 proves the **formal descent theorem**. It does not assert
+that the source-defined cone maps satisfy (33.2) in the two different
+pairs \(E_+\) and \(E_-\). Those are still separate source-level checks.
+
+### 33.2. The Hall–Laman kernel requires a second square
+
+After the socle quotient has been constructed, write the source-defined
+restriction defining the unbarred Hall–Laman module as
+\[
+q_M:\mathcal B^*(M)\longrightarrow\mathcal B^*(\Delta\subset M),
+\qquad
+\mathcal K^*(M,\Delta)=\ker q_M.
+\]
+Suppose the cone construction supplies isomorphisms
+\(\bar f:\mathcal B^*(M)\to\mathcal B^*(N)\) and
+\(h:\mathcal B^*(\Delta\subset M)\to
+\mathcal B^*(\Delta'\subset N)\). Then
+\[
+q_N\bar f=hq_M \tag{33.3}
+\]
+implies
+\[
+\bar f\bigl(\mathcal K^*(M,\Delta)\bigr)
+=\mathcal K^*(N,\Delta').
+\]
+This follows by the same two-inclusion argument as Lemma 33.1. Importantly,
+(33.3) is a **second** square: it is not supplied merely by the
+simultaneous-star square (33.1). The source's exact target quotient
+\(\mathcal B^*(\Delta\subset M)\) from (26.2) must be used unchanged.
+
+For the barred/Weil-dual module, the corresponding stress restriction-image
+square must be established independently, or obtained as the adjoint of
+(33.3) after verifying that the pairings are perfect on precisely the
+source-defined quotient spaces. The ambient adjointness identity (25.3)
+alone is insufficient.
+
+### 33.3. Exact certificate format
+
+In finite bases over the source coefficient field, record the matrices
+\(R_M,R_N,f,g\) and verify
+\[
+D_{\mathrm{soc}}:=R_Nf-gR_M=0.
+\]
+Then record \(q_M,q_N,\bar f,h\) and verify
+\[
+D_{\mathrm{HL}}:=q_N\bar f-hq_M=0.
+\]
+Both defects must have exact rank zero. Numerical residuals and dimension
+equality do not qualify. The barred stress-image transport requires its own
+matrix identity with the source-defined stress maps.
+
+**Status after Lemma 33.1**
+- **PROVED FORMALLY:** a commuting isomorphism square on all simultaneous
+  vertex-star restrictions carries the interior-socle kernel onto the
+  interior-socle kernel and descends to the quotient.
+- **PROVED FORMALLY:** once the quotient-level Hall–Laman restriction
+  square (33.3) is established, the unbarred \(\mathcal K\)-kernels are
+  carried isomorphically.
+- **OPEN:** the source-defined full star square (33.2) for the actual
+  suspension pairs; the quotient-level Hall–Laman square (33.3); the
+  independent barred stress-image square; iteration through \(\Delta_i\),
+  radial railway injections (5′)–(6′), and the §8 induction.
+- **OPEN:** Theorem 9.2 as an independently checked proof and its Track B
+  Q6 application.
+
+This is a formal criterion, not a claim that the missing source-specific
+squares have been computed or verified.
