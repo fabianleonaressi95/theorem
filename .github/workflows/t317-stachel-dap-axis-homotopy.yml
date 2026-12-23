@@ -1,0 +1,26 @@
+name: T317 Stachel DAP-axis homotopy audit
+on:
+  push:
+    paths:
+      - 'scripts/audits/t317_stachel_dap_axis_homotopy.py'
+      - 'research/t317_stachel_dap_axis_homotopy/01_stachel_dap_axis_homotopy.md'
+      - '.github/workflows/t317-stachel-dap-axis-homotopy.yml'
+  pull_request:
+    paths:
+      - 'scripts/audits/t317_stachel_dap_axis_homotopy.py'
+      - 'research/t317_stachel_dap_axis_homotopy/01_stachel_dap_axis_homotopy.md'
+      - '.github/workflows/t317-stachel-dap-axis-homotopy.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  t317:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify exact Stachel DAP-axis homotopy endpoint and invariants
+        run: python3 scripts/audits/t317_stachel_dap_axis_homotopy.py
