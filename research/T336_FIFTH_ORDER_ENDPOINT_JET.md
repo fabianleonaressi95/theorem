@@ -1,6 +1,6 @@
 # T336 — Fifth-order endpoint jet witness test
 
-**Epistemic status: PENDING_CI.** This is a deliberately bounded witness test, not a classification of the complete fourth-order locus.
+**Epistemic status: EXACT_FIFTH_ORDER_OBSTRUCTION_AT_CANONICAL_SAMPLE.** CI verifies the exact computation; this is not a classification of the complete fourth-order locus.
 
 ## Question
 
@@ -14,10 +14,8 @@ Does at least one selected point on the proper T335 fourth-order compatibility l
 4. Solve the fourth-order linear system for a snap, fixing its free kernel coordinates to zero.
 5. Differentiate all 24 hinge incidences once more using exact Taylor-coefficient recurrences for \(u'=\omega\times u\), then project the fifth-order forcing to \(\ker(J^T)\).
 
-## Interpretation
+## Result
 
-- **PASS / zero projection:** an exact fifth-order jet witness exists for the selected T335 point.
-- **OBSTRUCTION_AT_CANONICAL_SAMPLE:** this selected point fails; the full T335 locus remains unclassified.
-- **FAIL:** an invariant or exact algebraic check failed.
+The selected canonical point satisfies the fourth-order equations, and an exact snap solves the fourth-order linear system. Its exact fifth-order left-kernel projection is `(-6, 12, -3, 0, 96, 9, 0, 0, -192)`. This is nonzero. Thus this one canonical point does **not** extend to a fifth-order jet. It does not exclude other points in the 14-dimensional T335 fourth-order locus. The audit reports PASS when the exact calculation and all invariants are verified, while separately labelling the mathematical outcome as `NONZERO_OBSTRUCTION_AT_CANONICAL_SAMPLE`.
 
 Even a fifth-order witness is only a finite jet. It does not prove a convergent formal series, nonlinear integrability, or a finite path \(M_T\to M_O\).
