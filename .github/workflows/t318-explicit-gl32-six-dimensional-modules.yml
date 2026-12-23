@@ -1,0 +1,26 @@
+name: T318 explicit rational six-dimensional GL(3,2) modules
+on:
+  push:
+    paths:
+      - 'scripts/audits/t318_explicit_gl32_six_dimensional_modules.py'
+      - 'research/T318_EXPLICIT_GL32_SIX_DIMENSIONAL_MODULES.md'
+      - '.github/workflows/t318-explicit-gl32-six-dimensional-modules.yml'
+  pull_request:
+    paths:
+      - 'scripts/audits/t318_explicit_gl32_six_dimensional_modules.py'
+      - 'research/T318_EXPLICIT_GL32_SIX_DIMENSIONAL_MODULES.md'
+      - '.github/workflows/t318-explicit-gl32-six-dimensional-modules.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-modules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify both exact rational 6D modules
+        run: python3 scripts/audits/t318_explicit_gl32_six_dimensional_modules.py
