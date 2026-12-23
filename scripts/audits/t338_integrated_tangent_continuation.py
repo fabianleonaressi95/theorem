@@ -123,7 +123,11 @@ def tangent_direction(poses, body_ids, records, rec_a, rec_b):
     tol = max(J.shape) * np.finfo(float).eps * float(singular[0]) * 100.0
     rank = int(np.sum(singular > tol))
     if rank != 113:
-        raise AssertionError(f"expected numerical rank 113, got {rank}")
+        spectrum = ", ".join(f"{float(x):.6e}" for x in singular[-12:])
+        raise AssertionError(
+            f"expected numerical rank 113, got {rank}; "
+            f"tol={tol:.6e}; smallest 12 singular values=[{spectrum}]"
+        )
     null_basis = vh[rank:, :]
     grad = scalar_gradient(poses, body_ids, rec_a, rec_b)
     projected = null_basis.T @ (null_basis @ grad)
