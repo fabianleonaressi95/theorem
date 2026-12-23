@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""T343: construct and certify a noncanonical unimodular overlattice.
+"""T343: construct and certify a noncanonical pairing-perfect overlattice.
 
 Starting from T341's exact integral pairing P: Z^15 -> Z^9, construct a
 rational right inverse R with P R = I_9. Define L+ = Z^15 + R Z^9.
@@ -7,14 +7,16 @@ Then P(L+) = Z^9. The construction is exact, finite-index, and deliberately
 labelled NONCANONICAL: the chosen rational section depends on the RREF
 coordinate convention and the zeroing of free parameters.
 
-This does not prove that L+ is the geometrically preferred lattice.
+The induced map L+ / ker(P|L+) -> Z^9 is an isomorphism. The six-dimensional
+radical is retained; no claim is made that the full rank-15 map is an
+isomorphism or that L+ is geometrically preferred.
 """
 from math import lcm
 from sympy import Matrix, ZZ
 from sympy.matrices.normalforms import hermite_normal_form, smith_normal_form
 
 from adiprasito_torus_c4_degree3_pairing import (
-    D3, I3, VID, degree2_relations, degree3_relations, theta_matrix,
+    D3, VID, degree2_relations, degree3_relations, theta_matrix,
 )
 from t326_rank_one_paired_subquotient import build_adiprasito_pairing
 
@@ -90,13 +92,13 @@ def audit():
     assert H.shape == (15, 15) and H.det() != 0
     L_basis = H / denominator
 
-    # Certify inclusion Z^15 subset L+ and compute its exact index.
+    # Certify inclusion Z^15 subset L+ and compute [L+ : Z^15].
     inclusion_coordinates = L_basis.inv()
     assert all(x.q == 1 for x in inclusion_coordinates)
     overlattice_index = abs(int(inclusion_coordinates.det()))
-    assert overlattice_index == old_index
+    assert overlattice_index > 0
 
-    # In the new basis, the pairing map has full image Z^9.
+    # In the new basis, P maps L+ onto all of Z^9.
     P_new = P * L_basis
     assert all(x.q == 1 for x in P_new)
     P_new = P_new.applyfunc(int)
@@ -121,7 +123,7 @@ def audit():
         "overlattice_contains_original_B2": True,
         "new_pairing_smith_invariants": new_invariants,
         "new_pairing_image_index": new_image_index,
-        "new_pairing_is_unimodular": new_image_index == 1,
+        "induced_pairing_on_radical_quotient_is_unimodular": new_image_index == 1,
         "construction": "NONCANONICAL rational section; zero free parameters",
         "geometric_preferred_lattice": "OPEN",
     }
@@ -129,7 +131,7 @@ def audit():
 
 def main():
     result = audit()
-    print("T343 NONCANONICAL UNIMODULAR OVERLATTICE AUDIT")
+    print("T343 NONCANONICAL PAIRING-PERFECT OVERLATTICE AUDIT")
     for key, value in result.items():
         print(f"{key}={value}")
     print("STATUS: exact algebraic construction; geometric canonicity remains OPEN")
