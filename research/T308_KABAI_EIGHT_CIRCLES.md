@@ -94,7 +94,8 @@ The implementation uses only the Python standard library and exact Fraction arit
 | Kabai published *Eight circles of the sphere* (2023) | SOURCE-VERIFIED |
 | Tarnai–Fowler–Kabai (2003) study tetrahedral quartets of spherical circles | SOURCE-VERIFIED |
 | Tetrahedron Gram matrix and four antipodal vertices | EXACT_CERTIFICATE |
-| Eight exact plane/sphere sections and r^2=8/3 | EXACT_CERTIFICATE |\n| Similarity factor 2 Sqrt[2] from the supplied Kabai face construction to T308 scale | EXACT_CERTIFICATE |
+| Eight exact plane/sphere sections and r^2=8/3 | EXACT_CERTIFICATE |
+| Similarity factor 2 Sqrt[2] from the supplied Kabai face construction to T308 scale | EXACT_CERTIFICATE |
 | Three-circle incidence at each tetra vertex and antipode in the candidate model | EXACT_CERTIFICATE |
 | All 24 S4 actions and 576 representation products | EXACT_CERTIFICATE |
 | Exact similarity of the supplied Wolfram face construction with the T308 equations | EXACT_CERTIFICATE from supplied extract |\n| Independent identity of the complete Cloud notebook's final eight-object assembly | CONDITIONAL / OPEN pending full source |
