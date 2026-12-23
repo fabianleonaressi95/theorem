@@ -354,3 +354,56 @@ Reproduce with:
     python3 scripts/audits/t316_s4_face_extension_class.py
 
 The script uses only the Python standard library and the already audited T316 finite-module helpers. It checks all 576 ordered pairs in the cocycle identity and computes the full and four block cohomology spaces exactly over \(\mathbb F_2\).
+
+
+## 13. Cross-Hom bridge between cube faces and Q6 pairs
+
+The two six-point permutation modules are not isomorphic, but their complete
+cross-Hom spaces are nonzero. With the common S4 action used above, exact
+GF(2) row reduction gives
+\[
+\dim\operatorname{Hom}_{S_4}(M_{\rm face},M_{\rm 2-subsets})=2,
+\qquad
+\dim\operatorname{Hom}_{S_4}(M_{\rm 2-subsets},M_{\rm face})=2.
+\]
+Each two-dimensional Hom space has exactly three nonzero maps. Their ranks
+are 1, 2, and 3. Thus there is a unique maximal-rank map in each direction,
+and neither direction contains an invertible 6-by-6 intertwiner.
+
+Let \(U_{\rm face}\) be the unique three-dimensional submodule of the
+cube-face module. It is \(T=\mathbf1\oplus S\), and its quotient is also
+\(T\). Let \(U_{\rm pair,T}\) be the unique three-dimensional submodule
+of the Q6 pair module whose restriction and quotient both have invariant
+subspace dimension profile \((0,1,2,3)\), hence are also isomorphic to
+\(T\). The rank-three intertwiners satisfy the exact kernel/image
+identities
+\[
+\begin{aligned}
+\ker(M_{\rm face}\to M_{\rm 2-subsets})&=U_{\rm face},&
+\operatorname{im}(M_{\rm face}\to M_{\rm 2-subsets})&=U_{\rm pair,T},\\
+\ker(M_{\rm 2-subsets}\to M_{\rm face})&=U_{\rm pair,T},&
+\operatorname{im}(M_{\rm 2-subsets}\to M_{\rm face})&=U_{\rm face}.
+\end{aligned}
+\]
+Consequently they induce equivariant isomorphisms
+\[
+M_{\rm face}/U_{\rm face}\cong U_{\rm pair,T},
+\qquad
+M_{\rm 2-subsets}/U_{\rm pair,T}\cong U_{\rm face}.
+\]
+This is a genuine filtration-level bridge: the quotient layer of either
+module is identified with the distinguished submodule of the other. It is
+not an isomorphism of the six-dimensional modules, and it does not identify
+the two extension classes. The two maximal-rank maps compose to zero on the
+six-dimensional modules, since each map kills the submodule that is the
+image of the other.
+
+The exact audit is:
+
+    python3 scripts/audits/t316_s4_cross_hom_bridge.py
+
+It computes both complete Hom spaces, tests every nonzero linear combination
+of each Hom basis, and verifies all ranks, kernels, images, and both zero
+compositions over GF(2). The construction remains a finite S4-module result;
+it does not assert an identification with Q6 graph adjacency or a physical
+PSU mechanism.
