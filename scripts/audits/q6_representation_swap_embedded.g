@@ -81,57 +81,38 @@ Q6_factorSwapChecks := [
 Q6_Assert(ForAll(Q6_factorSwapChecks, Q6_ok -> Q6_ok),
           "The quotient swap does not exchange the two GL(3,2) factors");
 
+# Export a line-oriented bit format. Every physical record is at most 60
+# characters, so GAP's pretty-printer cannot insert continuation escapes.
 Q6_ToBitRows := function(Q6_matrix)
     return List(Q6_matrix, Q6_row ->
         Concatenation(List(Q6_row, Q6_entry -> String(IntFFE(Q6_entry)))));
 end;;
 
-# Export matrices as JSON arrays of binary strings. This avoids GAP's
-# ambiguous display formatting for nested lists and is decoded independently
-# by Python's _decode_bit_rows routine.
-Q6_JSONBitMatrix := function(Q6_matrix)
-    local Q6_rows, Q6_out, Q6_i;
+Q6_WriteMatrix := function(Q6_path, Q6_matrix, Q6_first)
+    local Q6_rows, Q6_i;
     Q6_rows := Q6_ToBitRows(Q6_matrix);
-    Q6_out := "[";
     for Q6_i in [1..Length(Q6_rows)] do
-        if Q6_i > 1 then
-            Q6_out := Concatenation(Q6_out, ",\n");
+        if Q6_first and Q6_i = 1 then
+            PrintTo(Q6_path, Q6_rows[Q6_i], "\n");
+        else
+            AppendTo(Q6_path, Q6_rows[Q6_i], "\n");
         fi;
-        Q6_out := Concatenation(Q6_out, "\"", Q6_rows[Q6_i], "\"");
     od;
-    return Concatenation(Q6_out, "]");
-end;;
-Q6_JSONBitMatrixList := function(Q6_matrices)
-    local Q6_parts, Q6_out, Q6_i;
-    Q6_parts := List(Q6_matrices, Q6_JSONBitMatrix);
-    Q6_out := "[";
-    for Q6_i in [1..Length(Q6_parts)] do
-        if Q6_i > 1 then
-            Q6_out := Concatenation(Q6_out, ",");
-        fi;
-        Q6_out := Concatenation(Q6_out, Q6_parts[Q6_i]);
-    od;
-    return Concatenation(Q6_out, "]");
 end;;
 
-Q6_jsonPath := "research/q6_representation_audit/independent_checker/data/Q6_REP_001_embedded_swap.json";;
-# PrintTo takes a filename (not an OutputTextFile stream). Passing a stream
-# object here caused GAP to serialize the JSON payload as a GAP object, which
-# made the first matrix invalid JSON. Write the assembled JSON string directly.
-PrintTo(
-    Q6_jsonPath,
-    Concatenation(
-        "{\n\"B36\":", Q6_JSONBitMatrix(Q6_B36),
-        ",\n\"S_Q\":", Q6_JSONBitMatrix(Q6_SQ),
-        ",\n\"T_actual\":", Q6_JSONBitMatrix(Q6_Tactual),
-        ",\n\"rho_Q\":", Q6_JSONBitMatrixList(Q6_Q.genimages),
-        "\n}\n"
-    )
-);;
+Q6_bitsPath := "research/q6_representation_audit/independent_checker/data/Q6_REP_001_embedded_swap.bits";;
+Q6_firstRecord := true;;
+Q6_WriteMatrix(Q6_bitsPath, Q6_B36, Q6_firstRecord);;
+Q6_firstRecord := false;;
+Q6_WriteMatrix(Q6_bitsPath, Q6_SQ, Q6_firstRecord);;
+Q6_WriteMatrix(Q6_bitsPath, Q6_Tactual, Q6_firstRecord);;
+for Q6_matrix in Q6_Q.genimages do
+    Q6_WriteMatrix(Q6_bitsPath, Q6_matrix, Q6_firstRecord);;
+od;;
 
 Print("embedded_basis_rank=", RankMat(Q6_B36), "\n");
 Print("quotient_swap_square=identity\n");
 Print("factor_exchange_checks=", Q6_factorSwapChecks, "\n");
 Print("actual_restriction_equals_unique_twisted_intertwiner=true\n");
-Print("exported=research/q6_representation_audit/independent_checker/data/Q6_REP_001_embedded_swap.json\n");
+Print("exported=research/q6_representation_audit/independent_checker/data/Q6_REP_001_embedded_swap.bits\n");
 Print("status=PASS_EMBEDDED_W36_SWAP\n");
