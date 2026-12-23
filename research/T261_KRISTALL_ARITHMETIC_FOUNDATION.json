@@ -1,0 +1,167 @@
+{
+  "certificate": "t261_kristall_arithmetic_foundation",
+  "checks": {
+    "block_sizes_1_7_7_49": [
+      1,
+      7,
+      7,
+      49
+    ],
+    "candidateZ_is_binary_encoding_warning": true,
+    "chi4_trivial_on_units": true,
+    "chi_is_multiplicative_mod5": true,
+    "chi_values": {
+      "0": "0j",
+      "1": "(1+0j)",
+      "2": "1j",
+      "3": "(-0-1j)",
+      "4": "(-1+0j)"
+    },
+    "edge_counts_match": true,
+    "gaussian_norm_1_plus_i_is_2": true,
+    "nontautological_33_value_map": "REGISTERED_NOT_REPRODUCED_HERE",
+    "norm_1_minus_omega_is_3": true,
+    "norm_2_minus_omega_is_7": true,
+    "omega_relation": true,
+    "pentagon_numeric_fields_present": true,
+    "pentagon_phi_square_equals_phi_plus_1": true,
+    "pentagon_sqrt5_equals_2phi_minus_1": true,
+    "registered_inputs_present": true,
+    "seven_factorization_in_eisenstein": true,
+    "sqrt5_present_in_davenport_heilbronn_angle": true,
+    "total_edges": 192,
+    "total_states": 64,
+    "valid_strings_L4": 8,
+    "values_bijective_0_7": true,
+    "zeckendorf_candidateZ_reduces_to_binary": true
+  },
+  "eisenstein_sector": {
+    "checks": {
+      "gaussian_norm_1_plus_i_is_2": true,
+      "norm_1_minus_omega_is_3": true,
+      "norm_2_minus_omega_is_7": true,
+      "omega_relation": true,
+      "seven_factorization_in_eisenstein": true
+    },
+    "consumed": [
+      "audits/vesica_eisenstein_c6_kappa7_bridge.py",
+      "docs/VESICA_EISENSTEIN_C6_KAPPA7_BRIDGE_2026-12-01.md"
+    ],
+    "field": "Q(sqrt(-3)) / Z[omega]",
+    "status": "EXACT_CERTIFICATE"
+  },
+  "epistemic_labels": {
+    "CONDITIONAL": [
+      "kappa7_davenport_bridges",
+      "zeckendorf_nontautological_map",
+      "leibniz_hodge_compatibility"
+    ],
+    "EXACT_CERTIFICATE": [
+      "eisenstein_sector",
+      "pentagonal_finite_identities",
+      "q6_partition",
+      "zeckendorf_candidateZ"
+    ],
+    "NUMERIC": [
+      "davenport_heilbronn_tan_theta_numeric",
+      "phi_evaluation"
+    ],
+    "OPEN": [
+      "Epstein_zeta_family",
+      "Hecke_characters",
+      "Davenport_Heilbronn_functional_equation",
+      "common_operator_Kristall_Q6",
+      "600_cell_equivariance"
+    ],
+    "PROVED": []
+  },
+  "pentagonal_sector": {
+    "checks": {
+      "chi4_trivial_on_units": true,
+      "chi_is_multiplicative_mod5": true,
+      "chi_values": {
+        "0": "0j",
+        "1": "(1+0j)",
+        "2": "1j",
+        "3": "(-0-1j)",
+        "4": "(-1+0j)"
+      },
+      "davenport_heilbronn_tan_theta_numeric": 0.28407904384041227,
+      "functional_equation_and_zeros": "OPEN_NOT_REPRODUCED_HERE",
+      "phi_square_equals_phi_plus_1": true,
+      "sqrt5_equals_2phi_minus_1": true,
+      "sqrt5_present_in_davenport_heilbronn_angle": true
+    },
+    "consumed": [
+      "audits/davenport_heilbronn_kappa_fields.py",
+      "audits/davenport_heilbronn_de_aquino_bridge.py",
+      "scripts/audit_davenport_heilbronn_mod7_characters.py"
+    ],
+    "field": "Q(zeta_5), Q(sqrt5)",
+    "open": "Davenport-Heilbronn functional equation, zero distribution and Hecke characters are not reproduced here",
+    "status": "EXACT_CERTIFICATE_FINITE__OPEN_ANALYTIC"
+  },
+  "q6_partition_and_zeckendorf": {
+    "checks": {
+      "block_sizes_1_7_7_49": [
+        1,
+        7,
+        7,
+        49
+      ],
+      "candidateZ_is_binary_encoding_warning": true,
+      "edge_counts_match": true,
+      "nontautological_33_value_map": "REGISTERED_NOT_REPRODUCED_HERE",
+      "total_edges": 192,
+      "total_states": 64,
+      "valid_strings_L4": 8,
+      "values_bijective_0_7": true,
+      "zeckendorf_candidateZ_reduces_to_binary": true
+    },
+    "consumed": [
+      "audits/Q6_ZECKENDORF_MAP.json",
+      "audits/ZECKENDORF_NONTAUTOLOGICAL.json",
+      "audits/Q6_LEIBNIZ_SECTORS.json"
+    ],
+    "status": "EXACT_CERTIFICATE",
+    "warning": "Candidate Z Zeckendorf trigram map reduces to binary encoding 8a+b; the nontautological 33-value map remains a separate registered asset"
+  },
+  "registered_inputs": [
+    "research/T257_VM_FOUNDATION.md",
+    "research/T257_GEOMETRIC_TRANSFORMATION_ATLAS.md",
+    "theorems/T077-bernoulli-gradient-barycentre-gauge-fluid-bridge.md",
+    "theorems/T078-phase-theta-zeta-barycentric-spectral-bridge.md",
+    "theorems/S009-weber-dedekind-eta-supergolden-class-invariant.md",
+    "theorems/S010-dirichlet-eta-lambert-series-quadratic-zeta.md",
+    "audits/vesica_eisenstein_c6_kappa7_bridge.py",
+    "tests/test_vesica_eisenstein_c6_kappa7_bridge.py",
+    "docs/VESICA_EISENSTEIN_C6_KAPPA7_BRIDGE_2026-12-01.md",
+    "audits/davenport_heilbronn_kappa_fields.py",
+    "audits/davenport_heilbronn_de_aquino_bridge.py",
+    "scripts/audit_q6_49_davenport_heilbronn_sqrt7.py",
+    "scripts/audit_davenport_heilbronn_mod7_characters.py",
+    "audits/Q6_ZECKENDORF_MAP.json",
+    "scripts/audit_q6_zeckendorf_map.py",
+    "scripts/audit_zeckendorf_nontautological.py",
+    "audits/ZECKENDORF_NONTAUTOLOGICAL.json",
+    "scripts/audit_q6_leibniz_sectors.py",
+    "audits/Q6_LEIBNIZ_SECTORS.json",
+    "research/ZECKENDORF_ZERNIKE_LEIBNIZ_HODGE_BRIDGE_2026-12-15.md"
+  ],
+  "scope": "first T261 module: recovered arithmetic/geometric registry and exact finite certificates only",
+  "verification": {
+    "result": "PASS"
+  },
+  "zeta_hodge_kirchhoff_dependencies": {
+    "assets": [
+      "theorems/T077-bernoulli-gradient-barycentre-gauge-fluid-bridge.md",
+      "theorems/T078-phase-theta-zeta-barycentric-spectral-bridge.md",
+      "theorems/S009-weber-dedekind-eta-supergolden-class-invariant.md",
+      "theorems/S010-dirichlet-eta-lambert-series-quadratic-zeta.md",
+      "audits/Q6_LEIBNIZ_SECTORS.json",
+      "research/ZECKENDORF_ZERNIKE_LEIBNIZ_HODGE_BRIDGE_2026-12-15.md"
+    ],
+    "note": "T077/T078/S009/S010 and Leibniz/Zernike/Hodge assets are registered for recovery; their analytic proofs are not duplicated in this module",
+    "status": "CONSUMED_REGISTERED"
+  }
+}
