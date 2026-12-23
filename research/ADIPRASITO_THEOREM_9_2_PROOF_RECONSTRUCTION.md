@@ -907,74 +907,59 @@ The first two checks are module-theoretic and combinatorial; the third is the pa
 **Source locations:** Adiprasito v4, cone lemmas 3.2–3.3, PDF lines 510–529; stress-kernel and partitioned-space definitions, lines 1036–1064; Lemma 7.6, lines 2112–2147; manifold suspension version, Lemma 9.3, lines 3140–3181.
 
 
-## 19. Suspension star audit: the external-face index set has two layers
 
-This section corrects the overly simple face-bijection formulation suggested in §18.2. It is a combinatorial calculation for the pair used in Lemma 7.6; it does not yet identify the induced maps on the stress algebras.
+## 19. Correction: the external-face index set is only the north-cone layer
+
+**Correction to the immediately preceding version of §19:** the claimed two-layer decomposition was wrong. The error was overlooking that every base face \(\sigma\in\Sigma\) already belongs to the south cone \(s*\Sigma\), and hence belongs to \(Y\). This section replaces the previous §19 in full.
 
 Let
 \[
 X=\operatorname{susp}\Sigma=n*\Sigma\ \cup\ s*\Sigma,
 \qquad
-Y=\operatorname{susp}\Delta\ \cup\ s*\Sigma,
+Y=\operatorname{susp}\Delta\ \cup\ s*\Sigma
+=(n*\Delta)\cup(s*\Sigma),
 \]
-where \(\Delta\subseteq\Sigma\), and use the closed-star convention
-\(\operatorname{st}_\tau X=\{\eta:\eta\cup\tau\in X\}\).
-Every face of \(X\) is a base face \(\sigma\), a north face \(n*\sigma\), or a south face \(s*\sigma\). The south faces all lie in \(Y\). The base and north faces lie in \(Y\) exactly when \(\sigma\in\Delta\). Consequently the external-face indexing set is the disjoint union
+with \(\Delta\subseteq\Sigma\). A face of \(X\) is either a base face \(\sigma\), a north face \(n*\sigma\), or a south face \(s*\sigma\). Both base faces and south faces lie in \(s*\Sigma\subseteq Y\). A north face \(n*\sigma\) lies in \(Y\) precisely when \(\sigma\in\Delta\). Therefore
 \[
 X\setminus Y
 =
-\{\sigma:\sigma\in\Sigma\setminus\Delta\}
-\ \sqcup\
 \{n*\sigma:\sigma\in\Sigma\setminus\Delta\}.
 \tag{19.1}
 \]
-Here the empty face is in every subcomplex, so it contributes no external index.
+There is exactly one external-face layer, indexed by the north-cone faces. In particular, no base face \(\sigma\) contributes an additional generator.
 
-For every nonempty face \(\sigma\in\Sigma\), the closed-star identities are
+For each such external face, the closed star is
 \[
-\operatorname{st}_{\sigma}X
-=\operatorname{susp}(\operatorname{st}_{\sigma}\Sigma),
-\qquad
 \operatorname{st}_{n*\sigma}X
 =n*(\operatorname{st}_{\sigma}\Sigma).
 \tag{19.2}
 \]
-The first star contains both suspension cones; the second contains only the north cone. In particular these are not the same star, and the map \(\sigma\mapsto n*\sigma\) accounts for only the second half of (19.1).
-
-It follows directly from the definition of the partitioned Weil-dual space that its generating span splits as
+Indeed, a coface of \(n*\sigma\) cannot contain the south pole, and its remaining vertices are exactly those \(\eta\) for which \(\eta\cup\sigma\in\Sigma\). Thus the partitioned Weil-dual space has the generating description
 \[
-\begin{split}
 \mathcal B^*(X)|_Y
-={}&
+=
 \left\langle
-\mathcal A^*(\operatorname{st}_{\sigma}X):
-\sigma\in\Sigma\setminus\Delta
-\right\rangle
-\\
-&+
-\left\langle
-\mathcal A^*(\operatorname{st}_{n*\sigma}X):
+\mathcal A^*(n*\operatorname{st}_{\sigma}\Sigma):
 \sigma\in\Sigma\setminus\Delta
 \right\rangle.
-\end{split}
 \tag{19.3}
 \]
-This is an equality of generated spans, not a direct-sum assertion: intersections between the two spans have not been computed.
+This is a generated span; no direct-sum claim is made.
 
-### 19.1. Consequence for the cone naturality obligation
+### 19.1. Exact consequence for the cone naturality check
 
-A proof of the partitioned-space part of Lemma 7.6 must transport both families in (19.3), or prove an equivalent equality of their combined spans. Checking only
+The candidate correspondence \(\sigma\mapsto n*\sigma\) is in fact a bijection from the base faces of \(\Sigma\setminus\Delta\) to the external faces \(X\setminus Y\). Thus the star-family obligation is a **single-family** transport problem, not a two-family problem.
+
+What remains nontrivial is to prove that the relevant cone-I / relative cone-II maps identify the actual stress subspaces
 \[
+\mathcal A^*(\operatorname{st}_{\sigma}\Sigma)
+\quad\text{and}\quad
 \mathcal A^*(\operatorname{st}_{n*\sigma}X)
 \]
-against the base star is insufficient, because it omits the first family in (19.3). Conversely, the star identity for the base face cannot be replaced by the north-cone identity: its star has both suspension cones.
+in the appropriate degrees and quotients, and that this identification is compatible with the restriction-kernel target and the interior-socle quotient. The combinatorial face correspondence alone does not establish that algebraic naturality.
 
-The two families are compatible with the two different geometric operations appearing in the source diagram only after their actual stress-space maps are written down:
-- the absolute cone-I identification must be checked on the north-star family;
-- the relative cone-II map must be checked on the base-star family, including the south-cone relative quotient.
+The relative nature of the left arrow still matters: the cone-II map is defined using the relative north-star \(\operatorname{st}^{\circ}_nX\), and its restriction to each star must respect the south-cone subcomplex in the pair. The right cone-I arrow is an absolute star/link identification. These are distinct checks even though the external-face indexing is a single layer.
 
-These are now explicit tests, not established conclusions. For each \(\sigma\notin\Delta\), the remaining work is to construct the corresponding star-level maps, prove they respect the relevant relative restrictions and interior-socle quotients, and then prove equality of the combined spans in (19.3). The trace/Weil-pairing normalization remains a separate obligation.
+**Status:** (19.1)–(19.3) — PROVED combinatorially from the definitions of suspension and the pair \((X,Y)\). Bijection of external face indices under \(\sigma\mapsto n*\sigma\) — PROVED. Transport of the corresponding stress/star subspaces, the restriction square, interior-socle compatibility at every iteration, and the trace normalization — OPEN.
 
-**Status:** (19.1)–(19.3) — PROVED combinatorially from the suspension and pair definitions. Transport of either star family as a stress subspace — OPEN. Equality of the combined transported spans and compatibility with the Weil pairing — OPEN.
-
-**Source context:** Adiprasito v4, Lemma 7.6 and its cone diagram, PDF lines 2112–2147; partitioned Weil-dual definition, PDF lines 1036–1064. The two-layer decomposition above is an explicit face-by-face expansion of those definitions.
+**Source context:** Adiprasito v4, partitioned Weil-dual definition at PDF lines 1036–1064 and Lemma 7.6 at lines 2112–2147. The correction is a direct face-membership calculation for \(Y=(n*\Delta)\cup(s*\Sigma)\).
