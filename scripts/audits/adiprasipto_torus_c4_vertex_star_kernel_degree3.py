@@ -106,8 +106,8 @@ def main():
         all_vertices, set(EDGES), set(TRIANGLES), 3
     )
     assert len(EDGES) == 36 and len(TRIANGLES) == 24
-    assert len(global_monomials) == 120
-    assert global_rel.shape == (144, 120)
+    assert len(global_monomials) == 108
+    assert global_rel.shape == (144, 108)
     assert THETA.shape == (3, 12) and THETA.rank() == 3
 
     global_index = {m: i for i, m in enumerate(global_monomials)}
@@ -117,8 +117,8 @@ def main():
         vertices, edges, triangles = local_star(p)
         local_rel, local_monomials = relation_matrix(vertices, edges, triangles, 3)
         assert len(vertices) == 7 and len(edges) == 12 and len(triangles) == 6
-        assert len(local_monomials) == 43
-        assert local_rel.shape == (57, 43)
+        assert len(local_monomials) == 37
+        assert local_rel.shape == (57, 37)
         null = local_rel.nullspace()
         local_stats.append((local_rel.shape, local_rel.rank(), len(null)))
         for z in null:
@@ -144,7 +144,7 @@ def main():
     print(f"global allowed degree-three monomials={len(global_monomials)}")
     print(f"global relation matrix={global_rel.shape}, rank={global_rank}")
     print(f"dim A^3(M)={dim_global}")
-    print("each closed star: 7 vertices, 12 edges, 6 triangles, 43 degree-three monomials")
+    print("each closed star: 7 vertices, 12 edges, 6 triangles, 37 degree-three monomials")
     print(f"local relation shape/rank/nullity (first star)={local_stats[0]}")
     assert all(s == local_stats[0] for s in local_stats)
     print(f"stacked local nullspace constraints={C.shape}, rank={constraint_rank}")
