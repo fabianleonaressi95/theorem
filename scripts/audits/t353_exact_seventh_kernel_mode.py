@@ -233,6 +233,10 @@ def audit():
         "matrix_shape":[120,120],
         "exact_J_times_tangent_zero":zero_residuals == 120,
         "exact_zero_residual_rows":zero_residuals,
+        "nonzero_residual_rows":[
+            {"row":i,"coefficients":[str(c) for c in value]}
+            for i,value in enumerate(residuals) if not fzero(value)
+        ],
         "tangent_nonzero":any(not fzero(x) for x in v),
         "global_SE3_gauge_rank_mod_1009":gauge_rank,
         "gauge_plus_tangent_rank_mod_1009":augmented_rank,
