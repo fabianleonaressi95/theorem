@@ -1,0 +1,24 @@
+name: T336 rigid-body invariant scope audit
+on:
+  push:
+    paths:
+      - "scripts/audits/t336_rigid_body_invariant_scope.py"
+      - "scripts/audits/t323_nonlinear_se20_constraint_map.py"
+      - ".github/workflows/t336-rigid-body-invariant-scope.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/t336_rigid_body_invariant_scope.py"
+      - "scripts/audits/t323_nonlinear_se20_constraint_map.py"
+      - ".github/workflows/t336-rigid-body-invariant-scope.yml"
+jobs:
+  rigid-body-scope:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install numerical dependency
+        run: python -m pip install numpy==2.2.6
+      - name: Run T336 incidence scope audit
+        run: python scripts/audits/t336_rigid_body_invariant_scope.py
