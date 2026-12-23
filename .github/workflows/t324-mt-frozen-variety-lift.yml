@@ -1,0 +1,31 @@
+name: T324 M_T lift into frozen linkage variety
+on:
+  push:
+    branches:
+      - research/t324-mt-lift-into-frozen-variety
+  pull_request:
+    branches:
+      - main
+jobs:
+  mt-frozen-variety-lift:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install numerical dependency
+        run: python -m pip install numpy==2.2.6
+      - name: Audit M_T lift into frozen M_O constraint variety
+        run: python scripts/audits/t324_mt_frozen_variety_lift.py
+
+# Re-run after the T324 syntax correction.
+
+# Re-run after adding the M_T Jacobian rank check.
+
+# Re-run after adding the M_T Jacobian rank regression.
+
+# Re-run after adding the M_T branch-tangent kernel check.
+
+# Trigger after adding the M_T tangent-kernel regression.
