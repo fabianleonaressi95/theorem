@@ -34,7 +34,7 @@ def audit():
     solution = next(iter(solution_set))
     free = sorted(set().union(*(x.free_symbols for x in solution)) - set(params), key=str)
     # Verify the complete parametrization, not merely one sample point.
-    if len(free) != 7 or any(e.subs(dict(zip(params, solution))).expand() != 0 for e in exprs):
+    if len(free) != 7 or any(e.xreplace(dict(zip(params, solution))).expand() != 0 for e in exprs):
         raise AssertionError("affine parameterization failed")
     result = {
         "status": "PASS",
@@ -52,7 +52,7 @@ def audit():
             "all_equations_linear": all(__import__("sympy").Poly(e, *params, domain=QQ).total_degree() <= 1 for e in equations),
             "system_consistent": aug_rank == rank,
             "seven_free_parameters": len(free) == 7,
-            "parametrization_satisfies_basis": all(e.subs(dict(zip(params, solution))).expand() == 0 for e in exprs),
+            "parametrization_satisfies_basis": all(e.xreplace(dict(zip(params, solution))).expand() == 0 for e in exprs),
             "all_24_hinges_used": len(records) == 24,
         },
         "interpretation": "The third-order-compatible accelerations form an exact affine 7-plane inside the 9-dimensional second-order acceleration family. This characterizes the third-order locus; it does not establish fourth-order compatibility or a finite motion."
