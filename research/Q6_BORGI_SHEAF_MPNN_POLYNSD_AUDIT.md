@@ -37,11 +37,11 @@ Let each vertex stalk and edge stalk be R^r with the standard Euclidean inner pr
 
 Define the two endpoint restriction maps by
 
-  F_{u<=e} = -T_{u->v},       F_{v<=e} = I_r.
+  F_{u<=e} = T_{u->v},        F_{v<=e} = I_r.
 
 The edge coboundary block is therefore
 
-  (delta_F x)_e = F_{u<=e} x_u + F_{v<=e} x_v
+  (delta_F x)_e = F_{v<=e} x_v - F_{u<=e} x_u
                 = x_v - T_{u->v} x_u.
 
 This is exactly the convention for D0 in src/q6_degree_one_cubical_weitzenboeck.py. Consequently, with the direct-sum Euclidean inner products,
@@ -50,12 +50,12 @@ This is exactly the convention for D0 in src/q6_degree_one_cubical_weitzenboeck.
 
 This is an exact algebraic identity, not a floating-point observation. It identifies the Q6 degree-zero connection Laplacian with the graph-level cellular-sheaf Laplacian used by the Sheaf-MPNN formulation. The local message at u is
 
-  F_{u<=e}^T (F_{u<=e} x_u + F_{v<=e} x_v)
+  F_{u<=e}^T (F_{u<=e} x_u - F_{v<=e} x_v)
     = T_{u->v}^T (T_{u->v} x_u - x_v),
 
 and the message at v is
 
-  F_{v<=e}^T (F_{u<=e} x_u + F_{v<=e} x_v)
+  F_{v<=e}^T (F_{v<=e} x_v - F_{u<=e} x_u)
     = x_v - T_{u->v} x_u.
 
 The sum over edges is precisely the block action of D0^T D0. For orthogonal T, T^T=T^{-1}; for general invertible T the same formula remains the Euclidean adjoint formula, but gauge changes must also transport the stalk inner products if one wants invariant spectra.
@@ -111,7 +111,7 @@ The spectral interval and non-expansive bound are conditional on the actual norm
 
 ## 7. Epistemic status
 
-- **EXACT_ALGEBRAIC:** with F_{u<=e}=-T_{u->v}, F_{v<=e}=I, the graph sheaf coboundary is exactly the existing Q6 covariant D0, and its degree-zero Laplacian is D0^*D0.
+- **EXACT_ALGEBRAIC:** with F_{u<=e}=T_{u->v}, F_{v<=e}=I, the graph sheaf coboundary is exactly the existing Q6 covariant D0, and its degree-zero Laplacian is D0^*D0.
 - **EXACT_COMBINATORIAL:** Q6 has 64 vertices, 192 edges, 240 square faces and 160 cubes.
 - **NUMERIC (existing audits):** matrix residuals, spectra and generic curved-connection tests in the merged Q6 audits.
 - **OPEN:** implementation-level local/global regression; PolyNSD recurrence on Q6; a certified spectral bound for the selected normalization; a higher-order sheaf extension that includes square stalks and curved holonomy; equivariance classification for the curved connection family.
