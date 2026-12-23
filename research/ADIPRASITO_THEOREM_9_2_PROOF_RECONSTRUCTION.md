@@ -1673,7 +1673,7 @@ The source-exact partitioned object is not a span of the cohomological star alge
 \boxed{
 \mathcal B_*(X)|_{\bar E_+}
 =
-\operatorname{im}\rho_M^{F_M},
+\operatorname{im}\rho_X^{F_X},
 \qquad
 \rho_X^{F_X}:\mathcal B^*(X)
 \longrightarrow
