@@ -1,0 +1,11 @@
+{
+  "title": "Exact Symbolic Certificate for Flat-Weighted Cochain Identity",
+  "epistemic_status": "EXACT_CERTIFICATE",
+  "identity": "(D1 kron I_3) diag(s_e^{-1} I_3) * diag(s_e I_3) (D0 kron I_3) == 0",
+  "symbolic_ring": "Q(s_0, ..., s_191)",
+  "is_zero_exact": true,
+  "matrix_shape": [
+    240,
+    64
+  ]
+}
