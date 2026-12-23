@@ -14,5 +14,9 @@ jobs:
           python-version: "3.11"
       - name: Run exact incidence audit
         run: python scripts/audits/t316_cube_octa_boundary_operator_duality.py
+      - name: Run signed boundary audit
+        run: python scripts/audits/t316_cube_octa_signed_boundary_duality.py
       - name: Run unit tests
-        run: python -m unittest tests.test_t316_cube_octa_boundary_operator_duality -v
+        run: |
+          python -m unittest tests.test_t316_cube_octa_boundary_operator_duality -v
+          python -m unittest tests.test_t316_cube_octa_signed_boundary_duality -v
