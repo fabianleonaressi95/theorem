@@ -27,3 +27,25 @@ On a representative trace side, the two complementary edge fractions give a1=rL 
 - **OPEN:** CAD tolerances, actuation, loads, collision clearance, and physical realization.
 
 This identifies the tetrahedral coordinate construction with Stachel's M_T signed trace equations, but it does **not** identify M_T with M_O at a physical configuration. The previous algebraic common point is a point of the signed algebraic continuation only; the physical segment-fraction domain 0<=r<=1/2 excludes it. The two constrained motions must therefore be treated as separate branches unless a different physical continuation or a different identification of the trace signs is established.
+
+
+## Exact comparison of the octahedral endpoint with M_O
+
+At r=1/2, q(r)=1/4 and the tetrahedron edge scale is L=2. The four tetrahedron face planes carrying the M_T panels have outward normals
+\[
+n_s=(s_x,s_y,s_z)/\sqrt3,\qquad s_xs_ys_z=-1,
+\]
+and each plane carries two coincident triangular panels with opposite material normals. Their common plane equation is
+\[
+n_s\cdot x=1/\sqrt6.
+\]
+
+At the M_O octahedral endpoint t=1/2, the eight triangular panels are indexed by all sign triples s in {±1}^3 and occupy the eight planes with the same equation n_s·x=1/√6. There is one M_O panel on each plane.
+
+Therefore the M_T endpoint support is exactly four of the eight M_O face planes, with multiplicity two on each selected plane; the other four M_O planes are absent. This is an exact plane-incidence/multiplicity obstruction to identifying the two endpoints as the same 8-panel pose, even before comparing DAP origins or the full 24 joint incidences.
+
+The octahedral *polyhedron* is common as an underlying geometric object, but the panel covering is not: M_O distributes eight panels over eight face planes, whereas M_T double-covers four face planes. Thus equality of the endpoint polyhedral name does not imply equality of the articulated 20-body configuration.
+
+- **EXACT_PLANE_INCIDENCE:** 8 M_O support planes with multiplicity 1 versus 4 M_T support planes with multiplicity 2.
+- **EXACT_OBSTRUCTION:** no bijection of the eight panel bodies can identify these endpoint plane supports while preserving coincidence and incidence.
+- **OPEN:** whether another continuation, involving a different singular assembly or additional reconfiguration, connects the two mechanisms while respecting all DAP and revolute constraints.
