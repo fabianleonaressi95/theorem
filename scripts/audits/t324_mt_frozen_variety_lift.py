@@ -197,8 +197,8 @@ def audit_one_r(r, body_ids, target_records, mapping, mt_nodes, mt_edges):
         for dap_id, src_point, src_axis in entries:
             target = target_by_panel_dap[(target_panel_id, dap_id)]
             src_points.append(src_point)
-            dst_points.append(target["panel_local_point"])
-            axis_errors.append((src_axis, target["panel_local_axis"]))
+            dst_points.append(target["panel_point"])
+            axis_errors.append((src_axis, target["panel_axis"]))
         A, b, err = kabsch(src_points, dst_points)
         alignment_errors.append(err)
         for src_axis, dst_axis in axis_errors:
@@ -217,7 +217,7 @@ def audit_one_r(r, body_ids, target_records, mapping, mt_nodes, mt_edges):
         entries = mt_dap_data[jidx]
         target_axes = []
         for panel_id, _ in entries:
-            target_axes.append(target_by_panel_dap[(panel_id, dap_id)]["dap_local_axis"])
+            target_axes.append(target_by_panel_dap[(panel_id, dap_id)]["dap_axis"])
         src_axes = [axis for _, axis in entries]
         src_frame = frame_from_axes(src_axes[0], src_axes[1])
         dst_frame = frame_from_axes(target_axes[0], target_axes[1])
