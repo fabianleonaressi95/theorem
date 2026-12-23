@@ -164,11 +164,31 @@ def audit():
     # not be recursively replaced by other coordinates' expressions.
     acceleration_locus = acceleration.subs(substitutions, simultaneous=True)
     jerk_locus = jerk_general.subs(substitutions, simultaneous=True)
+    # Verify the affine solve against the Groebner basis before checking
+    # the original projection. This localizes a failure to linsolve or to
+    # the relationship between the Groebner basis and source equations.
+    basis_residual = [
+        simplify(p.as_expr().xreplace(rename).subs(
+            {z: solution4[i] for i, z in enumerate(renamed_params)},
+            simultaneous=True,
+        ))
+        for p in gb4.polys
+    ]
+    if any(x != 0 for x in basis_residual):
+        raise AssertionError(
+            "linsolve did not solve renamed Groebner basis: "
+            + repr([str(x)[:240] for x in basis_residual if x != 0][:3])
+        )
     fourth_projected_locus = fourth.subs(substitutions, simultaneous=True)
     projected_residual = [simplify(x) for x in fourth_projected_locus]
     if any(x != 0 for x in projected_residual):
-        residual = [str(x) for x in projected_residual if x != 0]
-        raise AssertionError('T335 parameterization leaves projected residual: ' + repr(residual[:3]))
+        missing = sorted(set().union(*(e.free_symbols for e in fourth)) - set(jerk_params), key=str)
+        residual = [str(x)[:240] for x in projected_residual if x != 0]
+        raise AssertionError(
+            "Groebner basis solves but original projection remains nonzero; "
+            + "missing variables=" + repr([str(x) for x in missing])
+            + "; residual=" + repr(residual[:2])
+        )
     fourth_locus = fourth_order_forcing(velocity, acceleration_locus, jerk_locus, poses, records, body_index)
     forcing_projection_residual = (L * fourth_locus - fourth_projected_locus).applyfunc(simplify)
     if any(x != 0 for x in forcing_projection_residual):
