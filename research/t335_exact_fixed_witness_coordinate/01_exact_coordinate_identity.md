@@ -1,63 +1,82 @@
 # T335 — Exact coordinate derivation of the frozen scalar witness
 
-## Frozen labels
+## Frozen labels and exact incidence trace
 
 T333 selects one fixed entry of the 24-by-24 hinge-point distance matrix:
 - A = (panel (-1,-1,-1), DAP 3)
 - B = (panel (1,-1,-1), DAP 5)
 
-T335 traces these labels through the T324 incidence correspondence to two
-specific joints of the tetrahedral M_T construction. The DAP origins are the
-shared tetrahedral edge points, and the panel/DAP coincidence constraints
-identify the same hinge point from either incident body.
+The T324 finite incidence correspondence traces these labels to:
+- A: source M_T joint index 7, source panel (0, plus), tetrahedron edge (1,2), fraction 1-r.
+- B: source M_T joint index 3, source panel (1, minus), tetrahedron edge (0,2), fraction 1-r.
+
+The source DAP origins are the shared tetrahedral edge points. The T324
+panel/DAP coincidence constraints identify the same hinge point from either
+incident body.
 
 ## Exact coordinates
 
-The regular tetrahedron vertices are
+Use the regular tetrahedron vertices
 \[
-V_0=(1,1,1),\;V_1=(1,-1,-1),\;
-V_2=(-1,1,-1),\;V_3=(-1,-1,1),
+V_0=(1,1,1),\quad V_1=(1,-1,-1),\quad
+V_2=(-1,1,-1),\quad V_3=(-1,-1,1),
 \]
-with common scale
+scaled by the common factor
 \[
 \frac{1}{2\sqrt2\sqrt{q(r)}},\qquad q(r)=3r^2-3r+1.
 \]
-Each hinge point on edge (i,j) has numerator
+
+The two edge-point numerators are
 \[
-N_{ij}(r)=(1-s(r))V_i+s(r)V_j,
-\qquad s(r)\in\{r,1-r\}.
+N_A(r)=rV_1+(1-r)V_2=(2r-1,1-2r,-1),
 \]
-The audit resolves the two fixed labels to their exact edge keys, computes
-the three coordinate-difference polynomials with integer coefficients, and
-checks the identity
 \[
-\sum_{k=1}^3(N_{A,k}(r)-N_{B,k}(r))^2=8r^2.
+N_B(r)=rV_0+(1-r)V_2=(2r-1,1,2r-1).
 \]
-Since the common coordinate denominator is \(2\sqrt2\sqrt q\), this yields
+Therefore
+\[
+N_A(r)-N_B(r)=(0,-2r,-2r),
+\]
+and the exact integer-polynomial identity is
+\[
+\sum_{k=1}^3(N_{A,k}(r)-N_{B,k}(r))^2
+=0^2+(-2r)^2+(-2r)^2=8r^2.
+\]
+The common coordinate denominator is \(2\sqrt2\sqrt{q(r)}\), so
 \[
 d(A,B)^2=\frac{8r^2}{8q(r)}
 =\frac{r^2}{3r^2-3r+1},
 \qquad
-d(A,B)=\frac{r}{\sqrt{3r^2-3r+1}}.
+\boxed{d(A,B)=\frac{r}{\sqrt{3r^2-3r+1}}}.
 \]
 
-## Consequence
+The CI checks the incidence trace and the polynomial identity using integer
+coefficient arithmetic, with a separate floating-point spot-check against
+the T312 builder at r=1/4.
 
-Combining this exact geometric identity with the exact calculus in T334:
+## Continuous separation consequence
+
+For \(f(r)=r/\sqrt{q(r)}\),
 \[
-f'(r)=\frac{2-3r}{2q(r)^{3/2}}>0,
-\quad 0\le r\le\frac12,
+q(r)=3\left(r-\frac12\right)^2+\frac14>0,
+\qquad
+f'(r)=\frac{2-3r}{2q(r)^{3/2}}>0
 \]
-and f(0)=0, f(1/2)=1, so the candidate distance is at most 1.
-The M_O fixed entry is \(\sqrt3\), hence the exact fixed-witness gap is
-bounded below by \(\sqrt3-1>0\).
+on \([0,1/2]\). Since \(f(0)=0\) and \(f(1/2)=1\), we have
+\[
+0\le f(r)\le1.
+\]
+The fixed M_O entry is \(\sqrt3\). Thus the exact fixed-witness gap obeys
+\[
+\boxed{\sqrt3-f(r)\ge\sqrt3-1>0}.
+\]
 
 ## Epistemic boundary
 
-- EXACT: integer-polynomial identity for the two source tetrahedral edge
-  points and exact finite incidence trace of the frozen labels.
-- NUMERIC: spot-check against floating-point mt_build output.
+- EXACT: finite label-to-edge incidence trace, integer-polynomial coordinate
+  identity, radical formula, and continuous lower bound for this fixed scalar.
+- NUMERIC: spot-check against floating-point T312 construction.
 - OPEN: global connectedness or existence of a finite path in the full
-  20-body/24-hinge configuration variety. A separated scalar invariant
-  rules out a path within the frozen invariant-preserving family; it does
-  not by itself prove the full configuration variety has no other route.
+  20-body/24-hinge configuration variety. This scalar separates the two
+  representatives within the tracked labelled family; it does not by itself
+  prove that the entire configuration variety has no other route.
