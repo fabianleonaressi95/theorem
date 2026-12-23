@@ -1,0 +1,116 @@
+# T326 — Adiprasito–Giesler bridge on an elliptic torus
+
+**Status:** exact finite Artinian/Lefschetz input inherited from the toroidal 4×3 audit; exact Newton-polygon and Fermat-cubic checks added here. The comparison map between the two algebras remains **OPEN**.
+
+## 1. The common topological carrier
+
+Let M₄,₃ be the periodic 4×3 triangulation used by the existing Adiprasito torus audits. Its vertices are (j,i), j in Z/4, i in Z/3, and each periodic square is split along the same diagonal.
+
+The exact incidence data are
+\[
+(f_0,f_1,f_2)=(12,36,24),\qquad \chi(M_{4,3})=12-36+24=0.
+\]
+Every edge belongs to two triangles, every vertex link is a single cycle, and the periodic orientation is coherent. Thus this is a closed connected orientable PL surface of genus one:
+\[
+M_{4,3}\cong_{\rm PL}T^2.
+\]
+The induced four-cycle C₄ on row i=0 is the subcomplex used by the existing stress/restriction computation.
+
+## 2. Adiprasito side: the actual Theorem 9.2 degree
+
+For a closed triangulated surface, d=3. Theorem 9.2 therefore has only k=1 in its Lefschetz range:
+\[
+\ell:\mathcal B^1(M_{4,3})\longrightarrow\mathcal B^2(M_{4,3}).
+\]
+It is important not to call the previously computed degree-two stress calculation itself an application of Theorem 9.2: that calculation is a direct exact audit of the Artinian/stress definitions. The generic Lefschetz witness is the separate k=1 computation.
+
+The existing exact rational audits establish the following data for the specified l.s.o.p.:
+- dim A¹=9, dim A²=15, dim A³=1;
+- the degree-one interior socle vanishes, so B¹=A¹;
+- the degree-two socle has dimension 6, so dim B²=15−6=9;
+- the perfect multiplication pairing identifies B² with (A¹)*;
+- an explicitly searched rational ℓ gives a symmetric 9×9 matrix Qℓ=(deg(xᵢxⱼℓ)) of nonzero determinant.
+
+That one exact nonzero determinant proves that the determinant polynomial is not identically zero. Consequently the Lefschetz elements contain a Zariski-open dense subset of the admissible degree-one parameter space for this fixed reduction. The new workflow reruns the source audits rather than treating a copied dimension table as fresh evidence.
+
+## 3. Giesler side: an explicit elliptic curve in the algebraic torus
+
+Take
+\[
+\Delta=\operatorname{conv}\{(0,0),(3,0),(0,3)\}\subset\mathbb Z^2,
+\qquad f(x,y)=1+x^3+y^3.
+\]
+The Laurent hypersurface Z_f={f=0} in (C*)² is nondegenerate:
+- on the dense torus, f_x=3x² and f_y=3y² cannot vanish;
+- each of the three edge polynomials has three simple roots in its one-dimensional torus;
+- the vertex face polynomials are nonzero monomials.
+
+Its closure in P² is the Fermat cubic
+\[
+E:\ X^3+Y^3+Z^3=0.
+\]
+The gradient (3X²,3Y²,3Z²) has no projective common zero, so E is smooth. A smooth plane cubic has genus
+\[
+g(E)=\frac{(3-1)(3-2)}2=1.
+\]
+The three coordinate lines meet E in three distinct points each, with no overlap at the coordinate vertices. Hence Z_f=E\setminus D, where |D|=9, and its smooth compactification is a genus-one curve, topologically T².
+
+The Newton polygon gives the same genus count by Pick's formula:
+\[
+\operatorname{Area}(\Delta)=\frac92,\qquad
+|\partial\Delta\cap\mathbb Z^2|=9,\qquad
+|\operatorname{Int}(\Delta)\cap\mathbb Z^2|=1.
+\]
+For n=2, Giesler's mixed-Hodge/Jacobian identification (his equation (2)) concerns
+\[
+H^{2-k,k-1}(Z_f,\mathbb C)\cong R^k_{\mathrm{Int},f},
+\quad k=1,2.
+\]
+The weight-one Hodge components of the punctured elliptic curve are H^{1,0}(E) and H^{0,1}(E), each one-dimensional. Thus the corresponding interior-Jacobian pieces have dimension one in these two degrees.
+
+**Scope correction:** Giesler's infinitesimal Torelli theorem 1.4 in the 2026 article is stated for n≥4. It is not being invoked for this n=2 elliptic-curve example. The example uses the mixed-Hodge/interior-Jacobian identification, not the higher-dimensional ITT conclusion.
+
+## 4. The decisive comparison: same genus, different algebras
+
+The two constructions have the same underlying topological genus-one carrier, but their relevant graded pieces have different dimensions:
+\[
+\begin{array}{c|cc}
+&\text{degree 1}&\text{degree 2}\\\hline
+\text{Adiprasito }\mathcal B^*(M_{4,3})&9&9\\
+\text{Giesler }R^*_{\mathrm{Int},f}&1&1
+\end{array}
+\]
+Therefore there is **no degree-preserving vector-space isomorphism** between the full Adiprasito Lefschetz pieces and the corresponding Giesler interior-Jacobian pieces in this example.
+
+This is not a contradiction between the theorems: they encode different structures. Adiprasito's B* is a socle-reduced face-ring algebra attached to a chosen PL triangulation and l.s.o.p.; Giesler's R_Int,f records weight-one Hodge components of a nondegenerate Laurent hypersurface. A homeomorphism of their compact genus-one carriers does not identify these algebras.
+
+A possible next object is a rank-one quotient or Hodge-compatible map from the 9-dimensional Lefschetz spaces to the 1-dimensional interior-Jacobian pieces. No such map is constructed here. To claim it, one must specify the map and prove its grading, kernel, image, multiplication/period compatibility, and invariance under the choices of triangulation and l.s.o.p.
+
+## 5. Möbius and Kabai: keep the categories separate
+
+The word “Möbius” in the Kabai/Jessen discussion refers to Möbius transformations acting on circle configurations, not to the topology of a torus. A Möbius transformation of the Riemann sphere cannot identify a genus-one compact curve with P¹: genus is a birational invariant for smooth projective curves. The T312 incidence audit separately rules out an incidence-preserving Möbius identification between the Kabai K₂,₂,₂,₂ circle family and any tested eight-subset of the Jessen family.
+
+Likewise, Mathematica's Torus[{r,r+0.03}] is a rendered tube around a centerline circle; it is not, by itself, the complex algebraic torus (C*)², nor the compact elliptic curve E. The bridge here is the shared genus-one topology, not an equality of geometric objects.
+
+## 6. Reproduction and epistemic labels
+
+The workflow runs:
+1. the original exact Artinian audit;
+2. the degree-three multiplication/socle audit;
+3. the geometric stress/restriction audit;
+4. the generic Lefschetz determinant witness;
+5. the new standard-library Newton polygon / Fermat cubic / toroidal-incidence audit.
+
+Labels:
+- **EXACT_CERTIFICATE:** 4×3 toroidal triangulation incidence, coherent orientation, Newton polygon lattice counts, Fermat cubic smoothness and nine boundary points.
+- **EXACT_CERTIFICATE (existing audits, rerun in CI):** stated rational Artinian, socle, stress and 9×9 Lefschetz witness data.
+- **PROVED:** genus-one compactification and the dimension obstruction to a direct graded isomorphism, under the stated Giesler mixed-Hodge identification.
+- **OPEN:** any canonical rank-one comparison map; any product/period compatibility; any transfer of Adiprasito's Lefschetz element to Giesler's period map.
+- **NOT CLAIMED:** Giesler ITT for n=2, an Adiprasito–Giesler algebra isomorphism, or a Möbius equivalence between the toric hypersurface and the Kabai/Jessen circle families.
+
+## Primary references
+
+- K. Adiprasito, *Combinatorial Lefschetz Theorems Beyond Positivity*, Theorem 9.2 and §§3, 9.2–9.3: https://arxiv.org/abs/1812.10454
+- J. Giesler, *Jacobian rings and the infinitesimal Torelli Theorem* (2026), especially equation (2), Theorems 1.2 and 1.4: https://arxiv.org/abs/2601.17765
+- V. V. Batyrev, *Variations of the mixed Hodge structure of affine hypersurfaces in algebraic tori*, Duke Math. J. 69 (1993).
+- Existing repository input: docs/ADIPRASITO_TORUS_C4_GEOMETRIC_STRESS_BRIDGE.md and scripts/audits/adiprasito_torus_c4_generic_lefschetz.py.
