@@ -141,19 +141,17 @@ For Lemma 9.3 the same comparison is repeated with the interior-socle decomposit
 
 **Proof obligation not to hide:** a fully expanded proof must write the commutative diagram on the barred \(\overline{\mathcal K}\)-spaces, identify the induced maps on the quotient by \(\operatorname{Soc}^{\circ}\), and verify that both vertical maps remain isomorphisms after quotienting. The two displayed direct-sum decompositions and the socle formula give the required ingredients, but this document does not pretend that the omitted quotient-diagram verification has already been formalized.
 
-## 5. How the suspension reduction yields all degrees
+## 5. How the suspension reduction is used for non-middle degrees
 
-For a target degree \(k\le d/2\), set \(i=d-2k\). Then
-\[
-k+i=d-k\le d/2+i
-\]
-and the \(i\)-fold suspension moves the target to the middle degree of the suspended problem. Iterating Lemma 9.3 reduces the required Hall–Laman statement to the middle-pairing case on the projected/suspended model. The exact indices and the chosen linear system must be tracked at every step; the restriction issue discussed in §8.6 of the source cannot be discarded.
+The source says that iterating Lemma 9.3 reduces the general degree to a middle-pairing problem. The index bookkeeping is delicate: the ambient dimension changes from (d) to (d+i), the degree index changes at each application, and the condition printed in Lemma 9.3 is (k+i\le d/2). It is therefore not legitimate to write (i=d-2k) and identify the resulting indices without first reconciling the source's (k), (d), and suspension-stage conventions.
 
-The middle case is then supplied by the railway argument: construct the hereditary octavian railway for the relevant subcomplex, use the radial projection
+The proof expansion must provide an explicit induction table with, at stage (r), the ambient dimension, the degree index, the relevant (Delta_r), the power of the Lefschetz/height class, and the condition (k_r+r\le d/2). Only after that table is checked can the middle-pairing reduction be used to recover every map (ell^{d-2k}). This document deliberately leaves that index table OPEN rather than inserting an unverified formula.
+
+For the geometric half, §9.4 modifies the railway in a subdivision of (operatorname{susp}^iM): it is a singular hypersurface with boundary that is a rational manifold away from the suspension points. The radial projection
 \[
-\psi:\operatorname{susp}^iM\setminus\{\text{suspension points}\}\to M,
+\psi:\operatorname{susp}^iM\setminus\{\text{suspension points}\}\to M
 \]
-and impose (5′)–(6′) after composition with \(\psi\). The source states that the remainder follows as in §§7–8. The proof still has to verify that the railway construction is compatible with the singular suspension points and that the radial maps give exactly the homology injections needed by the ambient comparison theorem.
+is used in (5′)–(6′). The proof must verify that the railway pieces avoid the singular points where required and that the composites with \(\psi\) induce precisely the ambient homology injections. The source states that the remainder proceeds as in §§7–8; this compatibility check is not omitted from the proof obligation.
 
 ## 6. The inductive engine that “as before” invokes
 
