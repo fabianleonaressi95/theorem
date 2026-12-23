@@ -31,7 +31,8 @@ def run_audit():
     }
     face_edge = [[int(e[0] in oct_faces[v] and e[1] in oct_faces[v])
                   for e in oct_edges] for v in vertices]
-    edge_vertex = [[int(f in e) for f in oct_edges] for f in oct_vertices]
+    edge_vertex = [[int(vertex in edge) for vertex in oct_vertices]
+                   for edge in oct_edges]
 
     # Reindexing by the natural labels gives the two dual incidence identities.
     cube_edge_index = {e: i for i, e in enumerate(edges)}
