@@ -60,10 +60,9 @@ def run_audit():
     for k in range(1, 6):
         for c in rel[k]:
             lhs = apply_swap(boundary(c))
-            rhs = {}
-            for f, coeff in boundary(c).items():
-                rhs[swap_cell(f)] = rhs.get(swap_cell(f), 0) + coeff*swap_sign(c)
-            rhs = {f:v for f,v in rhs.items() if f in rel[k-1] and v}
+            rhs = boundary(swap_cell(c))
+            rhs = {f: v*swap_sign(c) for f, v in rhs.items()
+                   if f in rel[k-1] and v*swap_sign(c)}
             lhs = {f:v for f,v in lhs.items() if f in rel[k-1] and v}
             assert chain_equal(lhs, rhs), (k, c, lhs, rhs)
         chain_map_checks.append({"degree": k, "cells_checked": len(rel[k]), "commutes_with_boundary": True})
