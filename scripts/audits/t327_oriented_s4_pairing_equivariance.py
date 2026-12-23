@@ -79,8 +79,7 @@ def act_oriented(mask: int, permutation: tuple[int, ...]) -> int:
     flips = face_branch_flips(permutation)
     image = 0
     for index, edge in enumerate(EDGES):
-        if not ((mask >> index) & 1):
-            continue
+        bit = (mask >> index) & 1
         target_edge = tuple(sorted(permutation[v] for v in edge))
         incident_faces = [
             face for face in FACES if set(target_edge) <= set(face)
@@ -88,10 +87,8 @@ def act_oriented(mask: int, permutation: tuple[int, ...]) -> int:
         if len(incident_faces) != 2:
             raise AssertionError("each tetrahedron edge must lie in two faces")
         relabel = flips[frozenset(incident_faces[0])] ^ flips[frozenset(incident_faces[1])]
-        transported_bit = 1 ^ relabel
+        transported_bit = bit ^ relabel
         image |= transported_bit << EDGE_INDEX[target_edge]
-    # The formula above transports the bit value 1; bit 0 is also transported
-    # correctly because the relabelling acts by XOR.
     return image
 
 
