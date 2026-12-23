@@ -461,3 +461,86 @@ This closes the **specific right-arrow identification** that was left open at th
 - **OPEN:** complete the degree-by-degree iteration of Lemma 9.3, the radial railway homology injections, and the §8 induction in the manifold setting.
 
 **Source check:** Adiprasito, Lemma 7.5, lines 2543–2571 of the hosted PDF; the manifold iteration and socle splitting are in §9.4, lines 3593–3653. The proof is deliberately not promoted to a proof of Theorem 9.2.
+
+
+## 14. Relative Cone lemma II and the suspension socle summand
+
+The left vertical map in Lemma 7.5 is not a second absolute link-to-star map. The source writes it as
+\[
+\mathcal A^k(\pi\Sigma)
+\cong \mathcal A^k(\mathbf n*\Sigma)
+\xrightarrow{-x_{\mathbf n}}
+\mathcal A^{k+1}(\operatorname{susp}\Sigma,\mathbf s*\Sigma).
+\tag{14.1}
+\]
+The second arrow is the relative Cone lemma II. In the stress-space convention of §3.5–3.6, Lemma 3.3 states
+\[
+x_v:\mathcal A_{r+1}(\operatorname{st}^{\circ}_v X)
+\xrightarrow{\sim}\mathcal A_r(\operatorname{st}_vX),
+\]
+where multiplication by \(x_v\) on stresses is the partial differential \(\partial/\partial x_v\). This is an isomorphism, not an assertion that multiplication by \(x_v\) is injective on the whole absolute face ring. The ring-side arrow in (14.1) is the corresponding relative cone map; keeping the stress and ring conventions distinct avoids a false kernel argument.
+
+### 14.1. Identify the relative star as the suspension summand
+
+Set \(X=\operatorname{susp}\Delta=\mathbf n*\Delta\cup\mathbf s*\Delta\). The relative star at the north pole is
+\[
+\operatorname{st}^{\circ}_{\mathbf n}X
+=(\operatorname{st}_{\mathbf n}X,
+  \operatorname{st}_{\mathbf n}X-\mathbf n).
+\]
+The projection splitting stated in §9.4 gives
+\[
+\mathcal A^r(X)
+\cong
+\mathcal A^r(\Delta)
+\oplus
+\mathcal A^r(\operatorname{st}^{\circ}_{\mathbf n}X).
+\tag{14.2}
+\]
+Thus the relative-star module is exactly the second direct summand, not an unrelated quotient module. For the relative pair version, the source gives the matching decomposition
+\[
+\mathcal A^r(\operatorname{susp}\Delta,
+ \partial\operatorname{susp}\Delta)
+\cong
+\mathcal A^r(\Delta,\partial\Delta)
+\oplus
+\mathcal A^r(\operatorname{st}^{\circ}_{\mathbf n}\operatorname{susp}\Delta,
+ \operatorname{st}^{\circ}_{\mathbf n}\partial\operatorname{susp}\Delta).
+\]
+These are the decompositions actually used in the manifold iteration; no independent “socle of a relative star” needs to be invented.
+
+### 14.2. Socle compatibility is a summand statement
+
+Adiprasito explicitly states that the splitting (14.2) commutes with the decomposition into socles, and records
+\[
+(\operatorname{Soc}^{\circ})^*(\operatorname{susp}^iM)
+\cong
+(\operatorname{Soc}^{\circ})^*(\operatorname{susp}^{i-1}M)
+\oplus
+x_{n_i}(\operatorname{Soc}^{\circ})^*(\operatorname{susp}^{i-1}M).
+\tag{14.3}
+\]
+Combining (14.2) and (14.3), the socle part of the relative-star summand is exactly the second summand in (14.3). Consequently the quotient of the full suspension algebra by its interior socle splits as
+\[
+\mathcal B^r(\operatorname{susp}^iM)
+\cong
+\mathcal B^r(\operatorname{susp}^{i-1}M)
+\oplus
+x_{n_i}\mathcal B^{r-1}(\operatorname{susp}^{i-1}M),
+\]
+with the grading shift understood from multiplication by the degree-one class. Equivalently, the relative-star summand descends to the corresponding direct summand of the socle quotient. The quotient map is induced by the direct-sum projection; it is not obtained by declaring the relative module itself to have an absolute manifold socle.
+
+The one-suspension left cone map in (14.1) is the isomorphism from the base/link algebra onto this relative-star summand. With the colinear suspension coordinates used in §9.4, the map is the canonical cone-II identification of that summand. Since the splitting commutes with socles, the map carries the base interior-socle subspace onto the socle part of the relative-star summand. It therefore induces an isomorphism from the base socle quotient onto that summand of the suspension socle quotient.
+
+### 14.3. What this closes—and what it does not
+
+- **SOURCE-VERIFIED:** Lemma 3.3 gives the relative cone-II isomorphism in stress notation, with the variable acting as a partial derivative.
+- **SOURCE-VERIFIED:** Lemma 7.5 identifies the left vertical map as the composition of cone I and relative cone II, with target \(\mathcal A^{k+1}(\operatorname{susp}\Sigma,\mathbf s*\Sigma)\).
+- **SOURCE-VERIFIED:** §9.4 identifies the relative north-star as the second summand in the suspension splitting and states that this splitting commutes with socle decomposition.
+- **PROVED (quotient algebra):** once the canonical cone-II identification is expressed in the colinear suspension splitting, it maps the base socle summand onto the relative-star socle summand and hence descends to the corresponding quotient summand.
+- **OPEN (Hall–Laman restriction):** this quotient-level isomorphism does not yet prove that the particular squarefree ideal \(\mathcal K\), its barred version, and its Poincaré-dual subspace are exactly the summands transported by the two cone maps. Their face-set generators and annihilators still have to be tracked.
+- **OPEN (global manifold iteration):** the index shifts in Lemma 9.3, the radial railway homology injections, and the §8 induction are still outstanding.
+
+**Important scope:** this closes the socle compatibility of the relative cone summand in the suspension splitting, not the full Hall–Laman equivalence on the barred subspaces and not Theorem 9.2 itself.
+
+**Source locations:** Adiprasito v4, Lemma 3.3 and cone lemmas, lines 405–429; Lemma 7.5, lines 1946–1987; Lemma 9.3 and suspension/socle splitting, lines 2734–2776; Corollary 3.10, lines 618–638.
