@@ -21,3 +21,5 @@ jobs:
         run: python scripts/audits/t324_mt_frozen_variety_lift.py
 
 # Re-run after the T324 syntax correction.
+
+# Re-run after adding the M_T Jacobian rank check.
