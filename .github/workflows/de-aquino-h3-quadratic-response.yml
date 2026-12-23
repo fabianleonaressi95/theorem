@@ -1,0 +1,27 @@
+name: De Aquino H3 quadratic response audit
+on:
+  push:
+    paths:
+      - "audits/de_aquino_h3_quadratic_response.py"
+      - "audits/h3_flag_exact_spectrum.py"
+      - "tests/test_de_aquino_h3_quadratic_response.py"
+      - ".github/workflows/de-aquino-h3-quadratic-response.yml"
+  pull_request:
+    paths:
+      - "audits/de_aquino_h3_quadratic_response.py"
+      - "audits/h3_flag_exact_spectrum.py"
+      - "tests/test_de_aquino_h3_quadratic_response.py"
+      - ".github/workflows/de-aquino-h3-quadratic-response.yml"
+  workflow_dispatch:
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run exact comparison
+        run: python -m audits.de_aquino_h3_quadratic_response
+      - name: Run regression tests
+        run: python -m unittest tests.test_de_aquino_h3_quadratic_response -v

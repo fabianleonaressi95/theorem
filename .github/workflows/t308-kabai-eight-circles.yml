@@ -1,0 +1,36 @@
+name: T308 Kabai eight circles and S4 In2Infinity bridge
+on:
+  push:
+    paths:
+      - 'scripts/audit_t308_kabai_eight_circles.py'
+      - 'tests/test_t308_kabai_eight_circles.py'
+      - 'research/T308_KABAI_EIGHT_CIRCLES.md'
+      - 'research/T308_KABAI_EIGHT_CIRCLES.json'
+      - '.github/workflows/t308-kabai-eight-circles.yml'
+  pull_request:
+    paths:
+      - 'scripts/audit_t308_kabai_eight_circles.py'
+      - 'tests/test_t308_kabai_eight_circles.py'
+      - 'research/T308_KABAI_EIGHT_CIRCLES.md'
+      - 'research/T308_KABAI_EIGHT_CIRCLES.json'
+      - '.github/workflows/t308-kabai-eight-circles.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  t308:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run exact rational audit
+        run: python3 scripts/audit_t308_kabai_eight_circles.py --output research/T308_KABAI_EIGHT_CIRCLES.json
+      - name: Run regression tests
+        run: python3 -m unittest tests.test_t308_kabai_eight_circles -v
+      - name: Check generated certificate is committed
+        run: git diff --exit-code -- research/T308_KABAI_EIGHT_CIRCLES.json

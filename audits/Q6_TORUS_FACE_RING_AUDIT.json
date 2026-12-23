@@ -1,42 +1,52 @@
 {
-  "object": "Csaszar 7-vertex torus triangulation",
-  "status": "EXACT_COMBINATORIAL_SCRIPT_ADDED_NOT_YET_EXECUTED",
-  "counts": {
-    "vertices": 7,
-    "edges": 21,
-    "triangles": 14,
-    "vertex_links": "7 connected 6-cycles",
-    "minimal_nonface_triples": 21,
-    "euler_characteristic": 0
+  "object": "Csaszar 7-vertex torus triangulation and Artinian Lefschetz audit",
+  "status": "EXACT_COMBINATORIAL_AND_EXACT_RATIONAL_LEFSCHETZ_WITNESS",
+  "counts": {"vertices": 7, "edges": 21, "triangles": 14, "vertex_links": "7 connected 6-cycles", "minimal_nonface_triples": 21, "euler_characteristic": 0},
+  "face_ring": {"presentation": "QQ[x0,...,x6]/I_Delta", "minimal_generators": "21 squarefree cubic monomials", "krull_dimension": 3, "h_vector": [1, 4, 10, -1]},
+  "parameter_system": {
+    "field": "QQ",
+    "forms": ["theta_0=sum x_i", "theta_1=sum i*x_i", "theta_2=sum i^2*x_i"],
+    "facet_restrictions": "Vandermonde determinant (j-i)(k-i)(k-j), nonzero on each facet",
+    "status": "EXACT_LSOP"
   },
-  "face_ring": {
-    "presentation": "k[x0,...,x6]/I_Delta",
-    "minimal_generators": "21 squarefree cubic monomials",
-    "krull_dimension": 3,
-    "h_vector": [
-      1,
-      4,
-      10,
-      -1
-    ]
+  "artinian_reduction": {
+    "hilbert_function_A": [1, 4, 10, 1],
+    "interior_socle_dimensions": [0, 0, 6, 0],
+    "hilbert_function_B": [1, 4, 4, 1],
+    "status": "EXACT_RATIONAL_COMPUTATION"
+  },
+  "lefschetz_witness": {
+    "ell": "y0+y1+y2+y3 in the A1 basis after eliminating theta_0,theta_1,theta_2",
+    "determinant_of_4x4_pairing_matrix": "20401/2592000",
+    "rank_of_4x4_pairing_matrix": 4,
+    "degree_ell_cubed": "-1211/600",
+    "rank_of_ell_cubed_map": 1,
+    "status": "EXACT_RATIONAL_WITNESS"
   },
   "adiprasito": {
     "theorem": "9.2",
     "d": 3,
-    "k": [
-      0,
-      1
-    ],
-    "status": "FRAMEWORK_ONLY"
+    "k": [0, 1],
+    "generic_theorem_scope": "OPEN_DENSE_LEFSCHETZ_LOCUS",
+    "fixed_parameter_witness": "EXACT_RATIONAL",
+    "direct_geometric_application": "CONDITIONAL_ON_REQUIRED_RATIONAL_REALIZATION_HYPOTHESES"
   },
   "open": [
-    "explicit Artinian/socle reduction",
-    "Lefschetz element and ranks",
-    "comparison with Q6 quotient 6+6+6+6+36"
+    "verification of the rational geometric realization hypotheses required for a direct geometric application of Theorem 9.2",
+    "comparison with the separate Q6 quotient 6+6+6+6+36"
   ],
   "not_claimed": [
-    "Lefschetz isomorphism computed",
-    "face ring isomorphic to Q6 quotient",
-    "optical realization"
-  ]
+    "the Csaszar quotient is isomorphic to the Q6 GAP quotient",
+    "optical or physiological realization",
+    "the fixed l.s.o.p. has been identified by a separate argument as a member of the theorem's generic open-dense locus"
+  ],
+  "ci": {
+    "workflow": ".github/workflows/q6-torus-lefschetz-exact-witness.yml",
+    "run_id": 50683703043,
+    "pull_request_run_id": 50683709471,
+    "head_sha": "b00c73156e9dc629d93181beaaa5c5dabf4c7fc8",
+    "conclusion": "success",
+    "artifact_id": 17389556017,
+    "artifact_name": "q6-torus-lefschetz-exact-rational-witness"
+  }
 }

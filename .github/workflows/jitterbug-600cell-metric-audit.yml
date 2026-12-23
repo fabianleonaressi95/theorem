@@ -1,6 +1,13 @@
 name: Jitterbug 600-cell metric and radial audit
 
 on:
+  push:
+    branches:
+      - "research/jitterbug-radial-profile-bridge-v2-2026-12-19"
+    paths:
+      - "scripts/audits/jitterbug_600cell_link_metric_and_radius.py"
+      - "tests/test_jitterbug_600cell_link_metric_and_radius.py"
+      - ".github/workflows/jitterbug-600cell-metric-audit.yml"
   pull_request:
     paths:
       - "scripts/audits/jitterbug_600cell_link_metric_and_radius.py"

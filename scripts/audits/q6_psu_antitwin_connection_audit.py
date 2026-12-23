@@ -1,23 +1,19 @@
 #!/usr/bin/env python3
 """Exact finite Q6 antipodal chain/cochain and PSU--Anti-Twin audit.
 
-This is a finite cubical-complex certificate only. It makes no claim that the
-candidate cochain is a physical PSU connection or a wormhole solution.
+All matrices have integer entries. Edge and square orientations are fixed
+canonically by increasing bit directions. This is a finite-complex certificate,
+not a physical PSU connection or wormhole solution.
 """
 from __future__ import annotations
 
 import json
 from pathlib import Path
-
 import numpy as np
-
 
 N_VERTICES = 64
 N_EDGES = 192
 N_SQUARES = 240
-
-# Keep this module as the canonical standalone entrypoint for the Q6 Actions audit.
-
 
 def antipode(vertex: int) -> int:
     return 63 - vertex
@@ -101,13 +97,13 @@ def build_antipodal_actions(edges, edge_index, squares, square_index):
 
 
 def build_candidate_connection(edges):
-    """Set a(v,0)=(-1)^(v_1+v_2), with zero on all other directions."""
-    connection = np.zeros(N_EDGES, dtype=np.int64)
-    for edge_id, (tail, _head, direction) in enumerate(edges):
+    """a(v, direction 0)=(-1)^(v_1+v_2), zero on other directions."""
+    a = np.zeros(192, dtype=np.int64)
+    for k, (tail, _head, direction) in enumerate(edges):
         if direction == 0:
             parity = ((tail >> 1) & 1) + ((tail >> 2) & 1)
-            connection[edge_id] = -1 if parity % 2 else 1
-    return connection
+            a[k] = -1 if parity % 2 else 1
+    return a
 
 
 def audit():
@@ -115,6 +111,8 @@ def audit():
     p0, p1, p2 = build_antipodal_actions(
         edges, edge_index, squares, square_index
     )
+    a_minus = build_candidate_connection(edges)
+    a_plus = a_minus.copy()
 
     a_minus = build_candidate_connection(edges)
     # The candidate is tested in the zero-gauge representative chi=0.
@@ -196,12 +194,14 @@ def audit():
             "F_plus=-A^*F_minus, not +A^*F_minus."
         ),
     }
+    return result
 
 
 if __name__ == "__main__":
     report = audit()
     output = Path("docs/research/Q6_PSU_ANTITWIN_CONNECTION_AUDIT.json")
     output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     output.write_text(
         json.dumps(report, indent=2) + "\n", encoding="utf-8"
     )

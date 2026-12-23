@@ -1,0 +1,41 @@
+name: PSU Anti-Twin single g-throat local jet audit
+
+on:
+  push:
+    branches:
+      - research/psu-antitwin-single-g-throat-local-jet-2026-12-19
+    paths:
+      - 'scripts/audits/psu_antitwin_single_g_throat_local_jet.py'
+      - 'tests/test_psu_antitwin_single_g_throat_local_jet.py'
+      - 'docs/research/PSU_ANTITWIN_SINGLE_G_THROAT_LOCAL_JET.md'
+      - '.github/workflows/psu-antitwin-single-g-throat-local-jet.yml'
+  pull_request:
+    paths:
+      - 'scripts/audits/psu_antitwin_single_g_throat_local_jet.py'
+      - 'tests/test_psu_antitwin_single_g_throat_local_jet.py'
+      - 'docs/research/PSU_ANTITWIN_SINGLE_G_THROAT_LOCAL_JET.md'
+      - '.github/workflows/psu-antitwin-single-g-throat-local-jet.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test dependency
+        run: python -m pip install pytest
+      - name: Run dedicated tests
+        run: python -m pytest -q tests/test_psu_antitwin_single_g_throat_local_jet.py
+      - name: Run standalone audit
+        run: python scripts/audits/psu_antitwin_single_g_throat_local_jet.py --output psu_antitwin_single_g_throat_local_jet.json
+      - name: Upload audit result
+        uses: actions/upload-artifact@v4
+        with:
+          name: psu-antitwin-single-g-throat-local-jet
+          path: psu_antitwin_single_g_throat_local_jet.json
