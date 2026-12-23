@@ -17,5 +17,7 @@ jobs:
           python-version: "3.11"
       - name: Install exact algebra dependency
         run: python -m pip install sympy==1.14.0
+      - name: Verify corrected pointwise T319 exact certificate
+        run: python scripts/audits/t319_stachel_exact_jacobian_rank.py
       - name: Compute rank over Q(t) and selected minor
         run: python scripts/audits/t320_stachel_generic_jacobian_rank.py
