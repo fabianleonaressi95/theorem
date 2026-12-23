@@ -388,6 +388,7 @@ def audit() -> dict:
     pent_ok = (max_p_ang < 1e-6
                and len(pent_results) == 12
                and all(s == 1.0 for s in z2_pent))
+
     extra_ok = (spinor_ids["q_2pi_is_minus_identity"]
                 and spinor_ids["q_4pi_is_identity"]
                 and gauge_err_angle < 1e-9 and gauge_err_sign < 1e-9
@@ -447,10 +448,11 @@ def audit() -> dict:
                          "SO(3) rotation angle"),
             "z2_monodromy_rule": ("nontrivial iff enclosed curvature = "
                                   "2*pi mod 4*pi; local C60 circuits enclose "
-                                  "pi/15 or pi/3 -> sign +1 everywhere; "
-                                  "corrected: 4*pi curvature gives SU(2) "
-                                  "+1 (spinor returns), -1 requires "
-                                  "2*pi mod 4*pi enclosed"),
+                                  "pi/15 or pi/3 -> sign +1 everywhere"),
+            "global_spinor_sign_4pi": (
+                "a loop enclosing 4*pi curvature lifts to +I; the nontrivial "
+                "central sign -I occurs for 2*pi mod 4*pi"
+            ),
             "mobius_on_c60": ("no nontrivial Z2 lift detected on the tested "
                               "local circuits under the chosen discrete "
                               "transport; global circuits and nonorientable "

@@ -24,6 +24,13 @@ L'angolo è l'invariante canonico (= curvatura racchiusa, Gauss–Bonnet). L'ass
 ## Interpretazione
 
 - La rete pentagonale di C60 è una rete di difetti Frank con carica elementare π/15 per vertice e π/3 per pentagono; l'olonomia misura esattamente la curvatura racchiusa.
+- **Monodromia Möbius locale: non rilevata nei circuiti testati** — i circuiti di vertice e pentagonali esaminati danno segno Z2 banale. Questo risultato è limitato alla famiglia di circuiti e al trasporto discreto implementati; non confuta una struttura Möbius globale o un'estensione non orientabile.
+- Il segno spinoriale globale −I richiederebbe un circuito racchiudente 4π: non costruito qui, dichiarato OPEN.
+- I 12° non sono una torsione Möbius: sono curvatura angolare intrinseca.
+
+## Etichette
+
+`NUMERIC_MODEL` trasporto agli spigoli; `NUMERIC_CERTIFICATE` angoli di olonomia e segni Z2; `NUMERIC_CERTIFICATE` assenza di lift Z2 non banale nei circuiti locali testati; `OPEN` circuiti Burgers, monodromia globale ed estensioni non orientabili.
 - **Monodromia Z2 non banale: non rilevata** sui circuiti locali testati (vertici, pentagoni) sotto il trasporto discreto scelto. Regola: segno non banale solo se la curvatura racchiusa ≡ 2π (mod 4π); i circuiti C60 racchiudono π/15 o π/3.
 - **Correzione T272-R**: la curvatura totale 4π **non** produce olonomia −I. Identità spinoriali verificata: `q(2π)=−1`, `q(4π)=+1`; un circuito che racchiude 2π darebbe −1, uno che racchiude 4π (tutta la sfera C60) darebbe +1. La monodromia globale e le estensioni non orientabili restano OPEN.
 - I 12° non sono una torsione Möbius: sono curvatura angolare intrinseca.

@@ -1,0 +1,158 @@
+{
+  "A_jessen_th_action": {
+    "mechanism_is_1dim_rep": true,
+    "mechanism_overlap_values": [
+      1.0
+    ],
+    "stress_invariance_values": [
+      1.0
+    ],
+    "stress_invariant": true,
+    "th_order": 24
+  },
+  "B_period7_decomposition": {
+    "additive_dft_magnitudes": [
+      0.0,
+      2.645751,
+      4.767479,
+      2.121728,
+      2.121728,
+      4.767479,
+      2.645751
+    ],
+    "character_decomposition": {
+      "m0": {
+        "coeff": "0j",
+        "coeff_abs": 0.0,
+        "order": 1
+      },
+      "m1": {
+        "coeff": "(0.49999999999999983+0.7516741022350552j)",
+        "coeff_abs": 0.9027812337276823,
+        "order": 6
+      },
+      "m2": {
+        "coeff": "(2.9605947323337506e-16-3.8141258174065556e-18j)",
+        "coeff_abs": 2.960840408515368e-16,
+        "order": 3
+      },
+      "m3": {
+        "coeff": "(3.700743415417188e-17-6.478602061805068e-16j)",
+        "coeff_abs": 6.489163250642753e-16,
+        "order": 2
+      },
+      "m4": {
+        "coeff": "(-4.625929269271486e-16+2.937918251935877e-17j)",
+        "coeff_abs": 4.63524921022087e-16,
+        "order": 3
+      },
+      "m5": {
+        "coeff": "(0.4999999999999995-0.751674102235055j)",
+        "coeff_abs": 0.9027812337276819,
+        "order": 6
+      }
+    },
+    "nonzero_character_components": [
+      "m1",
+      "m5"
+    ]
+  },
+  "C_incidence_spectra": {
+    "fano_incidence_NN_t_eigenvalues": [
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      9.0
+    ],
+    "fano_incidence_unique": [
+      2.0,
+      9.0
+    ],
+    "heawood_adjacency_unique_eigenvalues": [
+      -3.0,
+      -1.414213562,
+      1.414213562,
+      3.0
+    ],
+    "heawood_sqrt2_present": true,
+    "note": "NN^T = 2I + J gives eigenvalues 9 and 2 (mult 6): sqrt7 does NOT appear in the point-line incidence spectrum; check Heawood and character side instead"
+  },
+  "D_q6_operators": {
+    "laplacian_boundary_mixed_block_norm": 6.48074069840786,
+    "laplacian_preserves_sectors": false,
+    "note": "the hypercube Laplacian does NOT preserve the 1+7+7+49 sector split (bit flips can kill a trigram); only 36/720 S6 elements preserve the two-trigram partition, so a generic A5->S6 action mixes sectors",
+    "s6_perms_preserving_trigram_split": 36,
+    "s6_perms_total": 720
+  },
+  "E_fourth_order_invariants": {
+    "C60": {
+      "frame_potential_2": 0.3333333333333333,
+      "frame_potential_4": 0.2,
+      "mean_cos4": 0.2,
+      "n": 60
+    },
+    "CO": {
+      "frame_potential_2": 0.33333333333333326,
+      "frame_potential_4": 0.20833333333333318,
+      "mean_cos4": 0.20833333333333318,
+      "n": 12
+    },
+    "I": {
+      "frame_potential_2": 0.3333333333333334,
+      "frame_potential_4": 0.20000000000000004,
+      "mean_cos4": 0.20000000000000004,
+      "n": 12
+    },
+    "J": {
+      "frame_potential_2": 0.3333333333333333,
+      "frame_potential_4": 0.20533333333333326,
+      "mean_cos4": 0.20533333333333326,
+      "n": 12
+    },
+    "O": {
+      "frame_potential_2": 0.3333333333333333,
+      "frame_potential_4": 0.3333333333333333,
+      "mean_cos4": 0.3333333333333333,
+      "n": 6
+    }
+  },
+  "F_chord_operator": {
+    "equals_phi": true,
+    "pentagon_diagonal_side_ratio": 1.6180339887498947,
+    "theta_120": {
+      "DeltaTD_minus_scalarI_max": 0.0,
+      "scale_factor": 1.7320508075688772
+    },
+    "theta_144": {
+      "DeltaTD_minus_scalarI_max": 4.440892098500626e-16,
+      "scale_factor": 1.902113032590307
+    }
+  },
+  "checks": {
+    "chord_law_verified": true,
+    "heawood_sqrt2": true,
+    "j_differs_from_i_m4": true,
+    "laplacian_mixes_sectors": true,
+    "mechanism_1dim_or_zero": true,
+    "pentagon_phi": true,
+    "period7_chars_found": true,
+    "stress_invariant": true
+  },
+  "epistemic_status": {
+    "chord_operator_law": "PROVED in repo (CYCLIC_CHORD_OPERATOR_UNIFYING_LAW.md); numeric recheck only",
+    "common_intertwiner": "OPEN \u2014 no exact intertwiner between Jessen mechanism space, mod-7 function space and Q6 operators has been found; sector mixing and distinct spectra are certified obstructions for naive identifications",
+    "fourth_order_invariants": "NUMERIC_CERTIFICATE",
+    "incidence_spectra": "NUMERIC_CERTIFICATE (exact integer matrices)",
+    "period7_character_decomposition": "NUMERIC_CERTIFICATE",
+    "q6_sector_structure": "NUMERIC_CERTIFICATE",
+    "th_action_on_mechanism_stress": "NUMERIC_CERTIFICATE"
+  },
+  "reproduction": [
+    "PYTHONPATH=. python3 scripts/audits/t276c_functional_arithmetic.py"
+  ],
+  "status": "PASS_T276C_FUNCTIONAL_ARITHMETIC",
+  "task": "T276C_functional_arithmetic_intertwining"
+}

@@ -1,0 +1,180 @@
+{
+  "checks": {
+    "beta_golden": true,
+    "cotangent_zeta": true,
+    "digamma_phi": true,
+    "eta_dirichlet": true,
+    "f3_exact": true,
+    "gl32_fano_2transitive": true
+  },
+  "epistemic_summary": {
+    "dedekind_L_dh_cubic": "CITED / PROVED-classical",
+    "eisenstein": "EXACT (norm/factorization) + PROVED-classical (splitting, h=1)",
+    "f3_and_characters": "EXACT_CERTIFICATE (Q(zeta_42))",
+    "gap_module": "CITED (user-run GAP session; dims re-verified arithmetically only)",
+    "gl32_fano": "EXACT_CERTIFICATE (new, this audit): 2-transitive degree-7 action = PGL(3,2) ~= PSL(2,7) on Fano points; P^1(F_7) Mobius picture corrected to set-level bijection only",
+    "phase_identity": "EXACT_CERTIFICATE \u2014 upgrades repo doc's numeric-only status",
+    "special_functions": "NUMERIC_CERTIFICATE cross-checks of classical identities",
+    "unifying_character_conjecture": "OPEN \u2014 the same character structure controlling Fano directions, hexagram functions and spectral decompositions is a conjecture, not a theorem"
+  },
+  "reproduction": [
+    "PYTHONPATH=. python3 scripts/audits/t276f_arithmetic_module.py"
+  ],
+  "status": "PASS_T276F_ARITHMETIC_MODULE",
+  "step1_f3_recovered": {
+    "alpha": {
+      "exact_repr": "-1 + 1*Z^3 + 1*Z^4 + -1*Z^11",
+      "minimal_polynomial_check": true,
+      "value": "(0.8019377358048381+1.1102230246251565e-16j)"
+    },
+    "source": "docs/research/davenport_heilbronn_mod7_dirichlet_characters.md (Balanzario-Sanchez-Ortiz, Math. Comp. 76 (2007) 2045-2049, eq. (9))",
+    "status": "EXACT_CERTIFICATE in Q(zeta_42) (see T276D0_CONSOLIDATION.json D0_1)"
+  },
+  "step2_fourier_separation": {
+    "additive": "7 characters of Z/7Z, values in Q(zeta_7); additive DFT of f_3 coefficients computed exactly (see D0_1 additive_dft)",
+    "multiplicative": "6 Dirichlet characters of F_7^*=C6, values in Q(zeta_6); decomposition concentrated in order-6 pair (m1,m5)",
+    "warning": "additive frequencies k in Z/7 and multiplicative exponents m in C6 are DIFFERENT index sets; the DH series uses the multiplicative side for its coefficients and the additive side only inside Gauss sums"
+  },
+  "step3_eisenstein": {
+    "N(2-omega)": 7,
+    "class_number_Q_sqrt_minus3": "h=1 (Minkowski bound (2/pi)sqrt3 < 2; PROVED classical)",
+    "factorization_7": "7 = (2-omega)(2-omega_bar); check: 4 - 2(w+w^2) + w^3 = 4+2+1 = 7",
+    "splitting": "7 = 1 mod 3 -> splits in Z[omega] (PROVED classical)",
+    "unit_quotient_mod_2minusomega": {
+      "dirichlet_pullback": "chi_m(unit w^j) = zeta_6^{2 m j} under w -> 2 = 3^2 in F_7^*; m -> 2m permutes the character group",
+      "group_iso": "units of Z[omega] -> F_7^* is a group isomorphism C6 -> C6 (quotient by prime ideal of norm 7)",
+      "image": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "is_all_F7star": true,
+      "map": {
+        "-w^0": 6,
+        "-w^1": 5,
+        "-w^2": 3,
+        "w^0": 1,
+        "w^1": 2,
+        "w^2": 4
+      }
+    },
+    "units_order6": [
+      "1",
+      "w",
+      "w^2",
+      "-1",
+      "-w",
+      "-w^2"
+    ]
+  },
+  "step4_gl32_fano": {
+    "affine_expected_normalizer": 42,
+    "affine_perms_inside_action": 21,
+    "epistemic": "EXACT_CERTIFICATE (finite enumeration over F_2/F_7)",
+    "gl32_order": 168,
+    "induced_perms_on_F7_distinct": 168,
+    "lambda_table": {
+      "1": 0,
+      "2": 1,
+      "3": 3,
+      "4": 2,
+      "5": 6,
+      "6": 4,
+      "7": 5
+    },
+    "ordered_pair_orbit_size": 42,
+    "p1f7_subtlety": "the bijection 8 trigrams <-> P^1(F_7) is SET-level only: the zero trigram is fixed by all of GL(3,2), so the induced action on P^1(F_7) fixes infinity (intransitive 1+7).  It is NOT the 2-transitive PSL(2,7) action on the projective line.  The correct statement: GL(3,2) acts on the 7 nonzero trigrams = Fano points as PGL(3,2) ~= PSL(2,7)'s exceptional 2-transitive degree-7 action (cosets of S4).  Verified: order 168, transitive, 2-transitive, only 42 affine elements (the Frobenius normalizer of the Singer cycle).",
+    "singer_A_is_translation_x+1": true,
+    "transitive_on_7_points": true,
+    "two_transitive_on_ordered_pairs": true
+  },
+  "step5_dedekind_L": {
+    "Q_zeta7": "degree 6, CM; maximal real subfield cubic Q(zeta7+zeta7^-1)",
+    "dirichlet_chars_mod7": "six characters = powers of primitive chi_1",
+    "heilbronn_davenport": "DH cubic-form work recorded in repo docs; f_3 is the period-7 member of the non-Eulerian classification (CITED, not re-derived)",
+    "needham_chord_law": "Delta_theta^T Delta_theta = 4 sin^2(theta/2) I PROVED in research/CYCLIC_CHORD_OPERATOR_UNIFYING_LAW.md; numeric recheck in t276c",
+    "sqrt7_not_in_real_subfield": "Q(zeta7)^+ is cubic with no quadratic subfields (repo audit davenport_heilbronn_kappa_fields.py)",
+    "unique_quadratic_subfield_Qzeta7": "Q(sqrt(-7))",
+    "zeta_Qsqrt5_factorization": "zeta_{Q(sqrt5)}(s) = zeta(s) L(s,chi_5) (PROVED classical, cited)"
+  },
+  "step6_gap_module": {
+    "Q_decomposition": "60 = 6+6+6+6+36; C1~=C4, C2~=C3 (dims 6)",
+    "W36": "U_L boxtimes U_R (rank-36 intertwiner, repo audit)",
+    "composition_factors": "8 factors of dim 3: T_L,T_L*,T_R,T_R* each mult 2; 4 factors of dim 9 (nat/dual tensor products)",
+    "dimension_check": {
+      "28224": 28224,
+      "60_eq_6*4+36": 60,
+      "64_eq_4+60": 64,
+      "composition_dim": "4 + 4*(2*3) + 4*(3*3) = 64"
+    },
+    "group": "G = GL(3,2) x GL(3,2), |G| = 168^2 = 28224",
+    "module": "R = F_2[X], X = F_2^3 x F_2^3, |X| = 64",
+    "note": "GL(3,2) acts on the seven nonzero trigrams = Fano points; the Singer certificate above identifies this action with PSL(2,7) on P^1(F_7); the GAP module is the permutation module on F_2^3 x F_2^3, i.e. the product of the two Singer-coordinatized factors",
+    "orbit_sizes_on_64": [
+      1,
+      7,
+      7,
+      49
+    ],
+    "source": "docs/research/Q6_REPRESENTATION_MODULE_AUDIT_2026-12-19.md",
+    "source_status": "EXACT COMPUTATIONAL OBSERVATION (user-run GAP session; NOT independently rerun in this audit)",
+    "splitting": "64 = 4 + 60; Q = R/Inv, dim Q = 60"
+  },
+  "step7_dh_cubic_forms": {
+    "note": "period-7 f_3 is the unique period-7 member of the Balanzario-Sanchez-Ortiz non-Eulerian classification; cubic-form counting theory recorded, not re-derived",
+    "sources": [
+      "docs/research/davenport_heilbronn_mod7_dirichlet_characters.md",
+      "docs/DAVENPORT_HEILBRONN_DE_AQUINO_ALPHA_BRIDGE.md",
+      "audits/davenport_heilbronn_kappa_fields.py"
+    ],
+    "status": "CITED"
+  },
+  "step8_special_functions_golden": {
+    "beta_golden": {
+      "B(1/Phi,1/Phi)": "2.30954458842376929357026596289",
+      "abs_diff": "3.8726e-121",
+      "gamma_quotient": "2.30954458842376929357026596289",
+      "status": "NUMERIC_CERTIFICATE (Beta-Gamma identity PROVED)"
+    },
+    "cotangent_zeta": {
+      "abs_diff": "1.0471e-112",
+      "eps": "0.118033988749894848204586834365638117720309179805762862135448622705260462818902449707207204189391137484754088075386891752",
+      "identity": "pi cot(pi sqrt5/2) = 1/eps - 2 sum zeta(2n) eps^{2n-1}",
+      "lhs": "8.08021277332109867858862430494",
+      "rhs_trunc60": "8.08021277332109867858862430494",
+      "status": "NUMERIC_CERTIFICATE (identity PROVED classically; series tail < eps^{119} ~ 1e-111)"
+    },
+    "delta5": {
+      "check": true,
+      "identity": "25+10 sqrt5 = 15+20 phi (exact, phi=(1+sqrt5)/2)",
+      "status": "EXACT (rational arithmetic in Q(sqrt5))"
+    },
+    "digamma_inv_phi": {
+      "abs_diff": "1.6111e-121",
+      "argument": "0.618033988749894848204586834366",
+      "euler_series_offset": "-0.381966011250105151795413165634",
+      "mpmath_digamma": "-1.47661891978280248419372447438",
+      "psi_phi_check": "8.4618e-122",
+      "series_value_N400": "-1.47661891978280248419372447438",
+      "shift_identity": "Phi = 1 + 1/Phi  =>  psi(Phi) = psi(1/Phi) + Phi",
+      "status": "NUMERIC_CERTIFICATE (Euler series PROVED for |z|<1; shift identity PROVED from psi(z+1)=psi(z)+1/z)"
+    },
+    "digamma_reflection_check": {
+      "identity": "psi(1-z)-psi(z)=pi cot(pi z)",
+      "lhs": "1.8137993642342178506",
+      "rhs": "1.8137993642342178506",
+      "status": "NUMERIC_CERTIFICATE (classical identity)",
+      "z": "1/3"
+    },
+    "eta_distinction": {
+      "dirichlet_eta_D(2)": "0.822467033424113218236207583323",
+      "match": true,
+      "note": "eta_D(s)=(1-2^{1-s})zeta(s) is Dirichlet's eta; Dedekind's modular eta eta(tau)=q^{1/24} prod(1-q^n) is a different function (CITED distinction)",
+      "pi^2/12": "0.822467033424113218236207583323"
+    }
+  },
+  "task": "T276F_arithmetic_module"
+}

@@ -1,0 +1,31 @@
+name: T276-M A4 indecomposable decomposition
+
+on:
+  push:
+    paths:
+      - "scripts/audits/t276m_a4_indecomposables.py"
+      - "tests/test_t276m_a4_indecomposables.py"
+      - ".github/workflows/t276m-a4-indecomposables.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/t276m_a4_indecomposables.py"
+      - "tests/test_t276m_a4_indecomposables.py"
+      - ".github/workflows/t276m-a4-indecomposables.yml"
+
+jobs:
+  exact-a4-indecomposables:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run exact indecomposable audit
+        run: PYTHONPATH=. python3 scripts/audits/t276m_a4_indecomposables.py
+      - name: Run regression tests
+        run: PYTHONPATH=. python3 -m unittest tests.test_t276m_a4_indecomposables -v
+      - name: Re-run preceding A4 audits
+        run: |
+          PYTHONPATH=. python3 -m unittest tests.test_t276j_a4_restricted_quotient -v
+          PYTHONPATH=. python3 -m unittest tests.test_t276k_a4_module_decomposition -v
+          PYTHONPATH=. python3 -m unittest tests.test_t276l_a4_composition_factors -v

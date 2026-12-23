@@ -1,0 +1,278 @@
+{
+  "checks": {
+    "icosahedron_s_found": true,
+    "jessen_s2_matches_vertex_set": true,
+    "maxwell": true,
+    "one_mechanism": true,
+    "rank_29_nullity_7": true,
+    "self_stress_dim_1": true,
+    "stress_sign_split": true,
+    "volume_positive": true
+  },
+  "dehn_and_volume": {
+    "all_dihedrals_rational_pi": true,
+    "dehn_invariant": "ZERO (rational angles -> torsion part of R/piZ is Q/Z; R (x) Q/Z = 0 since R is divisible)",
+    "dihedral_class": "pi/2 mod pi on all 30 edges",
+    "epistemic": "NUMERIC_CERTIFICATE (volume) + PROVED-scheme (Dehn vanishing argument)",
+    "equivalent_cube_edge": 2.7144176165949063,
+    "jessen_volume_numeric": 20.0,
+    "scissors_congruence": "to a cube of edge V^(1/3) by Sydler's theorem (volume equal, Dehn invariants both zero); NOT a continuous deformation claim"
+  },
+  "epistemic_status": {
+    "dehn_invariant_zero": "PROVED-scheme (standard argument; angles verified numerically)",
+    "jitterbug_reachability": "OPEN (Stott family is a different parametrization than the audited Stachel M_O mechanism branch)",
+    "rigidity_rank_kernel": "NUMERIC_CERTIFICATE",
+    "self_stress": "NUMERIC_CERTIFICATE",
+    "stott_family": "NUMERIC_CERTIFICATE for landmark t values; icosahedron t found by spectral scan",
+    "volume_cube_edge": "NUMERIC_CERTIFICATE"
+  },
+  "jessen_rigidity": {
+    "infinitesimal_mechanisms": 1,
+    "maxwell_count_check": true,
+    "mechanism_vectors": [
+      [
+        5.0235835040565835e-15,
+        0.28867513459481015,
+        -1.0047167008113167e-14,
+        -8.37263917342764e-16,
+        -0.2886751345947917,
+        -1.0047167008113167e-14,
+        0.28867513459483024,
+        1.674527834685528e-15,
+        0.0,
+        0.28867513459480093,
+        -2.5117917520282918e-15,
+        -3.349055669371056e-15,
+        -2.5117917520282918e-15,
+        -5.0235835040565835e-15,
+        0.2886751345947967,
+        -4.18631958671382e-16,
+        7.535375256084875e-15,
+        -0.2886751345948202,
+        5.0235835040565835e-15,
+        3.349055669371056e-15,
+        0.288675134594811,
+        -8.37263917342764e-16,
+        -3.349055669371056e-15,
+        -0.2886751345948118,
+        -0.2886751345948252,
+        -6.698111338742112e-15,
+        -8.37263917342764e-16,
+        -0.2886751345948059,
+        2.3024757726926007e-15,
+        5.0235835040565835e-15,
+        1.2558958760141459e-15,
+        0.28867513459482685,
+        -6.698111338742112e-15,
+        -3.349055669371056e-15,
+        -0.2886751345948235,
+        -7.326059276749185e-15
+      ]
+    ],
+    "nullity": 7,
+    "rank": 29,
+    "rigid_modes": 6,
+    "self_stress_dimension": 1,
+    "stress_pattern": {
+      "long_all_same_sign": true,
+      "long_edge_stresses": [
+        0.244949,
+        0.244949,
+        0.244949,
+        0.244949,
+        0.244949,
+        0.244949
+      ],
+      "opposite_signs": true,
+      "short_all_same_sign": true,
+      "short_edge_stresses": [
+        -0.163299,
+        -0.163299,
+        -0.163299,
+        -0.163299,
+        -0.163299,
+        -0.163299
+      ]
+    }
+  },
+  "reproduction": [
+    "PYTHONPATH=. python3 scripts/audits/t276b_jessen_rigidity.py"
+  ],
+  "status": "PASS_T276B_JESSEN",
+  "stott_coxeter_family": {
+    "construction": "vertices = cyclic permutations of (+-s, +-1, 0); s->0 degenerates to octahedron, s=1 cuboctahedron, s=2 Jessen",
+    "icosahedron_edge_spread": 8.919125853627691e-07,
+    "icosahedron_s_numeric": 1.61803,
+    "landmarks": {
+      "cuboctahedron": 1.0,
+      "jessen": 2.0,
+      "octahedron": "s -> 0 (degenerate)"
+    },
+    "parameter": "s (ratio of the two nonzero coordinate magnitudes)",
+    "phi": 1.618033988749895,
+    "s_over_phi": 0.9999975348169924,
+    "sample_scan": [
+      {
+        "min_edge_ratio_spectrum": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "num_vertices": 12,
+        "s": 0.2,
+        "weakly_convex_vertices": true
+      },
+      {
+        "min_edge_ratio_spectrum": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.224745,
+          1.224745
+        ],
+        "num_vertices": 12,
+        "s": 0.5,
+        "weakly_convex_vertices": true
+      },
+      {
+        "min_edge_ratio_spectrum": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "num_vertices": 12,
+        "s": 0.8,
+        "weakly_convex_vertices": true
+      },
+      {
+        "min_edge_ratio_spectrum": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "num_vertices": 12,
+        "s": 1.0,
+        "weakly_convex_vertices": true
+      },
+      {
+        "min_edge_ratio_spectrum": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "num_vertices": 12,
+        "s": 1.2,
+        "weakly_convex_vertices": true
+      },
+      {
+        "min_edge_ratio_spectrum": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "num_vertices": 12,
+        "s": 1.5,
+        "weakly_convex_vertices": true
+      },
+      {
+        "min_edge_ratio_spectrum": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "num_vertices": 12,
+        "s": 1.618034,
+        "weakly_convex_vertices": true
+      },
+      {
+        "min_edge_ratio_spectrum": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.224745,
+          1.224745
+        ],
+        "num_vertices": 12,
+        "s": 2.0,
+        "weakly_convex_vertices": true
+      },
+      {
+        "min_edge_ratio_spectrum": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.541104,
+          1.541104
+        ],
+        "num_vertices": 12,
+        "s": 2.5,
+        "weakly_convex_vertices": true
+      },
+      {
+        "min_edge_ratio_spectrum": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "num_vertices": 12,
+        "s": 3.0,
+        "weakly_convex_vertices": true
+      },
+      {
+        "min_edge_ratio_spectrum": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "num_vertices": 12,
+        "s": 4.0,
+        "weakly_convex_vertices": true
+      }
+    ],
+    "weakly_convex_vertex_transitions_s": []
+  },
+  "task": "T276B_jessen_rigidity_dehn_stott"
+}

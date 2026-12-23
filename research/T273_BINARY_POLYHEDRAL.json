@@ -1,0 +1,117 @@
+{
+  "c60_vs_600cell": {
+    "600cell": "4-dimensional regular polytope, 120 vertices, H4",
+    "c60": "3-dimensional fullerene, 60 vertices, Ih symmetry",
+    "relation": "NONE certified; shared icosahedral subgroup only"
+  },
+  "checks": {
+    "600cell_distances": true,
+    "antipodal": true,
+    "bridge": true,
+    "closure": true,
+    "counts": true,
+    "cover_err": true,
+    "images": true,
+    "order10_lifts": true
+  },
+  "closure": {
+    "2I": true,
+    "2O": true,
+    "2T": true
+  },
+  "counts": {
+    "2I": 120,
+    "2O": 48,
+    "2T": 24
+  },
+  "epistemic_status": {
+    "2T_in_2I_bridge": "NUMERIC_CERTIFICATE",
+    "600cell_H4": "NUMERIC_CERTIFICATE",
+    "double_cover": "NUMERIC_CERTIFICATE",
+    "exact_arithmetic_upgrade": "OPEN (coordinates involve sqrt5)",
+    "group_orders_closure": "NUMERIC_CERTIFICATE",
+    "pentagonal_binary_lift": "NUMERIC_CERTIFICATE",
+    "quotient_isomorphisms": "NUMERIC_CERTIFICATE (via SO(3) image sizes)"
+  },
+  "order_histograms": {
+    "2I": {
+      "1": 1,
+      "2": 1,
+      "3": 20,
+      "4": 30,
+      "5": 24,
+      "6": 20,
+      "10": 24
+    },
+    "2O": {
+      "1": 1,
+      "2": 1,
+      "3": 8,
+      "4": 18,
+      "6": 8,
+      "8": 12
+    },
+    "2T": {
+      "1": 1,
+      "2": 1,
+      "3": 8,
+      "4": 6,
+      "6": 8
+    }
+  },
+  "pentagonal_bridge": {
+    "I2_5_order": 10,
+    "binary_dihedral_lift_order": 20,
+    "note": "order-10 quaternions in 2I are the binary lifts of order-5 rotations; q^5 = -1 projects to identity. The binary dihedral group over I2(5) has order 20.",
+    "order_10_elements_in_2I": 24,
+    "projective_order_5_elements_in_A5": 48
+  },
+  "projective_order_histograms": {
+    "2I_quotient_A5": {
+      "1": 2,
+      "2": 30,
+      "3": 40,
+      "5": 48
+    },
+    "2O_quotient_S4": {
+      "1": 2,
+      "2": 18,
+      "3": 16,
+      "4": 12
+    },
+    "2T_quotient_A4": {
+      "1": 2,
+      "2": 6,
+      "3": 16
+    }
+  },
+  "quotient_note": "the constructed 2I is a conjugate of the standard binary icosahedral group (its SO(3) image is an A5 conjugate, not the coordinate icosahedron group); identification via order histograms and image sizes, not via the reference icosahedron",
+  "six_hundred_cell": {
+    "antipodal_pairing": true,
+    "distinct_squared_distances": [
+      0.381966011,
+      1.0,
+      1.381966011,
+      2.0,
+      2.618033989,
+      3.0,
+      3.618033989,
+      4.0
+    ],
+    "h4_relation": "120 unit quaternions = 120 roots of H4; distinct distances {2, 4-2phi?, ...} recorded",
+    "norms_max": 1.0,
+    "norms_min": 1.0,
+    "vertices": 120
+  },
+  "so3_image_sizes": {
+    "2I": 60,
+    "2O": 24,
+    "2T": 12
+  },
+  "status": "PASS_BINARY_POLYHEDRAL_AUDIT",
+  "subgroup_bridge": {
+    "2O_subset_2I": false,
+    "2T_subset_2I": true,
+    "projection": "2T/{+-1}=A4 subset 2I/{+-1}=A5 reproduces the T267 common subgroup quaternionically"
+  }
+}

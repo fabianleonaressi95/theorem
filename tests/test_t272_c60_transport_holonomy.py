@@ -34,7 +34,10 @@ class T272TransportHolonomyTest(unittest.TestCase):
 
     def test_epistemic(self):
         ep = self.result["epistemic_status"]
-        self.assertIn("no nontrivial Z2", ep["intrinsic_mobius_structure"])
+        self.assertEqual(
+            ep["intrinsic_mobius_structure"],
+            "no nontrivial Z2 lift on tested local circuits (narrow result)",
+        )
         self.assertTrue(ep["z2_monodromy_absent_locally"].startswith("NUMERIC"))
         self.assertEqual(ep["burgers_circuits"], "OPEN (T273+)")
 
