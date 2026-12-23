@@ -25,7 +25,8 @@ def audit():
     j_den = sp.expand(s**3 * (t**3 - s**3)**3)
     assert sp.Poly(j_num, s, t).total_degree() == 12
     assert sp.Poly(j_den, s, t).total_degree() == 12
-    assert sp.factor(j_den) == expected_factorization
+    expected_j_den_factorization = s**3 * (t - s)**3 * (t**2 + t*s + s**2)**3
+    assert sp.factor(j_den) == expected_j_den_factorization
     assert sp.gcd(j_num, j_den) == 1
 
     return {
