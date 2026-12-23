@@ -25,6 +25,7 @@ from scripts.audits.t312_stachel_mt_finite_pose import build as mt_build
 from scripts.audits.t323_nonlinear_se20_constraint_map import (
     body_local_joint_data,
     nonlinear_constraints,
+    finite_difference_jacobian,
 )
 
 
@@ -233,11 +234,19 @@ def audit_one_r(r, body_ids, target_records, mapping, mt_nodes, mt_edges):
         aligned_poses[dap_id] = (source_origin.copy(), new_rotation)
 
     F = nonlinear_constraints(aligned_poses, body_ids, target_records)
+    J = finite_difference_jacobian(aligned_poses, body_ids, target_records)
+    singular_values = np.linalg.svd(J, compute_uv=False)
+    rank_tol = max(J.shape) * np.finfo(float).eps * float(singular_values[0]) * 100.0
+    jacobian_rank = int(np.sum(singular_values > rank_tol))
     return {
         "r": float(r),
         "constraint_inf_norm": float(np.linalg.norm(F, ord=np.inf)),
         "constraint_l2_norm": float(np.linalg.norm(F)),
         "max_body_local_alignment_error": max(alignment_errors),
+        "finite_difference_jacobian_rank": jacobian_rank,
+        "finite_difference_jacobian_nullity": 120 - jacobian_rank,
+        "smallest_nonzero_singular_value": float(singular_values[jacobian_rank-1]),
+        "rank_tolerance": float(rank_tol),
         "mapped_DAP_count": len(set(mt_joint_target.values())),
         "mapped_panel_count": len(mt_nodes),
     }
@@ -261,6 +270,7 @@ def audit():
                 for x in reports)
         and max_f < 2e-8
         and max_align < 2e-8
+        and all(x["finite_difference_jacobian_rank"] == 113 for x in reports)
     )
     return {
         "status": "PASS" if passed else "FAIL",
@@ -277,6 +287,8 @@ def audit():
         "M_T_parameter_samples": samples,
         "max_constraint_inf_norm": max_f,
         "max_body_local_alignment_error": max_align,
+        "finite_difference_jacobian_ranks": [x["finite_difference_jacobian_rank"] for x in reports],
+        "finite_difference_jacobian_nullities": [x["finite_difference_jacobian_nullity"] for x in reports],
         "samples": reports,
         "interpretation": (
             "After a panel/DAP relabelling and proper rigid changes of each body's "
@@ -287,8 +299,8 @@ def audit():
             "belong to the same connected component."
         ),
         "epistemic_status": (
-            "EXACT_COMBINATORIAL_GRAPH_ISOMORPHISM; NUMERIC_LOCAL_FRAME_LIFT_AND "
-            "FROZEN_CONSTRAINT_RESIDUALS; GLOBAL_COMPONENT_CONNECTIVITY_OPEN"
+            "EXACT_COMBINATORIAL_GRAPH_ISOMORPHISM; NUMERIC_LOCAL_FRAME_LIFT, "
+            "FROZEN_CONSTRAINT_RESIDUALS_AND_JACOBIAN_RANKS; GLOBAL_COMPONENT_CONNECTIVITY_OPEN"
         ),
     }
 
