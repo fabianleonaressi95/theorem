@@ -107,7 +107,27 @@ There are exactly eight diagonal orbits, each of size 24. Each orbit has a uniqu
 \[
 ((2,1,0),(i,\varepsilon)),
 \]
-one for each of the eight Kabai circle labels. This is a finite-group coupling: it classifies relative S4 positions of a Jessen/EJ vertex and a Kabai circle.
+one for each of the eight Kabai circle labels. This is a finite-group coupling: it classifies relative S4 positions of a Jessen/EJ vertex and a Kabai circle. Since the same S4 action persists on the generic continuous Extended Jitterbug branch, the eight-orbit decomposition persists at every interior phase, not only at 210 degrees.
+
+### Extension along the continuous Extended Jitterbug vertex branch
+
+T310 gives, for \(180^\circ\leq\theta\leq240^\circ\),
+\[
+s=\theta-180^\circ,\qquad
+a(s)=\frac{1}{\sqrt2}\left(\cos s+\frac{\sin s}{\sqrt3}\right),\quad
+b(s)=\frac{1}{\sqrt2}\left(\cos s-\frac{\sin s}{\sqrt3}\right).
+\]
+For every \(0<s<\pi/3\), one has \(a(s)>b(s)>0\): positivity of \(b\) follows from \(\tan s<\sqrt3\), and
+\[
+a(s)-b(s)=\sqrt{\frac23}\sin s>0.
+\]
+The signed-permutation orbit of \((a(s),b(s),0)\) therefore has 24 distinct vertices. The same 24 determinant-+1 signed permutation matrices act freely and transitively on that vertex set. Hence the S4 action is not restricted to the single phase \(210^\circ\): it is a fixed, parameter-independent, S4-equivariant action on the entire open Extended Jitterbug vertex branch \(180^\circ<\theta<240^\circ\).
+
+At the two endpoints the orbit stratifies:
+- \(s=0\) (\(\theta=180^\circ\)): \(a=b=1/\sqrt2\), so the distinct vertex set has 12 elements.
+- \(s=\pi/3\) (\(\theta=240^\circ\)): \(b=0\), so the distinct vertex set has 6 elements.
+
+Thus the generic 24-point S4 torsor degenerates at the endpoint configurations. This is an exact statement about the moving vertex set. It still does **not** identify individual Jitterbug panels, hinges, or their trajectories with Kabai's eight circles.
 
 ### What this does and does not mean
 
@@ -136,6 +156,7 @@ The script uses integer matrices and exact finite enumeration only; it checks gr
 | Exact graph of the supplied Kabai face-circle extract | EXACT_CERTIFICATE |
 | Independent verification against the complete Cloud notebook's final graphics assembly | CONDITIONAL / OPEN |
 | Möbius/projective equivalence with Kabai's actual construction | OPEN |
-| Equivariant S4 action on the supplied Kabai face-circle model and Jessen/EJ vertex set | EXACT_CERTIFICATE |\n| Continuous S4-equivariant Jitterbug motion and moving-panel identification | OPEN |
+| Equivariant S4 action on the supplied Kabai face-circle model and Jessen/EJ vertex set | EXACT_CERTIFICATE |
+| Fixed S4-equivariant action on the generic continuous EJ vertex branch | EXACT_CERTIFICATE |\n| Identification of moving panels/hinges with Kabai circles | OPEN |
 
 No full geometric equivalence or physical interpretation is asserted.
