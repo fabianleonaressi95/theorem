@@ -93,15 +93,23 @@ def holonomy(cycle, links, lookup, spin=False):
     return out
 
 
-def compare_cycle_traces(edges, links, mask, spin=False):
+def pullback_links(edges, links, mask, spin=False):
+    lookup = edge_lookup(edges)
+    return np.asarray([
+        directed_link(int(g) ^ mask, int(h) ^ mask, links, lookup, spin)
+        for g, h, _d in edges
+    ])
+
+
+def compare_connection_traces(edges, links, pulled_links, spin=False):
     lookup = edge_lookup(edges)
     cycles = fundamental_cycles(edges)
     residuals = []
     witnesses = []
     for idx, cyc in enumerate(cycles):
         hu = holonomy(cyc, links, lookup, spin)
-        image = [int(v) ^ mask for v in cyc]
-        hv = holonomy(image, links, lookup, spin)
+        hv = holonomy(cyc, pulled_links, lookup, spin)
+        image = cyc
         tr_u, tr_v = np.trace(hu), np.trace(hv)
         direct = float(abs(tr_v - tr_u))
         projective = float(abs(abs(tr_v) - abs(tr_u)))
@@ -110,7 +118,7 @@ def compare_cycle_traces(edges, links, mask, spin=False):
             witnesses.append({
                 "cycle_index": idx,
                 "cycle": cyc,
-                "pulled_back_cycle": image,
+                "comparison_cycle": image,
                 "trace_original": [float(np.real(tr_u)), float(np.imag(tr_u))],
                 "trace_complement": [float(np.real(tr_v)), float(np.imag(tr_v))],
                 "direct_trace_residual": direct,
@@ -135,17 +143,19 @@ def audit(path):
         u = np.asarray(z["U_SU2"], dtype=complex)
     if edges.shape != (192, 3) or r.shape != (192, 3, 3) or u.shape != (192, 2, 2):
         raise ValueError("unexpected archived Q6 link shapes")
+    r_pullback = pullback_links(edges, r, MASK, spin=False)
+    u_pullback = pullback_links(edges, u, MASK, spin=True)
     return {
         "status": "COMPLEMENT_NONTRIVIAL_FIBRE_GAUGE_OBSTRUCTION",
         "source": str(path),
         "map": "c(g)=g xor 63",
         "criterion": "gauge-equivalent connections have conjugate holonomy on every based loop; traces must agree",
         "scope": "necessary gauge-invariant obstruction on a fundamental cycle basis; no optimization over K_g is required",
-        "SO3": compare_cycle_traces(edges, r, MASK, spin=False),
-        "SU2": compare_cycle_traces(edges, u, MASK, spin=True),
+        "SO3": compare_connection_traces(edges, r, r_pullback, spin=False),
+        "SU2": compare_connection_traces(edges, u, u_pullback, spin=True),
         "SU2_projective": {
             "interpretation": "absolute trace comparison, allowing the central sign",
-            **compare_cycle_traces(edges, u, MASK, spin=True),
+            **compare_connection_traces(edges, u, u_pullback, spin=True),
         },
         "expected_fundamental_cycle_rank": 129,
     }
