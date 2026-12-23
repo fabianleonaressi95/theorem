@@ -1,0 +1,25 @@
+name: T346 cokernel-annihilator section
+on:
+  pull_request:
+    paths:
+      - "scripts/audits/t346_cokernel_annihilator_section.py"
+      - "tests/test_t346_cokernel_annihilator_section.py"
+      - "research/t346_cokernel_annihilator_section/README.md"
+      - ".github/workflows/t346-cokernel-annihilator-section.yml"
+  push:
+    branches:
+      - research/t346-cokernel-annihilator-section
+jobs:
+  exact-cokernel-section:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install exact arithmetic dependency
+        run: python -m pip install sympy
+      - name: Run T346 exact construction
+        run: python scripts/audits/t346_cokernel_annihilator_section.py
+      - name: Run T346 tests
+        run: python -m unittest tests/test_t346_cokernel_annihilator_section.py
