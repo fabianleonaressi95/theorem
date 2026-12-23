@@ -1,0 +1,28 @@
+name: T316 relative factor exchange
+on:
+  push:
+    paths:
+      - "scripts/audits/t316_relative_factor_swap.py"
+      - "scripts/audits/t316_relative_class_representatives.py"
+      - "tests/test_t316_relative_factor_swap.py"
+      - "research/T316_RELATIVE_FACTOR_SWAP.md"
+      - ".github/workflows/t316-relative-factor-swap.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/t316_relative_factor_swap.py"
+      - "scripts/audits/t316_relative_class_representatives.py"
+      - "tests/test_t316_relative_factor_swap.py"
+      - "research/T316_RELATIVE_FACTOR_SWAP.md"
+      - ".github/workflows/t316-relative-factor-swap.yml"
+jobs:
+  exact-factor-swap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run exact factor-swap audit
+        run: python scripts/audits/t316_relative_factor_swap.py
+      - name: Run unit tests
+        run: python -m unittest tests.test_t316_relative_factor_swap -v
