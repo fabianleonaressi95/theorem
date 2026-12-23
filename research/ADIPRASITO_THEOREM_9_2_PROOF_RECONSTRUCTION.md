@@ -750,3 +750,50 @@ The source's §9.4 says that Lemma 9.3 follows as before, identifies the interio
 **Status:** the prior §15 monomial-generator assertion is withdrawn. The degree-index table above is a direct substitution of the ambient dimension into Lemma 7.6 and Lemma 9.3; it is not by itself a proof of the restriction maps or the railway induction. Theorem 9.2 remains open in this reconstruction.
 
 **Source locations (v4):** definitions of \(\mathcal K^*(M,\Delta)\), \(\mathcal B^*(\Delta\subset M)\), and partitioned Weil-dual spaces, lines 1036–1064; Lemma 7.6, lines 2109–2147; Theorem 9.2 and Lemma 9.3, lines 3110–3181.
+
+
+## 17. Direct audit of the cone restriction step against v4
+
+This section records what the source proves explicitly and what an independent verification still has to establish. It supersedes any stronger wording in §§14–15 that could be read as having already proved the full Hall–Laman restriction.
+
+### 17.1. The source-level cone facts
+
+The v4 text states two distinct cone lemmas in §3.5:
+
+- Cone lemma I: for a vertex \(v\), \(A^k(lk_v\Delta)\cong A^k(st_v\Delta)\).
+- Cone lemma II: multiplication/differentiation by \(x_v\) gives the natural isomorphism \(A^{k+1}(st_v^\circ\Delta)\cong A^k(st_v\Delta)\), in the stress-space convention used there.
+
+Lemma 7.6 then uses the first identification and the relative cone-II map to build the left vertical arrow, and cone lemma I for the right vertical arrow. Its proof concludes: the full algebra maps are conjugate, and “restricting to ideals and their Poincaré duals” gives the Hall–Laman equivalence. This last sentence is an assertion in the source proof; it is not accompanied there by a separate diagram for the restriction kernels in (16.1) and the partitioned star subspaces in (16.2).
+
+### 17.2. What follows formally, and the missing naturality square
+
+For a restriction map \(r_M:\mathcal B^*(M)\to\mathcal B^*(\Delta\subset M)\), a graded isomorphism \(T:\mathcal B^*(M)\to\mathcal B^*(M')\) induces an isomorphism on \(\mathcal K^*=\ker r_M\) only after a compatible target restriction map \(r_{M'}\) and an isomorphism \(T_\Delta\) have been specified and the square
+\[
+\begin{array}{ccc}
+\mathcal B^*(M)&\xrightarrow{T}&\mathcal B^*(M')\\
+\downarrow r_M&&\downarrow r_{M'}\\
+\mathcal B^*(\Delta\subset M)&\xrightarrow{T_\Delta}&
+\mathcal B^*(\Delta'\subset M')
+\end{array}
+\]
+has been proved to commute. Then \(T(\ker r_M)=\ker r_{M'}\). This is elementary, but the commutative square is the substantive naturality input; it cannot be inferred merely from the fact that \(T\) is an isomorphism of the ambient face-ring algebras.
+
+Likewise, transport of the partitioned Weil-dual subspace requires showing that \(T\) maps each relevant star summand \(\mathcal A^*(st_\sigma M)\) to the corresponding star summand (or to a sum with the same span) and that this identification is compatible with the Weil pairing. If the pairing is preserved up to a nonzero scalar, orthogonal complements are transported; without that pairing check, the barred Hall–Laman statement does not follow from the unbarred kernel statement alone.
+
+### 17.3. Why the suspension socle splitting is not enough by itself
+
+The §9.4 splitting of the ambient algebra and its interior socle proves that the quotient by the interior socle decomposes into the corresponding base and new-pole summands. It does not identify, by itself, the restriction target \(\mathcal B^*(\Delta\subset M)\) under projection, nor does it identify every star summand indexed by a face outside \(\Delta\) with the appropriate star summand in the suspended pair. Those are exactly the objects appearing in (16.1)–(16.2).
+
+Thus the socle argument proves compatibility of the ambient quotient, while the naturality square above is an additional module-level check. These must not be conflated.
+
+### 17.4. Precise status after the PDF audit
+
+- **SOURCE-VERIFIED:** the two cone isomorphisms and the conjugate ambient multiplication diagram in Lemma 7.6.
+- **SOURCE-VERIFIED:** Adiprasito states that restriction to the relevant ideals and their Poincaré duals yields the Hall–Laman equivalence.
+- **PROVED FORMALLY:** if the restriction square commutes, its kernel modules are carried isomorphically; if the Weil pairing is preserved up to a nonzero scalar, the corresponding orthogonal/annihilator spaces are carried isomorphically.
+- **OPEN IN THIS RECONSTRUCTION:** the explicit restriction square for the exact stress-kernel modules and the star-by-star transport of the partitioned Weil-dual subspaces in the iterated manifold/socle setting.
+- **OPEN:** radial railway injections (5′)–(6′), their compatibility with the projected railway pieces, and the §8 induction.
+
+This is a narrower and more accurate conclusion than saying that cone naturality has been independently proved. It separates the source's stated lemma from the additional verification required for a repository-level proof audit.
+
+**Source locations:** Adiprasito v4, cone lemmas 3.2–3.3 at PDF lines 521–529; definitions of the stress-kernel and partitioned Weil-dual modules at lines 1036–1064; Lemma 7.6 at lines 2118–2147; Lemma 9.3 and the socle quotient discussion at lines 3143–3181.
