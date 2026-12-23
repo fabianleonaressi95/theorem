@@ -1173,7 +1173,7 @@ F_M=M\setminus E_M,
 \]
 and the partitioned subspace is
 \[
-\mathcal B_*(M)|_{E_M}
+\mathcal B_*(M)|_{\bar E_M}
 =\operatorname{im}\rho_M^{F_M}.
 \tag{21.11}
 \]
@@ -1671,14 +1671,14 @@ Thus the indexing faces for the partitioned subspace correspond bijectively unde
 The source-exact partitioned object is not a span of the cohomological star algebras inside \(\mathcal B^*(M)\). It is the **stress-space image**
 \[
 \boxed{
-\mathcal B_*(M)|_{E_+}
+\mathcal B_*(X)|_{\bar E_+}
 =
 \operatorname{im}\rho_M^{F_M},
 \qquad
-\rho_M^{F_M}:\mathcal B^*(M)
+\rho_X^{F_X}:\mathcal B^*(X)
 \longrightarrow
-\bigoplus_{\tau\in F_M}\mathcal A_*(\operatorname{st}_\tau M),
-\quad F_M=X\setminus E_+.
+\bigoplus_{\tau\in F_X}\mathcal A_*(\operatorname{st}_\tau X),
+\quad F_X=X\setminus E_+.
 }
 \tag{26.8}
 \]
