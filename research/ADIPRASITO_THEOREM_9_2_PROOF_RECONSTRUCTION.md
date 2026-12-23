@@ -1,0 +1,203 @@
+# Adiprasito Theorem 9.2 — proof reconstruction and obligation ledger
+
+**Primary source:** K. Adiprasito, *Combinatorial Lefschetz Theorems Beyond Positivity*, v4 (2 July 2019), §§3, 5–9; especially Theorem 9.2, §§9.3–9.4, Lemma 9.3, Lemma 7.5, Theorem 7.3, and the inductive argument in §8.
+
+**Status:** source-checked proof reconstruction. This document does **not** claim a new proof independent of Adiprasito. It expands the reductions that are compressed in §9.4, records the exact dependency chain, and marks the points that still require a line-by-line derivation before this repository can claim an independently checked proof.
+
+## 1. Exact target and quantifiers
+
+Let \(M\) be a triangulated rational \((d-1)\)-manifold and \(\mathbb R[M]\) its face ring. Let \(\mathcal R\) denote the admissible Artinian/socle reductions used in the paper, and let \(\mathcal B^*(M)\) denote the quotient of the Artinian reduction by the interior socle.
+
+The Lefschetz assertion is:
+
+- there is an open dense subset \(\mathcal R^\circ\subseteq\mathcal R\);
+- for every \(\mathcal A(M)\in\mathcal R^\circ\), there is an open dense subset \(\mathcal L_{\mathcal A}\subseteq\mathcal A^1(M)\);
+- for every \(k\le d/2\) and every \(\ell\in\mathcal L_{\mathcal A}\), multiplication induces an isomorphism
+  \[
+  \ell^{d-2k}:\mathcal B^k(M)\longrightarrow\mathcal B^{d-k}(M).
+  \]
+
+The second assertion is distinct. The biased Poincaré non-degeneracy on squarefree monomial ideals is asserted under the source's additional qualification: \(\Sigma\) combinatorial, or \(k<d/2\). Do not silently remove that qualification, and do not replace the \(\mathcal B\)-groups in the Lefschetz map by \(\mathcal A\)-groups.
+
+The phrase “open dense” is part of the theorem, not a numerical genericity heuristic. The proof must exhibit non-vanishing conditions in the relevant parameter spaces and establish that the admissible parameter locus is the one being used.
+
+## 2. Logical architecture of the proof
+
+The source's proof architecture is:
+
+1. **Face-ring/socle algebra (§3).** Identify the interior socle with the appropriate manifold homology contribution and define the quotient \(\mathcal B^*(M)\). The Ishida and partition complexes relate the face-ring algebra to simplicial homology.
+2. **Biased pairing and its characterization (§5).** Replace signature/positivity by non-degeneracy on squarefree monomial ideals. Theorem 5.15 translates the required biased pairing into an ambient Lefschetz condition for a suitable hypersurface/envelope.
+3. **Perturbation (§6).** The critical perturbation argument constructs a full Lefschetz element by adding vertex variables successively. At each step the transversal-prime condition is the condition that permits a generic perturbation without losing the required rank.
+4. **Railways (§7).** A railway supplies a hypersurface envelope with an order on its tabula. Theorem 7.3 converts the railway's algebraic conditions into biased Poincaré duality for the target ideal.
+5. **Induction on links and métros (§8).** The hereditary/octavian properties reduce each new vertex step to lower-dimensional links. The inductive hypotheses are used to establish the transversal-prime properties and the two hypotheses of Theorem 7.3.
+6. **Manifold adaptation (§§9.2–9.4).** Replace the sphere's acyclicity conditions by injections into the ambient manifold, and quotient by the interior socle. Suspension plus Lemma 9.3 reduces the general degree to the middle pairing; radial projection transports the railway conditions back to \(M\).
+
+This list is a dependency graph, not a substitute for proving its arrows. In particular, the phrase “the remainder proceeds as before” in §9.4 refers to the substantive §7–8 argument.
+
+## 3. Manifold railway: the exact replacement
+
+For a railway in a triangulated rational \((d-1)\)-manifold \(M\), retain Conditions (1)–(4) from §7.1 and replace the last two acyclicity conditions by:
+
+- (5′) for every initial segment \(W'\), the map \(N_{W'}U\to M\) induces injections in rational homology through degree \(k-2\);
+- (6′) the complementary manifold piece, mapped into \(M\), induces injections in rational homology through degree \(k-2\).
+
+A codimension-zero métro is a railway satisfying (1)–(3), (5′), and (6′). In particular, Condition (4) is retained for a railway but is not included in the stated definition of a métro in §9.3. The paper states that hereditary octavian railways exist in combinatorial \((d-1)\)-manifolds for every subcomplex of dimension at most \(d/2-1\).
+
+The logical role of (5′)–(6′) is ambient: they control the homology terms appearing in the face-ring-to-homology comparison. They are not equivalent to connectedness unless \(k=2\), and cannot be discharged by an \(H_0\)-only check when \(k\ge3\).
+
+## 4. Lemma 9.3: suspension reduction
+
+Write \(\operatorname{susp}^i M\) for the \(i\)-fold suspension, \(n_i\) for the \(i\)-th north pole, and \(\Delta_{i-1}\) for the simplex on the preceding north poles. Assume \(k+i\le d/2\).
+
+Lemma 9.3 identifies two Hall–Laman problems:
+
+\[
+\overline{\mathcal K}^{k+1}
+  (\operatorname{susp}^i M,\Delta_i*M)
+\quad\text{with respect to }x_{n_i},
+\]
+and
+\[
+\overline{\mathcal K}^{k}
+  (\pi\operatorname{susp}^{i-1}M,\pi\Delta_{i-1}*M)
+\quad\text{with respect to }\vartheta.
+\]
+
+Here \(\pi\) is projection along the new suspension direction and \(\vartheta\) is the corresponding height class. The bars and the \(\mathcal K\)-notation are those defined in §§3 and 5 of the source; they must be retained, not replaced by ordinary cohomology groups.
+
+### 4.1. Interior-socle decomposition
+
+The source defines
+\[
+\mathcal B^*(\operatorname{susp}^iM)
+=\mathcal A^*(\operatorname{susp}^iM)/
+  (\operatorname{Soc}^{\circ})^*(\operatorname{susp}^iM),
+\]
+where the interior socle ideal is generated by socle elements in degrees strictly below the top degree \(d+i\).
+
+The key input recalled in §9.4 is
+\[
+(H^{k-1})^{(d)}_{(k)}(M)\cong
+(\operatorname{Soc}^{\circ})^k(M).
+\]
+With suspension vertices chosen colinearly, projection from the suspension point gives the two direct-sum splittings
+\[
+\mathcal A^k(\operatorname{susp}\Delta,
+ \partial\operatorname{susp}\Delta)
+\cong
+\mathcal A^k(\Delta,\partial\Delta)
+\oplus
+\mathcal A^k(\operatorname{st}^{\circ}_{n}
+ \operatorname{susp}\Delta,
+ \operatorname{st}^{\circ}_{n}
+ \partial\operatorname{susp}\Delta),
+\]
+and
+\[
+\mathcal A^k(\operatorname{susp}\Delta)
+\cong
+\mathcal A^k(\Delta)
+\oplus
+\mathcal A^k(\operatorname{st}^{\circ}_{n}
+ \operatorname{susp}\Delta).
+\]
+
+These splittings commute with the decomposition into socles. Consequently the interior socle satisfies the graded decomposition
+\[
+(\operatorname{Soc}^{\circ})^*(\operatorname{susp}^iM)
+\cong
+(\operatorname{Soc}^{\circ})^*(\operatorname{susp}^{i-1}M)
+\oplus
+x_{n_i}(\operatorname{Soc}^{\circ})^*(\operatorname{susp}^{i-1}M).
+\]
+
+This is the essential correction needed for manifolds: the suspension argument must be performed after tracking the interior socle, not merely on the unreduced face ring.
+
+### 4.2. Pairing and Lefschetz-map comparison
+
+For one suspension, the model calculation is Lemma 7.5. After choosing coordinates so that
+\(\vartheta=x_n-x_s\), the relevant diagram has top map
+\[
+\mathcal A^k(\pi\Sigma)
+\xrightarrow{\ \vartheta^{d-2k}\ }
+\mathcal A^{d-k}(\pi\Sigma)
+\]
+and bottom map
+\[
+\mathcal A^{k+1}(\operatorname{susp}\Sigma,s*\Sigma)
+\xrightarrow{\ x_n^{d-2k-1}\ }
+\mathcal A^{d-k}(n*\Sigma).
+\]
+The left vertical map is the composition of cone maps
+\[
+\mathcal A^k(\pi\Sigma)
+\cong\mathcal A^k(n*\Sigma)
+\xrightarrow{-x_n}
+\mathcal A^{k+1}(\operatorname{susp}\Sigma,s*\Sigma),
+\]
+and the right vertical map is the cone isomorphism. The diagram commutes by the relation \(x_n-x_s=\vartheta\) in the chosen linear system. Thus the two multiplication maps are conjugate by isomorphisms. Restricting this diagram to the relevant ideals and their Poincaré-dual subspaces gives the corresponding Hall–Laman equivalence.
+
+For Lemma 9.3 the same comparison is repeated with the interior-socle decomposition in §4.1 inserted at each suspension stage. The source's final sentence “the lemma follows as before” is precisely this iteration.
+
+**Proof obligation not to hide:** a fully expanded proof must write the commutative diagram on the barred \(\overline{\mathcal K}\)-spaces, identify the induced maps on the quotient by \(\operatorname{Soc}^{\circ}\), and verify that both vertical maps remain isomorphisms after quotienting. The two displayed direct-sum decompositions and the socle formula give the required ingredients, but this document does not pretend that the omitted quotient-diagram verification has already been formalized.
+
+## 5. How the suspension reduction yields all degrees
+
+For a target degree \(k\le d/2\), set \(i=d-2k\). Then
+\[
+k+i=d-k\le d/2+i
+\]
+and the \(i\)-fold suspension moves the target to the middle degree of the suspended problem. Iterating Lemma 9.3 reduces the required Hall–Laman statement to the middle-pairing case on the projected/suspended model. The exact indices and the chosen linear system must be tracked at every step; the restriction issue discussed in §8.6 of the source cannot be discarded.
+
+The middle case is then supplied by the railway argument: construct the hereditary octavian railway for the relevant subcomplex, use the radial projection
+\[
+\psi:\operatorname{susp}^iM\setminus\{\text{suspension points}\}\to M,
+\]
+and impose (5′)–(6′) after composition with \(\psi\). The source states that the remainder follows as in §§7–8. The proof still has to verify that the railway construction is compatible with the singular suspension points and that the radial maps give exactly the homology injections needed by the ambient comparison theorem.
+
+## 6. The inductive engine that “as before” invokes
+
+The following implications are the non-optional core of the cited earlier proof.
+
+1. **Railway existence:** Proposition 7.1 supplies a hereditary octavian railway with prescribed tabula, subject to its stated dimensional and inductive hypotheses.
+2. **Algebraic transfer:** Theorem 7.3 says that if (a) the projected height map gives the specified isomorphism from the ambient \(\mathcal B_k\)-space to the relative \(\mathcal A_{k-1}\)-space and (b) the map from the doubled railway algebra onto the indicated homology/stress space is surjective, then biased Poincaré duality holds for the target ideal. Conversely, under (a), biased duality implies (b).
+3. **Link induction:** §8 proves the two hypotheses of Theorem 7.3 by induction over the railway order. The induction uses biased Poincaré duality in lower-dimensional links, the middle Lefschetz isomorphism there, the hereditary/octavian link conditions, and the transversal-prime property.
+4. **Transversal-prime step:** Lemmas 8.2–8.4 identify the relevant orthogonal complements and approximate the kernels by stress subspaces; the biased pairing in lower dimension supplies the needed non-degeneracy.
+5. **Homology comparison:** §§8.3–8.4 identify the algebraic quotient with the relevant simplicial homology/stress quotient. This is where the injection/surjection hypotheses on the railway pieces are used; a dimension count alone is insufficient.
+6. **Perturbation:** Theorem 6.3 and the perturbation machinery of §6 turn the biased-pairing/transversal-prime statements into the generic Lefschetz element. The open-dense conclusion follows from the non-vanishing of the relevant determinant/rank conditions in the admissible parameter spaces.
+
+This is the proof chain to expand, not six independent assumptions that may be asserted without proof. In particular, §8.1 explicitly lists lower-dimensional biased duality, lower-dimensional middle Lefschetz, and transversal-prime properties for sufficiently fine métros as inductive inputs. Their derivation must be included when presenting a self-contained proof.
+
+## 7. Application ledger for Q6 — do not conflate carriers
+
+Two repository targets remain distinct:
+
+- **Track A:** the genus-129 3-manifold double, with \(d=4\), core dimension \(1\), railway parameter \(k=2\), and ambient homology injections only through \(H_0\).
+- **Track B:** the 6-sphere double with the cubical 2-skeleton, with \(d=7\), core dimension \(2\), railway parameter \(k=3\), and ambient injections through \(H_1\).
+
+Track A cannot certify Track B. A cubical CW chain computation cannot replace the simplicial face ring of the same triangulation used for the railway. Neither a toric Chow ring nor the Hesse/Fermat Jacobian ring is the \(\mathcal B^*(M)\) in Theorem 9.2 without a separately proved graded comparison map.
+
+## 8. Exact status
+
+| Item | Status | Reason |
+|---|---|---|
+| Statement and quantifiers of Theorem 9.2 | SOURCE-VERIFIED | Transcribed from v4, §9.2. |
+| Manifold railway replacement (5′)–(6′) | SOURCE-VERIFIED | Transcribed from §9.3; scope distinguished from métro definition. |
+| Suspension splitting and interior-socle recursion | SOURCE-VERIFIED | Displayed explicitly in §9.4. |
+| One-suspension cone comparison | SOURCE-VERIFIED | Lemma 7.5 gives the commutative multiplication-map comparison. |
+| Full barred quotient diagram for Lemma 9.3 | OPEN | Must verify induced cone maps remain isomorphisms after quotient by the interior socle. |
+| Radial railway compatibility at suspension singularities | OPEN | §9.4 states the modification; complete geometric verification remains to be written. |
+| Full expansion of §8 induction in the manifold setting | OPEN | Requires all link, transversal-prime, homology-comparison and perturbation steps with exact hypotheses. |
+| Independent proof of Theorem 9.2 in this repository | OPEN | No claim of completion until all preceding obligations are discharged. |
+
+## 9. Primary source locations
+
+- Adiprasito v4, Theorem 9.2 and §§9.3–9.4: pp. 80–82.
+- Lemma 9.3 and the interior-socle suspension decomposition: §9.4, pp. 81–82.
+- One-suspension cone comparison: Lemma 7.5, p. 63.
+- Railway-to-biased-duality transfer: Theorem 7.3, p. 62.
+- Inductive railway/link argument: §§8.1–8.4, pp. 64–76.
+- Perturbation engine: §6, pp. 47–55.
+- Source PDF: https://webusers.imj-prg.fr/~karim.adiprasito/bpa.pdf
+
+**Conclusion:** the suspension reduction and the dependency chain are now recorded with their exact scope. Theorem 9.2 is not marked proved by this document. The next mathematical task is to complete the quotient-level commutative diagram in Lemma 9.3, then expand the §8 inductive transfer with every lower-dimensional hypothesis discharged.
