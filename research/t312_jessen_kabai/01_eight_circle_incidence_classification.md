@@ -286,6 +286,73 @@ Reproduce with:
   moving bar-and-hinge mechanism and identification with Kabai's eight
   circles.
 
+
+## 9. Binary-octahedral Spin(3) lift of the local Fano–Jitterbug S4
+
+The 24 proper cube rotations have a canonical preimage under
+\[
+\operatorname{Spin}(3)=SU(2)\longrightarrow SO(3)
+\]
+of order 48: the **binary octahedral group** \(2O\). In quaternion form
+its 48 elements are
+\[
+\{\pm1,\pm i,\pm j,\pm k\}
+\;\cup\;
+\left\{\frac{\pm1\pm i\pm j\pm k}{2}\right\}
+\;\cup\;
+\left\{\frac{\pm e_a\pm e_b}{\sqrt2}:0\leq a<b\leq3\right\},
+\]
+where \((e_0,e_1,e_2,e_3)=(1,i,j,k)\). Its projection has kernel
+\(\{+1,-1\}\) and image exactly the 24-matrix T306/T312 rotation group.
+
+The new audit uses exact arithmetic in \(\mathbb Q(\sqrt2)\), with
+rational coefficients represented by Fraction. It verifies:
+- all 48 displayed quaternions have norm one and form a group;
+- their quaternion action on \(\mathbb R^3\) gives exactly the 24
+  proper cube-rotation matrices;
+- every rotation has exactly two preimages \(q,-q\);
+- a deterministic section \(s:S_4\to2O\) defines a central sign
+  \[
+  s(g)s(h)=\epsilon(g,h)s(gh),\qquad \epsilon(g,h)\in\{\pm1\};
+  \]
+- associativity gives the exact 2-cocycle identity
+  \[
+  \epsilon(g,h)\epsilon(gh,k)
+  =\epsilon(h,k)\epsilon(g,hk).
+  \]
+
+The audit exhausts all \(24^3=13,824\) triples for this identity. It
+also rechecks the T312 \(\mathbb Z/6\) moving-frame phase identity on
+all \(24^2\times4=2,304\) pairs/positive tetrahedral axes using the
+same projected rotations. The two data are complementary, not
+interchangeable: \(t(g,u)\) records the in-plane frame phase, whereas
+\(\epsilon(g,h)\) records the sign ambiguity in composing Spin lifts.
+
+This is the precise local spinorial extension:
+\[
+1\longrightarrow\{\pm1\}
+\longrightarrow 2O
+\longrightarrow S_4
+\longrightarrow1.
+\]
+It supplies a genuine \(Spin(3)\) lift of each local Fano \(S_4\)
+fibre and its Jitterbug rotation representation. It does **not** supply
+a lift of the entire \(GL(3,2)\) group into \(Spin(3)\), nor does it
+show that the ordinary Jitterbug interval is a closed physical spinor
+cycle. As T307 establishes, the single-panel interval has relative
+rotation \(2\pi/3\); only a full \(2\pi\) loop in \(SO(3)\) lifts
+from \(+1\) to \(-1\), and a \(4\pi\) loop returns to \(+1\).
+
+Reproduce with:
+python3 scripts/audits/t312_binary_octahedral_spin_lift.py
+
+- **EXACT_CERTIFICATE:** binary-octahedral group and double-cover projection.
+- **EXACT_CERTIFICATE:** central sign 2-cocycle and its identity.
+- **EXACT_CERTIFICATE:** local Fano S4 Spin(3) lift compatible with the
+  T312 frame-phase cocycle after projection.
+- **NOT CLAIMED:** a global \(GL(3,2)\to Spin(3)\) lift or a physical
+  720-degree return of the complete Jitterbug linkage.
+
 ## 7. Epistemic labels
 
 | Statement | Status |
