@@ -1621,6 +1621,7 @@ It is the image of the ambient restriction map
 \tag{26.4}
 \]
 Thus the domain is the ambient cohomological quotient \(\mathcal B^*(M)\), while the target and image are in the Weil-dual stress spaces. It is not a span of cohomological star algebras inside \(\mathcal B^*(M)\), nor a direct sum of independently chosen polynomial restrictions.
+
 ### 26.2. The two pairs in the suspension lemma
 
 Put
