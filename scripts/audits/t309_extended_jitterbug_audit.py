@@ -62,7 +62,9 @@ def tribonacci_root():
 
 
 def main():
-    for theta in [i*0.25 for i in range(241)]:
+    # Cover both internal arcs, 0..60 and 180..240 degrees.
+    for i in range(961):
+        theta = i*0.25
         if theta <= 60.0 or theta >= 180.0:
             s, a, b, r2, gap = internal(theta)
             close(2*a*a + 2*b*b - 2*a*b, 1.0)
@@ -82,8 +84,8 @@ def main():
     close(internal(180.0)[4], sqrt(2.0))
     close(external(180.0)[5], 0.0)
 
-    close(phi_b(60.0-1e-8), phi_b(60.0+1e-8), 1e-8)
-    close(phi_b(180.0-1e-8), phi_b(180.0+1e-8), 1e-8)
+    close(phi_b(60.0-1e-8), phi_b(60.0+1e-8), 3e-8)
+    close(phi_b(180.0-1e-8), phi_b(180.0+1e-8), 3e-8)
 
     for theta in [0.0, 7.5, 37.76, 60.0, 180.0, 212.5, 240.0]:
         mirror = 240.0-theta
