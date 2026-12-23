@@ -1,6 +1,16 @@
 name: T148 original Q6 plaquette curvature
 
 on:
+  push:
+    branches:
+      - research/t148-original-q6-plaquette-curvature
+    paths:
+      - "data/psu_fibre_connection_matrices.npz"
+      - "scripts/audit_t143b_original_archive_q6_plaquettes.py"
+      - "scripts/audit_t148_original_q6_plaquette_curvature.py"
+      - "tests/test_t148_original_q6_plaquette_curvature.py"
+      - "theorems/T148-original-q6-plaquette-curvature.md"
+      - ".github/workflows/t148-original-q6-plaquette-curvature.yml"
   pull_request:
     paths:
       - "data/psu_fibre_connection_matrices.npz"
