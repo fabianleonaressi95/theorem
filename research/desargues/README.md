@@ -4,61 +4,61 @@
 
 ## Theorem
 
-Let the projective plane be \\(\\mathbf P^2(K)\\), where \\(K\\) is a field. Let
-\\(A,B,C\\) and \\(A',B',C'\\) be two triangles perspective from a point \\(O\\):
-the three lines \\(AA'\\), \\(BB'\\), \\(CC'\\) pass through \\(O\\). Assume the
+Let the projective plane be \(\mathbf P^2(K)\), where \(K\) is a field. Let
+\(A,B,C\) and \(A',B',C'\) be two triangles perspective from a point \(O\):
+the three lines \(AA'\), \(BB'\), \(CC'\) pass through \(O\). Assume the
 corresponding side lines are distinct, so their pairwise intersections
-\\(X=AB\\cap A'B'\\), \\(Y=AC\\cap A'C'\\), and \\(Z=BC\\cap B'C'\\) are defined.
-Then \\(X,Y,Z\\) are collinear.
+\(X=AB\cap A'B'\), \(Y=AC\cap A'C'\), and \(Z=BC\cap B'C'\) are defined.
+Then \(X,Y,Z\) are collinear.
 
 The proof below is a coordinate proof in a Desarguesian projective plane
-\\(\\mathbf P^2(K)\\); it does not claim to prove Desargues for arbitrary
+\(\mathbf P^2(K)\); it does not claim to prove Desargues for arbitrary
 non-Desarguesian projective planes.
 
 ## Coordinate normalization
 
-Choose projective coordinates so that \\(O=(0:0:1)\\). Since each pair of
-corresponding vertices lies on a line through \\(O\\), and neither vertex
-is \\(O\\), homogeneous rescaling lets us write
+Choose projective coordinates so that \(O=(0:0:1)\). Since each pair of
+corresponding vertices lies on a line through \(O\), and neither vertex
+is \(O\), homogeneous rescaling lets us write
 
-\\[
-\\begin{aligned}
- A&=(a:b:u), & A'&=(a:b:u'),\\\\
- B&=(c:d:v), & B'&=(c:d:v'),\\\\
+\[
+\begin{aligned}
+ A&=(a:b:u), & A'&=(a:b:u'),\\
+ B&=(c:d:v), & B'&=(c:d:v'),\\
  C&=(e:f:w), & C'&=(e:f:w').
-\\end{aligned}
-\\]
+\end{aligned}
+\]
 
 The same first two coordinates in each pair encode perspectivity from
-\\(O\\). The triples \\((a,b)\\), \\((c,d)\\), and \\((e,f)\\) are nonzero.
+\(O\). The triples \((a,b)\), \((c,d)\), and \((e,f)\) are nonzero.
 
-For homogeneous vectors \\(P,Q\\), the line they span is represented by
-\\(P\\times Q\\). Two distinct lines represented by \\(l,m\\) meet at
-the point represented by \\(l\\times m\\). Thus representatives of
+For homogeneous vectors \(P,Q\), the line they span is represented by
+\(P\times Q\). Two distinct lines represented by \(l,m\) meet at
+the point represented by \(l\times m\). Thus representatives of
 the three side intersections are
 
-\\[
-\\begin{aligned}
- X&=(A\\times B)\\times(A'\\times B'),\\\\
- Y&=(A\\times C)\\times(A'\\times C'),\\\\
- Z&=(B\\times C)\\times(B'\\times C').
-\\end{aligned}
-\\]
+\[
+\begin{aligned}
+ X&=(A\times B)\times(A'\times B'),\\
+ Y&=(A\times C)\times(A'\times C'),\\
+ Z&=(B\times C)\times(B'\times C').
+\end{aligned}
+\]
 
 ## Universal algebraic identity
 
 Collinearity is equivalent to the vanishing of the determinant with columns
-\\(X,Y,Z\\). Substitution gives the polynomial identity
+\(X,Y,Z\). Substitution gives the polynomial identity
 
-\\[
-\\det\\!\\left[
- (A\\times B)\\times(A'\\times B'),\\
- (A\\times C)\\times(A'\\times C'),\\
- (B\\times C)\\times(B'\\times C')
-\\right]=0.
-\\]
+\[
+\det\!\left[
+ (A\times B)\times(A'\times B'),\
+ (A\times C)\times(A'\times C'),\
+ (B\times C)\times(B'\times C')
+\right]=0.
+\]
 
-The audit computes this determinant as a polynomial over \\(\\mathbb Z\\)
+The audit computes this determinant as a polynomial over \(\mathbb Z\)
 and requires the polynomial to be exactly zero. Therefore its specialization
 vanishes over every commutative field, including fields of characteristic
 two or three. This is the general algebraic step; finite-field checks are
@@ -73,10 +73,10 @@ configuration. The geometric interpretation additionally requires:
    pairwise nonproportional vertices, so its side-line cross products are
    nonzero.
 2. Each corresponding pair of side-line representatives is nonproportional:
-   \\(AB\\ne A'B'\\), \\(AC\\ne A'C'\\), and \\(BC\\ne B'C'\\).
+   \(AB\ne A'B'\), \(AC\ne A'C'\), and \(BC\ne B'C'\).
    Hence each second cross product is nonzero and represents the unique
    projective intersection.
-3. The concurrent-center normalization is legitimate: \\(O\\) is distinct
+3. The concurrent-center normalization is legitimate: \(O\) is distinct
    from the six vertices, and the first two coordinates of each ray are not
    both zero.
 
@@ -97,12 +97,12 @@ touching these files.
 
 ## Scope and epistemic status
 
-- **PROVED:** Desargues' theorem in \\(\\mathbf P^2(K)\\), for a field
-  \\(K\\), under the stated nondegeneracy assumptions. The proof is the
+- **PROVED:** Desargues' theorem in \(\mathbf P^2(K)\), for a field
+  \(K\), under the stated nondegeneracy assumptions. The proof is the
   universal cross-product determinant identity plus the projective
   interpretation of nonzero representatives.
 - **EXACT_CERTIFICATE:** the committed symbolic audit checks the full
-  determinant identity over \\(\\mathbb Z\\); rational and
+  determinant identity over \(\mathbb Z\); rational and
   small-characteristic checks are independent regressions.
 - **OPEN:** deriving Desargues from Pappus' axiom alone in an abstract
   incidence plane (Hessenberg's theorem) remains a separate problem.
