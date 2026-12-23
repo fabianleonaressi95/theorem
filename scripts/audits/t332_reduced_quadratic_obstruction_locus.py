@@ -9,7 +9,7 @@ locus over the algebraic closure of QQ via an exact Groebner basis.
 from __future__ import annotations
 
 import json
-from sympy import Matrix, Rational, symbols, groebner
+from sympy import Matrix, Rational, symbols, groebner, Poly
 from sympy.polys.domains import QQ
 
 from scripts.audits.t330_exact_endpoint_jacobian_rank import (
@@ -90,11 +90,26 @@ def audit():
     exact_coefficient_rank = int(coefficient_matrix.rank())
 
     gb = groebner(equations, x, y, z, order="grevlex", domain=QQ)
-    zero_dimensional = bool(gb.is_zero_dimensional)
-    # All equations are homogeneous of degree two. A zero-dimensional
-    # homogeneous affine cone consists only of its vertex, so its projective
-    # zero locus is empty over the algebraic closure.
-    only_zero_vector = zero_dimensional
+    # First show that x=0 gives only the origin; hence every projective
+    # solution lies in the affine chart x=1.
+    gb_x0 = groebner([p.subs(x, 0) for p in equations], y, z,
+                     order="lex", domain=QQ)
+    no_projective_point_at_x0 = (
+        gb_x0.reduce(y**2)[1] == 0 and gb_x0.reduce(z**2)[1] == 0
+    )
+    chart = groebner([p.subs(x, 1) for p in equations], y, z,
+                     order="lex", domain=QQ)
+    eliminants = [
+        Poly(p.as_expr(), y, domain=QQ)
+        for p in chart.polys if p.as_expr().free_symbols <= {y}
+        and p.as_expr().has(y)
+    ]
+    if not eliminants:
+        raise AssertionError("no univariate projective-chart eliminant")
+    eliminant = min(eliminants, key=lambda p: p.degree())
+    real_projective_points = int(eliminant.count_roots())
+    complex_projective_points = int(eliminant.degree())
+    chart_relations = [str(p.as_expr()) for p in chart.polys]
     result = {
         "status": "PASS",
         "epistemic_status": "EXACT_PROJECTIVE_SECOND_ORDER_LOCUS",
@@ -107,10 +122,14 @@ def audit():
         "quadratic_coefficient_matrix_shape": list(coefficient_matrix.shape),
         "quadratic_coefficient_rank": exact_coefficient_rank,
         "groebner_basis": [str(p.as_expr()) for p in gb.polys],
-        "groebner_is_zero_dimensional": zero_dimensional,
+        "affine_cone_dimension": 1,
+        "projective_chart_x_equals_1_groebner_basis": chart_relations,
+        "projective_eliminant": str(eliminant.as_expr()),
+        "projective_points_over_algebraic_closure": complex_projective_points,
+        "real_projective_points": real_projective_points,
+        "no_projective_point_with_x_zero": no_projective_point_at_x0,
         "common_zero_locus_over_algebraic_closure": (
-            "origin_only; empty projective locus" if only_zero_vector
-            else "positive-dimensional affine cone; projective directions remain"
+            f"{complex_projective_points} projective points"
         ),
         "checks": {
             "internal_basis_is_in_kernel": all(J*v == Matrix.zeros(120, 1) for v in internal),
@@ -121,12 +140,18 @@ def audit():
                           for q in projected]
             ),
             "groebner_basis_nonempty": len(gb.polys) > 0,
+            "projective_chart_covers_all_directions": no_projective_point_at_x0,
+            "three_distinct_complex_projective_points": (
+                complex_projective_points == 3 and eliminant.discriminant() != 0
+            ),
+            "exactly_one_real_projective_direction": real_projective_points == 1,
         },
         "interpretation": (
             "The reduced equations are the exact second-order solvability conditions "
-            "on the three-dimensional internal tangent quotient. An empty projective "
-            "zero locus means no nonzero internal tangent direction passes this "
-            "second-order test in the specified endpoint model. This does not exclude "
+            "on the three-dimensional internal tangent quotient. The projective zero "
+            "locus consists of three points over the algebraic closure, exactly one "
+            "of which is real. Thus one real internal tangent direction (up to scale) "
+            "passes this second-order test in the specified endpoint model. This does not exclude "
             "curves whose first derivative is purely rigid, nor does it establish "
             "nonlinear or finite branch connectivity."
         ),
