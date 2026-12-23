@@ -3,7 +3,10 @@
 
 import json
 
-from scripts.audits.t316_integral_swap_eigensublattices import run_audit
+try:
+    from t316_integral_swap_eigensublattices import run_audit as run_audit_imported
+except ModuleNotFoundError:
+    from scripts.audits.t316_integral_swap_eigensublattices import run_audit as run_audit_imported
 
 
 def mat_mul(a, b, p=2):
@@ -41,7 +44,7 @@ def rank_f2(matrix):
 
 
 def run_audit():
-    integral = run_audit_integral()
+    integral = run_audit_imported()
     swap = [[0, 1], [1, 0]]
     identity = [[1, 0], [0, 1]]
     nilpotent = mat_sub(swap, identity)
@@ -95,13 +98,6 @@ def run_audit():
         ),
     }
 
-
-def run_audit_integral():
-    return run_audit_imported()
-
-
-# Keep the imported audit name distinct from this module's run_audit.
-from scripts.audits.t316_integral_swap_eigensublattices import run_audit as run_audit_imported
 
 
 if __name__ == "__main__":
