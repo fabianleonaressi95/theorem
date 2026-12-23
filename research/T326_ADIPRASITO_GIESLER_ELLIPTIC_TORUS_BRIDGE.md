@@ -109,18 +109,19 @@ Since the pairing is perfect and \(L\) is a line, \(\dim\operatorname{Ann}(L)=8\
 \[
 \mathcal B^2/\operatorname{Ann}(L)\cong L^*
 \]
-is one-dimensional. Thus the paired subquotient is
-\[
-L\quad\text{and}\quad \mathcal B^2/\operatorname{Ann}(L),
-\]
-with its induced perfect pairing. This is not a quotient of both 9-dimensional spaces preserving the entire original pairing; it is a line and its dual quotient.
+is one-dimensional. Thus the paired subquotient is \(L\) and its dual quotient. This is not a quotient of both 9-dimensional spaces preserving the entire original pairing.
 
-The new exact audit constructs the \(9\times15\) multiplication matrix \(B\), verifies \(\operatorname{rank}_{\mathbb Q}B=9\) and \(\dim\ker B=6\), solves \(B\beta=e_1\) over \(\mathbb Q\), and checks that the resulting class satisfies
+The exact audit constructs the \(9\times15\) multiplication matrix \(B\), verifies \(\operatorname{rank}_{\mathbb Q}B=9\) and \(\dim\ker B=6\), and solves \(B\beta=e_1\) over \(\mathbb Q\). In the certified 15-element degree-two quotient basis, one exact solution is
 \[
+\beta=(0,72,100,0,48,60,-7,8,0,0,0,0,39,0,0)^T.
+\]
+It satisfies
+\[
+B\beta=e_1,\qquad
 \langle u,\beta\rangle=1,\qquad
 \langle x_i,\beta\rangle=0\quad(i=2,\ldots,9).
 \]
-Hence \([\beta]\) is an exact representative of the dual generator in the quotient. The kernel of restriction to \(L\) is precisely the eight-dimensional annihilator.
+The annihilator has dimension 14 in \(A^2\), contains the 6-dimensional socle, and therefore has dimension 8 in \(\mathcal B^2\). The rank-one quotient has dimension \(9-8=1\).
 
 On the Giesler side, the Fermat cubic has the nonzero holomorphic residue form
 \[
@@ -133,7 +134,7 @@ u\longmapsto\omega,\qquad
 [\beta]\longmapsto
 \frac{\overline{\omega}}{\int_E\omega\wedge\overline{\omega}}.
 \]
-The induced Hodge cup pairing is then normalized to \(1\), matching the exact Artinian pairing \(\langle u,\beta\rangle=1\).
+The induced Hodge cup pairing is normalized to \(1\), matching the exact Artinian pairing \(\langle u,\beta\rangle=1\).
 
 **Status and boundary.** The rank-one paired subquotient and its rational dual representative are **EXACT_CERTIFICATE** for the chosen l.s.o.p. and marked vertex. The Hodge-line comparison is an explicitly normalized, choice-dependent identification. It is not a canonical map independent of the marking, not an isomorphism of the full graded algebras, not a ring homomorphism, and not an infinitesimal Torelli theorem in dimension two. Compatibility with the period map under variation of the Laurent polynomial remains **OPEN**.
 
