@@ -5,7 +5,7 @@ from itertools import permutations
 from scripts.audit_t308_kabai_eight_circles import (
     VERTICES, audit, circle_family, dot, permutation_matrix,
     permutation_sign, mat_transpose, mat_mul, det3, IDENTITY,
-    mat_vec, scale_matrix,
+    mat_vec, scale_matrix, compose_permutations, proper_rotation_matrix,
 )
 
 
@@ -68,6 +68,23 @@ class T308KabaiEightCirclesTests(unittest.TestCase):
                                              tuple(-x for x in VERTICES[p[i]])))
         self.assertEqual(self.result["s4_permutations_checked"], 24)
         self.assertTrue(self.result["proper_rotation_s4_circle_invariance"])
+
+    def test_s4_representation_law_and_all_circle_planes(self):
+        perms = tuple(permutations(range(4)))
+        rho = {p: proper_rotation_matrix(p) for p in perms}
+        circles = set(circle_family())
+        checks = 0
+        for p in perms:
+            sign = permutation_sign(p)
+            for q in perms:
+                composed = compose_permutations(p, q)
+                self.assertEqual(mat_mul(rho[p], rho[q]), rho[composed])
+                checks += 1
+            for i in range(4):
+                for eps in (-1, 1):
+                    self.assertIn((p[i], int(sign * eps)), circles)
+        self.assertEqual(checks, 576)
+        self.assertEqual(self.result["s4_representation_product_checks"], 576)
 
     def test_no_claim_of_source_coordinate_identity_or_continuous_motion(self):
         self.assertEqual(
