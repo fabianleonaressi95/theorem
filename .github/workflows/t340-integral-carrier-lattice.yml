@@ -1,0 +1,27 @@
+name: T340 integral carrier lattice audit
+on:
+  push:
+    branches:
+      - research/t340-integral-carrier-lattice-audit
+  pull_request:
+    paths:
+      - "scripts/audits/t340_integral_carrier_lattice.py"
+      - "tests/test_t340_*.py"
+      - "research/t340_integral_carrier_lattice/**"
+      - ".github/workflows/t340-integral-carrier-lattice.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-integral-lattice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install exact arithmetic dependency
+        run: python -m pip install sympy
+      - name: Run T340 exact integral-lattice audit
+        run: python scripts/audits/t340_integral_carrier_lattice.py
