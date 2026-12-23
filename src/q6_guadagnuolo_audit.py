@@ -106,22 +106,48 @@ def harmonic_morphism_audit(
     }
 
 
-def random_partition_conformality_residual(seed: int = 20261223, k: int = 3) -> float:
-    """Negative control: a random balanced 8-partition of Q6 is NOT horizontally conformal."""
+def random_partition_conformality_audit(seed: int = 20261223, k: int = 3) -> dict:
+    """Full negative control, retaining zero exit counts and non-neighbor images."""
+    if not 1 <= k < 6:
+        raise ValueError("k must be in 1..5")
     rng = np.random.default_rng(seed)
     A6 = np.zeros((64, 64), dtype=int)
     for u in range(64):
         for b in range(6):
             A6[u, u ^ (1 << b)] = 1
+    Ak = _qk_adjacency(k)
     labels = np.repeat(np.arange(1 << k), 64 >> k)
     rng.shuffle(labels)
-
-    # Check variance of neighbor counts across distinct target macro-sets
-    variances = []
+    variances, spreads = [], []
+    nonconformal_vertices = 0
+    nonadjacent_image_edges = 0
     for u in range(64):
         nbrs_u = np.nonzero(A6[u])[0]
-        counts = [int(np.sum(labels[nbrs_u] == m)) for m in range(1 << k) if m != labels[u]]
-        nonzero_counts = [c for c in counts if c > 0]
-        if len(nonzero_counts) >= 2:
-            variances.append(float(np.var(nonzero_counts)))
-    return float(np.mean(variances)) if variances else 0.0
+        y = int(labels[u])
+        target_neighbors = np.nonzero(Ak[y])[0]
+        counts = [int(np.sum(labels[nbrs_u] == z)) for z in target_neighbors]
+        variances.append(float(np.var(counts)))
+        spreads.append(int(max(counts) - min(counts)))
+        if len(set(counts)) > 1:
+            nonconformal_vertices += 1
+        nonadjacent_image_edges += sum(
+            1 for v in nbrs_u
+            if labels[v] != y and Ak[y, int(labels[v])] == 0
+        )
+    return {
+        "seed": seed,
+        "target_dimension": k,
+        "balanced_fiber_size": 64 >> k,
+        "mean_exit_count_variance_including_zeros": float(np.mean(variances)),
+        "nonconformal_vertices": nonconformal_vertices,
+        "nonadjacent_image_edges": int(nonadjacent_image_edges),
+        "max_exit_count_spread": int(max(spreads)),
+        "horizontally_conformal": nonconformal_vertices == 0 and nonadjacent_image_edges == 0,
+    }
+
+
+def random_partition_conformality_residual(seed: int = 20261223, k: int = 3) -> float:
+    """Backward-compatible scalar: mean variance with zero counts retained."""
+    return random_partition_conformality_audit(seed=seed, k=k)[
+        "mean_exit_count_variance_including_zeros"
+    ]
