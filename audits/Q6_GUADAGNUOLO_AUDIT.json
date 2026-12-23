@@ -12,9 +12,9 @@
       "kernel_dim": 2,
       "laplacian_min_eig": -3.2752324616888405e-15,
       "bochner_min_eig": -3.2752324616888405e-15,
-      "forman_min_eig": 0.0,
-      "forman_max_eig": 0.0,
-      "reconstruction_error_fro": 0.0
+      "forman_min_eig": 0,
+      "forman_max_eig": 0,
+      "reconstruction_error_fro": 0
     },
     "flat_r2_deg1": {
       "degree": 1,
@@ -23,9 +23,9 @@
       "kernel_dim": 0,
       "laplacian_min_eig": 1.9999999999999876,
       "bochner_min_eig": -7.67190817216475e-15,
-      "forman_min_eig": 2.0,
-      "forman_max_eig": 2.0,
-      "reconstruction_error_fro": 0.0
+      "forman_min_eig": 2,
+      "forman_max_eig": 2,
+      "reconstruction_error_fro": 0
     },
     "flat_r2_deg2": {
       "degree": 2,
@@ -34,9 +34,9 @@
       "kernel_dim": 0,
       "laplacian_min_eig": 3.999999999999999,
       "bochner_min_eig": -5.785302792382652e-16,
-      "forman_min_eig": 4.0,
-      "forman_max_eig": 4.0,
-      "reconstruction_error_fro": 0.0
+      "forman_min_eig": 4,
+      "forman_max_eig": 4,
+      "reconstruction_error_fro": 0
     },
     "curved_r2_deg0": {
       "degree": 0,
@@ -47,7 +47,7 @@
       "bochner_min_eig": 1.3138789096479944,
       "forman_min_eig": -1.783259208671509e-15,
       "forman_max_eig": 1.809505125131664e-15,
-      "reconstruction_error_fro": 0.0
+      "reconstruction_error_fro": 0
     },
     "curved_r2_deg1": {
       "degree": 1,
@@ -58,7 +58,7 @@
       "bochner_min_eig": 2.055392379419347,
       "forman_min_eig": -4.568694233016261,
       "forman_max_eig": 1.9999999999999991,
-      "reconstruction_error_fro": 0.0
+      "reconstruction_error_fro": 0
     },
     "curved_r2_deg2": {
       "degree": 2,
@@ -69,11 +69,34 @@
       "bochner_min_eig": 11.999999999999977,
       "forman_min_eig": -12.000000000000005,
       "forman_max_eig": -11.999999999999991,
-      "reconstruction_error_fro": 0.0
+      "reconstruction_error_fro": 0
     }
   },
   "harmonic_morphisms_q6": {
-    "Q6_to_Q3_left": {
+    "Q6_to_Q1": {
+      "map": "Q6 -> Q1",
+      "kept_axes": [
+        0
+      ],
+      "weak_homomorphism": true,
+      "horizontally_conformal": true,
+      "constant_exit_multiplicity": 1,
+      "rw_laplacian_intertwining_fro": 2.220446049250313e-16,
+      "time_rescaling_factor": 0.16666666666666666
+    },
+    "Q6_to_Q2": {
+      "map": "Q6 -> Q2",
+      "kept_axes": [
+        0,
+        1
+      ],
+      "weak_homomorphism": true,
+      "horizontally_conformal": true,
+      "constant_exit_multiplicity": 1,
+      "rw_laplacian_intertwining_fro": 4.440892098500626e-16,
+      "time_rescaling_factor": 0.3333333333333333
+    },
+    "Q6_to_Q3": {
       "map": "Q6 -> Q3",
       "kept_axes": [
         0,
@@ -83,20 +106,7 @@
       "weak_homomorphism": true,
       "horizontally_conformal": true,
       "constant_exit_multiplicity": 1,
-      "rw_laplacian_intertwining_fro": 8.308148362110449e-16,
-      "time_rescaling_factor": 0.5
-    },
-    "Q6_to_Q3_right": {
-      "map": "Q6 -> Q3",
-      "kept_axes": [
-        3,
-        4,
-        5
-      ],
-      "weak_homomorphism": true,
-      "horizontally_conformal": true,
-      "constant_exit_multiplicity": 1,
-      "rw_laplacian_intertwining_fro": 8.308148362110449e-16,
+      "rw_laplacian_intertwining_fro": 0,
       "time_rescaling_factor": 0.5
     },
     "Q6_to_Q4": {
@@ -113,7 +123,57 @@
       "rw_laplacian_intertwining_fro": 8.881784197001252e-16,
       "time_rescaling_factor": 0.6666666666666666
     },
-    "random_8part_exit_variance": 0.3123220486111111
+    "Q6_to_Q5": {
+      "map": "Q6 -> Q5",
+      "kept_axes": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "weak_homomorphism": true,
+      "horizontally_conformal": true,
+      "constant_exit_multiplicity": 1,
+      "rw_laplacian_intertwining_fro": 4.965068306494546e-16,
+      "time_rescaling_factor": 0.8333333333333334
+    },
+    "Q6_to_Q3_right": {
+      "map": "Q6 -> Q3",
+      "kept_axes": [
+        3,
+        4,
+        5
+      ],
+      "weak_homomorphism": true,
+      "horizontally_conformal": true,
+      "constant_exit_multiplicity": 1,
+      "rw_laplacian_intertwining_fro": 0,
+      "time_rescaling_factor": 0.5
+    },
+    "Q6_to_Q3_nonconsecutive": {
+      "map": "Q6 -> Q3",
+      "kept_axes": [
+        0,
+        2,
+        4
+      ],
+      "weak_homomorphism": true,
+      "horizontally_conformal": true,
+      "constant_exit_multiplicity": 1,
+      "rw_laplacian_intertwining_fro": 0,
+      "time_rescaling_factor": 0.5
+    },
+    "random_balanced_partition_negative_control": {
+      "seed": 20261223,
+      "target_dimension": 3,
+      "balanced_fiber_size": 8,
+      "mean_exit_count_variance_including_zeros": 0.5,
+      "nonconformal_vertices": 56,
+      "nonadjacent_image_edges": 196,
+      "max_exit_count_spread": 4,
+      "horizontally_conformal": false
+    }
   },
   "cheeger_and_frustration_q6": {
     "flat_r2": {
@@ -140,8 +200,8 @@
       "state_space": "V(Q6) x S^1",
       "steps_simulated": 50,
       "max_transition_prob_sum_error": 1.1102230246251565e-16,
-      "max_orientation_norm_drift": 0.0,
-      "isotropic_expectation_match_error": 0.0
+      "max_orientation_norm_drift": 0,
+      "isotropic_expectation_match_error": 0
     },
     "curved_r2": {
       "state_space": "V(Q6) x S^1",
@@ -153,7 +213,7 @@
   },
   "conviction_score_sheaf_mpnn_q6": {
     "task": "synthetic_q6_heterophilic_parity",
-    "trained_accuracy": 1.0,
+    "trained_accuracy": 1,
     "trained_loss": 0.0015580530612597575,
     "forman_profile_mean_trace": -1.5543122344752192e-15,
     "conviction_min": 4.4161960400071605,
@@ -161,17 +221,17 @@
     "intervention_k": 12,
     "remove_top_k_conviction": {
       "bce_loss": 0.03258154375785175,
-      "accuracy": 1.0,
+      "accuracy": 1,
       "loss_increase": 0.031023490696591993
     },
     "remove_random_k": {
       "bce_loss": 0.012792991897995033,
-      "accuracy": 1.0,
+      "accuracy": 1,
       "loss_increase": 0.011234938836735275
     },
     "remove_bottom_k_conviction": {
       "bce_loss": 0.012391596018525868,
-      "accuracy": 1.0,
+      "accuracy": 1,
       "loss_increase": 0.01083354295726611
     }
   }
