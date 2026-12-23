@@ -12,6 +12,7 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 
 from src.q6_guadagnuolo_audit import (
+    anisotropic_bochner_sheaf_example,
     anisotropic_gremban_walk_audit,
     bochner_forman_q6_audit,
     cheeger_frustration_audit,
@@ -56,7 +57,8 @@ def main() -> None:
         },
         "gremban_random_walk_q6": {
             "flat_r2": anisotropic_gremban_walk_audit(flat, n_steps=50),
-            "curved_r2": anisotropic_gremban_walk_audit(curved, n_steps=50),
+            "curved_r2_isotropic": anisotropic_gremban_walk_audit(curved, n_steps=50),
+            "anisotropic_gl2": anisotropic_gremban_walk_audit(anisotropic_bochner_sheaf_example(), n_steps=50),
         },
         "conviction_score_sheaf_mpnn_q6": train_q6_sheaf_mpnn_conviction_audit(),
     }
