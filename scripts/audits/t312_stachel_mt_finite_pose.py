@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Finite rigid-body reconstruction of Stachel tetrahedral branch M_T.
+"""Audit a candidate finite coordinate realization for the Stachel M_T description.
 
 Four regular-tetrahedron face planes carry two symmetric equilateral panels
 each. For each oriented face cycle, the two panels use edge fractions r and
@@ -116,14 +116,14 @@ def audit(r=0.37,samples=100):
     assert max_side_err<1e-9
     assert max_dot_err<1e-9
     assert max_parallel_err<1e-9
-    return {"status":"PASS","branch":"Stachel M_T tetrahedral branch",
+    return {"status":"PASS","branch":"candidate symmetric-pair tetrahedral coordinate model",
         "samples":samples,"panel_bodies":8,"DAP_bodies":12,"revolute_incidences":24,
         "max_panel_side_error":max_side_err,"max_panel_axis_local_error":max_parallel_err,
         "max_DAP_axis_dot_error_from_1_over_3":max_dot_err,
         "max_DAP_axis_dot_error_from_1_over_3":max_dot_err,
         "panel_side_formula":"L*sqrt(3*r^2-3*r+1), with L=1/sqrt(3*r^2-3*r+1)",
-        "epistemic_status":"NUMERICALLY_CHECKED_EXACT_COORDINATE_CONSTRUCTION; TETRAHEDRAL_BRANCH_BODY_POSES",
-        "limits":"does not yet prove M_O-M_T common 3D pose, tangent matching, or global closed-loop SU(2) holonomy"}
+        "epistemic_status":"NUMERICALLY_CHECKED_CANDIDATE_COORDINATE_MODEL; SIGNED_STACHEL_TRACE_PARAMETER_MATCH_OPEN",
+        "limits":"candidate is not yet identified with Stachel signed trace variables (a_i,b_i,d); no M_O-M_T common 3D pose, tangent matching, or global closed-loop SU(2) holonomy is claimed"}
 
 if __name__=="__main__":
     print(json.dumps(audit(),indent=2))
