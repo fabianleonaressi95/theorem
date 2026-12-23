@@ -1,0 +1,21 @@
+name: T329 singular-spectrum and M_T proximity audit
+on:
+  push:
+    branches:
+      - research/t329-mt-distance-singular-monitor
+  pull_request:
+    branches:
+      - research/t327-pseudo-arclength-frozen-variety
+jobs:
+  singular-spectrum-and-mt-distance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install numerical dependencies
+        run: python -m pip install numpy==2.2.6 scipy==1.15.3
+      - name: Run T329 singular-spectrum and M_T proximity audit
+        run: python scripts/audits/t329_mt_distance_singular_monitor.py
