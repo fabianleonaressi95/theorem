@@ -240,6 +240,9 @@ def jacobian_report(mask):
         "max_abs_axis_dot": max(
             abs(x) for edge in edge_reports for x in edge["axis_dot_products"]
         ),
+        "axis_dot_products_flat": [
+            x for edge in edge_reports for x in edge["axis_dot_products"]
+        ],
         "edge_pairing_bits": [x["matching_bit"] for x in edge_reports],
     }
 
@@ -256,11 +259,6 @@ def audit():
     # Jacobian as lambda approaches 1/2 from below. Singular values are
     # invariant under row/column permutations induced by DAP relabelling.
     interior_checks = []
-    endpoint_sv = np.linalg.svd(
-        np.vstack([
-            joint_rows(*endpoint_geometry(0)[:2], {})  # unreachable sentinel
-        ]), compute_uv=False
-    ) if False else None
     poses0, records0, _ = endpoint_geometry(0)
     ids0 = sorted(poses0, key=lambda x: (x[0], x[1]))
     idx0 = {body_id: i for i, body_id in enumerate(ids0)}
@@ -295,6 +293,10 @@ def audit():
             x["quotient_shape"] == [120, 114] for x in reports
         ),
         "continuation_is_mask_zero": continuation["edge_pairing_bits"] == [0] * 6,
+        "all_dap_axis_angles_have_abs_dot_one_third": all(
+            abs(abs(dot) - 1.0 / 3.0) < 1e-10
+            for report in reports for dot in report["axis_dot_products_flat"]
+        ),
     }
     status = "PASS" if all(checks.values()) else "FAIL"
     return {
