@@ -15,7 +15,7 @@ from sympy.polys.matrices.normalforms import smith_normal_decomp
 
 from t347_integral_d12_module_actions import audit as t347_audit, integral_action
 from adiprasito_torus_c4_degree3_pairing import D1, D2, D3
-from t345_equivariant_lsop_d12 import audit as lsop_audit, simplicial_automorphisms
+from t345_equivariant_lsop_d12 import audit as lsop_audit, simplicial_automorphisms, dihedral_parameters
 from t346_equivariant_artin_pairing import (
     quotient_relations, quotient_map, integral_image,
     multiplication_pairing, action_on_quotient,
@@ -29,8 +29,8 @@ def domain_matrix(P):
     )
 
 
-def build_reduced_integral_system():
-    _, C, _ = lsop_audit()
+def build_reduced_integral_system(generator_only=False):
+    _, C, orbit = lsop_audit()
     _, R1, R2, R3 = quotient_relations(C)
     Q1, free1 = quotient_map(R1)
     Q2, free2 = quotient_map(R2)
@@ -69,6 +69,7 @@ def build_reduced_integral_system():
 
     _, autos = simplicial_automorphisms()
     actions = []
+    actions_by_parameter = {}
     for p in autos:
         T1 = integral_action(Q1, free1, D1, p, L1)
         T2 = integral_action(Q2, free2, D2, p, L2)
@@ -80,9 +81,32 @@ def build_reduced_integral_system():
         Sg = chi * T1.inv().T
         assert all(x.q == 1 for x in Sg)
         actions.append((T2, Sg.applyfunc(int)))
+        parameter = dihedral_parameters(p, orbit)
+        assert parameter is not None
+        actions_by_parameter[parameter] = (T2, Sg.applyfunc(int))
+
+    assert len(actions_by_parameter) == 24
+    if generator_only:
+        # r acts by k -> k+1 and s by k -> -k on the 12-cycle.
+        # These two elements generate D12 with r^12=s^2=1 and srs=r^-1.
+        rotation = next(p for p in autos if dihedral_parameters(p, orbit) == (1, 1))
+        reflection = next(p for p in autos if dihedral_parameters(p, orbit) == (-1, 0))
+        identity = tuple(range(12))
+        compose = lambda p, q: tuple(p[q[i]] for i in range(12))
+        power = identity
+        for _ in range(12):
+            power = compose(rotation, power)
+        assert power == identity
+        assert compose(reflection, reflection) == identity
+        assert compose(compose(reflection, rotation), reflection) == tuple(
+            next(p for p in autos if dihedral_parameters(p, orbit) == (1, 11))[i]
+            for i in range(12)
+        )
+        actions = [actions_by_parameter[(1, 1)], actions_by_parameter[(-1, 0)]]
 
     # Every integral right inverse is uniquely R = R0 + K*C, C in Z^(6x9).
-    # Equivariance becomes a system of 24*15*9 equations in 54 integers.
+    # Equivariance becomes a system of |S|*15*9 equations in 54 integers;
+    # S is all of D12 by default, or its two verified generators in T349.
     nvars = 6 * 9
     rows, rhs = [], []
     for T2, Sg in actions:
@@ -100,7 +124,7 @@ def build_reduced_integral_system():
 
     M = Matrix(rows)
     b = Matrix(rhs)
-    assert M.shape == (24 * 15 * 9, 54)
+    assert M.shape == (len(actions) * 15 * 9, 54)
     assert b.shape == (M.rows, 1)
     return M, b, len(autos), P, R0, K
 
