@@ -115,8 +115,11 @@ Q6_JSONBitMatrixList := function(Q6_matrices)
     return Concatenation(Q6_out, "]");
 end;;
 
+Q6_jsonPath := "research/q6_representation_audit/independent_checker/data/Q6_REP_001_embedded_swap.json";;
+Q6_jsonStream := OutputTextFile(Q6_jsonPath, false);;
+SetPrintFormattingStatus(Q6_jsonStream, false);;
 PrintTo(
-    "research/q6_representation_audit/independent_checker/data/Q6_REP_001_embedded_swap.json",
+    Q6_jsonStream,
     Concatenation(
         "{\"B36\":", Q6_JSONBitMatrix(Q6_B36),
         ",\"S_Q\":", Q6_JSONBitMatrix(Q6_SQ),
@@ -125,6 +128,7 @@ PrintTo(
         "}\n"
     )
 );;
+CloseStream(Q6_jsonStream);;
 
 Print("embedded_basis_rank=", RankMat(Q6_B36), "\n");
 Print("quotient_swap_square=identity\n");
