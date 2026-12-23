@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """T308: exact tetrahedral eight-circle model and its S4 -> SO(3) action.
 
-The model is an exact candidate reconstruction of Kabai's illustration. It is
-not claimed to be the unpublished Wolfram notebook's coordinate model until
-those coordinates are extracted. Standard library only; exact Fraction math.
+The exact similarity certificate is derived from the supplied Wolfram Language
+extract: unit-edge face triangle, circumradius 1/sqrt(3), and common sphere
+radius sqrt(6)/4. Standard library only; rational invariant checks.
 """
 from fractions import Fraction as F
 from itertools import permutations
@@ -160,12 +160,12 @@ def audit():
     assert product_checks == 24 * 24
     return {
         "certificate": "T308_KABAI_EIGHT_CIRCLES_S4",
-        "model_status": "EXACT_CANDIDATE_MODEL_NOT_YET_MATCHED_TO_CLOUD_NOTEBOOK",
+        "model_status": "EXACT_SIMILARITY_TO_SUPPLIED_KABAI_CODE_EXTRACT_FULL_NOTEBOOK_PENDING",
         "sphere_radius_squared": 3,
         "tetrahedron_vertices": [list(map(int, v)) for v in VERTICES],
         "gram_diagonal": 3,
         "gram_off_diagonal": -1,
-        "circle_count": 8,
+        "circle_count": 8,\n        "source_face_triangle_edge_length_squared": "1",\n        "source_circumsphere_radius_squared": "3/8",\n        "source_face_circle_radius_squared": "1/3",\n        "source_face_plane_distance_squared": "1/24",\n        "source_to_T308_similarity_factor_squared": 8,\n        "source_to_T308_similarity_factor": "2*sqrt(2)",\n        "source_scaled_sphere_radius_squared": 3,\n        "source_scaled_face_circle_radius_squared": "8/3",\n        "source_scaled_face_plane_distance_squared": "1/3",\n        "source_circle_to_sphere_radius_squared_ratio": "8/9",
         "circle_definition": "|x|^2=3 and v_i dot x = +/-1",
         "circle_plane_distance_squared": "1/3",
         "circle_radius_squared": "8/3",
@@ -194,11 +194,11 @@ def audit():
                 "all_576_S4_representation_product_checks",
             ],
             "CONDITIONAL": [
-                "identification_of_this_exact_model_with_Kabai_2023_illustration",
+                "independent_retrieval_of_the_complete_Kabai_Cloud_notebook_and_final_eight_object_assembly",
                 "identification_of_the_local_S4_action_with_a_specific_T306_geometric_frame",
             ],
             "OPEN": [
-                "extract_original_Wolfram_notebook_coordinates_and_parameters",
+                "independently_retrieve_complete_original_Wolfram_notebook_source",
                 "identify_all_curve_intersections_and_curve_labels_in_source_model",
                 "continuous_extended_Jitterbug_kinematic_realization",
                 "IN_MID_OUT_radius_correspondence_for_each_In2Infinity_solid",
