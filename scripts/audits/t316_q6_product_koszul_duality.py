@@ -6,6 +6,11 @@ in t316_cube_octa_signed_boundary_duality.py. This is S^2 x S^2, not the
 boundary of the 6-cube.
 """
 import json
+import sys
+from pathlib import Path
+
+# Executing this file directly sets sys.path to scripts/audits, not the repo root.
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from scripts.audits.t316_cube_octa_signed_boundary_duality import signed_cube_boundary, transpose
 
 
