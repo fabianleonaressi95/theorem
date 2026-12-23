@@ -103,7 +103,8 @@ The implementation uses only the Python standard library and exact Fraction arit
 | Three-circle incidence at each tetra vertex and antipode | EXACT_CERTIFICATE |
 | Circle-intersection graph K_{2,2,2,2} and two intersection points per adjacent pair | EXACT_CERTIFICATE |
 | All 24 S4 actions and 576 representation products | EXACT_CERTIFICATE |
-| Exact similarity of the supplied Wolfram face construction with the T308 equations | EXACT_CERTIFICATE from supplied extract |\n| Independent identity of the complete Cloud notebook's final eight-object assembly | CONDITIONAL / OPEN pending full source |
+| Exact similarity of the supplied Wolfram face construction with the T308 equations | EXACT_CERTIFICATE from supplied extract |
+| Independent identity of the complete Cloud notebook's final eight-object assembly | CONDITIONAL / OPEN pending full source |
 | Identification with the actual T306 moving frames | CONDITIONAL |
 | Continuous Extended Jitterbug realization | OPEN |
 | Q6 two-channel / Anti-Twin / 600-cell global bridge | OPEN |
