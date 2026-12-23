@@ -1,0 +1,35 @@
+name: T321 exact Q6 H2 cubical cycle coordinates
+on:
+  push:
+    branches:
+      - research/t321-q6-h2-cubical-cycle-coordinates
+    paths:
+      - "scripts/audits/t321_q6_h2_abstract_module_cubical_cycles.py"
+      - "scripts/audits/t320_q6_h2_gl32_restricted_s4_intertwiner.py"
+      - "scripts/audits/t319_q6_h2_s4_isotypic_basis.py"
+      - ".github/workflows/t321-q6-h2-cubical-cycle-coordinates.yml"
+  pull_request:
+    branches:
+      - research/t320-explicit-gl32-q6-h2-intertwiner
+    paths:
+      - "scripts/audits/t321_q6_h2_abstract_module_cubical_cycles.py"
+      - "scripts/audits/t320_q6_h2_gl32_restricted_s4_intertwiner.py"
+      - "scripts/audits/t319_q6_h2_s4_isotypic_basis.py"
+      - ".github/workflows/t321-q6-h2-cubical-cycle-coordinates.yml"
+jobs:
+  exact-cubical-lift:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Construct and verify exact 240x111 cubical cycle embedding
+        run: python scripts/audits/t321_q6_h2_abstract_module_cubical_cycles.py
+      - name: Upload exact cubical cycle matrix
+        uses: actions/upload-artifact@v4
+        with:
+          name: t321-q6-h2-abstract-module-cubical-cycles
+          path: artifacts/t321_q6_h2_abstract_module_in_cubical_cycles.json
+          if-no-files-found: error
