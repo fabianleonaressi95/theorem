@@ -1,0 +1,19 @@
+name: T352 exact modular Jacobian minor certificate
+on:
+  push:
+    paths:
+      - "scripts/audits/t352_exact_modular_jacobian_minor.py"
+      - "research/t352_exact_modular_jacobian_minor/01_exact_modular_minor.md"
+      - ".github/workflows/t352-exact-modular-jacobian-minor.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/t352_exact_modular_jacobian_minor.py"
+      - "research/t352_exact_modular_jacobian_minor/01_exact_modular_minor.md"
+      - ".github/workflows/t352-exact-modular-jacobian-minor.yml"
+jobs:
+  exact-modular-jacobian-minor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run exact modular certificate
+        run: python scripts/audits/t352_exact_modular_jacobian_minor.py
