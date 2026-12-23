@@ -179,28 +179,28 @@ What remains fixed is the **rank** of the Giesler weight-one pieces: every smoot
 ## 4C. Projective discriminant and local monodromy of the Hesse pencil
 
 Write the pencil projectively as
-\\[
-\\mathcal E_{[s:t]}:\\quad
+\[
+\mathcal E_{[s:t]}:\quad
 s(X^3+Y^3+Z^3)-3tXYZ=0,
-\\qquad [s:t]\\in\\mathbb P^1.
-\\]
+\qquad [s:t]\in\mathbb P^1.
+\]
 Its discriminant is, up to a nonzero scalar,
-\\[
-\\Delta(s,t)=s^3(s^3-t^3)^3.
-\\]
-There are exactly four singular parameters: \\[0:1\\] and the three points \\[1:\\zeta\\] with \\(\\zeta^3=1\\). Each discriminant zero has multiplicity three. The corresponding singular cubics are triangles of three lines; after resolving the nine base points of the pencil, these give four semistable fibers of Kodaira type \\(I_3\\). The elliptic fibration therefore has configuration \\(I_3^4\\).
+\[
+\Delta(s,t)=s^3(s^3-t^3)^3.
+\]
+There are exactly four singular parameters: \[0:1\] and the three points \[1:\zeta\] with \(\zeta^3=1\). Each discriminant zero has multiplicity three. The corresponding singular cubics are triangles of three lines; after resolving the nine base points of the pencil, these give four semistable fibers of Kodaira type \(I_3\). The elliptic fibration therefore has configuration \(I_3^4\).
 
-For positively oriented local loops around the four punctures, the integral Gauss–Manin representation on \\(H_1(E_\\lambda,\\mathbb Z)\\) has local monodromies
-\\[
-M_i\\sim_{\\mathrm{SL}_2(\\mathbb Z)}
-T^3,\\qquad
-T=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}.
-\\]
+For positively oriented local loops around the four punctures, the integral Gauss–Manin representation on \(H_1(E_\lambda,\mathbb Z)\) has local monodromies
+\[
+M_i\sim_{\mathrm{SL}_2(\mathbb Z)}
+T^3,\qquad
+T=\begin{pmatrix}1&1\\0&1\end{pmatrix}.
+\]
 The conjugating matrices depend on the chosen paths; this is a local conjugacy statement, not four matrices in one common basis. The ordered product of the four local monodromies is the identity.
 
-The exact audit certifies the homogeneous discriminant and its four triple zeros. The identification of the resolved fibers as \\(I_3\\) uses the standard semistable Kodaira/Picard–Lefschetz description of a triangle fiber. It does not compute explicit simultaneous integral matrices or the period matrix as a function of \\(\\lambda\\).
+The exact audit certifies the homogeneous discriminant and its four triple zeros. The identification of the resolved fibers as \(I_3\) uses the standard semistable Kodaira/Picard–Lefschetz description of a triangle fiber. It does not compute explicit simultaneous integral matrices or the period matrix as a function of \(\lambda\).
 
-This is a genuine monodromy-level result on the Giesler side. The fixed Adiprasito line has rank one and does not itself carry the rank-two integral local system \\(H_1(E_\\lambda,\\mathbb Z)\\). Therefore the current paired subquotient cannot yet be a flat Gauss–Manin comparison. A rank-two integral enhancement on the Adiprasito side, and a period-compatible map, remain **OPEN**.
+This is a genuine monodromy-level result on the Giesler side. The fixed Adiprasito line has rank one and does not itself carry the rank-two integral local system \(H_1(E_\lambda,\mathbb Z)\). Therefore the current paired subquotient cannot yet be a flat Gauss–Manin comparison. A rank-two integral enhancement on the Adiprasito side, and a period-compatible map, remain **OPEN**.
 
 ## 5. Möbius and Kabai: keep the categories separate
 
