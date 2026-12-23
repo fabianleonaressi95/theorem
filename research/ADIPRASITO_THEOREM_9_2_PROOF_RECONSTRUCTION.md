@@ -402,3 +402,62 @@ for the cone-I coordinate map. The argument is independent of dimension counts a
 - **OPEN:** verify the relative-module identification and write the resulting barred Lemma 7.5 diagram with its exact degrees and maps. This is now a notation/relative-module compatibility check, not an unstructured socle-naturality problem.
 - **OPEN:** Hall–Laman ideal and Poincaré-dual subspace compatibility, and the remaining §8 induction and radial railway verification.
 
+
+
+## 13. Exact identification of the right arrow in Lemma 7.5
+
+The source diagram on p. 63 (v4 pagination; PDF p. 62 in the 2020 hosted version) resolves the ambiguity left in §§4.4 and 12. In the notation printed in Lemma 7.5, the two horizontal maps are
+\[
+A^k(\pi\Sigma)\xrightarrow{\ \vartheta^{d-2k}\ }A^{d-k}(\pi\Sigma),
+\qquad
+A^{k+1}(\operatorname{susp}\Sigma,s*\Sigma)
+\xrightarrow{\ x_n^{d-2k-1}\ }A^{d-k}(n*\Sigma).
+\]
+The right vertical arrow is the cone lemma
+\[
+A^{d-k}(\pi\Sigma)\xrightarrow{\sim}A^{d-k}(n*\Sigma),
+\]
+whereas the left vertical arrow is the composite
+\[
+A^k(\pi\Sigma)\cong A^k(n*\Sigma)
+\xrightarrow{\ x_n\ }
+A^{k+1}(\operatorname{susp}\Sigma,s*\Sigma).
+\]
+Thus the right endpoint is an **absolute** star module; the relative module occurs on the lower-left endpoint, not on the right. This distinction matters: the coordinate-elimination argument of §12 applies directly to the right arrow and no relative-star identification is needed there.
+
+For the geometric realization used in Lemma 7.5, put
+\[
+X=\operatorname{susp}\Sigma,\qquad v=n.
+\]
+Then
+\[
+\operatorname{lk}_{n}X=\Sigma,\qquad
+\operatorname{st}_{n}X=n*\Sigma.
+\]
+Projection along the north-pole direction identifies the projected link with \(\pi\Sigma\). Choose coordinates with \(n=e_{d+1}\), and write each link vertex as
+\[
+w=\bar w+a_we_{d+1}.
+\]
+The star face ring is \(\mathbb R[\Sigma][x_n]\). Its last coordinate parameter is
+\[
+\theta_{d+1}=x_n+\sum_{w\in\Sigma^{(0)}}a_wx_w,
+\]
+and the first \(d\) parameters are the coordinate parameters of \(\pi\Sigma\). Eliminating \(x_n\) therefore gives exactly the cone-I map
+\[
+A^*(\pi\Sigma)\xrightarrow{\sim}A^*(n*\Sigma),
+\qquad
+x_n\longmapsto-\sum_wa_wx_w.
+\]
+In particular, this is a graded-algebra isomorphism carrying the irrelevant ideal to the irrelevant ideal. It carries the socle and every degree truncation of the socle to the corresponding star-side subspace. Hence it descends to the quotient by the interior socle whenever that quotient is the one used in the manifold suspension step.
+
+This closes the **specific right-arrow identification** that was left open at the end of §12. It does not close the left arrow: multiplication by \(x_n\) into the relative module \(A^*(\operatorname{susp}\Sigma,s*\Sigma)\) still requires the relative Cone lemma II map and its compatibility with the interior-socle decomposition. Nor does the cone-I ring isomorphism alone prove that the particular Hall–Laman ideal and its Poincaré-dual subspace are carried to the designated subspaces: that requires checking their face-ideal definitions under projection and restriction.
+
+### Updated obligation ledger
+
+- **PROVED from the displayed face-ring presentation:** the right vertical arrow in Lemma 7.5 is the absolute cone-I map \(A^*(\pi\Sigma)\cong A^*(n*\Sigma)\), and the explicit coordinate elimination gives its multiplicative form.
+- **PROVED:** this right map preserves the irrelevant ideal, socle, and interior-socle truncation, so it descends to the corresponding socle quotient.
+- **OPEN:** identify the left relative Cone-II map on the exact relative modules and prove its compatibility with the interior-socle splitting.
+- **OPEN:** verify the Hall–Laman squarefree ideal and its Poincaré-dual subspace under the projected face-ring map.
+- **OPEN:** complete the degree-by-degree iteration of Lemma 9.3, the radial railway homology injections, and the §8 induction in the manifold setting.
+
+**Source check:** Adiprasito, Lemma 7.5, lines 2543–2571 of the hosted PDF; the manifold iteration and socle splitting are in §9.4, lines 3593–3653. The proof is deliberately not promoted to a proof of Theorem 9.2.
