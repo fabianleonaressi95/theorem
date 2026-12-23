@@ -138,6 +138,44 @@ The induced Hodge cup pairing is normalized to \(1\), matching the exact Artinia
 
 **Status and boundary.** The rank-one paired subquotient and its rational dual representative are **EXACT_CERTIFICATE** for the chosen l.s.o.p. and marked vertex. The Hodge-line comparison is an explicitly normalized, choice-dependent identification. It is not a canonical map independent of the marking, not an isomorphism of the full graded algebras, not a ring homomorphism, and not an infinitesimal Torelli theorem in dimension two. Compatibility with the period map under variation of the Laurent polynomial remains **OPEN**.
 
+## 4B. One-parameter Hesse deformation: what varies and what stays rank one
+
+The Fermat fiber is the member \(\lambda=0\) of the Hesse pencil
+\[
+E_\lambda:\ X^3+Y^3+Z^3-3\lambda XYZ=0.
+\]
+On the affine chart \(Z=1\), this is the Laurent-torus curve
+\[
+f_\lambda(x,y)=1+x^3+y^3-3\lambda xy=0.
+\]
+Its Newton polygon is the same triangle \(\Delta\), with the same unique interior lattice point. The residue generator is
+\[
+\omega_\lambda=\operatorname{Res}_{E_\lambda}
+\frac{dx\wedge dy}{f_\lambda}
+=\frac{dx}{3(y^2-\lambda x)}.
+\]
+
+The projective partial derivatives vanish simultaneously exactly when
+\[
+X^2=\lambda YZ,\quad Y^2=\lambda XZ,\quad Z^2=\lambda XY.
+\]
+A projective solution has all three coordinates nonzero; multiplying the equations gives \(\lambda^3=1\). Conversely, for \(\lambda^3=1\), \((X:Y:Z)=(1:1:\lambda^{-1})\) is singular. Hence the pencil is smooth precisely on \(\lambda^3\ne1\). In particular, it contains a smooth open one-parameter family through the Fermat cubic.
+
+For this Hesse normalization, the classical elliptic invariant is
+\[
+j(E_\lambda)=
+27\frac{\lambda^3(\lambda^3+8)^3}{(\lambda^3-1)^3}.
+\]
+This is a nonconstant rational function: \(j(E_0)=0\), while
+\[
+j(E_{1/2})=-\frac{7414875}{2744}.
+\]
+Thus the family is not isotrivial; its elliptic isomorphism class, and therefore its period data modulo the integral symplectic change of basis, genuinely vary.
+
+What remains fixed is the **rank** of the Giesler weight-one pieces: every smooth fiber is a genus-one curve, so \(h^{1,0}=h^{0,1}=1\). The residue form supplies a fiberwise generator of \(H^{1,0}\), and its conjugate spans \(H^{0,1}\). The T326 Adiprasito line \(L=\mathbb Q u\) and its exact dual quotient remain fixed because the triangulation, l.s.o.p., and marked vertex have not been varied. Fiberwise one can normalize the Hodge pairing to one, but that normalization uses the fiber-dependent period integral.
+
+**Conclusion.** This upgrades the comparison from one Fermat fiber to a rank-one comparison over the smooth Hesse parameter locus, but only fiberwise and after choices. The exact statement is: constant one-dimensional ranks on both sides, a non-isotrivial elliptic family on the Giesler side, and a fiberwise normalized pairing. A flat/canonical identification compatible with Gauss–Manin transport, monodromy, and the varying period map is still **OPEN**. In particular, this audit does not claim that the fixed rational Artinian line is a variation of Hodge structure.
+
 ## 5. Möbius and Kabai: keep the categories separate
 
 The word “Möbius” in the Kabai/Jessen discussion refers to Möbius transformations acting on circle configurations, not to the topology of a torus. A Möbius transformation of the Riemann sphere cannot identify a genus-one compact curve with P¹: genus is a birational invariant for smooth projective curves. The T312 incidence audit separately rules out an incidence-preserving Möbius identification between the Kabai K₂,₂,₂,₂ circle family and any tested eight-subset of the Jessen family.
