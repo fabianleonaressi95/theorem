@@ -89,11 +89,17 @@ def audit():
     # Ann(L) is the kernel of the nonzero functional b -> <u,b>.
     marked_pairing_row = B[0, :]
     assert marked_pairing_row.rank() == 1
-    assert marked_pairing_row.nullspace()
-    ann_dimension = 14
-    quotient_dimension = 15 - 6 - (ann_dimension - 6)
-    # More directly, B^2 has dimension 9 and Ann(L) has codimension 1.
+    ann_dimension_in_A2 = len(marked_pairing_row.nullspace())
+    socle_dimension = len(B.nullspace())
+    assert ann_dimension_in_A2 == 14
+    assert socle_dimension == 6
+    # Soc^2=ker(B) is contained in Ann(L); quotienting both by Soc^2
+    # gives an 8-dimensional annihilator inside the 9-dimensional B^2.
+    ann_dimension_in_B2 = ann_dimension_in_A2 - socle_dimension
+    quotient_dimension = (15 - socle_dimension) - ann_dimension_in_B2
+    assert ann_dimension_in_B2 == 8
     assert quotient_dimension == 1
+    assert (marked_pairing_row * beta)[0] == 1
 
     # The map B^2 -> L^* is restriction of functionals to L.
     # In the B^2 ≅ (B^1)^* coordinates it is projection to the u^*
@@ -109,8 +115,9 @@ def audit():
         "A2_dimension": 15,
         "degree2_socle_dimension": 6,
         "marked_line_dimension": 1,
-        "Ann_line_dimension_in_B2": 8,
-        "rank_one_quotient_dimension": 1,
+        "Ann_line_dimension_in_A2": ann_dimension_in_A2,
+        "Ann_line_dimension_in_B2": ann_dimension_in_B2,
+        "rank_one_quotient_dimension": quotient_dimension,
         "dual_representative_in_A2_quotient_basis": [str(x) for x in beta],
         "pairing_vector_B_times_beta": [str(x) for x in B * beta],
         "pairing_normalization": 1,
