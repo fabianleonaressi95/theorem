@@ -92,10 +92,8 @@ def fixed_space_dimension(p):
 def main():
     rotations = signed_cube_rotations()
     diagonals = ((1, 1, 1), (1, 1, -1), (1, -1, 1), (1, -1, -1))
-    diagonal_index = {v: i for i, v in enumerate(diagonals)}
-
     def diagonal_action(a, v):
-        return diagonal_index[canonical_line(act(a, v))]
+        return canonical_line(act(a, v))
 
     s4_elements = {
         permutation(diagonals, lambda v, a=a: diagonal_action(a, v)): a
