@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """Exact cross-block spectral collision audit for the T295 operator.
 
-The characteristic factors are computed over Z[t, lambda].  Resultants in
-lambda identify parameter values at which moving eigenvalues from two
-symmetry blocks coincide.  Rational isolating intervals certify the real
-roots of the resulting integer polynomials.
+Each symmetry block may contain more than one moving degree-eight factor.
+The audit therefore compares every degree-eight factor across distinct
+blocks, rather than assuming one such factor per block.
 """
 from __future__ import annotations
 
@@ -16,7 +15,6 @@ try:
         STATES, INDEX, N, graph_laplacian, symmetry_basis, restricted_matrix,
     )
 except ModuleNotFoundError:
-    # Direct execution as python audits/<script>.py places audits/ first.
     from t295_four_block_charpoly import (
         STATES, INDEX, N, graph_laplacian, symmetry_basis, restricted_matrix,
     )
@@ -47,6 +45,7 @@ def build_laplacians():
 
 
 def remove_zero_parameter_factor(poly: sp.Expr) -> sp.Expr:
+    """Remove the complete t-adic factor, including repeated t=0 roots."""
     p = sp.Poly(poly, T)
     while p.degree() > 0 and p.eval(0) == 0:
         p = sp.div(p, sp.Poly(T, T))[0]
@@ -67,26 +66,37 @@ def audit() -> dict:
     lq, lf = build_laplacians()
     moving_factors = {}
     dimensions = {}
+    factor_counts = {}
+
     for es, eg, name in BLOCKS:
         columns = symmetry_basis(es, eg)
         aq = restricted_matrix(lq, columns)
         af = restricted_matrix(lf, columns)
-        cp = sp.Poly((aq + T * af).charpoly(LAM).as_expr(), LAM).as_expr()
-        factors = sp.factor_list(cp)[1]
-        degree_eight = [f for f, exponent in factors
-                        if sp.degree(f, LAM) == 8 and exponent == 1]
-        if len(degree_eight) != 1:
-            raise AssertionError(f"expected one moving degree-8 factor in {name}")
-        moving_factors[name] = degree_eight[0]
+        cp = (aq + T * af).charpoly(LAM).as_expr()
+        factors = [
+            factor
+            for factor, exponent in sp.factor_list(cp)[1]
+            if sp.degree(factor, LAM) == 8 and exponent == 1
+        ]
+        if not factors:
+            raise AssertionError(f"expected at least one moving degree-8 factor in {name}")
         dimensions[name] = len(columns)
+        factor_counts[name] = len(factors)
+        for index, factor in enumerate(factors, start=1):
+            moving_factors[f"{name}#{index}"] = factor
 
     collisions = {}
     names = list(moving_factors)
     for i, left in enumerate(names):
+        left_block = left.rsplit("#", 1)[0]
         for right in names[i + 1:]:
+            right_block = right.rsplit("#", 1)[0]
+            if left_block == right_block:
+                continue
             f_left, f_right = moving_factors[left], moving_factors[right]
+            key = f"{left}__{right}"
             if sp.expand(f_left - f_right) == 0:
-                collisions[f"{left}__{right}"] = {
+                collisions[key] = {
                     "relation": "identical moving degree-8 factor",
                     "persistent_common_eigenvalue_factor": str(f_left),
                 }
@@ -94,33 +104,55 @@ def audit() -> dict:
             resultant = remove_zero_parameter_factor(
                 sp.resultant(f_left, f_right, LAM)
             )
-            collisions[f"{left}__{right}"] = {
+            collisions[key] = {
                 "relation": "non-identical moving factors",
                 "resultant_after_removing_t_zero": str(resultant),
                 "real_collision_parameter_intervals": real_root_intervals(resultant),
             }
 
-    # t=0 is a separate, highly degenerate uncoupled cube point.
-    result = {
+    persistent = [
+        key for key, value in collisions.items()
+        if value["relation"] == "identical moving degree-8 factor"
+    ]
+    expected_persistent = {
+        "S_plus_g_plus#2__S_plus_g_minus#1",
+        "S_minus_g_plus#1__S_minus_g_minus#1",
+    }
+    assert set(persistent) == expected_persistent
+    assert dimensions == {
+        "S_plus_g_plus": 24, "S_plus_g_minus": 12,
+        "S_minus_g_plus": 12, "S_minus_g_minus": 16,
+    }
+    assert factor_counts == {
+        "S_plus_g_plus": 2, "S_plus_g_minus": 1,
+        "S_minus_g_plus": 1, "S_minus_g_minus": 1,
+    }
+
+    return {
         "audit": "T295-FOUR-BLOCK-SPECTRAL-COLLISIONS",
         "operator": "H(t)=L_Q6+t*L_Fano; t=gamma0/theta",
         "block_dimensions": dimensions,
+        "degree_eight_factor_counts": factor_counts,
         "moving_degree_8_factors": {
             name: str(poly) for name, poly in moving_factors.items()
         },
         "cross_block_collisions": collisions,
+        "persistent_common_factor_pairs": persistent,
         "interpretation": {
-            "t_zero": "At t=0 the operator is the Q6 cube Laplacian; this baseline degeneracy is excluded from the nonzero resultants.",
-            "identical_factor": "The S_minus_g_plus and S_minus_g_minus blocks share an identical moving degree-8 factor for every t.",
-            "resultant_roots": "Every listed real root is an exact algebraic collision parameter, specified by its integer resultant polynomial and a rational isolating interval; interval endpoints are not floating-point estimates.",
-            "scope": "A resultant zero certifies a shared eigenvalue between the selected moving factors. It does not by itself establish an eigenvalue crossing (as opposed to tangency) or its multiplicity in the full operator.",
+            "t_zero": "At t=0 the operator is the Q6 cube Laplacian; all powers of t are removed from nonzero resultants.",
+            "identical_factors": (
+                "Two persistent common components occur: S_plus_g_plus#2 with "
+                "S_plus_g_minus#1, and S_minus_g_plus#1 with S_minus_g_minus#1."
+            ),
+            "resultant_roots": "Each listed real root is specified by its exact integer resultant polynomial and a rational isolating interval.",
+            "scope": "A resultant zero certifies a shared eigenvalue between the selected factors. It does not by itself establish crossing versus tangency or full eigenspace multiplicity.",
         },
         "status": {
             "EXACT_CERTIFICATE": [
-                "symbolic characteristic factors over Z[t,lambda]",
-                "cross-block resultant polynomials",
+                "all degree-eight moving factors in each of the four symmetry blocks",
+                "cross-block resultant polynomials for every non-identical factor pair",
                 "rational isolating intervals for every real nonzero collision parameter",
-                "persistent common degree-8 factor in the two S-negative blocks",
+                "both persistent common degree-eight factors",
             ],
             "OPEN": [
                 "classifying crossing versus tangency at each algebraic parameter",
@@ -131,12 +163,6 @@ def audit() -> dict:
             ],
         },
     }
-    assert dimensions == {
-        "S_plus_g_plus": 24, "S_plus_g_minus": 12,
-        "S_minus_g_plus": 12, "S_minus_g_minus": 16,
-    }
-    assert collisions["S_minus_g_plus__S_minus_g_minus"]["relation"] == "identical moving degree-8 factor"
-    return result
 
 
 if __name__ == "__main__":
