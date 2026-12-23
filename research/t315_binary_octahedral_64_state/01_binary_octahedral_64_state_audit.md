@@ -300,3 +300,57 @@ The script uses only the Python standard library and exact GF(2) row reduction. 
 **Not established:** a canonical identification of this 64-state action with the standard Hamming graph Q₆, preservation of its 192 edges, a discretization theorem for the spherical Laplacian, or a physical PSU mechanism. The 64 states are a structured finite lift over geometric flags, not 64 distinct spherical regions.
 
 The action on the underlying 64-point set is faithful. Its identification with a bitwise complement is possible after a choice of binary labeling, but that labeling does not by itself create Q₆ adjacency.
+
+
+
+## 12. The cube-face extension class in Ext^1(T,T)
+
+The six directed face normals give a different exact sequence from the Q6 two-subset action:
+\[
+0\longrightarrow T\longrightarrow M_{\rm face}
+\longrightarrow T\longrightarrow0,
+\qquad T=\mathbf 1\oplus S,
+\]
+where \(S\) is the two-dimensional simple \(\mathbb F_2[S_4]\)-module. Both three-dimensional ends are semisimple, unlike the natural and dual three-dimensional ends \(E\) and \(E^*\) in the Q6 two-subset sequence.
+
+For this fixed end module, the extension classes are computed as
+\[
+\operatorname{Ext}^1_{S_4}(T,T)
+\cong H^1(S_4,\operatorname{End}_{\mathbb F_2}(T)).
+\]
+Because \(T=\mathbf1\oplus S\), the coefficient module splits into four invariant blocks:
+\[
+\operatorname{End}(T)=
+\operatorname{Hom}(\mathbf1,\mathbf1)\oplus
+\operatorname{Hom}(S,\mathbf1)\oplus
+\operatorname{Hom}(\mathbf1,S)\oplus
+\operatorname{End}(S).
+\]
+Exact binary row reduction gives:
+
+| Coefficient block | \(\dim Z^1\) | \(\dim B^1\) | \(\dim H^1\) |
+|---|---:|---:|---:|
+| \(\operatorname{Hom}(\mathbf1,\mathbf1)\) | 1 | 0 | 1 |
+| \(\operatorname{Hom}(S,\mathbf1)\) | 3 | 2 | 1 |
+| \(\operatorname{Hom}(\mathbf1,S)\) | 3 | 2 | 1 |
+| \(\operatorname{End}(S)\) | 4 | 3 | 1 |
+| **Total** | **11** | **7** | **4** |
+
+Thus
+\[
+\dim_{\mathbb F_2}\operatorname{Ext}^1_{S_4}(T,T)=4.
+\]
+The concrete face-module cocycle projects to a nonzero class in **each** of the four one-dimensional summands. In particular it is nonzero, and the face sequence is nonsplit. This componentwise statement is made relative to the displayed decomposition \(T=\mathbf1\oplus S\) and the explicit end-module identifications used by the audit.
+
+The comparison with the Q6 two-subset extension is now precise:
+
+- Q6 pairs: \(0\to E^*\to M_{\rm 2-subsets}\to E\to0\), with \(\dim\operatorname{Ext}^1(E,E^*)=1\), and the module realizes its unique nonzero class.
+- Cube faces: \(0\to T\to M_{\rm face}\to T\to0\), with \(\dim\operatorname{Ext}^1(T,T)=4\), and the face cocycle has four nonzero components.
+
+Both six-dimensional modules have the same Jordan–Hölder dimensions \((1,1,2,2)\), but they are not merely the same extension in different notation: their three-dimensional end modules and their Ext spaces differ. The commonality is a shared composition-factor pattern and a nonsplit two-layer construction, not a canonical equivalence between the two extension classes. The six-point permutation actions also remain nonisomorphic, as shown by their different 4-cycle fixed-space dimensions.
+
+Reproduce with:
+
+    python3 scripts/audits/t316_s4_face_extension_class.py
+
+The script uses only the Python standard library and the already audited T316 finite-module helpers. It checks all 576 ordered pairs in the cocycle identity and computes the full and four block cohomology spaces exactly over \(\mathbb F_2\).
