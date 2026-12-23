@@ -150,7 +150,7 @@ Three Pappus applications resolve the case:
 
 1. Carrier triples R,C,C' and P,B,A yield col(N,S,B').
 2. Carrier triples R,C,C' and P,A,B yield col(M,T,A').
-3. The auxiliary configuration through S,T,B',B,A',A yields col(P,M,N).
+3. Use the exact Pappus carrier triples S,A,A' and B,T,B'. Their three opposite-side intersections are P = ST ∩ BA, M = AB' ∩ TA', and N = SB' ∩ BA', yielding col(P,M,N).
 
 Each invocation requires its own six-point distinctness, cross-join line inequalities, and intersection witnesses. The incidences S,A,A' and B,T,B' and the auxiliary meets must be established first.
 
