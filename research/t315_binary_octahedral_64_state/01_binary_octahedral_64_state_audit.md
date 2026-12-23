@@ -242,6 +242,57 @@ The exact finite computation is implemented in:
 It checks all 24 S4 matrices, the complete invariant-subspace lattices (7 for faces, 9 for 2-subsets), all 3D submodules, quotient actions, simplicity of the 2D factors, full Hom-spaces, invertible intertwiners, and the absence of 3D complements. This remains a finite representation-theoretic statement; it does not identify either permutation module with the standard Q6 adjacency graph.
 
 
+## 10. The extension class in Ext^1: uniqueness and nontriviality
+
+The exact sequence
+\[
+0\longrightarrow E^*\longrightarrow M_{\rm 2-subsets}
+\longrightarrow E\longrightarrow0
+\]
+can be classified more sharply than by nonsplitting alone. We compute
+\[
+\operatorname{Ext}^1_{S_4}(E,E^*)
+\cong H^1\!\left(S_4,\operatorname{Hom}_{\mathbb F_2}(E,E^*)\right)
+\]
+directly over \(\mathbb F_2\).
+
+For the coefficient action we use
+\[
+g\cdot X=E^*(g)\,X\,E(g)^{-1}.
+\]
+A 1-cocycle is a family \(c_g\) satisfying
+\[
+c_{gh}=c_g+g\cdot c_h,
+\]
+and a coboundary has the form \(c_g=g\cdot X-X\). All 24 group elements and all 576 ordered pairs are included in the binary linear systems.
+
+The audit obtains:
+- \(\dim Z^1=9\);
+- \(\dim B^1=8\);
+- therefore \(\dim_{\mathbb F_2}\operatorname{Ext}^1_{S_4}(E,E^*)=1\).
+
+It then changes to the explicit adapted basis of the six-dimensional Q6 2-subset module, using the previously certified rank-3 intertwiners \(E^*\to U\) and \(M/U\to E\). From the resulting block matrices
+\[
+\rho(g)=
+\begin{pmatrix}
+E^*(g)&C_g\\
+0&E(g)
+\end{pmatrix}
+\]
+it extracts \(c_g=C_gE(g)^{-1}\), checks the cocycle identity for every pair, and tests whether this cocycle lies in the coboundary image. It does not:
+\[
+[c]\ne0\quad\text{in }H^1(S_4,\operatorname{Hom}(E,E^*)).
+\]
+
+Since this Ext space is one-dimensional over \(\mathbb F_2\), the Q6 2-subset module realizes its **unique nonzero extension class** (up to equivalence of extensions with fixed ends). Thus the result is stronger than “the sequence does not split”: the extension is the unique nontrivial class available for these two end modules.
+
+Reproduce with:
+
+    python3 scripts/audits/t316_s4_extension_class.py
+
+The script uses only the Python standard library and exact GF(2) row reduction. This is a finite representation-theoretic classification for this specified pair of S4-modules; it is not a claim that the six-point module is the standard Q6 adjacency graph, nor a physical identification.
+
+
 ## 10. What this does and does not establish
 
 **Established:** a concrete, equivariant, finite 64-state construction tied to the six cube-face pennants and eight cube vertices; the central spin sign is a free deck involution.
