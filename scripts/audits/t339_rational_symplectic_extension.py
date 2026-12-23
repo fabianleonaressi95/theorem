@@ -104,9 +104,12 @@ def audit():
     # Orthogonal projection in the adapted splitting:
     # v=(x,alpha) -> (x_1,alpha_1) on H, with remaining coordinates H^perp.
     assert omega[0][N] == 1 and omega[N][0] == -1
-    assert all(omega[i][j] == 0 for i in range(2 * N)
-               for j in range(2 * N)
-               if i != j and not ({i, j} == {0, N}))
+    h_indices = (0, N)
+    complement_indices = tuple(i for i in range(2 * N) if i not in h_indices)
+    assert all(omega[i][h] == 0 for i in complement_indices for h in h_indices)
+    assert all(omega[i][j] == 0 for i in h_indices for j in complement_indices)
+    assert all(omega[i][N + i] == 1 and omega[N + i][i] == -1
+               for i in range(1, N))
     return {
         "ambient_rational_dimension": 18,
         "marked_carrier_dimension": 2,
