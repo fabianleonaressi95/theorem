@@ -686,3 +686,83 @@ Since (G) is an isomorphism, this identifies the full annihilator subspace, not 
 - **OPEN:** carry this explicit trace normalization through every stage of Lemma 9.3 with its degree shifts and interior-socle quotients; complete the radial railway injections (5′)–(6′) and the §8 manifold induction. No claim of a completed proof of Theorem 9.2 is made.
 
 **Source check:** Adiprasito v4, Lemma 7.5, especially the displayed left map (x_n) and its statement that restriction to ideals and their Poincaré duals gives the Hall–Laman equivalence (PDF pp. 62–63); cone lemmas I–II, §3.6; relative Poincaré pairing, Proposition 3.12. The orientation convention above fixes the otherwise global sign of the relative trace.
+
+
+## 17. Correct degree-by-degree iteration of Lemma 9.3
+
+The suspension count in the sphere argument (§9.1) must not be confused with the local index in Lemma 9.3. For the manifold reduction, apply the one-step case of Lemma 9.3 repeatedly, each time treating the preceding suspension as the new base manifold. Its dimension parameter increases by one at every step.
+
+Let
+\[
+M_r=\operatorname{susp}^{r}M,\qquad D_r=d+r,
+\qquad q_r=q+r.
+\]
+Here \(D_r\) is the face-ring dimension parameter of \(M_r\), and \(q_r\) is the degree being transported after \(r\) suspensions. At step \(r\ge1\), apply Lemma 9.3 to the base \(M_{r-1}\), with local suspension index \(i=1\) and local degree
+\[
+k_r=q_{r-1}=q+r-1.
+\]
+The lemma compares the degree \(q_r=k_r+1\) Hall–Laman problem on \(M_r\), with respect to the new north-pole class \(x_{n_r}\), to the degree-\(q_{r-1}\) problem on the projected previous stage, with respect to its height class \(\vartheta_r\).
+
+The range condition is evaluated using the *current* base dimension \(D_{r-1}=d+r-1\):
+\[
+k_r+1\le\frac{D_{r-1}}2
+\quad\Longleftrightarrow\quad
+q+r\le\frac{d+r-1}{2}
+\quad\Longleftrightarrow\quad
+r\le d-2q-1.
+\tag{17.1}
+\]
+Thus, if \(q\) is not already a middle degree, the maximum number of valid one-step suspensions is
+\[
+s=d-2q-1.
+\]
+If \(d-2q\in\{0,1\}\), the original degree is already the lower middle degree and set \(s=0\).
+
+| Step \(r\) | Base dimension \(D_{r-1}\) | Base degree \(q_{r-1}\) | Local Lemma 9.3 data \((i,k_r)\) | Target degree on \(M_r\) | Lefschetz exponent on \(M_r\) |
+|---:|---:|---:|---:|---:|---:|
+| 0 | \(d\) | \(q\) | — | \(q\) | \(d-2q\) |
+| 1 | \(d\) | \(q\) | \((1,q)\) | \(q+1\) | \(d-2q-1\) |
+| 2 | \(d+1\) | \(q+1\) | \((1,q+1)\) | \(q+2\) | \(d-2q-2\) |
+| \(r\) | \(d+r-1\) | \(q+r-1\) | \((1,q+r-1)\) | \(q+r\) | \(d-2q-r\) |
+| \(s\) | \(d+s-1\) | \(q+s-1\) | \((1,q+s-1)\) | \(q+s\) | \(1\) |
+
+For \(s=d-2q-1\), the final dimension parameter and degree are
+\[
+D_s=d+s=2d-2q-1,\qquad
+q_s=q+s=d-q-1=\left\lfloor\frac{D_s}{2}\right\rfloor.
+\]
+The final Lefschetz exponent is \(D_s-2q_s=1\): the iteration reaches the adjacent middle pairing in odd dimension. This is the endpoint check for the manifold one-step iteration; it is not the sphere formula \(i=d-2q\).
+
+### Socle quotient bookkeeping along the same chain
+
+The source's colinear-suspension splitting and its compatibility with socles give, degree by degree,
+\[
+\mathcal B^j(M_r)
+\cong
+\mathcal B^j(M_{r-1})
+\oplus
+x_{n_r}\mathcal B^{j-1}(M_{r-1}).
+\tag{17.2}
+\]
+The second summand is shifted up by one degree. Iterating this direct-sum identity yields the vector-space decomposition
+\[
+\mathcal B^j(M_s)
+\cong
+\bigoplus_{a=0}^{s}
+\left(\mathcal B^{j-a}(M)\right)^{\oplus\binom{s}{a}},
+\qquad
+H_{\mathcal B(M_s)}(t)=(1+t)^sH_{\mathcal B(M)}(t).
+\tag{17.3}
+\]
+The decomposition is canonical relative to the chosen ordered suspension directions. It is a statement about graded vector spaces and socle quotients; it does not assert that the Lefschetz operator is block diagonal with respect to this splitting.
+
+### What the index calculation does and does not prove
+
+- **PROVED (index arithmetic):** the repeated one-step range is exactly (17.1); the terminal degree is the lower middle degree of the final odd-dimensional suspension.
+- **SOURCE-VERIFIED (socle recursion):** (17.2) is the degreewise form of the source's displayed interior-socle decomposition in §9.4.
+- **PROVED (formal Hilbert-series consequence):** (17.3) follows by iterating the direct-sum recursion.
+- **OPEN (diagrammatic iteration):** at every step, identify the precise nested face subcomplex and prove that the projected \(\mathcal K\)-ideal, its barred annihilator, and the trace pairing are exactly the ones required at the next step. The local one-step equivalence cannot be composed merely from matching dimensions.
+- **OPEN (global genericity):** show that the open-dense parameter loci for the successive one-step reductions can be chosen compatibly so that the resulting middle-degree statement gives the claimed generic Lefschetz element on the original manifold.
+- **OPEN (railway transfer):** verify the radial railway injections and all §8 hypotheses for the final suspension, then transport them through the projections.
+
+**Source check:** Adiprasito v4, Lemma 9.3 and the displayed suspension/socle splitting, §9.4, PDF pp. 80–81 (lines 3594–3654). The condition in (17.1) is applied with the current base dimension at each one-step suspension, not with the original dimension held fixed.
