@@ -1,0 +1,32 @@
+name: T312 Jessen–Kabai incidence and S4 coupling audits
+on:
+  push:
+    paths:
+      - 'scripts/audits/t312_jessen_kabai_eight_subsets.py'
+      - 'scripts/audits/t312_s4_jessen_kabai_coupling.py'
+      - 'research/t312_jessen_kabai/01_eight_circle_incidence_classification.md'
+      - '.github/workflows/t312-jessen-kabai.yml'
+  pull_request:
+    paths:
+      - 'scripts/audits/t312_jessen_kabai_eight_subsets.py'
+      - 'scripts/audits/t312_s4_jessen_kabai_coupling.py'
+      - 'research/t312_jessen_kabai/01_eight_circle_incidence_classification.md'
+      - '.github/workflows/t312-jessen-kabai.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  t312:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Exhaustively classify Jessen eight-subsets
+        run: python3 scripts/audits/t312_jessen_kabai_eight_subsets.py
+      - name: Verify exact S4 Jessen–Kabai diagonal coupling
+        run: python3 scripts/audits/t312_s4_jessen_kabai_coupling.py
