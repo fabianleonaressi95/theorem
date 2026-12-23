@@ -34,6 +34,7 @@ assert 0 < joint < len(ambient_pairs)
 
 result = {
     "schema": "Q6_BINOCULAR_IMAGE_PRODUCT_AUDIT_v1",
+    "execution_status": "REPRODUCIBLE_FINITE_AUDIT",
     "source": "audits/VESICA_BINARY_COMPLETION.json",
     "encoding": "C1_sphere",
     "ambient_product": {
