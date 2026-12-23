@@ -11,7 +11,6 @@ This is a NUMERIC spectral audit, not an exact algebraic-number certificate.
 """
 from __future__ import annotations
 
-from collections import defaultdict
 from math import factorial
 
 import numpy as np
@@ -51,6 +50,28 @@ def _scalar_hodge_laplacians():
     laplacian2 = d1 @ d1.T
     return tuple((matrix + matrix.T) / 2 for matrix in
                  (laplacian0, laplacian1, laplacian2))
+
+
+def _generator_equivariance_residuals(laplacians):
+    """Check commutation with the five adjacent-transposition generators."""
+    residuals = {}
+    for generator_index in range(5):
+        permutation = list(range(6))
+        permutation[generator_index], permutation[generator_index + 1] = (
+            permutation[generator_index + 1], permutation[generator_index]
+        )
+        p0, p1, p2 = cell_permutation_matrices(tuple(permutation))
+        for degree, (laplacian, action) in enumerate(
+            zip(laplacians, (p0, p1, p2))
+        ):
+            residuals[f"s{generator_index + 1}_L{degree}"] = float(
+                np.linalg.norm(
+                    laplacian @ action.toarray()
+                    - action.toarray() @ laplacian,
+                    ord="fro",
+                )
+            )
+    return residuals
 
 
 def _multiplicities(character: dict, cycle_types: tuple[tuple[int, ...], ...]):
@@ -94,7 +115,7 @@ def _decompose_eigenspace(
         residual = np.linalg.norm(
             laplacian @ action @ eigenvectors
             - eigenvalue * action @ eigenvectors,
-            ord=2,
+            ord='fro',
         )
         maximum_invariance_residual = max(maximum_invariance_residual, float(residual))
         trace_value = float(np.trace(eigenvectors.T @ action @ eigenvectors))
@@ -140,7 +161,11 @@ def flat_hodge_spectral_audit(
     cycle_types = tuple(partitions(6))
     names = ("degree_0", "degree_1", "degree_2")
     reports = {}
-    for name, laplacian in zip(names, _scalar_hodge_laplacians()):
+    laplacians = _scalar_hodge_laplacians()
+    generator_residuals = _generator_equivariance_residuals(laplacians)
+    if max(generator_residuals.values()) > invariance_tolerance:
+        raise AssertionError(f"S6 generator equivariance failed: {generator_residuals}")
+    for name, laplacian in zip(names, laplacians):
         eigenvalues, eigenvectors = np.linalg.eigh(laplacian)
         groups: list[list[int]] = []
         for index, value in enumerate(eigenvalues):
@@ -195,6 +220,7 @@ def flat_hodge_spectral_audit(
             "eigenvalue_cluster": eigenvalue_tolerance,
             "eigenspace_invariance": invariance_tolerance,
         },
+        "generator_equivariance_residuals": generator_residuals,
         "degrees": reports,
         "epistemic_status": (
             "NUMERIC_EIGENVALUES_AND_EIGENSPACE_TRACES; exact integer "
