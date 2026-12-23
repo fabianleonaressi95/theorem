@@ -13,6 +13,10 @@ on:
       - "tests/test_q6_cubical_links.py"
       - "src/q6_toric_link_lefschetz.py"
       - "tests/test_q6_toric_link_lefschetz.py"
+      - "src/q6_s6_flat_hodge_spectrum.py"
+      - "src/q6_s6_equivariant_sheaf.py"
+      - "src/q6_s6_character_decomposition.py"
+      - "tests/test_q6_s6_flat_hodge_spectrum.py"
       - "research/Q6_CUBICAL_LINKS_DOUBLE_LEFSCHETZ_2026-12-08.md"
       - ".github/workflows/q6-incidence.yml"
   pull_request:
@@ -24,6 +28,10 @@ on:
       - "tests/test_q6_cubical_links.py"
       - "src/q6_toric_link_lefschetz.py"
       - "tests/test_q6_toric_link_lefschetz.py"
+      - "src/q6_s6_flat_hodge_spectrum.py"
+      - "src/q6_s6_equivariant_sheaf.py"
+      - "src/q6_s6_character_decomposition.py"
+      - "tests/test_q6_s6_flat_hodge_spectrum.py"
       - "research/Q6_CUBICAL_LINKS_DOUBLE_LEFSCHETZ_2026-12-08.md"
       - ".github/workflows/q6-incidence.yml"
   workflow_dispatch:
