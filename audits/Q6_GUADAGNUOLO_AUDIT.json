@@ -168,10 +168,10 @@
       "seed": 20261223,
       "target_dimension": 3,
       "balanced_fiber_size": 8,
-      "mean_exit_count_variance_including_zeros": 0.3958333333333332,
-      "nonconformal_vertices": 48,
-      "nonadjacent_image_edges": 210,
-      "max_exit_count_spread": 3,
+      "mean_exit_count_variance_including_zeros": 0.5,
+      "nonconformal_vertices": 56,
+      "nonadjacent_image_edges": 196,
+      "max_exit_count_spread": 4,
       "horizontally_conformal": false
     }
   }
