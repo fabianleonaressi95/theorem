@@ -32,4 +32,4 @@ jobs:
           echo "GAP version: $GAP_VERSION"
           test "$GAP_VERSION" = "4.11.1"
       - name: Reconstruct and verify the embedded W36 swap
-        run: scripts/audits/run_q6_representation_swap_embedded.sh
+        run: bash scripts/audits/run_q6_representation_swap_embedded.sh
