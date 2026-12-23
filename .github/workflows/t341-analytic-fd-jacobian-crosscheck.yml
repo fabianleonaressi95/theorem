@@ -1,0 +1,28 @@
+name: T341 analytic versus finite-difference Jacobian cross-check
+on:
+  push:
+    paths:
+      - "scripts/audits/t341_analytic_fd_jacobian_crosscheck.py"
+      - "scripts/audits/t340_analytic_jacobian_gauge_quotient.py"
+      - "scripts/audits/t323_nonlinear_se20_constraint_map.py"
+      - "scripts/audit_vesica_jitterbug_revolute_jacobian.py"
+      - ".github/workflows/t341-analytic-fd-jacobian-crosscheck.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/t341_analytic_fd_jacobian_crosscheck.py"
+      - "scripts/audits/t340_analytic_jacobian_gauge_quotient.py"
+      - "scripts/audits/t323_nonlinear_se20_constraint_map.py"
+      - "scripts/audit_vesica_jitterbug_revolute_jacobian.py"
+      - ".github/workflows/t341-analytic-fd-jacobian-crosscheck.yml"
+jobs:
+  analytic-fd-jacobian-crosscheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install numerical dependency
+        run: python -m pip install numpy==2.2.6
+      - name: Run T341 cross-check
+        run: python scripts/audits/t341_analytic_fd_jacobian_crosscheck.py
