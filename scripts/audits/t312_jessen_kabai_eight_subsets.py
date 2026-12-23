@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""T312: classify Jessen 8-circle subfamilies against the T308 candidate graph.
+"""T312: classify Jessen 8-circle subfamilies against the Kabai/T308 source-extract graph.
 
 Standard library only. Exact integer arithmetic throughout.
 """
@@ -90,7 +90,7 @@ def main():
 
     print("T312 exact eight-circle subset classification: PASS")
     print(f"Jessen oriented circles: {len(vertices)}")
-    print("Target graph: K_{2,2,2,2} (T308 candidate only; source match OPEN)")
+    print("Target graph: K_{2,2,2,2} (Kabai/T308 source-extract model; full notebook pending)")
     print(f"Jessen 8-subsets with target induced graph: {len(candidates)}")
     print(f"Orbits under signed coordinate permutations (order 48): {len(representatives)}")
     print("Orbit-size distribution (size: number of orbits):")
