@@ -10,12 +10,11 @@ test, not a nonlinear integrability proof.
 """
 from __future__ import annotations
 
-import itertools
 import json
 
 from sympy import Matrix, Rational
 from scripts.audits.t330_exact_endpoint_jacobian_rank import (
-    RAW, EDGES, add, sub, scale, dot, cross, skew,
+    RAW, EDGES, add, sub, scale, dot, cross,
     unit_basis_perp, tetrahedron_faces, incident_faces, endpoint_jacobian,
 )
 
@@ -59,10 +58,6 @@ def geometry_and_records(mask=MASK):
             dap_index += 1
     body_ids = sorted(poses, key=lambda x: (x[0],) + tuple(x[1:]))
     return poses, records, {body: i for i, body in enumerate(body_ids)}
-
-
-def cross_matrix_vector(a, b):
-    return cross(a, b)
 
 
 def forcing(velocity, poses, records, body_index):
@@ -121,11 +116,6 @@ def audit():
 
     O = Matrix.hstack(*obstruction_columns)
     obstruction_rank = int(O.rank())
-    basis_obstruction_norms = [
-        int(any(x != 0 for x in obstruction_columns[
-            sum(1 for a, b in labels[:i] if a == a and b == a)
-        ])) for i in range(len(kernel))
-    ]
     # Direct, unambiguous per-basis test.
     basis_obstructed = []
     L = Matrix.hstack(*left_kernel).T
