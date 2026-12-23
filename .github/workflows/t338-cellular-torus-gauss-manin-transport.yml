@@ -1,0 +1,27 @@
+name: T338 cellular torus Gauss-Manin transport
+on:
+  push:
+    branches:
+      - research/t338-cellular-torus-gauss-manin-transport
+  pull_request:
+    paths:
+      - "scripts/audits/t338_cellular_torus_gauss_manin_transport.py"
+      - "tests/test_t338_*.py"
+      - "research/t338_cellular_torus_gauss_manin_transport/**"
+      - ".github/workflows/t338-cellular-torus-gauss-manin-transport.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-cellular-transport:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact cellular transport audit
+        run: python scripts/audits/t338_cellular_torus_gauss_manin_transport.py
+      - name: Run regression tests
+        run: python -m unittest discover -s tests -p 'test_t338_*.py' -v
