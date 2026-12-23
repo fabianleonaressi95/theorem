@@ -355,10 +355,8 @@ def main():
             quotient_dims = module_dimensions(quotient_rep, 3)
             sub_split = split_three_dimensional(sub_rep)
             quotient_split = split_three_dimensional(quotient_rep)
-            sub_is_dual = any(matrix_rank(h) == 3
-                              for h in hom_basis(dual, sub_rep))
-            quotient_is_natural = any(matrix_rank(h) == 3
-                                      for h in hom_basis(quotient_rep, natural))
+            sub_is_dual = hom_isomorphism(dual, sub_rep)
+            quotient_is_natural = hom_isomorphism(quotient_rep, natural)
             records.append({
                 "basis": sub_basis,
                 "sub_dims": sub_dims,
