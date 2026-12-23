@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""T312: classify Jessen 8-circle subfamilies with Kabai incidence graph.
+"""T312: classify Jessen 8-circle subfamilies against the T308 candidate graph.
 
 Standard library only. Exact integer arithmetic throughout.
 """
@@ -30,7 +30,7 @@ def kabai_normals():
     return ((1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1))
 
 
-def audit_kabai_graph():
+def audit_t308_candidate_graph():
     circles = [(u, eps) for u in kabai_normals() for eps in (-1, 1)]
     # Distinct-axis pairs intersect twice; the two parallel sections on
     # one axis are disjoint. Thus the circle graph is K_{2,2,2,2}.
@@ -59,7 +59,7 @@ def main():
     for i, j in combinations(range(24), 2):
         nonadj[i][j] = nonadj[j][i] = (dot(vertices[i], vertices[j]) <= -3)
 
-    audit_kabai_graph()
+    audit_t308_candidate_graph()
 
     candidates = set()
     for subset in combinations(range(24), 8):
@@ -90,7 +90,7 @@ def main():
 
     print("T312 exact eight-circle subset classification: PASS")
     print(f"Jessen oriented circles: {len(vertices)}")
-    print("Target Kabai graph: K_{2,2,2,2} (complement is a perfect matching)")
+    print("Target graph: K_{2,2,2,2} (T308 candidate only; source match OPEN)")
     print(f"Jessen 8-subsets with target induced graph: {len(candidates)}")
     print(f"Orbits under signed coordinate permutations (order 48): {len(representatives)}")
     print("Orbit-size distribution (size: number of orbits):")
