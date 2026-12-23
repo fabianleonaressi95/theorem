@@ -40,7 +40,9 @@ def main():
     # Scale the Vesica geometry into the Jitterbug coordinate normalization.
     close(Rj2/6.0, 5.0/6.0)
     close(vesica_circle_r2/6.0, 5.0/8.0)
-    close((5.0/12.0)/sqrt(5.0/6.0), sqrt(5.0/24.0)/sqrt(5.0/6.0))
+    plane_distance_scaled = (5.0/12.0)/sqrt(5.0/6.0)
+    close(plane_distance_scaled, sqrt(5.0/24.0))
+    close(plane_distance_scaled/sqrt(5.0/6.0), 0.5)
 
     # T308/Kabai: sphere radius sqrt(3), plane offset 1/sqrt(3).
     Rk2 = 3.0
