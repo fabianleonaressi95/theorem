@@ -37,3 +37,5 @@ jobs:
         run: python scripts/audits/t316_s4_face_extension_class.py
       - name: Compute cross-Hom bridge between face and Q6 modules
         run: python scripts/audits/t316_s4_cross_hom_bridge.py
+      - name: Compare transported face and Q6 T/T extension classes
+        run: python scripts/audits/t316_s4_ext_transport_face_q6.py
