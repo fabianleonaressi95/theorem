@@ -1,27 +1,33 @@
-name: Q6 3D link all-face manifold recognition gate
+name: Q6 3D and 4D selected-link all-face manifold recognition gate
 
 on:
   push:
+    branches:
+      - main
     paths:
       - "scripts/audits/q6_codim1_link_s0_states.py"
-      - "theorems/Q6_SELECTED_4D_LINKS_PL_MANIFOLD_THEOREM.md"
-      - "tests/test_q6_selected_4d_link_manifold_audit.py"
+      - "scripts/audits/q6_selected_3d_link_shellings.py"
       - "scripts/audits/q6_selected_4d_link_manifold_audit.py"
       - "theorems/Q6_SELECTED_3D_LINK_BOUNDARY_DISK_SHELLING_THEOREM.md"
+      - "theorems/Q6_SELECTED_4D_LINKS_PL_MANIFOLD_THEOREM.md"
       - "docs/THEOREM_MASTER_REGISTER.csv"
+      - "docs/THEOREM_MASTER_REGISTER.md"
       - "tests/test_q6_codim1_link_s0_states.py"
-      - ".github/workflows/q6-link3d-manifold-recognition.yml"
-      - "scripts/audits/q6_selected_3d_link_shellings.py"
       - "tests/test_q6_selected_3d_link_shellings.py"
+      - "tests/test_q6_selected_4d_link_manifold_audit.py"
+      - ".github/workflows/q6-link3d-manifold-recognition.yml"
   pull_request:
     paths:
       - "scripts/audits/q6_codim1_link_s0_states.py"
-      - "theorems/Q6_SELECTED_4D_LINKS_PL_MANIFOLD_THEOREM.md"
-      - "tests/test_q6_selected_4d_link_manifold_audit.py"
+      - "scripts/audits/q6_selected_3d_link_shellings.py"
       - "scripts/audits/q6_selected_4d_link_manifold_audit.py"
       - "theorems/Q6_SELECTED_3D_LINK_BOUNDARY_DISK_SHELLING_THEOREM.md"
+      - "theorems/Q6_SELECTED_4D_LINKS_PL_MANIFOLD_THEOREM.md"
       - "docs/THEOREM_MASTER_REGISTER.csv"
+      - "docs/THEOREM_MASTER_REGISTER.md"
       - "tests/test_q6_codim1_link_s0_states.py"
+      - "tests/test_q6_selected_3d_link_shellings.py"
+      - "tests/test_q6_selected_4d_link_manifold_audit.py"
       - ".github/workflows/q6-link3d-manifold-recognition.yml"
   workflow_dispatch:
 
@@ -36,15 +42,15 @@ jobs:
       - run: python -m pip install pytest
       - name: Audit all selected 0-sphere link states
         run: python scripts/audits/q6_codim1_link_s0_states.py
-      - name: Run regression tests
+      - name: Test all selected 0-sphere link states
         run: python -m pytest -q tests/test_q6_codim1_link_s0_states.py
-      - name: Audit selected 4D links (includes 3D shelling certificates)
+      - name: Audit selected 4D links (reuses the 3D shelling certificates)
         run: python scripts/audits/q6_selected_4d_link_manifold_audit.py
-      - name: Run 3D shelling regression tests
+      - name: Test selected 3D shelling certificates
         run: python -m pytest -q tests/test_q6_selected_3d_link_shellings.py
-      - name: Run 4D link recognition regression tests
+      - name: Test selected 4D manifold recognition gate
         run: python -m pytest -q tests/test_q6_selected_4d_link_manifold_audit.py
-      - name: Print generated theorem-register rows for this PR
+      - name: Rebuild and print theorem-register rows
         run: |
           python scripts/build_theorem_register.py
           grep -E "Q6_DIMENSION_INDEPENDENT_PL_LINK_RECOGNITION|Q6_SELECTED_3D_LINKS_PL_MANIFOLD_THEOREM|Q6_SELECTED_3D_LINK_BOUNDARY_DISK_SHELLING_THEOREM|Q6_SELECTED_4D_LINKS_PL_MANIFOLD_THEOREM" docs/THEOREM_MASTER_REGISTER.csv
