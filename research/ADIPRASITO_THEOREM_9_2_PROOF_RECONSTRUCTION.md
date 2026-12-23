@@ -1270,3 +1270,48 @@ For the barred/star-kernel version, the same argument is applied to the direct s
 Thus the relative cone-II module naturality is now closed at one suspension step in the stated compatible-coordinate model. Theorem 9.2 is not claimed complete: its trace/Weil-duality and manifold railway dependencies remain.
 
 **Source locations:** Adiprasito v4, cone lemmas 3.2–3.3 and the stress interpretation of \(\mathcal A_k\), PDF lines 411–429 and 578–601; relative-star convention for manifolds with boundary, lines 1283–1289; Lemma 7.5 and its cone diagram, lines 1946–1989; Lemma 9.3 and the socle splitting, lines 2734–2776.
+
+## 23. Audit correction: §22 does not yet prove the source's K-module naturality
+
+A source-level comparison exposes a substantive mismatch in the previous §22. Its polynomial calculation (22.1) is valid for the **raw relative face modules** (R[X,A]	o R[Y,A]), when the same north variable is retained. The commutation of restriction with (partial_n) is likewise valid at that raw polynomial level. But this is not yet the restriction diagram defining Adiprasito's (mathcal K)-modules.
+
+The source definition in §4.7 is
+[
+mathcal K^*(M,Delta)
+=ker!left[mathcal B^*(M)	o
+mathcal B^*(Deltasubset M)ight],
+qquad
+mathcal B^*(Deltasubset M)
+=
+mathcal A^*(Delta)Big/
+ker^circ!left[
+mathcal A^*(M)	o
+igoplus_{vin M^{(0)}}mathcal A^*(operatorname{st}_vM)
+ight].
+]
+Thus the target is a quotient of the Artinian reduction on (Delta) by the specified interior-socle kernel. It is not simply (mathcal A^*(Delta)), and a raw relative face-module restriction does not identify it without a separate comparison theorem. The same issue occurs for the barred/Weil-dual spaces: their definition uses the source's partitioned star subspaces, not an arbitrary direct sum of polynomial restrictions.
+
+There is also an indexing error in the earlier §22 setup. Lemma 7.6 states two distinct pairs on the suspension:
+[
+(operatorname{susp}Sigma,,
+  operatorname{susp}Deltacup s*Sigma)
+quad	ext{and}quad
+(operatorname{susp}Sigma,,n*Delta),
+]
+respectively. The auxiliary pair (Y=n*Deltacup s*Sigma) introduced in §22 is not either of these two pairs. Its external-face decomposition cannot be substituted for the source's two module indices.
+
+Consequently, equations (22.1)–(22.5) establish only a **raw relative polynomial/stress commutation calculation under the stated coordinate restrictions**. They do not establish (22.6)–(22.7) for the source-defined (mathcal K)-modules, nor the barred kernel transport. The claims in §22.3 and §22.4 that these module transports are PROVED are withdrawn.
+
+### Correct status after the audit
+
+- **PROVED (raw algebra):** multiplication by the retained variable (x_n) commutes with the quotient of polynomial face variables in the raw relative face-module square.
+- **PROVED (raw differential identity):** on polynomial representatives for which the restriction map is defined and retains (x_n), restriction commutes with (partial_n).
+- **SOURCE-VERIFIED:** the actual (mathcal K)-target is the quotient (mathcal B^*(Deltasubset M)) above; Lemma 7.6 uses the two distinct pairs displayed here.
+- **OPEN:** construct the actual source-defined restriction maps for both Lemma-7.6 pairs and the projected base pair, including the (ker^circ) quotient; prove their compatibility with Cone-II.
+- **OPEN:** identify the induced kernels with the exact (mathcal K)-modules in Lemma 7.6; then prove the corresponding barred/partitioned Weil-dual transport.
+- **OPEN:** compute the trace normalization and prove the orthogonal-complement identification only after the correct module maps are established.
+- **OPEN:** iterate the corrected one-step construction through Lemma 9.3, then discharge the radial railway injections and §8 induction.
+
+This correction supersedes the module-level PROVED labels in §22.3–§22.4. No part of the source-defined (mathcal K)-module transport or Theorem 9.2 is claimed proved by §22.
+
+**Source check:** Adiprasito v4, §3.2 (relative face modules and relative stress spaces), §§3.5–3.6 (cone maps and partition of unity), §4.7 (the exact (mathcal B^*(Deltasubset M)) quotient and (mathcal K)-kernel), and Lemma 7.6 (the two distinct suspension pairs).
