@@ -12,9 +12,10 @@ import json
 import re
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "data" / "Q6_REP_001_generators.json"
-P_FILE = ROOT.parent / "scripts" / "Q6_REP_001_intertwiner_P.g"
+CHECKER_DIR = Path(__file__).resolve().parent
+AUDIT_DIR = CHECKER_DIR.parent
+DATA = CHECKER_DIR / "data" / "Q6_REP_001_generators.json"
+P_FILE = AUDIT_DIR / "scripts" / "Q6_REP_001_intertwiner_P.g"
 
 
 def rank_gf2(a):
