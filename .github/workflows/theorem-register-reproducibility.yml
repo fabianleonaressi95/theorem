@@ -1,5 +1,9 @@
 name: Theorem register reproducibility
 
+concurrency:
+  group: theorem-register-${{ github.event.pull_request.head.ref || github.ref_name }}
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -31,7 +35,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: ${{ github.event.pull_request.head.ref || github.ref }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -42,8 +46,6 @@ jobs:
       - name: Run Q6 permutohedral Batyrev Jacobian tests
         run: python -m unittest tests.test_q6_permutohedral_batyrev_jacobian
       - name: Run exact Q6 AHK degree-five Chow vector tests
-        run: python -m unittest tests.test_q6_ahk_degree5_chow_vector
-      - name: Run exact Q6 AHK degree-five Chow-vector tests
         run: python -m unittest tests.test_q6_ahk_degree5_chow_vector
       - name: Run exact Q6 graphic and cographic flat tests
         run: python -m unittest tests.test_q6_graphic_flats
@@ -61,6 +63,8 @@ jobs:
             echo "Generated theorem registers are already committed."
           else
             git commit -m "Regenerate theorem master registers"
+            git fetch origin "${PR_HEAD_REF}"
+            git rebase "origin/${PR_HEAD_REF}"
             git push origin "HEAD:${PR_HEAD_REF}"
           fi
       - name: Verify generated registers are committed
