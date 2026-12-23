@@ -25,7 +25,7 @@ For equal-dimensional subspaces, (\|P_A-P_F\|_2) is the sine of the largest prin
 
 ## Epistemic status
 
-**NUMERIC_INDEPENDENT_JACOBIAN_CROSSCHECK** if CI passes. The formula for T340 remains analytic-form, while this independent comparison uses floating-point pose evaluation, finite differences and SVD. Agreement validates the local tangent-space implementation at the tested samples; it is not an exact-rank certificate, a proof of constant rank on a neighborhood, or a global path from (M_O) to (M_T).
+**NUMERIC_INDEPENDENT_JACOBIAN_CROSSCHECK** if CI passes. The formula for T340 remains analytic-form, while this independent comparison uses floating-point pose evaluation, finite differences and SVD. The rank threshold sensitivity is explicitly reported rather than silently forcing the FD rank to 113. Agreement validates the local tangent-space implementation at the tested samples; it is not an exact-rank certificate, a proof of constant rank on a neighborhood, or a global path from (M_O) to (M_T).
 
 ## Relation to T340
 
