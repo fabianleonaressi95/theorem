@@ -19,7 +19,7 @@ class T345EquivariantLsopTests(unittest.TestCase):
             "all_24_actions_preserve_rowspace=True",
             "all_induced_matrices_in_GL3Z=True",
             "facet_minor_values=[-2, 2]",
-            "kind_kleinschmidt_l sop=CERTIFIED",
+            "kind_kleinschmidt_l_sop=CERTIFIED",
             "old_T341_pairing_transfers_unchanged=False",
             "PASS",
         ]
