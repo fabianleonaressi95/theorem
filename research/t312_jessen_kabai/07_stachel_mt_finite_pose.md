@@ -1,28 +1,29 @@
-# T312 — Candidate tetrahedral coordinate model for the Stachel M_T branch
+# T312 — Finite coordinate reconstruction of Stachel's tetrahedral branch M_T
 
-## Source construction and modelling boundary
+## Source construction
 
 H. Stachel, “The HEUREKA-Polyhedron,” pp. 456–457, Fig. 7–8, defines M_T by a symmetric pair of regular triangles inscribed in each face of a regular tetrahedron. The opposite panel planes coincide in four tetrahedral planes; their oriented normals alternate as described on p. 456. The endpoint ratios are r=0 (twofold-covered tetrahedron) and r=1:1 (octahedral endpoint with a twofold covering of half the faces); r=1:2 gives the truncated tetrahedron.
 
-## Candidate coordinate realization
+## Coordinate realization and signed trace map
 
 Use the regular tetrahedron with vertices proportional to (1,1,1), (1,-1,-1), (-1,1,-1), (-1,-1,1). For each oriented face cycle (A,B,C), define the two panel triples
 
     P_plus = ((1-r)A+rB, (1-r)B+rC, (1-r)C+rA)
     P_minus = (rA+(1-r)B, rB+(1-r)C, rC+(1-r)A).
 
-The common scale is chosen so that the panel side length is one: the tetrahedron edge length is 1/sqrt(3*r^2-3*r+1). Adjacent tetrahedral faces induce opposite orientations on their shared edge. Consequently, the two fractions r and 1-r identify exactly two shared hinge points on each of the six tetrahedron edges: 12 DAP sectors in total.
+The common scale is chosen so that the panel side length is one: the tetrahedron edge length is L=1/sqrt(q(r)), where q(r)=3*r^2-3*r+1. Here r is the directed edge-fraction parameter: r=0 or r=1 gives the twofold-covered tetrahedron; r=1/2 gives the octahedron with four faces doubly covered; r=1/3 (or 2/3) gives the truncated tetrahedron because the two hinge points divide every tetrahedron edge into three equal parts. Adjacent tetrahedral faces induce opposite orientations on their shared edge. Consequently, the two fractions r and 1-r identify exactly two shared hinge points on each of the six tetrahedron edges: 12 DAP sectors in total.
 
 The panel normal is outward for the plus panel and reversed for the minus panel. Thus the two oriented DAP axes have dot product 1/3, matching the Stachel special-joint convention. Each DAP is located at a shared edge point and its two axes pass through that point.
 
-## Audit of the candidate model
+## Signed trace-coordinate identification
 
-` t312_stachel_mt_finite_pose.py ` samples the complete open parameter interval and checks eight unit triangular panels, twelve shared DAP points, and 24 revolute incidences. It checks the fixed panel-normal data and the DAP axis angle in floating-point arithmetic.
+On a representative trace side, the two complementary edge fractions give a1=rL and b1=(1-r)L. The opposite oriented trace plane has a2=-b1 and b2=-a1, exactly Stachel's M_T equations. Consequently d=a1-b1=a2-b2=(2r-1)L, and both unit-side forms are L^2(3*r^2-3*r+1)=1. The script verifies these polynomial identities exactly, in addition to the finite body/joint geometry numerically.
 
 ## Epistemic boundary
 
-- **NUMERICALLY CHECKED:** the candidate coordinate construction, counts, unit panel side, shared-edge incidence, and fixed DAP axis angle over 100 sampled parameter values.
-- **OPEN:** identify this candidate with Stachel’s signed trace-coordinate M_T branch; match M_T body poses to M_O at the exact trace-coordinate intersection; tangent compatibility; a closed path of all 20 labelled bodies; global SU(2) holonomy.
+- **EXACT_TRACE_PARAMETERIZATION:** the coordinate edge fractions map to Stachel's signed a_i,b_i,d and satisfy the M_T branch equations and unit-side constraints identically.
+- **NUMERICALLY CHECKED:** eight unit triangular panels, twelve shared DAP points, and 24 revolute incidences over 100 parameter samples.
+- **EXACT_OBSTRUCTION:** the physical M_T interval 0<=r<=1 has a1,b1>=0, whereas the algebraic M_O/M_T intersection requires a1=-b1!=0. The algebraic intersection is outside the physical M_T branch; there is no direct physical splice along these two branch families.
 - **OPEN:** CAD tolerances, actuation, loads, collision clearance, and physical realization.
 
-The construction is a plausible coordinate realization of the broad “symmetric pair of triangles in each tetrahedron face” description, and its own finite joint geometry is numerically consistent. **It is not yet certified as Stachel’s M_T parameterization.** In particular, the audit has not derived the map from its unsigned edge-fraction parameter r to Stachel’s signed trace variables a_i,b_i,d, nor checked the exact branch relations a2=-b1 and b2=-a1 in those coordinates. The model must not be used as evidence that the M_O and M_T pose curves already meet.
+This identifies the tetrahedral coordinate construction with Stachel's M_T signed trace equations, but it does **not** identify M_T with M_O at a physical configuration. The previous algebraic common point is a point of the signed algebraic continuation only; the physical segment-fraction domain excludes it. The two constrained motions must therefore be treated as separate branches unless a different physical continuation or a different identification of the trace signs is established.
