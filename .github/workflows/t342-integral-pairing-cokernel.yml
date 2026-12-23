@@ -9,6 +9,10 @@ on:
       - "tests/test_t342_*.py"
       - "research/t342_integral_pairing_cokernel/**"
       - ".github/workflows/t342-integral-pairing-cokernel.yml"
+      - "scripts/audits/t343_primary_obstruction_decomposition.py"
+      - "tests/test_t343_*.py"
+      - "research/t343_primary_obstruction_decomposition/**"
+      - ".github/workflows/t343-primary-obstruction-decomposition.yml"
 permissions:
   contents: read
 jobs:
@@ -24,3 +28,7 @@ jobs:
         run: python scripts/audits/t342_integral_pairing_cokernel.py
       - name: Run T342 tests
         run: python -m unittest discover -s tests -p 'test_t342_*.py'
+      - name: Run T343 exact primary decomposition
+        run: python scripts/audits/t343_primary_obstruction_decomposition.py
+      - name: Run T343 tests
+        run: python -m unittest discover -s tests -p 'test_t343_*.py'
