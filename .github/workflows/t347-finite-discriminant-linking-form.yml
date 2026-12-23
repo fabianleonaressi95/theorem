@@ -1,0 +1,36 @@
+name: T347 finite discriminant linking form
+on:
+  push:
+    branches:
+      - research/t347-finite-discriminant-linking-form
+  pull_request:
+    paths:
+      - "scripts/audits/t347_finite_discriminant_linking_form.py"
+      - "scripts/audits/t346_radical_saturation_symplectic_quotient.py"
+      - "scripts/audits/t345_orthogonal_complement_discriminant.py"
+      - "scripts/audits/t344_primitive_unit_pairing_class.py"
+      - "scripts/audits/t342_pairing_cokernel_discriminant.py"
+      - "scripts/audits/t341_integral_perfect_pairing.py"
+      - "scripts/audits/t340_integral_carrier_lattice.py"
+      - "scripts/audits/t326_rank_one_paired_subquotient.py"
+      - "scripts/audits/adiprasito_torus_c4_degree3_pairing.py"
+      - "tests/test_t347_*.py"
+      - "research/t347_finite_discriminant_linking_form/**"
+      - ".github/workflows/t347-finite-discriminant-linking-form.yml"
+permissions:
+  contents: read
+jobs:
+  exact-discriminant-linking:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install exact arithmetic dependency
+        run: python -m pip install sympy
+      - name: Run T347 exact discriminant audit
+        run: python scripts/audits/t347_finite_discriminant_linking_form.py
+      - name: Run T347 regression test
+        run: python -m unittest discover -s tests -p 'test_t347_*.py'
