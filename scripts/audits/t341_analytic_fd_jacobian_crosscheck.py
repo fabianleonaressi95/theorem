@@ -25,7 +25,6 @@ from scripts.audits.t323_nonlinear_se20_constraint_map import (
 )
 from scripts.audits.t340_analytic_jacobian_gauge_quotient import (
     analytic_revolute_jacobian,
-    numerical_rank_and_kernel,
 )
 
 SAMPLES = (0.25, 0.375, 0.5, 0.625, 0.75)
