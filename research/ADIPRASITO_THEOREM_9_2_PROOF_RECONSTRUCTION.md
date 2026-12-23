@@ -669,13 +669,13 @@ Here \(\mathcal B^*(M)\) is the Artinian reduction modulo mobile/interior socle 
 
 The Poincaré-dual/Weil-dual partner of \(\mathcal K^*(M,\Delta)\) is described by the partitioned subspace
 \[
-\mathcal B^*(M)|_\Delta
+\mathcal B_*(M)|_{\bar\Delta}
 :=
 \left\langle
-\mathcal A^*(\operatorname{st}_\sigma M):
+\mathcal A_*(\operatorname{st}_\sigma M):
 \sigma\in M,\ \sigma\notin\Delta
 \right\rangle
-\subseteq\mathcal B^*(M).
+\subseteq\mathcal B_*(M).
 \tag{16.2}
 \]
 This is the span of partitionable star classes. In particular, it is not justified to replace (16.1) by an asserted squarefree face-generator ideal without proving an additional identification.
@@ -1173,7 +1173,7 @@ F_M=M\setminus E_M,
 \]
 and the partitioned subspace is
 \[
-\mathcal B^*(M)|_{E_M}
+\mathcal B_*(M)|_{E_M}
 =\operatorname{im}\rho_M^{F_M}.
 \tag{21.11}
 \]
@@ -1612,11 +1612,14 @@ The source's partitioned (Weil-dual) subspace is
 \]
 It is the image of the natural map
 \[
-\mathcal B^*(M)\longrightarrow
+\rho_M^{M\setminus\Delta}:\mathcal B^*(M)\longrightarrow
 \bigoplus_{\substack{\sigma\in M\\\sigma\notin\Delta}}
-\mathcal A^*(\operatorname{st}_\sigma M).
+\mathcal A_*(\operatorname{st}_\sigma M),
+\qquad
+\mathcal B_*(M)|_{\bar\Delta}
+=\operatorname{im}\rho_M^{M\setminus\Delta}.
 \tag{26.4}
-\]
+]
 The source explicitly describes (26.3) as the partitioned subspace and as the Poincaré-dual partner of the \(\mathcal K\)-module in the relevant setting. Thus it is a generated image/subspace, not a direct sum of independently chosen polynomial restrictions.
 
 ### 26.2. The two pairs in the suspension lemma
