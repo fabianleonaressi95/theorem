@@ -85,6 +85,51 @@ def main():
     }
     assert (len(group), len(faces), len(vertices), len(incidences)) == (48, 6, 8, 24)
 
+    # Incidence matrix over GF(2), with rows indexed by directed faces
+    # and columns by cube vertices. Its rank is an exact module invariant.
+    face_list = sorted(faces)
+    vertex_list = sorted(vertices)
+    incidence_matrix = [
+        [int((face, vertex) in incidences) for vertex in vertex_list]
+        for face in face_list
+    ]
+
+    def rank_gf2(matrix):
+        work = [row[:] for row in matrix]
+        rows, cols = len(work), len(work[0])
+        pivot_row = 0
+        for col in range(cols):
+            pivot = next((r for r in range(pivot_row, rows)
+                          if work[r][col]), None)
+            if pivot is None:
+                continue
+            work[pivot_row], work[pivot] = work[pivot], work[pivot_row]
+            for r in range(rows):
+                if r != pivot_row and work[r][col]:
+                    work[r] = [a ^ b for a, b in
+                               zip(work[r], work[pivot_row])]
+            pivot_row += 1
+            if pivot_row == rows:
+                break
+        return pivot_row
+
+    incidence_rank = rank_gf2(incidence_matrix)
+    assert incidence_rank == 4
+    assert [sum(row) for row in incidence_matrix] == [4] * 6
+    assert [sum(incidence_matrix[i][j] for i in range(6))
+            for j in range(8)] == [3] * 8
+
+    # Equivariance of the 6 x 8 incidence matrix under all rotations.
+    face_index = {face: i for i, face in enumerate(face_list)}
+    vertex_index = {vertex: i for i, vertex in enumerate(vertex_list)}
+    for q in group:
+        face_perm = [face_index[qact(q, face)] for face in face_list]
+        vertex_perm = [vertex_index[qact(q, vertex)] for vertex in vertex_list]
+        for i in range(6):
+            for j in range(8):
+                assert incidence_matrix[i][j] == incidence_matrix[face_perm[i]][vertex_perm[j]]
+
+
     # Every spin quaternion maps the reference face/vertex pair to an
     # incident pair. The image is all 24 incidences, each with two lifts.
     image = {g: (qact(g, ex), qact(g, v0)) for g in group}
@@ -138,6 +183,7 @@ def main():
     print("2O -> incidence flags: 24 fibres x 2 spin lifts; stabilizer is {+1,-1}")
     print("incidence graph: 6 faces + 8 vertices = 14 nodes; 24 edges; degrees (4,3); connected")
     print("line graph: 24 incidence flags, degree 5")
+    print("GF(2) incidence matrix: 6 x 8, rank 4; equivariant under all 24 rotations")
 
 
 if __name__ == "__main__":
