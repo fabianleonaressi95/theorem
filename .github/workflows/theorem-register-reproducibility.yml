@@ -1,9 +1,33 @@
 name: Theorem register reproducibility
 
+concurrency:
+  group: theorem-register-${{ github.event.pull_request.head.ref || github.ref_name }}
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
 on:
+  push:
+    branches:
+      - research/t148-original-q6-plaquette-curvature
+    paths:
+      - "theorems/**"
+      - "docs/THEOREM_MASTER_REGISTER.md"
+      - "docs/THEOREM_MASTER_REGISTER.csv"
+      - "scripts/build_theorem_register.py"
+      - "scripts/check_theorem_register.py"
+      - "scripts/q6_permutohedral_batyrev_jacobian.py"
+      - "tests/test_q6_permutohedral_batyrev_jacobian.py"
+      - "scripts/q6_ahk_degree5_chow_vector.py"
+      - "scripts/q6_graphic_flats.py"
+      - "scripts/q6_rank6_matching_certificate.cpp"
+      - "tests/test_q6_graphic_flats.py"
+      - "tests/test_q6_ahk_degree5_chow_vector.py"
+      - "data/q6_ahk_degree5_chow_vector.csv"
+      - "data/q6_giesler_degree2_facet_resolution.csv"
+      - "tests/test_q6_giesler_degree2_facet_resolution.py"
+      - ".github/workflows/theorem-register-reproducibility.yml"
   pull_request:
     paths:
       - "theorems/**"
@@ -43,8 +67,6 @@ jobs:
         run: python -m unittest tests.test_q6_permutohedral_batyrev_jacobian
       - name: Run exact Q6 AHK degree-five Chow vector tests
         run: python -m unittest tests.test_q6_ahk_degree5_chow_vector
-      - name: Run exact Q6 AHK degree-five Chow-vector tests
-        run: python -m unittest tests.test_q6_ahk_degree5_chow_vector
       - name: Run exact Q6 graphic and cographic flat tests
         run: python -m unittest tests.test_q6_graphic_flats
       - name: Run exact Q6 Giesler degree-two facet-resolution tests
@@ -61,15 +83,12 @@ jobs:
             echo "Generated theorem registers are already committed."
           else
             git commit -m "Regenerate theorem master registers"
+            git fetch origin "${PR_HEAD_REF}"
+            git rebase "origin/${PR_HEAD_REF}"
             git push origin "HEAD:${PR_HEAD_REF}"
           fi
       - name: Verify generated registers are committed
+        if: github.event_name == 'pull_request'
         run: |
           git -c core.whitespace=cr-at-eol diff --check
           git diff --exit-code HEAD -- docs/THEOREM_MASTER_REGISTER.csv docs/THEOREM_MASTER_REGISTER.md
-          python - <<'PY'
-          import csv
-          with open("docs/THEOREM_MASTER_REGISTER.csv", newline="", encoding="utf-8") as fh:
-              count = sum(1 for _ in csv.DictReader(fh))
-          print(f"Register reproducibility PASS: {count} records; generated outputs match HEAD")
-          PY
