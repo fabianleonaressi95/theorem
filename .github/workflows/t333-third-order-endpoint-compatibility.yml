@@ -1,0 +1,18 @@
+name: T333 third-order endpoint compatibility
+on:
+  push:
+    branches: [research/t333-cubic-integrability-test]
+  pull_request:
+    branches: [research/t333-cubic-integrability-test]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install sympy
+      - run: python -m scripts.audits.t333_third_order_endpoint_compatibility
