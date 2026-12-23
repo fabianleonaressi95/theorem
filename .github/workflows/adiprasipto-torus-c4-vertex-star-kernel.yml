@@ -3,12 +3,12 @@ name: Adiprasito degree-one vertex-star kernel audit
 on:
   pull_request:
     paths:
-      - "scripts/audits/adiprasito_torus_c4_vertex_star_kernel.py"
-      - ".github/workflows/adiprasito-torus-c4-vertex-star-kernel.yml"
+      - "scripts/audits/adiprasipto_torus_c4_vertex_star_kernel.py"
+      - ".github/workflows/adiprasipto-torus-c4-vertex-star-kernel.yml"
   push:
     branches: [main]
-      - "scripts/audits/adiprasito_torus_c4_vertex_star_kernel.py"
-      - ".github/workflows/adiprasito-torus-c4-vertex-star-kernel.yml"
+    paths:
+      - "scripts/audits/adiprasipto_torus_c4_vertex_star_kernel.py"
       - ".github/workflows/adiprasipto-torus-c4-vertex-star-kernel.yml"
   workflow_dispatch:
 
