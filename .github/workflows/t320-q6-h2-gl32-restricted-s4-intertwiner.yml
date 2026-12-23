@@ -6,9 +6,9 @@ on:
     paths:
       - "scripts/audits/t320_q6_h2_gl32_restricted_s4_intertwiner.py"
       - "scripts/audits/t319_q6_h2_s4_isotypic_basis.py"
-      - "scripts/audits/t318_explicit_gl32_six_dimensional_modules.py"
-      - "scripts/audits/t316_explicit_gl32_seven_dimensional_module.py"
-      - "scripts/audits/t316_explicit_gl32_eight_dimensional_module.py"
+      - "scripts/audits/t320_dep_gl32_six_dimensional_modules.py"
+      - "scripts/audits/t320_dep_gl32_seven_dimensional_module.py"
+      - "scripts/audits/t320_dep_gl32_eight_dimensional_module.py"
       - ".github/workflows/t320-q6-h2-gl32-restricted-s4-intertwiner.yml"
   pull_request:
     branches:
@@ -16,9 +16,9 @@ on:
     paths:
       - "scripts/audits/t320_q6_h2_gl32_restricted_s4_intertwiner.py"
       - "scripts/audits/t319_q6_h2_s4_isotypic_basis.py"
-      - "scripts/audits/t318_explicit_gl32_six_dimensional_modules.py"
-      - "scripts/audits/t316_explicit_gl32_seven_dimensional_module.py"
-      - "scripts/audits/t316_explicit_gl32_eight_dimensional_module.py"
+      - "scripts/audits/t320_dep_gl32_six_dimensional_modules.py"
+      - "scripts/audits/t320_dep_gl32_seven_dimensional_module.py"
+      - "scripts/audits/t320_dep_gl32_eight_dimensional_module.py"
       - ".github/workflows/t320-q6-h2-gl32-restricted-s4-intertwiner.yml"
 jobs:
   exact-intertwiner:
