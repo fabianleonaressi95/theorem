@@ -7,9 +7,11 @@ Then P(L+) = Z^9. The construction is exact, finite-index, and deliberately
 labelled NONCANONICAL: the chosen rational section depends on the RREF
 coordinate convention and the zeroing of free parameters.
 
-The induced map L+ / ker(P|L+) -> Z^9 is an isomorphism. The six-dimensional
-radical is retained; no claim is made that the full rank-15 map is an
-isomorphism or that L+ is geometrically preferred.
+The induced map L+ / (L+ intersect ker P) -> Z^9 is an isomorphism.
+The intersection with the kernel may be larger than the original integral
+kernel. Therefore the overlattice index is computed independently and is
+not asserted to equal the old cokernel order. The six-dimensional rational
+kernel is retained; no claim is made that L+ is geometrically preferred.
 """
 from math import lcm
 from sympy import Matrix, ZZ
@@ -120,6 +122,7 @@ def audit():
         "right_inverse_common_denominator": denominator,
         "overlattice_basis_determinant": str(L_basis.det()),
         "overlattice_index_over_original_B2": overlattice_index,
+        "overlattice_index_equals_original_cokernel_order": overlattice_index == old_index,
         "overlattice_contains_original_B2": True,
         "new_pairing_smith_invariants": new_invariants,
         "new_pairing_image_index": new_image_index,
