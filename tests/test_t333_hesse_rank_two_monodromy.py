@@ -1,6 +1,9 @@
 import unittest
+from pathlib import Path
+import sys
 from sympy import Matrix, eye
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts" / "audits"))
 from t333_hesse_rank_two_monodromy import (
     CONJUGATORS, T3, VECTORS, audit,
 )
