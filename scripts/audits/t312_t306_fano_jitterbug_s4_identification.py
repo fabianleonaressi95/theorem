@@ -150,7 +150,7 @@ def audit():
     # unoriented tetrahedral axis; its A3 subgroup fixes each orientation.
     all_axis_line = set().union(*axis_line_stabilizers)
     all_oriented = set().union(*oriented_stabilizers)
-    assert len(all_axis_line) == 18
+    assert len(all_axis_line) == 15
     assert len(all_oriented) == 9  # identity plus two nontrivial rotations per axis line
 
     return {
