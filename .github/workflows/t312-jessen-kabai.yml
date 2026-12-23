@@ -7,7 +7,9 @@ on:
       - 'scripts/audits/t312_s4_jitterbug_panel_edge_cocycle.py'
       - 'scripts/audits/t312_t306_fano_jitterbug_s4_identification.py'
       - 'scripts/audits/t312_binary_octahedral_spin_lift.py'
+      - 'scripts/audits/t312_continuous_panel_spin_monodromy.py'
       - 'research/t312_jessen_kabai/01_eight_circle_incidence_classification.md'
+      - 'research/t312_jessen_kabai/02_continuous_panel_spin_monodromy.md'
       - '.github/workflows/t312-jessen-kabai.yml'
   pull_request:
     paths:
@@ -15,7 +17,10 @@ on:
       - 'scripts/audits/t312_s4_jessen_kabai_coupling.py'
       - 'scripts/audits/t312_s4_jitterbug_panel_edge_cocycle.py'
       - 'scripts/audits/t312_t306_fano_jitterbug_s4_identification.py'
+      - 'scripts/audits/t312_binary_octahedral_spin_lift.py'
+      - 'scripts/audits/t312_continuous_panel_spin_monodromy.py'
       - 'research/t312_jessen_kabai/01_eight_circle_incidence_classification.md'
+      - 'research/t312_jessen_kabai/02_continuous_panel_spin_monodromy.md'
       - '.github/workflows/t312-jessen-kabai.yml'
   workflow_dispatch:
 
@@ -41,5 +46,7 @@ jobs:
         run: python3 scripts/audits/t312_t306_fano_jitterbug_s4_identification.py
       - name: Verify binary-octahedral Spin(3) lift and central 2-cocycle
         run: python3 scripts/audits/t312_binary_octahedral_spin_lift.py
+      - name: Verify continuous 2pi panel loop and SU(2) monodromy
+        run: python3 scripts/audits/t312_continuous_panel_spin_monodromy.py
 
-# Run all five exact audits, including the T306–T312 Spin(3) lift.
+# Run all six exact/algebraic and numerical audits for the T306–T312 bridge.
