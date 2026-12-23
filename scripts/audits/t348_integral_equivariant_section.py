@@ -108,7 +108,7 @@ def build_reduced_integral_system():
 def audit():
     prerequisite = t347_audit()
     assert prerequisite["all_24_pairing_equivariance_checks"]
-    assert prerequisite["pairing_smith_invariants"] == [1] * 9
+    # The Smith-unit certificate is recomputed below from the actual pairing.
     M, b, group_order, P, R0, K = build_reduced_integral_system()
 
     # b is in the integer column lattice of M iff adjoining b leaves
