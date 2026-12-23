@@ -1,0 +1,33 @@
+name: T337 full fifth-order locus
+on:
+  push:
+    branches: [research/t337-full-fifth-order-locus]
+    paths:
+      - "scripts/audits/t337_full_fifth_order_locus.py"
+      - "scripts/audits/t330_exact_endpoint_jacobian_rank.py"
+      - "scripts/audits/t331_second_order_endpoint_obstruction.py"
+      - "scripts/audits/t332_reduced_quadratic_obstruction_locus.py"
+      - "scripts/audits/t333_third_order_endpoint_compatibility.py"
+      - "scripts/audits/t335_fourth_order_endpoint_compatibility.py"
+      - ".github/workflows/t337-full-fifth-order-locus.yml"
+  pull_request:
+    branches: [research/t336-fifth-order-endpoint-jet]
+    paths:
+      - "scripts/audits/t337_full_fifth_order_locus.py"
+      - "scripts/audits/t330_exact_endpoint_jacobian_rank.py"
+      - "scripts/audits/t331_second_order_endpoint_obstruction.py"
+      - "scripts/audits/t332_reduced_quadratic_obstruction_locus.py"
+      - "scripts/audits/t333_third_order_endpoint_compatibility.py"
+      - "scripts/audits/t335_fourth_order_endpoint_compatibility.py"
+      - ".github/workflows/t337-full-fifth-order-locus.yml"
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install sympy
+      - run: python -m scripts.audits.t337_full_fifth_order_locus
