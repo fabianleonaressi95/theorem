@@ -5,6 +5,7 @@ on:
       - research/t320-stachel-generic-rank-v2
   pull_request:
     branches:
+      - main
       - research/t319-stachel-exact-jacobian-rank
 jobs:
   exact-generic-rank:
