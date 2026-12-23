@@ -1102,44 +1102,73 @@ Thus the following is established:
 - **PROVED (local absolute naturality):** the global cone-I coordinate map restricts to the cone-I map on every external star indexed by \(n*\sigma\).
 - **PROVED (local star isomorphisms):** each component map in (20.6) is a graded-algebra isomorphism.
 
-### 21.2. The global partitioned-image step is not yet proved
+### 21.2. Ambient mismatch: the local cone is not the suspended ambient module
 
-The source-defined partitioned space is not merely a list of star algebras. It is the image of the map from the **interior-socle quotient**
+There is a further distinction that must be made before attempting the global image comparison. The target partitioned space for the first pair in Lemma 7.5 is
 \[
-\mathcal B^*(M)\longrightarrow
-\bigoplus_{\tau\notin\Delta}
-\mathcal A^*(\operatorname{st}_\tau M).
+\mathcal B^*(X)|_{E_+},
+\qquad X=\operatorname{susp}\Sigma,
+\quad E_+=\operatorname{susp}\Delta\cup s*\Sigma.
 \]
-Accordingly, the local squares (20.6) do not by themselves prove
+It is **not** the partitioned space
+\(\mathcal B^*(n*\Sigma)|_{n*\Delta}\) of the north cone considered as a separate manifold-with-boundary. These are different ambient quotients, even though their external-star algebras are identified by
 \[
-T_n\bigl(\mathcal B^*(\pi\Sigma)|_{\pi\Delta}\bigr)
+\operatorname{st}_{n*\sigma}X
+=n*(\operatorname{st}_\sigma\Sigma)
+=\operatorname{st}_{\sigma}(n*\Sigma)
+\]
+for the relevant base faces \(\sigma\).
+
+The cone-I map constructed in §21.1 has domain \(\mathcal A^*(\pi\Sigma)\) and codomain \(\mathcal A^*(n*\Sigma)\). It therefore supplies the local component maps
+\[
+T_{n,\sigma}:
+\mathcal A^*(\operatorname{st}_\sigma\pi\Sigma)
+\overset{\sim}{\longrightarrow}
+\mathcal A^*(\operatorname{st}_{n*\sigma}X),
+\]
+but it does **not** by itself supply a global map
+\[
+\mathcal B^*(\pi\Sigma)\longrightarrow\mathcal B^*(X).
+\]
+In particular, one may not replace the target \(\mathcal B^*(X)|_{E_+}\) by
+\(\mathcal B^*(n*\Sigma)|_{n*\Delta}\). The equality of the individual star algebras does not identify the two ambient quotient maps whose images define the partitioned spaces.
+
+The exact comparison still required is
+\[
+\left(\bigoplus_{\sigma\notin\pi\Delta}T_{n,\sigma}\right)
+\left(
+\operatorname{im}\left[
+\mathcal B^*(\pi\Sigma)\to
+\bigoplus_{\sigma\notin\pi\Delta}
+\mathcal A^*(\operatorname{st}_\sigma\pi\Sigma)
+\right]\right)
 =
-\mathcal B^*(n*\Sigma)|_{n*\Delta}.
+\operatorname{im}\left[
+\mathcal B^*(X)\to
+\bigoplus_{\tau\notin E_+}
+\mathcal A^*(\operatorname{st}_\tau X)
+\right],
 \tag{20.7}
 \]
-To deduce (20.7), one must first construct the induced global map
-\[
-\overline T_n:\mathcal B^*(\pi\Sigma)\longrightarrow
-\mathcal B^*(n*\Sigma)
-\]
-and prove all of the following:
+where \(\tau=n*\sigma\) under the bijection proved in §20.
 
-1. \(T_n\) carries the precise interior-socle subspace defining the source quotient onto the corresponding interior-socle subspace in the cone algebra.
-2. The direct-sum map \(\bigoplus_{\sigma\notin\Delta}T_{n,\sigma}\) is compatible with the source-defined map from that quotient to the external-star direct sum.
-3. The induced square on the quotient and the direct-sum of star algebras commutes. For equality of partitioned images, the quotient map \(\overline T_n\) must be an isomorphism and the star-index correspondence \(\sigma\mapsto n*\sigma\) must be bijective, as established combinatorially in §20.
+There are two legitimate ways to prove (20.7), neither of which has yet been supplied:
 
-The coordinate formula proves the componentwise polynomial restriction identity. It does not, without these quotient and factorization checks, prove that the image of the global quotient map is carried onto the other global image. In particular, the implication “all component squares commute, therefore the images of the quotient maps agree” requires the quotient-level square and cannot be inserted as a bare span argument.
+1. Construct a global map on the source-defined quotient modules
+   \(\mathcal B^*(\pi\Sigma)\to\mathcal B^*(X)\), prove that it is well-defined and compatible with the direct sums of star restrictions, and prove that its induced image is the required one.
+2. Avoid claiming such a global map exists, and prove (20.7) directly in the stress/Ishida or partition-complex model by identifying the two images and their relations.
+
+Either route must account for the interior-socle kernel and the fact that the source's partitioned subspace is an image of the ambient \(\mathcal B^*\)-module. Proposition 3.9 identifies the kernel of the vertex-star restriction map with the relevant homological contribution; this is the natural place to test whether a proposed global comparison descends. But the cone-I star calculation alone does not identify those homology kernels for the base and the suspension, and therefore does not prove descent.
 
 **Corrected status:**
-- **PROVED:** local absolute cone-I naturality and the external-star index bijection.
-- **OPEN:** global interior-socle descent for the cone-I map in the precise source quotient.
-- **OPEN:** compatibility of the quotient map with the full direct sum of external-star restrictions.
-- **OPEN:** global partitioned-image equality (20.7).
+- **PROVED:** local absolute cone-I naturality and the combinatorial external-star index bijection.
+- **OPEN:** identify the ambient quotient maps for \(\pi\Sigma\) and \(X\), including their interior-socle/homology kernels.
+- **OPEN:** prove the global partitioned-image equality (20.7), either by a compatible quotient-level map or directly in the stress/partition complex.
 - **OPEN:** the relative cone-II restriction square for the unbarred kernel module, the independent barred \(E_-\) transport, and the radial railway/§8 induction.
 
-This correction narrows the earlier §21 conclusion: its local coordinate calculation remains valid, but the previous claim that taking generated spans already proves (20.7) is withdrawn pending the three quotient-level checks above. Theorem 9.2 is not claimed independently proved.
+This correction supersedes any reading of the former equation (20.7) as an equality involving the separate cone quotient \(\mathcal B^*(n*\Sigma)\). The local coordinate calculation remains valid; the ambient global image comparison remains open. Theorem 9.2 is not claimed independently proved.
 
-**Source check:** Adiprasito v4, cone lemma I and star/link definitions in §3.6 (PDF lines 614–634); partitioned Weil-dual definition (PDF lines 1036–1064); suspension lemma 7.5 in the current 2020 paper / corresponding lemma 7.6 in v4. The distinction between the local star maps and the source-defined quotient image is required by those definitions.
+**Source check:** Adiprasito v4, Proposition 3.9 and the definition of \(\mathcal B^*(M)\) via vertex-star restrictions (PDF pp. 22–24); §4.8's definition of the partitioned subspace as the image from \(\mathcal B^*(M)\) (PDF p. 33); Lemma 7.5 (PDF p. 63).
 
 ## 22. Repository PR audit and index reconciliation
 
@@ -1156,6 +1185,7 @@ The following repository work already exists and should be reused rather than re
 | [#1821](https://github.com/fabianleonaressi95/theorem/pull/1821) | merged | Corrects \(\mathcal K\) to the source's restriction kernel into stress spaces and restores the partitioned Weil-dual spaces; gives the source-indexed suspension table | **Controlling correction** for all subsequent module statements |
 | [#1828](https://github.com/fabianleonaressi95/theorem/pull/1828) | closed, superseded | Earlier branch containing the restriction-kernel criterion and absolute cone-I star calculation; it became conflicted after main advanced | Historical predecessor; do not merge |\n| [#1835](https://github.com/fabianleonaressi95/theorem/pull/1835) | merged | Rebased proof audit with the source-derived ambient trace normalization in §25 | Historical foundation; exact K-target naturality remained open |
 | [#1839](https://github.com/fabianleonaressi95/theorem/pull/1839) | merged | Corrects the source-exact interior-socle quotient, partitioned-space definition, and the two suspension pairs | Controlling source-definition correction; does not close the quotient-level naturality obligations |
+| [#1843](https://github.com/fabianleonaressi95/theorem/pull/1843) | open draft | Withdraws the unsupported global-span inference and records the exact quotient-level and ambient-module gap after local cone-I naturality | Current audit branch; local maps proved, global partitioned-image equality open |
 
 The older [#1819](https://github.com/fabianleonaressi95/theorem/pull/1819) is a closed, unmerged trace-normalization branch. Its one-suspension orientation calculation was subsequently carried into the later [#1822](https://github.com/fabianleonaressi95/theorem/pull/1822), but #1822 is also unmerged and is not the controlling branch for the corrected \(\mathcal K\)-module definitions.
 
