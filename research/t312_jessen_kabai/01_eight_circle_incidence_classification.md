@@ -208,6 +208,84 @@ The integer-only audit verifies group closure, all six phase values, the cocycle
 - **PROVED_FROM_PARAMETRIZATION:** the phase action on panel vertices and edges follows from the displayed moving-frame equations.
 - **OPEN:** identification of this panel family with the full mechanical linkage including all bars/hinges, and a direct panel-to-Kabai-circle correspondence. The phase cocycle alone does not establish such an identification.
 
+
+## 8. T306–T312 identification: the Fano local S4 is the Jitterbug rotation group
+
+This is the precise bridge between the two cocycles. It is important not to
+identify the seven nonzero Fano points with four tetrahedral axes: that would
+be a cardinality error. Instead, **over each nonzero Fano point**, T306
+identifies its order-24 point stabilizer with \(AGL(2,2)\cong S_4\).
+The four affine points of this *local S4 fibre* are then identified with
+the four unoriented tetrahedral axes
+\[
+[u_i]=\{u_i,-u_i\},\qquad
+u_1=(1,1,1),\ u_2=(1,-1,-1),\
+u_3=(-1,1,-1),\ u_4=(-1,-1,1).
+\]
+This uses exactly the affine-point and tetrahedron orderings in T306.
+
+For \(p\in S_4\), let \(Q_p\in O(3)\) permute the four tetrahedral
+vertices and let
+\[
+\rho(p)=\operatorname{sgn}(p)Q_p\in SO(3).
+\]
+This is the same proper-rotation representation used by T306 and the same
+24-element cube-rotation group used by T312. The new audit verifies equality
+of the two matrix sets, not merely abstract isomorphism.
+
+Fix an affine point/axis label \(i\). Its stabilizer in \(S_4\) is
+\[
+S_3=\{p:p(i)=i\},\qquad |S_3|=6.
+\]
+The even subgroup \(A_3\cong C_3\) fixes the oriented axis \(u_i\);
+the three odd elements reverse it:
+\[
+\rho(p)u_i=
+\begin{cases}
+ u_i,&p(i)=i,\ \operatorname{sgn}(p)=+1,\\
+ -u_i,&p(i)=i,\ \operatorname{sgn}(p)=-1.
+\end{cases}
+\]
+The T312 frame-phase cocycle resolves this distinction exactly:
+\[
+\begin{array}{c|c|c}
+\text{local stabilizer}&\text{axis action}&t\in\mathbb Z/6\\
+C_3\ (3\text{ elements})&u_i\mapsto u_i&\{0,2,4\}\\
+S_3\setminus C_3\ (3\text{ elements})&u_i\mapsto -u_i&\{1,3,5\}
+\end{array}
+\]
+Thus the order-6 unoriented-axis stabilizer and order-3 oriented-axis
+stabilizer in T312 are precisely the point stabilizer and its alternating
+subgroup in the T306 local affine S4 action.
+
+For all four affine points, the audit verifies four distinct S3 axis-line
+stabilizers and four distinct C3 oriented-axis stabilizers. It also checks
+the phase cocycle identity for every pair of S4 elements and all four
+positive tetrahedral axes. Since T306's induced isotropy element satisfies
+\[
+h(g_1g_2,u)=h(g_1,g_2u)h(g_2,u),
+\]
+and \(\rho\) is this same representation, the T312 phase cocycle composes
+with the T306 induced cocycle. This gives a well-defined **derived
+Fano-base × oriented-axis × frame-phase cocycle**. It does not create a
+global embedding \(GL(3,2)\to SO(3)\); the global obstruction from T305
+remains intact.
+
+Reproduce with:
+`python3 scripts/audits/t312_t306_fano_jitterbug_s4_identification.py`
+
+- **EXACT_CERTIFICATE:** equality of the T306 local S4 rotation image and
+  the T312 proper cube-rotation matrix group.
+- **EXACT_CERTIFICATE:** affine-point \(S_3\)/oriented-axis \(C_3\)
+  stabilizer correspondence and the even/odd phase split.
+- **EXACT_CERTIFICATE:** S4 phase-cocycle composition on the four local
+  tetrahedral axes.
+- **NOT CLAIMED:** identification of the seven Fano base points with four
+  tetrahedral axes, or a faithful global \(GL(3,2)\to SO(3)\) action.
+- **OPEN:** physical realization of the derived cocycle by the complete
+  moving bar-and-hinge mechanism and identification with Kabai's eight
+  circles.
+
 ## 7. Epistemic labels
 
 | Statement | Status |
