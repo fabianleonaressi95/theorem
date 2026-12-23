@@ -37,3 +37,58 @@ class T150EdgeEquivarianceTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+import unittest
+import numpy as np
+
+from scripts.audit_t150_complement_gauge_obstruction import (
+    compare_connection_traces,
+    fundamental_cycles,
+)
+
+
+def q6_edges():
+    edges = []
+    for g in range(64):
+        for d in range(6):
+            h = g ^ (1 << d)
+            if g < h:
+                edges.append((g, h, d))
+    return np.asarray(edges, dtype=int)
+
+
+def z_rotation(theta):
+    c, s = np.cos(theta), np.sin(theta)
+    return np.array([[c, -s, 0.0], [s, c, 0.0], [0.0, 0.0, 1.0]])
+
+
+class T150ComplementGaugeObstructionTests(unittest.TestCase):
+    def test_fundamental_cycle_rank_is_129(self):
+        cycles = fundamental_cycles(q6_edges())
+        self.assertEqual(len(cycles), 129)
+        self.assertTrue(all(c[0] == 0 and c[-1] == 0 for c in cycles))
+
+    def test_cycle_traces_are_invariant_under_vertex_gauge(self):
+        edges = q6_edges()
+        identity = np.repeat(np.eye(3)[None, :, :], len(edges), axis=0)
+        gauges = [z_rotation(0.013 * g) for g in range(64)]
+        transformed = np.asarray([
+            gauges[g] @ gauges[h].T for g, h, _ in edges
+        ])
+        result = compare_connection_traces(edges, identity, transformed, spin=False)
+        self.assertEqual(result["fundamental_cycle_count"], 129)
+        self.assertLess(result["direct_trace_max_residual"], 1e-10)
+        self.assertFalse(result["SO3_or_SU2_direct_gauge_equivalence_ruled_out"])
+
+    def test_cycle_trace_detects_a_curvature_obstruction(self):
+        edges = q6_edges()
+        identity = np.repeat(np.eye(3)[None, :, :], len(edges), axis=0)
+        changed = identity.copy()
+        changed[0] = z_rotation(0.37)
+        result = compare_connection_traces(edges, identity, changed, spin=False)
+        self.assertGreater(result["direct_trace_max_residual"], 1e-6)
+        self.assertTrue(result["SO3_or_SU2_direct_gauge_equivalence_ruled_out"])
+
+
+if __name__ == "__main__":
+    unittest.main()
