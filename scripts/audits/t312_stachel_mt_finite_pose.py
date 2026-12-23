@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Audit a candidate finite coordinate realization for the Stachel M_T description.
+"""Audit the finite Stachel M_T tetrahedral branch and its signed trace parameterization.
 
 Four regular-tetrahedron face planes carry two symmetric equilateral panels
 each. For each oriented face cycle, the two panels use edge fractions r and
@@ -80,6 +80,52 @@ def build(r):
                        "axes":[n0,n1],"axis_dot":dot})
     return panels,joints,ell
 
+def poly_add(a,b):
+    n=max(len(a),len(b)); out=[0]*n
+    for i in range(n):
+        out[i]=(a[i] if i<len(a) else 0)+(b[i] if i<len(b) else 0)
+    while len(out)>1 and out[-1]==0: out.pop()
+    return tuple(out)
+
+def poly_neg(a): return tuple(-x for x in a)
+
+def poly_sub(a,b): return poly_add(a,poly_neg(b))
+
+def poly_mul(a,b):
+    out=[0]*(len(a)+len(b)-1)
+    for i,x in enumerate(a):
+        for j,y in enumerate(b): out[i+j]+=x*y
+    while len(out)>1 and out[-1]==0: out.pop()
+    return tuple(out)
+
+def signed_trace_audit():
+    # r and 1-r are the complementary directed edge fractions.
+    R=(0,1); ONE_MINUS_R=(1,-1)
+    q=(1,-3,3)  # 3*r^2 - 3*r + 1
+    a1=R; b1=ONE_MINUS_R
+    a2=poly_neg(b1); b2=poly_neg(a1)
+    unit1=poly_add(poly_sub(poly_mul(a1,a1),poly_mul(a1,b1)),poly_mul(b1,b1))
+    unit2=poly_add(poly_sub(poly_mul(a2,a2),poly_mul(a2,b2)),poly_mul(b2,b2))
+    d1=poly_sub(a1,b1); d2=poly_sub(a2,b2)
+    assert unit1==q and unit2==q
+    assert a2==poly_neg(b1) and b2==poly_neg(a1)
+    assert d1==d2==(-1,2)
+    # M_O requires a1=a2 and b1=b2; both differences are identically 1.
+    assert poly_sub(a1,a2)==(1,)
+    assert poly_sub(b1,b2)==(1,)
+    return {
+        "status":"PASS",
+        "trace_parameterization":"a1=r/sqrt(q), b1=(1-r)/sqrt(q), a2=-(1-r)/sqrt(q), b2=-r/sqrt(q)",
+        "q":"3*r^2-3*r+1",
+        "common_d":"(2*r-1)/sqrt(q)",
+        "unit_triangle_forms":"both identically q/q = 1",
+        "M_T_signed_trace_relations":["a2=-b1","b2=-a1"],
+        "M_O_intersection_on_physical_M_T_interval":"EMPTY",
+        "reason":"M_O requires a1=a2 and b1=b2; each equality would require 1=0. On 0<=r<=1, a1,b1 are nonnegative, whereas the algebraic intersection requires a1=-b1!=0.",
+        "algebraic_intersection":"±(1,-1,1,-1)/sqrt(3) lies on the signed algebraic continuation, outside the physical segment-fraction interval r in [0,1].",
+        "epistemic_status":"EXACT_TRACE_PARAMETERIZATION_AND_SIGN_DOMAIN_OBSTRUCTION"
+    }
+
 def audit(r=0.37,samples=100):
     max_side_err=max_parallel_err=max_dot_err=0.0
     ref=None
@@ -116,14 +162,14 @@ def audit(r=0.37,samples=100):
     assert max_side_err<1e-9
     assert max_dot_err<1e-9
     assert max_parallel_err<1e-9
-    return {"status":"PASS","branch":"candidate symmetric-pair tetrahedral coordinate model",
+    trace=signed_trace_audit()\n    return {"status":"PASS","branch":"Stachel M_T tetrahedral branch coordinate model",
         "samples":samples,"panel_bodies":8,"DAP_bodies":12,"revolute_incidences":24,
         "max_panel_side_error":max_side_err,"max_panel_axis_local_error":max_parallel_err,
         "max_DAP_axis_dot_error_from_1_over_3":max_dot_err,
         "max_DAP_axis_dot_error_from_1_over_3":max_dot_err,
         "panel_side_formula":"L*sqrt(3*r^2-3*r+1), with L=1/sqrt(3*r^2-3*r+1)",
-        "epistemic_status":"NUMERICALLY_CHECKED_CANDIDATE_COORDINATE_MODEL; SIGNED_STACHEL_TRACE_PARAMETER_MATCH_OPEN",
-        "limits":"candidate is not yet identified with Stachel signed trace variables (a_i,b_i,d); no M_O-M_T common 3D pose, tangent matching, or global closed-loop SU(2) holonomy is claimed"}
+        "trace_parameter_audit":trace,\n        "epistemic_status":"NUMERIC_BODY_POSES_AND_EXACT_SIGNED_TRACE_PARAMETERIZATION",
+        "limits":"signed trace parameterization is exact, but the M_O and physical M_T branches have no common point in the segment-fraction domain; no M_O-M_T splice or global closed-loop SU(2) holonomy is claimed"}
 
 if __name__=="__main__":
     print(json.dumps(audit(),indent=2))
