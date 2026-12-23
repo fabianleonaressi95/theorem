@@ -19,3 +19,5 @@ jobs:
         run: python -m pip install numpy==2.2.6
       - name: Audit M_T lift into frozen M_O constraint variety
         run: python scripts/audits/t324_mt_frozen_variety_lift.py
+
+# Triggered after correcting T324 frozen-record field names.
