@@ -16,8 +16,10 @@ T326 forms the finite-difference Jacobian \(J\), constructs the six-column
 global gauge matrix \(G\), computes an orthonormal basis \(Q\) for
 \(G^\perp\), and studies \(JQ\).
 
-The scan uses 11 points on \(M_T\), including one-sided samples near
-\(r=0\) and the octahedral endpoint \(r=1/2\), and 7 points on \(M_O\).
+The scan uses 11 points on \(M_T\), including one-sided interior samples near
+\(r=0\) and the octahedral endpoint \(r=1/2\). The exact endpoint is excluded
+because the labelled interior pose constructor degenerates there; its fourfold
+incidence is handled separately by the exact T325 endpoint audit, and 7 points on \(M_O\).
 The rank threshold is relative, \(10^{-8}\) times the largest singular
 value. Constraint residuals and gauge annihilation residuals are recorded.
 
