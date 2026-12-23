@@ -89,7 +89,7 @@ def holonomy(cycle, links, lookup, spin=False):
     ]
     out = np.eye(links.shape[1], dtype=links.dtype)
     for m in mats:
-        out = m @ out
+        out = out @ m
     return out
 
 
