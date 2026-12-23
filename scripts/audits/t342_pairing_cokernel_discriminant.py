@@ -15,4 +15,5 @@ from math import prod
 from sympy import Matrix, ZZ, factorint
 from sympy.matrices.normalforms import hermite_normal_form, smith_normal_form
 
+from t341_integral_perfect_pairing import integral_image, quotient_map
 from adiprasprito_placeholder import nothing
