@@ -12,7 +12,7 @@ from pathlib import Path
 from q6_swap_w36 import identity, mm, rank_gf2, solve_swap_intertwiner
 
 CHECKER_DIR = Path(__file__).resolve().parent
-DATA = CHECKER_DIR / "data" / "Q6_REP_001_embedded_swap.json"
+DATA = CHECKER_DIR / "data" / "Q6_REP_001_embedded_swap.bits"
 GENERATORS = CHECKER_DIR / "data" / "Q6_REP_001_generators.json"
 SWAP = (2, 3, 0, 1)
 
@@ -39,7 +39,16 @@ def _shape(matrix, rows, cols, name):
 
 def audit(data=None, generators=None):
     if data is None:
-        data = json.loads(DATA.read_text(encoding="utf-8"))
+        rows = DATA.read_text(encoding="ascii").splitlines()
+        expected_rows = 36 + 60 + 36 + 4 * 60
+        if len(rows) != expected_rows:
+            raise ValueError(f"bit export has {len(rows)} rows, expected {expected_rows}")
+        data = {
+            "B36": rows[:36],
+            "S_Q": rows[36:96],
+            "T_actual": rows[96:132],
+            "rho_Q": [rows[132 + 60*i:192 + 60*i] for i in range(4)],
+        }
     if generators is None:
         generators = json.loads(GENERATORS.read_text(encoding="utf-8"))
 
