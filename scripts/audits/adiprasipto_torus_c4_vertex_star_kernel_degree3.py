@@ -127,7 +127,7 @@ def main():
                 row[global_index[monomial]] = z[q]
             constraints.append(row)
 
-    C = Matrix(constraints)
+    C = Matrix(constraints) if constraints else Matrix.zeros(0, len(global_monomials))
     global_rank = global_rel.rank()
     constraint_rank = C.rank()
     assert C * global_rel.T == Matrix.zeros(C.rows, global_rel.rows)
