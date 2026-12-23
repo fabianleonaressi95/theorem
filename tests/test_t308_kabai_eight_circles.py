@@ -86,14 +86,26 @@ class T308KabaiEightCirclesTests(unittest.TestCase):
         self.assertEqual(checks, 576)
         self.assertEqual(self.result["s4_representation_product_checks"], 576)
 
-    def test_no_claim_of_source_coordinate_identity_or_continuous_motion(self):
+    def test_kabai_wolfram_extract_similarity_invariants(self):
+        self.assertEqual(self.result['source_face_triangle_edge_length_squared'], '1')
+        self.assertEqual(self.result['source_circumsphere_radius_squared'], '3/8')
+        self.assertEqual(self.result['source_face_circle_radius_squared'], '1/3')
+        self.assertEqual(self.result['source_face_plane_distance_squared'], '1/24')
+        self.assertEqual(self.result['source_to_T308_similarity_factor_squared'], 8)
+        self.assertEqual(self.result['source_to_T308_similarity_factor'], '2*sqrt(2)')
+        self.assertEqual(self.result['source_scaled_sphere_radius_squared'], 3)
+        self.assertEqual(self.result['source_scaled_face_circle_radius_squared'], '8/3')
+        self.assertEqual(self.result['source_scaled_face_plane_distance_squared'], '1/3')
+        self.assertEqual(self.result['source_circle_to_sphere_radius_squared_ratio'], '8/9')
+
+    def test_no_claim_of_full_notebook_identity_or_continuous_motion(self):
         self.assertEqual(
             self.result["model_status"],
-            "EXACT_CANDIDATE_MODEL_NOT_YET_MATCHED_TO_CLOUD_NOTEBOOK",
+            "EXACT_SIMILARITY_TO_SUPPLIED_KABAI_CODE_EXTRACT_FULL_NOTEBOOK_PENDING",
         )
         self.assertEqual(self.result["epistemic"]["PROVED"], [])
         self.assertIn(
-            "extract_original_Wolfram_notebook_coordinates_and_parameters",
+            "independently_retrieve_complete_original_Wolfram_notebook_source",
             self.result["epistemic"]["OPEN"],
         )
         self.assertIn(
