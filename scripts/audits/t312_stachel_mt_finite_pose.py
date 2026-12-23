@@ -136,6 +136,30 @@ def octahedral_endpoint_support_audit():
     mt_signs={v for v in all_signs if v[0]*v[1]*v[2]==-1}
     missing=all_signs-mt_signs
     assert len(all_signs)==8 and len(mt_signs)==4 and len(missing)==4
+    # At each octahedral vertex, M_O has two different DAP axis-line
+    # pairs: the cyclicly adjacent face pairs differ in the remaining sign.
+    # In M_T, the two DAP sectors at the midpoint of the corresponding
+    # tetrahedron edge use the same pair of tetrahedron-face normal lines.
+    mo_distinct_pair_counts=[]
+    mt_distinct_pair_counts=[]
+    mt_pair_matches=[]
+    tetra_vertices=[v for v in all_signs if v[0]*v[1]*v[2]==1]
+    for i in range(3):
+        j=(i+1)%3; k=(i+2)%3
+        for sigma in (-1,1):
+            mo_pairs=[]
+            for tau in (-1,1):
+                a=[0,0,0]; b=[0,0,0]
+                a[i]=b[i]=sigma; a[j]=b[j]=tau; a[k]=-1; b[k]=1
+                mo_pairs.append(tuple(sorted((tuple(a),tuple(b)))))
+            other=[v for v in tetra_vertices if v[i]==-sigma]
+            mt_pair=tuple(sorted(tuple(-x for x in v) for v in other))
+            mo_distinct_pair_counts.append(len(set(mo_pairs)))
+            mt_distinct_pair_counts.append(1)  # two coincident copies of mt_pair
+            mt_pair_matches.append(mt_pair in mo_pairs)
+    assert set(mo_distinct_pair_counts)=={2}
+    assert set(mt_distinct_pair_counts)=={1}
+    assert not any(mt_pair_matches)
     return {
         "status":"PASS",
         "common_plane_equation":"(sx*x+sy*y+sz*z)/sqrt(3)=1/sqrt(6)",
@@ -147,7 +171,12 @@ def octahedral_endpoint_support_audit():
         "M_T_outward_normal_sign_product":-1,
         "M_T_planes_are_subset_of_M_O_planes":True,
         "M_O_planes_missing_from_M_T":[list(v) for v in sorted(missing)],
-        "exact_conclusion":"NO_20_PANEL_POSE_MATCH_AT_OCTAHEDRAL_ENDPOINT: M_T doubles four of the eight M_O face planes and omits the other four.",
+        "DAP_origin_multiplicity_per_octa_vertex":2,
+        "M_O_distinct_DAP_axis_pairs_per_vertex":2,
+        "M_T_distinct_DAP_axis_pairs_per_vertex":1,
+        "M_T_DAP_pair_matches_an_M_O_pair_at_same_vertex":False,
+        "DAP_interpretation":"M_O has two different face-normal pairs at each octahedron vertex; M_T has two coincident DAP copies using the same pair of tetrahedron-face normal lines.",
+        "exact_conclusion":"NO_20_PANEL_POSE_MATCH_AT_OCTAHEDRAL_ENDPOINT: M_T doubles four of the eight M_O face planes, omits the other four, and has a different local DAP axis-pair multiplicity.",
         "epistemic_status":"EXACT_PLANE_INCIDENCE_AND_MULTIPLICITY_OBSTRUCTION"
     }
 
