@@ -12,7 +12,8 @@ def test_q6_cell_counts_and_cubical_chain_identity():
     d0, d1 = cellular_coboundaries()
     assert d0.shape == (192, 64)
     assert d1.shape == (240, 192)
-    assert (d1 @ d0).nnz == 0
+    product = d1 @ d0
+    assert np.max(np.abs(product.data), initial=0.0) == 0.0
 
 
 def test_standard_fiber_representation_is_orthogonal():
