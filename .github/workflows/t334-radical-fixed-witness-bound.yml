@@ -1,0 +1,36 @@
+name: T334 radical fixed-witness bound
+on:
+  push:
+    paths:
+      - "scripts/audits/t334_radical_fixed_witness_bound.py"
+      - "scripts/audits/t333_fixed_witness_persistence.py"
+      - "scripts/audits/t332_global_invariant_witness_sweep.py"
+      - "scripts/audits/t331_global_hinge_line_invariants.py"
+      - "scripts/audits/t329_labelled_incidence_gram.py"
+      - "scripts/audits/t324_mt_frozen_variety_lift.py"
+      - "scripts/audits/t312_stachel_mt_finite_pose.py"
+      - "research/t334_radical_fixed_witness_bound/**"
+      - ".github/workflows/t334-radical-fixed-witness-bound.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/t334_radical_fixed_witness_bound.py"
+      - "scripts/audits/t333_fixed_witness_persistence.py"
+      - "scripts/audits/t332_global_invariant_witness_sweep.py"
+      - "scripts/audits/t331_global_hinge_line_invariants.py"
+      - "scripts/audits/t329_labelled_incidence_gram.py"
+      - "scripts/audits/t324_mt_frozen_variety_lift.py"
+      - "scripts/audits/t312_stachel_mt_finite_pose.py"
+      - "research/t334_radical_fixed_witness_bound/**"
+      - ".github/workflows/t334-radical-fixed-witness-bound.yml"
+jobs:
+  radical-bound:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install numerical dependency
+        run: python -m pip install numpy==2.2.6
+      - name: Run T334 radical candidate and conditional bound audit
+        run: python scripts/audits/t334_radical_fixed_witness_bound.py
