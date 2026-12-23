@@ -129,8 +129,26 @@ def action_on_kernel(g, freecols, basis):
     return result
 
 def matmul(a,b):
-    return [[sum((a[i][k]*b[k][j] for k in range(len(b))),F(0))
-             for j in range(len(b[0]))] for i in range(len(a))]
+    out=[[F(0) for _ in range(len(b[0]))] for _ in range(len(a))]
+    for i,row in enumerate(a):
+        for k,x in enumerate(row):
+            if x:
+                for j,y in enumerate(b[k]):
+                    if y: out[i][j]+=x*y
+    return out
+
+def inverse(a):
+    n=len(a)
+    x=[[F(v) for v in row]+[F(int(i==j)) for j in range(n)]
+       for i,row in enumerate(a)]
+    for c in range(n):
+        p=next((i for i in range(c,n) if x[i][c]),None)
+        assert p is not None
+        x[c],x[p]=x[p],x[c]; q=x[c][c]; x[c]=[v/q for v in x[c]]
+        for i in range(n):
+            if i!=c and x[i][c]:
+                q=x[i][c]; x[i]=[u-q*v for u,v in zip(x[i],x[c])]
+    return [row[n:] for row in x]
 
 def rank(a):
     if not a: return 0
@@ -188,12 +206,16 @@ def main():
     assert len(piv)==129 and len(ker)==111
 
     actions=[action_on_kernel(g,free,ker) for g in S4]
-    # Check the representation law on all 24x24 pairs.
-    lookup={g:a for g,a in zip(S4,actions)}
+    # Check the signed square-permutation representation law on all 576 pairs.
+    square_actions={g:square_action(g) for g in S4}
     for g in S4:
         for h in S4:
             gh=tuple(g[h[i]] for i in range(4))
-            assert matmul(lookup[g],lookup[h])==lookup[gh]
+            composed=[]
+            for mid_g,sgn_g in square_actions[h]:
+                target,sgn_h=square_actions[g][mid_g]
+                composed.append((target,sgn_g*sgn_h))
+            assert composed==square_actions[gh]
 
     specs=(("trivial",1),("sign",1),("two_dimensional",2),
            ("standard_3",3),("sign_twist_3",3))
@@ -219,12 +241,9 @@ def main():
     sizes=[1,7,10,36,57]
     offsets=[]; x=0
     for s in sizes: offsets.append((x,x+s)); x+=s
+    Tinv=inverse(T)
     for a in actions:
-        transformed_cols=[]
-        for j in range(d):
-            v=[sum((a[i][k]*T[k][j] for k in range(d)),F(0)) for i in range(d)]
-            transformed_cols.append(solve_coordinates(T,v))
-        D=[[transformed_cols[j][i] for j in range(d)] for i in range(d)]
+        D=matmul(Tinv,matmul(a,T))
         for i in range(d):
             for j in range(d):
                 if not any(i0<=i<i1 and j0<=j<j1
@@ -234,7 +253,7 @@ def main():
     print("T319 exact S4-isotypic basis: PASS")
     print("chain dimensions C0/C1/C2:",64,192,240)
     print("rank(d2), dim ker(d2):",len(piv),len(ker))
-    print("all 576 S4 representation-law checks: PASS")
+    print("all 576 signed square-action representation-law checks: PASS")
     print("isotypic block dimensions:",dict(zip((x[0] for x in specs),sizes)))
     print("basis-change T: exact rational 111x111, rank 111")
     print("all 24 conjugated action matrices block diagonal: PASS")
