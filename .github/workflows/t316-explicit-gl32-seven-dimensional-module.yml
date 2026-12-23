@@ -1,0 +1,25 @@
+name: T316 explicit GL3(2) seven-dimensional module
+
+on:
+  pull_request:
+    paths:
+      - "scripts/audits/t316_explicit_gl32_seven_dimensional_module.py"
+      - "tests/test_t316_explicit_gl32_seven_dimensional_module.py"
+      - "research/T316_EXPLICIT_GL32_SEVEN_DIMENSIONAL_MODULE.md"
+      - ".github/workflows/t316-explicit-gl32-seven-dimensional-module.yml"
+  push:
+    branches:
+      - research/t316-explicit-gl32-seven-dimensional-module
+
+jobs:
+  exact-module-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run exact module construction
+        run: python3 scripts/audits/t316_explicit_gl32_seven_dimensional_module.py
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -p "test_t316_explicit_gl32_seven_dimensional_module.py" -v
