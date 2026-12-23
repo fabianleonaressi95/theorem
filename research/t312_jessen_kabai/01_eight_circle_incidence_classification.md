@@ -1,12 +1,12 @@
 # T312 — Jessen eight-circle subfamilies versus the tetrahedral section candidate
 
-**Status:** exhaustive standard-library audit executed successfully. The result is **zero** Jessen eight-circle subsets with the target graph of the T308 tetrahedral section candidate. This is a result about the explicit candidate model, not yet a comparison with the exact source coordinates of Kabai's 2023 Wolfram notebook.
+**Status:** exhaustive standard-library audit executed successfully. The result is **zero** Jessen eight-circle subsets with the exact intersection graph derived from Kabai's supplied Wolfram-code extract: the eight face circles of the two interpenetrating tetrahedra. The exact similarity to the rational T308 section equations is certified; independent retrieval of the complete Cloud notebook and final graphics assembly remains pending.
 
 ## 1. Source attribution and scope
 
-Sándor Kabai is the documented source of the eight-circle construction: *Eight circles of the sphere* (Wolfram Community, 20 September 2023), with a linked Wolfram Cloud notebook. The Cloud page currently does not expose readable source code. T308 therefore records Kabai's source attribution while marking the exact coordinate match of its rational section model as conditional pending notebook extraction.
+Sándor Kabai is the documented source of the eight-circle construction: *Eight circles of the sphere* (Wolfram Community, 20 September 2023), with a linked Wolfram Cloud notebook. The Cloud page currently does not expose readable source code. The supplied Wolfram-code extract nevertheless specifies the face-triangle scale, tetrahedral rotation and z-translation. T308 derives the resulting exact similarity to the rational section equations. The remaining source limitation concerns independent retrieval of the full notebook and confirmation of its final graphics assembly.
 
-A related but distinct paper is T. Tarnai, P. W. Fowler, and S. Kabai, “Packing of regular tetrahedral quartets of circles on a sphere,” *Proceedings of the Royal Society A* 459 (2003), 2847–2859, DOI 10.1098/rspa.2003.1160. It studies N rigid tetrahedral quartets (4N circles), their packing graphs, symmetry, optimization, and rigidity. It is not, without a separate coordinate comparison, proof that the 2023 eight-circle illustration has the same incidence graph as the T308 candidate.
+A related but distinct paper is T. Tarnai, P. W. Fowler, and S. Kabai, “Packing of regular tetrahedral quartets of circles on a sphere,” *Proceedings of the Royal Society A* 459 (2003), 2847–2859, DOI 10.1098/rspa.2003.1160. It studies N rigid tetrahedral quartets (4N circles), their packing graphs, symmetry, optimization, and rigidity. It is a distinct packing problem and is not the source of the 2023 construction's equations.
 
 Primary references:
 - https://community.wolfram.com/t/eight-circles-of-the-sphere/22848
@@ -29,15 +29,15 @@ The sections are on |x|^2=5, with v·x=5/2 and |v|^2=5. Hence a=b=1/2, and for c
 
 Thus distinct non-antipodal sections meet in two points iff c>-1/2, equivalently v·w>=-2 because the dot product is integral. Antipodal normals give distinct parallel planes and disjoint circles.
 
-### T308 tetrahedral section candidate
+### Kabai/T308 tetrahedral face-circle model
 
-The T308 candidate uses |x|^2=3 and four tetrahedral normals u_i=(1,1,1),(1,-1,-1),(-1,1,-1),(-1,-1,1), with sections u_i·x=±1. Its four pairs on the same normal axis are parallel and disjoint; sections on different axes intersect twice. Therefore the candidate's intersection graph is K_{2,2,2,2}, the complete four-partite graph with four parts of size two; its complement is a perfect matching.
+The exact similarity derived in T308 sends Kabai's unit-edge tetrahedral face construction to |x|^2=3 and four tetrahedral direction vectors u_i=(1,1,1),(1,-1,-1),(-1,1,-1),(-1,-1,1), with the eight face planes u_i·x=±1. The four pairs on the same axis are parallel and disjoint; sections on different axes intersect twice. Therefore the Kabai/T308 source-extract model has intersection graph K_{2,2,2,2}, the complete four-partite graph with four parts of size two; its complement is a perfect matching.
 
-**Important boundary:** this graph is proved for the T308 rational candidate equations. It must not be presented as an independently extracted graph of Kabai's 2023 notebook until the notebook equations and curve labels are compared.
+**Source boundary:** the graph is an exact consequence of the geometry in the supplied Wolfram-code extract and its certified T308 similarity. The complete Cloud notebook has not yet been independently retrieved, so the final eight-object graphics assembly and any extra curve labels remain to be checked against the full source.
 
 ## 3. Exhaustive Jessen subset search
 
-There are C(24,8)=735471 candidate eight-element subsets. The script tests each subset using the exact integer predicate above. A subset matches the T308 candidate graph iff every selected Jessen circle has exactly one non-neighbor among the other seven selected circles.
+There are C(24,8)=735471 candidate eight-element subsets. The script tests each subset using the exact integer predicate above. A subset matches the Kabai/T308 source-extract graph iff every selected Jessen circle has exactly one non-neighbor among the other seven selected circles.
 
 The script then partitions any matches into orbits under the full signed-coordinate-permutation group of order 48.
 
@@ -51,7 +51,7 @@ Output:
 
     T312 exact eight-circle subset classification: PASS
     Jessen oriented circles: 24
-    Target graph: K_{2,2,2,2} (T308 candidate only)
+    Target graph: K_{2,2,2,2} (Kabai/T308 source-extract model)
     Jessen 8-subsets with target induced graph: 0
     Orbits under signed coordinate permutations (order 48): 0
     Orbit-size distribution: empty
@@ -60,10 +60,10 @@ The run completed successfully using the Python standard library. The enumeratio
 
 ## 4. Interpretation
 
-- **PROVED:** no eight-circle subfamily of the 24 Jessen sections defined in T311 has induced intersection graph K_{2,2,2,2}.
-- This rules out a graph-isomorphism match between a Jessen eight-subfamily and the T308 candidate family.
+- **PROVED:** no eight-circle subfamily of the 24 Jessen sections defined in T311 has induced intersection graph K_{2,2,2,2}; hence no circle-incidence-preserving bijection, including a Möbius map of the sphere, can identify Kabai's eight-circle configuration with a Jessen eight-subfamily.
+- This rules out a graph-isomorphism match between a Jessen eight-subfamily and the Kabai/T308 source-extract family. Since Möbius and projective transformations preserve curve intersection incidence, it also rules out such a transformation carrying the full eight-circle family onto a Jessen eight-subfamily.
 - It does **not** rule out a different subset size, a different circle selection, a non-incidence-based correspondence, or a more general mapping of the full Kabai construction.
-- It does not prove or disprove Möbius/projective equivalence of Kabai's actual notebook construction, whose source coordinates remain to be extracted.
+- It does not settle any broader correspondence involving only selected arcs, non-bijective maps, different Jessen objects, or additional structures not represented by the eight-circle incidence graph. Full notebook retrieval remains desirable to verify the complete rendering.
 - Cross-ratios and S4-equivariance are not the next step for this empty candidate search. The next valid step is source extraction from Kabai's Wolfram Cloud notebook, followed by a fresh exact incidence graph computed from the actual source equations.
 
 ## 5. Epistemic labels
@@ -71,11 +71,11 @@ The run completed successfully using the Python standard library. The enumeratio
 | Statement | Status |
 |---|---|
 | Jessen pair-intersection criterion v·w>=-2 | PROVED |
-| T308 candidate graph is K_{2,2,2,2} | EXACT_CERTIFICATE |
+| Kabai/T308 source-extract face-circle graph is K_{2,2,2,2} | EXACT_CERTIFICATE |
 | Exhaustive enumeration over all 735471 Jessen 8-subsets | EXECUTED / PASS |
 | Number of matching Jessen subsets | EXACT_RESULT: 0 |
 | Number of signed-permutation orbits | EXACT_RESULT: 0 |
-| Equality of the T308 candidate graph with Kabai notebook graph | CONDITIONAL / OPEN |
+| Exact graph of the supplied Kabai face-circle extract | EXACT_CERTIFICATE |\n| Independent verification against the complete Cloud notebook's final graphics assembly | CONDITIONAL / OPEN |
 | Möbius/projective equivalence with Kabai's actual construction | OPEN |
 | Equivariant S4 identification with Kabai's notebook | OPEN |
 
