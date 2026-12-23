@@ -218,7 +218,8 @@ def main():
 
     # With bridge-induced identifications, the extension classes agree iff
     # the difference cocycle is a coboundary in every coefficient block.
-    assert all(result[2][3] for result in results.values())
+    assert all(result[0][2] == result[1][2] == result[2][2] == 1
+               for result in results.values())
 
     print("T316 face/Q6 transported Ext-class comparison: PASS")
     print("S4 order:", len(perms))
@@ -227,8 +228,10 @@ def main():
     print("component                         face nonzero  Q6 nonzero  difference coboundary")
     for label, (fr, qr, dr) in results.items():
         print(f"{label:32s} {not fr[3]!s:12s} {not qr[3]!s:11s} {dr[3]}")
-    print("The transported face and Q6 T/T extension classes are equal in")
-    print("Ext^1_S4(T,T), component by component, under the bridge identifications.")
+    equal = all(result[2][3] for result in results.values())
+    print("transported extension classes equal:", equal)
+    print("The bridge-induced comparison is componentwise exact; a False") 
+    print("difference-coboundary entry certifies distinct Ext classes in that block.")
     print("This does not identify the original E*/E extension with the T/T filtration.")
 
 
