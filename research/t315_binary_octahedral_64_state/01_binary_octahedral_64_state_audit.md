@@ -166,7 +166,41 @@ In particular, the eight cube vertices are **not** S4/S3. That 4-point coset act
 This corrects a tempting but false shortcut: T316 and the Q6 GAP bridge share the binary-octahedral group and the abstract quotient S4, but their six-point permutation representations are distinct. A further module bridge would need an explicit intertwiner for the actual actions; none is claimed here.
 
 
-## 7. What this does and does not establish
+## 8. Restriction of the natural and dual 3D modules to S4
+
+The Q6 GAP audit identifies the four 6D indecomposable constituents through 3D natural/dual modules of the two GL(3,2) factors. To understand what happens on the octahedral S4 subgroup, we now restrict each 3D type explicitly.
+
+Represent S4 as the coordinate-permutation group on F₂⁴. Its natural 3D GL(3,2) module is the even-weight subspace
+\[
+E=\{(x_1,x_2,x_3,x_4)\in\mathbb F_2^4:
+x_1+x_2+x_3+x_4=0\},
+\]
+with basis (1001), (0101), (0011). The vector (1111) spans an invariant trivial line. The quotient E/⟨(1111)⟩ is 2-dimensional and simple: its complete invariant-subspace lattice consists only of zero and the whole quotient. Exhaustive enumeration of invariant subspaces of E gives dimensions 0,1,3, so there is no invariant 2D complement. Therefore
+\[
+0\longrightarrow \mathbf 1
+\longrightarrow E
+\longrightarrow S_2
+\longrightarrow 0
+\]
+is a **nonsplit** exact sequence, with S₂ a 2D simple S4-module.
+
+For the contragredient module E*, the invariant-subspace lattice has dimensions 0,2,3. Its unique proper nonzero invariant subspace is the 2D simple module S₂*, and the quotient is trivial. There is no invariant 1D complement, so
+\[
+0\longrightarrow S_2^*
+\longrightarrow E^*
+\longrightarrow \mathbf 1
+\longrightarrow 0
+\]
+is also **nonsplit**.
+
+These are opposite extension orientations, not direct sums. The exact audit constructs all 24 S4 matrices over GF(2), computes the dual matrices by inverse transpose, and exhaustively enumerates invariant subspaces. It separately verifies simplicity of both 2D factors and the absence of complements. Run:
+
+    python3 scripts/audits/t316_s4_natural_dual_restriction.py
+
+This sharpens, but does not overstate, the relation to the 6D permutation modules. Their previously established composition-factor dimensions are (1,1,2,2), while the restricted 3D constituents each have factors (1,2), in opposite nonsplit orders. This is compatible with a filtration of a 6D restriction by two such 3D pieces, but **does not by itself construct such a filtration or identify either 6D permutation module with a direct sum or an extension of these restrictions**. An actual 6D-to-3D subquotient identification still requires an explicit invariant subspace and an intertwiner.
+
+
+## 9. What this does and does not establish
 
 **Established:** a concrete, equivariant, finite 64-state construction tied to the six cube-face pennants and eight cube vertices; the central spin sign is a free deck involution.
 
