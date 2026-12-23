@@ -905,3 +905,76 @@ The first two checks are module-theoretic and combinatorial; the third is the pa
 **Status:** (18.2), (18.4), and (18.6) are proved formal implications under their displayed hypotheses. The geometric verification of those hypotheses for both cone maps, and their compatibility with the interior-socle quotient at every suspension stage, remains OPEN. This section therefore sharpens the proof obligation without claiming to have completed Lemma 7.6 independently.
 
 **Source locations:** Adiprasito v4, cone lemmas 3.2–3.3, PDF lines 510–529; stress-kernel and partitioned-space definitions, lines 1036–1064; Lemma 7.6, lines 2112–2147; manifold suspension version, Lemma 9.3, lines 3140–3181.
+
+
+## 19. Suspension star audit: the external-face index set has two layers
+
+This section corrects the overly simple face-bijection formulation suggested in §18.2. It is a combinatorial calculation for the pair used in Lemma 7.6; it does not yet identify the induced maps on the stress algebras.
+
+Let
+\[
+X=\operatorname{susp}\Sigma=n*\Sigma\ \cup\ s*\Sigma,
+\qquad
+Y=\operatorname{susp}\Delta\ \cup\ s*\Sigma,
+\]
+where \(\Delta\subseteq\Sigma\), and use the closed-star convention
+\(\operatorname{st}_\tau X=\{\eta:\eta\cup\tau\in X\}\).
+Every face of \(X\) is a base face \(\sigma\), a north face \(n*\sigma\), or a south face \(s*\sigma\). The south faces all lie in \(Y\). The base and north faces lie in \(Y\) exactly when \(\sigma\in\Delta\). Consequently the external-face indexing set is the disjoint union
+\[
+X\setminus Y
+=
+\{\sigma:\sigma\in\Sigma\setminus\Delta\}
+\ \sqcup\
+\{n*\sigma:\sigma\in\Sigma\setminus\Delta\}.
+\tag{19.1}
+\]
+Here the empty face is in every subcomplex, so it contributes no external index.
+
+For every nonempty face \(\sigma\in\Sigma\), the closed-star identities are
+\[
+\operatorname{st}_{\sigma}X
+=\operatorname{susp}(\operatorname{st}_{\sigma}\Sigma),
+\qquad
+\operatorname{st}_{n*\sigma}X
+=n*(\operatorname{st}_{\sigma}\Sigma).
+\tag{19.2}
+\]
+The first star contains both suspension cones; the second contains only the north cone. In particular these are not the same star, and the map \(\sigma\mapsto n*\sigma\) accounts for only the second half of (19.1).
+
+It follows directly from the definition of the partitioned Weil-dual space that its generating span splits as
+\[
+\begin{split}
+\mathcal B^*(X)|_Y
+={}&
+\left\langle
+\mathcal A^*(\operatorname{st}_{\sigma}X):
+\sigma\in\Sigma\setminus\Delta
+\right\rangle
+\\
+&+
+\left\langle
+\mathcal A^*(\operatorname{st}_{n*\sigma}X):
+\sigma\in\Sigma\setminus\Delta
+\right\rangle.
+\end{split}
+\tag{19.3}
+\]
+This is an equality of generated spans, not a direct-sum assertion: intersections between the two spans have not been computed.
+
+### 19.1. Consequence for the cone naturality obligation
+
+A proof of the partitioned-space part of Lemma 7.6 must transport both families in (19.3), or prove an equivalent equality of their combined spans. Checking only
+\[
+\mathcal A^*(\operatorname{st}_{n*\sigma}X)
+\]
+against the base star is insufficient, because it omits the first family in (19.3). Conversely, the star identity for the base face cannot be replaced by the north-cone identity: its star has both suspension cones.
+
+The two families are compatible with the two different geometric operations appearing in the source diagram only after their actual stress-space maps are written down:
+- the absolute cone-I identification must be checked on the north-star family;
+- the relative cone-II map must be checked on the base-star family, including the south-cone relative quotient.
+
+These are now explicit tests, not established conclusions. For each \(\sigma\notin\Delta\), the remaining work is to construct the corresponding star-level maps, prove they respect the relevant relative restrictions and interior-socle quotients, and then prove equality of the combined spans in (19.3). The trace/Weil-pairing normalization remains a separate obligation.
+
+**Status:** (19.1)–(19.3) — PROVED combinatorially from the suspension and pair definitions. Transport of either star family as a stress subspace — OPEN. Equality of the combined transported spans and compatibility with the Weil pairing — OPEN.
+
+**Source context:** Adiprasito v4, Lemma 7.6 and its cone diagram, PDF lines 2112–2147; partitioned Weil-dual definition, PDF lines 1036–1064. The two-layer decomposition above is an explicit face-by-face expansion of those definitions.
