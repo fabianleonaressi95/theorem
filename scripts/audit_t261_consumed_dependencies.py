@@ -135,7 +135,24 @@ def audit_dependencies():
 def main():
     report = audit_dependencies()
     OUT.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    print(json.dumps({"result": report["verification"]["result"], "json": str(OUT), "count": len(report["results"]), "blockers": len(report["known_blockers"])}, indent=2))
+    failed = [
+        {
+            "name": item["name"],
+            "path": item["path"],
+            "exit_code": item["exit_code"],
+            "timed_out": item["timed_out"],
+            "tail": item["tail"],
+        }
+        for item in report["results"]
+        if item["exit_code"] != 0 or item["timed_out"]
+    ]
+    print(json.dumps({
+        "result": report["verification"]["result"],
+        "json": str(OUT),
+        "count": len(report["results"]),
+        "blockers": len(report["known_blockers"]),
+        "failed_audits": failed,
+    }, indent=2))
     if report["verification"]["result"] != "PASS":
         sys.exit(1)
 
