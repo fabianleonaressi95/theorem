@@ -8,8 +8,14 @@ reuse the canonical Q6 coordinate-square convention from T143-B.
 import argparse
 import json
 from pathlib import Path
+import sys
 
 import numpy as np
+
+# Ensure repository-root imports work when this file is executed as a script.
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from scripts.audit_t143b_original_archive_q6_plaquettes import (
     N, P, build_edge_lookup, q6_coordinate_squares, ordered_holonomy,
