@@ -875,7 +875,7 @@ This section turns the phrase “restricting to ideals and their Poincaré duals
 
 ### 18.1. Kernel transport is a commutative-square statement
 
-Write the restriction maps from §5.7 as
+Write the restriction maps from §4.7 as
 \[
 r_{M,\Delta}:\mathcal B^*(M)\longrightarrow
 \mathcal B^*(\Delta\subset M),
@@ -963,7 +963,7 @@ Combining (18.4) and (18.5) identifies the partitioned star space with the Weil-
 The source supplies:
 - Cone lemma I and cone lemma II as isomorphisms of the indicated stress algebras.
 - The ambient multiplication diagram and the assertion that restricting to ideals and their Poincaré duals gives the Hall–Laman equivalence in Lemma 7.6.
-- The definitions of the restriction-kernel modules and partitioned star spaces in §5.7.
+- The definitions of the restriction-kernel modules and partitioned star spaces in §4.7.
 
 The repository-level verification still has to exhibit, for each vertical arrow:
 1. the induced map on the relative restriction target and the commutative square (18.1);
@@ -1119,9 +1119,9 @@ This proves the star-generator naturality for the **right vertical arrow** in Le
 - **PROVED (partitioned span, absolute side):** the right cone-I map carries the full partitioned star span to the corresponding partitioned star span, (20.7).
 - **OPEN:** the relative cone-II restriction square for the kernel modules \(\mathcal K^*\); its compatibility with the relative restriction target and interior-socle quotient.
 - **OPEN:** explicit trace normalization for the Weil pairing and the corresponding barred Hall–Laman statement.
-- **OPEN:** the radial railway injections (5′)–(6′) and the §9 induction needed for Theorem 9.2.
+- **OPEN:** the radial railway injections (5′)–(6′) and the §8 induction needed for Theorem 9.2.
 
-**Source check:** Adiprasito v4, cone lemma I and star/link definitions in §4.5 (PDF lines 510–529); partitioned Weil-dual definition (PDF lines 1036–1064); Lemma 7.6 and its absolute right cone arrow (PDF lines 2112–2147). Equations (20.1)–(20.7) are the star-restricted coordinate calculation for that arrow.
+**Source check:** Adiprasito v4, cone lemma I and star/link definitions in §3.6 (PDF lines 614–634); partitioned Weil-dual definition (PDF lines 1036–1064); Lemma 7.6 and its absolute right cone arrow (PDF lines 2112–2147). Equations (20.1)–(20.7) are the star-restricted coordinate calculation for that arrow.
 
 ### 22.1. Existing PRs: authoritative dependency chain
 
@@ -1296,7 +1296,7 @@ and therefore do not imply an equality of the source-defined \(\mathcal K\)-kern
 
 A source-level comparison exposes a substantive mismatch in the previous §23. Its polynomial calculation (22.1) is valid for the **raw relative face modules** \(R[X,A]\to R[Y,A]\), when the same north variable is retained. The commutation of restriction with \(\partial_n\) is likewise valid at that raw polynomial level. But this is not yet the restriction diagram defining Adiprasito's \(\mathcal K\)-modules.
 
-The source definition in §5.7 is
+The source definition in §4.7 is
 \[
 \mathcal K^*(M,\Delta)
 =\ker\!\left[\mathcal B^*(M)\to
@@ -1331,15 +1331,15 @@ Consequently, equations (22.1)–(22.5) establish only a **raw relative polynomi
 - **OPEN:** construct the actual source-defined restriction maps for both Lemma-7.6 pairs and the projected base pair, including the \(\ker^\circ\) quotient; prove their compatibility with Cone-II.
 - **OPEN:** identify the induced kernels with the exact \(\mathcal K\)-modules in Lemma 7.6; then prove the corresponding barred/partitioned Weil-dual transport.
 - **OPEN:** compute the trace normalization and prove the orthogonal-complement identification only after the correct module maps are established.
-- **OPEN:** iterate the corrected one-step construction through Lemma 9.3, then discharge the radial railway injections and §9 induction.
+- **OPEN:** iterate the corrected one-step construction through Lemma 9.3, then discharge the radial railway injections and §8 induction.
 
 This correction supersedes the module-level PROVED labels in §23.3–§23.4. No part of the source-defined \(\mathcal K\)-module transport or Theorem 9.2 is claimed proved by §23.
 
-**Source check:** Adiprasito v4, §4.2 (relative face modules and relative stress spaces), §§4.5–3.6 (cone maps and partition of unity), §5.7 (the exact \(\mathcal B^*(\Delta\subset M)\) quotient and \(\mathcal K\)-kernel), and Lemma 7.6 (the two distinct suspension pairs).
+**Source check:** Adiprasito v4, §3.2 (relative face modules and relative stress spaces), §§3.6–3.7 (cone maps and partition of unity), §4.7 (the exact \(\mathcal B^*(\Delta\subset M)\) quotient and \(\mathcal K\)-kernel), and Lemma 7.6 (the two distinct suspension pairs).
 
 ## 25. Trace normalization from the relative face-ring/stress duality
 
-This section replaces the unsupported orientation-only argument in the historical PR #1819 trace note. The relevant pairing is not an arbitrary product pairing on two copies of the Artinian reduction. It is the canonical perfect pairing between the absolute and relative reductions of the north cone, as in Proposition 3.12, induced by the face-module/stress-space duality of §4.2.
+This section replaces the unsupported orientation-only argument in the historical PR #1819 trace note. The relevant pairing is not an arbitrary product pairing on two copies of the Artinian reduction. It is the canonical perfect pairing between the absolute and relative reductions of the north cone, as in Proposition 3.12, induced by the face-module/stress-space duality of §3.2.
 
 ### 24.1. The actual Poincaré pair
 
@@ -1446,8 +1446,8 @@ Thus the oriented top-face coefficient in the relative north cone is the same as
 - **OPEN (restriction targets):** identify the vertical maps on the exact source-defined targets \(\mathcal B^*(\Delta\subset M)\) for both distinct pairs in Lemma 7.5, including the \(\ker^\circ\) quotient, as required by §24.
 - **OPEN (the \(\mathcal K\)-subspaces):** prove that those target maps carry the exact restriction kernels to the corresponding \(\mathcal K\)-modules. The trace identity does not supply this missing module naturality.
 - **OPEN (barred spaces):** identify the partitioned star subspaces as the actual Weil-dual/orthogonal partners under the same restriction maps. The face-index bijection in §20 and the absolute star calculation in §21 do not alone prove this.
-- **OPEN:** iterate these identifications through the actual \(\Delta_i\) of Lemma 9.3, then prove the radial railway injections and §9 induction.
+- **OPEN:** iterate these identifications through the actual \(\Delta_i\) of Lemma 9.3, then prove the radial railway injections and §8 induction.
 
 **Correction to historical work:** the trace assertion in PR #1819, which inferred the scalar solely from an oriented north-cone fundamental class and a guessed product representative, is not used as a proof. Equations (24.3)–(24.6) give the correct source-based normalization through the relative face-ring/stress duality. This closes the ambient pairing normalization only; it does not retroactively close the source-defined \(\mathcal K\)-restriction squares.
 
-**Source locations:** Adiprasito v4, §4.2, relative face-module/stress pairing, PDF lines 516–540; Cone lemmas I–II, lines 614–634; Proposition 3.12, lines 986–1017; Lemma 7.5, lines 2537–2571.
+**Source locations:** Adiprasito v4, §3.2, relative face-module/stress pairing, PDF lines 516–540; Cone lemmas I–II, lines 614–634; Proposition 3.12, lines 986–1017; Lemma 7.5, lines 2537–2571.
