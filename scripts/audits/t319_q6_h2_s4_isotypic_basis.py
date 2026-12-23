@@ -61,8 +61,10 @@ def boundary():
     rows=[[0]*len(SQUARES) for _ in EDGES]
     for col,(free,fixed) in enumerate(SQUARES):
         i,j=free
-        for axis,side,coef in ((j,1,1),(j,0,-1),(i,1,-1),(i,0,1)):
-            v=list(fixed); v[axis]=side
+        for axis,fixed_axis,side,coef in (
+            (j,i,1,1),(j,i,0,-1),(i,j,1,-1),(i,j,0,1)
+        ):
+            v=list(fixed); v[fixed_axis]=side
             rows[EINDEX[edge_key(axis,tuple(v))]][col]+=coef
     return rows
 
