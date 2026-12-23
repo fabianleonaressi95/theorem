@@ -1653,51 +1653,63 @@ Therefore the auxiliary pair \(Y=n*\Delta\cup s*\Sigma\) used in §§20–23 is 
 
 ### 26.3. What the existing cone calculations establish
 
-For \(E_+\), the face calculation in §20 gives
+For \\(E_+\\), the face calculation in §20 gives
 \[
-X\setminus E_+
-=\{n*\sigma:\sigma\in\Sigma\setminus\Delta\},
-\qquad
-\operatorname{st}_{n*\sigma}X
-=n*(\operatorname{st}_\sigma\Sigma).
+X\\setminus E_+
+=\\{n*\\sigma:\\sigma\\in\\Sigma\\setminus\\Delta\\},
+\\qquad
+\\operatorname{st}_{n*\\sigma}X
+=n*(\\operatorname{st}_\\sigma\\Sigma).
 \tag{26.7}
 \]
 Thus the indexing faces for the partitioned subspace correspond bijectively under
-\(\sigma\mapsto n*\sigma\). The absolute cone-I star calculation in §21 verifies the corresponding local coordinate map and its restriction square on the absolute star algebras. This is genuine progress for the partitioned family on the \(E_+\)-side.
+\\(\\sigma\\mapsto n*\\sigma\\). The absolute cone-I star calculation in §21 verifies the corresponding local coordinate map on the face-ring side, and its stress-dual map on the Weil-dual side.
 
-It does **not** by itself prove the full source-defined statement (26.4): one must still show that the induced map descends through the interior-socle quotient defining \(\mathcal B^*(M)\), and that the image of the map to the direct sum of star algebras is carried onto the corresponding image. In symbols, for the relevant cone map \(T\), the remaining assertion is
+The source-exact partitioned object is not a span of the cohomological star algebras inside \\(\\mathcal B^*(M)\\). It is the **stress-space image**
 \[
-T\!\left(\operatorname{im}
-\left[\mathcal B^*(\pi\Sigma)\to
-\bigoplus_{\sigma\notin\pi\Delta}
-\mathcal A^*(\operatorname{st}_\sigma\pi\Sigma)\right]\right)
+\boxed{
+\\mathcal B_*(M)|_{E_+}
 =
-\operatorname{im}
-\left[\mathcal B^*(X)\to
-\bigoplus_{\tau\notin E_+}
-\mathcal A^*(\operatorname{st}_\tau X)\right].
+\\operatorname{im}\\rho_M^{F_M},
+\\qquad
+\\rho_M^{F_M}:\\mathcal B^*(M)
+\\longrightarrow
+\\bigoplus_{\\tau\\in F_M}\\mathcal A_*(\\operatorname{st}_\\tau M),
+\\quad F_M=X\\setminus E_+.
+}
 \tag{26.8}
 \]
-The star-by-star coordinate identity is the local component of (26.8), not a substitute for checking the quotient and the image.
+This is the Weil-dual partitioned subspace in §4.8. The maps on the local cohomological star algebras induce the corresponding maps on their stress duals; equality of the local star algebras alone does not establish equality of the global restriction images.
 
-For the \(E_-\)-side, the external faces and their star algebras are indexed by
+Accordingly, the remaining unbarred assertion is
 \[
-X\setminus E_-=
-\{\text{faces of }X\text{ not contained in }n*\Delta\}.
+(\\oplus_{\\sigma\\in F}T_{n,\\sigma,*})
+\\bigl(\\operatorname{im}\\rho_{\\pi\\Sigma}^{F}\\bigr)
+=
+\\operatorname{im}\\rho_X^{F_X},
+\qquad
+F=\\Sigma\\setminus\\Delta,\quad F_X=X\\setminus E_+.
 \tag{26.9}
 \]
-This is not the north-cone-only family in (26.7). Its partitioned-space transport must be checked using the source's barred module and the actual star maps for this complementary indexing set. The §21 north-cone star calculation does not prove that second equality.
+One must prove that the local stress-dual maps assemble into the relative restriction square of §21.3 and that the relative target is the source's \\(\\mathcal B_*(X)|_{E_+}\\). The star-by-star coordinate identity is the local component of this assertion, not a substitute for checking the quotient and the image.
 
+For the \\(E_-\\)-side, the external faces are indexed by
+\[
+X\\setminus E_-=
+\\{\\tau\\in X:\\tau\\notin n*\\Delta\\}.
+\tag{26.10}
+\]
+This is not the north-cone-only family in (26.7). Its partitioned stress-space image must be checked using the source's barred module and the actual star maps for this complementary indexing set. The §21 north-cone star calculation does not prove that second equality.
 ### 26.4. The exact quotient/naturality obligations
 
 The one-step argument now has four distinct algebraic checks:
 
-1. **Interior-socle descent.** Show that the cone maps preserve the source-defined interior-socle subspaces, so they induce maps on \(\mathcal B^*(M)\) and on the target (26.2).
-2. **Unbarred restriction kernel.** Show that the induced maps make the restriction square for (26.1) commute. If both vertical maps are isomorphisms, the formal kernel argument in §19 then gives transport of \(\mathcal K^*(X,E_+)\).
-3. **Unbarred partitioned image.** Complete (26.8), including the quotient by interior socle. The star-index bijection and local cone-I calculation are already established in §§20–21, but the image equality is not yet established.
-4. **Barred partner.** Independently prove the corresponding image/orthogonal-complement transport for \(\overline{\mathcal K}^{\,*}(X,E_-)\). It cannot be inferred by replacing \(E_-\) with \(E_+\), or by using the north-cone-only indexing from (26.7).
+1. **Interior-socle descent.** Show that the cone maps preserve the source-defined interior-socle subspaces, so they induce maps on \\(\\mathcal B^*(M)\\) and on the target (26.2).
+2. **Unbarred restriction kernel.** Show that the induced maps make the restriction square for (26.1) commute. If both vertical maps are isomorphisms, the formal kernel argument in §19 then gives transport of \\(\\mathcal K^*(X,E_+)\\).
+3. **Unbarred partitioned stress image.** Complete (26.9), including the quotient by interior socle and the relative restriction map. The star-index bijection and local cone-I calculation are already established in §§20–21, but the global image equality is not yet established.
+4. **Barred partner.** Independently prove the corresponding image/orthogonal-complement transport for \\(\\overline{\\mathcal K}^{\\,*}(X,E_-)\\). It cannot be inferred by replacing \\(E_-\\) with \\(E_+\\), or by using the north-cone-only indexing from (26.7).
 
-The trace normalization in §25 supplies the ambient nonzero pairing scalar. It does not imply any of these quotient or image equalities.
+The trace normalization in §25 supplies the ambient nonzero pairing scalar. It does not imply any of these restriction-image equalities. In particular, adjointness of multiplication by \\(x_n\\) and \\(\\partial_n\\) identifies dual maps, but does not by itself construct the selected-family relative restriction map or identify its image with the absolute partitioned stress space.
 
 **Status after corrected §26**
 - **SOURCE-VERIFIED:** (26.1)–(26.4), including the exact \(\ker^\circ\)-denominator and the partitioned image definition.
