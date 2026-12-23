@@ -113,13 +113,13 @@ def enumerate_graph_automorphisms(records, pkg):
     stabilizer = [a for a in autos if preserves_package(a, panels, edge_to_dap, pkg)]
     return panels, daps, edge_to_dap, autos, stabilizer
 
-def orbits(items, group, induced_edge_map=None):
+def orbits(items, group, action):
+    """Compute orbits for an explicitly supplied group action."""
     unseen = set(items)
     out = []
     while unseen:
         seed = min(unseen)
-        orbit = {g[seed] if isinstance(g, dict) else induced_edge_map(g, seed)
-                 for g in group}
+        orbit = {action(g, seed) for g in group}
         unseen -= orbit
         out.append(sorted(orbit))
     return out
@@ -139,7 +139,7 @@ def audit():
         a for a in stab_mo
         if any(all(a[p] == b[p] for p in panels) for b in stab_mt)
     ]
-    panel_orbits = orbits(panels, group_intersection)
+    panel_orbits = orbits(panels, group_intersection, lambda a, p: a[p])
     def induced_edge(a, d):
         endpoints = next(e for e, label in edge_to_dap.items() if label == d)
         image = tuple(sorted((a[endpoints[0]], a[endpoints[1]])))
