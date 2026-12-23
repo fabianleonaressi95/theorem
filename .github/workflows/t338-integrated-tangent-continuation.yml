@@ -1,0 +1,26 @@
+name: T338 integrated tangent continuation
+on:
+  push:
+    paths:
+      - "scripts/audits/t338_integrated_tangent_continuation.py"
+      - "scripts/audits/t323_nonlinear_se20_constraint_map.py"
+      - "scripts/audit_vesica_jitterbug_revolute_jacobian.py"
+      - ".github/workflows/t338-integrated-tangent-continuation.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/t338_integrated_tangent_continuation.py"
+      - "scripts/audits/t323_nonlinear_se20_constraint_map.py"
+      - "scripts/audit_vesica_jitterbug_revolute_jacobian.py"
+      - ".github/workflows/t338-integrated-tangent-continuation.yml"
+jobs:
+  integrated-continuation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install numerical dependency
+        run: python -m pip install numpy==2.2.6
+      - name: Run T338 integrated tangent continuation
+        run: python scripts/audits/t338_integrated_tangent_continuation.py
