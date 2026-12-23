@@ -97,6 +97,20 @@ def audit():
     assert all(all(sum(abs(x) for x in row) == 1 for row in r)
                for r in rotations)
 
+    # Verify the full phase cocycle on the four affine-point / axis labels.
+    phase_checks = 0
+    for p in perms:
+        for q in perms:
+            pq = tuple(p[q[i]] for i in range(4))
+            for i, u in enumerate(TETRA):
+                qu, tq = phase_data(rho[q], u)
+                pqu, tp = phase_data(rho[p], qu)
+                direct, t_direct = phase_data(rho[pq], u)
+                assert direct == pqu
+                assert t_direct == (tp + tq) % 6
+                assert direct == tuple(sign(pq) * x for x in TETRA[pq[i]])
+                phase_checks += 1
+
     axis_line_stabilizers = []
     oriented_stabilizers = []
     axis_phase_data = []
@@ -152,6 +166,7 @@ def audit():
         "four_distinct_axis_line_stabilizers": len(set(axis_line_stabilizers)),
         "union_of_four_S3_axis_stabilizers": len(all_axis_line),
         "four_distinct_oriented_C3_subgroups": len(set(oriented_stabilizers)),
+        "S4_phase_cocycle_checks": phase_checks,
         "axis_audits": axis_phase_data,
         "interpretation": (
             "For each local Fano S4 fibre, the four AGL(2,2) affine points "
