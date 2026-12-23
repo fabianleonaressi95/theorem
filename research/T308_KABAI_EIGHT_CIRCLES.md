@@ -9,13 +9,23 @@ Sándor Kabai published *Eight circles of the sphere* in Wolfram Community on 20
 - https://community.wolfram.com/t/eight-circles-of-the-sphere/22848
 - https://www.wolframcloud.com/obj/c9fd2b1f-6e82-4045-a4cb-d76873860326
 
-The third rendering shows four highlighted red points and a family of eight circular curves. The post's discussion also clarifies that these are not necessarily great circles. We therefore attribute the eight-circle construction and its visual presentation to Kabai, not to this repository.
+The four original image attachments are:
+- e2: https://global.discourse-cdn.com/wolfram/original/3X/2/3/2366bff5c54e81823ec207bd8896427ef39a2105.jpeg
+- e3: https://global.discourse-cdn.com/wolfram/original/3X/1/a/1a50b2078b0d886151cbd04165bd6217bd2711d8.jpeg
+- e5: https://global.discourse-cdn.com/wolfram/original/3X/0/9/09eb3378ac24c4516ef8c2946c033b0fc840482a.jpeg
+- e6: https://global.discourse-cdn.com/wolfram/original/3X/9/b/9be58e12e41074eae0fa1d1a043d80e2b890fe9d.jpeg
 
-The linked Cloud document is currently not exposing its notebook source as readable text through the available public page. Consequently, this module does not claim that its exact rational coordinates have already been extracted from Kabai's notebook.
+Visual inspection of e5 confirms four highlighted red points and a family of eight circular curves arranged around the sphere. The post's discussion explicitly distinguishes these from great circles. The images are evidence for the published visual construction, but do not by themselves determine exact plane equations, circle radii, or the full incidence graph. We therefore attribute the eight-circle construction and its visual presentation to Kabai, not to this repository.
+
+### Source-extraction attempt (23 December 2026)
+
+The original Wolfram Community post and its four attached JPEG renderings were retrieved and inspected. The “Open in Wolfram Cloud” link resolves to the UUID cloud object above, but the object exposes no readable notebook cells in the available public rendering. The documented Wolfram static-HTML endpoint for this UUID was also not accessible to the retrieval client. A direct download attempt did not return notebook bytes. Therefore the source code and exact parameter definitions have **not** been extracted; no equations are reverse-engineered from the pictures and represented as Kabai's own.
+
+To complete the exact comparison, the original owner-accessible notebook must be exported as a .nb or .wl file (or its Input cells copied verbatim).
 
 ### Related peer-reviewed work (2003)
 
-T. Tarnai, P. W. Fowler, and S. Kabai, “Packing of regular tetrahedral quartets of circles on a sphere,” *Proceedings of the Royal Society A* **459** (2039), 2847–2859 (published online 10 September 2003), DOI https://doi.org/10.1098/rspa.2003.1160.
+T. Tarnai, P. W. Fowler, and S. Kabai, “Packing of regular tetrahedral quartets of circles on a sphere,” *Proceedings of the Royal Society A* **459** (2003), 2847–2859 (published online 10 September 2003), DOI https://doi.org/10.1098/rspa.2003.1160.
 
 This paper is important background, but it is a distinct mathematical problem: it packs N=1,...,8 rigid regular tetrahedral quartets, i.e. 4N equal spherical circles, and studies contact graphs, symmetry, optimization, and Danzerian rigidity. Its N=2 case has eight circles, but the paper's general N-quartet packing family must not automatically be identified with the 2023 Wolfram illustration or with the eight-section candidate below.
 
