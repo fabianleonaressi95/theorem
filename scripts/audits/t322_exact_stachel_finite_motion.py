@@ -35,7 +35,7 @@ def face_vertices(signs):
     raw = [
         edge_point(0, sx, 1, sy, t),
         edge_point(1, sy, 2, sz, t),
-        edge_point(2, sz, 0, sx, 1-t),
+        edge_point(2, sz, 0, sx, t),
     ]
     return [v/scale for v in raw]
 
@@ -83,7 +83,7 @@ def audit():
             assert any(all(zero(x-y) for x,y in zip(vertex,pa)) for vertex in vb)
             na,nb = face_data[fa]["normal"],face_data[fb]["normal"]
             dot = sp.simplify(na.dot(nb))
-            assert zero(dot + sp.Rational(1,3))
+            assert zero(dot - sp.Rational(1,3))
             joint_checks += 1
 
     # A rigid panel is determined by its three unit pairwise edge lengths.
@@ -113,7 +113,7 @@ def audit():
         "identities": {
             "normal_for_face_(sx,sy,sz)": "(sx,sy,sz)/sqrt(3)",
             "cross_of_ordered_panel_edges": "(sx,sy,sz)/2",
-            "DAP_axis_dot_product": "-1/3 (oriented outward normals)",
+            "DAP_axis_dot_product": "+1/3 (oriented outward normals)",
             "acute_unoriented_DAP_axis_angle": "arccos(1/3)",
             "opposite_panel_centroid_distance_squared": "2/(3*(3*t^2-3*t+1))",
         },
