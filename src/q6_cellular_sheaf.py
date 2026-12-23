@@ -11,7 +11,7 @@ This is a finite-dimensional model, not a claim about a continuum connection.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from itertools import combinations, permutations
+from itertools import combinations
 from typing import Sequence
 
 import numpy as np
@@ -104,6 +104,18 @@ class Q6CellularLocalSystem:
         l2 = d1 @ d1.T
         return l0.tocsr(), l1.tocsr(), l2.tocsr()
 
+    def vertex_gauges_to_trivial(self) -> tuple[np.ndarray, ...]:
+        """Return G_v with G_(v+e_i) T_i G_v^{-1} = I on every edge."""
+        r = self.rank
+        gauges = []
+        for v in range(64):
+            g = np.eye(r)
+            for i in range(6):
+                if (v >> i) & 1:
+                    g = np.linalg.inv(self.transports[i]) @ g
+            gauges.append(g)
+        return tuple(gauges)
+
     def square_holonomies(self) -> tuple[np.ndarray, ...]:
         # Constant coordinate transports: H_ij = T_i T_j T_i^{-1} T_j^{-1}.
         return tuple(self.transports[i] @ self.transports[j]
@@ -132,10 +144,11 @@ class Q6CellularLocalSystem:
         for v in range(64):
             _put_block(p0, pv(v), v, eye, r)
         for k, (v, i) in enumerate(es):
-            p1[eidx[(pv(v), p[i])], k] = 1.0
+            _put_block(p1, eidx[(pv(v), p[i])], k, eye, r)
         for k, (v, i, j) in enumerate(fs):
             a, b = sorted((p[i], p[j]))
-            p2[fidx[(pv(v), a, b)], k] = 1.0
+            sign = 1.0 if p[i] < p[j] else -1.0
+            _put_block(p2, fidx[(pv(v), a, b)], k, sign * eye, r)
         d0, d1 = self.coboundaries()
         return max(float(np.max(np.abs((d0 @ p0 - p1 @ d0).toarray()))),
                    float(np.max(np.abs((d1 @ p1 - p2 @ d1).toarray()))))
@@ -158,6 +171,14 @@ class Q6CellularLocalSystem:
             "laplacian_min_eigenvalues": [
                 float(np.linalg.eigvalsh(l.toarray())[0]) for l in (l0, l1, l2)
             ],
+            "gauge_trivialization_max_edge_residual": max(
+                float(np.linalg.norm(
+                    self.vertex_gauges_to_trivial()[v | (1 << i)]
+                    @ self.transports[i]
+                    @ np.linalg.inv(self.vertex_gauges_to_trivial()[v])
+                    - np.eye(self.rank), ord="fro"))
+                for v, i in edges()
+            ),
             "square_holonomy_max_fro_deviation": max(
                 float(np.linalg.norm(h-np.eye(self.rank), ord="fro"))
                 for h in self.square_holonomies()
