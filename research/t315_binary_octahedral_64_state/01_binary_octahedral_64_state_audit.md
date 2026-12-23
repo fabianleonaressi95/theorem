@@ -374,7 +374,7 @@ Let \(U_{\rm face}\) be the unique three-dimensional submodule of the
 cube-face module. It is \(T=\mathbf1\oplus S\), and its quotient is also
 \(T\). Let \(U_{\rm pair,T}\) be the unique three-dimensional submodule
 of the Q6 pair module whose restriction and quotient both have invariant
-subspace dimension profile \((0,1,3)\), hence are also isomorphic to
+subspace dimension profile \((0,1,2,3)\), hence are also isomorphic to
 \(T\). The rank-three intertwiners satisfy the exact kernel/image
 identities
 \[
