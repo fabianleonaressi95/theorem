@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - research/t316-cube-pennant-spin-cover
+      - research/t316-s4-module-extension-audit
   pull_request:
     branches:
       - research/t314-psu-kabai-quaternionic-spin
@@ -25,3 +26,7 @@ jobs:
         run: python scripts/audits/t316_cube_face_vertex_incidence.py
       - name: Compare S4 permutation modules
         run: python scripts/audits/t316_s4_permutation_module_comparison.py
+      - name: Restrict natural and dual 3D modules to S4
+        run: python scripts/audits/t316_s4_natural_dual_restriction.py
+      - name: Identify exact 6D-to-3D S4 subquotients
+        run: python scripts/audits/t316_s4_sixdimensional_subquotients.py
