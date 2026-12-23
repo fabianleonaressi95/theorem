@@ -1,0 +1,21 @@
+name: T304 Jitterbug frame-gauge intertwiner audit
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_t304_jitterbug_frame_gauge_intertwiner.py"
+      - "tests/test_t304_jitterbug_frame_gauge_intertwiner.py"
+      - "research/T304_JITTERBUG_FRAME_GAUGE_INTERTWINER.md"
+      - ".github/workflows/t304-jitterbug-frame-gauge-intertwiner.yml"
+  workflow_dispatch:
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Exact audit
+        run: python scripts/audit_t304_jitterbug_frame_gauge_intertwiner.py
+      - name: Unit tests
+        run: python -m unittest tests.test_t304_jitterbug_frame_gauge_intertwiner -v
