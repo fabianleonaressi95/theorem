@@ -211,7 +211,7 @@ H_U(\gamma)=U_{g_0g_1}U_{g_1g_2}\cdots U_{g_{m-1}g_0},
 \]
 so the gauge factors telescope. This loop convention is stated separately from the face-report convention in T148.
 
-**NUMERIC — original archived data, tolerance \(10^{-10}\).** The T148/T150 workflow run [#19](https://github.com/fabianleonaressi95/theorem/actions/runs/51372115074) completed successfully and published the report \`T150_complement_gauge_obstruction.json\`. All 129 fundamental cycles were checked. The report found:
+**NUMERIC — original archived data, tolerance \(10^{-10}\).** The T148/T150 workflow run [#23](https://github.com/fabianleonaressi95/theorem/actions/runs/51372334946), with report artifact ID `17677913965` completed successfully and published the report \`T150_complement_gauge_obstruction.json\`. All 129 fundamental cycles were checked. The report found:
 
 | Group / comparison | Maximum trace residual | Mismatching cycles |
 |---|---:|---:|
