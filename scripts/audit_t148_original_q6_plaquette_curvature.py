@@ -7,6 +7,7 @@ reuse the canonical Q6 coordinate-square convention from T143-B.
 """
 import argparse
 import json
+import math
 from pathlib import Path
 import sys
 
@@ -23,15 +24,17 @@ from scripts.audit_t143b_original_archive_q6_plaquettes import (
 
 
 def so3_angle(matrix):
-    """Principal SO(3) rotation angle in [0, pi]."""
-    value = (float(np.trace(matrix).real) - 1.0) / 2.0
-    return float(np.arccos(np.clip(value, -1.0, 1.0)))
+    """Stable principal SO(3) angle in [0, pi], using atan2 near flatness."""
+    cosine = (float(np.trace(matrix).real) - 1.0) / 2.0
+    sine = float(np.linalg.norm(matrix - matrix.T, ord="fro")) / (2.0 * math.sqrt(2.0))
+    return float(np.arctan2(max(0.0, sine), np.clip(cosine, -1.0, 1.0)))
 
 
 def su2_spin_angle(matrix):
-    """SU(2) lift angle alpha in [0, pi], retaining the central sign."""
-    value = float(np.trace(matrix).real) / 2.0
-    return float(np.arccos(np.clip(value, -1.0, 1.0)))
+    """Stable SU(2) lift angle alpha in [0, pi], retaining the central sign."""
+    cosine = float(np.trace(matrix).real) / 2.0
+    sine = float(np.linalg.norm(matrix - matrix.conj().T, ord="fro")) / (2.0 * math.sqrt(2.0))
+    return float(np.arctan2(max(0.0, sine), np.clip(cosine, -1.0, 1.0)))
 
 
 def summarize(values, tol=1e-10):
