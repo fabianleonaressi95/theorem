@@ -18,6 +18,8 @@ class T348IntegralEquivariantSectionTests(unittest.TestCase):
             "unknown_matrix_shape=(6, 9)",
             "integer_unknown_count=54",
             "equivariance_equation_count=3240",
+            "augmented_hnf_equals_original_hnf=False",
+            "integral_D12_equivariant_section_exists=False",
             "decision_method=exact column-Hermite-normal-form lattice membership after Smith parametrization",
             "rational_rank_test_used_as_decision=False",
             "classification=EXACT_CERTIFICATE",
