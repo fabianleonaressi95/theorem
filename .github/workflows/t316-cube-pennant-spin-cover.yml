@@ -32,3 +32,5 @@ jobs:
         run: python scripts/audits/t316_s4_sixdimensional_subquotients.py
       - name: Compute the S4 extension class in Ext1
         run: python scripts/audits/t316_s4_extension_class.py
+      - name: Classify the cube-face extension class in Ext1(T,T)
+        run: python scripts/audits/t316_s4_face_extension_class.py
