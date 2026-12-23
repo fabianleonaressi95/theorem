@@ -66,7 +66,65 @@ The run completed successfully using the Python standard library. The enumeratio
 - It does not settle any broader correspondence involving only selected arcs, non-bijective maps, different Jessen objects, or additional structures not represented by the eight-circle incidence graph. Full notebook retrieval remains desirable to verify the complete rendering.
 - Cross-ratios and S4-equivariance are not the next step for this empty candidate search. The next valid step is source extraction from Kabai's Wolfram Cloud notebook, followed by a fresh exact incidence graph computed from the actual source equations.
 
-## 5. Epistemic labels
+
+## 5. Exact S4 coupling with Jessen / Extended Jitterbug
+
+T308's proper-rotation image is the rotational symmetry group of the cube, represented by the 24 signed permutation matrices in O(3) with determinant +1. Acting on the four tetrahedral directions
+\[
+u_1=(1,1,1),\quad u_2=(1,-1,-1),\quad
+u_3=(-1,1,-1),\quad u_4=(-1,-1,1),
+\]
+each rotation induces a unique permutation \(\sigma\in S_4\) and a common sign \(\delta\in\{\pm1\}\):
+\[
+g u_i=\delta u_{\sigma(i)},\qquad \delta=\operatorname{sgn}(\sigma).
+\]
+Consequently the eight Kabai/T308 circle labels transform as
+\[
+(i,\varepsilon)\longmapsto
+(\sigma(i),\operatorname{sgn}(\sigma)\varepsilon).
+\]
+The action is transitive on all eight circles and preserves the four nonedges of \(K_{2,2,2,2}\).
+
+The Jessen vertex set is
+\[
+V_J=\operatorname{CycPerm}(\pm2,\pm1,0),\qquad |V_J|=24.
+\]
+By T310, this is exactly \(\sqrt6\) times the Extended Jitterbug vertex set at \(\theta=210^\circ\). The same 24 proper cube rotations act transitively on \(V_J\). The stabilizer of \((2,1,0)\) is trivial, so this is a **regular** \(S_4\)-action: each Jessen vertex is reached by exactly one group element from the base vertex.
+
+Now take the diagonal action on
+\[
+V_J\times\mathcal C_K,\qquad
+|V_J\times\mathcal C_K|=24\cdot8=192,
+\]
+where \(\mathcal C_K=\{(i,\varepsilon):i=1,\ldots,4,\ \varepsilon=\pm1\}\).
+The exact enumeration gives
+\[
+\boxed{V_J\times\mathcal C_K
+=\mathcal O_1\sqcup\cdots\sqcup\mathcal O_8,\qquad
+|\mathcal O_k|=24.}
+\]
+There are exactly eight diagonal orbits, each of size 24. Each orbit has a unique representative of the form
+\[
+((2,1,0),(i,\varepsilon)),
+\]
+one for each of the eight Kabai circle labels. This is a finite-group coupling: it classifies relative S4 positions of a Jessen/EJ vertex and a Kabai circle.
+
+### What this does and does not mean
+
+- **EXACT_CERTIFICATE:** the 24 proper cube rotations coincide with the T308 proper-rotation action; the induced action on the four tetrahedral axes is S4.
+- **EXACT_CERTIFICATE:** the Jessen/EJ 24-vertex set is a regular S4-set under this same rotation group.
+- **EXACT_CERTIFICATE:** the eight Kabai circles form one S4 orbit and their \(K_{2,2,2,2}\) graph is invariant.
+- **EXACT_CERTIFICATE:** the 192 product pairs split into eight S4 diagonal orbits of size 24.
+- This is not a Möbius map from Jessen circles to Kabai circles, nor does it contradict the zero-subset T312 obstruction. The orbit decomposition is on the Cartesian product of *Jessen vertices* and *Kabai circle labels*, not on eight selected Jessen circles.
+- The result is static at the Jitterbug phase \(\theta=210^\circ\). It does not yet construct a time-dependent S4-equivariant motion, identify moving panels, or prove that the eight Kabai circles are traced by the Jitterbug.
+
+Reproduce with:
+
+    python3 scripts/audits/t312_s4_jessen_kabai_coupling.py
+
+The script uses integer matrices and exact finite enumeration only; it checks group closure, the induced S4 permutation action, regularity on all 24 Jessen vertices, transitivity on the eight Kabai circles, preservation of \(K_{2,2,2,2}\), and the eight 24-element diagonal orbits.
+
+## 6. Epistemic labels
 
 | Statement | Status |
 |---|---|
@@ -78,6 +136,6 @@ The run completed successfully using the Python standard library. The enumeratio
 | Exact graph of the supplied Kabai face-circle extract | EXACT_CERTIFICATE |
 | Independent verification against the complete Cloud notebook's final graphics assembly | CONDITIONAL / OPEN |
 | Möbius/projective equivalence with Kabai's actual construction | OPEN |
-| Equivariant S4 identification with Kabai's notebook | OPEN |
+| Equivariant S4 action on the supplied Kabai face-circle model and Jessen/EJ vertex set | EXACT_CERTIFICATE |\n| Continuous S4-equivariant Jitterbug motion and moving-panel identification | OPEN |
 
 No full geometric equivalence or physical interpretation is asserted.
