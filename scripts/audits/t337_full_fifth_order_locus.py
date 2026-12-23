@@ -147,9 +147,16 @@ def audit():
         raise AssertionError("T335 fourth-order ideal unexpectedly became unit")
 
     # Parameterize the complete fourteen-dimensional T335 locus.
-    A4, b4 = linear_eq_to_matrix([p.as_expr() for p in gb4.polys], jerk_params)
-    solution4 = next(iter(linsolve((A4, b4), *jerk_params)))
-    free4 = sorted(set().union(*(e.free_symbols for e in solution4)) & set(jerk_params), key=str)
+    # Rename the existing jerk-kernel coordinates before linsolve.
+    # SymPy's default linsolve parameters are tau0, tau1, ...; the jerk
+    # family already uses those names, so leaving them unchanged silently
+    # aliases independent coordinates and corrupts the affine parametrization.
+    renamed_params = symbols("z0:16")
+    rename = dict(zip(jerk_params, renamed_params))
+    basis4_renamed = [p.as_expr().xreplace(rename) for p in gb4.polys]
+    A4, b4 = linear_eq_to_matrix(basis4_renamed, renamed_params)
+    solution4 = next(iter(linsolve((A4, b4), *renamed_params)))
+    free4 = sorted(set().union(*(e.free_symbols for e in solution4)), key=str)
     if len(free4) != 14:
         raise AssertionError('expected 14 parameters on T335 locus, got ' + str(len(free4)))
     substitutions = {x: e for x, e in zip(jerk_params, solution4)}
