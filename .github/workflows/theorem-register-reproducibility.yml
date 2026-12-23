@@ -8,6 +8,26 @@ permissions:
   contents: write
 
 on:
+  push:
+    branches:
+      - research/t148-original-q6-plaquette-curvature
+    paths:
+      - "theorems/**"
+      - "docs/THEOREM_MASTER_REGISTER.md"
+      - "docs/THEOREM_MASTER_REGISTER.csv"
+      - "scripts/build_theorem_register.py"
+      - "scripts/check_theorem_register.py"
+      - "scripts/q6_permutohedral_batyrev_jacobian.py"
+      - "tests/test_q6_permutohedral_batyrev_jacobian.py"
+      - "scripts/q6_ahk_degree5_chow_vector.py"
+      - "scripts/q6_graphic_flats.py"
+      - "scripts/q6_rank6_matching_certificate.cpp"
+      - "tests/test_q6_graphic_flats.py"
+      - "tests/test_q6_ahk_degree5_chow_vector.py"
+      - "data/q6_ahk_degree5_chow_vector.csv"
+      - "data/q6_giesler_degree2_facet_resolution.csv"
+      - "tests/test_q6_giesler_degree2_facet_resolution.py"
+      - ".github/workflows/theorem-register-reproducibility.yml"
   pull_request:
     paths:
       - "theorems/**"
