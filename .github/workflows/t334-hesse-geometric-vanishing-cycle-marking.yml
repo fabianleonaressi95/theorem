@@ -1,0 +1,28 @@
+name: T334 Hesse geometric vanishing-cycle marking
+
+on:
+  push:
+    paths:
+      - "scripts/audits/t334_hesse_geometric_vanishing_cycle_marking.py"
+      - "tests/test_t334_hesse_geometric_vanishing_cycle_marking.py"
+      - "research/t334_hesse_geometric_vanishing_cycle_marking/**"
+      - ".github/workflows/t334-hesse-geometric-vanishing-cycle-marking.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/t334_hesse_geometric_vanishing_cycle_marking.py"
+      - "tests/test_t334_hesse_geometric_vanishing_cycle_marking.py"
+      - "research/t334_hesse_geometric_vanishing_cycle_marking/**"
+      - ".github/workflows/t334-hesse-geometric-vanishing-cycle-marking.yml"
+  workflow_dispatch:
+
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade pip sympy
+      - run: python scripts/audits/t334_hesse_geometric_vanishing_cycle_marking.py
+      - run: python -m unittest discover -s tests -p 'test_t334_*.py'
