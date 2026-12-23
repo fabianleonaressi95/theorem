@@ -12,8 +12,10 @@ class T347FiniteDiscriminantTest(unittest.TestCase):
         self.assertEqual(len(result["smith_invariants"]), 16)
         self.assertEqual(result["order"], 1330418228189074316762007655706995137182724000000000000000000000000)
         self.assertEqual(result["prime_factorization"], {
-            2: 18, 3: 24, 5: 24, 7: 16, 13: 14
+            2: 26, 3: 26, 5: 24, 7: 16, 13: 14
         })
+        self.assertEqual(result["primary"][2], [4, 4, 4, 4, 8, 8, 8, 8, 8, 8])
+        self.assertEqual(result["primary"][3], [3, 3, 3, 3, 3, 3] + [9] * 10)
         self.assertEqual(result["linking_form"].T, -result["linking_form"])
 
 
