@@ -84,7 +84,60 @@ Therefore there is **no degree-preserving vector-space isomorphism** between the
 
 This is not a contradiction between the theorems: they encode different structures. Adiprasito's B* is a socle-reduced face-ring algebra attached to a chosen PL triangulation and l.s.o.p.; Giesler's R_Int,f records weight-one Hodge components of a nondegenerate Laurent hypersurface. A homeomorphism of their compact genus-one carriers does not identify these algebras.
 
-A possible next object is a rank-one quotient or Hodge-compatible map from the 9-dimensional Lefschetz spaces to the 1-dimensional interior-Jacobian pieces. No such map is constructed here. To claim it, one must specify the map and prove its grading, kernel, image, multiplication/period compatibility, and invariance under the choices of triangulation and l.s.o.p.
+## 4A. Exact rank-one paired subquotient (T326 extension)
+
+The 9-dimensional perfect pairing gives a precise rank-one construction without pretending that the full 9-dimensional Poincaré pairing descends to a quotient on both sides.
+
+For the fixed l.s.o.p. and the certified free-column basis of A¹, the nine basis classes are represented by vertex indices
+[
+(2,3,5,6,7,8,9,10,11).
+]
+Mark the first one, (u=[x_{v_2}]), and set
+[
+L=mathbb Q usubsetmathcal B^1.
+]
+The exact multiplication pairing identifies
+[
+mathcal B^2cong(mathcal B^1)^*.
+]
+Let
+[
+operatorname{Ann}(L)={etainmathcal B^2:
+langle u,etaangle=0}.
+]
+Since the pairing is perfect and (L) is a line, (dimoperatorname{Ann}(L)=8), and
+[
+mathcal B^2/operatorname{Ann}(L)cong L^*
+]
+is one-dimensional. Thus the paired subquotient is
+[
+Lquad	ext{and}quad mathcal B^2/operatorname{Ann}(L),
+]
+with its induced perfect pairing. This is not a quotient of both 9-dimensional spaces preserving the entire original pairing; it is a line and its dual quotient.
+
+The new exact audit constructs the (9\times15) multiplication matrix (B), verifies (operatorname{rank}_{\mathbb Q}B=9) and (dimker B=6), solves (B\beta=e_1) over (mathbb Q), and checks that the resulting class satisfies
+[
+langle u,\betaangle=1,qquad
+langle x_i,\betaangle=0quad(i=2,ldots,9).
+]
+Hence ([\beta]) is an exact representative of the dual generator in the quotient. The kernel of restriction to (L) is precisely the eight-dimensional annihilator.
+
+On the Giesler side, the Fermat cubic has the nonzero holomorphic residue form
+[
+\omega=\operatorname{Res}_{E}\frac{dx\wedge dy}{1+x^3+y^3}
+=\frac{dx}{3y^2},
+]
+interpreted as the global holomorphic one-form on its smooth projective compactification. Its conjugate spans (H^{0,1}(E)). Via Giesler's mixed-Hodge/Jacobian identification, choose the comparison isomorphisms by
+[
+u\longmapsto\omega,qquad
+[\beta]\longmapsto
+\frac{\overline{\omega}}{\int_E\omega\wedge\overline{\omega}}.
+]
+The induced Hodge cup pairing is then normalized to (1), matching the exact Artinian pairing (langle u,\beta\rangle=1).
+
+**Status and boundary.** The rank-one paired subquotient and its rational dual representative are **EXACT_CERTIFICATE** for the chosen l.s.o.p. and marked vertex. The Hodge-line comparison is an explicitly normalized, choice-dependent identification. It is not a canonical map independent of the marking, not an isomorphism of the full graded algebras, not a ring homomorphism, and not an infinitesimal Torelli theorem in dimension two. Compatibility with the period map under variation of the Laurent polynomial remains **OPEN**.
+
+
 
 ## 5. Möbius and Kabai: keep the categories separate
 
