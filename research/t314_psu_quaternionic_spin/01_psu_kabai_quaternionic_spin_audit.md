@@ -153,6 +153,106 @@ The script uses only the Python standard library. It checks the exact rational P
 | A natural action of O or 2O on Q6 preserves the Q6 structure | OPEN |
 | The PSU construction is a physically validated quantum-gravity model | NOT ESTABLISHED BY THIS AUDIT |
 
+## 11. A natural S4 action on Q6
+
+Write the Q6 state space as
+
+    Q6 = V x V*,   V = F_2^3,
+
+using the standard basis of V and the dual basis of V*. Let e1=(1,0,0), and define
+
+    H = Stab_GL(V)(e1).
+
+Then |GL(3,2)|=168 and |H|=24. In block form, elements of H are
+
+    [ 1  a  b ]
+    [ 0  c  d ]
+    [ 0  e  f ]
+
+with the lower-right 2x2 block invertible. Thus H is the affine group
+AGL(2,2) = 2^2 : GL(2,2), which acts faithfully on the four points of F_2^2;
+since |AGL(2,2)|=24, H is isomorphic to S4.
+
+Use the natural action on V and the contragredient action on V*:
+
+    g . (x,y) = (g x, (g^{-1})^T y).
+
+The transpose-inverse map is an automorphism of GL(3,2), so this is a genuine
+diagonal action of the same abstract S4 on V and V*. The point stabilizer
+S4 < GL(3,2) and the transpose-inverse (dual) octahedral subgroup are
+standard finite-group constructions; see Ramras, *Connectivity of the Coset
+Poset* (2002), Lemma 4.3.27 and Facts 4.3.26–4.3.28.
+
+### 11.1 Preservation of the Q6 coarse partition
+
+The four subsets
+
+    B00 = {(0,0)}                         size 1
+    BL  = {(x,0): x != 0}                 size 7
+    BR  = {(0,y): y != 0}                 size 7
+    Bmix= {(x,y): x != 0 and y != 0}      size 49
+
+are invariant under this action, because invertible linear maps and their
+contragredients preserve zero and nonzero vectors in each factor.
+
+Therefore the Q6 partition 1+7+7+49 is preserved setwise by this S4 action.
+
+### 11.2 Exact orbit decomposition
+
+An exhaustive exact enumeration over F_2 gives the following 11 orbits.
+Vectors are encoded as three-bit integers (1=001, 2=010, 3=011, 4=100, ...);
+the pairs shown are orbit representatives (x,y).
+
+| Block | Representative | Orbit size |
+|---|---:|---:|
+| B00 | (0,0) | 1 |
+| BR | (0,1) | 4 |
+| BR | (0,2) | 3 |
+| BL | (1,0) | 1 |
+| Bmix | (1,1) | 4 |
+| Bmix | (1,2) | 3 |
+| BL | (2,0) | 6 |
+| Bmix | (2,1) | 12 |
+| Bmix | (2,2) | 12 |
+| Bmix | (2,3) | 12 |
+| Bmix | (2,4) | 6 |
+
+The orbit-size multiset is
+
+    1, 1, 3, 3, 4, 4, 6, 6, 12, 12, 12
+
+and sums to 64. In particular:
+- the left 7-state block splits as 1+6;
+- the dual/right 7-state block splits as 3+4;
+- the mixed 49-state block splits as 4+3+12+12+12+6.
+
+This is stronger than a bare cardinality coincidence: it is an explicit group action
+preserving the four Q6 sectors. It is not yet a geometric PSU-to-Q6 identification,
+and it does not show that the 11 orbits correspond to physical PSU cells.
+
+### 11.3 Reproducibility
+
+Run:
+
+    python3 scripts/audits/t314_s4_q6_orbits.py
+
+The standard-library script constructs GL(3,2), the 24-element point stabilizer,
+the contragredient action, and all 64 orbits. It checks subgroup closure, the
+homomorphism action, invariance of all four coarse blocks, disjointness and
+coverage of the orbit partition, and the exact orbit sizes above.
+
+## 12. Updated epistemic ledger
+
+| Claim | Status |
+|---|---|
+| H=Stab_GL(3,2)(e1) has order 24 and is isomorphic to S4 | EXACT_GROUP_THEORY |
+| g.(x,y)=(gx,(g^-1)^T y) defines an S4 action on V x V* | EXACT_GROUP_ACTION |
+| The Q6 partition 1+7+7+49 is invariant under this action | EXACT_PROOF + COMPUTATIONAL_CHECK |
+| The action has exactly 11 orbits of sizes 1,1,3,3,4,4,6,6,12,12,12 | COMPUTATIONAL_EXACT_CHECK |
+| The 11 orbits have an established PSU physical interpretation | OPEN |
+| The S4 action is the same thing as the 48-element binary-octahedral group 2O | FALSE (different groups and orders) |
+| A structure-preserving embedding of PSU surface/volume data into Q6 exists | OPEN |
+
 ## 10. References
 
 1. Inés Urdaneta, *The Generalized Holographic Model, Part II: Quantum Gravity and the Holographic Mass Solution*, International Space Federation: https://spacefed.com/physics/the-generalized-holographic-model-part-ii-quantum-gravity-and-the-holographic-mass-solution/
