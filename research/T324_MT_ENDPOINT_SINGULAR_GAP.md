@@ -16,7 +16,7 @@ At every interior sample the quotient has one null direction, the known finite-b
 \[
 \sigma_{\mathrm{coll}}(\lambda)/(1/2-\lambda)
 \]
-and checks that it stabilizes across the last four samples. The next singular value after the collapsing one remains bounded away from zero on the sampled sequence.
+and checks that it stabilizes across the last four samples. The next singular value after the collapsing one is recorded separately; this audit does not assert a uniform positive lower bound for it.
 
 This is evidence that the continuous labelled Jacobian limit at \(\lambda=1/2\) has at least one additional infinitesimal direction: the quotient nullity is at least two in the limit, provided the endpoint Jacobian is taken as the continuous limit of the same body/joint labelling.
 
