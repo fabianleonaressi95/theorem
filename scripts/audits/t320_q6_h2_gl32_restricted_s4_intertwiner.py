@@ -235,8 +235,8 @@ def build_audit():
         return out
 
     P_H=concatenate(PH); P_D=concatenate(PD)
-    assert len(independent_columns_fast(P_H))==111
-    assert len(independent_columns_fast(P_D))==111
+    assert len(independent_columns_fast(P_H)[0])==111
+    assert len(independent_columns_fast(P_D)[0])==111
     H_blocks=block_actions_fast(H,PH,t319)
     D_blocks=block_actions_fast(model,PD,t319)
 
@@ -267,7 +267,7 @@ def build_audit():
     C=block_diagonal(intertwiners)
     T=t319["matmul"](t319["matmul"](P_H,C),t319["inverse"](P_D))
     # Invertibility follows from invertible isotypic bases and full-rank blocks.
-    assert len(independent_columns_fast(T))==111
+    assert len(independent_columns_fast(T)[0])==111
 
     payload={
         "label":"EXACT_CERTIFICATE",
