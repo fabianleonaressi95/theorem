@@ -139,14 +139,43 @@ and the right vertical map is the cone isomorphism. The diagram commutes by the 
 
 For Lemma 9.3 the same comparison is repeated with the interior-socle decomposition in §4.1 inserted at each suspension stage. The source's final sentence “the lemma follows as before” is precisely this iteration.
 
-**Proof obligation not to hide:** a fully expanded proof must write the commutative diagram on the barred \(\overline{\mathcal K}\)-spaces, identify the induced maps on the quotient by \(\operatorname{Soc}^{\circ}\), and verify that both vertical maps remain isomorphisms after quotienting. The two displayed direct-sum decompositions and the socle formula give the required ingredients, but this document does not pretend that the omitted quotient-diagram verification has already been formalized.
+### 4.3. Quotient consequence of the socle splitting
 
+Set
+\\[
+A_i=\\mathcal A^*(\\operatorname{susp}^iM),\\qquad
+S_i=(\\operatorname{Soc}^{\\circ})^*(\\operatorname{susp}^iM).
+\\]
+The source gives compatible direct-sum decompositions
+\\[
+A_i=A_{i-1}\\oplus x_{n_i}A_{i-1},\\qquad
+S_i=S_{i-1}\\oplus x_{n_i}S_{i-1}.
+\\]
+It follows, as a purely linear-algebraic quotient identity, that
+\\[
+A_i/S_i\\cong
+(A_{i-1}/S_{i-1})\\oplus x_{n_i}(A_{i-1}/S_{i-1}).
+\\]
+The isomorphism sends the class of (a+x_{n_i}b) to (([a],[b])). It is well-defined by the displayed decomposition of (S_i); its kernel is exactly (S_i), and it is surjective by choosing representatives in each summand. Thus the interior-socle quotient respects the suspension splitting at the level of graded vector spaces.
+
+**Boundary of this deduction:** this identity does not by itself prove that the cone maps in Lemma 7.5 induce isomorphisms on the particular barred Hall–Laman subspaces. One must still identify those subspaces inside the two summands and check that each vertical cone map preserves the corresponding intersection with the interior socle.
+
+**Proof obligation still OPEN:** write the commutative diagram on the barred \\overline{\\mathcal K}-spaces and verify that both vertical cone maps descend to isomorphisms after quotienting. The source's two direct-sum decompositions prove the quotient identity above, but do not, without this subspace check, complete the barred diagram.
 ## 5. How the suspension reduction is used for non-middle degrees
 
-The source says that iterating Lemma 9.3 reduces the general degree to a middle-pairing problem. The index bookkeeping is delicate: the ambient dimension changes from (d) to (d+i), the degree index changes at each application, and the condition printed in Lemma 9.3 is (k+i\le d/2). It is therefore not legitimate to write (i=d-2k) and identify the resulting indices without first reconciling the source's (k), (d), and suspension-stage conventions.
+There is a distinction between the sphere reduction in §9.1 and the manifold iteration in Lemma 9.3. In §9.1 Adiprasito explicitly chooses
+\\[
+i=d-2q
+\\]
+to reduce the map from degree (q) to degree (d-q) to a middle-degree biased-pairing problem on the ((d-q-1))-skeleton of \\(\\partial\\Delta_i*\\Sigma\\) inside \\(\\operatorname{susp}^i\\Sigma\\). This is a source-stated formula for the sphere argument.
 
-The proof expansion must provide an explicit induction table with, at stage (r), the ambient dimension, the degree index, the relevant (Delta_r), the power of the Lefschetz/height class, and the condition (k_r+r\le d/2). Only after that table is checked can the middle-pairing reduction be used to recover every map (ell^{d-2k}). This document deliberately leaves that index table OPEN rather than inserting an unverified formula.
+For manifolds, Lemma 9.3 is stated with its own local index (k) and hypothesis
+\\[
+k+i\\le d/2,
+\\]
+and compares degree (k+1) on the (i)-fold suspension with degree (k) after projection to the previous suspension. Therefore the original target degree (q), the lemma's local index (k), and the suspension stage (i) must not be conflated. Substituting (i=d-2q) directly into the local inequality is not justified: the lemma is applied iteratively with shifted degree and ambient dimension.
 
+The proof expansion must provide an explicit induction table with, at stage (r), the ambient dimension, original target degree (q), local Lemma-9.3 index (k_r), relevant \\(\\Delta_r\\), Lefschetz/height power, and the condition (k_r+r\\le d/2). The sphere formula (i=d-2q) is an endpoint check; the manifold index table remains OPEN until every iteration is matched to the source's conventions.
 For the geometric half, §9.4 modifies the railway in a subdivision of (operatorname{susp}^iM): it is a singular hypersurface with boundary that is a rational manifold away from the suspension points. The radial projection
 \[
 \psi:\operatorname{susp}^iM\setminus\{\text{suspension points}\}\to M
