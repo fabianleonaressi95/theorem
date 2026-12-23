@@ -17,6 +17,9 @@ on:
       - 'scripts/audit_t303j_continuous_frame_obstruction.py'
       - 'scripts/audit_t303k_so3_fano_embedding_obstruction.py'
       - 'scripts/audit_t303l_centered_fano_so6_representation.py'
+      - 'scripts/audit_t303m_s4_fano_frame_intertwiner.py'
+      - 'scripts/audit_t303n_residual_fano_two_dimensional_module.py'
+      - 'scripts/audit_t303o_full_fano_symmetry_breaks_s4_residual_plane.py'
       - 'tests/test_t303_spin_lift_q6.py'
       - 'tests/test_t303b_eight_panel_spin_lift.py'
       - 'tests/test_t303c_pi_axis_equivariance_obstruction.py'
@@ -29,6 +32,9 @@ on:
       - 'tests/test_t303j_continuous_frame_obstruction.py'
       - 'tests/test_t303k_so3_fano_embedding_obstruction.py'
       - 'tests/test_t303l_centered_fano_so6_representation.py'
+      - 'tests/test_t303m_s4_fano_frame_intertwiner.py'
+      - 'tests/test_t303n_residual_fano_two_dimensional_module.py'
+      - 'tests/test_t303o_full_fano_symmetry_breaks_s4_residual_plane.py'
       - 'research/T303_SPIN_LIFT_Q6.md'
       - 'research/T303B_EIGHT_PANEL_SPIN_LIFT.md'
       - 'research/T303C_PI_AXIS_EQUIVARIANCE_OBSTRUCTION.md'
@@ -41,6 +47,9 @@ on:
       - 'research/T303J_CONTINUOUS_FRAME_OBSTRUCTION.md'
       - 'research/T303K_SO3_FANO_EMBEDDING_OBSTRUCTION.md'
       - 'research/T303L_CENTERED_FANO_SO6_REPRESENTATION.md'
+      - 'research/T303M_S4_FANO_FRAME_INTERTWINER.md'
+      - 'research/T303N_RESIDUAL_FANO_TWO_DIMENSIONAL_MODULE.md'
+      - 'research/T303O_FULL_FANO_SYMMETRY_BREAKS_S4_RESIDUAL_PLANE.md'
       - 'research/T303_LITERATURE_REVIEW_SPIN_PATH_LIFT_JITTERBUG.md'
       - '.github/workflows/t303-spin-lift-q6.yml'
   pull_request:
@@ -70,6 +79,9 @@ jobs:
           python -m unittest tests.test_t303j_continuous_frame_obstruction -v
           python -m unittest tests.test_t303k_so3_fano_embedding_obstruction -v
           python -m unittest tests.test_t303l_centered_fano_so6_representation -v
+          python -m unittest tests.test_t303m_s4_fano_frame_intertwiner -v
+          python -m unittest tests.test_t303n_residual_fano_two_dimensional_module -v
+          python -m unittest tests.test_t303o_full_fano_symmetry_breaks_s4_residual_plane -v
       - name: Run algebraic audits
         run: |
           python scripts/audit_t303_spin_lift_q6.py
@@ -84,3 +96,6 @@ jobs:
           python scripts/audit_t303j_continuous_frame_obstruction.py
           python scripts/audit_t303k_so3_fano_embedding_obstruction.py
           python scripts/audit_t303l_centered_fano_so6_representation.py
+          python scripts/audit_t303m_s4_fano_frame_intertwiner.py
+          python scripts/audit_t303n_residual_fano_two_dimensional_module.py
+          python scripts/audit_t303o_full_fano_symmetry_breaks_s4_residual_plane.py
