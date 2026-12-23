@@ -19,7 +19,7 @@ class T340RamanujanRiemannQ6KristallTests(unittest.TestCase):
 
     def test_bipartition_conjugation_checked_on_every_edge(self):
         self.assertEqual(
-            q6_walsh_audit()["bipartition_conjugation_edge_checks"], 192
+            q6_walsh_audit()["bipartition_conjugation_edge_checks"], 384
         )
 
     def test_full_kristall_graph_definition(self):
@@ -30,7 +30,7 @@ class T340RamanujanRiemannQ6KristallTests(unittest.TestCase):
 
     def test_scope_boundary_is_explicit(self):
         result = audit()
-        self.assertIn("does not construct", result["boundary"])
+        self.assertIn("Neither fact constructs", result["boundary"])
 
 
 if __name__ == "__main__":
