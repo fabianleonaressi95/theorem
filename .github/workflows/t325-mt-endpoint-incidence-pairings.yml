@@ -1,0 +1,21 @@
+name: T325 M_T endpoint incidence pairings
+
+on:
+  push:
+    branches:
+      - research/t325-mt-endpoint-incidence-pairings
+  pull_request:
+    branches:
+      - main
+      - research/t324-mt-endpoint-singular-gap
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run exact endpoint incidence audit
+        run: python scripts/audits/t325_mt_endpoint_incidence_pairings.py
