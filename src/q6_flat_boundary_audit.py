@@ -50,6 +50,10 @@ def flat_boundary_compatibility_report(levels=(1, 2, 3)):
         boundary_edges = []
         interior_edges = []
         for edge_index, (p, _q, direction) in enumerate(complex_.edges):
+            # An open 1-cell lies in the boundary iff at least one transverse
+            # coordinate is on the boundary. Its endpoints along its own
+            # direction may lie on the boundary without the edge lying in a
+            # boundary face.
             is_interior = all(
                 0 < p[k] < n for k in range(6) if k != direction
             )
@@ -124,8 +128,8 @@ def flat_boundary_compatibility_report(levels=(1, 2, 3)):
             "transported graph rough operator"
         ),
         "classification": (
-            "an edge is interior only when every transverse fixed coordinate "
-            "is strictly between boundary layers"
+            "an open edge is interior when every coordinate transverse to "
+            "its direction is strictly between the boundary layers"
         ),
         "rows": rows,
         "interpretation": [
