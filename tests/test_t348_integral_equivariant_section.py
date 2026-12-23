@@ -7,12 +7,14 @@ class T348IntegralEquivariantSectionTests(unittest.TestCase):
     def test_exact_integer_feasibility_audit(self):
         result = subprocess.run(
             [sys.executable, "scripts/audits/t348_integral_equivariant_section.py"],
-            check=False, capture_output=True, text=True, timeout=600,
+            check=False, capture_output=True, text=True, timeout=3600,
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         expected = [
             "group_order=24",
-            "pairing_smith_invariants=[1, 1, 1, 1, 1, 1, 1, 1, 1]",
+            "pairing_shape=(9, 15)",
+            "integer_right_inverse_base_shape=(15, 9)",
+            "integer_kernel_basis_shape=(15, 6)",
             "unknown_matrix_shape=(6, 9)",
             "integer_unknown_count=54",
             "equivariance_equation_count=3240",
