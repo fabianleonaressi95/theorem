@@ -77,16 +77,19 @@ points are exactly \((1:1:0),(1:0:1),(0:1:1)\).
 
 ## 3. Exact finite certificate and reproducibility
 
-The committed finite audit represents the seven points by the nonzero
-vectors of \(\mathbb F_2^3\), and forms each line from the nonzero
-solutions of a linear equation. It checks the incidence counts and the
-degeneracy boundary for the stricter Pappus/Desargues input formats.
+The dedicated `audit_fano_theorem.py` enumerates all seven points and all
+seven lines, identifies every complete quadrangle, and checks diagonal-point
+collinearity in all seven cases. It also checks the determinant boundary
+modulo 2 and modulo 3. The companion degeneracy audit separately checks the
+stricter Pappus/Desargues input formats.
 
 Run:
-\`\`\`sh
+```sh
+python scripts/audits/audit_fano_theorem.py
+python -m unittest discover -s tests -p 'test_fano_theorem.py'
 python scripts/audits/audit_fano_desargues_degeneracy.py
 python -m unittest discover -s tests -p 'test_fano_desargues_degeneracy.py'
-\`\`\`
+```
 
 The finite audit is an exhaustive certificate for this seven-point
 incidence structure. The determinant computation above is the general
