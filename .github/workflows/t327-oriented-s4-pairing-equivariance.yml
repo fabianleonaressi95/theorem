@@ -1,0 +1,20 @@
+name: T327 oriented S4 endpoint pairing equivariance
+
+on:
+  push:
+    branches:
+      - research/t327-oriented-s4-pairing-equivariance
+  pull_request:
+    branches:
+      - research/t326-s4-endpoint-pairing-orbits
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run exhaustive oriented S4 equivariance audit
+        run: python scripts/audits/t327_oriented_s4_pairing_equivariance.py
