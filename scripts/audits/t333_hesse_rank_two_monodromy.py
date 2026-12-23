@@ -15,7 +15,7 @@ from sympy import Matrix, eye
 
 
 T3 = Matrix([[1, 3], [0, 1]])
-# Primitive vanishing-cycle vectors representing P^1(F_3), one per cusp.
+# Primitive primitive slope vectors representing P^1(F_3), one per cusp.
 VECTORS = ((0, 1), (1, -2), (1, -3), (1, -4))
 # P_i in SL(2,Z), with first column equal to VECTORS[i].
 CONJUGATORS = (
