@@ -22,7 +22,7 @@ def run_audit():
     assert sum(sign_generator) == 0
     assert swap[0][0] == 0 and swap[1][1] == 0
     assert [sum([swap[0][j] * sign_generator[j] for j in range(2)]),
-            sum([swap[1][j] * sign_generator[j] for j in range(2)])] == [1, -1]
+            sum([swap[1][j] * sign_generator[j] for j in range(2)])] == [-1, 1]
     assert sum(trivial_generator) == 2
 
     # A C2-equivariant section would send 1 in Z_triv to an invariant
