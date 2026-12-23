@@ -11,6 +11,14 @@ class T148PlaquetteCurvatureTests(unittest.TestCase):
         self.assertAlmostEqual(so3_angle(np.eye(3)), 0.0, places=12)
         self.assertAlmostEqual(su2_spin_angle(np.eye(2)), 0.0, places=12)
 
+    def test_near_identity_angles_are_stable(self):
+        theta = 1e-7
+        c, s = np.cos(theta), np.sin(theta)
+        r = np.array([[c, -s, 0.0], [s, c, 0.0], [0.0, 0.0, 1.0]])
+        u = np.diag([np.exp(-0.5j*theta), np.exp(0.5j*theta)])
+        self.assertAlmostEqual(so3_angle(r), theta, delta=1e-12)
+        self.assertAlmostEqual(su2_spin_angle(u), theta/2, delta=1e-12)
+
     def test_nontrivial_rotation_and_spin_lift(self):
         theta = 0.73
         c, s = np.cos(theta), np.sin(theta)
