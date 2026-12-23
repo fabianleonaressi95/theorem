@@ -1102,73 +1102,102 @@ Thus the following is established:
 - **PROVED (local absolute naturality):** the global cone-I coordinate map restricts to the cone-I map on every external star indexed by \(n*\sigma\).
 - **PROVED (local star isomorphisms):** each component map in (20.6) is a graded-algebra isomorphism.
 
-### 21.2. Ambient mismatch: the local cone is not the suspended ambient module
+### 21.2. Reuse the Ishida/partition-complex comparison: the external Čech nerves match
 
-There is a further distinction that must be made before attempting the global image comparison. The target partitioned space for the first pair in Lemma 7.5 is
-\[
-\mathcal B^*(X)|_{E_+},
-\qquad X=\operatorname{susp}\Sigma,
-\quad E_+=\operatorname{susp}\Delta\cup s*\Sigma.
-\]
-It is **not** the partitioned space
-\(\mathcal B^*(n*\Sigma)|_{n*\Delta}\) of the north cone considered as a separate manifold-with-boundary. These are different ambient quotients, even though their external-star algebras are identified by
-\[
-\operatorname{st}_{n*\sigma}X
-=n*(\operatorname{st}_\sigma\Sigma)
-=\operatorname{st}_{\sigma}(n*\Sigma)
-\]
-for the relevant base faces \(\sigma\).
+The quotient and socle work in §§11–14 is already available and is not repeated here:
 
-The cone-I map constructed in §21.1 has domain \(\mathcal A^*(\pi\Sigma)\) and codomain \(\mathcal A^*(n*\Sigma)\). It therefore supplies the local component maps
-\[
-T_{n,\sigma}:
-\mathcal A^*(\operatorname{st}_\sigma\pi\Sigma)
-\overset{\sim}{\longrightarrow}
-\mathcal A^*(\operatorname{st}_{n*\sigma}X),
-\]
-but it does **not** by itself supply a global map
-\[
-\mathcal B^*(\pi\Sigma)\longrightarrow\mathcal B^*(X).
-\]
-In particular, one may not replace the target \(\mathcal B^*(X)|_{E_+}\) by
-\(\mathcal B^*(n*\Sigma)|_{n*\Delta}\). The equality of the individual star algebras does not identify the two ambient quotient maps whose images define the partitioned spaces.
+- §12 gives the explicit multiplicative cone-I coordinate elimination and proves preservation of the irrelevant ideal, socle, and interior-socle truncation.
+- §13 identifies that map with the actual right arrow in Lemma 7.5.
+- §14 identifies the left arrow with cone I followed by relative cone II and matches the relative north-star with the second summand in the suspension/socle splitting.
+- §11 records the Proposition 3.9 identification of the vertex-star restriction kernel with partition-complex homology, and §17 gives the exact kernel-square criterion.
 
-The exact comparison still required is
+The remaining issue is not to redo the Ishida complex or the ambient socle quotient. It is to use the already established partition/Ishida comparison to identify the **relations among the external-star generators** on the two sides.
+
+Let
 \[
-\left(\bigoplus_{\sigma\notin\pi\Delta}T_{n,\sigma}\right)
-\left(
-\operatorname{im}\left[
-\mathcal B^*(\pi\Sigma)\to
-\bigoplus_{\sigma\notin\pi\Delta}
-\mathcal A^*(\operatorname{st}_\sigma\pi\Sigma)
-\right]\right)
+F=\{\sigma\in\Sigma:\sigma\notin\Delta\},
+\qquad
+F_X=\{n*\sigma:\sigma\in F\}.
+\]
+By §20, \(\sigma\mapsto n*\sigma\) is a bijection \(F\to F_X=X\setminus E_+\). For any finite nonempty family \(\sigma_0,\ldots,\sigma_q\in F\), put
+\[
+\eta=\sigma_0\cup\cdots\cup\sigma_q.
+\]
+For the Čech nerve one must use **open stars** (interiors of the closed stars), not intersections of closed stars. Closed stars can overlap even when the union of their indexing faces is not a face, so the corresponding closed-star identity would be false. Write \(\operatorname{ost}_\sigma M\) for the union of relative interiors of faces containing \(\sigma\). Then
+\[
+\bigcap_{j=0}^q\operatorname{ost}_{\sigma_j}\Sigma
 =
-\operatorname{im}\left[
-\mathcal B^*(X)\to
-\bigoplus_{\tau\notin E_+}
-\mathcal A^*(\operatorname{st}_\tau X)
-\right],
-\tag{20.7}
+\begin{cases}
+\operatorname{ost}_{\eta}\Sigma,&\eta\in\Sigma,\\
+\varnothing,&\eta\notin\Sigma,
+\end{cases}
 \]
-where \(\tau=n*\sigma\) under the bijection proved in §20.
+and on the suspended side
+\[
+\bigcap_{j=0}^q\operatorname{ost}_{n*\sigma_j}X
+=
+\begin{cases}
+\operatorname{ost}_{n*\eta}X,&\eta\in\Sigma,\\
+\varnothing,&\eta\notin\Sigma,
+\end{cases}
+\quad
+\operatorname{st}_{n*\eta}X=n*(\operatorname{st}_{\eta}\Sigma).
+\tag{21.8}
+\]
+If \(\eta\) is a face, it is still outside \(\Delta\), since it contains \(\sigma_0\notin\Delta\). Thus the open-star intersection pattern of the external family is preserved exactly. The corresponding terms in the source partition/Čech complex are the face-ring/stress algebras of the closed stars \(\operatorname{st}_\eta\Sigma\) and \(\operatorname{st}_{n*\eta}X\), respectively.
 
-There are two legitimate ways to prove (20.7), neither of which has yet been supplied:
+For each such \(\eta\), the same coordinate-elimination formula as in §12, now restricted to \(\operatorname{st}_\eta\Sigma\), gives a graded-algebra isomorphism
+\[
+T_{n,\eta}:
+\mathcal A^*(\operatorname{st}_{\eta}\pi\Sigma)
+\xrightarrow{\sim}
+\mathcal A^*(\operatorname{st}_{n*\eta}X).
+\tag{21.9}
+\]
+Because every \(T_{n,\eta}\) is the restriction of the same global coordinate substitution, it commutes with every face-star restriction map. Consequently, it defines a termwise isomorphism of the two external Čech/partition diagrams: the summand indexed by
+\(\{\sigma_0,\ldots,\sigma_q\}\) is sent to the summand indexed by
+\(\{n*\sigma_0,\ldots,n*\sigma_q\}\), and all alternating restriction differentials commute.
 
-1. Construct a global map on the source-defined quotient modules
-   \(\mathcal B^*(\pi\Sigma)\to\mathcal B^*(X)\), prove that it is well-defined and compatible with the direct sums of star restrictions, and prove that its induced image is the required one.
-2. Avoid claiming such a global map exists, and prove (20.7) directly in the stress/Ishida or partition-complex model by identifying the two images and their relations.
+This is precisely where the source's Ishida result is useful. In §3.9 Adiprasito identifies the Čech complex underlying the partition-complex map to homology with the Čech complex associated to the simplicial homology represented by the combinatorial Ishida complex. Proposition 3.9 identifies the ambient vertex-star restriction kernel with the corresponding partition-complex homology. We therefore reuse that established comparison: the task is to verify that the external-star subdiagram above is the restriction of the same partition/Ishida diagram, rather than to construct a second Ishida theory.
 
-Either route must account for the interior-socle kernel and the fact that the source's partitioned subspace is an image of the ambient \(\mathcal B^*\)-module. Proposition 3.9 identifies the kernel of the vertex-star restriction map with the relevant homological contribution; this is the natural place to test whether a proposed global comparison descends. But the cone-I star calculation alone does not identify those homology kernels for the base and the suspension, and therefore does not prove descent.
+### 21.3. Exact remaining kernel statement
 
-**Corrected status:**
-- **PROVED:** local absolute cone-I naturality and the combinatorial external-star index bijection.
-- **OPEN:** identify the ambient quotient maps for \(\pi\Sigma\) and \(X\), including their interior-socle/homology kernels.
-- **OPEN:** prove the global partitioned-image equality (20.7), either by a compatible quotient-level map or directly in the stress/partition complex.
-- **OPEN:** the relative cone-II restriction square for the unbarred kernel module, the independent barred \(E_-\) transport, and the radial railway/§8 induction.
+The termwise chain isomorphism just described proves equality of the local intersection data and of the differentials. To conclude equality of the global partitioned images, one must still identify the kernel of the external-star sum map with the relation space computed by this restricted partition/Čech complex. In symbols, for
+\[
+\Phi_M:\bigoplus_{\tau\in F_M}
+\mathcal A^*(\operatorname{st}_\tau M)
+\longrightarrow\mathcal B^*(M)|_{E_M},
+\qquad
+(a_\tau)_\tau\longmapsto\sum_\tau a_\tau,
+\]
+where \((M,E_M)=(\pi\Sigma,\pi\Delta)\) or \((X,E_+)\), the missing assertion is the exact identification
+\[
+\ker\Phi_M
+=
+\operatorname{Rel}^*_{\check C}(M;F_M),
+\tag{21.10}
+\]
+with \(\operatorname{Rel}^*_{\check C}\) the degreewise relation subspace supplied by the restricted partition/Čech resolution. The source's full partition complex gives this identification for the full vertex-star system; its restriction to the external-face family must be checked, not assumed automatically exact after truncation to a subfamily.
 
-This correction supersedes any reading of the former equation (20.7) as an equality involving the separate cone quotient \(\mathcal B^*(n*\Sigma)\). The local coordinate calculation remains valid; the ambient global image comparison remains open. Theorem 9.2 is not claimed independently proved.
+If (21.10) holds on both sides, the chain isomorphism induced by (21.9) identifies the two kernels. The first isomorphism theorem then gives the desired isomorphism of images:
+\[
+\mathcal B^*(\pi\Sigma)|_{\pi\Delta}
+\xrightarrow{\sim}
+\mathcal B^*(X)|_{E_+}.
+\tag{21.11}
+\]
+This is an isomorphism of the partitioned images, not a claim that there is a global algebra map
+\(\mathcal B^*(\pi\Sigma)\to\mathcal B^*(X)\). The ambient quotients remain distinct; their image subspaces are compared through the common external-star relation complex.
 
-**Source check:** Adiprasito v4, Proposition 3.9 and the definition of \(\mathcal B^*(M)\) via vertex-star restrictions (PDF pp. 22–24); §4.8's definition of the partitioned subspace as the image from \(\mathcal B^*(M)\) (PDF p. 33); Lemma 7.5 (PDF p. 63).
+**Updated status:**
+- **PROVED (reused from §§11–14):** cone-I quotient/socle naturality; relative cone-II identification with the north-star summand; the Proposition 3.9/Ishida/partition-complex comparison at the full ambient level.
+- **PROVED (this section):** external-face bijection; open-star intersection pattern (21.8); termwise cone-I algebra isomorphisms (21.9); commutation with the restriction differentials, hence an isomorphism of the external Čech diagrams.
+- **OPEN (single precise gap):** prove that the kernel of the external-star sum map is computed by the restricted partition/Čech relation complex, i.e. (21.10), for these two external families. The full partition-complex exactness in the source does not automatically imply exactness after restricting to a subfamily.
+- **OPEN:** after the unbarred image identification, verify the trace scalar on these restricted image spaces to transport the barred/Weil-dual partner; then carry the exact module comparison through the iterated \(\Delta_i\), radial railway injections (5′)–(6′), and §8 induction.
+
+Theorem 9.2 remains OPEN. This replaces the previous suggestion that the Ishida/partition-complex route was new work: it is existing source-level machinery, and the present contribution is the explicit external-family chain comparison and isolation of its one remaining exactness hypothesis.
+
+**Source check:** Adiprasito, Proposition 3.9 and §3.9, especially the identification of the partition-complex Čech map with the Ishida-complex homology map (PDF pp. 22–23); the definition of the partition complex and its star intersections in §3.7 (PDF pp. 18–20); Lemma 7.5 (PDF p. 63).
 
 ## 22. Repository PR audit and index reconciliation
 
@@ -1185,7 +1214,8 @@ The following repository work already exists and should be reused rather than re
 | [#1821](https://github.com/fabianleonaressi95/theorem/pull/1821) | merged | Corrects \(\mathcal K\) to the source's restriction kernel into stress spaces and restores the partitioned Weil-dual spaces; gives the source-indexed suspension table | **Controlling correction** for all subsequent module statements |
 | [#1828](https://github.com/fabianleonaressi95/theorem/pull/1828) | closed, superseded | Earlier branch containing the restriction-kernel criterion and absolute cone-I star calculation; it became conflicted after main advanced | Historical predecessor; do not merge |\n| [#1835](https://github.com/fabianleonaressi95/theorem/pull/1835) | merged | Rebased proof audit with the source-derived ambient trace normalization in §25 | Historical foundation; exact K-target naturality remained open |
 | [#1839](https://github.com/fabianleonaressi95/theorem/pull/1839) | merged | Corrects the source-exact interior-socle quotient, partitioned-space definition, and the two suspension pairs | Controlling source-definition correction; does not close the quotient-level naturality obligations |
-| [#1843](https://github.com/fabianleonaressi95/theorem/pull/1843) | open draft | Withdraws the unsupported global-span inference and records the exact quotient-level and ambient-module gap after local cone-I naturality | Current audit branch; local maps proved, global partitioned-image equality open |
+| [#1843](https://github.com/fabianleonaressi95/theorem/pull/1843) | merged | Corrects the local/global cone-I distinction and records the ambient quotient gap | Historical audit; superseded by the external Ishida/Čech comparison below |
+| [#1844](https://github.com/fabianleonaressi95/theorem/pull/1844) | open draft | Reuses the established Ishida/partition-complex work and constructs the external-star Čech diagram comparison | Current branch; exactness of the restricted relation complex remains open |
 
 The older [#1819](https://github.com/fabianleonaressi95/theorem/pull/1819) is a closed, unmerged trace-normalization branch. Its one-suspension orientation calculation was subsequently carried into the later [#1822](https://github.com/fabianleonaressi95/theorem/pull/1822), but #1822 is also unmerged and is not the controlling branch for the corrected \(\mathcal K\)-module definitions.
 
