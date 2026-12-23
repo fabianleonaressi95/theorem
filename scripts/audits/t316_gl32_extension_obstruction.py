@@ -112,8 +112,10 @@ def build_audit():
             "contradicting rho(transposition)=-I_7."
         ),
         "scope": (
-            "Rules out an extending GL(3,2) representation on the 7D "
-            "multiplicity space. It does not rule out an action on all H2 "
+            "Rules out extending scalar-sign action on the 7D sign-isotypic space; "
+            "the multiplicity space itself has trivial S4 action, so any "
+            "GL(3,2) extension there is forced trivial. It does not rule out "
+            "an action on all H2 "
             "that moves the S4-sign isotypic subspace."
         ),
         "status": "EXACT_FINITE_GROUP_OBSTRUCTION",
