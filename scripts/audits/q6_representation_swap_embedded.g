@@ -90,6 +90,7 @@ PrintTo(
     "{\"B36\":", String(Q6_ToBits(Q6_B36)),
     ",\"S_Q\":", String(Q6_ToBits(Q6_SQ)),
     ",\"T_actual\":", String(Q6_ToBits(Q6_Tactual)),
+    ",\"rho_Q\":", String(List(Q6_Q.genimages, Q6_ToBits)),
     "}\n"
 );;
 
