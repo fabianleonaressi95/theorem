@@ -1,13 +1,13 @@
 # T316/Q6 — exact factor-swap intertwiner on the 36D block
 
-## Result
+## Abstract 36D result
 
 Using the four archived generator matrices for the 36-dimensional representation
 W36, solve the twisted intertwining equations over GF(2):
 \[
 \rho_W(g_i)T=T\rho_W(g_{\sigma(i)}),\qquad \sigma=(1\ 3)(2\ 4).
 \]
-The independent exact audit finds:
+The exact audit finds:
 - dim Hom_G(W36,W36^S) = 1;
 - the unique nonzero intertwiner has rank 36;
 - its square is the identity;
@@ -21,33 +21,45 @@ The independent exact audit finds:
 
 This is an exact matrix calculation over GF(2), with no floating-point arithmetic.
 
-## Crucial scope distinction
+## Embedded-summand reconstruction added
 
-**Established:** the abstract 36D G-module is isomorphic to its factor-swap
-twist, and the unique nonzero intertwiner is the tensor flip in the archived
-tensor coordinates. It is an involution.
+The PR now includes the reconstruction path:
+- `scripts/audits/q6_representation_swap_embedded.g` reruns the pinned GAP
+  construction, adjoins the literal permutation (x,y)->(y,x), and constructs
+  the quotient using the same invariant basis.
+- It aborts unless the first four quotient generator matrices agree with the
+  original quotient coordinates.
+- It exports the 36-by-60 inclusion basis `B36`, the quotient swap `S_Q`,
+  the actual restricted matrix `T_actual`, and the four quotient generators.
+- It checks in GAP that `B36*S_Q=T_actual*B36`, that the quotient swap is an
+  involution, that it exchanges the two GL(3,2) factors, and that
+  `T_actual` is the unique abstract twisted intertwiner.
+- `scripts/audits/run_q6_representation_swap_embedded.sh` verifies the
+  SHA-256 of the external Peter Webb `reps.g`, runs GAP, and then invokes
+  `independent_checker/q6_verify_embedded_swap.py` for an independent
+  GF(2) replay of the exported matrices.
 
-**Still OPEN:** this does not prove that the particular 36D subspace selected
-by the earlier decomposition Q=6+6+6+6+36 is invariant under the actual
-60D quotient operator S_Q. To establish that, the repository must archive a
-basis/inclusion B36 of that summand in the quotient and verify
-\[
-S_Q B_{36}=B_{36}T.
-\]
-The next certificate must export that inclusion from the original GAP
-decomposition (or reconstruct it independently). Until then, the 15+6 Jordan
-calculation is a certified tensor-model prediction, not yet a restriction
-calculation for the actual 60D quotient.
+## Current epistemic status
+
+The reconstruction code is committed, but the externally maintained
+`reps.g` file is not available in this execution environment. The GAP
+runner has therefore **not yet been executed**, and no embedded JSON export
+has been produced. The embedded-block stability claim remains **OPEN** until
+the GAP runner and Python replay both pass.
+
+The abstract 36D intertwiner and tensor-flip identity remain
+**EXACT_CERTIFICATE relative to the archived generator matrices and P**.
+The actual restriction to the embedded 36D subspace is not yet certified.
 
 ## Reproducibility
 
-Run Python unittest discovery in
-research/q6_representation_audit/independent_checker/tests.
+Existing abstract-block tests:
+```sh
+python -m unittest discover -s research/q6_representation_audit/independent_checker/tests -v
+```
 
-Inputs:
-- independent_checker/data/Q6_REP_001_generators.json;
-- scripts/Q6_REP_001_intertwiner_P.g.
-
-Epistemic status: **EXACT_CERTIFICATE relative to the archived generator matrices
-and archived tensor intertwiner**. Stability of the embedded 36D summand remains
-**OPEN**.
+Embedded-block audit (requires GAP 4.11.1 and the externally maintained,
+SHA-pinned Peter Webb `reps.g`):
+```sh
+scripts/audits/run_q6_representation_swap_embedded.sh
+```
