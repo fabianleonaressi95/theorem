@@ -7,8 +7,8 @@ on:
       - ".github/workflows/adiprasito-torus-c4-vertex-star-kernel.yml"
   push:
     branches: [main]
-    paths:
-      - "scripts/audits/adiprasipto_torus_c4_vertex_star_kernel.py"
+      - "scripts/audits/adiprasito_torus_c4_vertex_star_kernel.py"
+      - ".github/workflows/adiprasito-torus-c4-vertex-star-kernel.yml"
       - ".github/workflows/adiprasipto-torus-c4-vertex-star-kernel.yml"
   workflow_dispatch:
 
