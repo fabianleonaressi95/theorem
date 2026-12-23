@@ -88,6 +88,7 @@ jobs:
             git push origin "HEAD:${PR_HEAD_REF}"
           fi
       - name: Verify generated registers are committed
+        if: github.event_name == 'pull_request'
         run: |
           git -c core.whitespace=cr-at-eol diff --check
           git diff --exit-code HEAD -- docs/THEOREM_MASTER_REGISTER.csv docs/THEOREM_MASTER_REGISTER.md
