@@ -121,61 +121,6 @@ def build_gl32_representations(t318, t7, t8):
                     t318["matmul"](rep[g],rep[h]))
     return group, rep6a, rep6b, rep7, rep8
 
-
-def independent_columns_fast(a):
-    """Incremental exact column basis; avoids recomputing a full rank per column."""
-    n=len(a); m=len(a[0]); echelon={}; selected=[]
-    for j in range(m):
-        v=[F(a[i][j]) for i in range(n)]
-        for p in sorted(echelon):
-            q=v[p]
-            if q:
-                b=echelon[p]
-                v=[x-q*y for x,y in zip(v,b)]
-        pivot=next((i for i,x in enumerate(v) if x),None)
-        if pivot is None: continue
-        q=v[pivot]; v=[x/q for x in v]
-        for oldp,b in list(echelon.items()):
-            q=b[pivot]
-            if q:
-                echelon[oldp]=[x-q*y for x,y in zip(b,v)]
-        echelon[pivot]=v
-        selected.append(j)
-    return [[a[i][j] for j in selected] for i in range(n)]
-
-def projector_image_fast(actions, character, degree, t319):
-    d=len(actions[0]); p=[[F(0) for _ in range(d)] for _ in range(d)]
-    for g,a in zip(t319["S4"],actions):
-        w=F(degree*character[t319["class_index"](g)],24)
-        if w:
-            for i in range(d):
-                for j in range(d):
-                    if a[i][j]: p[i][j]+=w*a[i][j]
-    return independent_columns_fast(p)
-
-def block_actions_fast(actions, parts, t319):
-    """Restrict actions to invariant column spaces using exact pivot rows."""
-    result=[[] for _ in parts]
-    for part_index,B in enumerate(parts):
-        selected=[]; current=[]; target=len(B[0])
-        for i in range(len(B)):
-            trial=current+[B[i]]
-            transposed=[[trial[k][j] for k in range(len(trial))]
-                        for j in range(target)]
-            if len(independent_columns_fast(transposed)[0])>len(selected):
-                selected.append(i); current=trial
-            if len(selected)==target: break
-        assert len(selected)==target
-        square=[B[i] for i in selected]
-        square_inv=t319["inverse"](square)
-        for A in actions:
-            moved=t319["matmul"](A,B)
-            moved_pivots=[moved[i] for i in selected]
-            coords=t319["matmul"](square_inv,moved_pivots)
-            assert t319["matmul"](B,coords)==moved
-            result[part_index].append(coords)
-    return result
-
 def build_audit():
     t319=load("t319_q6_h2_s4_isotypic_basis.py")
     t318=load("t320_dep_gl32_six_dimensional_modules.py")
@@ -216,8 +161,8 @@ def build_audit():
            ("standard_3",3,36),("sign_twist_3",3,57))
     PH=[]; PD=[]; offsets=[]; offset=0
     for name,degree,size in specs:
-        bh=projector_image_fast(H,t319["CHARS"][name],degree,t319)
-        bd=projector_image_fast(model,t319["CHARS"][name],degree,t319)
+        bh=t319["projector_image"](H,t319["CHARS"][name],degree)
+        bd=t319["projector_image"](model,t319["CHARS"][name],degree)
         assert len(bh[0])==size and len(bd[0])==size
         PH.append(bh); PD.append(bd)
         offsets.append((offset,offset+size)); offset+=size
@@ -235,10 +180,9 @@ def build_audit():
         return out
 
     P_H=concatenate(PH); P_D=concatenate(PD)
-    assert len(independent_columns_fast(P_H)[0])==111
-    assert len(independent_columns_fast(P_D)[0])==111
-    H_blocks=block_actions_fast(H,PH,t319)
-    D_blocks=block_actions_fast(model,PD,t319)
+    assert t319["rank"](P_H)==t319["rank"](P_D)==111
+    H_blocks=block_actions(H,P_H,offsets,t319)
+    D_blocks=block_actions(model,P_D,offsets,t319)
 
     # Exact Reynolds averaging on each matching isotypic component.
     # Phi(X)=1/24 sum_g rho_H(g) X rho_D(g)^(-1).
@@ -246,8 +190,8 @@ def build_audit():
     intertwiners=[]
     seed_used=[]
     for block_index,(_,_,size) in enumerate(specs):
-        hb=H_blocks[block_index]
-        db=D_blocks[block_index]
+        hb=[a[block_index] for a in H_blocks]
+        db=[a[block_index] for a in D_blocks]
         found=None
         for seed in range(1,81):
             X=[[F(((i*17+j*31+seed*13+(i*j)%11)%7)-3)
@@ -266,8 +210,11 @@ def build_audit():
 
     C=block_diagonal(intertwiners)
     T=t319["matmul"](t319["matmul"](P_H,C),t319["inverse"](P_D))
-    # Invertibility follows from invertible isotypic bases and full-rank blocks.
-    assert len(independent_columns_fast(T)[0])==111
+    assert t319["rank"](T)==111
+    Tinv=t319["inverse"](T)
+    for k in range(24):
+        assert t319["matmul"](H[k],T)==t319["matmul"](T,model[k])
+        assert t319["matmul"](Tinv,t319["matmul"](H[k],T))==model[k]
 
     payload={
         "label":"EXACT_CERTIFICATE",
