@@ -4,6 +4,7 @@ on:
     paths:
       - 'scripts/audits/t312_jessen_kabai_eight_subsets.py'
       - 'scripts/audits/t312_s4_jessen_kabai_coupling.py'
+      - 'scripts/audits/t312_s4_jitterbug_panel_edge_cocycle.py'
       - 'research/t312_jessen_kabai/01_eight_circle_incidence_classification.md'
       - '.github/workflows/t312-jessen-kabai.yml'
   pull_request:
