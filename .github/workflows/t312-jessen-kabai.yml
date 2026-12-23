@@ -8,8 +8,18 @@ on:
       - 'scripts/audits/t312_t306_fano_jitterbug_s4_identification.py'
       - 'scripts/audits/t312_binary_octahedral_spin_lift.py'
       - 'scripts/audits/t312_continuous_panel_spin_monodromy.py'
+      - 'scripts/audits/t312_stachel_mo_t307_incidence_bridge.py'
+      - 'scripts/audits/t312_stachel_mo_finite_spin_lift.py'
+      - 'scripts/audits/t312_stachel_mo_mt_branch_intersection.py'
+      - 'scripts/audits/t312_stachel_mo_endpoint_matching.py'
+      - 'scripts/audits/t312_stachel_mt_finite_pose.py'
       - 'research/t312_jessen_kabai/01_eight_circle_incidence_classification.md'
       - 'research/t312_jessen_kabai/02_continuous_panel_spin_monodromy.md'
+      - 'research/t312_jessen_kabai/03_stachel_mo_t307_incidence_bridge.md'
+      - 'research/t312_jessen_kabai/04_stachel_mo_finite_spin_lift.md'
+      - 'research/t312_jessen_kabai/05_stachel_mo_mt_branch_intersection.md'
+      - 'research/t312_jessen_kabai/06_stachel_mo_endpoint_matching.md'
+      - 'research/t312_jessen_kabai/07_stachel_mt_finite_pose.md'
       - '.github/workflows/t312-jessen-kabai.yml'
   pull_request:
     paths:
@@ -19,14 +29,16 @@ on:
       - 'scripts/audits/t312_t306_fano_jitterbug_s4_identification.py'
       - 'scripts/audits/t312_binary_octahedral_spin_lift.py'
       - 'scripts/audits/t312_continuous_panel_spin_monodromy.py'
+      - 'scripts/audits/t312_stachel_mo_t307_incidence_bridge.py'
+      - 'scripts/audits/t312_stachel_mo_finite_spin_lift.py'
       - 'research/t312_jessen_kabai/01_eight_circle_incidence_classification.md'
       - 'research/t312_jessen_kabai/02_continuous_panel_spin_monodromy.md'
+      - 'research/t312_jessen_kabai/03_stachel_mo_t307_incidence_bridge.md'
+      - 'research/t312_jessen_kabai/04_stachel_mo_finite_spin_lift.md'
       - '.github/workflows/t312-jessen-kabai.yml'
   workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
   t312:
     runs-on: ubuntu-latest
@@ -36,6 +48,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Install numerical dependency for the Stachel pose audit
+        run: python -m pip install numpy
       - name: Exhaustively classify Jessen eight-subsets
         run: python3 scripts/audits/t312_jessen_kabai_eight_subsets.py
       - name: Verify exact S4 Jessen–Kabai diagonal coupling
@@ -48,5 +62,14 @@ jobs:
         run: python3 scripts/audits/t312_binary_octahedral_spin_lift.py
       - name: Verify continuous 2pi panel loop and SU(2) monodromy
         run: python3 scripts/audits/t312_continuous_panel_spin_monodromy.py
-
-# Run all six exact/algebraic and numerical audits for the T306–T312 bridge.
+      - name: Verify Stachel M_O / T307 eight-panel incidence bridge
+        run: python3 scripts/audits/t312_stachel_mo_t307_incidence_bridge.py
+      - name: Verify finite Stachel M_O revolute transforms and bodywise Spin lifts
+        run: python3 scripts/audits/t312_stachel_mo_finite_spin_lift.py
+      - name: Verify exact algebraic intersection of Stachel M_O and M_T branches
+        run: python3 scripts/audits/t312_stachel_mo_mt_branch_intersection.py
+      - name: Verify Stachel M_O endpoint body matching modulo octahedral C3
+        run: python3 scripts/audits/t312_stachel_mo_endpoint_matching.py
+      - name: Audit candidate tetrahedral M_T coordinate realization (signed trace match remains open)
+        run: python3 scripts/audits/t312_stachel_mt_finite_pose.py
+# Run all eleven T306–T312 exact/algebraic and numerical audits.
