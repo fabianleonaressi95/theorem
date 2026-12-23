@@ -139,7 +139,8 @@ def octahedral_endpoint_support_audit():
     return {
         "status":"PASS",
         "common_plane_equation":"(sx*x+sy*y+sz*z)/sqrt(3)=1/sqrt(6)",
-        "M_O_comparison_parameter":"t->0+ (equivalently t->1-); t=1/2 is cuboctahedral",\n        "M_O_support_planes":8,
+        "M_O_comparison_parameter":"t->0+ (equivalently t->1-); t=1/2 is cuboctahedral",
+        "M_O_support_planes":8,
         "M_O_panel_multiplicity_per_plane":1,
         "M_T_support_planes_at_r_half":4,
         "M_T_panel_multiplicity_per_plane":[2,2,2,2],
