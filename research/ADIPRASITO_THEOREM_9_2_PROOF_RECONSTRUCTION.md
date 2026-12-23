@@ -2096,3 +2096,16 @@ The global relation space is contained in ker(C2), checked by the exact identity
 Reproduction: scripts/audits/adiprasipto_torus_c4_vertex_star_kernel_degree2.py (SymPy exact arithmetic over Q). The audit is added to the same PR workflow as the degree-one calculation.
 
 **Status:** degree-one simultaneous star kernel — EXACT_CERTIFICATE; degree-two simultaneous star kernel on this specific 4x3 torus — EXACT_CERTIFICATE; higher degrees, source-relative augmentation square, barred Hall–Laman transport, iterated Lemma 9.3, railway injections (5′)–(6′), §8 induction, and Theorem 9.2 — OPEN. These two degree computations do not establish a general formula for ker^circ.
+
+
+## 33. Degree-three vertex-star kernel on the 4x3 torus
+
+The degree-three Stanley–Reisner face module includes all degree-three monomials whose support is a face, not only the 24 squarefree triangles. Thus the global monomial basis consists of 12 cubes, 72 monomials supported on edges with a repeated variable, and 24 squarefree triangle monomials: 120 coordinates in total. The 24 triangles are the squarefree top-dimensional part, not the whole degree-three component.
+
+The audit constructs the global relation matrix from all products theta_r*m, where m ranges over allowed degree-two monomials. For each of the twelve actual closed simplicial stars (7 vertices, 12 edges, 6 triangles), it constructs the local degree-three relation matrix in the same way. The simultaneous restriction conditions are obtained from exact rational bases of the nullspaces of these local relation matrices and embedded into the global degree-three monomial coordinates.
+
+The script checks that the global relation space lies in the stacked local constraint kernel, then computes the global Artinian dimension, the induced simultaneous kernel ker^circ_3, and the rank of the simultaneous restriction map. It prints all exact ranks and dimensions from SymPy over Q; no floating-point threshold is used.
+
+Reproduction: python scripts/audits/adiprasipto_torus_c4_vertex_star_kernel_degree3.py. The existing GitHub Actions workflow runs the degree-one, degree-two, and degree-three audits in sequence.
+
+**Scope:** this is a degree-three calculation on the same specific 4x3 toroidal realization only. It does not prove a general formula for ker^circ, the relative suspension augmentation square, barred Hall–Laman transport, Lemma 9.3, railway injections (5′)–(6′), §8 induction, or Theorem 9.2. Those remain **OPEN** until separately established.
