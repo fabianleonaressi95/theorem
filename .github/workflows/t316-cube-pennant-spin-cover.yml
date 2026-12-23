@@ -6,9 +6,11 @@ on:
       - research/t316-cube-pennant-spin-cover
       - research/t316-s4-module-extension-audit
       - research/t316-face-q6-hom-bridge-v2
+      - research/t316-ext-transport-face-q6
   pull_request:
     branches:
       - research/t314-psu-kabai-quaternionic-spin
+      - research/t316-face-q6-hom-bridge-v2
 
 jobs:
   exact-python-audits:
