@@ -8,9 +8,8 @@ REPS_GAP="${Q6_REPS_GAP:-${HOME}/gap-local/reps.g}"
 EXPECTED_SHA256="d2f421ff61f5f9c6fe7544d762c0b2560dc2d9a5a8cc8ad6ac644ab7172647f8"
 
 if [[ ! -f "$REPS_GAP" ]]; then
-  echo "ERROR: reps.g not found: $REPS_GAP" >&2
-  echo "Set Q6_REPS_GAP to the path of the audited Peter Webb reps.g file." >&2
-  exit 2
+  echo "reps.g not found; fetching pinned upstream copy."
+  Q6_REPS_GAP="$REPS_GAP" "$ROOT/scripts/audits/fetch_peter_webb_reps.sh"
 fi
 
 ACTUAL_SHA256="$(sha256sum "$REPS_GAP" | awk '{print $1}')"
