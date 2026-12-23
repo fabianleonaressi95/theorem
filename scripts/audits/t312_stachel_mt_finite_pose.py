@@ -166,7 +166,6 @@ def audit(r=0.37,samples=100):
         "samples":samples,"panel_bodies":8,"DAP_bodies":12,"revolute_incidences":24,
         "max_panel_side_error":max_side_err,"max_panel_axis_local_error":max_parallel_err,
         "max_DAP_axis_dot_error_from_1_over_3":max_dot_err,
-        "max_DAP_axis_dot_error_from_1_over_3":max_dot_err,
         "panel_side_formula":"L*sqrt(3*r^2-3*r+1), with L=1/sqrt(3*r^2-3*r+1)",
         "trace_parameter_audit":trace,\n        "epistemic_status":"NUMERIC_BODY_POSES_AND_EXACT_SIGNED_TRACE_PARAMETERIZATION",
         "limits":"signed trace parameterization is exact, but the M_O and physical M_T branches have no common point in the segment-fraction domain; no M_O-M_T splice or global closed-loop SU(2) holonomy is claimed"}
