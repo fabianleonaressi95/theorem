@@ -16,13 +16,13 @@ An octahedron edge joins two signed coordinate vertices on distinct axes. Its du
 
 ## Incidence-operator identities
 
-Let \(B_0\) be the unsigned cube vertex–edge incidence matrix and \(B_1\) its edge–face incidence matrix. Let \(O_1\) be the octahedron face–edge incidence matrix and \(O_0\) its edge–vertex incidence matrix, with rows/columns indexed by the dual cells above. The exact audit checks:
+Let \(B_0\) be the cube vertex–edge incidence matrix (8×12) and \(B_1\) its edge–face incidence matrix (12×6). Let \(O_1\) be the octahedron face–edge incidence matrix (8×12) and \(O_0\) its edge–vertex incidence matrix (12×6), with rows/columns indexed by the dual cells above. The exact audit checks:
 
 \[
-O_1=B_0^{\mathsf T},\qquad O_0=B_1^{\mathsf T},
+O_1=B_0,\qquad O_0=B_1,
 \]
 
-after the canonical dual reindexing. These are boundary/coboundary incidence identities: reversing the cell dimensions transposes the incidence data.
+after canonical dual reindexing. In the usual boundary-operator convention (columns are source cells, rows are target cells), the corresponding boundary matrices are the transposes of these incidence arrays. Thus the same incidence data are read as boundary on one side and coboundary on the dual side.
 
 The script enumerates all cells and checks every entry, not just the matrix dimensions or total counts. It also checks the expected incidence degrees and totals.
 
