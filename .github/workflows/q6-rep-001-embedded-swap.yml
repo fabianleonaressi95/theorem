@@ -1,0 +1,35 @@
+name: Q6-REP-001 embedded W36 factor-swap certificate
+
+on:
+  push:
+    branches:
+      - research/q6-rep-001-embedded-swap-ci
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/audits/fetch_peter_webb_reps.sh"
+      - "scripts/audits/run_q6_representation_swap_embedded.sh"
+      - "scripts/audits/q6_representation_full_audit.g"
+      - "scripts/audits/q6_representation_swap_embedded.g"
+      - "research/q6_representation_audit/independent_checker/**"
+      - ".github/workflows/q6-rep-001-embedded-swap.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  embedded-swap:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned GAP runtime
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gap
+          GAP_VERSION="$(printf 'Print(GAPInfo.Version, "\\n"); QUIT;\\n' | gap -q | tail -n 1)"
+          echo "GAP version: $GAP_VERSION"
+          test "$GAP_VERSION" = "4.11.1"
+      - name: Reconstruct and verify the embedded W36 swap
+        run: scripts/audits/run_q6_representation_swap_embedded.sh
