@@ -311,7 +311,9 @@ def split_three_dimensional(matrices):
     for line in lines:
         for plane in planes:
             if len(line & plane) == 1 and len(span(tuple(line) + tuple(plane))) == 8:
-                return True
+                _, plane_rep = restrict_to_subspace(matrices, plane, 3)
+                if module_dimensions(plane_rep, 2) == [0, 2]:
+                    return True
     return False
 
 
@@ -423,9 +425,9 @@ def main():
               "quotient dims", record["quotient_dims"],
               "E* submodule", record["sub_is_dual"],
               "E quotient", record["quotient_is_natural"])
-        for i, record in enumerate(results["pair"][:2]):
-            print("  explicit E* -> submodule intertwiner", i, record["sub_dual_map"])
-            print("  explicit quotient -> E intertwiner", i, record["quotient_natural_map"])
+    for i, record in enumerate(results["pair"][:2]):
+        print("  explicit E* -> submodule intertwiner", i, record["sub_dual_map"])
+        print("  explicit quotient -> E intertwiner", i, record["quotient_natural_map"])
     print("Conclusion: the Q6 two-subset module has a concrete E*/E filtration;")
     print("the cube-face module has split 3D ends but a different nonsplit 6D extension.")
 
