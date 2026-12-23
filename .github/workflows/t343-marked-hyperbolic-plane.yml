@@ -1,0 +1,33 @@
+name: T343 marked integral hyperbolic plane
+on:
+  push:
+    branches:
+      - research/t343-marked-hyperbolic-plane
+  pull_request:
+    paths:
+      - "scripts/audits/t343_marked_hyperbolic_plane.py"
+      - "scripts/audits/t342_pairing_cokernel_discriminant.py"
+      - "scripts/audits/t341_integral_perfect_pairing.py"
+      - "scripts/audits/t340_integral_carrier_lattice.py"
+      - "scripts/audits/t326_rank_one_paired_subquotient.py"
+      - "scripts/audits/adiprasito_torus_c4_degree3_pairing.py"
+      - "tests/test_t343_*.py"
+      - "research/t343_marked_hyperbolic_plane/**"
+      - ".github/workflows/t343-marked-hyperbolic-plane.yml"
+permissions:
+  contents: read
+jobs:
+  exact-local-plane:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install exact arithmetic dependency
+        run: python -m pip install sympy
+      - name: Run T343 exact local-plane audit
+        run: python scripts/audits/t343_marked_hyperbolic_plane.py
+      - name: Run T343 regression test
+        run: python -m unittest discover -s tests -p 'test_t343_*.py'
