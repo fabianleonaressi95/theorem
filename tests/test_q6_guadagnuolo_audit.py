@@ -1,0 +1,44 @@
+import numpy as np
+
+from src.q6_guadagnuolo_audit import (
+    bochner_forman_q6_audit,
+    harmonic_morphism_audit,
+    random_partition_conformality_residual,
+)
+from src.q6_sheaf_vision import q6_edges
+from src.q6_vector_sheaf import Q6VectorSheaf
+
+
+def test_bochner_forman_on_flat_vs_curved_q6_vector_sheaf():
+    rng = np.random.default_rng(2610)
+    flat = Q6VectorSheaf.constant(rank=3)
+    res_flat_0 = bochner_forman_q6_audit(flat, degree=0)
+    res_flat_1 = bochner_forman_q6_audit(flat, degree=1)
+    assert res_flat_0["kernel_dim"] == 3
+    assert res_flat_0["reconstruction_error_fro"] < 1e-12
+    assert res_flat_1["forman_min_eig"] >= 2.0 - 1e-10
+    assert res_flat_1["bochner_min_eig"] >= -1e-11
+
+    transports = {
+        (u, v): np.linalg.qr(rng.normal(size=(2, 2)))[0]
+        for u, v, _ in q6_edges()
+    }
+    curved = Q6VectorSheaf.from_edge_transports(transports, rank=2)
+    res_curved_0 = bochner_forman_q6_audit(curved, degree=0)
+    res_curved_1 = bochner_forman_q6_audit(curved, degree=1)
+    assert res_curved_0["kernel_dim"] == 0
+    assert res_curved_1["forman_min_eig"] < -1.0
+    assert res_curved_1["bochner_min_eig"] >= -1e-11
+    assert res_curved_1["reconstruction_error_fro"] < 1e-10
+
+
+def test_q6_hypercube_projections_are_exact_harmonic_morphisms():
+    for axes in [(0, 1, 2), (3, 4, 5), (0, 2, 4), (0, 1, 2, 3)]:
+        res = harmonic_morphism_audit(axes)
+        assert res["weak_homomorphism"] is True
+        assert res["horizontally_conformal"] is True
+        assert res["constant_exit_multiplicity"] == 1
+        assert res["rw_laplacian_intertwining_fro"] < 1e-12
+
+    # Random balanced partition is NOT horizontally conformal
+    assert random_partition_conformality_residual() > 0.1

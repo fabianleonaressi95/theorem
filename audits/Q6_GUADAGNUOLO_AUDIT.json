@@ -1,0 +1,118 @@
+{
+  "audit": "Q6_GUADAGNUOLO_BOCHNER_HARMONIC",
+  "references": [
+    "arXiv:2610.28455v3",
+    "arXiv:2604.08386v2"
+  ],
+  "bochner_weitzenboeck_q6": {
+    "flat_r2_deg0": {
+      "degree": 0,
+      "rank": 2,
+      "dim": 128,
+      "kernel_dim": 2,
+      "laplacian_min_eig": -3.2752324616888405e-15,
+      "bochner_min_eig": -3.2752324616888405e-15,
+      "forman_min_eig": 0.0,
+      "forman_max_eig": 0.0,
+      "reconstruction_error_fro": 0.0
+    },
+    "flat_r2_deg1": {
+      "degree": 1,
+      "rank": 2,
+      "dim": 384,
+      "kernel_dim": 0,
+      "laplacian_min_eig": 1.9999999999999876,
+      "bochner_min_eig": -7.67190817216475e-15,
+      "forman_min_eig": 2.0,
+      "forman_max_eig": 2.0,
+      "reconstruction_error_fro": 0.0
+    },
+    "flat_r2_deg2": {
+      "degree": 2,
+      "rank": 2,
+      "dim": 480,
+      "kernel_dim": 0,
+      "laplacian_min_eig": 3.999999999999999,
+      "bochner_min_eig": -5.785302792382652e-16,
+      "forman_min_eig": 4.0,
+      "forman_max_eig": 4.0,
+      "reconstruction_error_fro": 0.0
+    },
+    "curved_r2_deg0": {
+      "degree": 0,
+      "rank": 2,
+      "dim": 128,
+      "kernel_dim": 0,
+      "laplacian_min_eig": 1.3138789096479968,
+      "bochner_min_eig": 1.3138789096479944,
+      "forman_min_eig": -1.783259208671509e-15,
+      "forman_max_eig": 1.809505125131664e-15,
+      "reconstruction_error_fro": 0.0
+    },
+    "curved_r2_deg1": {
+      "degree": 1,
+      "rank": 2,
+      "dim": 384,
+      "kernel_dim": 0,
+      "laplacian_min_eig": 1.2353698053227902,
+      "bochner_min_eig": 2.055392379419347,
+      "forman_min_eig": -4.568694233016261,
+      "forman_max_eig": 1.9999999999999991,
+      "reconstruction_error_fro": 0.0
+    },
+    "curved_r2_deg2": {
+      "degree": 2,
+      "rank": 2,
+      "dim": 480,
+      "kernel_dim": 110,
+      "laplacian_min_eig": -5.229111945286073e-15,
+      "bochner_min_eig": 11.999999999999977,
+      "forman_min_eig": -12.000000000000005,
+      "forman_max_eig": -11.999999999999991,
+      "reconstruction_error_fro": 0.0
+    }
+  },
+  "harmonic_morphisms_q6": {
+    "Q6_to_Q3_left": {
+      "map": "Q6 -> Q3",
+      "kept_axes": [
+        0,
+        1,
+        2
+      ],
+      "weak_homomorphism": true,
+      "horizontally_conformal": true,
+      "constant_exit_multiplicity": 1,
+      "rw_laplacian_intertwining_fro": 8.308148362110449e-16,
+      "time_rescaling_factor": 0.5
+    },
+    "Q6_to_Q3_right": {
+      "map": "Q6 -> Q3",
+      "kept_axes": [
+        3,
+        4,
+        5
+      ],
+      "weak_homomorphism": true,
+      "horizontally_conformal": true,
+      "constant_exit_multiplicity": 1,
+      "rw_laplacian_intertwining_fro": 8.308148362110449e-16,
+      "time_rescaling_factor": 0.5
+    },
+    "Q6_to_Q4": {
+      "map": "Q6 -> Q4",
+      "kept_axes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "weak_homomorphism": true,
+      "horizontally_conformal": true,
+      "constant_exit_multiplicity": 1,
+      "rw_laplacian_intertwining_fro": 8.881784197001252e-16,
+      "time_rescaling_factor": 0.6666666666666666
+    },
+    "random_8part_exit_variance": 0.3123220486111111
+  }
+}
