@@ -153,8 +153,8 @@ def audit():
     if len(free4) != 14:
         raise AssertionError('expected 14 parameters on T335 locus, got ' + str(len(free4)))
     substitutions = {x: e for x, e in zip(jerk_params, solution4)}
-    acceleration_locus = acceleration.xreplace({x: substitutions[x] for x in accel_symbols})
-    jerk_locus = jerk_general.xreplace(substitutions)
+    acceleration_locus = acceleration.subs({x: substitutions[x] for x in accel_symbols}, simultaneous=False)
+    jerk_locus = jerk_general.subs(substitutions, simultaneous=False)
     fourth_locus = fourth_order_forcing(velocity, acceleration_locus, jerk_locus, poses, records, body_index)
     if L * fourth_locus != Matrix.zeros(9, 1):
         raise AssertionError('parameterization does not lie on full T335 locus')
@@ -174,7 +174,7 @@ def audit():
     result = {
         "status": "PASS",
         "fifth_order_classification": "NO_FIFTH_ORDER_SOLUTIONS_ON_FULL_T335_LOCUS" if unit5 else "FIFTH_ORDER_COMPATIBILITY_LOCUS_COMPUTED",
-        "epistemic_status": "EXACT_FIFTH_ORDER_JET_WITNESS_TEST",
+        "epistemic_status": "EXACT_FIFTH_ORDER_FULL_LOCUS_IDEAL",
         "matching_mask": MASK,
         "candidate_internal_projective_direction": [1, 1, 1],
         "fourth_order_ideal_basis_size": len(gb4.polys),
@@ -197,10 +197,10 @@ def audit():
             "all_24_hinges_used": len(records) == 24,
         },
         "interpretation": (
-            "A zero fifth-order projection gives an exact fifth-order jet witness "
-            "for this selected point on the T335 locus. A nonzero vector rejects "
-            "only this canonical sample, not the full fourth-order locus. Neither "
-            "outcome proves a convergent formal series or a finite M_T-to-M_O path."
+            "The fifth-order equations are imposed symbolically on all fourteen "
+            "parameters of the T335 locus. A unit ideal excludes every fifth-order "
+            "extension on this affine locus; a proper ideal gives only a necessary "
+            "algebraic compatibility locus. Neither proves convergence or a finite path."
         ),
     }
     if not all(result["checks"].values()):
