@@ -27,5 +27,5 @@ jobs:
           python-version: "3.12"
       - name: Run exact S4-equivariant chain-map audit
         run: python3 scripts/audits/t316_equivariant_tetra_q6_chain_map.py
-      - name: Run focused test
-        run: python3 -m pytest -q tests/test_t316_equivariant_tetra_q6_chain_map.py
+      - name: Run focused standard-library unittest
+        run: python3 -m unittest discover -s tests -p "test_t316_equivariant_tetra_q6_chain_map.py" -v
