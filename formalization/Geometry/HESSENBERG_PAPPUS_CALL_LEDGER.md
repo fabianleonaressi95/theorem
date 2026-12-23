@@ -12,11 +12,11 @@ The AFP source orders the output points as P = X, Q = Z, R = Y.
 
 | Call | First carrier triple | Second carrier triple | Pappus outputs in source order (P,Q,R) | Required collinearity |
 |---|---|---|---|---|
-| H1.1 | C,C',R | Q,B,A | E,M,X | X,E,M |
-| H1.2 | A',A,R | Q,B',C' | P,F,X | P,X,F |
+| H1.1 | C,C',R | Q,B,A | M,X,E | X,E,M |
+| H1.2 | A',A,R | Q,B',C' | P,X,F | P,X,F |
 | H1.3 | Q,E,F | X,C',A | M,N,P | M,N,P |
 
-Here Q = AB ∩ B'C', E = AC ∩ RQ, X = AC' ∩ RB, and F = A'C' ∩ RQ. The letters P,Q,R in the source are local Pappus-output names in each application; they must not be confused with the global Desargues axis point P, the auxiliary point Q, or the center R. In an implementation, use fresh names per invocation (for example h1_1_out₁, h1_1_out₂, h1_1_out₃).
+Here Q = AB ∩ B'C', E = AC ∩ RQ, X = AC' ∩ RB, and F = A'C' ∩ RQ. The letters P,Q,R in the source are local Pappus-output names in each application; they must not be confused with the global Desargues axis point P, the auxiliary point Q, or the center R. In an implementation, use fresh names per invocation.
 
 ## H3: three applications
 
