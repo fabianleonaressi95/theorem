@@ -1186,7 +1186,7 @@ This prevents two different suspension conventions from being silently combined.
 
 The next step is not to repeat the raw Cone-II polynomial calculation. It is to construct the exact source-defined restriction targets and prove their naturality.
 
-1. Write \(\mathcal B^*(\Delta\subset M)\) explicitly for each of the two distinct pairs in Lemma 7.5, including the \(\ker^\\circ\) quotient.
+1. Write \(\mathcal B^*(\Delta\subset M)\) explicitly for each of the two distinct pairs in Lemma 7.5, including the \(\ker^\circ\) quotient.
 2. Use the partition-complex / vertex-star restriction diagrams to construct the maps on these quotient targets.
 3. Prove that the target maps commute with Cone I and Cone II, respectively, and that their kernels are exactly the source-defined \(\mathcal K\)-modules.
 4. Identify the corresponding partitioned star subspaces as the actual Weil-dual partners under the same restriction maps.
@@ -1369,24 +1369,24 @@ Thus the lower-right absolute cone term and lower-left relative cone term in the
 
 The relative face module and relative stress module are paired by the differential action. In the notation of §3.2, this pairing is perfect after Artinian reduction. The Cone-II map on face classes is
 \[
-m_n:A^k(M)\longrightarrow A^{k+1}(M^\\circ),
-\qquad f\\longmapsto x_n f,
+m_n:A^k(M)\longrightarrow A^{k+1}(M^\circ),
+\qquad f\longmapsto x_n f,
 \]
 and the dual Cone-II map on stresses is
 \[
-\partial_n:A_{k+1}(M^\\circ)\longrightarrow A_k(M),
-\qquad \tau\\longmapsto\frac{\partial\tau}{\partial x_n}.
+\partial_n:A_{k+1}(M^\circ)\longrightarrow A_k(M),
+\qquad \tau\longmapsto\frac{\partial\tau}{\partial x_n}.
 \]
 By the defining multiplication/differential action, these maps are adjoint:
 \[
 \boxed{
-\langle x_n f,\tau\rangle_{M^\\circ}
+\langle x_n f,\tau\rangle_{M^\circ}
 =
 \langle f,\partial_n\tau\rangle_M.
 }
 \tag{25.3}
 \]
-Here \\(f\\) is an absolute face class and \\(\tau\\) a relative stress. This is an exact identity, with scalar \\(+1\\): it is the defining adjointness of multiplication and the dual differential action, not an orientation guess. It is the pairing-level content of Cone lemma II.
+Here \(f\) is an absolute face class and \(\tau\) a relative stress. This is an exact identity, with scalar \(+1\): it is the defining adjointness of multiplication and the dual differential action, not an orientation guess. It is the pairing-level content of Cone lemma II.
 
 Let
 \[
