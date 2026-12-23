@@ -3,9 +3,16 @@
 from itertools import product
 import json
 
-from t316_relative_class_representatives import (
-    ZERO, cells, boundary, relative_boundary, chain_record,
-)
+try:
+    # Direct execution: scripts/audits is placed on sys.path.
+    from t316_relative_class_representatives import (
+        cells, boundary, relative_boundary, chain_record,
+    )
+except ModuleNotFoundError:
+    # unittest imports this file as scripts.audits.t316_relative_factor_swap.
+    from scripts.audits.t316_relative_class_representatives import (
+        cells, boundary, relative_boundary, chain_record,
+    )
 
 def swap_cell(c):
     return tuple(c[3:]) + tuple(c[:3])
