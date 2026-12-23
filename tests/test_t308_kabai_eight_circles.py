@@ -1,0 +1,89 @@
+import unittest
+from fractions import Fraction as F
+from itertools import permutations
+
+from scripts.audit_t308_kabai_eight_circles import (
+    VERTICES, audit, circle_family, dot, permutation_matrix,
+    permutation_sign, mat_transpose, mat_mul, det3, IDENTITY,
+    mat_vec, scale_matrix,
+)
+
+
+class T308KabaiEightCirclesTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.result = audit()
+
+    def test_regular_tetrahedron_exact_metric(self):
+        self.assertEqual([dot(v, v) for v in VERTICES], [F(3)] * 4)
+        for i in range(4):
+            for j in range(4):
+                self.assertEqual(dot(VERTICES[i], VERTICES[j]),
+                                 F(3) if i == j else F(-1))
+
+    def test_eight_circle_sections_and_radii(self):
+        self.assertEqual(len(circle_family()), 8)
+        self.assertEqual(self.result["circle_radius_squared"], "8/3")
+        self.assertEqual(
+            self.result["unit_sphere_normalized_circle_radius_squared"], "8/9"
+        )
+
+    def test_three_circle_incidence_at_each_tetra_vertex(self):
+        circles = circle_family()
+        for j, vertex in enumerate(VERTICES):
+            hits = [(i, eps) for i, eps in circles
+                    if dot(VERTICES[i], vertex) == eps]
+            self.assertEqual(len(hits), 3)
+            self.assertTrue(all(i != j and eps == -1 for i, eps in hits))
+
+    def test_three_antipodal_circle_incidence(self):
+        circles = circle_family()
+        for j, vertex in enumerate(VERTICES):
+            antipode = tuple(-x for x in vertex)
+            hits = [(i, eps) for i, eps in circles
+                    if dot(VERTICES[i], antipode) == eps]
+            self.assertEqual(len(hits), 3)
+            self.assertTrue(all(i != j and eps == 1 for i, eps in hits))
+
+    def test_all_24_permutations_give_orthogonal_Q_and_proper_rho(self):
+        for p in permutations(range(4)):
+            sign = permutation_sign(p)
+            q = permutation_matrix(p)
+            self.assertEqual(mat_mul(mat_transpose(q), q), IDENTITY)
+            self.assertEqual(det3(q), sign)
+            rho = scale_matrix(q, sign)
+            self.assertEqual(mat_mul(mat_transpose(rho), rho), IDENTITY)
+            self.assertEqual(det3(rho), F(1))
+            for i in range(4):
+                self.assertEqual(mat_vec(rho, VERTICES[i]),
+                                 tuple(sign * x for x in VERTICES[p[i]]))
+
+    def test_t306_style_s4_action_preserves_eight_circle_family(self):
+        for p in permutations(range(4)):
+            sign = permutation_sign(p)
+            rho = scale_matrix(permutation_matrix(p), sign)
+            for i in range(4):
+                image_normal = mat_vec(rho, VERTICES[i])
+                self.assertIn(image_normal, (VERTICES[p[i]],
+                                             tuple(-x for x in VERTICES[p[i]])))
+        self.assertEqual(self.result["s4_permutations_checked"], 24)
+        self.assertTrue(self.result["proper_rotation_s4_circle_invariance"])
+
+    def test_no_claim_of_source_coordinate_identity_or_continuous_motion(self):
+        self.assertEqual(
+            self.result["model_status"],
+            "EXACT_CANDIDATE_MODEL_NOT_YET_MATCHED_TO_CLOUD_NOTEBOOK",
+        )
+        self.assertEqual(self.result["epistemic"]["PROVED"], [])
+        self.assertIn(
+            "extract_original_Wolfram_notebook_coordinates_and_parameters",
+            self.result["epistemic"]["OPEN"],
+        )
+        self.assertIn(
+            "continuous_extended_Jitterbug_kinematic_realization",
+            self.result["epistemic"]["OPEN"],
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()
