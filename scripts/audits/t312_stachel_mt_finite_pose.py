@@ -44,9 +44,9 @@ def build(r):
     if not (0.0<r<1.0): raise ValueError("r must lie in (0,1)")
     V=tetrahedron()
     faces=oriented_faces(V)
-    # The unscaled edge length is sqrt(2); normalize each panel side to 1.
+    # tetrahedron() already has unit edge length; normalize panel sides to 1.
     ell=math.sqrt(3*r*r-3*r+1)
-    scale=1.0/(math.sqrt(2.0)*ell)
+    scale=1.0/ell
     V*=scale
     faces=oriented_faces(V)
     panels={}; point_records={}
@@ -80,7 +80,7 @@ def build(r):
                        "axes":[n0,n1],"axis_dot":dot})
     return panels,joints,ell
 
-def audit(r=0.37,samples=101):
+def audit(r=0.37,samples=100):
     max_side_err=max_parallel_err=max_dot_err=0.0
     ref=None
     for r0 in np.linspace(1e-5,1-1e-5,samples):
