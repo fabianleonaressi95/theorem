@@ -1123,17 +1123,30 @@ By §20, \(\sigma\mapsto n*\sigma\) is a bijection \(F\to F_X=X\setminus E_+\). 
 \[
 \eta=\sigma_0\cup\cdots\cup\sigma_q.
 \]
-If \(\eta\) is a face of \(\Sigma\), then it is still outside \(\Delta\), since it contains the face \(\sigma_0\notin\Delta\) and \(\Delta\) is a subcomplex. The star-intersection identities are
+If \(\eta\) is a face of \(\Sigma\), then it is still outside \(\Delta\), since it contains the face \(\sigma_0\notin\Delta\) and \(\Delta\) is a subcomplex. For the Čech nerve one must use **open stars** (interiors of the closed stars), not intersections of closed stars. Closed stars can overlap even when the union of their indexing faces is not a face, so the corresponding closed-star identity would be false. Write \(\operatorname{ost}_\sigma M\) for the union of relative interiors of faces containing \(\sigma\). Then
 \[
-\bigcap_{j=0}^q\operatorname{st}_{\sigma_j}\Sigma
-=\operatorname{st}_{\eta}\Sigma,
+\bigcap_{j=0}^q\operatorname{ost}_{\sigma_j}\Sigma
+=
+\begin{cases}
+\operatorname{ost}_{\eta}\Sigma,&\eta\in\Sigma,\\
+\varnothing,&\eta\notin\Sigma,
+\end{cases}
 \qquad
-\bigcap_{j=0}^q\operatorname{st}_{n*\sigma_j}X
-=\operatorname{st}_{n*\eta}X
-=n*(\operatorname{st}_{\eta}\Sigma).
+\eta=\bigcup_{j=0}^q\sigma_j.
+\]
+On the suspended side the same calculation gives
+\[
+\bigcap_{j=0}^q\operatorname{ost}_{n*\sigma_j}X
+=
+\begin{cases}
+\operatorname{ost}_{n*\eta}X,&\eta\in\Sigma,\\
+\varnothing,&\eta\notin\Sigma,
+\end{cases}
+\quad
+\operatorname{st}_{n*\eta}X=n*(\operatorname{st}_{\eta}\Sigma).
 \tag{21.8}
 \]
-If \(\eta\) is not a face, both intersections are empty. Thus the entire intersection pattern of the external-star family is preserved, not just its individual members.
+If \(\eta\) is a face, it is still outside \(\Delta\), since it contains \(\sigma_0\notin\Delta\). Thus the open-star intersection pattern of the external family is preserved exactly. The corresponding terms in the source partition/Čech complex are the face-ring/stress algebras of the closed stars \(\operatorname{st}_\eta\Sigma\) and \(\operatorname{st}_{n*\eta}X\), respectively.
 
 For each such \(\eta\), the same coordinate-elimination formula as in §12, now restricted to \(\operatorname{st}_\eta\Sigma\), gives a graded-algebra isomorphism
 \[
