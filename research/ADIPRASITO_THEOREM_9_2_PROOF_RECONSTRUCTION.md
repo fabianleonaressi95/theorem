@@ -2100,7 +2100,7 @@ Reproduction: scripts/audits/adiprasipto_torus_c4_vertex_star_kernel_degree2.py 
 
 ## 33. Degree-three vertex-star kernel on the 4x3 torus
 
-The degree-three Stanley–Reisner face module includes all degree-three monomials whose support is a face, not only the 24 squarefree triangles. Thus the global monomial basis consists of 12 cubes, 72 monomials supported on edges with a repeated variable, and 24 squarefree triangle monomials: 120 coordinates in total. The 24 triangles are the squarefree top-dimensional part, not the whole degree-three component.
+The degree-three Stanley–Reisner face module includes all degree-three monomials whose support is a face, not only the 24 squarefree triangles. Thus the global monomial basis consists of 12 cubes, 72 monomials supported on edges with a repeated variable, and 24 squarefree triangle monomials: 108 coordinates in total. The 24 triangles are the squarefree top-dimensional part, not the whole degree-three component.
 
 The audit constructs the global relation matrix from all products theta_r*m, where m ranges over allowed degree-two monomials. For each of the twelve actual closed simplicial stars (7 vertices, 12 edges, 6 triangles), it constructs the local degree-three relation matrix in the same way. The simultaneous restriction conditions are obtained from exact rational bases of the nullspaces of these local relation matrices and embedded into the global degree-three monomial coordinates.
 
