@@ -831,7 +831,7 @@ These are substantive later results, not merely a restatement of the 2019 paper.
 The overlap is strong but not identity.
 
 - Both arguments use Gorensteinified face-ring algebras, Poincaré pairings restricted to monomial ideals, Hall–Laman/biased-pairing non-degeneracy, suspension, and generic perturbation.
-- Lemma 4.4 is a later explicit formulation of the one-step suspension mechanism underlying the earlier Lemma 7.5. It is therefore a direct comparison point for §§15–16 above.
+- Lemma 4.4 is a later explicit formulation of the one-step suspension mechanism underlying the earlier Lemma 7.5. It is therefore a direct comparison point for §16 and §25 below.
 - The later Theorem I is an **existence** statement for a suitable Artinian reduction and Lefschetz element in characteristic two. It is not, as stated, the full real/rational genericity theorem of 2019.
 - The later paper's characteristic-two corollary for orientable connected pseudomanifolds does not by itself establish the 2019 theorem's full open-dense statement for Artinian reductions and Lefschetz elements over the original coefficient field.
 - The later paper's Theorem IV concerns anisotropy after a field extension. Its own text explicitly says that these Artinian reductions are not selected from a Zariski-open-dense subset. It must not be used as a substitute for the genericity quantifiers in Theorem 9.2.
@@ -854,7 +854,7 @@ Do not re-prove the abstract suspension equivalence from scratch. Use APP Lemma 
 The remaining work should be narrowed to a **hypothesis-matching audit**:
 
 1. Write the exact substitution from the pair \((M_{r-1},\Delta_{r-1}*M)\) in Lemma 9.3 to the pair/ideal notation of APP Lemma 4.4. Do not assume the symbols \(\mathcal I\), \(\mathcal K\), and \(\overline{\mathcal K}\) are interchangeable without this identification.
-2. Check that the north-cone map and height-class map preserve the relevant Gorensteinified trace pairing and the chosen relative orientation. The one-step trace normalization in §16 is the local calculation to compare against.
+2. Check that the north-cone map and height-class map preserve the relevant Gorensteinified trace pairing and the chosen relative orientation. The one-step trace normalization in §25 is the local calculation to compare against.
 3. Prove that the nested subcomplex and face ideal at stage \(r\) are exactly the projected objects required at stage \(r-1\). APP Lemma 4.4 supplies the local equivalence; it does not by itself establish this global iterated identification for the manifold railway.
 4. Use the perturbation lemma only after the link-level biased-pairing hypotheses are established. Then prove that the resulting non-vanishing conditions define the open-dense loci required by Theorem 9.2.
 5. Keep the radial railway and §8 homology-induction argument as a separate geometric dependency unless a later source is found that proves the same ambient injection statement under the present hypotheses.
@@ -868,3 +868,703 @@ The remaining work should be narrowed to a **hypothesis-matching audit**:
 - **OPEN IN THIS RECONSTRUCTION:** nested ideal/annihilator identification through every manifold suspension stage; radial railway homology injections; §8 induction and compatibility of genericity loci.
 
 This comparison reduces the algebraic work: the local suspension and perturbation principles can be cited rather than independently reconstructed. It does not close the manifold-specific geometric transfer or justify upgrading the full Theorem 9.2 proof status.
+
+## 19. Kernel and partitioned-space naturality: the exact criterion
+
+This section turns the phrase “restricting to ideals and their Poincaré duals” in Lemma 7.6 into two separate functorial conditions. It does not assert that the geometric identifications below have already been checked in every iterated manifold stage.
+
+### 18.1. Kernel transport is a commutative-square statement
+
+Write the restriction maps from §4.7 as
+\[
+r_{M,\Delta}:\mathcal B^*(M)\longrightarrow
+\mathcal B^*(\Delta\subset M),
+\qquad
+\mathcal K^*(M,\Delta)=\ker r_{M,\Delta}.
+\]
+Suppose the cone comparison supplies graded isomorphisms
+\[
+T:\mathcal B^*(M)\overset{\sim}{\longrightarrow}\mathcal B^*(M'),
+\qquad
+T_\Delta:\mathcal B^*(\Delta\subset M)
+\overset{\sim}{\longrightarrow}
+\mathcal B^*(\Delta'\subset M')
+\]
+and the restriction square commutes:
+\[
+r_{M',\Delta'}T=T_\Delta r_{M,\Delta}.
+\tag{18.1}
+\]
+Then
+\[
+T(\mathcal K^*(M,\Delta))
+=T(\ker r_{M,\Delta})
+=\ker(r_{M',\Delta'} )
+=\mathcal K^*(M',\Delta').
+\tag{18.2}
+\]
+The reverse inclusion uses that \(T\) and \(T_\Delta\) are isomorphisms, not merely injective maps. This is the complete linear-algebra argument for the unbarred kernel module once (18.1) is established.
+
+For the left arrow of Lemma 7.6, the source's map is the composite
+\[
+A^k(\pi\Sigma)\cong A^k(n*\Sigma)
+\xrightarrow{\;x_n\;}
+A^{k+1}(\operatorname{susp}\Sigma,s*\Sigma).
+\]
+The restriction square must therefore be formed for this relative cone-II composite, with the corresponding relative restriction target. For the right arrow it is formed for the cone-I isomorphism. The two squares are distinct; a proof for the absolute cone-I map does not automatically prove the relative cone-II square.
+
+### 18.2. Partitioned-space transport is a star-generator statement
+
+For a pair \((M,\Delta)\), recall
+\[
+\mathcal B^*(M)|_\Delta
+=
+\left\langle
+\mathcal A^*(\operatorname{st}_\sigma M):
+\sigma\in M,\ \sigma\notin\Delta
+\right\rangle.
+\]
+Let \(P\) be the face correspondence induced by the relevant cone/projection construction. A sufficient star-level condition is
+\[
+T\!\left(\mathcal A^*(\operatorname{st}_\sigma M)\right)
+=
+\mathcal A^*(\operatorname{st}_{P(\sigma)}M')
+\quad
+\text{for every }\sigma\notin\Delta,
+\tag{18.3}
+\]
+with \(P\) taking the indexing faces outside \(\Delta\) bijectively onto the indexing faces outside \(\Delta'\). Then, taking spans,
+\[
+T\!\left(\mathcal B^*(M)|_\Delta\right)
+=\mathcal B^*(M')|_{\Delta'}.
+\tag{18.4}
+\]
+If a cone map sends one star summand to a sum of star summands rather than to a single one, the exact replacement for (18.3) is equality of the two generated spans; mere containment is not enough for an isomorphism of the Weil-dual partners.
+
+For the suspension diagram, the candidate face correspondence is the north-cone correspondence \(\sigma\mapsto n*\sigma\). The check must be made on the actual star algebras (or their stress/Minkowski-weight models), including faces of dimension zero and the empty-face convention. The relative south-cone quotient must be included on the left side. It is not enough to check only that the face variables are renamed or that the ambient graded dimensions agree.
+
+### 18.3. Pairing compatibility completes the dual statement
+
+Let \(\langle-,-\rangle_M\) and \(\langle-,-\rangle_{M'}\) denote the relevant Weil/Poincaré pairings. If
+\[
+\langle T(a),T(b)\rangle_{M'}
+=c\,\langle a,b\rangle_M,\qquad c\ne0,
+\tag{18.5}
+\]
+then \(T\) transports orthogonal complements:
+\[
+T(W^\perp)=T(W)^\perp.
+\tag{18.6}
+\]
+Combining (18.4) and (18.5) identifies the partitioned star space with the Weil-dual partner of the transported kernel module. The scalar \(c\) may depend on the orientation normalization, but it must be nonzero and independent of \(a,b\) in the paired degrees. A degree-dependent or vector-dependent factor would not establish (18.6).
+
+### 18.4. What the source supplies and what remains to be checked
+
+The source supplies:
+- Cone lemma I and cone lemma II as isomorphisms of the indicated stress algebras.
+- The ambient multiplication diagram and the assertion that restricting to ideals and their Poincaré duals gives the Hall–Laman equivalence in Lemma 7.6.
+- The definitions of the restriction-kernel modules and partitioned star spaces in §4.7.
+
+The repository-level verification still has to exhibit, for each vertical arrow:
+1. the induced map on the relative restriction target and the commutative square (18.1);
+2. the face/star correspondence or equality of generated spans in (18.3)–(18.4);
+3. the nonzero trace normalization in (18.5).
+
+The first two checks are module-theoretic and combinatorial; the third is the pairing/Weil-duality check. They should be recorded independently, since one does not imply the others.
+
+**Status:** (18.2), (18.4), and (18.6) are proved formal implications under their displayed hypotheses. The geometric verification of those hypotheses for both cone maps, and their compatibility with the interior-socle quotient at every suspension stage, remains OPEN. This section therefore sharpens the proof obligation without claiming to have completed Lemma 7.6 independently.
+
+**Source locations:** Adiprasito v4, cone lemmas 3.2–3.3, PDF lines 510–529; stress-kernel and partitioned-space definitions, lines 1036–1064; Lemma 7.6, lines 2112–2147; manifold suspension version, Lemma 9.3, lines 3140–3181.
+
+## 20. Correction: the external-face index set is only the north-cone layer
+
+**Correction to the immediately preceding version of §20:** the claimed two-layer decomposition was wrong. The error was overlooking that every base face \(\sigma\in\Sigma\) already belongs to the south cone \(s*\Sigma\), and hence belongs to \(Y\). This section replaces the previous §20 in full.
+
+Let
+\[
+X=\operatorname{susp}\Sigma=n*\Sigma\ \cup\ s*\Sigma,
+\qquad
+Y=\operatorname{susp}\Delta\ \cup\ s*\Sigma
+=(n*\Delta)\cup(s*\Sigma),
+\]
+with \(\Delta\subseteq\Sigma\). A face of \(X\) is either a base face \(\sigma\), a north face \(n*\sigma\), or a south face \(s*\sigma\). Both base faces and south faces lie in \(s*\Sigma\subseteq Y\). A north face \(n*\sigma\) lies in \(Y\) precisely when \(\sigma\in\Delta\). Therefore
+\[
+X\setminus Y
+=
+\{n*\sigma:\sigma\in\Sigma\setminus\Delta\}.
+\tag{19.1}
+\]
+There is exactly one external-face layer, indexed by the north-cone faces. In particular, no base face \(\sigma\) contributes an additional generator.
+
+For each such external face, the closed star is
+\[
+\operatorname{st}_{n*\sigma}X
+=n*(\operatorname{st}_{\sigma}\Sigma).
+\tag{19.2}
+\]
+Indeed, a coface of \(n*\sigma\) cannot contain the south pole, and its remaining vertices are exactly those \(\eta\) for which \(\eta\cup\sigma\in\Sigma\). Thus the partitioned Weil-dual space has the generating description
+\[
+\mathcal B^*(X)|_Y
+=
+\left\langle
+\mathcal A^*(n*\operatorname{st}_{\sigma}\Sigma):
+\sigma\in\Sigma\setminus\Delta
+\right\rangle.
+\tag{19.3}
+\]
+This is a generated span; no direct-sum claim is made.
+
+### 19.1. Exact consequence for the cone naturality check
+
+The candidate correspondence \(\sigma\mapsto n*\sigma\) is in fact a bijection from the base faces of \(\Sigma\setminus\Delta\) to the external faces \(X\setminus Y\). Thus the star-family obligation is a **single-family** transport problem, not a two-family problem.
+
+What remains nontrivial is to prove that the relevant cone-I / relative cone-II maps identify the actual stress subspaces
+\[
+\mathcal A^*(\operatorname{st}_{\sigma}\Sigma)
+\quad\text{and}\quad
+\mathcal A^*(\operatorname{st}_{n*\sigma}X)
+\]
+in the appropriate degrees and quotients, and that this identification is compatible with the restriction-kernel target and the interior-socle quotient. The combinatorial face correspondence alone does not establish that algebraic naturality.
+
+The relative nature of the left arrow still matters: the cone-II map is defined using the relative north-star \(\operatorname{st}^{\circ}_nX\), and its restriction to each star must respect the south-cone subcomplex in the pair. The right cone-I arrow is an absolute star/link identification. These are distinct checks even though the external-face indexing is a single layer.
+
+**Status:** (19.1)–(19.3) — PROVED combinatorially from the definitions of suspension and the pair \((X,Y)\). Bijection of external face indices under \(\sigma\mapsto n*\sigma\) — PROVED. Transport of the corresponding stress/star subspaces, the restriction square, interior-socle compatibility at every iteration, and the trace normalization — OPEN.
+
+**Source context:** Adiprasito v4, partitioned Weil-dual definition at PDF lines 1036–1064 and Lemma 7.6 at lines 2112–2147. The correction is a direct face-membership calculation for \(Y=(n*\Delta)\cup(s*\Sigma)\).
+
+## 21. Star-by-star naturality of the absolute cone-I map
+
+The corrected indexing in §20 makes it possible to verify the partitioned-star transport for the **right-hand (absolute) cone-I arrow** of Lemma 7.6, rather than merely state it as an obligation.
+
+Let \(X=\operatorname{susp}\Sigma\), with north vertex \(n=e_{d+1}\), and let
+\[
+S=\operatorname{st}_nX=n*\Sigma.
+\]
+For each face \(\sigma\in\Sigma\), the external-face star in §20 is
+\[
+S_\sigma:=\operatorname{st}_{n*\sigma}X
+=n*(\operatorname{st}_\sigma\Sigma).
+\tag{20.1}
+\]
+Its link at the cone vertex is exactly
+\[
+\operatorname{lk}_{n}S_\sigma
+=\operatorname{st}_\sigma\Sigma.
+\tag{20.2}
+\]
+Thus cone lemma I applied to \(S_\sigma\) identifies
+\[
+A^*(\operatorname{st}_\sigma\pi\Sigma)
+\cong
+A^*(S_\sigma).
+\tag{20.3}
+\]
+Here \(\operatorname{st}_\sigma\pi\Sigma\) means the star in the projected link, with the projected coordinate system.
+
+### 20.1. The global coordinate map restricts to the local cone map
+
+Write each vertex \(w\) of \(\Sigma\) as
+\[
+w=\bar w+a_we_{d+1}.
+\]
+The global cone-I map is induced by
+\[
+x_n\longmapsto-\sum_{w\in\Sigma^{(0)}}a_wx_w,
+\qquad
+x_w\longmapsto x_w.
+\tag{20.4}
+\]
+For a face \(\sigma\), restriction from the global face ring to the face ring of \(\operatorname{st}_\sigma\Sigma\) kills precisely the variables whose vertices are not in that star. Therefore restricting (20.4) gives
+\[
+x_n\longmapsto
+-\sum_{w\in(\operatorname{st}_\sigma\Sigma)^{(0)}}a_wx_w,
+\qquad
+x_w\longmapsto x_w
+\quad(w\in\operatorname{st}_\sigma\Sigma).
+\tag{20.5}
+\]
+But (20.5) is exactly the coordinate-elimination formula for the local cone
+\(n*\operatorname{st}_\sigma\Sigma\to
+\operatorname{st}_\sigma\pi\Sigma\).
+Hence the square of restriction maps commutes:
+\[
+\begin{array}{ccc}
+A^*(\pi\Sigma)&\xrightarrow{\ T_n\ }&A^*(n*\Sigma)\\
+\downarrow\rho_\sigma&&\downarrow\rho_{n*\sigma}\\
+A^*(\operatorname{st}_\sigma\pi\Sigma)&
+\xrightarrow{\ T_{n,\sigma}\ }&
+A^*(\operatorname{st}_{n*\sigma}X).
+\end{array}
+\tag{20.6}
+\]
+Both vertical maps are the natural restrictions to the indicated star subcomplexes. The lower horizontal map is an isomorphism by cone lemma I, and it is the restriction of the upper horizontal map, not an independently chosen isomorphism.
+
+Since (20.6) holds for every \(\sigma\notin\Delta\), taking the generated spans proves
+\[
+T_n\bigl(\mathcal B^*(\pi\Sigma)|_{\pi\Delta}\bigr)
+=
+\mathcal B^*(n*\Sigma)|_{n*\Delta}
+\tag{20.7}
+\]
+for the partitioned star spaces on the absolute cone-I side. The statement concerns the span; it does not assert that the star summands form a direct sum.
+
+### 20.2. Socle quotient and scope
+
+The coordinate elimination is graded and preserves the irrelevant ideal. Its restriction to each star has the same property. It therefore preserves the socle and the degree truncation defining the interior-socle quotient on each of these absolute star algebras. Thus (20.6) descends to the corresponding absolute socle quotients.
+
+This proves the star-generator naturality for the **right vertical arrow** in Lemma 7.6, under the projected-coordinate setup used in the source. It does not prove the left relative restriction square: that square involves the cone-II map into \(A^*(\operatorname{susp}\Sigma,s*\Sigma)\), and its target restriction must be formed in the relative category. Nor does (20.7) by itself establish the trace scalar for the Weil/Poincaré pairing.
+
+**Status update:**
+- **PROVED (absolute star naturality):** the global cone-I coordinate map restricts to the cone-I map on every external star indexed by \(n*\sigma\), and the restriction square (20.6) commutes.
+- **PROVED (partitioned span, absolute side):** the right cone-I map carries the full partitioned star span to the corresponding partitioned star span, (20.7).
+- **OPEN:** the relative cone-II restriction square for the kernel modules \(\mathcal K^*\); its compatibility with the relative restriction target and interior-socle quotient.
+- **OPEN:** explicit trace normalization for the Weil pairing and the corresponding barred Hall–Laman statement.
+- **OPEN:** the radial railway injections (5′)–(6′) and the §8 induction needed for Theorem 9.2.
+
+**Source check:** Adiprasito v4, cone lemma I and star/link definitions in §3.6 (PDF lines 614–634); partitioned Weil-dual definition (PDF lines 1036–1064); Lemma 7.6 and its absolute right cone arrow (PDF lines 2112–2147). Equations (20.1)–(20.7) are the star-restricted coordinate calculation for that arrow.
+
+## 22. Repository PR audit and index reconciliation
+
+### 22.1. Existing PRs: authoritative dependency chain
+
+The following repository work already exists and should be reused rather than repeated.
+
+| PR | State | Existing result | How this reconstruction uses it |
+|---|---|---|---|
+| [#1803](https://github.com/fabianleonaressi95/theorem/pull/1803) | merged | Initial source-checked proof roadmap, theorem quantifiers, railway/métro distinctions, socle and cone setup | Baseline proof architecture |
+| [#1809](https://github.com/fabianleonaressi95/theorem/pull/1809) | merged | Identifies the right arrow of Lemma 7.5/7.6 as absolute cone I and checks coordinate elimination | Reuse the absolute cone-I map; do not redo it |
+| [#1814](https://github.com/fabianleonaressi95/theorem/pull/1814) | merged | Relative cone-II / north-star summand and compatibility with the ambient socle splitting | Reuse the quotient-level relative cone setup |
+| [#1817](https://github.com/fabianleonaressi95/theorem/pull/1817) | merged | Earlier face-generator calculation and trace obligation | Historical intermediate only; its naive monomial description is superseded |
+| [#1821](https://github.com/fabianleonaressi95/theorem/pull/1821) | merged | Corrects \(\mathcal K\) to the source's restriction kernel into stress spaces and restores the partitioned Weil-dual spaces; gives the source-indexed suspension table | **Controlling correction** for all subsequent module statements |
+| [#1828](https://github.com/fabianleonaressi95/theorem/pull/1828) | closed, superseded | Earlier branch containing the restriction-kernel criterion and absolute cone-I star calculation; it became conflicted after main advanced | Historical predecessor; do not merge |\n| [#1835](https://github.com/fabianleonaressi95/theorem/pull/1835) | open draft | Rebased proof audit with the source-derived ambient trace normalization in §25 | Current working branch; exact K-target naturality remains open |
+
+The older [#1819](https://github.com/fabianleonaressi95/theorem/pull/1819) is a closed, unmerged trace-normalization branch. Its one-suspension orientation calculation was subsequently carried into the later [#1822](https://github.com/fabianleonaressi95/theorem/pull/1822), but #1822 is also unmerged and is not the controlling branch for the corrected \(\mathcal K\)-module definitions.
+
+### 22.2. Superseded claim that must not return
+
+The assertion in the historical §15 / PR #1817 that \(\mathcal K^*(M,\Delta)\) is simply the monomial ideal generated by faces outside \(\Delta\), with a corresponding north-cone generator identity, was explicitly withdrawn in #1821.
+
+The controlling definition is
+\[
+\mathcal K^*(M,\Delta)
+=\ker\!\left[
+\mathcal B^*(M)\longrightarrow
+\mathcal B^*(\Delta\subset M)
+\right],
+\]
+where the target is the relevant stress/restriction module. Its Weil-dual partner is the span of the prescribed star subspaces. A face-index calculation can identify the indexing set, but it does not identify the stress subspaces or prove the restriction square. Any use of the old monomial formula as a proof of module transport is invalid.
+
+The corrected combinatorial fact in the current §20 is that for
+\[
+X=n*\Sigma\cup s*\Sigma,\qquad
+Y=(n*\Delta)\cup(s*\Sigma),
+\]
+the external faces are exactly
+\[
+X\setminus Y=\{n*\sigma:\sigma\in\Sigma\setminus\Delta\}.
+\]
+There is one north-cone layer. Section 20 proves the corresponding star-by-star naturality for the **absolute cone-I arrow only**.
+
+### 22.3. Index reconciliation: do not import the unverified rebasing formula
+
+The source statement of Lemma 9.3 uses the original base parameter and the range
+\[
+k+i\le d/2.
+\]
+PR #1821 records the corresponding source-indexed degree/exponent table. PR #1822 proposes a different calculation: repeatedly rebase the one-step lemma on each preceding suspension, replacing the dimension parameter by the current suspended dimension and changing the local degree at each step.
+
+That rebasing may be usable only after the projected pair, nested subcomplex, restriction target, and \(\mathcal K\)-module at stage \(r\) have been proved to be exactly the input required at stage \(r-1\). This is not a formal consequence of the dimension shift. The source's \(\Delta_i\) and projection data must be tracked, not replaced by a guessed recursive pair.
+
+Accordingly:
+- **SOURCE-VERIFIED:** the direct Lemma-9.3 range \(k+i\le d/2\) and the degree shifts recorded in #1821.
+- **CONDITIONAL / NOT YET ADMITTED:** the rebased recurrence and terminal count proposed in #1822.
+- **OPEN:** prove the stage-to-stage identification of the projected pairs and restriction-kernel modules before promoting that recurrence to a theorem.
+
+This prevents two different suspension conventions from being silently combined.
+
+### 22.4. Current non-duplicative work plan
+
+The next step is not to repeat the raw Cone-II polynomial calculation. It is to construct the exact source-defined restriction targets and prove their naturality.
+
+1. Write \(\mathcal B^*(\Delta\subset M)\) explicitly for each of the two distinct pairs in Lemma 7.5, including the \(\ker^\circ\) quotient.
+2. Use the partition-complex / vertex-star restriction diagrams to construct the maps on these quotient targets.
+3. Prove that the target maps commute with Cone I and Cone II, respectively, and that their kernels are exactly the source-defined \(\mathcal K\)-modules.
+4. Identify the corresponding partitioned star subspaces as the actual Weil-dual partners under the same restriction maps.
+5. Apply the trace normalization of §25 to these identified subspaces, then return to the iterated \(\Delta_i\), radial railway injections and §8 induction.
+
+**Status:** the absolute cone-I star naturality is established in §21. The raw relative Cone-II commutation is recorded in §23, with its limits stated in §24. The exact quotient-target and \(\mathcal K\)-kernel naturality remains OPEN. Theorem 9.2 is not claimed independently proved.
+## 23. Relative Cone-II restriction square: one-step naturality
+
+This section proves the local restriction square for the relative north-cone map, in the compatible projected-coordinate model of Lemma 7.6. It is the relative counterpart of the absolute cone-I square in §21. The proof uses the relative-pair restriction map and the stress-space interpretation of Cone lemma II; it does not identify \(\mathcal K\) with a naive monomial ideal.
+
+### 22.1. The relative pairs and the restriction maps
+
+Let
+\[
+X=\operatorname{susp}\Sigma=n*\Sigma\cup s*\Sigma,
+\qquad A=s*\Sigma,
+\qquad Y=n*\Delta\cup s*\Sigma,
+\]
+where \(\Delta\subseteq\Sigma\). Thus \(A\subseteq Y\subseteq X\), and the relative north-cone pair is \((X,A)\), while its restriction to \(Y\) is \((Y,A)\). The latter is precisely the relative cone pair \((n*\Delta,\Delta)\) after removing the common south-cone part.
+
+Write \(R[X,A]\) for the relative face module, realized as
+\[
+R[X,A]=\ker\bigl(R[X]\longrightarrow R[A]\bigr),
+\]
+and similarly for \(R[Y,A]\). The inclusion \(Y\subseteq X\), identity on \(A\), induces the natural relative restriction
+\[
+q_{X,Y}:R[X,A]\longrightarrow R[Y,A].
+\]
+On the base, write \(q_{\Sigma,\Delta}:R[\Sigma]\to R[\Delta]\) for the ordinary face-ring restriction. These maps are compatible with the same projected coordinate system: the north variable \(x_n\) is retained, and every parameter on \(\Delta\) is the restriction of the corresponding parameter on \(\Sigma\). Hence they descend to the indicated Artinian/stress reductions wherever those reductions are defined.
+
+The ring-side relative cone map is multiplication by the north class:
+\[
+m_n:R^k[\Sigma]\longrightarrow R^{k+1}[X,A],
+\qquad a\longmapsto x_n a.
+\]
+The two routes agree on every representative:
+\[
+q_{X,Y}(x_n a)=x_n q_{\Sigma,\Delta}(a).
+\tag{23.1}
+\]
+Therefore the relative face-module square commutes:
+\[
+\begin{array}{ccc}
+R^k[\Sigma]&\xrightarrow{\ m_n\ }&R^{k+1}[X,A]\\
+\downarrow q_{\Sigma,\Delta}&&\downarrow q_{X,Y}\\
+R^k[\Delta]&\xrightarrow{\ m_n\ }&R^{k+1}[Y,A].
+\end{array}
+\tag{23.2}
+\]
+This is an equality of maps, not a dimension comparison.
+
+### 22.2. The same square in the stress convention
+
+Adiprasito's Cone lemma II identifies the relative north-star stress space with the absolute north-star stress space by the partial derivative
+\[
+\partial_n=\frac{\partial}{\partial x_n}:
+\mathcal A_{k+1}(\operatorname{st}^{\circ}_nX)
+\xrightarrow{\sim}
+\mathcal A_k(\operatorname{st}_nX).
+\tag{23.3}
+\]
+The relative restriction of \((X,A)\) to \((Y,A)\) preserves the north coordinate and is induced by the same quotient/restriction of face variables. On polynomial representatives its compatibility with the Cone-II operator is the identity
+\[
+q_{X,Y}(\partial_n p)
+=
+\partial_n(q_{X,Y}p).
+\tag{23.4}
+\]
+Indeed, restriction changes only the coefficients/variables belonging to faces removed by \(Y\subseteq X\), while \(\partial_n\) differentiates only in the retained variable \(x_n\). Equivalently, (22.4) is the dual stress-space form of the ring identity (22.1). Thus the stress square commutes:
+\[
+\begin{array}{ccc}
+\mathcal A_{k+1}(\operatorname{st}^{\circ}_nX)
+&\xrightarrow{\ \partial_n\ }&
+\mathcal A_k(\operatorname{st}_nX)\\
+\downarrow r^{\mathrm{rel}}_{X,Y}
+&&\downarrow r^{\mathrm{abs}}_{X,Y}\\
+\mathcal A_{k+1}(\operatorname{st}^{\circ}_nY)
+&\xrightarrow{\ \partial_n\ }&
+\mathcal A_k(\operatorname{st}_nY).
+\end{array}
+\tag{23.5}
+\]
+Here \(\operatorname{st}^{\circ}_nY\) is interpreted as the relative star pair \((\operatorname{st}_nY,\operatorname{st}_nY-n)\); because \(Y=n*\Delta\cup A\), its north-relative part is exactly the cone pair over \(\Delta\). The horizontal arrows are the Cone-II isomorphisms of Lemma 3.3, on the source and restricted pair respectively.
+
+The same calculation applies star by star. For every \(\sigma\in\Sigma\setminus\Delta\), the external face is \(n*\sigma\), and
+\[
+\operatorname{st}_{n*\sigma}X=n*(\operatorname{st}_\sigma\Sigma).
+\]
+Restricting (22.5) to this star gives the local pair
+\[
+\bigl(n*\operatorname{st}_\sigma\Sigma,
+      \operatorname{st}_\sigma\Sigma\bigr)
+\]
+and the same partial derivative \(\partial_n\). Hence the local restriction square commutes for every generator of the partitioned star space. Taking spans gives the corresponding star-space transport; no direct-sum assertion is needed.
+
+### 22.3. Limit of the calculation
+
+The commutative squares above are calculations on raw relative face-module/polynomial representatives. They do not yet identify their vertical maps with the source-defined restrictions
+\[
+\mathcal B^*(M)\longrightarrow\mathcal B^*(\Delta\subset M),
+\]
+and therefore do not imply an equality of the source-defined \(\mathcal K\)-kernels. In particular, no barred/partitioned Weil-dual transport follows until the exact quotient target and its star restrictions have been constructed.
+
+**Status:** raw polynomial commutation — PROVED under the stated coordinate restrictions; source-defined \(\mathcal K\)-module transport — OPEN; barred/Weil-dual transport — OPEN; trace normalization — OPEN.
+
+## 24. Audit correction: §23 does not yet prove the source's K-module naturality
+
+A source-level comparison exposes a substantive mismatch in the previous §23. Its polynomial calculation (22.1) is valid for the **raw relative face modules** \(R[X,A]\to R[Y,A]\), when the same north variable is retained. The commutation of restriction with \(\partial_n\) is likewise valid at that raw polynomial level. But this is not yet the restriction diagram defining Adiprasito's \(\mathcal K\)-modules.
+
+The source definition in §4.7 is
+\[
+\mathcal K^*(M,\Delta)
+=\ker\!\left[\mathcal B^*(M)\to
+\mathcal B^*(\Delta\subset M)\right],
+\qquad
+\mathcal B^*(\Delta\subset M)
+=
+\mathcal A^*(\Delta)\Big/
+\ker^\circ\!\left[
+\mathcal A^*(M)\to
+\bigoplus_{v\in M^{(0)}}\mathcal A^*(\operatorname{st}_vM)
+\right].
+\]
+Thus the target is a quotient of the Artinian reduction on \(\Delta\) by the specified interior-socle kernel. It is not simply \(\mathcal A^*(\Delta)\), and a raw relative face-module restriction does not identify it without a separate comparison theorem. The same issue occurs for the barred/Weil-dual spaces: their definition uses the source's partitioned star subspaces, not an arbitrary direct sum of polynomial restrictions.
+
+There is also an indexing error in the earlier §23 setup. Lemma 7.6 states two distinct pairs on the suspension:
+\[
+(\operatorname{susp}\Sigma,\,
+  \operatorname{susp}\Delta\cup s*\Sigma)
+\quad\text{and}\quad
+(\operatorname{susp}\Sigma,\,n*\Delta),
+\]
+respectively. The auxiliary pair \(Y=n*\Delta\cup s*\Sigma\) introduced in §23 is not either of these two pairs. Its external-face decomposition cannot be substituted for the source's two module indices.
+
+Consequently, equations (23.1)–(23.5) establish only a **raw relative polynomial/stress commutation calculation under the stated coordinate restrictions**. They do not establish (22.6)–(22.7) for the source-defined \(\mathcal K\)-modules, nor the barred kernel transport. The stronger module-level conclusion previously attached to this raw calculation is withdrawn.
+
+### Correct status after the audit
+
+- **PROVED (raw algebra):** multiplication by the retained variable \(x_n\) commutes with the quotient of polynomial face variables in the raw relative face-module square.
+- **PROVED (raw differential identity):** on polynomial representatives for which the restriction map is defined and retains \(x_n\), restriction commutes with \(\partial_n\).
+- **SOURCE-VERIFIED:** the actual \(\mathcal K\)-target is the quotient \(\mathcal B^*(\Delta\subset M)\) above; Lemma 7.6 uses the two distinct pairs displayed here.
+- **OPEN:** construct the actual source-defined restriction maps for both Lemma-7.6 pairs and the projected base pair, including the \(\ker^\circ\) quotient; prove their compatibility with Cone-II.
+- **OPEN:** identify the induced kernels with the exact \(\mathcal K\)-modules in Lemma 7.6; then prove the corresponding barred/partitioned Weil-dual transport.
+- **OPEN:** compute the trace normalization and prove the orthogonal-complement identification only after the correct module maps are established.
+- **OPEN:** iterate the corrected one-step construction through Lemma 9.3, then discharge the radial railway injections and §8 induction.
+
+This correction supersedes the earlier module-level PROVED labels attached to the raw polynomial calculation. No part of the source-defined \(\mathcal K\)-module transport or Theorem 9.2 is claimed proved by §23.
+
+**Source check:** Adiprasito v4, §3.2 (relative face modules and relative stress spaces), §§3.6–3.7 (cone maps and partition of unity), §4.7 (the exact \(\mathcal B^*(\Delta\subset M)\) quotient and \(\mathcal K\)-kernel), and Lemma 7.6 (the two distinct suspension pairs).
+
+## 25. Trace normalization from the relative face-ring/stress duality
+
+This section replaces the unsupported orientation-only argument in the historical PR #1819 trace note. The relevant pairing is not an arbitrary product pairing on two copies of the Artinian reduction. It is the canonical perfect pairing between the absolute and relative reductions of the north cone, as in Proposition 3.12, induced by the face-module/stress-space duality of §3.2.
+
+### 25.1. The actual Poincaré pair
+
+Put
+\[
+M=n*\Sigma,\qquad \partial M=\Sigma,\qquad
+M^\circ=(M,\Sigma).
+\]
+Here \(\dim M=d\) and the realization is in \(\mathbb R^{d+1}\). Proposition 3.12, with its dimension parameter shifted from \(d\) to \(d+1\), gives the perfect pairing
+\[
+\mathcal B^q(M)\times
+\mathcal B^{d+1-q}(M^\circ)
+\longrightarrow
+\mathcal B^{d+1}(M^\circ)\cong\mathbb R.
+\tag{25.1}
+\]
+For the degrees in Lemma 7.5, this is the pairing
+\[
+\mathcal B^{d-k}(M)\times
+\mathcal B^{k+1}(M^\circ)
+\longrightarrow\mathbb R.
+\tag{25.2}
+\]
+Thus the lower-right absolute cone term and lower-left relative cone term in the source diagram are precisely the two sides of the manifold-with-boundary Poincaré pairing. They are not two copies of one absolute Poincaré algebra.
+
+### 25.2. Exact adjointness of multiplication and the Cone-II differential
+
+The relative face module and relative stress module are paired by the differential action. In the notation of §3.2, this pairing is perfect after Artinian reduction. The Cone-II map on face classes is
+\[
+m_n:A^k(M)\longrightarrow A^{k+1}(M^\circ),
+\qquad f\longmapsto x_n f,
+\]
+and the dual Cone-II map on stresses is
+\[
+\partial_n:A_{k+1}(M^\circ)\longrightarrow A_k(M),
+\qquad \tau\longmapsto\frac{\partial\tau}{\partial x_n}.
+\]
+By the defining multiplication/differential action, these maps are adjoint:
+\[
+\boxed{
+\langle x_n f,\tau\rangle_{M^\circ}
+=
+\langle f,\partial_n\tau\rangle_M.
+}
+\tag{25.3}
+\]
+Here \(f\) is an absolute face class and \(\tau\) a relative stress. This is an exact identity, with scalar \(+1\): it is the defining adjointness of multiplication and the dual differential action, not an orientation guess. It is the pairing-level content of Cone lemma II.
+
+Let
+\[
+C:A^*(\pi\Sigma)\xrightarrow{\sim}A^*(M)
+\]
+be the absolute Cone-I coordinate isomorphism in Lemma 7.5, and let \(C^\vee\) be its induced dual map on stress spaces. Since \(C\) is induced by the same projected coordinate system, the dual map is its transpose under the canonical face-ring/stress pairing. Therefore
+\[
+\langle C(b),\eta\rangle_M
+=
+\langle b,C^\vee(\eta)\rangle_{\pi\Sigma}.
+\tag{25.4}
+\]
+The left vertical map of Lemma 7.5 is
+\[
+F=x_n\circ C:
+A^k(\pi\Sigma)\longrightarrow A^{k+1}(M^\circ),
+\]
+and the right vertical map is the multiplicative Cone-I isomorphism
+\[
+G=C:A^{d-k}(\pi\Sigma)\longrightarrow A^{d-k}(M).
+\]
+For \(a\in A^k(\pi\Sigma)\) and \(b\in A^{d-k}(\pi\Sigma)\), multiplicativity of \(C\) gives
+\[
+F(a)G(b)=x_n C(a)C(b)=x_n C(ab).
+\]
+The product \(ab\) is in the top degree \(d\) of the projected sphere algebra. It is enough to compare the two trace functionals on its facet-monomial generators. For each facet \(\sigma\) of \(\Sigma\), the corresponding relative top generator is \(x_nx_\sigma\), supported on the north-cone facet \(n*\sigma\). With the cone orientation \(\partial[n*\Sigma]=[\Sigma]\), its oriented coefficient agrees with that of \(x_\sigma\) on the base. The coordinate determinant identity (25.7) shows that the geometric normalization contributes no additional factor. By linearity,
+\[
+\boxed{
+\deg_{M^\circ}\!\big(F(a)G(b)\big)
+=
+\deg_{\pi\Sigma}(ab).
+}
+\tag{25.5}
+\]
+Thus the trace scalar is exactly \(+1\) for coherent orientations. Reversing the relative fundamental class changes it to \(-1\), still a nonzero scalar. The factor is independent of \(a\), \(b\), and the degree.
+
+
+### 25.3. Independent top-dimensional orientation check
+
+The same normalization can be checked on the top-dimensional generators. Choose the ambient orientation using the ordered basis \((n,e_1,\ldots,e_d)\), where \(e_1,\ldots,e_d\) gives the projected-base orientation, and write each base vertex as
+\[
+w_j=(a_j,\bar w_j)
+\]
+in this ordered basis. For every facet \(\sigma=[w_1,\ldots,w_d]\) of \(\Sigma\),
+\[
+\det_{(n,e_1,\ldots,e_d)}(n,w_1,\ldots,w_d)
+=
+\det_{(e_1,\ldots,e_d)}(\bar w_1,\ldots,\bar w_d),
+\tag{25.7}
+\]
+where the right-hand determinant is the projected coordinate determinant. Equivalently, if one insists on the standard ambient order \((e_1,\ldots,e_d,n)\), a fixed factor \((-1)^d\) appears; it is absorbed by the same global orientation convention, not by a face-dependent Jacobian.
+
+The cone orientation is chosen so that
+\[
+\partial[n*\Sigma]=[\Sigma].
+\]
+Thus the oriented top-face coefficient in the relative north cone is the same as the corresponding coefficient in the projected base. Equation (25.7) confirms that the coordinate realization introduces no additional Jacobian factor. This is consistent with the canonical adjointness calculation (25.3), which is the primary proof of the trace scalar.
+
+### 25.4. What this proves for Hall–Laman, and what it does not
+
+- **PROVED (ambient pairing normalization):** the relative Cone-II map and the dual absolute Cone-I map are compatible with the canonical relative/absolute Poincaré pairing; the scalar is \(+1\) for coherent orientations, and in any orientation convention it is nonzero.
+- **PROVED (formal orthogonal transport):** once a subspace \(I\) is actually carried to the designated target subspace by the source-defined module maps, (25.3) implies that its orthogonal complement is carried to the corresponding orthogonal complement. This follows from the transported-pairing identity (25.5) and perfectness of (25.1), not from a dimension count.
+- **OPEN (restriction targets):** identify the vertical maps on the exact source-defined targets \(\mathcal B^*(\Delta\subset M)\) for both distinct pairs in Lemma 7.5, including the \(\ker^\circ\) quotient, as required by §24.
+- **OPEN (the \(\mathcal K\)-subspaces):** prove that those target maps carry the exact restriction kernels to the corresponding \(\mathcal K\)-modules. The trace identity does not supply this missing module naturality.
+- **OPEN (barred spaces):** identify the partitioned star subspaces as the actual Weil-dual/orthogonal partners under the same restriction maps. The face-index bijection in §20 and the absolute star calculation in §21 do not alone prove this.
+- **OPEN:** iterate these identifications through the actual \(\Delta_i\) of Lemma 9.3, then prove the radial railway injections and §8 induction.
+
+**Correction to historical work:** the trace assertion in PR #1819, which inferred the scalar solely from an oriented north-cone fundamental class and a guessed product representative, is not used as a proof. Equations (25.1)–(25.5) give the correct source-based normalization through the relative face-ring/stress duality. This closes the ambient pairing normalization only; it does not retroactively close the source-defined \(\mathcal K\)-restriction squares.
+
+**Source locations:** Adiprasito v4, §3.2, relative face-module/stress pairing, PDF lines 516–540; Cone lemmas I–II, lines 614–634; Proposition 3.12, lines 986–1017; Lemma 7.5, lines 2537–2571.
+
+
+
+## 26. Exact restriction quotient and the two sides of Lemma 7.6
+
+This section makes the quotient in §4.7 explicit and separates the ordinary restriction-kernel module from its Weil-dual/annihilator partner. It is a source-definition and linear-algebra step; it does **not** claim that the cone maps have already been shown to preserve these quotients.
+
+### 26.1. The \(\ker^\circ\) term is a specific interior-socle subspace
+
+For a rational manifold \(M\), write
+\[
+K_M^\circ:=
+\ker^\circ\!\left[
+\mathcal A^*(M)\longrightarrow
+\bigoplus_{v\in M^{(0)}}\mathcal A^*(\operatorname{st}_vM)
+\right].
+\tag{26.1}
+\]
+In §3, the source identifies this subspace with
+\[
+K_M^\circ=(H_d)^\circ(P_\bullet(M)),
+\tag{26.2}
+\]
+namely the degree-at-most-\(\dim M\) part of the top homology of the partition complex. Thus \(K_M^\circ\) is not an arbitrary kernel chosen to make a restriction diagram commute. It is the source's canonical interior-socle subspace. The absolute quotient is
+\[
+\mathcal B^*(M)=\mathcal A^*(M)/K_M^\circ.
+\tag{26.3}
+\]
+
+For an inclusion \(j:E\hookrightarrow M\), let
+\[
+\rho_{M,E}:\mathcal A^*(M)\longrightarrow\mathcal A^*(E)
+\]
+be the face-ring/stress restriction. Spelling out the restriction implicit in the quotient notation of §4.7, put
+\[
+J_{M,E}:=\rho_{M,E}(K_M^\circ)\subseteq\mathcal A^*(E),
+\qquad
+\mathcal B^*(E\subset M):=
+\mathcal A^*(E)/J_{M,E}.
+\tag{26.4}
+\]
+The induced map is
+\[
+r_{M,E}:\mathcal B^*(M)\longrightarrow
+\mathcal B^*(E\subset M),\qquad
+[a]\longmapsto[\rho_{M,E}(a)].
+\tag{26.5}
+\]
+It is well-defined: if \(a-a'\in K_M^\circ\), then
+\(\rho_{M,E}(a-a')\in J_{M,E}\). Its kernel is, by the source definition,
+\[
+\mathcal K^*(M,E)=\ker r_{M,E}.
+\tag{26.6}
+\]
+This is the exact quotient-level statement; it does not identify \(\mathcal K\) with a face-monomial ideal.
+
+### 26.2. The actual indices in the suspension comparison
+
+For \(X=\operatorname{susp}\Sigma=n*\Sigma\cup s*\Sigma\), the v4 Lemma 7.6 compares the following two *different sides*:
+\[
+E_+:=\operatorname{susp}(\Delta)\cup s*\Sigma,
+\qquad
+E_-:=n*\Delta.
+\tag{26.7}
+\]
+The first is the ordinary restriction-kernel side:
+\[
+\mathcal K^{k+1}(X,E_+)=\ker r_{X,E_+}.
+\tag{26.8}
+\]
+The second is the source's Weil-dual/annihilator side, denoted by the barred \(\mathcal K\)-notation in Lemma 7.6. It must be read through the partitioned star construction of §4.7, not silently replaced by the ordinary kernel \(\ker r_{X,E_-}\). On the projected base, the corresponding pair is \((\pi\Sigma,\pi\Delta)\). Thus the lemma's “respectively” matches the ordinary \(\mathcal K\)-side with its Weil-dual partner on both the suspended and projected objects.
+
+In particular, the auxiliary pair
+\[
+Y=n*\Delta\cup s*\Sigma
+\]
+used in the raw polynomial calculation of §23 is neither \(E_+\) nor \(E_-\). The calculation in §23 remains a raw relative polynomial identity only; it is not the restriction diagram in Lemma 7.6.
+
+### 26.3. What now follows formally, and the exact cone tests still needed
+
+For the ordinary side, the restriction target and kernel are now explicit. If \(F\) denotes the left cone composite
+\[
+F:\mathcal A^k(\pi\Sigma)\longrightarrow
+\mathcal A^{k+1}(X,s*\Sigma),
+\]
+the missing source-level step is to construct its relative restriction target over \(E_+\) and prove a commutative square whose vertical maps are the actual quotient maps induced by (26.5). In particular, one must verify both:
+\[
+\rho_{X,E_+}^{\rm rel}\circ F
+=F_{E_+}\circ\rho_{\pi\Sigma,\pi\Delta},
+\tag{26.9}
+\]
+and preservation of the corresponding interior-socle subspaces, so that \(F\) descends to the quotient. A polynomial identity involving only the retained variable \(x_n\) does not establish (26.9) on the partition-complex quotient.
+
+For the right cone-I map \(C\), the corresponding test is the absolute restriction square for \(E_+\), together with preservation of \(K^\circ\). For the barred side, the test is instead equality of the images of the source-defined partitioned star maps:
+\[
+C\bigl(\operatorname{im}\,\mathrm{part}_{\pi\Sigma,\pi\Delta}\bigr)
+=
+\operatorname{im}\,\mathrm{part}_{X,E_-},
+\tag{26.10}
+\]
+with the maps and star indices taken exactly as in §4.7. The absolute star calculation in §21 verifies only the cone-I star correspondence for its stated external-face indexing; it does not yet prove the full equality (26.10) for the barred module in Lemma 7.6.
+
+**Status after §26**
+- **SOURCE-VERIFIED:** the precise meaning of \(K_M^\circ\), its partition-complex interpretation, the quotient \(\mathcal B^*(E\subset M)\), and the definition of \(\mathcal K^*(M,E)\).
+- **PROVED FORMALLY:** (26.5) is well-defined and has kernel (26.6), once the restriction \(\rho_{M,E}\) is fixed.
+- **OPEN:** the relative restriction map and socle-preservation identity (26.9) for the left Cone-II composite.
+- **OPEN:** the full absolute restriction square for the right Cone-I map on the exact \(E_+\) target.
+- **OPEN:** the partitioned-star image equality (26.10) for the barred/Weil-dual side indexed by \(E_-\).
+- **OPEN:** iteration through the actual \(\Delta_i\), radial railway injections, and the §8 induction. Theorem 9.2 is still not claimed independently proved.
+
+**Source locations (arXiv v4, 2 July 2019):** §3 definition of \(\mathcal B^*(M)\) and the partition-complex description of \(K_M^\circ\), PDF lines 748–774; §4.7 restriction quotient and partitioned subspaces, lines 1036–1064; Lemma 7.6, lines 2112–2147; Lemma 9.3, lines 3140–3169.
