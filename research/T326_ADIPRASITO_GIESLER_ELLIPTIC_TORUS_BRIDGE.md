@@ -31,7 +31,7 @@ The existing exact rational audits establish the following data for the specifie
 - the perfect multiplication pairing identifies B² with (A¹)*;
 - an explicitly searched rational ℓ gives a symmetric 9×9 matrix Qℓ=(deg(xᵢxⱼℓ)) of nonzero determinant.
 
-That one exact nonzero determinant proves that the determinant polynomial is not identically zero. Consequently the Lefschetz elements contain a Zariski-open dense subset of the admissible degree-one parameter space for this fixed reduction. The new workflow reruns the source audits rather than treating a copied dimension table as fresh evidence.
+That one exact nonzero determinant proves that the determinant polynomial is not identically zero. Consequently the Lefschetz elements contain a Zariski-open dense subset of the admissible degree-one parameter space for this fixed reduction. The new workflow reruns the source audits rather than treating a copied dimension table as fresh evidence. This certifies the generic Lefschetz clause for the specified reduction; it does **not** by itself verify the separate biased Poincaré non-degeneracy clause for every squarefree monomial ideal in Theorem 9.2. T326 is therefore a partial, explicit Theorem 9.2 application, not a claim that the full theorem package has been discharged.
 
 ## 3. Giesler side: an explicit elliptic curve in the algebraic torus
 
