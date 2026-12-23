@@ -1,6 +1,6 @@
 # T335 — Exact fourth-order endpoint compatibility
 
-**Epistemic status: EXACT_FOURTH_ORDER_COMPATIBILITY_IDEAL**, conditional on the ideal endpoint hinge model used in T329–T334.
+**Epistemic status: PENDING_CI**, conditional on the ideal endpoint hinge model used in T329–T334. The fourth-order ideal has not yet been computed.
 
 ## Question
 
