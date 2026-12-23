@@ -1,0 +1,141 @@
+{
+  "A_minkowski_vesica": {
+    "checks": {
+      "channel_distances": true,
+      "common_midpoint_vesica_center": true,
+      "eta_is_spacetime_metric_not_channel_parity": true,
+      "null_cone_A": true,
+      "null_cone_B": true,
+      "reflection_conjugates_to_D": true
+    },
+    "compression": {
+      "C_shape": [
+        3,
+        8
+      ],
+      "K_shape": [
+        9,
+        64
+      ],
+      "checks": {
+        "C_Ct_equals_I3": true,
+        "C_P8_equals_D_C": true,
+        "K_orthonormal_rows": true,
+        "K_rank_9_kernel_55": true,
+        "distinct_64_feature_vectors": true,
+        "lower_equivariance": true,
+        "parity_D_is_channel_reflection_not_metric_eta": true,
+        "upper_equivariance": true
+      },
+      "distinct_feature_vectors": 64,
+      "identities": [
+        "CC^T=I3",
+        "C P8 = D C",
+        "D=diag(1,1,-1) channel parity"
+      ],
+      "kernel_dimension": 55,
+      "paired_map": "K=C tensor C : R^64 -> R^9",
+      "rank_C": 3,
+      "rank_K": 9
+    },
+    "geometry": "Minkowski R^{2,1}, ds^2=-dt^2+dx^2+dy^2, two future null cones with vertices (0,0,0) and (0,1,0), t=1 sections",
+    "parity_vs_metric": {
+      "D": "diag(1,1,-1) on three-channel reflection-adapted basis",
+      "eta": "diag(-1,1,1) on (t,x,y)",
+      "separation": "D is a channel-parity involution, not the spacetime metric eta; no identification is made"
+    },
+    "status": "EXACT_CERTIFICATE"
+  },
+  "B_tetrad_bridge": {
+    "connection_curvature_conditions": [
+      "coframe e^a_mu and spin connection omega^a_{b mu} must be specified before curvature F=d omega + omega wedge omega",
+      "discrete analogue must reduce to #1591 cocycle only under an explicit gauge-fixed chain map",
+      "2+1 -> 3+1 lift requires a declared additional spatial direction and signature convention"
+    ],
+    "dimension_distinction": "2+1 Minkowski cone model is not 3+1 Lorentzian tetrad geometry",
+    "local_frames": "Vesica C6/T160 frame and #1592 eight-panel frames are inputs, not re-derived here",
+    "status": "CONDITIONAL"
+  },
+  "C_quaternionic_bridge": {
+    "gauge_conditions": "SU(2) lift, frame orientation and cocycle gauge must be fixed before comparing central signs",
+    "inputs": [
+      "audits/audit_vesica_minkowski_D_reflection.py",
+      "results/json/vesica_minkowski_D_reflection_audit_2026-11-24.json",
+      "research/VESICA_MINKOWSKI_RGS_D_REFLECTION_CHANNEL_REPRESENTATION_2026-11-24.md",
+      "audits/audit_vesica_hexagram_moment_compression.py",
+      "results/json/vesica_hexagram_moment_compression_2026-11-24.json",
+      "research/VESICA_HEXAGRAM_REFLECTION_EQUIVARIANT_MOMENT_COMPRESSION_2026-11-24.md",
+      "theorems/T160-standard-snub-cube-twist-angle.md",
+      "scripts/audit_t257_coframe_su2_sigma.py",
+      "theorems/T165-biquaternionic-lorentzian-spin-lift.md",
+      "audits/t035_exact_binary_icosahedral_model.py",
+      "src/t036_2i_irreducible_models.py"
+    ],
+    "status": "CONDITIONAL",
+    "su2_vs_z2": "#1591 Hol(meridian)=-1 is an exact cocycle certificate; #1593 SU(2) center comparison is NUMERIC/CONDITIONAL and not promoted"
+  },
+  "D_geo_open_reopening": {
+    "600_cell_compatibility": "OPEN: consume #1552/T189/Q6 chain assets; no global equivariance claimed",
+    "antipodal_vesica_gray_jitterbug": "OPEN: K has rank 9/kernel 55, so arbitrary 64-state fields are not reconstructible from nine moments",
+    "continuous_extended_jitterbug": "CONDITIONAL: needs a parameterised path whose endpoint projections match T154 solids",
+    "rotation_axes_panels": "CONDITIONAL: needs tetrad/coframe from B plus #1592 panel data"
+  },
+  "certificate": "t257_vm_foundation",
+  "checks": {
+    "C_Ct_equals_I3": true,
+    "C_P8_equals_D_C": true,
+    "K_orthonormal_rows": true,
+    "K_rank_9_kernel_55": true,
+    "channel_distances": true,
+    "common_midpoint_vesica_center": true,
+    "distinct_64_feature_vectors": true,
+    "eta_is_spacetime_metric_not_channel_parity": true,
+    "lower_equivariance": true,
+    "null_cone_A": true,
+    "null_cone_B": true,
+    "parity_D_is_channel_reflection_not_metric_eta": true,
+    "reflection_conjugates_to_D": true,
+    "registered_inputs_present": true,
+    "upper_equivariance": true
+  },
+  "epistemic_labels": {
+    "CONDITIONAL": [
+      "B_tetrad_bridge",
+      "C_quaternionic_bridge",
+      "D_geo_open_reopening.partial"
+    ],
+    "EXACT_CERTIFICATE": [
+      "minkowski_vesica_checks",
+      "compression_checks"
+    ],
+    "NUMERIC": [
+      "floating_point_residuals_below_1e-12"
+    ],
+    "OPEN": [
+      "global_tetrad_connection_curvature",
+      "SU2_vs_Z2_identification",
+      "continuous_jitterbug_path",
+      "antipodal_pair_criterion",
+      "600_cell_equivariance"
+    ],
+    "PROVED": []
+  },
+  "missing_inputs": [],
+  "registered_inputs": [
+    "audits/audit_vesica_minkowski_D_reflection.py",
+    "results/json/vesica_minkowski_D_reflection_audit_2026-11-24.json",
+    "research/VESICA_MINKOWSKI_RGS_D_REFLECTION_CHANNEL_REPRESENTATION_2026-11-24.md",
+    "audits/audit_vesica_hexagram_moment_compression.py",
+    "results/json/vesica_hexagram_moment_compression_2026-11-24.json",
+    "research/VESICA_HEXAGRAM_REFLECTION_EQUIVARIANT_MOMENT_COMPRESSION_2026-11-24.md",
+    "theorems/T160-standard-snub-cube-twist-angle.md",
+    "scripts/audit_t257_coframe_su2_sigma.py",
+    "theorems/T165-biquaternionic-lorentzian-spin-lift.md",
+    "audits/t035_exact_binary_icosahedral_model.py",
+    "src/t036_2i_irreducible_models.py"
+  ],
+  "scope": "Vesica-Minkowski 2+1 foundation plus registered tetrad/quaternionic bridge conditions; no physical or global 600-cell claim",
+  "verification": {
+    "result": "PASS"
+  }
+}

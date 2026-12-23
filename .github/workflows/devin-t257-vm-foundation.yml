@@ -1,0 +1,33 @@
+name: Devin T257 VM foundation audit
+
+on:
+  push:
+    paths:
+      - 'scripts/audit_t257_vm_foundation.py'
+      - 'tests/test_t257_vm_foundation.py'
+      - 'research/T257_VM_FOUNDATION.json'
+      - 'research/T257_VM_FOUNDATION.md'
+      - '.github/workflows/devin-t257-vm-foundation.yml'
+  pull_request:
+    paths:
+      - 'scripts/audit_t257_vm_foundation.py'
+      - 'tests/test_t257_vm_foundation.py'
+      - 'research/T257_VM_FOUNDATION.json'
+      - 'research/T257_VM_FOUNDATION.md'
+      - '.github/workflows/devin-t257-vm-foundation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  t257-vm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy pytest
+      - run: python -m unittest tests.test_t257_vm_foundation -v

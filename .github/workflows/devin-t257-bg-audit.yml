@@ -1,0 +1,40 @@
+name: Devin T257 BG gradient-barycentre audit
+
+on:
+  push:
+    paths:
+      - 'scripts/audit_t257_bg_gradient_barycentre.py'
+      - 'tests/test_t257_bg_gradient_barycentre.py'
+      - 'audits/T257_BG_GRADIENT_BARYCENTRE.json'
+      - 'audits/T257_BG_P1_PROJECTION_MATRIX.npy'
+      - '.github/workflows/devin-t257-bg-audit.yml'
+  pull_request:
+    paths:
+      - 'scripts/audit_t257_bg_gradient_barycentre.py'
+      - 'tests/test_t257_bg_gradient_barycentre.py'
+      - 'audits/T257_BG_GRADIENT_BARYCENTRE.json'
+      - 'audits/T257_BG_P1_PROJECTION_MATRIX.npy'
+      - '.github/workflows/devin-t257-bg-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  t257-bg:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install test dependencies
+        run: python -m pip install numpy scipy pytest
+
+      - name: Run BG audit and regression tests
+        run: python -m unittest tests.test_t257_bg_gradient_barycentre -v

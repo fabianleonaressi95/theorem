@@ -1,0 +1,31 @@
+name: Devin T257 GEO extended jitterbug audit
+
+on:
+  push:
+    paths:
+      - 'scripts/audit_t257_geo_extended_jitterbug.py'
+      - 'tests/test_t257_geo_extended_jitterbug.py'
+      - 'audits/T257_GEO_EXTENDED_JITTERBUG.json'
+      - '.github/workflows/devin-t257-geo-jitterbug.yml'
+  pull_request:
+    paths:
+      - 'scripts/audit_t257_geo_extended_jitterbug.py'
+      - 'tests/test_t257_geo_extended_jitterbug.py'
+      - 'audits/T257_GEO_EXTENDED_JITTERBUG.json'
+      - '.github/workflows/devin-t257-geo-jitterbug.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  t257-geo-jitterbug:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy pytest networkx
+      - run: python -m unittest tests.test_t257_geo_extended_jitterbug -v

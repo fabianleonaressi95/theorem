@@ -1,0 +1,184 @@
+{
+  "calibration": {
+    "note": "calibrated 2D shape plane; not a physical metric or Lorentzian calibration",
+    "q6_shape_map": [
+      [
+        1.0,
+        0.2,
+        -0.1
+      ],
+      [
+        0.3,
+        0.8,
+        0.4
+      ]
+    ]
+  },
+  "certificate": "t257_bg_gradient_barycentre",
+  "checks": {
+    "lorentzian_tangent_duality": true,
+    "p1_projection_affine_exact": true,
+    "p1_projection_linear": true,
+    "q6_affine_operator_commutes": true,
+    "q6_counts": true,
+    "q6_nonaffine_defect_reported": true,
+    "t098_barycentre_grid_bijection": true,
+    "t098_face_boundary_identity": true,
+    "t098_p1_affine_reproduction": true,
+    "t098_two_circle_reflection": true,
+    "t146_structural_checks_pass": true
+  },
+  "epistemic_labels": {
+    "CONDITIONAL": [
+      "q6_shape_map_calibration",
+      "t146_selected_q6_sector_interpretation"
+    ],
+    "EXACT_CERTIFICATE": [
+      "t098_two_circle_gradient_barycentre",
+      "q6_t162_affine_patch",
+      "lorentzian_tangent_lift",
+      "t146_structural_chain_identities"
+    ],
+    "NUMERIC": [
+      "q6_nonaffine_operator_residual",
+      "t146_spectral_residuals",
+      "p1_projection_matrix_rank"
+    ],
+    "OPEN": [
+      "physical_gradient_barycentre_law",
+      "Anti-Twin_transport",
+      "600-cell_global_equivariance"
+    ],
+    "PROVED": "not claimed by this audit"
+  },
+  "external_t144_t145_t146_vesica_laplacian": {
+    "branch": "origin/research/t146-vesica-cycle-connection-laplacian",
+    "note": "Vesica-Q6 Dirichlet/Laplacian commutator sequence is consumed as a dependency; not recomputed in this BG operator audit",
+    "records": [
+      "T144-vesica-q6-dirichlet-commutator",
+      "T145-vesica-compressed-q6-laplacian",
+      "T146-vesica-cycle-connection-laplacian"
+    ],
+    "status": "TO_RECOVER_EXTERNAL_BRANCH"
+  },
+  "q6_t162_barycentric_p1_vs_six_neighbour": {
+    "affine_bridge": {
+      "affine_patch_pass": true,
+      "max_operator_residual": 9.485749680535094e-16,
+      "maximum_q6_star_condition_number": 2.0212145278087736,
+      "minimum_projected_triangle_area": 0.008766444521870483,
+      "p1_triangles": 480,
+      "q6_edges": 192,
+      "q6_square_faces": 240,
+      "q6_vertices": 64
+    },
+    "lorentzian_tangent_lift": {
+      "lifted_covector": [
+        0.0,
+        -0.7,
+        1.3,
+        0.0
+      ],
+      "status": "EXACT_CERTIFICATE",
+      "tangent_duality_residual": 0.0
+    },
+    "nonaffine_bridge": {
+      "interpretation": "operator mismatch is reported, not hidden; no continuum convergence claimed",
+      "max_operator_residual": 6.850733090221454
+    },
+    "p1_projection_matrix": {
+      "affine_residual": 5.978733960281817e-16,
+      "linearity_residual": 3.910286819976144e-15,
+      "max_abs_entry": 1.7889420940893002,
+      "path": "audits/T257_BG_P1_PROJECTION_MATRIX.npy",
+      "rank": 63,
+      "shape": [
+        128,
+        64
+      ]
+    },
+    "status": "EXACT_CERTIFICATE_ON_CALIBRATED_AFFINE_PATCH__NUMERIC_OFF_PATCH"
+  },
+  "scope": "gradient-barycentre law integration only; no physical Kerr/Frolov or Anti-Twin claim",
+  "t097_barycentric_kinematic_law": {
+    "note": "polar-angle, covariance PSD/tangent and semidirect rotation-transport checks are reproduced by the existing test; not duplicated here",
+    "status": "COVERED_BY_EXISTING_TESTS",
+    "test": "tests/test_t097_barycentric_kinematic_law.py",
+    "theorem": "theorems/T097-barycentric-kinematic-frank-burgers-law.md"
+  },
+  "t098_two_circle_gradient_barycentre": {
+    "barycentre_grid": {
+      "bijection_to_4x4x4": true,
+      "central_inversion_pairs": 20,
+      "formula": "b_T/a = (q_T - (3/2,3/2,3/2))/(2*sqrt(2))",
+      "ivm_A_count": 20,
+      "ivm_B_count": 20,
+      "middle_count": 24
+    },
+    "epistemic_status": {
+      "64TG_barycentre_grid_and_central_inversion": "EXACT",
+      "P1_affine_gradient_reproduction": "EXACT",
+      "T098_facewise_two_circle_identities": "EXACT",
+      "nonlinear_field_reconstruction_from_measured_data": "NOT_TESTED",
+      "physical_identification_of_negative_branch": "MODEL_DEPENDENT",
+      "uniform_tetrahedron_covariance": "EXACT"
+    },
+    "p1_gradient": {
+      "affine_coordinate_fields_reproduced_on_all_64_tetrahedra": true,
+      "definition": "grad_T f = sum_i f(v_i) grad(lambda_i)",
+      "max_abs_gradient_error": 0.0
+    },
+    "status": "EXACT_CERTIFICATE",
+    "t098_face_law": {
+      "boundary_mean_gradient_identity": true,
+      "max_abs_face_gradient_error": 1.4432899320127035e-15,
+      "max_abs_reflection_error": 5.551115123125783e-17,
+      "scope": "T098 applied facewise; reflected negative triangle is a dual sampling triangle, not asserted to be a physical mesh face",
+      "triangular_faces_audited": 256,
+      "two_circle_reflection_and_barycentre_separation": true
+    },
+    "tetrahedral_moments": {
+      "diameter_over_a": 0.5,
+      "max_abs_covariance_error_at_a_1": 1.734723475976807e-18,
+      "quadratic_barycentric_rule": "E_T[rho] = rho(b_T) + (a^2/320)*Delta(rho)(b_T), exact for quadratic rho",
+      "uniform_covariance_over_a2": "I_3/160"
+    }
+  },
+  "t146_dodecahedron_q6_dual_barycentre": {
+    "all_structural_checks_pass": true,
+    "barycentre_antipodal_residual": 0.0,
+    "checks": {
+      "antipodal_dual_graph_automorphism": true,
+      "antipodal_face_involution": true,
+      "barycentre_antipodal_equivariance": true,
+      "barycentre_rows_normalized": true,
+      "chain_induced_energy_is_psd": true,
+      "cubic_dual_graph": true,
+      "dodecahedron_2_boundary_squared_zero": true,
+      "dodecahedron_30_edges": true,
+      "dodecahedron_edge_chain_antipodal_equivariance": true,
+      "dodecahedron_edge_chain_boundary_commutes": true,
+      "dodecahedron_pentagons_fill_in_q6": true,
+      "icosahedron_20_faces": true,
+      "induced_energy_is_psd": true,
+      "pentagon_fill_antipodal_equivariance": true,
+      "polar_metric_energy_is_psd": true,
+      "q6_2_boundary_squared_zero": true,
+      "q6_square_boundary_antipodal_equivariance": true,
+      "selected_q6_map_has_rank_3": true,
+      "selected_q6_sector_is_correct": true
+    },
+    "dodecahedron_edge_chain_antipodal_residual": 0.0,
+    "dodecahedron_face_boundary_squared_zero_residual": 0.0,
+    "dodecahedron_q6_edge_chain_boundary_residual": 3.040470972244059e-16,
+    "dodecahedron_to_q6_face_fill_residual": 2.7989176874710095e-15,
+    "face_barycentre_row_sum_residual": 0.0,
+    "interpretation": "The dual incidence, antipodal barycentre lift, and antipodal-equivariant Q6 chain map through dodecahedral 2-cells are valid. However, the canonical barycentre pullback, the Q6 path-chain energy, and the polar-dual inverse-square metric Laplacian do not produce the selected spectrum (0,4,6); the selected-sector intertwining tests fail. Thus these canonical constructions do not derive f.",
+    "q6_cubical_boundary_squared_zero_residual": 0.0,
+    "q6_square_antipodal_boundary_residual": 0.0,
+    "status": "EXACT_CERTIFICATE_STRUCTURAL__NUMERIC_SPECTRAL"
+  },
+  "verification": {
+    "result": "PASS"
+  }
+}
