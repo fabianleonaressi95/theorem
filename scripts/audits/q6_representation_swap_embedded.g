@@ -90,6 +90,9 @@ end;;
 # Python checker receives strict JSON on every GAP version.
 Q6_JSONEncode := function(Q6_obj)
     local Q6_parts, Q6_out, Q6_i;
+    if IsString(Q6_obj) then
+        return Concatenation("\"", Q6_obj, "\"");
+    fi;
     if IsInt(Q6_obj) then
         return String(Q6_obj);
     fi;
@@ -107,13 +110,18 @@ Q6_JSONEncode := function(Q6_obj)
     Error("Q6_JSONEncode only supports integer lists");
 end;;
 
+Q6_ToBitRows := function(Q6_matrix)
+    return List(Q6_matrix, Q6_row ->
+        Concatenation(List(Q6_row, Q6_entry -> String(IntFFE(Q6_entry)))));
+end;;
+
 PrintTo(
     "research/q6_representation_audit/independent_checker/data/Q6_REP_001_embedded_swap.json",
     Concatenation(
-        "{\"B36\":", Q6_JSONEncode(Q6_ToBits(Q6_B36)),
-        ",\"S_Q\":", Q6_JSONEncode(Q6_ToBits(Q6_SQ)),
-        ",\"T_actual\":", Q6_JSONEncode(Q6_ToBits(Q6_Tactual)),
-        ",\"rho_Q\":", Q6_JSONEncode(List(Q6_Q.genimages, Q6_ToBits)),
+        "{\"B36\":", Q6_JSONEncode(Q6_ToBitRows(Q6_B36)),
+        ",\"S_Q\":", Q6_JSONEncode(Q6_ToBitRows(Q6_SQ)),
+        ",\"T_actual\":", Q6_JSONEncode(Q6_ToBitRows(Q6_Tactual)),
+        ",\"rho_Q\":", Q6_JSONEncode(List(Q6_Q.genimages, Q6_ToBitRows)),
         "}\n"
     )
 );;
