@@ -17,6 +17,7 @@ from src.q6_guadagnuolo_audit import (
     cheeger_frustration_audit,
     harmonic_morphism_audit,
     random_partition_conformality_residual,
+    random_partition_conformality_audit,
     train_q6_sheaf_mpnn_conviction_audit,
 )
 from src.q6_sheaf_vision import q6_edges
@@ -44,10 +45,10 @@ def main() -> None:
             "curved_r2_deg2": bochner_forman_q6_audit(curved, 2),
         },
         "harmonic_morphisms_q6": {
-            "Q6_to_Q3_left": harmonic_morphism_audit((0, 1, 2)),
+            **{f"Q6_to_Q{k}": harmonic_morphism_audit(tuple(range(k))) for k in range(1, 6)},
             "Q6_to_Q3_right": harmonic_morphism_audit((3, 4, 5)),
-            "Q6_to_Q4": harmonic_morphism_audit((0, 1, 2, 3)),
-            "random_8part_exit_variance": random_partition_conformality_residual(),
+            "Q6_to_Q3_nonconsecutive": harmonic_morphism_audit((0, 2, 4)),
+            "random_balanced_partition_negative_control": random_partition_conformality_audit(),
         },
         "cheeger_and_frustration_q6": {
             "flat_r2": cheeger_frustration_audit(flat),

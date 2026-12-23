@@ -6,6 +6,7 @@ from src.q6_guadagnuolo_audit import (
     cheeger_frustration_audit,
     harmonic_morphism_audit,
     random_partition_conformality_residual,
+    random_partition_conformality_audit,
     train_q6_sheaf_mpnn_conviction_audit,
 )
 from src.q6_sheaf_vision import q6_edges
@@ -36,15 +37,26 @@ def test_bochner_forman_on_flat_vs_curved_q6_vector_sheaf():
 
 
 def test_q6_hypercube_projections_are_exact_harmonic_morphisms():
-    for axes in [(0, 1, 2), (3, 4, 5), (0, 2, 4), (0, 1, 2, 3)]:
-        res = harmonic_morphism_audit(axes)
+    for k in range(1, 6):
+        res = harmonic_morphism_audit(tuple(range(k)))
+        assert res["map"] == f"Q6 -> Q{k}"
         assert res["weak_homomorphism"] is True
         assert res["horizontally_conformal"] is True
         assert res["constant_exit_multiplicity"] == 1
         assert res["rw_laplacian_intertwining_fro"] < 1e-12
+        assert res["time_rescaling_factor"] == k / 6.0
 
-    # Random balanced partition is NOT horizontally conformal
-    assert random_partition_conformality_residual() > 0.1
+    for axes in [(3, 4, 5), (0, 2, 4)]:
+        res = harmonic_morphism_audit(axes)
+        assert res["horizontally_conformal"] is True
+        assert res["rw_laplacian_intertwining_fro"] < 1e-12
+
+    neg = random_partition_conformality_audit()
+    assert neg["mean_exit_count_variance_including_zeros"] > 0.1
+    assert neg["nonconformal_vertices"] > 0
+    assert neg["nonadjacent_image_edges"] > 0
+    assert neg["horizontally_conformal"] is False
+    assert random_partition_conformality_residual() == neg["mean_exit_count_variance_including_zeros"]
 
 
 def test_cheeger_frustration_and_gremban_walk_on_q6():
