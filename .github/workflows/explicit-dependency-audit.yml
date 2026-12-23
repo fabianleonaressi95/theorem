@@ -6,6 +6,7 @@ on:
       - audit/explicit-dependency-metadata-2026-12-05
       - fix/register-explicit-dependency-paths-2026-12-05
       - fix/explicit-dependency-parser-register-2026-12-05
+      - research/t144-vesica-q6-kirchhoff-compatibility
     paths:
       - "scripts/audit_explicit_dependencies.py"
       - "scripts/build_theorem_register.py"
