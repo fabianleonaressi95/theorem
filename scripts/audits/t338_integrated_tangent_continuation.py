@@ -120,7 +120,12 @@ def scalar_gradient(poses, body_ids, rec_a, rec_b):
 def tangent_direction(poses, body_ids, records, rec_a, rec_b):
     J = finite_difference_jacobian(poses, body_ids, records, eps=JAC_EPS)
     _, singular, vh = np.linalg.svd(J, full_matrices=True)
-    tol = max(J.shape) * np.finfo(float).eps * float(singular[0]) * 100.0
+    # The exact model has a 7-dimensional kernel. Finite-difference noise
+    # creates spurious singular values around 1e-11; the physical spectrum
+    # has a clear gap above them (the next singular values are O(1e-1)).
+    # Use a conservative relative cutoff so numerical rank is stable along
+    # the predictor-corrector path, rather than counting roundoff modes.
+    tol = max(J.shape) * np.finfo(float).eps * float(singular[0]) * 1000.0
     rank = int(np.sum(singular > tol))
     if rank != 113:
         spectrum = ", ".join(f"{float(x):.6e}" for x in singular[-12:])
