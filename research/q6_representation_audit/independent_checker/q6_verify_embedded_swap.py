@@ -18,10 +18,15 @@ SWAP = (2, 3, 0, 1)
 
 
 def _decode_bit_rows(matrix, name):
-    if not isinstance(matrix, list) or any(
-        not isinstance(row, str) or set(row) - {"0", "1"} for row in matrix
-    ):
-        raise ValueError(f"{name} must be a list of binary strings")
+    if not isinstance(matrix, list):
+        raise ValueError(f"{name} must be a list of binary rows")
+    if all(isinstance(row, list) for row in matrix):
+        if any(any(type(bit) is not int or bit not in (0, 1) for bit in row)
+               for row in matrix):
+            raise ValueError(f"{name} contains a non-binary entry")
+        return matrix
+    if any(not isinstance(row, str) or set(row) - {"0", "1"} for row in matrix):
+        raise ValueError(f"{name} must contain binary integer rows or binary strings")
     return [[int(bit) for bit in row] for row in matrix]
 
 
