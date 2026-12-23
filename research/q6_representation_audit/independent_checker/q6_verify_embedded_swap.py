@@ -17,6 +17,14 @@ GENERATORS = CHECKER_DIR / "data" / "Q6_REP_001_generators.json"
 SWAP = (2, 3, 0, 1)
 
 
+def _decode_bit_rows(matrix, name):
+    if not isinstance(matrix, list) or any(
+        not isinstance(row, str) or set(row) - {"0", "1"} for row in matrix
+    ):
+        raise ValueError(f"{name} must be a list of binary strings")
+    return [[int(bit) for bit in row] for row in matrix]
+
+
 def _shape(matrix, rows, cols, name):
     if len(matrix) != rows or any(len(row) != cols for row in matrix):
         raise ValueError(f"{name} must have shape {rows}x{cols}")
@@ -30,10 +38,13 @@ def audit(data=None, generators=None):
     if generators is None:
         generators = json.loads(GENERATORS.read_text(encoding="utf-8"))
 
-    b = data["B36"]
-    s = data["S_Q"]
-    t_actual = data["T_actual"]
-    rho_q = data["rho_Q"]
+    b = _decode_bit_rows(data["B36"], "B36")
+    s = _decode_bit_rows(data["S_Q"], "S_Q")
+    t_actual = _decode_bit_rows(data["T_actual"], "T_actual")
+    rho_q = [
+        _decode_bit_rows(matrix, f"rho_Q[{i}]")
+        for i, matrix in enumerate(data["rho_Q"])
+    ]
     rho_w = generators["rho_W"]
 
     _shape(b, 36, 60, "B36")
