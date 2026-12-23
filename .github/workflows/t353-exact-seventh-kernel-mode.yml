@@ -1,0 +1,19 @@
+name: T353 exact seventh kernel mode
+on:
+  push:
+    paths:
+      - "scripts/audits/t353_exact_seventh_kernel_mode.py"
+      - "research/t353_exact_seventh_kernel_mode/01_exact_seventh_mode.md"
+      - ".github/workflows/t353-exact-seventh-kernel-mode.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/t353_exact_seventh_kernel_mode.py"
+      - "research/t353_exact_seventh_kernel_mode/01_exact_seventh_mode.md"
+      - ".github/workflows/t353-exact-seventh-kernel-mode.yml"
+jobs:
+  exact-seventh-kernel-mode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run exact seventh kernel-mode certificate
+        run: python scripts/audits/t353_exact_seventh_kernel_mode.py
