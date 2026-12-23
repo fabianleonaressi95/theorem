@@ -103,7 +103,32 @@ The development run returned PASS, including:
 - face stabilizer C₈ and vertex stabilizer C₆;
 - 32 central pairs = 24 frame pairs + 8 vertex-lift pairs.
 
-## 6. What this does and does not establish
+## 6. The 24 rotation flags are exactly the cube face-vertex incidences
+
+The 24-element rotation group (O=2O/\{\pm1\}) has a second, more precise interpretation. Fix the reference face normal (e_x) and the reference cube vertex (v_0=(1,1,1)), which lies on the face (x=1). Define
+\[
+\Phi:O\longrightarrow I,\qquad
+[g]\longmapsto (g e_x, g v_0),
+\]
+where
+\[
+I=\{(f,v): f\in\{\pm e_x,\pm e_y,\pm e_z\},v\in\{\pm1\}^3,\ f\cdot v=1\}.
+\]
+There are six faces, four vertices on each face, and therefore (|I|=24).
+
+The map is well-defined because (q) and (-q) induce the same rotation. The exact Python audit checks that its image is all of (I), with exactly two elements of (2O) above each incidence; equivalently, (O\) acts simply transitively on the 24 incidences. The stabilizer in (2O) of the ordered reference incidence ((+e_x,(1,1,1))) is exactly ({+1,-1}).
+
+This identifies the 24 rotation/pennant flags in the Anti-Twin quotient with actual face-vertex incidences, not merely with four labels attached to each pennant.
+
+The corresponding bipartite incidence graph has:
+- 6 face nodes and 8 cube-vertex nodes, hence 14 nodes;
+- 24 incidence edges;
+- face degree 4 and vertex degree 3;
+- one connected component.
+
+Its line graph has 24 nodes (one per incidence) and is 5-regular: each incidence shares its face with three others and its vertex with two others. This is a natural adjacency on the 24 flags. It is **not** the 1-skeleton of the cube and is not being identified with the standard 6-cube graph.
+
+## 7. What this does and does not establish
 
 **Established:** a concrete, equivariant, finite 64-state construction tied to the six cube-face pennants and eight cube vertices; the central spin sign is a free deck involution.
 
