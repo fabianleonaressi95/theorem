@@ -160,6 +160,41 @@ The isomorphism sends the class of (a+x_{n_i}b) to (([a],[b])). It is well-defin
 
 **Boundary of this deduction:** this identity does not by itself prove that the cone maps in Lemma 7.5 induce isomorphisms on the particular barred Hall–Laman subspaces. One must still identify those subspaces inside the two summands and check that each vertical cone map preserves the corresponding intersection with the interior socle.
 
+### 4.4. The induced left cone map, and the remaining right-map test
+
+The one-suspension diagram of Lemma 7.5 has left vertical map
+\\[
+\\phi_i=x_{n_i}\\circ c_i:
+A_{i-1}^r\\longrightarrow
+A_i^{r+1}(\\operatorname{susp}^iM,s_i*\\operatorname{susp}^{i-1}M),
+\\]
+where (c_i) is the cone-I identification with the north-pole star. The degree (r) is the degree in the relevant instance of Lemma 7.5; it is not being identified here with the target degree of Theorem 9.2.
+
+The socle splitting from §9.4 gives a quotient statement for the multiplication part. Under the natural face-ring identification on the first suspension summand, the cone-I map identifies its socle subspace with the corresponding socle subspace in the north-pole star. Thus
+\\[
+\\phi_i(S_{i-1})=x_{n_i}S_{i-1}
+= S_i\\cap x_{n_i}A_{i-1}.
+\\]
+Since the suspension splitting is direct, the induced map
+\\[
+A_{i-1}/S_{i-1}
+\\longrightarrow A_i/S_i,qquad
+[a]\\longmapsto[x_{n_i}c_i(a)]
+\\]
+is injective and has image exactly the (x_{n_i})-summand of the quotient. It is an isomorphism onto that summand, not onto the entire quotient (A_i/S_i). This is the precise quotient statement for the left vertical arrow.
+
+**Right vertical arrow — exact missing check.** The other vertical arrow in Lemma 7.5 is cone lemma I,
+\\[
+A^{r}(\\operatorname{lk}_{n_i}X)
+\\xrightarrow{\\sim}
+A^{r}(\\operatorname{st}_{n_i}X).
+\\]
+To obtain the barred diagram, one must prove that this link-to-star isomorphism carries the relevant interior-socle subspace of the link module onto the intersection of the interior socle of the suspension module with the star summand. The global splitting in §9.4 says that the suspension splitting commutes with the decomposition into socles, but the paper does not spell out this particular relative link/star identification. It remains a naturality lemma to establish, not a consequence of dimension equality.
+
+Once that identification is proved, the quotient diagram follows formally: if an isomorphism (f:V\\to W) satisfies (f(S_V)=S_W), then ([v]\\mapsto[f(v)]) is a well-defined isomorphism (V/S_V\\to W/S_W). Commutativity survives quotienting when every arrow preserves the indicated socle subspace.
+
+**Status:** left vertical arrow — proved on the suspension summand under the natural cone identification; right vertical arrow — OPEN pending the relative link/star socle-naturality lemma. The Hall–Laman restriction additionally requires checking that the ideal and its Poincaré-dual subspace descend to the corresponding quotient subspaces.
+
 **Proof obligation still OPEN:** write the commutative diagram on the barred \\overline{\\mathcal K}-spaces and verify that both vertical cone maps descend to isomorphisms after quotienting. The source's two direct-sum decompositions prove the quotient identity above, but do not, without this subspace check, complete the barred diagram.
 ## 5. How the suspension reduction is used for non-middle degrees
 
