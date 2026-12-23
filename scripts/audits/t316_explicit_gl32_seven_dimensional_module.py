@@ -257,6 +257,11 @@ def build_audit():
             "B_order_3": list(B3),
             "T_order_2": list(T2),
         },
+        "explicit_7x7_generator_matrices": {
+            "A_order_7": [list(row) for row in reps[A7]],
+            "B_order_3": [list(row) for row in reps[B3]],
+            "T_order_2": [list(row) for row in reps[T2]],
+        },
         "relations_checked": [
             "B A B^{-1}=A^2",
             "<A,B> has order 21",
