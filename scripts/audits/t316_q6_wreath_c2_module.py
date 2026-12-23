@@ -81,11 +81,11 @@ def run_audit():
     relation_checks = 0
     for g, h in product(gl, repeat=2):
         for x, y in product(range(8), repeat=2):
-            lhs = (apply_linear(h, y), apply_linear(g, x))
-            rhs = (
-                apply_linear(h, y),
-                apply_linear(g, x),
-            )
+            gh_image = point_index(apply_linear(g, x), apply_linear(h, y))
+            lhs = swap_point(gh_image)
+            swapped_input = swap_point(point_index(x, y))
+            sx, sy = divmod(swapped_input, 8)
+            rhs = point_index(apply_linear(h, sx), apply_linear(g, sy))
             assert lhs == rhs
             relation_checks += 1
 
@@ -100,10 +100,7 @@ def run_audit():
     n_images = [n_image_of_basis_point(i) for i in range(64)]
     rank_n_on_R = rank_f2_bits(n_images)
     assert rank_n_on_R == 28
-    assert all(
-        n_image_of_basis_point(swap_point(i)) == n_images[swap_point(i)]
-        for i in range(64)
-    )
+    assert all(n_image_of_mask(value) == 0 for value in n_images)
 
     # The four G-orbit indicators span Inv, dim 4. S exchanges the
     # middle two indicators and fixes the first and fourth.
