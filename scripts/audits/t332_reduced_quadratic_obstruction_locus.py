@@ -97,7 +97,7 @@ def audit():
     no_projective_point_at_x0 = (
         gb_x0.reduce(y**2)[1] == 0 and gb_x0.reduce(z**2)[1] == 0
     )
-    chart = groebner([p.subs(x, 1) for p in equations], y, z,
+    chart = groebner([p.subs(x, 1) for p in equations], z, y,
                      order="lex", domain=QQ)
     eliminants = [
         Poly(p.as_expr(), y, domain=QQ)
