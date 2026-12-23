@@ -1,0 +1,28 @@
+name: T345 rational section parameter search
+on:
+  push:
+    branches:
+      - research/t345-section-parameter-search
+  pull_request:
+    paths:
+      - "scripts/audits/t345_section_parameter_search.py"
+      - "tests/test_t345_section_parameter_search.py"
+      - "research/t345_section_parameter_search/**"
+      - ".github/workflows/t345-section-parameter-search.yml"
+permissions:
+  contents: read
+jobs:
+  exact-section-search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install exact arithmetic dependency
+        run: python -m pip install sympy
+      - name: Run T345 finite exact section search
+        run: python scripts/audits/t345_section_parameter_search.py
+      - name: Run T345 tests
+        run: python -m unittest discover -s tests -p 'test_t345_*.py'
