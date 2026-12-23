@@ -2029,3 +2029,55 @@ The audit is executable in `scripts/audits/adiprasipto_c4_cone_disk_envelope.py`
 This closes the local Cone-II basis calculation for the pair \((E,C_4)\). It does not establish the iterated suspension statement of Lemma 9.3 for a general manifold: in particular, it does not identify the barred Hall–Laman subspaces after quotienting by the interior socle, nor does it prove the railway homology injections (5′)–(6′). The general Lemma 9.3 transport and Theorem 9.2 therefore remain **OPEN**.
 
 **Status:** local Cone Lemma II on the C4 disk — **EXACT_CERTIFICATE**; global suspension-relative transport — **OPEN**.
+
+
+## 31. Exact degree-one vertex-star kernel on the 4x3 torus
+
+This section computes the degree-one part of the source denominator
+\(\ker^\circ[\mathcal A^*(M)\to\bigoplus_v\mathcal A^*(\operatorname{st}_vM)]\)
+for the already-used rational 4x3 toroidal triangulation. It does not claim the higher-degree denominator or the relative suspension square.
+
+Let the 12 vertices be \(v_j,u_j,w_j\), \(j\in\mathbb Z/4\), in the order already fixed by the exact Artinian audits. The three global l.s.o.p. rows are
+\[
+\Theta=
+\begin{pmatrix}
+1&0&-1&0&1&2&3&4&5&6&7&8\\
+0&1&0&-1&1&4&9&16&25&36&49&64\\
+0&0&0&0&1&1&1&1&1&1&1&1
+\end{pmatrix}.
+\]
+Thus \(\operatorname{rank}\Theta=3\) and \(\dim\mathcal A^1(M)=9\).
+
+For each vertex \(p\), the closed star has seven vertices (the vertex and its six neighbors in this triangulation). In degree one, its local Artinian quotient is the vector space on those seven variables modulo the restrictions of the three rows of \(\Theta\). Introduce three independent local coefficients \(\lambda_{p,1},\lambda_{p,2},\lambda_{p,3}\) for each star. The simultaneous kernel condition is the existence of these coefficients such that
+\[
+x_j=\sum_{r=1}^3\lambda_{p,r}\Theta_{rj}
+\quad\text{for every }p\text{ and every }j\in V(\operatorname{st}_pM).
+\]
+Eliminating the 36 local coefficients gives a rational constraint matrix \(C\) on \(x\in\mathbb Q^{12}\). The exact audit obtains
+\[
+\operatorname{rank}C=9,\qquad
+\dim\ker C=3,\qquad
+\ker C=\operatorname{row}(\Theta).
+\]
+The last equality is checked by exact rank comparison of the two three-dimensional subspaces, and by \(C\Theta^T=0\). Therefore the simultaneous star kernel in the global Artinian quotient is
+\[
+\boxed{\ker^\circ_1=0.}
+\]
+
+For the induced \(C_4\) on \(v_0,v_1,v_2,v_3\), the restricted l.s.o.p. has rank two, so \(\dim\mathcal A^1(C_4)=2\). In the global quotient basis
+\[
+([x_{v_2}],[x_{v_3}],[x_{u_0}],\ldots,[x_{w_3}])
+\]
+and target basis \(([x_{v_2}],[x_{v_3}])\), the restriction is exactly
+\[
+R=
+\begin{pmatrix}
+1&0&0&0&0&0&0&0&0\\
+0&1&0&0&0&0&0&0&0
+\end{pmatrix}.
+\]
+Consequently \(\operatorname{rank}R=2\) and \(\dim\ker R=7\). Since \(\ker^\circ_1=0\), quotienting this degree-one target by the source denominator does not change it.
+
+**Reproduction:** `python scripts/audits/adiprasipto_torus_c4_vertex_star_kernel.py` (SymPy; exact arithmetic over \(\mathbb Q\)). The workflow `.github/workflows/adiprasipto-torus-c4-vertex-star-kernel.yml` runs this audit on pull requests.
+
+**Scope and status:** degree-one simultaneous vertex-star kernel on this particular toroidal realization — **EXACT_CERTIFICATE**. This does not compute \(\ker^\circ\) in all degrees, does not identify the relative target map in (26.2), and does not prove either augmentation identity (27.3)/(28.1). The barred \(E_-\) transport, iterated Lemma 9.3, railway injections (5′)–(6′), §8 induction, and Theorem 9.2 remain **OPEN**.

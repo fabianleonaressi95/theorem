@@ -1,0 +1,33 @@
+name: Adiprasito degree-one vertex-star kernel audit
+
+on:
+  pull_request:
+    paths:
+      - "scripts/audits/adiprasipto_torus_c4_vertex_star_kernel.py"
+      - ".github/workflows/adiprasipto-torus-c4-vertex-star-kernel.yml"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/audits/adiprasipto_torus_c4_vertex_star_kernel.py"
+      - ".github/workflows/adiprasipto-torus-c4-vertex-star-kernel.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: adiprasipto-c4-vertex-star-kernel
+  cancel-in-progress: false
+
+jobs:
+  exact-degree-one-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --disable-pip-version-check sympy
+      - name: Run exact rational vertex-star audit
+        run: python scripts/audits/adiprasipto_torus_c4_vertex_star_kernel.py
