@@ -13,6 +13,7 @@ on:
       - 'scripts/audits/t312_jessen_kabai_eight_subsets.py'
       - 'scripts/audits/t312_s4_jessen_kabai_coupling.py'
       - 'scripts/audits/t312_s4_jitterbug_panel_edge_cocycle.py'
+      - 'scripts/audits/t312_t306_fano_jitterbug_s4_identification.py'
       - 'research/t312_jessen_kabai/01_eight_circle_incidence_classification.md'
       - '.github/workflows/t312-jessen-kabai.yml'
   workflow_dispatch:
@@ -38,4 +39,4 @@ jobs:
       - name: Verify T306 Fano local S4 equals Jitterbug rotation group
         run: python3 scripts/audits/t312_t306_fano_jitterbug_s4_identification.py
 
-# Run all three exact audits on every matching branch or pull-request update.
+# Run all four exact audits on every matching branch or pull-request update.
