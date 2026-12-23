@@ -1,0 +1,25 @@
+name: T319 exact Q6 H2 S4 isotypic basis
+on:
+  push:
+    branches:
+      - research/t319-explicit-q6-h2-s4-isotypic-basis
+    paths:
+      - "scripts/audits/t319_q6_h2_s4_isotypic_basis.py"
+      - ".github/workflows/t319-q6-h2-s4-isotypic-basis.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "scripts/audits/t319_q6_h2_s4_isotypic_basis.py"
+      - ".github/workflows/t319-q6-h2-s4-isotypic-basis.yml"
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Build exact cubical H2 and S4 action
+        run: python scripts/audits/t319_q6_h2_s4_isotypic_basis.py
