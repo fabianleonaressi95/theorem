@@ -1,0 +1,62 @@
+{
+  "admissible_desargues_configurations": 3024,
+  "arithmetic": "exact_exhaustive_finite_enumeration",
+  "axis_collinearity_failures": 0,
+  "axis_points_always_distinct": true,
+  "center_coincides_with_one_of_six_vertices_in_all_cases": true,
+  "configurations_with_center_distinct_from_all_six_vertices": 0,
+  "field": "F_2",
+  "incidences": 21,
+  "line_triples": [
+    [
+      "001",
+      "010",
+      "011"
+    ],
+    [
+      "001",
+      "100",
+      "101"
+    ],
+    [
+      "001",
+      "110",
+      "111"
+    ],
+    [
+      "010",
+      "100",
+      "110"
+    ],
+    [
+      "010",
+      "101",
+      "111"
+    ],
+    [
+      "011",
+      "100",
+      "111"
+    ],
+    [
+      "011",
+      "101",
+      "110"
+    ]
+  ],
+  "lines": 7,
+  "lines_per_point": 3,
+  "nondegenerate_quadrangle": [
+    "001",
+    "010",
+    "100",
+    "111"
+  ],
+  "ordered_noncollinear_triangles": 168,
+  "points": 7,
+  "points_per_line": 3,
+  "scope": "Exact finite certificate for the incidence conditions encoded above; not a proof of Pappus => Desargues in arbitrary projective planes.",
+  "status": "PASS",
+  "unique_intersection_for_each_pair_of_lines": true,
+  "unique_line_through_each_pair_of_points": true
+}

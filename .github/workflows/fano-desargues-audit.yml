@@ -1,0 +1,23 @@
+name: Fano and Desargues exact finite audit
+
+on:
+  push:
+    paths:
+      - "scripts/audit_fano_desargues.py"
+      - "audits/FANO_DESARGUES.json"
+      - ".github/workflows/fano-desargues-audit.yml"
+  pull_request:
+    paths:
+      - "scripts/audit_fano_desargues.py"
+      - "audits/FANO_DESARGUES.json"
+      - ".github/workflows/fano-desargues-audit.yml"
+
+jobs:
+  exact-finite-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run the exhaustive Fano/Desargues audit
+        run: python scripts/audit_fano_desargues.py > /tmp/FANO_DESARGUES.json
+      - name: Compare reproducible output with committed certificate
+        run: diff -u audits/FANO_DESARGUES.json /tmp/FANO_DESARGUES.json
