@@ -1,24 +1,32 @@
 #!/usr/bin/env python3
 """Exact projective-parameter audit for the Hesse pencil discriminant.
 
-Checks the homogeneous discriminant and its four triple zeros. The standard
-semistable Kodaira/Picard-Lefschetz interpretation gives local monodromy
-conjugate to T^3. No common integral symplectic basis is computed here.
+Checks the homogeneous discriminant's degree and its factorization into the
+four projective singular parameters. The standard semistable Kodaira/Picard-
+Lefschetz interpretation gives local monodromy conjugate to T^3. No common
+integral symplectic basis is computed here.
 """
 import sympy as sp
 
 
 def audit():
     s, t = sp.symbols("s t")
-    discriminant = sp.expand(s**3 * (s**3 - t**3)**3)
-    assert sp.factor(discriminant) == s**3 * (s**3 - t**3)**3
+    # The homogeneous Hesse discriminant, up to a nonzero scalar.
+    discriminant = s**3 * (s**3 - t**3)**3
+    expected_factorization = s**3 * (s - t)**3 * (s**2 + s*t + t**2)**3
+    assert sp.factor(discriminant) == expected_factorization
     assert sp.Poly(discriminant, s, t).total_degree() == 12
+    factors = sp.factor_list(discriminant)[1]
+    assert sorted((sp.Poly(f, s, t).total_degree(), multiplicity) for f, multiplicity in factors) == [(1, 3), (1, 3), (2, 3)]
 
+    # Homogeneous form of j=27*lambda^3*(lambda^3+8)^3/(lambda^3-1)^3,
+    # where lambda=t/s. Its pole divisor has precisely the same support.
     j_num = sp.expand(27 * t**3 * (t**3 + 8*s**3)**3)
     j_den = sp.expand(s**3 * (t**3 - s**3)**3)
     assert sp.Poly(j_num, s, t).total_degree() == 12
     assert sp.Poly(j_den, s, t).total_degree() == 12
-    assert sp.factor(j_den) == s**3 * (t - s)**3 * (t**2 + t*s + s**2)**3
+    assert sp.factor(j_den) == expected_factorization
+    assert sp.gcd(j_num, j_den) == 1
 
     return {
         "projective_pencil": "s*(X^3+Y^3+Z^3)-3*t*X*Y*Z=0",
