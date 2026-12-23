@@ -23,3 +23,5 @@ jobs:
         run: python scripts/audits/t315_binary_octahedral_64_state.py
       - name: Audit cube face-vertex incidence
         run: python scripts/audits/t316_cube_face_vertex_incidence.py
+      - name: Compare S4 permutation modules
+        run: python scripts/audits/t316_s4_permutation_module_comparison.py
