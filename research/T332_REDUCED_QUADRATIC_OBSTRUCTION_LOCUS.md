@@ -6,20 +6,28 @@
 
 T331 found a rank-three polarized quadratic obstruction on the full nine-dimensional endpoint kernel. Six kernel dimensions are global rigid motions. T332 removes those six directions by choosing three exact representatives that complete the global \(SE(3)\) mode space to \(\ker J\).
 
-It then restricts the left-kernel-projected acceleration forcing to this three-dimensional internal tangent quotient. The resulting homogeneous quadratic equations are computed exactly over \(\mathbb Q\).
+It restricts the left-kernel-projected acceleration forcing to this three-dimensional internal tangent quotient and computes the common zero locus exactly over \(\mathbb Q\).
 
-## Algebraic method
+## Exact CI result
 
-For internal coordinates \((x,y,z)\), write the projected obstruction as
+For the continuation matching (mask 0):
+
+- \(\operatorname{rank}J=111\), with a 9-dimensional kernel and 6 global rigid modes;
+- the internal quotient has dimension 3;
+- the coefficient matrix of the nine projected quadratic equations has exact rank 3;
+- the reduced homogeneous ideal has Gröbner basis
+  \[
+  x^2-yz,\qquad xy-z^2,\qquad y^2-xz.
+  \]
+
+There is no projective solution with \(x=0\). In the chart \(x=1\), the equations reduce to
 \[
-\mathcal O(x,y,z)=L\,Q(xv_1+yv_2+zv_3),
+y^3=1,\qquad z=y^2.
 \]
-where the rows of \(L\) span \(\ker J^\mathsf T\), and \(v_1,v_2,v_3\) complete the six global rigid modes to the nine-dimensional right kernel.
-
-T332 computes the common zero locus using an exact Gröbner basis over \(\mathbb Q\). Since the equations are homogeneous quadratics, a zero-dimensional affine cone is necessarily just its vertex; equivalently, there are no nonzero projective internal directions satisfying the second-order conditions.
+Consequently the projective zero locus consists of **three distinct points over \(\mathbb C\)**, exactly **one of which is real**. The real direction is represented in these internal coordinates by \([x:y:z]=[1:1:1]\).
 
 ## Interpretation and limits
 
-An empty projective zero locus would show that every nonzero internal infinitesimal direction fails the second-order acceleration compatibility test in this endpoint model. It would be a strong local obstruction to a twice-differentiable non-rigid mechanism curve through this particular endpoint configuration.
+Exactly one real internal tangent direction (up to scale) passes the second-order acceleration compatibility test in this specified endpoint model. The other real projective directions are obstructed at second order. This is stronger than merely reporting a rank-three obstruction map: it classifies its real projective zero locus.
 
-This remains a second-order statement. It does not classify higher-order singular curves with vanishing first derivative, establish a nonlinear configuration-space theorem, or connect \(M_T\) to \(M_O\) by a finite path.
+Passing the second-order test is only necessary, not sufficient. Higher-order compatibility, local nonlinear branches, and a finite \(M_T\)-to-\(M_O\) path remain open. The result is specific to the continuation matching (mask 0); it does not imply that the other 63 combinatorial pairings are physical mechanisms.
