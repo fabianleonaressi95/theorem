@@ -1,0 +1,18 @@
+name: T316 cube-octahedron boundary operator duality
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [research/t316-cube-octa-boundary-operator-duality]
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run exact incidence audit
+        run: python scripts/audits/t316_cube_octa_boundary_operator_duality.py
+      - name: Run unit tests
+        run: python -m unittest tests.test_t316_cube_octa_boundary_operator_duality -v
