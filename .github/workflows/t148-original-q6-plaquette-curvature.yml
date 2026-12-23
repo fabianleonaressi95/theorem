@@ -9,6 +9,7 @@ on:
       - "scripts/audit_t143b_original_archive_q6_plaquettes.py"
       - "scripts/audit_t148_original_q6_plaquette_curvature.py"
       - "scripts/audit_t150_antitwin_edge_equivariance.py"
+      - "scripts/audit_t150_complement_gauge_obstruction.py"
       - "tests/test_t148_original_q6_plaquette_curvature.py"
       - "tests/test_t150_antitwin_edge_equivariance.py"
       - "theorems/T148-original-q6-plaquette-curvature.md"
@@ -52,6 +53,11 @@ jobs:
           python scripts/audit_t150_antitwin_edge_equivariance.py \
             --fibre data/psu_fibre_connection_matrices.npz \
             --out T150_antitwin_edge_equivariance.json
+      - name: Test complement gauge-equivalence obstruction on fundamental cycles
+        run: |
+          python scripts/audit_t150_complement_gauge_obstruction.py \
+            --fibre data/psu_fibre_connection_matrices.npz \
+            --out T150_complement_gauge_obstruction.json
       - name: Publish curvature and equivariance reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -60,5 +66,6 @@ jobs:
           path: |
             T148_original_q6_plaquette_curvature.json
             T150_antitwin_edge_equivariance.json
+            T150_complement_gauge_obstruction.json
           if-no-files-found: warn
           retention-days: 30
