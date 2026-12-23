@@ -22,3 +22,40 @@
 - **Teoria generale (`2610.28455`, `2604.08386`):** teoremi pubblicati su arXiv dagli autori citati su complessi cellulari/simpliciali e grafi generali; **non** dimostriamo automaticamente i loro teoremi tramite il solo audit su $Q_6$.
 - **Certificati $Q_6$ nel repository:** verifiche numeriche ed esatte su $Q_6^{(2)}$ e $Q_6^{(3)}$ (`audits/Q6_GUADAGNUOLO_AUDIT.json`, `tests/test_q6_guadagnuolo_audit.py`).
 - **Ricerca aperta:** disuguaglianze di Cheeger su $Q_6$, *conviction score* su modelli addestrati e morfismi armonici higher-order con fasci vettoriali.
+
+
+## 3. Errata e certificazione rafforzata (PR di correzione)
+
+La versione precedente dello script registrava esplicitamente solo le proiezioni
+$Q_6\to Q_3$ (due scelte di assi) e $Q_6\to Q_4$, pur descrivendo in prosa
+l'intera famiglia $k=1,\ldots,5$. La correzione genera ora un record distinto per
+ciascun $k=1,\ldots,5$, con assi canonici $0,\ldots,k-1$, e mantiene due controlli
+aggiuntivi per $Q_6\to Q_3$.
+
+Il controllo negativo casuale precedente eliminava i conteggi nulli prima di
+calcolare la varianza e non controllava gli archi che venivano mandati a coppie
+di macro-vertici non adiacenti. La nuova funzione
+`random_partition_conformality_audit` include tutti gli zeri, registra il numero
+di vertici non conformi, il numero di archi con immagine non adiacente e lo spread
+massimo. La vecchia funzione scalare resta disponibile come wrapper compatibile.
+
+### Distinzione strutturale: fascio piatto e connessione curva
+
+Il modello piatto, quando $D_{k+1}D_k=0$, è un complesso di co-catene e consente
+di parlare di coomologia del fascio. Il modello `from_edge_transports` con
+olonomia non banale può invece avere $D_1D_0\ne0$: in quel caso i dati sono
+operatori di connessione discreta con difetto di curvatura, non un complesso di
+co-catene standard. I numeri spettrali e la decomposizione $A=B+F$ restano audit
+matriciali ben definiti, ma non costituiscono da soli un'applicazione dei teoremi
+di coomologia/curvatura dell'articolo a un cellular sheaf piatto. Gli spettri
+sono **NUMERIC**; le identità algebriche sono **EXACT_CERTIFICATE** soltanto
+quando verificate con aritmetica esatta o residui certificati.
+
+### Stato del PDF
+
+Questa correzione aggiorna il sorgente e l'errata Markdown. Il PDF binario già
+presente non è sostituito in questa PR: la connessione GitHub disponibile qui
+non espone un percorso affidabile per rigenerare e caricare un PDF binario.
+Il PDF dovrà essere rigenerato e sostituito separatamente; fino ad allora questa
+errata è il riferimento aggiornato e il PDF precedente va considerato non
+allineato a questa correzione.
