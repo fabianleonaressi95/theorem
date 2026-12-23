@@ -50,8 +50,8 @@ def parse_model(data):
         seen.add(label)
         normal = vec(raw["normal"])
         offset = Q(raw["offset"])
-        if offset * offset > radius_sq * dot(normal, normal):
-            raise ValueError(f"section {label} does not meet the sphere")
+        if offset * offset >= radius_sq * dot(normal, normal):
+            raise ValueError(f"section {label} is not a nondegenerate circle on the sphere")
         sections.append((label, normal, offset))
     return radius_sq, sections
 
