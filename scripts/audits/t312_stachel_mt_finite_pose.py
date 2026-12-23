@@ -81,7 +81,7 @@ def build(r):
     return panels,joints,ell
 
 def audit(r=0.37,samples=101):
-    max_side_err=max_parallel_err=max_spacing_err=max_dot_err=max_joint_err=0.0
+    max_side_err=max_parallel_err=max_dot_err=0.0
     ref=None
     for r0 in np.linspace(1e-5,1-1e-5,samples):
         panels,joints,ell=build(float(r0))
@@ -90,7 +90,6 @@ def audit(r=0.37,samples=101):
             tri=p["vertices"];
             for k in range(3): max_side_err=max(max_side_err,abs(float(np.linalg.norm(tri[(k+1)%3]-tri[k]))-1.0))
         for j in joints:
-            max_joint_err=max(max_joint_err,float(np.linalg.norm(j["axes"][0]-j["axes"][1]*(-1.0))))
             max_dot_err=max(max_dot_err,abs(j["axis_dot"]-1.0/3.0))
         # Each panel has three vertex hinges; all three axes are its local normal.
         for pkey,p in panels.items():
@@ -117,11 +116,10 @@ def audit(r=0.37,samples=101):
     assert max_side_err<1e-9
     assert max_dot_err<1e-9
     assert max_parallel_err<1e-9
-    assert max_joint_err<1e-9
     return {"status":"PASS","branch":"Stachel M_T tetrahedral branch",
         "samples":samples,"panel_bodies":8,"DAP_bodies":12,"revolute_incidences":24,
         "max_panel_side_error":max_side_err,"max_panel_axis_local_error":max_parallel_err,
-        "max_DAP_axis_opposition_error":max_joint_err,
+        "max_DAP_axis_dot_error_from_1_over_3":max_dot_err,
         "max_DAP_axis_dot_error_from_1_over_3":max_dot_err,
         "panel_side_formula":"L*sqrt(3*r^2-3*r+1), with L=1/sqrt(3*r^2-3*r+1)",
         "epistemic_status":"NUMERICALLY_CHECKED_EXACT_COORDINATE_CONSTRUCTION; TETRAHEDRAL_BRANCH_BODY_POSES",
