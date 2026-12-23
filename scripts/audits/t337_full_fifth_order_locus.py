@@ -11,7 +11,7 @@ rejects this selected point; it does not reject the whole T335 locus.
 from __future__ import annotations
 
 import json
-from sympy import Matrix, Rational, symbols, groebner, linear_eq_to_matrix, linsolve
+from sympy import Matrix, Rational, symbols, groebner, linear_eq_to_matrix, linsolve, simplify
 from sympy.polys.domains import QQ
 
 from scripts.audits.t330_exact_endpoint_jacobian_rank import (
@@ -165,15 +165,18 @@ def audit():
     acceleration_locus = acceleration.subs(substitutions, simultaneous=True)
     jerk_locus = jerk_general.subs(substitutions, simultaneous=True)
     fourth_projected_locus = fourth.subs(substitutions, simultaneous=True)
-    if fourth_projected_locus != Matrix.zeros(9, 1):
-        residual = [str(x) for x in fourth_projected_locus if x != 0]
+    projected_residual = [simplify(x) for x in fourth_projected_locus]
+    if any(x != 0 for x in projected_residual):
+        residual = [str(x) for x in projected_residual if x != 0]
         raise AssertionError('T335 parameterization leaves projected residual: ' + repr(residual[:3]))
     fourth_locus = fourth_order_forcing(velocity, acceleration_locus, jerk_locus, poses, records, body_index)
-    if L * fourth_locus != fourth_projected_locus:
+    forcing_projection_residual = (L * fourth_locus - fourth_projected_locus).applyfunc(simplify)
+    if any(x != 0 for x in forcing_projection_residual):
         raise AssertionError('full forcing and projected T335 equations disagree after substitution')
     snap_general, snap_parameters = J.gauss_jordan_solve(-fourth_locus)
     snap_locus = snap_general.xreplace({x: Rational(0) for x in snap_parameters})
-    if J*snap_locus + fourth_locus != Matrix.zeros(120, 1):
+    snap_residual = (J*snap_locus + fourth_locus).applyfunc(simplify)
+    if any(x != 0 for x in snap_residual):
         raise AssertionError('symbolic snap does not solve fourth-order equations')
     fifth = L * fifth_order_forcing(velocity, acceleration_locus, jerk_locus, snap_locus, poses, records, body_index)
     fifth_eqs = [e.expand() for e in fifth if e != 0]
@@ -204,9 +207,9 @@ def audit():
             "candidate_velocity_in_kernel": J*velocity == Matrix.zeros(120, 1),
             "T334_seven_plane_reconstructed": len(accel_free) == 7,
             "T335_fourth_order_locus_proper": not any(p.as_expr() == 1 for p in gb4.polys),
-            "full_T335_parameterization_satisfies_fourth_order": fourth_projected_locus == Matrix.zeros(9, 1),
+            "full_T335_parameterization_satisfies_fourth_order": all(x == 0 for x in projected_residual),
             "projected_full_forcing_consistency": L*fourth_locus == fourth_projected_locus,
-            "symbolic_snap_solves_fourth_order_equations": J*snap_locus + fourth_locus == Matrix.zeros(120, 1),
+            "symbolic_snap_solves_fourth_order_equations": all(x == 0 for x in snap_residual),
             "fifth_order_equations_exact_over_QQ": all(__import__("sympy").Poly(e, *free4, domain=QQ).domain == QQ for e in fifth_eqs),
             "all_24_hinges_used": len(records) == 24,
         },
