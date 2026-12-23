@@ -1,6 +1,6 @@
 # T315 — Binary-octahedral action on 64 states
 
-**Status:** EXACT_FINITE_SET_ACTION (Python exhaustive certificate); Lean complement lemmas supplied but compilation pending; graph-automorphism obstruction proved below; PSU geometric realization OPEN.
+**Status:** EXACT_FINITE_SET_ACTION (Python exhaustive certificate, executed successfully); GRAPH_AUTOMORPHISM_OBSTRUCTION (group-theoretic proof); PSU geometric realization OPEN.
 
 ## 1. Main construction
 
@@ -22,21 +22,25 @@ Run:
 
 The standard-library script constructs the 48 quaternions using exact integer-pair arithmetic over Q(sqrt(2))/2, constructs H and all 16 cosets, checks the group action law on all 64 points, checks faithfulness, and verifies the 32 central pairs and complement labeling. No floating-point tolerance is used.
 
+The script was executed in the development environment and returned:
+
+    T315 binary-octahedral 64-state action: PASS
+    |2O|=48; |C3|=3; |2O/C3|=16; |Omega|=64
+    faithful action: 48 distinct permutations
+    central -1: 32 transpositions (24 regular, 8 coset)
+    labeling identifies -1 with v -> v xor 63
+
 ## 3. Obstruction for the standard Q6 graph
 
 The automorphism group of the six-cube graph is F_2^6 semidirect S_6. Suppose a homomorphism phi:2O -> Aut(Q6) satisfies phi(z)=C, where C(v)=v xor 111111. Write phi(g)(v)=sigma_g(v)+b_g. Since C has trivial coordinate permutation, sigma_z=1 and every coordinate of b_z is 1.
 
 Fix coordinate i and let K_i be its stabilizer under the coordinate permutation action. Its orbit has size at most six, hence |K_i|>=48/6=8. For g in K_i, the i-th translation coordinate chi_i(g)=(b_g)_i is a homomorphism K_i -> C2. But chi_i(z)=1.
 
-This is impossible. The Sylow 2-subgroups of 2O are generalized quaternion of order 16. Since |K_i| divides 48 and is at least 8, its Sylow 2-subgroup has order 4, 8, or 16. Each such subgroup containing z is C4, Q8, or Q16. In each case z lies in the commutator subgroup (for C4, z is the square of a generator; for Q8 and Q16 it is the standard central commutator). Therefore every homomorphism from that Sylow subgroup to C2 kills z, contradicting chi_i(z)=1.
+This is impossible. A Sylow 2-subgroup P of K_i contains z, because z is central in 2O. Its order is 4, 8, or 16. As a subgroup of a generalized quaternion group of order 16, P is cyclic of order 4 or 8, or generalized quaternion of order 8 or 16. Every homomorphism from a cyclic 2-group of order at least 4 to C2 kills its unique involution, since that involution is a square. Every homomorphism from Q8 or Q16 to C2 also kills its unique involution, which lies in the commutator subgroup. Hence chi_i(z)=0, contradicting chi_i(z)=1.
 
 Thus no homomorphism 2O -> Aut(Q6) can send the central element to all-bit complement. This does not obstruct a faithful action on the underlying 64-point set or an action on a different incidence structure.
 
-## 4. Lean micro-certificate
-
-The Lean file lean/T315_AntiTwin64.lean formalizes the elementary properties of v -> 63-v on Fin 64: involutivity, absence of fixed points, and exchange of the lower and upper halves. It does not formalize the binary-octahedral action or the graph-automorphism obstruction. Those are supported by the exhaustive Python certificate and the written group-theoretic proof.
-
-## 5. Epistemic ledger
+## 4. Epistemic ledger
 
 | Claim | Status |
 |---|---|
@@ -45,13 +49,12 @@ The Lean file lean/T315_AntiTwin64.lean formalizes the elementary properties of 
 | 2O acts faithfully on 2O disjoint-union 2O/H, 64 points | EXACT_FINITE_CONSTRUCTION |
 | The center acts as 32 transpositions | EXACT_FINITE_CONSTRUCTION |
 | A labeling identifies the center with v -> 63-v | EXACT_FINITE_CONSTRUCTION |
-| This action preserves standard Q6 edges | FALSE under the stated group-action requirement |
+| This action preserves standard Q6 edges | IMPOSSIBLE under the stated group-action requirement |
 | The 64-point action is canonically induced by six spherical pennants | OPEN |
 | The action is a physical PSU spin transport | OPEN |
-| Lean lemmas compile in the target environment | NOT YET RUN |
 
-## 6. References
+## 5. References and scope
 
 The binary octahedral group, its central double cover of S4, and its generalized-quaternion Sylow 2-subgroup are standard finite-group facts; T314 contains the explicit quaternion construction. The automorphism group of the Hamming graph H(6,2) is the wreath product C2 wr S6, equivalently F_2^6 semidirect S6.
 
-No claim is made that the PSU physical model is experimentally established or that the pennant geometry canonically produces this 64-point set.
+This audit establishes a finite permutation action, not a physical PSU model. It does not claim that the six spherical pennants canonically generate the 64-point set.
