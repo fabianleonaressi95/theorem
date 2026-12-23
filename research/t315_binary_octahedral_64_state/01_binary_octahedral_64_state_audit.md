@@ -128,6 +128,17 @@ The corresponding bipartite incidence graph has:
 
 Its line graph has 24 nodes (one per incidence) and is 5-regular: each incidence shares its face with three others and its vertex with two others. This is a natural adjacency on the 24 flags. It is **not** the 1-skeleton of the cube and is not being identified with the standard 6-cube graph.
 
+The incidence relation is also encoded by the exact binary matrix
+\[
+M_{f,v}=\begin{cases}1&f\cdot v=1,\\0&\text{otherwise},\end{cases}
+\qquad M\in\mathbb F_2^{6\times8}.
+\]
+With rows indexed by the six directed face normals and columns by the eight vertices, every row has weight 4 and every column weight 3. Exact Gaussian elimination over \(\mathbb F_2\) gives
+\[
+\operatorname{rank}_{\mathbb F_2}M=4.
+\]
+The Python audit checks that this matrix is equivariant under all 24 proper cube rotations. Thus the incidence map between the 8-point vertex permutation module and the 6-point face-normal permutation module has rank 4 over \(\mathbb F_2\), kernel dimension 4 and cokernel dimension 2. These are statements about this incidence map, not a decomposition of the Q6 64-dimensional module.
+
 ## 7. What this does and does not establish
 
 **Established:** a concrete, equivariant, finite 64-state construction tied to the six cube-face pennants and eight cube vertices; the central spin sign is a free deck involution.
