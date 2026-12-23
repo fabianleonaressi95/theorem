@@ -204,13 +204,8 @@ i=d-2q
 \\]
 to reduce the map from degree (q) to degree (d-q) to a middle-degree biased-pairing problem on the ((d-q-1))-skeleton of \\(\\partial\\Delta_i*\\Sigma\\) inside \\(\\operatorname{susp}^i\\Sigma\\). This is a source-stated formula for the sphere argument.
 
-For manifolds, Lemma 9.3 is stated with its own local index (k) and hypothesis
-\\[
-k+i\\le d/2,
-\\]
-and compares degree (k+1) on the (i)-fold suspension with degree (k) after projection to the previous suspension. Therefore the original target degree (q), the lemma's local index (k), and the suspension stage (i) must not be conflated. Substituting (i=d-2q) directly into the local inequality is not justified: the lemma is applied iteratively with shifted degree and ambient dimension.
-
-The proof expansion must provide an explicit induction table with, at stage (r), the ambient dimension, original target degree (q), local Lemma-9.3 index (k_r), relevant \\(\\Delta_r\\), Lefschetz/height power, and the condition (k_r+r\\le d/2). The sphere formula (i=d-2q) is an endpoint check; the manifold index table remains OPEN until every iteration is matched to the source's conventions.
+For manifolds, Lemma 9.3 is applied one suspension at a time, with the current suspension \(M_{r-1}\) treated as the new base. At step \(r\), its dimension parameter is \(d+r-1\), its degree is \(q+r-1\), and the local Lemma-9.3 data are \((i,k)=(1,q+r-1)\). The range condition becomes \(q+r\le(d+r-1)/2\), equivalently \(r\le d-2q-1\). Thus the degree reaches the lower middle degree after \(s=\max(0,d-2q-1)\) steps; see the full table and socle recursion in §17. This is not the sphere formula \(i=d-2q\).
+The index arithmetic is now **PROVED**, but it does not by itself establish the full iterated Hall–Laman statement. The nested face subcomplexes \(\Delta_r\), the barred annihilator subspaces, trace pairings, and generic parameter loci must still be shown to commute under each projection. Those diagrammatic and geometric obligations remain OPEN.
 For the geometric half, §9.4 modifies the railway in a subdivision of (operatorname{susp}^iM): it is a singular hypersurface with boundary that is a rational manifold away from the suspension points. The radial projection
 \[
 \psi:\operatorname{susp}^iM\setminus\{\text{suspension points}\}\to M
