@@ -99,7 +99,7 @@ def cross(u: tuple[int, int, int], v: tuple[int, int, int]) -> tuple[int, int, i
     )
 
 
-def build_specialized_jacobian() -> tuple[list[list[int]], list[tuple]]:
+def build_specialized_jacobian() -> tuple[list[list[int]], list[tuple], dict[tuple, tuple[int, int, int]]]:
     """Build the T340 120x120 matrix over F_1009 at the exact t=1/2 pose."""
     isqrt2 = inv(SQRT2)
     isqrt3 = inv(SQRT3)
@@ -136,6 +136,7 @@ def build_specialized_jacobian() -> tuple[list[list[int]], list[tuple]]:
                 point[i] = mul(si, isqrt2)
                 point[j] = mul(sj, isqrt2)
                 panel_origin = origins[("panel", face)]
+                origins[("dap", joint_id)] = tuple(point)
                 rp = tuple((point[c] - panel_origin[c]) % P for c in range(3))
 
                 sx, sy, sz = face
@@ -171,20 +172,13 @@ def build_specialized_jacobian() -> tuple[list[list[int]], list[tuple]]:
 
     if row != 120 or joint_id != 12 or len(body_ids) != 20:
         raise AssertionError("T323/T340 model cardinalities changed")
-    return jacobian, body_ids
+    return jacobian, body_ids, origins
 
 
-def global_se3_generators(body_ids: list[tuple]) -> list[list[int]]:
+def global_se3_generators(
+    body_ids: list[tuple], origins: dict[tuple, tuple[int, int, int]]
+) -> list[list[int]]:
     """Six global translation/rotation columns in body-origin twist coordinates."""
-    isqrt2 = inv(SQRT2)
-    isqrt3 = inv(SQRT3)
-    origins = {}
-    for j in range(12):
-        origins[("dap", j)] = (0, 0, 0)
-    for face in product((1, -1), repeat=3):
-        origins[("panel", face)] = tuple(
-            mul(2, sign, isqrt2, inv(3)) for sign in face
-        )
     g = [[0] * 6 for _ in range(120)]
     for i, body in enumerate(body_ids):
         x, y, z = origins[body]
@@ -214,12 +208,12 @@ def audit() -> dict:
     if SQRT2 * SQRT2 % P != 2 or SQRT3 * SQRT3 % P != 3:
         raise AssertionError("chosen residues are not square roots in F_1009")
 
-    jacobian, body_ids = build_specialized_jacobian()
+    jacobian, body_ids, origins = build_specialized_jacobian()
     modular_rank, pivot_rows, pivot_cols = rank_and_pivots(jacobian)
     minor = [[jacobian[r][c] for c in pivot_cols] for r in pivot_rows]
     minor_det = determinant_mod(minor)
 
-    gauge = global_se3_generators(body_ids)
+    gauge = global_se3_generators(body_ids, origins)
     gauge_rank, _, _ = rank_and_pivots(gauge)
     gauge_annihilated = matrix_product_is_zero(jacobian, gauge)
 
