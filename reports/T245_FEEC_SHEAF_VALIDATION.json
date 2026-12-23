@@ -1,0 +1,92 @@
+{
+  "archive_sha256": {
+    "188D_FINAL_BUNDLE.zip": "a2660035925a63e04e63ba2ccf15496fb2ef76be75dd3ad9c814977324b76aa2",
+    "A13_RGS_PSU_QLG_KAGGLE_BUNDLE.zip": "7ca0cdfeadbe1d693d4f776a5e22d957630b206b842f4b822f3afb578c488922"
+  },
+  "epistemic_classification": {
+    "archive_sha256": "EXACT_CERTIFICATE",
+    "block_bochner_splitting_on_coherent_and_curved": "NUMERIC",
+    "curved_R_SO3_holonomy_obstruction": "NUMERIC",
+    "flat_sheaf_D1_D0_zero": "EXACT_CERTIFICATE",
+    "harmonic_intertwining_defect_for_weighted_AB": "NUMERIC"
+  },
+  "flat_sheaf_chain_err": 0.0,
+  "r_so3_chain_and_holonomy": {
+    "covariant_D1_D0_fro": 17.689538090379866,
+    "is_flat_cochain_complex": false,
+    "max_single_square_holonomy_err": 2.8232796546971737,
+    "n_squares": 240,
+    "naive_kronecker_D1_D0_fro": 39.93243809951363,
+    "square_holonomy_defect_fro": 17.689538090379873
+  },
+  "sectors": {
+    "A": {
+      "coherent_flat_weighted": {
+        "B1_min_eig": 32.40631351913064,
+        "D1_D0_fro": 3.0788565497181806e-15,
+        "F1_mean_eig": -88.41481547425391,
+        "F1_min_eig": -126.43976040749105,
+        "F1_trace": -50926.93371317026
+      },
+      "harmonic_intertwining": {
+        "axes_012": {
+          "intertwining_defect_fro": 2.3478934674451986,
+          "is_exact_harmonic_morphism": false,
+          "kept_axes": [
+            0,
+            1,
+            2
+          ]
+        },
+        "axes_345": {
+          "intertwining_defect_fro": 1.0701246567085285,
+          "is_exact_harmonic_morphism": false,
+          "kept_axes": [
+            3,
+            4,
+            5
+          ]
+        }
+      }
+    },
+    "B": {
+      "coherent_flat_weighted": {
+        "B1_min_eig": 29.614996748058932,
+        "D1_D0_fro": 3.2487026084598016e-15,
+        "F1_mean_eig": -90.88171911378484,
+        "F1_min_eig": -147.98693500713412,
+        "F1_trace": -52347.87020954006
+      },
+      "harmonic_intertwining": {
+        "axes_012": {
+          "intertwining_defect_fro": 2.3547365730859457,
+          "is_exact_harmonic_morphism": false,
+          "kept_axes": [
+            0,
+            1,
+            2
+          ]
+        },
+        "axes_345": {
+          "intertwining_defect_fro": 0.9538006249666738,
+          "is_exact_harmonic_morphism": false,
+          "kept_axes": [
+            3,
+            4,
+            5
+          ]
+        }
+      }
+    }
+  },
+  "title": "T245-FEEC-SHEAF-VALIDATION: Structural Consolidation of #1902",
+  "unweighted_q6_harmonic_control": {
+    "intertwining_defect_fro": 0.0,
+    "is_exact_harmonic_morphism": true,
+    "kept_axes": [
+      0,
+      1,
+      2
+    ]
+  }
+}
