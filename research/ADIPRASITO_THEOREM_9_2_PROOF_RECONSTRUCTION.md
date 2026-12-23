@@ -132,7 +132,7 @@ The left vertical map is the composition of cone maps
 \[
 \mathcal A^k(\pi\Sigma)
 \cong\mathcal A^k(n*\Sigma)
-\xrightarrow{-x_n}
+\xrightarrow{x_n}
 \mathcal A^{k+1}(\operatorname{susp}\Sigma,s*\Sigma),
 \]
 and the right vertical map is the cone isomorphism. The diagram commutes by the relation \(x_n-x_s=\vartheta\) in the chosen linear system. Thus the two multiplication maps are conjugate by isomorphisms. Restricting this diagram to the relevant ideals and their Poincaré-dual subspaces gives the corresponding Hall–Laman equivalence.
@@ -469,7 +469,7 @@ The left vertical map in Lemma 7.5 is not a second absolute link-to-star map. Th
 \[
 \mathcal A^k(\pi\Sigma)
 \cong \mathcal A^k(\mathbf n*\Sigma)
-\xrightarrow{-x_{\mathbf n}}
+\xrightarrow{x_{\mathbf n}}
 \mathcal A^{k+1}(\operatorname{susp}\Sigma,\mathbf s*\Sigma).
 \tag{14.1}
 \]
@@ -587,13 +587,13 @@ where the last expression is read through the projected face-ring identification
 \(\mathcal A^*(\pi\Sigma)\cong\mathcal A^*(\mathbf n*\Sigma)\).
 Thus the first vertical map in Lemma 7.5,
 \[
-F=-x_{\mathbf n}:
+F=x_{\mathbf n}:
 \mathcal A^k(\pi\Sigma)
 \longrightarrow
 \mathcal A^{k+1}(X,\mathbf s*\Sigma),
 \]
 takes each generator \(x_\sigma\) with \(\sigma\notin\Delta\) to the corresponding relative generator
-\(-x_{\mathbf n}x_\sigma\). The sign is uniform and does not change the generated subspace. This proves the required ideal-level correspondence for the unbarred pair in the degrees displayed by Lemma 7.5.
+\(x_{\mathbf n}x_\sigma\). The sign is uniform and does not change the generated subspace. This proves the required ideal-level correspondence for the unbarred pair in the degrees displayed by Lemma 7.5.
 
 The second vertical map is the absolute cone-I identification
 \[
@@ -642,3 +642,47 @@ The same bookkeeping applies at the \(i\)-th suspension in Lemma 9.3 after repla
 **Scope:** this closes the combinatorial generator calculation for the unbarred Hall–Laman ideal and isolates the exact missing pairing check for its annihilator. It does not claim that Lemma 9.3 or Theorem 9.2 is fully proved.
 
 **Source locations:** Adiprasito v4, §5.9 (definition of \(\mathcal K\), its annihilator, and Hall–Laman pairings), lines 1894–1932; Lemma 7.5 and its cone diagram, lines 2537–2574; Theorem 9.2 and Lemma 9.3, lines 3561–3653.
+
+
+## 16. Relative trace normalization for the suspension cone map
+
+The sign in the left vertical arrow is fixed by the source diagram: Lemma 7.5 writes the map as multiplication by (x_n), not by (-x_n). We use that convention throughout §§4.2, 14 and 15. The substitution (x_n\mapsto-\sum_w a_wx_w) in §13 is a different statement: it is the elimination formula for the absolute cone-I parameter and does not change the sign of the relative cone-II arrow.
+
+Let (X=\operatorname{susp}\Sigma=n*\Sigma\cup s*\Sigma), and consider the relative pair ((X,s*\Sigma)). Orient the north cone (n*\Sigma) by the cone orientation for which
+\[
+\partial[n*\Sigma]=[\Sigma].
+\]
+This fixes the relative fundamental class of ((X,s*\Sigma)). Under the cone-II identification, the left vertical map is
+\[
+F(a)=x_n a:
+A^k(\pi\Sigma)\longrightarrow A^{k+1}(X,s*\Sigma).
+\]
+The right cone-I map (G:A^{d-k}(\pi\Sigma)\to A^{d-k}(n*\Sigma)) is induced by the projected face-ring identification; on products represented by base variables it is the same class in the star presentation. Thus, for complementary-degree classes (a,b), the product in the relative top degree is represented by the north-cone class (x_nab). With the above orientation normalization, the relative trace is
+\[
+\deg_{(X,s*\Sigma)}\!\big(F(a)G(b)\big)
+=\deg_{(X,s*\Sigma)}(x_nab)
+=\deg_{\pi\Sigma}(ab).
+\tag{16.1}
+\]
+If the relative fundamental class is given the opposite orientation, the right side is multiplied by (-1). In either convention the scalar is nonzero; the annihilator-transport argument only requires this nonzero scalar, not its sign.
+
+Equation (16.1) is the missing trace compatibility in (15.3). It is not inferred merely from a graded vector-space isomorphism: it uses the relative cone-II multiplication map, the cone-I identification on the opposite factor, and the relative fundamental class represented by the oriented north cone. Consequently, for every subspace/ideal (I\subseteq A^*(\pi\Sigma)) carried by (F) to the indicated relative ideal, orthogonality is preserved:
+\[
+F(I^\perp)=F(I)^\perp,
+\]
+where the orthogonal complements are taken in the paired degrees under the respective Poincaré traces. Indeed, (16.1) gives
+\[
+\deg_{rel}(F(a)G(b))=0\quad\forall a\in I
+\iff
+\deg_{base}(ab)=0\quad\forall a\in I.
+\]
+Since (G) is an isomorphism, this identifies the full annihilator subspace, not just its dimension. Combined with (15.1), this gives the barred Hall–Laman transport for the one-suspension diagram of Lemma 7.5, in the degrees and under the hypotheses stated there.
+
+### Status update
+
+- **PROVED (source sign correction):** the relative cone-II arrow is (+x_n), exactly as printed in Lemma 7.5; the earlier minus signs in §§4.2, 14 and 15 were transcription errors and are corrected.
+- **PROVED (trace identity, oriented cone convention):** equation (16.1), with scalar (+1) for the chosen north-cone orientation and (-1) if the relative orientation is reversed.
+- **PROVED (one-suspension annihilator transport):** the unbarred face-generator identity (15.1) and the trace identity (16.1) together transport the Poincaré-orthogonal/annihilator subspace in Lemma 7.5.
+- **OPEN:** carry this explicit trace normalization through every stage of Lemma 9.3 with its degree shifts and interior-socle quotients; complete the radial railway injections (5′)–(6′) and the §8 manifold induction. No claim of a completed proof of Theorem 9.2 is made.
+
+**Source check:** Adiprasito v4, Lemma 7.5, especially the displayed left map (x_n) and its statement that restriction to ideals and their Poincaré duals gives the Hall–Laman equivalence (PDF pp. 62–63); cone lemmas I–II, §3.6; relative Poincaré pairing, Proposition 3.12. The orientation convention above fixes the otherwise global sign of the relative trace.
