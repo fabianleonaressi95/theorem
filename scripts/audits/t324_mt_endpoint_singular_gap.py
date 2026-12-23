@@ -44,7 +44,9 @@ def quotient_spectrum(lam: float):
         "quotient_nullity": int(Z.shape[1]-rank),
         "smallest_singular": float(singular[-1]),
         "collapsing_nonzero_gap": float(singular[-2]),
-        "next_gap_after_collapsing_mode": float(singular[-3]),
+        "second_collapsing_gap": float(singular[-3]),
+        "next_gap_after_collapsing_pair": float(singular[-4]),
+        "pair_relative_split": float(abs(singular[-2]-singular[-3])/max(singular[-2], 1e-300)),
         "gap_over_delta": float(singular[-2]/(0.5-lam)),
         "rank_tolerance": float(tolerance),
     }
@@ -56,11 +58,15 @@ def audit():
     mean_ratio = float(np.mean(ratios))
     relative_spread = float((max(ratios)-min(ratios))/mean_ratio)
     gaps = [x["collapsing_nonzero_gap"] for x in rows]
-    next_gaps = [x["next_gap_after_collapsing_mode"] for x in rows]
+    second_gaps = [x["second_collapsing_gap"] for x in rows]
+    next_gaps = [x["next_gap_after_collapsing_pair"] for x in rows]
+    pair_splits = [x["pair_relative_split"] for x in rows]
 
     assert all(x["quotient_nullity"] == 1 for x in rows)
     assert all(gaps[i+1] < gaps[i] for i in range(len(gaps)-1))
     assert all(x > 0.0 for x in next_gaps)
+    assert max(pair_splits) < 1e-6
+    assert all(second_gaps[i+1] < second_gaps[i] for i in range(len(second_gaps)-1))
     assert relative_spread < 1e-3
 
     return {
@@ -70,19 +76,22 @@ def audit():
         "method": "one-sided SVD of the 120x114 Jacobian after quotient by global SE(3)",
         "samples": rows,
         "endpoint_asymptotic": {
-            "observed_scaling": "smallest nonzero quotient singular value is linear in delta=1/2-lambda",
+            "observed_scaling": "two equal smallest nonzero quotient singular values collapse linearly in delta=1/2-lambda",
             "estimated_slope": mean_ratio,
             "relative_spread_last_four_ratios": relative_spread,
-            "next_singular_value_minimum_on_samples": min(next_gaps),
+            "second_collapsing_slope": float(np.mean([x["second_collapsing_gap"] / x["delta_to_endpoint"] for x in rows[-4:]])),
+            "maximum_relative_split_of_collapsing_pair": max(pair_splits),
+            "next_singular_value_minimum_after_pair": min(next_gaps),
             "interior_internal_nullity": 1,
-            "inferred_endpoint_internal_nullity": "at least 2 for the continuous labelled Jacobian limit, conditional on stable endpoint labelling",
+            "inferred_endpoint_internal_nullity": "at least 3 for the continuous labelled Jacobian limit (one branch tangent plus two collapsing modes), conditional on stable endpoint labelling",
         },
         "interpretation": (
-            "The M_T endpoint is a genuine singular limit of the constrained mechanism: "
-            "one additional quotient singular value collapses linearly as lambda tends "
-            "to 1/2 from below. This supports at least one extra infinitesimal direction "
-            "in the limiting labelled Jacobian. It does not establish a finite path "
-            "through the endpoint or a continuation onto M_O."
+            "The M_T endpoint is a higher-order singular limit: two nearly equal nonzero "
+            "quotient singular values collapse linearly together as lambda tends to 1/2. "
+            "This supports two extra infinitesimal directions in the limiting labelled "
+            "Jacobian, in addition to the branch tangent, if the endpoint labelling "
+            "extends continuously. It does not establish finite integrability or "
+            "continuation onto M_O."
         ),
         "scope": (
             "Numerical asymptotic evidence only. Exact endpoint rank, the nonlinear "
