@@ -49,3 +49,26 @@ The octahedral *polyhedron* is common as an underlying geometric object, but the
 - **EXACT_PLANE_INCIDENCE:** 8 M_O support planes with multiplicity 1 versus 4 M_T support planes with multiplicity 2.
 - **EXACT_OBSTRUCTION:** no bijection of the eight panel bodies can identify these endpoint plane supports while preserving coincidence and incidence.
 - **OPEN:** whether another continuation, involving a different singular assembly or additional reconfiguration, connects the two mechanisms while respecting all DAP and revolute constraints.
+
+
+## DAP comparison at the same octahedral endpoint
+
+The DAP origins have the same six-point support: the six octahedron vertices (equivalently, the six tetrahedron-edge midpoints). Each vertex carries two DAP sectors in either branch. Their axis-pair incidence, however, is different.
+
+- In M_O, the two DAPs at a fixed octahedron vertex use **two distinct pairs** of adjacent octahedral face-normal lines. The pairs are obtained by fixing one of the other coordinate signs and varying the remaining sign.
+- In M_T, the two DAPs at the midpoint of a tetrahedron edge use the **same pair** of tetrahedron-face normal lines twice. The two coincident sectors arise from the complementary hinge fractions r and 1-r at r=1/2; reversing the material normal on both incident panels does not change the underlying unoriented axis lines.
+
+For a concrete representative, at the octahedron vertex on the positive x-axis the M_O DAP line pairs are
+\[
+\{(+++,++-)\},\qquad \{(+-+,+--)\},
+\]
+where sign triples denote unit face-normal directions. The M_T edge through that vertex has adjacent tetrahedron-face normals with sign triples
+\[
+(+-+),\qquad (++-),
+\]
+and its two coincident DAP copies repeat this same pair. Thus the M_T pair cross-connects one line from each of the two M_O pairs; it is not either M_O DAP pair. The same distinct-versus-repeated pattern holds at all six vertices by cyclic symmetry.
+
+Consequently, although the DAP origin support and multiplicity (two sectors per octahedron vertex) agree, the local DAP axis-pair multiset does not. This supplies a second exact obstruction, independent of the panel-plane multiplicity obstruction, to identifying the two endpoint 20-body configurations by a rigid motion and body permutation.
+
+- **EXACT_DAP_INCIDENCE:** two distinct DAP axis pairs per M_O vertex versus one repeated pair (multiplicity two) per M_T vertex.
+- **EXACT_OBSTRUCTION:** no endpoint bijection can preserve the DAP axis-pair multiset.
