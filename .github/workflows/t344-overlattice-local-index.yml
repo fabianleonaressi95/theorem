@@ -1,0 +1,26 @@
+name: T344 overlattice local index
+on:
+  push:
+    branches:
+      - research/t344-overlattice-local-index
+  pull_request:
+    paths:
+      - "scripts/audits/t344_overlattice_local_index.py"
+      - "tests/test_t344_overlattice_local_index.py"
+      - "research/t344_overlattice_local_index/**"
+      - ".github/workflows/t344-overlattice-local-index.yml"
+permissions:
+  contents: read
+jobs:
+  exact-local-index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run T344 exact local-index audit
+        run: python scripts/audits/t344_overlattice_local_index.py
+      - name: Run T344 tests
+        run: python -m unittest discover -s tests -p 'test_t344_*.py'
