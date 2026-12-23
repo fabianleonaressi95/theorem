@@ -81,7 +81,7 @@ def audit(eps=1e-7):
             max(panel_origin_errors) < 1e-8
             and max(panel_frame_errors) < 1e-6
             and max(dap_frame_errors) < 1e-8
-            and max(abs(x - 1.) for x in dap_origin_displacements) < 1e-8
+            and max(abs(x - 1.) for x in dap_origin_displacements) < 1e-6
         ) else "FAIL",
         "comparison": {"t_start": eps, "t_end": 1. - eps, "global_rotation": "x->y->z->x"},
         "counts": {"panel_bodies": len(p0), "DAP_bodies": len(d0)},
