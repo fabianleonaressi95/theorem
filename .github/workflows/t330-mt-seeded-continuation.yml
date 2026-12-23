@@ -1,0 +1,21 @@
+name: T330 M_T-seeded local continuation
+on:
+  push:
+    branches:
+      - research/t330-mt-seeded-continuation
+  pull_request:
+    branches:
+      - research/t329-mt-distance-singular-monitor
+jobs:
+  mt-seeded-continuation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install numerical dependencies
+        run: python -m pip install numpy==2.2.6 scipy==1.15.3
+      - name: Run T330 independent M_T-seeded continuation
+        run: python scripts/audits/t330_mt_seeded_continuation.py
