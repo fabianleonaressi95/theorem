@@ -153,3 +153,16 @@ This compression is an exact operator identity. It does **not** show that the si
 ## 9. Reproducibility
 
 The statements in this document are finite-dimensional algebra and calculus. They can be checked directly from the definitions; no numerical fitting, external archive, Lean formalization, or physical assumption is needed for the theorem as stated. This document does not claim that a test run or external-data audit has been performed.
+
+
+## 10. Archived-link equivariance checkpoint
+
+A reproducible archive-level audit now compares the two distinct vertex involutions
+\[
+p(g)=g\oplus7,\qquad c(g)=g\oplus63
+\]
+on all 192 archived oriented-edge link matrices. The first checkpoint fixes the fibre identification to \(K_g=I\) at every vertex and checks SO(3) equality, SU(2) direct equality, and SU(2) equality modulo the centre, correcting for reversal of the stored edge orientation.
+
+This is deliberately **not** a test of arbitrary \(K_g\). If the identity-fibre test fails for an involution, that failure does not rule out equivariance with a nontrivial family \(K_g\); it means that such a family must be specified and solved for separately.
+
+The audit is run against the original tracked NPZ archive by the T148 workflow and publishes a JSON artifact. Its output, not an assumption based on the vertex permutation, determines whether complement equivariance holds. The p-map is retained as a regression control. The complement result is not pre-classified as passing.
