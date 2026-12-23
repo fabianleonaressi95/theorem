@@ -50,6 +50,11 @@ def _dot(left, right):
     return sum(x * y for x, y in zip(left, right))
 
 
+def _projectively_distinct(left, right):
+    """Whether two nonzero 3-vectors represent distinct projective objects."""
+    return cross(left, right) != sp.zeros(3, 1)
+
+
 def exact_rational_certificate():
     """Check all six side-line reps, three meet reps and incidences exactly."""
     A = sp.Matrix([1, 0, 1])
@@ -65,7 +70,8 @@ def exact_rational_certificate():
     lines = (AB, ApBp, AC, ApCp, BC, BpCp)
     if any(line == sp.zeros(3, 1) for line in lines):
         return False
-    if any(lines[i] == lines[j] for i, j in ((0, 1), (2, 3), (4, 5))):
+    if any(not _projectively_distinct(lines[i], lines[j])
+           for i, j in ((0, 1), (2, 3), (4, 5))):
         return False
 
     X, Y, Z = side_intersection_representatives(A, Ap, B, Bp, C, Cp)
