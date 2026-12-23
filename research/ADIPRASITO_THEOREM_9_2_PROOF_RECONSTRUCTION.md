@@ -2096,3 +2096,107 @@ The global relation space is contained in ker(C2), checked by the exact identity
 Reproduction: scripts/audits/adiprasipto_torus_c4_vertex_star_kernel_degree2.py (SymPy exact arithmetic over Q). The audit is added to the same PR workflow as the degree-one calculation.
 
 **Status:** degree-one simultaneous star kernel — EXACT_CERTIFICATE; degree-two simultaneous star kernel on this specific 4x3 torus — EXACT_CERTIFICATE; higher degrees, source-relative augmentation square, barred Hall–Laman transport, iterated Lemma 9.3, railway injections (5′)–(6′), §8 induction, and Theorem 9.2 — OPEN. These two degree computations do not establish a general formula for ker^circ.
+
+
+## 34. Exact degree-one matrices for the north-cone star-restriction square
+
+This section supplies a finite exact matrix audit of the absolute cone-I
+naturality square in §§20–21. It uses the rational 3-sphere
+\(\Sigma=C_4*C_3\) and its north suspension cone. The coefficient field is
+\(\mathbb Q\); no floating-point tolerance is used.
+
+### 34.1. Rational model and Artinian quotients
+
+Use the seven vertices \(0,\ldots,6\), with facets
+\[
+\{i,j\}\cup\{4,5,6\},
+\quad
+(i,j)\in\{(0,1),(1,2),(2,3),(0,3)\},
+\]
+where the second factor is the 3-cycle on \(4,5,6\). Thus
+\[
+f(\Sigma)=(7,19,24,12),\qquad \chi(\Sigma)=0.
+\]
+The projected rational coordinates in \(\mathbb Q^4\) are
+\[
+\begin{aligned}
+p_0&=(1,0,0,0),&p_1&=(0,1,0,0),\\
+p_2&=(-1,0,0,0),&p_3&=(0,-1,0,0),\\
+p_4&=(0,0,1,0),&
+p_5&=(0,0,-\tfrac12,1),&
+p_6&=(0,0,-\tfrac12,-1).
+\end{aligned}
+\]
+Adjoin the north vertex \(n=e_5\) and lift each base vertex to
+\((p_v,a_v)\in\mathbb Q^5\), with \(a_v=(v-3)/2\). The Artinian degree-one
+spaces are the variable spaces modulo the row spans of the corresponding
+coordinate matrices. In the ordered base variables \(0,\ldots,6\), the
+global quotient has dimension \(7-4=3\); in the cone variables
+\(n,0,\ldots,6\), it has dimension \(8-5=3\).
+
+With the exact RREF quotient bases selected by the audit, the global cone-I
+matrix is
+\[
+T_n=I_3.
+\]
+This is the coordinate-elimination map \(x_n\mapsto-\sum_v a_vx_v\),
+\(x_v\mapsto x_v\), expressed in the chosen quotient bases.
+
+### 34.2. Every closed face-star square
+
+For each face \(\sigma\in\Sigma\), including the empty face, let
+\(V_\sigma\) be the vertex set of \(\operatorname{st}_\sigma\Sigma\).
+The corresponding cone star has vertex set \(\{n\}\cup V_\sigma\).
+Let \(R_\sigma\) and \(R_{n*\sigma}\) be the degree-one restriction
+matrices from the two global Artinian quotients, and let \(T_{n,\sigma}\)
+be the local cone-I map. The audit checks, as an exact rational matrix
+identity,
+\[
+\boxed{T_{n,\sigma}R_\sigma
+      -R_{n*\sigma}T_n=0.}
+\]
+All 63 faces are checked. The local quotient dimensions occur with
+multiplicities
+\[
+\dim A^1(\operatorname{st}_\sigma\pi\Sigma)=
+\begin{cases}
+0&12\text{ faces},\\
+1&28\text{ faces},\\
+2&19\text{ faces},\\
+3&4\text{ faces},
+\end{cases}
+\]
+and the cone-star quotient has the same dimension in each case.
+Every defect matrix has exact rank zero.
+
+For the simultaneous vertex-star restriction map, stacking the seven
+vertex-star restrictions gives matrices of shape \(17\times3\) on both
+sides. Their ranks are both \(3\), their kernels are both zero, and
+\[
+R_{\mathrm{vertices},\,n}\,T_n
+=R_{\mathrm{vertices}}.
+\]
+Thus the degree-one interior-star kernel is transported exactly in this
+finite model (both kernels happen to vanish).
+
+### 34.3. Reproduction and limits
+
+Run the command:
+python scripts/audits/adiprasipto_north_cone_star_naturality.py
+
+The workflow .github/workflows/adiprasipto-north-cone-star-naturality.yml
+runs the exact audit on pull requests and pushes to main.
+
+**Status:**
+- **EXACT_CERTIFICATE:** degree-one cone-I restriction squares for all 63
+  face-stars of this rational \(\Sigma=C_4*C_3\) model.
+- **EXACT_CERTIFICATE:** simultaneous degree-one vertex-star square and
+  equality of its two kernels in this model.
+- **OPEN:** higher-degree matrices, arbitrary rational \(\Sigma\), the
+  relative Cone-II square, the source-defined Hall–Laman target quotient,
+  the barred stress-image transport, and the general iterated Lemma 9.3.
+- **OPEN:** Theorem 9.2 and its Track B Q6 application.
+
+This is an exact finite-model certificate for the absolute cone-I star
+naturality calculation. It is not a universal proof of the source-specific
+socle or Hall–Laman statements.
