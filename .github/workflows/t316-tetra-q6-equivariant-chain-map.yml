@@ -1,0 +1,31 @@
+name: T316 tetrahedral boundary to Q6 equivariant chain map
+
+on:
+  push:
+    branches:
+      - main
+      - "research/t316-*"
+    paths:
+      - "scripts/audits/t316_equivariant_tetra_q6_chain_map.py"
+      - "tests/test_t316_equivariant_tetra_q6_chain_map.py"
+      - "research/T316_TETRAHEDRAL_BOUNDARY_Q6_EQUIVARIANT_CHAIN_MAP.md"
+      - ".github/workflows/t316-tetra-q6-equivariant-chain-map.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/t316_equivariant_tetra_q6_chain_map.py"
+      - "tests/test_t316_equivariant_tetra_q6_chain_map.py"
+      - "research/T316_TETRAHEDRAL_BOUNDARY_Q6_EQUIVARIANT_CHAIN_MAP.md"
+      - ".github/workflows/t316-tetra-q6-equivariant-chain-map.yml"
+
+jobs:
+  exact-chain-map:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact S4-equivariant chain-map audit
+        run: python3 scripts/audits/t316_equivariant_tetra_q6_chain_map.py
+      - name: Run focused test
+        run: python3 -m pytest -q tests/test_t316_equivariant_tetra_q6_chain_map.py
