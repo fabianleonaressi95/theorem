@@ -54,8 +54,9 @@ def audit():
         centroid = sum(v, sp.zeros(3, 1))/3
         expected_normal = sp.Matrix(signs)/sqrt3
         cross = (v[1]-v[0]).cross(v[2]-v[0])
-        assert all(zero(cross[i] - sp.Rational(1,2)*signs[i]) for i in range(3))
-        assert all(zero(cross[i] - sp.sqrt(cross.dot(cross))*expected_normal[i]) for i in range(3))
+        orientation = signs[0]*signs[1]*signs[2]
+        assert all(zero(cross[i] - sp.Rational(orientation,2)*signs[i]) for i in range(3))
+        assert all(zero(cross[i] - orientation*sqrt3/2*expected_normal[i]) for i in range(3))
         normal_checks += 1
         for a,b in ((0,1),(1,2),(2,0)):
             assert zero((v[a]-v[b]).dot(v[a]-v[b]) - 1)
