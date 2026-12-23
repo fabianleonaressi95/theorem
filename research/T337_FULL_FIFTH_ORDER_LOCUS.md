@@ -1,21 +1,11 @@
-# T337 — Fifth-order compatibility on the full T335 locus
+# T337 — Fifth-order test on the T335 locus
 
-**Epistemic status: EXACT_FIFTH_ORDER_POLYNOMIAL_IDEAL**, conditional on the idealized endpoint hinge model T329–T336.
+**Status:** `EXACT_FIFTH_ORDER_POLYNOMIAL_IDEAL`, conditional on the endpoint model T329–T336.
 
-## Question
+T337 asks whether the full 14-parameter fourth-order T335 locus admits a fifth-order jet in direction `[1:1:1]`.
 
-Does any point in the complete fourteen-dimensional T335 fourth-order compatibility locus admit a fifth-order endpoint jet for the real internal tangent direction [1:1:1]?
+The audit reconstructs the exact 120×120 Jacobian and 24 hinge constraints over `QQ`, rebuilds the T334–T335 solution locus, solves for snap, and computes the fifth-order left-kernel ideal over all 14 parameters.
 
-## Method
+**Reading the result:** a unit ideal excludes fifth-order extensions on this affine locus; a proper ideal gives a necessary compatibility locus only. Neither result proves nonlinear integrability, convergence, or a path between `M_T` and `M_O`.
 
-- Reconstruct the exact 120×120 endpoint Jacobian over QQ and all 24 hinge incidences.
-- Rebuild the T334 seven-dimensional acceleration plane and T335 fourth-order ideal.
-- Parameterize all fourteen free coordinates of the T335 affine locus; do not select only its canonical zero-parameter point.
-- Solve the fourth-order linear system symbolically for snap over the full locus.
-- Project the fifth-order forcing to ker(J.T) and compute the resulting polynomial ideal over QQ.
-
-## Interpretation
-
-A unit fifth-order ideal would exclude every fifth-order extension on this entire affine T335 locus. A proper ideal gives a necessary algebraic compatibility locus, not a proof of formal-series convergence or nonlinear integrability. Neither outcome proves a finite path from M_T to M_O.
-
-The CI status PASS means the exact algebraic computation and invariant checks ran successfully; the mathematical classification is reported separately.
+CI PASS certifies execution and internal checks, not a global mechanism theorem.
