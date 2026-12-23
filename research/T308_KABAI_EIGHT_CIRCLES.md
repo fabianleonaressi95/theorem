@@ -53,6 +53,12 @@ Scaling all coordinates by 2 Sqrt[2] sends R^2 to 3, the face-circle radius squa
 
 The source geometry therefore consists of small circles (face circumcircles on the common circumsphere), not great circles: their plane distance from the sphere centre is nonzero. The phrase “large circles” in informal descriptions must not be read as the technical term “great circles”.
 
+### Rendering torus versus exact circle
+
+Wolfram's built-in short form `Torus[{r_inner,r_outer}]` uses inner and outer radii at the origin. Thus `Torus[{r,r+0.03}]` is a thin toroidal rendering shell of radial thickness 0.03; its centreline radius is r+0.015. The exact geometric face circumcircle remains the triangle's circumcircle of radius r=1/Sqrt[3]. The torus is a rendering device and should not be substituted for the exact circle equation.
+
+The displayed fragment through `tet1={t3,t4}` contains four Torus primitives: t3 contains two copies and t4 transforms those two copies. It does not, by itself, show all eight circle primitives claimed for the complete construction. The omitted notebook definitions must supply the remaining group or explain the full assembly; this is why the complete final graphics source remains a verification item. See the Wolfram built-in documentation: https://reference.wolfram.com/language/ref/Torus.html.
+
 **Source-extract boundary:** the supplied snippet constructs tet1={t3,t4} but does not include all later notebook definitions. The metric/similarity derivation above certifies the face-circle geometry; an independent audit of the complete eight-object graphics assembly still requires the full .nb/.wl source.
 
 ## 3. Exact S4 action and the T306 bridge
