@@ -156,16 +156,9 @@ def audit():
     ).items()))
     disconnected_orbit_representatives = [
         record["representative_mask"] for record in orbits
-        if record["connectedness_profile"].get("2", 0)
+        if record["connectedness_profile"].get(2, 0)
     ]
 
-    expected_profiles = {
-        ((4, 6, 3), (4, 6, 3)): 8,
-        ((8, 12, 5),): 56,
-    }
-    normalized_profiles = {
-        str(profile): count for profile, count in component_size_profiles.items()
-    }
     status = (
         len(reports) == 64
         and component_histogram == {1: 56, 2: 8}
@@ -208,6 +201,7 @@ def audit():
         "s4_orbit_count": len(orbits),
         "s4_orbit_size_histogram": orbit_histogram,
         "s4_orbit_connectedness_profiles": orbits,
+        "disconnected_orbit_representatives": disconnected_orbit_representatives,
         "s4_invariance_checks": equivariance_checks,
         "interpretation": (
             "The 64 endpoint pairing assignments split into 56 connected "
