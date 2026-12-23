@@ -1,0 +1,49 @@
+{
+  "status": "EXACT_FORMULA_REDUCTION_CI_VERIFIED",
+  "parent_prs": [
+    1543,
+    1544
+  ],
+  "convention": "G(g)+mu_g2*V_g=0; G(f)+mu_f2*V_f=0; beta dual beta_(4-n), X inverse",
+  "metric_ansatz": [
+    "g: -N^2 dt^2 + dl^2 + R_g^2 dOmega^2",
+    "f: -N_f^2 dt^2 + L_f^2 dl^2 + R_f^2 dOmega^2"
+  ],
+  "square_root_eigenvalues": [
+    "N_f/N",
+    "L_f",
+    "R_f/R_g",
+    "R_f/R_g"
+  ],
+  "exact_checks": [
+    "general diagonal spherical Einstein tensor formulas",
+    "HR diagonal potential via elementary symmetric polynomials",
+    "six coupled diagonal residual components"
+  ],
+  "numeric_regressions": [
+    "Schwarzschild vacuum",
+    "Ellis throat Einstein tensor",
+    "proportional X=cI isotropy",
+    "radial-temporal potential factorization",
+    "positive principal branch enforcement"
+  ],
+  "open": [
+    "coupled ODE solution",
+    "two-ended asymptotic flatness",
+    "PSU-derived beta coefficients",
+    "perturbative stability",
+    "continuum Q6 lift"
+  ],
+  "ci": {
+    "run_id": 50482783424,
+    "run_number": 6,
+    "conclusion": "success",
+    "tested_merge_ref": "d96e9c304ff1a97eba898931bc21895247c942a8",
+    "tested_head_sha": "8fcf5f3be856cda2a2899d70dec2551a6e3d492b",
+    "pytest": "6 passed in 0.12s",
+    "audit": "success",
+    "artifact_id": 17307623270,
+    "artifact_sha256": "b8f7d09bad4879ecd8ee96fbf680443a32e7e6b060bf8509d106bd6c9376e3e2"
+  },
+  "correction": "Initial CI exposed a temporal eigenvalue lookup bug (N_f read from g_metric); corrected to f_metric[N]/g_metric[N] and reverified on PR merge ref."
+}

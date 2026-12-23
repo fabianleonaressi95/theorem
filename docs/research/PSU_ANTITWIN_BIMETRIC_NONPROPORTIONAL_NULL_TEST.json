@@ -1,0 +1,27 @@
+{
+  "status": "EXACT_ALGEBRAIC_IDENTITY_DYNAMICAL_REALIZATION_OPEN",
+  "parent_pr": 1542,
+  "ansatz": "conditional Hassan-Rosen bimetric interaction",
+  "assumptions": [
+    "common identified manifold",
+    "diagonal spherical metrics",
+    "principal real square-root branch",
+    "x_t,x_l,x_omega > 0",
+    "physical metric g_plus",
+    "T_int^mu_nu = -m^2 M_eff^2 V^mu_nu"
+  ],
+  "formula": "T_kk = -m^2 M_eff^2 (x_t-x_l) (-beta_1 + 2 beta_2 x_omega - beta_3 x_omega^2)",
+  "negative_condition": "(x_t-x_l) * (-beta_1 + 2 beta_2 x_omega - beta_3 x_omega^2) > 0",
+  "proportional_branch": "x_t = x_l implies T_kk = 0",
+  "algebraic_sign_possibility": true,
+  "full_bimetric_solution": false,
+  "regular_two_ended_throat": false,
+  "psu_derived_beta_coefficients": false,
+  "stability_proven": false,
+  "q6_continuum_lift": false,
+  "epistemic": {
+    "formula": "EXACT_ALGEBRAIC_UNDER_STATED_ANSATZ",
+    "sign": "CONDITIONAL",
+    "physical_psu_realization": "OPEN"
+  }
+}\n
