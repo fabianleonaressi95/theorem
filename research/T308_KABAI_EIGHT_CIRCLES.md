@@ -31,13 +31,17 @@ This paper is important background, but it is a distinct mathematical problem: i
 
 ## 2. Exact similarity derivation from Kabai's supplied Wolfram code extract
 
-Let v1=(1,1,1), v2=(1,-1,-1), v3=(-1,1,-1), v4=(-1,-1,1). Then |vi|^2=3, vi·vj=-1 for i≠j, and sum_i vi=0. These are the four outward face-normal directions of a regular tetrahedron, scaled to squared norm 3. Their opposites encode the four face planes of the interpenetrating tetrahedron. The eight directions ±v_i are the vertices of a cube (up to orientation and scale).
+Let v1=(1,1,1), v2=(1,-1,-1), v3=(-1,1,-1), v4=(-1,-1,1). Then |vi|^2=3, vi·vj=-1 for i≠j, and sum_i vi=0. These are the four vertices of a regular tetrahedron, scaled to squared norm 3. The four face planes of this tetrahedron are v_i dot x=-1; the opposite tetrahedron has face planes v_i dot x=+1. Thus the eight plane-normal directions ±v_i are the vertices of a cube (up to orientation and scale).
 
 For each tetrahedral normal and each sign define Ci^eps = {x : |x|^2=3 and vi·x=eps}, eps in {-1,+1}. This gives exactly eight plane/sphere sections. Each plane has squared distance 1/3 from the origin, and every section has squared radius r^2=8/3. On the unit-normalized ambient sphere the squared radius is 8/9. None is a great circle.
 
 ### Incidence
 
-For a tetrahedron vertex vj, the inner products are 3 for i=j and -1 for the other three indices. Hence each vj lies on exactly the three circles Ci^- with i≠j. Its antipode lies on the corresponding three positive-offset circles.
+For a tetrahedron vertex vj, the inner products are 3 for i=j and -1 for the other three indices. Hence each vj lies on exactly the three face circles Ci^- with i≠j. Its antipode lies on the corresponding three positive-offset circles.
+
+### Circle-intersection graph
+
+For i≠j, the Gram matrix of the two plane normals is [[3,-1],[-1,3]]. The minimum squared distance from the origin to the line of intersection of v_i dot x=eps and v_j dot x=eta is (3+eps*eta)/4, hence either 1 or 1/2. Both are strictly below the sphere radius squared 3, so every such pair intersects in exactly two points on the sphere. The two circles with the same i and opposite offsets are parallel and disjoint. Therefore the intersection graph is exactly K_{2,2,2,2}: 4 disjoint opposite pairs and 24 intersecting pairs, each meeting in two points.
 
 ### Coordinate derivation from the supplied Wolfram excerpt
 
@@ -96,7 +100,7 @@ The implementation uses only the Python standard library and exact Fraction arit
 | Tetrahedron Gram matrix and four antipodal vertices | EXACT_CERTIFICATE |
 | Eight exact plane/sphere sections and r^2=8/3 | EXACT_CERTIFICATE |
 | Similarity factor 2 Sqrt[2] from the supplied Kabai face construction to T308 scale | EXACT_CERTIFICATE |
-| Three-circle incidence at each tetra vertex and antipode in the candidate model | EXACT_CERTIFICATE |
+| Three-circle incidence at each tetra vertex and antipode | EXACT_CERTIFICATE |\n| Circle-intersection graph K_{2,2,2,2} and two intersection points per adjacent pair | EXACT_CERTIFICATE |
 | All 24 S4 actions and 576 representation products | EXACT_CERTIFICATE |
 | Exact similarity of the supplied Wolfram face construction with the T308 equations | EXACT_CERTIFICATE from supplied extract |\n| Independent identity of the complete Cloud notebook's final eight-object assembly | CONDITIONAL / OPEN pending full source |
 | Identification with the actual T306 moving frames | CONDITIONAL |
