@@ -1233,45 +1233,15 @@ Restricting (22.5) to this star gives the local pair
 \]
 and the same partial derivative \(\partial_n\). Hence the local restriction square commutes for every generator of the partitioned star space. Taking spans gives the corresponding star-space transport; no direct-sum assertion is needed.
 
-### 22.3. Consequence for the restriction-kernel modules
+### 22.3. Limit of the calculation
 
-Let \(r_\Delta\) and \(r_Y\) denote the restriction maps defining the relevant unbarred modules, after passage to the interior-socle quotients:
+The commutative squares above are calculations on raw relative face-module/polynomial representatives. They do not yet identify their vertical maps with the source-defined restrictions
 \[
-\mathcal K^k(\Sigma,\Delta)=\ker r_\Delta,
-\qquad
-\mathcal K^{k+1}(X,Y)=\ker r_Y.
+\mathcal B^*(M)\longrightarrow\mathcal B^*(\Delta\subset M),
 \]
-The socle splitting in §14 identifies the source and target quotients with the base and relative north-star summands. Equation (22.2), respectively its induced quotient square, gives
-\[
-r_Y\,T_n=T_{n,\Delta}\,r_\Delta,
-\tag{22.6}
-\]
-where \(T_n\) is the relative Cone-II isomorphism and \(T_{n,\Delta}\) is its restriction to \((Y,A)\). Both horizontal maps are isomorphisms by Cone lemma II and the same compatible coordinate choice. Therefore
-\[
-T_n(\mathcal K^k(\Sigma,\Delta))
-=T_n(\ker r_\Delta)
-=\ker r_Y
-=\mathcal K^{k+1}(X,Y).
-\tag{22.7}
-\]
-The reverse inclusion is valid because both horizontal maps are isomorphisms. This proves equality of the restriction kernels, not merely inclusion.
+and therefore do not imply an equality of the source-defined \(\mathcal K\)-kernels. In particular, no barred/partitioned Weil-dual transport follows until the exact quotient target and its star restrictions have been constructed.
 
-For the barred/star-kernel version, the same argument is applied to the direct sum of the local restrictions indexed by \(\sigma\notin\Delta\). The corrected face calculation (19.1) identifies these indices bijectively with the external faces \(n*\sigma\) of \((X,Y)\). Equation (22.5) commutes on each summand, so its direct sum commutes, and the kernels are carried isomorphically. This is the precise module statement needed for the unbarred and barred restriction-kernel transports; it does not use the withdrawn monomial-generator formula from §15.
-
-### 22.4. What is now proved, and the remaining pairing issue
-
-- **PROVED (one-step relative restriction square):** (22.2) on relative face modules, and (22.5) on the Cone-II stress spaces, in the common projected-coordinate realization.
-- **PROVED (one-step kernel transport):** (22.7), provided the restriction targets are the source's induced relative restriction/stress modules and the Artinian reductions are chosen compatibly under restriction.
-- **PROVED (barred star-kernel transport):** the direct-sum star restriction square commutes componentwise for the external north-cone faces.
-- **SOURCE-VERIFIED:** Cone lemma II is the partial derivative isomorphism; relative stars of manifolds with boundary are defined pairwise; the suspension splitting commutes with the socle decomposition.
-- **STILL OPEN:** the explicit scalar of the Weil/Poincaré trace under the relative Cone-II map and the matching orthogonal-complement identification for the barred Hall–Laman pairing. The restriction square alone does not prove that the pairing is preserved up to a nonzero scalar.
-- **STILL OPEN:** compatibility of these one-step squares with all iterated \(\Delta_i\), radial railway injections (5′)–(6′), and the §8 induction.
-
-Thus the relative cone-II module naturality is now closed at one suspension step in the stated compatible-coordinate model. Theorem 9.2 is not claimed complete: its trace/Weil-duality and manifold railway dependencies remain.
-
-**Source locations:** Adiprasito v4, cone lemmas 3.2–3.3 and the stress interpretation of \(\mathcal A_k\), PDF lines 411–429 and 578–601; relative-star convention for manifolds with boundary, lines 1283–1289; Lemma 7.5 and its cone diagram, lines 1946–1989; Lemma 9.3 and the socle splitting, lines 2734–2776.
-
-
+**Status:** raw polynomial commutation — PROVED under the stated coordinate restrictions; source-defined \(\mathcal K\)-module transport — OPEN; barred/Weil-dual transport — OPEN; trace normalization — OPEN.
 
 ## 23. Audit correction: §22 does not yet prove the source's K-module naturality
 
