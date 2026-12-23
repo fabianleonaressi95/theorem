@@ -34,9 +34,9 @@ class RelativeAugmentationMatrixTests(unittest.TestCase):
 
     def test_surjectivity_and_target_identity_are_separate_gates(self):
         payload = self.payload()
-        payload["maps"]["CII"] = [["1", "0"]]
+        payload["maps"]["CII"] = [["1", "0"], ["0", "0"]]
         payload["maps"]["T"] = [["2", "0"], ["0", "0"]]
-        payload["maps"]["R1"] = [["2"], ["0"]]
+        payload["maps"]["R1"] = [["2", "0"], ["0", "0"]]
         result = verify(payload)
         self.assertTrue(result["augmentation_square_exact"])
         self.assertFalse(result["CII_surjective_onto_declared_B1"])
