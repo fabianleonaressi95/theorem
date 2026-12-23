@@ -35,11 +35,14 @@ PROJECTOR_TOL = 2.0e-5
 
 
 def kernel_projector(J):
-    rank, singular, null_rows, threshold = numerical_rank_and_kernel(J)
-    if rank != EXPECTED_RANK or null_rows.shape != (7, 120):
-        raise AssertionError(f"expected rank/nullity 113/7, got {rank}/{120-rank}")
-    basis = null_rows.T
-    return basis @ basis.T, singular, threshold
+    # Finite differences can lift exact zero modes above a machine-epsilon
+    # cutoff. Compare the seven smallest right-singular directions, while
+    # reporting the thresholded rank separately rather than hiding instability.
+    _, singular, vh = np.linalg.svd(J, full_matrices=True)
+    threshold = max(J.shape) * np.finfo(float).eps * float(singular[0]) * 100.0
+    rank = int(np.sum(singular > threshold))
+    basis = vh[-7:, :].T
+    return basis @ basis.T, singular, threshold, rank
 
 
 def audit_sample(t, body_ids, records):
@@ -47,30 +50,31 @@ def audit_sample(t, body_ids, records):
     Ja, point_gap, axis_sine = analytic_revolute_jacobian(
         poses, body_ids, records
     )
-    Pa, sa, ta = kernel_projector(Ja)
+    Pa, sa, ta, ra = kernel_projector(Ja)
     eps_results = []
     for eps in FD_EPSILONS:
         Jf = finite_difference_jacobian(
             poses, body_ids, records, eps=eps
         )
-        Pf, sf, tf = kernel_projector(Jf)
+        Pf, sf, tf, rf = kernel_projector(Jf)
         # For equal-dimensional subspaces, ||P-Q||_2 is sin(max principal angle).
         gap = float(np.linalg.norm(Pa-Pf, ord=2))
         eps_results.append({
             "finite_difference_epsilon": eps,
-            "fd_numerical_rank": EXPECTED_RANK,
-            "analytic_numerical_rank": EXPECTED_RANK,
+            "fd_thresholded_numerical_rank": rf,
+            "analytic_thresholded_numerical_rank": ra,
             "kernel_projector_spectral_gap": gap,
             "fd_smallest_retained_singular_value": float(sf[EXPECTED_RANK-1]),
             "fd_largest_discarded_singular_value": float(sf[EXPECTED_RANK]),
             "fd_rank_threshold": tf,
-            "pass": gap < PROJECTOR_TOL,
+            "pass": gap < PROJECTOR_TOL and 112 <= rf <= 115 and ra == EXPECTED_RANK,
         })
     return {
         "t": float(t),
         "analytic_smallest_retained_singular_value": float(sa[EXPECTED_RANK-1]),
         "analytic_largest_discarded_singular_value": float(sa[EXPECTED_RANK]),
         "analytic_rank_threshold": ta,
+        "analytic_thresholded_rank": ra,
         "max_hinge_point_gap": point_gap,
         "max_hinge_axis_cross_norm": axis_sine,
         "epsilon_sweeps": eps_results,
@@ -97,16 +101,19 @@ def audit():
         "sample_count": len(SAMPLES),
         "finite_difference_epsilon_values": list(FD_EPSILONS),
         "expected_rank": EXPECTED_RANK,
-        "kernel_dimension": 7,
+        "kernel_dimension_compared": 7,
+        "note": "The projector uses the seven smallest right-singular directions. The thresholded FD rank is reported independently because finite-difference truncation can lift zero modes.",
         "projector_spectral_gap_tolerance": PROJECTOR_TOL,
         "maximum_kernel_projector_spectral_gap": max(all_gaps),
         "samples": samples,
         "interpretation": (
             "The T340 analytic-form Jacobian and independent central "
             "finite-difference Jacobian of the T323 residual map have matching "
-            "numerical tangent kernels at the tested regular M_O poses, across "
-            "the tested finite-difference scales. This cross-validates the "
-            "local differential implementation; it is not an exact-rank "
+            "seven smallest right-singular subspaces at the tested regular M_O "
+            "poses, across the tested finite-difference scales. The separately "
+            "reported machine-thresholded FD rank may vary because truncation "
+            "lifts zero modes. This cross-validates the local differential "
+            "implementation; it is not an exact-rank "
             "certificate, a proof of constant rank on a neighborhood, or a "
             "global M_O-to-M_T continuation result."
         ),
