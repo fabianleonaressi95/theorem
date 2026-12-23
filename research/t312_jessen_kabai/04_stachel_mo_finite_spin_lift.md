@@ -19,7 +19,7 @@ No local joint coordinates are re-fitted at later samples.
 Results:
 - 8 panel bodies and 12 DAP bodies;
 - 24 revolute-joint records (two body incidences per DAP sector);
-- maximum fixed-local-transform residual is reported by the CI log;
+- maximum fixed-local-transform residual: 4.9960 × 10⁻¹⁶ over all 24 joint incidences and 2401 samples;
 - every panel retains three unit-separated hinge points and three parallel
   local hinge axes;
 - each DAP retains two axes through its local origin, with direction dot
@@ -51,14 +51,24 @@ Stachel parameter interval 0<t<1. The endpoint is not a closed loop in
 the full rigid-body configuration space. Consequently there is no
 gauge-invariant closed-loop Spin holonomy to report for this M_O interval.
 
-The panel-body open-path lifts end at quaternions with scalar part 1/2
-(corresponding to 120-degree rotations); the DAP-body open-path lifts
-end at +1. These are open-path transport data, not a 2pi -> -1
+The panel-body open-path lifts end at quaternions with scalar part
+0.50000075 (limit 1/2), corresponding to 120-degree rotations; the
+DAP-body open-path lifts end at +1 to numerical precision. The panel
+endpoint-angle error from 2π/3 is 1.73 × 10⁻⁶ rad, and every DAP-origin
+displacement is 0.9999995 (limit 1). These are open-path transport data, not a 2pi -> -1
 monodromy. The earlier isolated T307 panel loop cannot be transferred
 to the complete Stachel linkage without constructing and validating an
 additional closed continuation of all 20 bodies.
 
-## 3. Interpretation and limits
+## 3. CI result
+
+GitHub Actions run #57 completed successfully. All eight T312 workflow
+audits passed, including this 2401-sample finite-joint and bodywise Spin
+lift check. The preceding run #56 stopped at the new audit because NumPy
+was not installed in the workflow environment; the workflow now installs
+NumPy explicitly before executing the Stachel pose audit.
+
+## 4. Interpretation and limits
 
 This audit establishes a finite kinematic compatibility check along the
 published M_O branch, in addition to the prior rank-113/nullity-7
@@ -67,7 +77,7 @@ the separate tetrahedral branch M_T, or a full 2pi/4pi motion. It also
 does not validate physical CAD tolerances, actuation, loads, collisions,
 or dynamics.
 
-## 4. Reproduction
+## 5. Reproduction
 
     python3 scripts/audits/t312_stachel_mo_finite_spin_lift.py
 
