@@ -136,12 +136,22 @@ def audit():
         velocity, acceleration, poses, records, body_index
     )
     jerk_general, _ = J.gauss_jordan_solve(-cubic_rhs)
+    # Some acceleration coordinates can disappear from the solved jerk
+    # expression when the corresponding acceleration direction lies in the
+    # kernel of the third-order forcing map.  They remain genuine coordinates
+    # of the T334 affine acceleration plane and must still be retained in the
+    # fourth-order ideal's ambient parameter ring.
     jerk_params = sorted(
-        set().union(*(entry.free_symbols for entry in jerk_general)), key=str
+        set(accel_symbols)
+        | set().union(*(entry.free_symbols for entry in jerk_general)),
+        key=str,
     )
-    if len(jerk_params) != 16:
+    if len(accel_free) != 7 or len(jerk_params) != 16:
         raise AssertionError(
-            f"expected 7 acceleration plus 9 jerk parameters, got {len(jerk_params)}"
+            "expected the full 7-dimensional acceleration plane plus "
+            f"9 jerk-kernel coordinates, got {len(accel_free)} acceleration "
+            f"and {len(jerk_params) - len(accel_symbols)} jerk/visible coordinates "
+            f"(total {len(jerk_params)})"
         )
     if J*jerk_general + cubic_rhs != Matrix.zeros(120, 1):
         raise AssertionError("jerk family does not solve the third-order equations")
