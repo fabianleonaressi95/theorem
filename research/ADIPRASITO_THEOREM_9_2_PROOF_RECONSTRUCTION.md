@@ -352,3 +352,53 @@ The vertical arrows here mean the socle identifications, not maps defined on all
 - **OPEN (Hall–Laman restriction):** after the quotient map is established, verify separately that the squarefree monomial ideal and its Poincaré-dual subspace are carried to the designated ideal and dual subspace. Socle naturality alone does not prove this ideal-level compatibility.
 
 **Source locations:** Adiprasito, §§3.7–3.9: Proposition 3.9 and its double-complex proof; Lemma 3.7; Corollary 3.10 and its deletion diagram. These are the exact source tools for the remaining naturality check.
+
+
+## 12. Explicit algebra map for Cone lemma I
+
+The algebraic criterion of §11.2 can be verified directly for the geometric cone-I map. This closes the socle-naturality part of the right vertical arrow, provided the suspension diagram uses the same induced coordinate system (as in Lemma 7.5).
+
+Let \(v\) be a vertex of a proper geometric simplicial complex \(X\subset\mathbb R^d\), and put \(L=\operatorname{lk}_vX\), \(S=\operatorname{st}_vX=v*L\). Choose linear coordinates so that \(v=e_d\). For each vertex \(w\) of \(L\), write
+\[
+w=\bar w+a_w e_d,\qquad \bar w\in e_d^\perp.
+\]
+The face ring of the star is
+\[
+\mathbb R[S]=\mathbb R[L][x_v],
+\]
+because \(S\) is the simplicial cone over \(L\). Its coordinate linear system of parameters consists of
+\[
+\theta_j=\sum_{w\in L^{(0)}}(\bar w)_j x_w
+\quad(1\le j<d),\qquad
+\theta_d=x_v+\sum_{w\in L^{(0)}}a_wx_w.
+\]
+The last equation has coefficient \(1\) on \(x_v\). Hence quotienting \(\mathbb R[S]\) by \(\theta_d\) eliminates \(x_v\), and the remaining \(d-1\) equations are exactly the coordinate system of parameters of the projected link \(L\subset e_d^\perp\). Therefore
+\[
+A^*(S)
+=\frac{\mathbb R[L][x_v]}{(\theta_1,\ldots,\theta_{d-1},\theta_d)}
+\cong
+\frac{\mathbb R[L]}{(\theta_1,\ldots,\theta_{d-1})}
+=A^*(L).
+\]
+The isomorphism is induced by the inclusion of the link variables and the substitution
+\[
+x_v\longmapsto-\sum_w a_wx_w.
+\]
+It is an isomorphism of graded algebras, not merely a degreewise vector-space isomorphism. It sends the positive-degree ideal onto the positive-degree ideal. Consequently it sends the socle, defined as the annihilator of that ideal, onto the socle. Since it preserves grading and the top degree of the two identified Artinian rings, it also sends the interior-socle truncation onto the corresponding truncation.
+
+This gives the required induced quotient isomorphism
+\[
+A^*(L)/\operatorname{Soc}^{\circ}(L)
+\ \xrightarrow{\ \sim\ }\
+A^*(S)/\operatorname{Soc}^{\circ}(S)
+\]
+for the cone-I coordinate map. The argument is independent of dimension counts and uses only the explicit face-ring presentation and elimination of the cone variable.
+
+**Scope check for Lemma 7.5.** The proof above applies to the right arrow whenever its star and link are related by the geometric cone construction and the chosen parameters are the projected coordinates specified in §3.6. Lemma 7.5 uses precisely the cone-I identification; the remaining bookkeeping is to substitute its actual \(X,n_i,r\) into the displayed coordinate formula and confirm that the relative module notation in the diagram is the ordinary star module on this right arrow (the left arrow is the relative-star/cone-II map and is not covered by this argument).
+
+**Updated status:**
+- **PROVED:** Cone lemma I preserves the graded algebra structure, irrelevant ideal, full socle, and interior-socle truncation under the explicit coordinate elimination above.
+- **PROVED:** the induced right cone map descends to the interior-socle quotient for the absolute star/link modules in this coordinate model.
+- **OPEN:** verify the relative-module identification and write the resulting barred Lemma 7.5 diagram with its exact degrees and maps. This is now a notation/relative-module compatibility check, not an unstructured socle-naturality problem.
+- **OPEN:** Hall–Laman ideal and Poincaré-dual subspace compatibility, and the remaining §8 induction and radial railway verification.
+
