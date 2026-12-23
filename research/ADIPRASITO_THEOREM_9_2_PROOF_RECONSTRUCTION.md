@@ -1426,17 +1426,19 @@ Thus the trace scalar is exactly \(+1\) for coherent orientations. Reversing the
 
 ### 25.3. Independent top-dimensional orientation check
 
-The same normalization can be checked on the top-dimensional generators. Choose the north direction as the positive last coordinate, so \(n=e_{d+1}\), and write each base vertex as
+The same normalization can be checked on the top-dimensional generators. Choose the ambient orientation using the ordered basis \((n,e_1,\ldots,e_d)\), where \(e_1,\ldots,e_d\) gives the projected-base orientation, and write each base vertex as
 \[
-w_j=(\bar w_j,a_j).
+w_j=(a_j,\bar w_j)
 \]
-For every facet \(\sigma=[w_1,\ldots,w_d]\) of \(\Sigma\),
+in this ordered basis. For every facet \(\sigma=[w_1,\ldots,w_d]\) of \(\Sigma\),
 \[
-\det(n,w_1,\ldots,w_d)
+\det_{(n,e_1,\ldots,e_d)}(n,w_1,\ldots,w_d)
 =
-\det(\bar w_1,\ldots,\bar w_d).
+\det(e_1,\ldots,e_d)(\bar w_1,\ldots,\bar w_d),
 \tag{25.7}
 \]
+where the right-hand determinant is the projected coordinate determinant. Equivalently, if one insists on the standard ambient order \((e_1,\ldots,e_d,n)\), a fixed factor \((-1)^d\) appears; it is absorbed by the same global orientation convention, not by a face-dependent Jacobian.
+
 The cone orientation is chosen so that
 \[
 \partial[n*\Sigma]=[\Sigma].
