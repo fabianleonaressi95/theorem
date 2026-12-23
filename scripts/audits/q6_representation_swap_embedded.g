@@ -85,13 +85,37 @@ Q6_ToBits := function(Q6_matrix)
     return List(Q6_matrix, Q6_row -> List(Q6_row, IntFFE));
 end;;
 
+# GAP's generic String(list) is a display representation, not a JSON
+# contract. Serialize nested integer lists recursively so the independent
+# Python checker receives strict JSON on every GAP version.
+Q6_JSONEncode := function(Q6_obj)
+    local Q6_parts, Q6_out, Q6_i;
+    if IsInt(Q6_obj) then
+        return String(Q6_obj);
+    fi;
+    if IsList(Q6_obj) then
+        Q6_parts := List(Q6_obj, Q6_JSONEncode);
+        Q6_out := "[";
+        for Q6_i in [1..Length(Q6_parts)] do
+            if Q6_i > 1 then
+                Q6_out := Concatenation(Q6_out, ",");
+            fi;
+            Q6_out := Concatenation(Q6_out, Q6_parts[Q6_i]);
+        od;
+        return Concatenation(Q6_out, "]");
+    fi;
+    Error("Q6_JSONEncode only supports integer lists");
+end;;
+
 PrintTo(
     "research/q6_representation_audit/independent_checker/data/Q6_REP_001_embedded_swap.json",
-    "{\"B36\":", String(Q6_ToBits(Q6_B36)),
-    ",\"S_Q\":", String(Q6_ToBits(Q6_SQ)),
-    ",\"T_actual\":", String(Q6_ToBits(Q6_Tactual)),
-    ",\"rho_Q\":", String(List(Q6_Q.genimages, Q6_ToBits)),
-    "}\n"
+    Concatenation(
+        "{\"B36\":", Q6_JSONEncode(Q6_ToBits(Q6_B36)),
+        ",\"S_Q\":", Q6_JSONEncode(Q6_ToBits(Q6_SQ)),
+        ",\"T_actual\":", Q6_JSONEncode(Q6_ToBits(Q6_Tactual)),
+        ",\"rho_Q\":", Q6_JSONEncode(List(Q6_Q.genimages, Q6_ToBits)),
+        "}\n"
+    )
 );;
 
 Print("embedded_basis_rank=", RankMat(Q6_B36), "\n");
