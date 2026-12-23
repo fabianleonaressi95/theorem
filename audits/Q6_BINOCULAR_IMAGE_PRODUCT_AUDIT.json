@@ -1,33 +1,33 @@
 {
-  "schema": "Q6_BINOCULAR_IMAGE_PRODUCT_AUDIT_v1",
-  "source": "audits/VESICA_BINARY_COMPLETION.json",
-  "encoding": "C1_sphere",
   "ambient_product": {
+    "cartesian_pairs": 64,
     "left_labels": 8,
     "right_labels": 8,
-    "cartesian_pairs": 64,
     "six_bit_states": 64,
     "status": "EXACT"
   },
-  "common_input_grid": {
-    "grid_points": 10625,
-    "left_marginal_patterns": 8,
-    "right_marginal_patterns": 8,
-    "joint_pairs_observed": 12,
-    "ambient_states": 64,
-    "coverage_fraction": 0.1875,
-    "status": "NUMERIC_GRID_ONLY"
-  },
-  "logical_distinction": {
-    "product_domain_surjectivity": "EXACT_IF_BOTH_COMPONENT_MAPS_SURJECTIVE",
-    "common_input_surjectivity": "OPEN",
-    "eye_specificity_implies_joint_surjectivity": false,
-    "marginal_8x8_implies_common_image_64": false
-  },
-  "execution_status": "SCRIPT_ADDED_NOT_YET_EXECUTED_IN_REPOSITORY",
   "claims_not_made": [
     "The common-input binocular map is surjective onto all 64 Q6 states.",
     "The 12/64 grid coverage is a theorem about the continuous domain.",
     "Independent left/right inputs are physiologically established."
-  ]
+  ],
+  "common_input_grid": {
+    "ambient_states": 64,
+    "coverage_fraction": 0.1875,
+    "grid_points": 10625,
+    "joint_pairs_observed": 12,
+    "left_marginal_patterns": 8,
+    "right_marginal_patterns": 8,
+    "status": "NUMERIC_GRID_ONLY"
+  },
+  "encoding": "C1_sphere",
+  "execution_status": "REPRODUCIBLE_FINITE_AUDIT",
+  "logical_distinction": {
+    "common_input_surjectivity": "OPEN",
+    "eye_specificity_implies_joint_surjectivity": false,
+    "marginal_8x8_implies_common_image_64": false,
+    "product_domain_surjectivity": "EXACT_IF_BOTH_COMPONENT_MAPS_SURJECTIVE"
+  },
+  "schema": "Q6_BINOCULAR_IMAGE_PRODUCT_AUDIT_v1",
+  "source": "audits/VESICA_BINARY_COMPLETION.json"
 }

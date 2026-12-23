@@ -1,0 +1,37 @@
+name: Q6 Vesica binocular and Fano finite audits
+
+on:
+  push:
+    paths:
+      - "audits/VESICA_BINARY_COMPLETION.json"
+      - "audits/Q6_BINOCULAR_IMAGE_PRODUCT_AUDIT.json"
+      - "audits/VESICA_TETRAKTYS_FANO_Q6_COMMUTATIVE.json"
+      - "scripts/audits/q6_binocular_image_product_audit.py"
+      - "scripts/audits/vesica_tetraktys_fano_q6_commutative_audit.py"
+      - ".github/workflows/q6-vesica-binocular-fano-audit.yml"
+  pull_request:
+    paths:
+      - "audits/VESICA_BINARY_COMPLETION.json"
+      - "audits/Q6_BINOCULAR_IMAGE_PRODUCT_AUDIT.json"
+      - "audits/VESICA_TETRAKTYS_FANO_Q6_COMMUTATIVE.json"
+      - "scripts/audits/q6_binocular_image_product_audit.py"
+      - "scripts/audits/vesica_tetraktys_fano_q6_commutative_audit.py"
+      - ".github/workflows/q6-vesica-binocular-fano-audit.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  finite-audits:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Audit binocular common-input image versus Q6 product
+        run: python scripts/audits/q6_binocular_image_product_audit.py
+      - name: Audit Tetraktys obstruction, Fano incidence, and Q6 partition
+        run: python scripts/audits/vesica_tetraktys_fano_q6_commutative_audit.py
+      - name: Check generated certificates are reproducible
+        run: git diff --exit-code -- audits/Q6_BINOCULAR_IMAGE_PRODUCT_AUDIT.json audits/VESICA_TETRAKTYS_FANO_Q6_COMMUTATIVE.json
