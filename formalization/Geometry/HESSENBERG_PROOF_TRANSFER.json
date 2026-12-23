@@ -1,0 +1,89 @@
+{
+  "status": "OPEN_TRANSFER_SPECIFICATION",
+  "sources": [
+    "AFP Projective_Geometry/Pappus_Desargues",
+    "Bezem-Hendriks 2008",
+    "Cronheim 1953"
+  ],
+  "pappus_correspondence": {
+    "A": "base.A",
+    "B": "base.B",
+    "C": "base.C",
+    "A_prime": "base.Aprime",
+    "B_prime": "base.Bprime",
+    "C_prime": "base.Cprime",
+    "P": "X",
+    "Q": "Z",
+    "R": "Y",
+    "note": "Repository names Q and R in the reverse order from AFP; collinearity is permutation invariant."
+  },
+  "desargues_configuration": {
+    "triangles": [
+      [
+        "A",
+        "B",
+        "C"
+      ],
+      [
+        "A_prime",
+        "B_prime",
+        "C_prime"
+      ]
+    ],
+    "center": "R",
+    "axis_points": {
+      "M": "BC intersect B_prime_C_prime",
+      "N": "AC intersect A_prime_C_prime",
+      "P": "AB intersect A_prime_B_prime"
+    },
+    "seven_distinct_points": true,
+    "noncollinear_triangles": true,
+    "distinct_concurrent_connectors": true,
+    "distinct_corresponding_side_lines": true
+  },
+  "proof_chain": [
+    {
+      "name": "H1",
+      "claim": "collinear(M,N,P) OR A on B'C' OR C' on AB",
+      "pappus_applications": 3
+    },
+    {
+      "name": "H1_rot",
+      "claim": "collinear(M,N,P) OR D1 AND D2 AND D3",
+      "pappus_applications": 0
+    },
+    {
+      "name": "H2",
+      "claim": "exceptional branch implies collinear OR either triangle circumscribes the other",
+      "pappus_applications": 0,
+      "case_branches": 8
+    },
+    {
+      "name": "H3",
+      "claim": "one circumscription orientation implies axis collinearity",
+      "pappus_applications": 3
+    },
+    {
+      "name": "H3_rev",
+      "claim": "reverse orientation by swapping triangles",
+      "pappus_applications": 0
+    },
+    {
+      "name": "H",
+      "claim": "combine H1_rot,H2,H3,H3_rev",
+      "pappus_applications": 0
+    },
+    {
+      "name": "global",
+      "claim": "perspective-from-point implies perspective-from-line",
+      "pappus_applications": 0
+    }
+  ],
+  "total_pappus_applications": 6,
+  "local_proof_status": "OPEN",
+  "not_claimed": [
+    "Lean compilation",
+    "locally machine-checked Hessenberg theorem",
+    "Fano certificate as proof of the general theorem"
+  ]
+}
