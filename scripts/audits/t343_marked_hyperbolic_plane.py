@@ -45,7 +45,7 @@ def main():
 
     # Recover the original marked beta pairing in the same integral B2 basis.
     from t341_integral_perfect_pairing import quotient_map, integral_image
-    from adiprasprito_torus_c4_degree3_pairing import degree2_relations
+    from adiprasito_torus_c4_degree3_pairing import degree2_relations
     R2 = degree2_relations()
     Q2 = quotient_map(R2)
     d2, H2 = integral_image(Q2)
