@@ -27,3 +27,4 @@ jobs:
           python research/fano_heptagonal_bipyramid/q6_split_hodge_transfer.py
           python research/fano_heptagonal_bipyramid/q6_diagonal_metric_obstruction.py
           python research/fano_heptagonal_bipyramid/q6_block_locality_lower_bound.py
+          python research/fano_heptagonal_bipyramid/q6_fibre_resolution.py
