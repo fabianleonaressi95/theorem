@@ -1,0 +1,29 @@
+name: T389 Q6 balanced-triple sheaf audit
+
+on:
+  push:
+    branches:
+      - research/q6-vesica-fano-equilibrium-roadmap
+    paths:
+      - "scripts/audits/q6_balanced_triple_sheaf.py"
+      - ".github/workflows/t389-q6-balanced-triple-sheaf.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact balanced-triple sheaf audit
+        run: python scripts/audits/q6_balanced_triple_sheaf.py | tee /tmp/t389.json
+      - name: Upload exact audit output
+        uses: actions/upload-artifact@v4
+        with:
+          name: t389-q6-balanced-triple-sheaf
+          path: /tmp/t389.json
