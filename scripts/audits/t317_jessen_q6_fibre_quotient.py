@@ -217,6 +217,32 @@ def audit():
             rhs = target_apply(hs, vertex_map[v])
             assert lhs == rhs
 
+    # Exact Jessen oriented-circle intersection graph on the same 24 labels.
+    # Each label v defines |x|^2=5 and x.v=5/2. For distinct non-antipodal
+    # normals, the two circles meet iff v.w >= -2; antipodal planes are parallel.
+    def circles_intersect(v, w):
+        if v == w or v == tuple(-x for x in w):
+            return False
+        return sum(a * b for a, b in zip(v, w)) >= -2
+
+    quotient_patterns = defaultdict(int)
+    mixed_pairs = []
+    fibre_states = sorted(fibres)
+    for i, state_a in enumerate(fibre_states):
+        for state_b in fibre_states[i + 1:]:
+            pattern = tuple(circles_intersect(v, w)
+                            for v in fibres[state_a] for w in fibres[state_b])
+            quotient_patterns[pattern] += 1
+            if len(set(pattern)) > 1:
+                mixed_pairs.append((state_a, state_b, pattern))
+    # A graph quotient requires each pair of distinct fibres to be uniformly
+    # adjacent or uniformly non-adjacent across all four cross-pairs.
+    assert mixed_pairs
+    within_fibre_intersections = {
+        state: circles_intersect(points[0], points[1])
+        for state, points in fibres.items()
+    }
+
     # Report the exact two-point fibres.
     ordered_fibres = sorted((state, tuple(sorted(points)))
                             for state, points in fibres.items())
@@ -229,7 +255,14 @@ def audit():
     print("fibres (target state -> two source vertices):")
     for state, points in ordered_fibres:
         print(f"  {state}: {points}")
-    print("BOUNDARY: vertex-label quotient only; no edge/face or sheaf claim.")
+    print("Jessen circle-intersection quotient patterns (4 cross-pairs):")
+    for pattern, count in sorted(quotient_patterns.items()):
+        print(f"  {pattern}: {count} fibre-pairs")
+    print("mixed fibre-pairs (quotient graph obstruction):", len(mixed_pairs))
+    print("within-fibre circle intersections:",
+          sum(within_fibre_intersections.values()), "of 12")
+    print("EXACT INCIDENCE RESULT: the 2:1 partition does not descend to a simple graph quotient.")
+    print("BOUNDARY: this is a circle-intersection graph test, not a polyhedral edge/face or sheaf map.")
 
 
 if __name__ == "__main__":
