@@ -125,3 +125,44 @@ A candidate torsion mechanism must specify its transformation under orientation 
 ## 7. Existing results kept separate
 
 The VPF Singer cohomology work (PR #1924) and Singer Lean/CI work (PR #1930) concern algebraic/cohomological actions and their verification. They do not establish that the action is an isometry of the 64-state cubical Hodge metric, nor that its anisotropy is torsional.
+
+
+## 8. Explicit Cartan toy model: torsion-odd transport
+
+To make the left-right prediction non-vacuous, consider an oriented Euclidean plane with coframe
+\[
+\theta^1=dx,\qquad \theta^2=dy,
+\]
+and an \(SO(2)\) connection
+\[
+\omega^1{}_2=\tau\,dx,\qquad
+\omega^2{}_1=-\tau\,dx,
+\]
+where \(\tau\in\mathbb R\) is constant. Use the convention
+\[
+T^a=d\theta^a+\omega^a{}_b\wedge\theta^b,\qquad
+\Omega^a{}_b=d\omega^a{}_b+\omega^a{}_c\wedge\omega^c{}_b.
+\]
+A direct calculation gives
+\[
+T^1=\tau\,dx\wedge dy,\qquad T^2=0,\qquad \Omega^a{}_b=0.
+\]
+Thus this is a **flat but torsionful** Cartan connection. In particular, torsion and curvature are independent diagnostics here.
+
+Transport a frame along the oriented baseline \(\gamma(s)=(s,0)\), \(0\leq s\leq L\). The connection integral is \(\int_\gamma\omega^1{}_2=\tau L\); with the parallel-frame convention \(du+\omega u=0\), the signed rotation angle is \(\alpha_{L\to R}=-\tau L\). Reversing the baseline gives
+\[
+\alpha_{R\to L}=+\tau L=-\alpha_{L\to R}.
+\]
+If the two directed transports are used as a deliberately minimal left/right response pair, then
+\[
+V_L=-\tau L,\qquad V_R=+\tau L,
+\]
+and hence
+\[
+V_+=0,\qquad V_-=\tau L.
+\]
+Under \(\tau\mapsto-\tau\), the torsion and \(V_-\) change sign, while \(V_+\) remains zero. This realizes the proposed parity test in an explicit model.
+
+**Scope warning:** this is a Cartan-geometric toy model, not yet a derivation of human binocular vision, Panum's fusional area, or Vieth–Müller geometry. The assignment of the two directed transports to the two eye channels is a modeling choice. To apply it to Q6, one must construct a discrete/continuous solder form and connection on the relevant binocular state bundle, specify the eye-exchange involution, and derive the response map rather than stipulate it.
+
+The companion audit checks the exact coefficient identities and the reversal parity using rational arithmetic; it does not claim a Lean proof or a Q6 realization.
