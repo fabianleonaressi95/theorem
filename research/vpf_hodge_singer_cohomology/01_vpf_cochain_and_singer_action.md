@@ -475,3 +475,67 @@ Lo script scripts/audits/vpf_singer_anisotropic_triples.py enumera i 35 triplett
 | Quoziente di Rayleigh riportato sopra | PROVED |
 | Anisotropia cubica rispetto a Singer per lambda>0 | PROVED |
 | Interpretazione dei quozienti come autovalori completi | NOT CLAIMED |
+
+
+## 12. Riduzione spettrale esatta alle otto fibre
+
+La domanda se i vettori-indicatore dei tripletti siano autovettori va verificata sull'operatore, non dedotta dai soli quozienti di Rayleigh. Per farlo, includiamo anche la fibra nulla.
+
+Sia (P_8\\in\\{0,1\\}^{64\\times8}) la matrice che assegna a ciascuno stato ((u,v)\\in\\mathbb F_2^3\\times\\mathbb F_2^3) la sua fibra (a=u+v), per tutti gli otto valori (a\\in\\mathbb F_2^3). Ogni fibra ha cardinalità 8 e
+\\[
+P_8^TP_8=8I_8.
+\\]
+Indichiamo con (P_7) la matrice già usata, ottenuta eliminando la colonna della fibra nulla. Sia (L_{Q_3}) il Laplaciano del cubo sulle otto etichette (a\\in\\mathbb F_2^3), e siano \\(\\widehat{MM^T}\\) e \\(\\widehat{L_7}\\) le matrici (7\\times7) inserite nel blocco delle sette etichette non nulle, con riga e colonna nulle per (a=0).
+
+Per una funzione costante su ogni fibra, (f=P_8y), il Laplaciano cubico soddisfa
+\\[
+L_6P_8=P_8(2L_{Q_3}).
+\\]
+Infatti, da ogni stato della fibra (a), i due flip associati a ciascuna coordinata mandano a (a+e_i). Inoltre, usando (P_7^TP_8=8[I_7\;0]), si ottiene
+\\[
+NN^TP_8=P_8(8\\widehat{MM^T}),\\qquad
+P_7L_7P_7^TP_8=P_8(8\\widehat{L_7}).
+\\]
+Pertanto lo spazio delle funzioni costanti sulle otto fibre è invariante e la restrizione di (H_{VPF}), nelle coordinate (y), è esattamente
+\\[
+\\boxed{
+H_8=2\\lambda L_{Q_3}
++8\\mu\\widehat{MM^T}
++8\\nu\\widehat{L_7}.
+\\]
+È una riduzione esatta di un settore invariante di dimensione 8, non un'approssimazione. Poiché (H_{VPF}) è simmetrico, anche l'ortogonale di questo settore è invariante. La riduzione non fornisce però da sola gli altri 56 autovalori.
+
+### I vettori-indicatore dei tripletti non sono autovettori
+
+Un tripletto (T) corrisponde al vettore (y_T=(0,x_T)\\in\\mathbb R^8), con coordinata nulla sulla fibra (a=0). Se fosse un autovettore di (H_8), tutte le coordinate di (H_8y_T) fuori da (T) dovrebbero essere nulle. Queste condizioni sono un sistema omogeneo
+\\[
+K_T
+\\begin{pmatrix}\\lambda\\\\\\mu\\\\\\nu\\end{pmatrix}=0,
+\\]
+dove le righe di (K_T) sono le componenti fuori da (T) dei tre operatori (2L_{Q_3}), (8\\widehat{MM^T}), (8\\widehat{L_7}), applicati a (y_T).
+
+Il controllo esatto del rango razionale per tutti i 35 tripletti dà:
+- 28 matrici (K_T) hanno rango 3, quindi non ammettono alcun vettore di parametri non nullo;
+- 7 matrici hanno rango 2, ma il loro nucleo è sempre generato da ((0,1,3)).
+
+Ne consegue il risultato:
+\\[
+\\boxed{\\lambda>0
+\\quad\\Longrightarrow\\quad
+P_7x_T\\text{ non è un autovettore di }H_{VPF}
+\\text{ per nessuno dei 35 tripletti.}}
+\\]
+La conclusione vale per ogni scelta di \\(\\mu,\\nu\\) reale; in particolare vale nel regime non negativo dei pesi. I sette casi eccezionali del test fuori-supporto richiederebbero \\(\\lambda=0\\), e quindi non contraddicono il risultato.
+
+Questo non esclude che combinazioni lineari di indicatori, o altri vettori del settore a otto fibre, siano autovettori. Per determinarli occorre diagonalizzare (H_8) per i parametri scelti. Non abbiamo ancora calcolato gli autovalori simbolici di (H_8), né lo spettro completo di (H_{VPF}).
+
+Lo script scripts/audits/vpf_fibre_8d_spectral_audit.py costruisce le tre matrici intere che definiscono (H_8), verifica la struttura dei canali e calcola esattamente i ranghi delle 35 matrici (K_T) con eliminazione razionale. Non usa librerie esterne.
+
+| Affermazione | Stato |
+|---|---|
+| Invarianza dello spazio delle funzioni costanti sulle otto fibre | PROVED |
+| Formula esatta della restrizione (H_8) | PROVED |
+| Rango 3 per 28 test di autovettore e rango 2 per 7 | EXACT_CHECK |
+| I 7 nuclei eccezionali sono tutti \\(\\langle(0,1,3)\\rangle\\) | EXACT_CHECK |
+| Nessun indicatore di tripletto è autovettore se \\(\\lambda>0\\) | PROVED |
+| Diagonalizzazione simbolica di (H_8) e spettro completo (H_{VPF}) | OPEN |
