@@ -151,8 +151,8 @@ covering map or a homeomorphism.
 
 The finite counts are:
 - Q6: 64 vertices, 192 edges, 240 squares;
-- Q3: 8 vertices, 12 edges, 12 squares;
-- every target vertex, edge, and square has 8, 16, and 16 source lifts,
+- Q3: 8 vertices, 12 edges, 6 square faces;
+- every target vertex, edge, and square has 8, 16, and 32 source lifts,
   respectively;
 - exactly 48 of the 240 Q6 squares collapse, because they use both source
   directions xi,yi for one target coordinate; the other 192 map onto Q3
