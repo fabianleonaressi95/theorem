@@ -516,7 +516,7 @@ dove le righe di (K_T) sono le componenti fuori da (T) dei tre operatori (2L_{Q_
 
 Il controllo esatto del rango razionale per tutti i 35 tripletti dà:
 - 28 matrici (K_T) hanno rango 3, quindi non ammettono alcun vettore di parametri non nullo;
-- 7 matrici hanno rango 2, ma il loro nucleo è sempre generato da ((0,1,3)).
+- 7 matrici hanno rango 2, ma il loro nucleo è sempre generato da ((0,1,3)). Questi sette tripletti formano precisamente l'orbita di Singer del rappresentante 014.
 
 Ne consegue il risultato:
 \\[
