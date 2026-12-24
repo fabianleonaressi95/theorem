@@ -338,10 +338,15 @@ def main():
             else:
                 # The containment criterion is rank(A)<3. Record these
                 # separately when they occur without exact support.
-                if any(all(vanishes_at_root(f, char_poly, interval)
-                           for f in minors(a_matrix, 3))
-                       and rank_at_root(a_matrix, 2, char_poly, interval)
-                       for _ in (0,)):
+                contained = False
+                for q_contained in range(3):
+                    if (all(vanishes_at_root(f, char_poly, interval)
+                            for f in minors(a_matrix, q_contained + 1))
+                            and rank_at_root(a_matrix, q_contained,
+                                             char_poly, interval)):
+                        contained = True
+                        break
+                if contained:
                     contained_only.append((tuple(i - 1 for i in t), interval))
 
     print(f"weights: lambda={args.lam}, mu={args.mu}, nu={args.nu}")
