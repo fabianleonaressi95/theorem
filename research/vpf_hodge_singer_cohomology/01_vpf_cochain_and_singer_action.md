@@ -363,3 +363,22 @@ Sono presenti due script riproducibili, entrambi senza dipendenze esterne:\n\n- 
 | Equivarianza cubica cellulare naturale | OPEN |
 | Interpretazione geometrica/fisica delle 13 classi | OPEN |
 
+
+
+## 11. Orbite di Singer sui tripletti di punti Fano
+
+Questa classificazione è un primo test preciso dell'ipotesi sui «tripletti anisotropi». Per ora usiamo una definizione puramente combinatoria: un tripletto di punti distinti è **isotropo/Fano** se la somma dei tre vettori in \\(\\mathbb F_2^3\\) è zero; è **non-Fano** se la somma è non nulla. Il termine «anisotropo» in senso quadratico richiede invece di specificare una forma quadratica e non viene assunto automaticamente.
+
+I 35 tripletti si dividono sotto l'azione ciclica di Singer in cinque orbite, ciascuna di cardinalità 7. Con indici modulo 7, rappresentanti:
+
+| Rappresentante | Somma in \\(\\mathbb F_8\\) | Tipo |
+|---|---|---|
+| \\(\\{0,1,2\\}\\) | \\(\\alpha^5\\) | non-Fano |
+| \\(\\{0,1,3\\}\\) | \\(0\\) | retta Fano |
+| \\(\\{0,1,4\\}\\) | \\(\\alpha^6\\) | non-Fano |
+| \\(\\{0,1,5\\}\\) | \\(\\alpha^2\\) | non-Fano |
+| \\(\\{0,2,4\\}\\) | \\(\\alpha^3\\) | non-Fano |
+
+Quindi i 7 tripletti Fano costituiscono una singola orbita; gli altri 28 tripletti non-Fano costituiscono quattro orbite distinte di Singer. Il risultato è esatto e dipende soltanto dalla struttura di \\(\\mathbb F_8\\) e dall'azione ciclica.
+
+È stato aggiunto lo script scripts/audits/fano_singer_triple_orbits.py, che enumera tutti i 35 tripletti, verifica la partizione in cinque orbite di taglia 7 e controlla la condizione di somma nulla. La logica è stata eseguita localmente con aritmetica esatta. Questo non prova ancora un'anisotropia metrica: per quella occorre dichiarare una forma quadratica, una forma bilineare o un tensore di accoppiamento sullo spazio considerato.
