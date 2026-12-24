@@ -191,7 +191,7 @@ action. It does not exclude higher-rank fibres or proper subgroups.
 | Nonzero-face count is gauge invariant | Follows from (3.2) |
 | The present cochain is a Cartan coframe arising from a geometric realization | OPEN |
 | Full \(B_6\) equivariance with trivial fibre action and nonzero flat defect | IMPOSSIBLE by the translation argument |
-| Classification with nontrivial \(B_6\) fibre representations | OPEN |
+| Every B6-equivariant rank-two 1-cochain is closed | PROVED from the double-partition classification and edge stabilizer; final cancellation formalized in Lean |\n| Higher-rank B6 representations and equivariant torsion cochains | OPEN |
 | Positive sheaf Forman curvature on Q6 | OPEN |
 | Physical interpretation as a material dislocation/torsion field | OPEN |
 
@@ -201,7 +201,7 @@ action. It does not exclude higher-rank fibres or proper subgroups.
 - Lean theorem: research/q6_discrete_torsion/lean/Q6DiscreteTorsion/GaugeCovariance.lean
 - Lean project: research/q6_discrete_torsion/lean/lakefile.toml and lean-toolchain
 - Exact flat cochain audit: scripts/audits/q6_discrete_torsion_global_audit.py
-- Exact gauge/holonomy audit: scripts/audits/q6_discrete_gauge_covariance_audit.py
+- Exact gauge/holonomy audit: scripts/audits/q6_discrete_gauge_covariance_audit.py\n- B6 intertwiner obstruction: scripts/audits/q6_b6_intertwiner_obstruction_audit.py\n- Rank-two B6 no-torsion classification: scripts/audits/q6_b6_equivariant_cochain_no_torsion.py
 - CI: .github/workflows/q6-discrete-torsion-audit.yml
 
 All finite audits use exact integer arithmetic; no floating-point approximation is involved.
