@@ -30,5 +30,6 @@ jobs:
           python research/fano_heptagonal_bipyramid/q6_fibre_resolution.py
           python research/fano_heptagonal_bipyramid/q6_schur_effective_operator.py
           python research/fano_heptagonal_bipyramid/jessen_fano_csaszar.py
+          python research/fano_heptagonal_bipyramid/jessen_fano_csaszar_operators.py
 
       # T358: exact rational Schur complement and Walsh spectrum.
