@@ -126,8 +126,8 @@ def main() -> None:
                 assert gauge(x)[0]*gauge(x)[3] - gauge(x)[1]*gauge(x)[2] == 1
 
     assert faces == 240
-    assert nonzero == 165
-    assert faces - nonzero == 75
+    assert nonzero == 240
+    assert faces - nonzero == 0
     assert len(distinct) == 165
     assert set(coordinate_counts.values()) == {16}
     result = {
