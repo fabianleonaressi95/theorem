@@ -185,7 +185,24 @@ therefore gives
 \boxed{(F_1^{\mathcal F})_{ee}=2I_5.}
 \]
 The Bochner part is a symmetric diagonally dominant block matrix with
-nonpositive off-diagonal blocks, hence positive semidefinite. The Forman
+nonpositive off-diagonal blocks, hence positive semidefinite. More
+specifically, its edge-adjacency graph splits into six disjoint copies of
+the 5-cube: for an edge \((x,i)\), its five Bochner neighbours are exactly
+\((x\oplus e_j,i)\), \(j\ne i\). Thus
+\[
+B_1^{\mathcal F}\cong
+\bigoplus_{i=0}^{5} L(Q_5)\otimes I_5,\qquad
+H_1^{\mathcal F}=B_1^{\mathcal F}+2I_{960}.
+\]
+The Fourier spectrum of the 5-cube Laplacian is \(2k\) with multiplicity
+\(\binom5k\). Consequently the exact spectrum is
+\[
+\operatorname{Spec}(H_1^{\mathcal F})
+=\{2,4,6,8,10,12\},
+\quad
+m(2+2k)=30\binom5k.
+\]
+In particular, the degree-one Hodge spectral gap is exactly 2. The Forman
 term is strictly positive definite on every edge stalk. This is a genuine
 sheaf Forman curvature result for this cellular sheaf, not a consequence
 of the positive cochain energy.
