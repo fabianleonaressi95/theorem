@@ -71,3 +71,18 @@ Once the authoritative Jessen/Jitterbug edge and face incidence data are supplie
 v\sim w\iff f(v)=f(w)
 \]
 is compatible with incidence. If it is not, the correct object is a correspondence with fibres rather than a quotient cellular complex. Only after that test may one define stalks and restriction maps on the quotient and check all face-flag compositions.
+
+
+## 6. Exact incidence test on the 24 Jessen circle labels
+
+The 24 source labels are also the 24 **oriented Jessen sphere sections** from T311:
+[
+|x|^2=5,qquad xcdot v=5/2,qquad vin V_J.
+]
+For distinct, non-antipodal normals (v,w), their circles intersect exactly when (vcdot wgeq -2); antipodal sections are parallel and disjoint. The script now computes this exact intersection graph and checks all four cross-pairs between every two 2-element fibres.
+
+**Result:** the fibre partition is not a quotient of the Jessen circle-intersection graph. There are mixed fibre-pairs: for some two target fibres, some of the four source-circle pairs intersect and others do not. Therefore adjacency is not well-defined on the 12 target states.
+
+This is an important negative result: the constructed map is an equivariant quotient of finite **labels**, but not a graph quotient of the Jessen circle-incidence structure. It cannot yet be used to push forward a cellular sheaf. The correct next object is a correspondence retaining the two-point fibres and their incidence relations, or a different choice of target orbit/isomorphism whose fibres pass the incidence test.
+
+The focused workflow now checks this obstruction as well as the 576 equivariance identities.
