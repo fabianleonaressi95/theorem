@@ -45,7 +45,9 @@ def action_data(power):
     tp0 = shift_permutation(tv, power)
     # Incidence edges are indexed as ordered (face,line-node; edge,point-node) pairs.
     sp1 = edge_shift_permutation(se, sv, power)
-    tp1 = edge_shift_permutation(te, tv, power)
+    target_edge_lookup = {edge: i for i, edge in enumerate(te)}
+    tp1 = [target_edge_lookup[((line_i + power) % 7, (point_i + power) % 7)]
+           for line_i, point_i in te]
     return sv, se, tv, te, ds, dt, f0, f1, sp0, sp1, tp0, tp1
 
 
