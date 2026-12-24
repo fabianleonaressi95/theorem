@@ -178,7 +178,7 @@ def audit_cellular_quotient() -> dict[str, int | bool]:
         "q3_squares": len(target[2]),
         "all_vertex_fibers_have_size_8": set(vertex_fiber_sizes) == {8},
         "all_target_edges_have_16_lifts": set(edge_preimages) == {16},
-        "all_target_squares_have_16_lifts": set(square_preimages) == {16},
+        "all_target_squares_have_32_lifts": set(square_preimages) == {32},
         "degenerate_source_squares": degenerate_squares,
         "chain_map_commutes_in_degrees_1_and_2": chain_map,
         "chain_level_section_exists": section,
