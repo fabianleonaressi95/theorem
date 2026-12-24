@@ -367,7 +367,7 @@ Sono presenti due script riproducibili, entrambi senza dipendenze esterne:\n\n- 
 
 ## 11. Orbite di Singer sui tripletti di punti Fano
 
-Questa classificazione è un primo test preciso dell'ipotesi sui «tripletti anisotropi». Per ora usiamo una definizione puramente combinatoria: un tripletto di punti distinti è **isotropo/Fano** se la somma dei tre vettori in \\(\\mathbb F_2^3\\) è zero; è **non-Fano** se la somma è non nulla. Il termine «anisotropo» in senso quadratico richiede invece di specificare una forma quadratica e non viene assunto automaticamente.
+Questa classificazione è un primo test preciso dell'ipotesi sui «tripletti anisotropi». Per ora usiamo una definizione puramente combinatoria: un tripletto di punti distinti è **Fano (zero-sum)** se la somma dei tre vettori in \\(\\mathbb F_2^3\\) è zero; è **non-Fano** se la somma è non nulla. Il termine «anisotropo» in senso quadratico richiede invece di specificare una forma quadratica e non viene assunto automaticamente.
 
 I 35 tripletti si dividono sotto l'azione ciclica di Singer in cinque orbite, ciascuna di cardinalità 7. Con indici modulo 7, rappresentanti:
 
