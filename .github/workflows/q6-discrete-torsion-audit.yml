@@ -31,3 +31,23 @@ jobs:
         run: python3 scripts/audits/q6_discrete_torsion_global_audit.py
       - name: Run discrete gauge covariance audit
         run: python3 scripts/audits/q6_discrete_gauge_covariance_audit.py
+
+  lean-formalization:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: research/q6_discrete_torsion/lean
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and resolve Lake dependencies
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lake" update -R --keep-toolchain
+      - name: Build Lean formalization
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: research/q6_discrete_torsion/lean
+          build: true
+          use-mathlib-cache: true
+          use-github-cache: true
