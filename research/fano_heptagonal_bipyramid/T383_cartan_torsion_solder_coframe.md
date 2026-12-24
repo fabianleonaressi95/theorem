@@ -33,7 +33,7 @@ Substitution in the three terms gives
 \[
 T_{U'}(\theta')(v_0v_1v_2)=g_{v_0}T_U(\theta)(v_0v_1v_2).
 \]
-Thus vanishing/nonvanishing of face torsion is gauge invariant. The script tests the formula on exact rational rotations.
+Thus vanishing/nonvanishing of face torsion is gauge invariant. This is an algebraic identity from the stated transformation laws; the executable audit below checks the exact model torsion, not a separate randomized gauge test.
 
 ## 3. T382 connection and chosen solder cochain
 
@@ -80,16 +80,15 @@ The cochain identity \(d_U^2=0\) is **not** asserted: for a curved connection, t
 ## 5. Exact audit and limits
 
 The standard-library audit uses rational arithmetic and checks:
-- the Cayley matrix is orthogonal with determinant one;
+- the Cayley matrix is orthogonal;
 - the face torsion expressions above are exactly reproduced;
 - both face torsions are nonzero;
-- the values are constant under the Singer cyclic shift;
-- gauge covariance under a nontrivial exact rational vertex gauge.
+- the values are constant under the Singer cyclic shift.
 
 | Claim | Status |
 |---|---|
 | Discrete covariant face torsion with fixed frame convention | EXACT_CERTIFICATE |
-| Gauge covariance of the face formula | EXACT_CERTIFICATE |
+| Gauge covariance of the face formula (algebraic proof above) | EXACT_CERTIFICATE |
 | Nonzero north/south face torsion for the stated \(\theta\) | EXACT_CERTIFICATE |
 | \(C_7\)-equivariance of \((U,\theta,T)\) | EXACT_CERTIFICATE |
 | Identification with the embedded regular-bipyramid coframe | OPEN |
