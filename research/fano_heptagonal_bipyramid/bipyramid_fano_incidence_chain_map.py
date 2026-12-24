@@ -148,7 +148,7 @@ def certificate():
     target_beta1 = len(te) - rank_q(dt)
     image_rank = rank_q(image_matrix)
     # Every target incidence has exactly two source-incidence preimages.
-    incidence_fibres = [sum(1 for x in f1 if x[k]) for k in range(len(te))]
+    incidence_fibres = [sum(row) for row in f1]
     return {
         "source_vertices": len(sv), "source_edges": len(se),
         "target_vertices": len(tv), "target_edges": len(te),
