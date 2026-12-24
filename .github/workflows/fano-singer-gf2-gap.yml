@@ -1,0 +1,24 @@
+name: Fano-Singer GF(2) GAP certificate
+
+on:
+  push:
+    paths:
+      - "scripts/audits/fano_singer_incidence_gf2.g"
+      - ".github/workflows/fano-singer-gf2-gap.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/fano_singer_incidence_gf2.g"
+      - ".github/workflows/fano-singer-gf2-gap.yml"
+  workflow_dispatch:
+
+jobs:
+  gap-certificate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install GAP
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gap-core
+      - name: Run exact Fano incidence certificate
+        run: gap -q scripts/audits/fano_singer_incidence_gf2.g
