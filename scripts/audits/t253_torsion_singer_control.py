@@ -67,6 +67,7 @@ def main():
     print(f"PASS: exhaustive anisotropy witnesses = {len(changed)}")
     print("GEOMETRIC CONTROL: standard affine connection has T = 0")
     print("CONCLUSION: Singer/Hamming anisotropy can occur with zero torsion")
+    cartan_torsion_transport_control()
 
 
 def cartan_torsion_transport_control():
