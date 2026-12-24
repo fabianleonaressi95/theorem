@@ -212,6 +212,31 @@ def matrix_power(a, n):
     return out
 
 
+def determinant_int(matrix):
+    if len(matrix) == 1:
+        return matrix[0][0]
+    total = 0
+    for j, value in enumerate(matrix[0]):
+        minor = [row[:j] + row[j + 1:] for row in matrix[1:]]
+        total += (-1 if j % 2 else 1) * value * determinant_int(minor)
+    return total
+
+
+def kernel_saturation_index(kernel_basis):
+    """GCD of maximal minors; 1 iff the generated rank-7 lattice is saturated."""
+    minors = []
+    for omitted_coordinate in range(8):
+        square = [
+            [vector[j] for vector in kernel_basis]
+            for j in range(8) if j != omitted_coordinate
+        ]
+        minors.append(determinant_int(square))
+    index = 0
+    for minor in minors:
+        index = gcd(index, abs(minor))
+    return index, minors
+
+
 def certificate():
     sv, se = source_data()
     tv, te = target_data()
