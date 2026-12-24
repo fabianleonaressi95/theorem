@@ -299,7 +299,107 @@ This no-go does not apply to coefficient rank at least three, to a smaller
 symmetry subgroup, or to equivariance with additional geometric data outside
 the stated linear fibre representation.
 
-## 9. Literature and formalization
+## 10. Minimal-rank \(B_6\)-equivariant construction with nonzero torsion
+
+The rank-two no-go is sharp: the first possible coefficient rank is five,
+and a concrete equivariant construction exists.
+
+### 10.1 Fibre and representation
+
+Use the \(A_5\) root lattice
+\[
+\Lambda=A_5=\{z\in\mathbb Z^6:\ z_0+\cdots+z_5=0\},
+\]
+which has rank five. For \(g=(b,\sigma)\in B_6=(\mathbb Z_2)^6\rtimes S_6\),
+define
+\[
+\rho(g)=(-1)^{\operatorname{wt}(b)}P_\sigma\big|_{\Lambda}.
+\]
+This is an integral representation: coordinate permutations preserve
+\(\Lambda\), and multiplication by \(-1\) does too.
+
+For each coordinate direction set
+\[
+v_i=6e_i-\mathbf 1\in\Lambda.
+\]
+Its \(i\)-th coordinate is \(5\), and its other five coordinates are
+\(-1\). Define the edge cochain, for \(x_i=0\), by
+\[
+\boxed{\theta_i(x)=(-1)^{\operatorname{wt}(x)}v_i.}
+\]
+Choose the trivial link connection \(U_i(x)=I_\Lambda\). It is
+\(B_6\)-equivariant because conjugation fixes the identity.
+
+### 10.2 Equivariance and torsion
+
+The signed action on an oriented edge includes a minus sign exactly when
+the flip in its image direction reverses the positive orientation. With
+this convention,
+\[
+\theta(g e)=\rho(g)\theta(e).
+\]
+The exact audit checks this on all 192 positive edges for the six coordinate
+flips and five adjacent transpositions. These generators generate \(B_6\),
+so the cochain is equivariant under the full group. The identity connection
+is equivariant as well.
+
+For a square with \(i<j\) and \(x_i=x_j=0\), write
+\(s=(-1)^{\operatorname{wt}(x)}\). Then
+\[
+\begin{aligned}
+T_{ij}(x)
+&=\theta_i(x)+\theta_j(x+e_i)
+  -\theta_i(x+e_j)-\theta_j(x)\\
+&=s v_i-s v_j+s v_i-s v_j\\
+&=2s(v_i-v_j)\\
+&=\boxed{12(-1)^{\operatorname{wt}(x)}(e_i-e_j)}.
+\end{aligned}
+\]
+Thus all 240 square defects are nonzero and lie in the \(A_5\) lattice.
+There are 30 distinct Burgers vectors: two signs for each of the 15
+coordinate pairs. Their squared Euclidean norm in the ambient
+\(\mathbb Z^6\) is 288.
+
+The connection holonomy is the identity on every square, while the
+coframe defect is nonzero. This cleanly separates connection curvature
+from the discrete coframe closure defect; it is not, by itself, a proof
+that the data arise from a continuum Cartan coframe.
+
+With the same positive Fibonacci face weights used in the earlier audit,
+\[
+\sum_f q_f=5655,\qquad
+\sum_f q_f\|T_f\|^2=1\,628\,640.
+\]
+
+### 10.3 Minimality
+
+The double-partition dimension list in Section 8.1 shows that \(B_6\)
+has no irreducible representations of dimensions 2, 3, or 4. Every
+rational representation of total dimension at most four therefore
+splits into one-dimensional characters. The edge-stabilizer argument
+then forces every equivariant 1-cochain to be sign-alternating and closed.
+
+The five-dimensional representation
+\[
+V_{(\varnothing,(5,1))}
+\cong \varepsilon\otimes V_{(5,1)}
+\]
+is the first non-linear irreducible representation. The construction
+above realizes nonzero equivariant torsion in exactly this rank. Hence
+\[
+\boxed{\text{minimal coefficient rank for nonzero full }B_6
+\text{-equivariant square torsion}=5.}
+\]
+
+Run:
+
+    python3 scripts/audits/q6_b6_rank5_equivariant_torsion.py
+
+The script checks the representation and cochain equivariance on every
+generator-edge pair, the 240 exact torsion vectors, the 30-vector count,
+the \(A_5\) lattice condition, and the weighted energy.
+
+## 11. Literature and formalization
 
 See LITERATURE_AND_FORMALIZATION.md for the source-by-source comparison:
 - Dimakis–Müller-Hoissen, arXiv:math-ph/0207014 and arXiv:math-ph/0212054;
