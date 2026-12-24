@@ -285,3 +285,44 @@ transfer/averaging operator, or a separately constructed sheaf morphism.
 Those would be new constructions and must be defined and audited before
 any intertwining or Bochner--Weitzenböck claim is made. The bipyramid scalar
 sheaf remains a separate object at this stage.
+
+
+## 7. T354 — Q6/Q3 split-Hodge transfer
+
+The quotient chain map has a coordinate section (s:Q_3^{(2)}\to Q_6^{(2)}),
+given by (y=0). On cochains let (P=p^*) and (R=s^*). Then
+(RP=I), so (E=PR) is an idempotent cochain projection and
+(C^k(Q_6)=\operatorname{im}P\oplus\ker R).
+
+For every real \(\lambda>0\), equip Q6 cochains with
+\[
+\langle u,v\rangle_{\lambda}
+=\langle Ru,Rv\rangle_{Q_3}
++\lambda\langle(I-E)u,(I-E)v\rangle_{Q_6}.
+\]
+This is positive definite, makes the two summands orthogonal, and gives
+(P^*=R). Since both P and R commute with coboundary, their adjoints
+commute in the corresponding direction. Consequently the weighted
+cellular Hodge Laplacians satisfy
+\[
+\mathcal L_k^{Q_6,\lambda}P_k
+=P_k\mathcal L_k^{Q_3},\qquad k=0,1,2.
+\]
+
+The exact sparse-integer certificate at \(\lambda=1\) checks:
+- (R_kP_k=I) and ((P_kR_k)^2=P_kR_k) in all three degrees;
+- cochain-map identities for P, R, and E in degrees 0 and 1;
+- symmetry of the metric Gram matrices and (G_kP_k=R_k^{\mathsf T});
+- the weak-form weighted-adjoint identity in degrees 0 and 1.
+
+The metric has respectively 112, 360, and 372 off-diagonal nonzero entries
+in degrees 0, 1, and 2. Thus it is not diagonal in the standard cubical
+cell basis. The theorem solves the algebraic transfer problem with a
+section-dependent metric; locality, geometric canonicity, and a relation
+to the bipyramid sheaf remain open.
+
+Reproduce with:
+python -m unittest discover -s research/fano_heptagonal_bipyramid -v
+python research/fano_heptagonal_bipyramid/q6_split_hodge_transfer.py
+
+See T354_split_hodge_transfer.md for the proof and precise epistemic labels.
