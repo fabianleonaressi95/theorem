@@ -1,0 +1,25 @@
+name: T386.5 BGTD bipyramid connection spectrum
+on:
+  pull_request:
+    paths:
+      - "scripts/audits/q6_b7_bgtd_connection_spectrum.py"
+      - ".github/workflows/t3865-bgtd-bipyramid-spectrum.yml"
+      - "research/q6_cartan_teleparallelism/T386_5_bgtd_connection_spectrum.md"
+  workflow_dispatch:
+jobs:
+  bgtd-bipyramid-spectrum:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install numerical dependency
+        run: python -m pip install numpy
+      - name: Compute BGTD connection and spectrum
+        run: python scripts/audits/q6_b7_bgtd_connection_spectrum.py | tee t3865-spectrum.json
+      - name: Upload numerical certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: t3865-bgtd-bipyramid-spectrum
+          path: t3865-spectrum.json
