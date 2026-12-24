@@ -27,6 +27,18 @@ class DavenportHeilbronnFiniteAuditTests(unittest.TestCase):
     def test_orbit_size_histogram(self):
         self.assertEqual(m.audit()["orbit_size_histogram"], {1: 2, 2: 1, 3: 2, 6: 1})
 
+    def test_coefficient_matrices_are_four_by_four(self):
+        for g in m.gl2_f2():
+            matrix = m.coefficient_matrix(g)
+            self.assertEqual(len(matrix), 4)
+            self.assertTrue(all(len(row) == 4 for row in matrix))
+            for form in m.FORMS:
+                vector = tuple(sum(matrix[i][j] * form[j] for j in range(4)) % 2 for i in range(4))
+                self.assertEqual(vector, m.substitute_binary_cubic(g, form))
+
+    def test_operator_block_dimensions(self):
+        self.assertEqual(m.block_operator_ledger()["operator_blocks_are_distinct"], (8, 21, 14, 4))
+
     def test_gl2_embedding_does_not_preserve_csaszar_faces(self):
         result = m.audit()
         self.assertEqual(result["embedded_GL2_F2_face_preservation"].count(True), 1)
