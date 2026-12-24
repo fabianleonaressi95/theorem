@@ -131,3 +131,53 @@ python -m unittest discover -s research/fano_heptagonal_bipyramid -v
 python research/fano_heptagonal_bipyramid/fano_bipyramid_sheaf.py
 python research/fano_heptagonal_bipyramid/q6_fano_quotient.py
 ```
+
+
+## 5. Cellular-chain compatibility of the Q6 quotient
+
+The quotient is now tested on the 2-skeleta, not only on vertices. Regard
+Q6 as the 2-skeleton of the 6-cube with coordinates
+(x0,x1,x2,y0,y1,y2), and Q3 as the 2-skeleton of the 3-cube.
+Both source directions xi and yi map to target direction i.
+
+For an oriented cubical cell, the chain map uses the induced orientation
+sign. If two selected source directions have the same target coordinate,
+the cell is degenerate and its image in that degree is zero. Otherwise the
+cell maps to the target cell with the corresponding orientation. The
+implementation checks, cell by cell, that boundary composed with the map
+equals the map composed with boundary in degrees 1 and 2. Thus this is an
+exact cellular chain map between the 2-skeleta. It is not claimed to be a
+covering map or a homeomorphism.
+
+The finite counts are:
+- Q6: 64 vertices, 192 edges, 240 squares;
+- Q3: 8 vertices, 12 edges, 12 squares;
+- every target vertex, edge, and square has 8, 16, and 16 source lifts,
+  respectively;
+- exactly 48 of the 240 Q6 squares collapse, because they use both source
+  directions xi,yi for one target coordinate; the other 192 map onto Q3
+  squares, 16 lifts per target square.
+
+There is also a chain-level section: include Q3 using the first three
+coordinates and set y=0. Its composite with the quotient map is the
+identity on every target cell. Consequently the induced map on homology
+is surjective in every degree where these chain complexes are defined;
+in particular it is surjective on H2. Since the 2-skeleton of the
+3-cube is the boundary 2-sphere, its H2 is Z.
+
+For the ordinary unnormalized vertex graph Laplacian, pullback obeys
+the exact identity
+L_Q6(f composed with Delta) = 2 (L_Q3 f) composed with Delta.
+The factor 2 occurs because each of the three target coordinate directions
+has two source lifts. This is verified on a nonconstant integer-valued
+test function; the formula also follows directly by summing the six
+neighbors of each Q6 vertex.
+
+Important limitation: this is not yet an intertwining identity for the
+full cellular Hodge Laplacian in degrees 1 and 2, nor for the rank-one
+sheaf Laplacians in the bipyramid construction. Those require separate
+inner products, restriction maps, and adjoints. No curvature claim from
+Bochner-Weitzenbock Example 5.3 follows from this chain map alone.
+
+The new audit is run by the same GitHub Actions workflow and is included
+in the unittest discovery command above.
