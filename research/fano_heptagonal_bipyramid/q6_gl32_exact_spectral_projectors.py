@@ -209,14 +209,16 @@ def matrix_equal(a, b):
     return a == b
 
 
-def block_projectors(d, diagonal_radical, offdiag_radical):
+def block_projectors(d, diagonal_radical, offdiag_radical, offdiag_basis):
     # For symmetric [[a,c],[c,b]], P+ entries have the exact form
     # [[1/2 + u*sqrt(D), v*sqrt(2D)],
     #  [v*sqrt(2D), 1/2 - u*sqrt(D)]].
     plus = (
         ((F(1, 2), diagonal_radical, F(0), F(0)),
-         (F(0), F(0), F(0), offdiag_radical)),
-        ((F(0), F(0), F(0), offdiag_radical),
+         tuple(offdiag_radical if i == offdiag_basis else F(0)
+               for i in range(4))),
+        (tuple(offdiag_radical if i == offdiag_basis else F(0)
+               for i in range(4)),
          (F(1, 2), -diagonal_radical, F(0), F(0))),
     )
     minus = subtract_field(identity_field(), plus)
@@ -238,9 +240,9 @@ def block_projectors(d, diagonal_radical, offdiag_radical):
 
 def coupled_operator_projectors():
     # Trivial block: D=421, u=-15/(2D), v=-7/D.
-    trivial = block_projectors(F(421), F(-15, 2*421), F(-7, 421))
+    trivial = block_projectors(F(421), F(-15, 2*421), F(-7, 421), 1)
     # V6 block: D=6953, u=81/(2D), v=-7/D.
-    v6 = block_projectors(F(6953), F(81, 2*6953), F(-7, 6953))
+    v6 = block_projectors(F(6953), F(81, 2*6953), F(-7, 6953), 3)
     return {
         "trivial_block": trivial,
         "V6_multiplicity_block": v6,
