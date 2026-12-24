@@ -1,0 +1,39 @@
+{
+  "task": "T377",
+  "operator": "symmetric normalized adjacency on the 63-vertex expanded Q6-Fano incidence graph",
+  "minimal_polynomial": "t*(t^2-1)*(t^2-2/9)",
+  "coarse_projectors": {
+    "heawood_lift_rank_14": "(11/2)*N^2-(9/2)*N^4",
+    "fiber_fluctuations_rank_49": "I-P_Heawood",
+    "trivial_isotypic_rank_2": "P_Heawood*((9/7)*N^2-(2/7)*I)",
+    "V6_isotypic_rank_12": "P_Heawood-P_trivial"
+  },
+  "orthogonal_leaf_projectors": {
+    "eigenvalue_plus_1_rank_1": "(1/2)*P_trivial*(I+N)",
+    "eigenvalue_minus_1_rank_1": "(1/2)*P_trivial*(I-N)",
+    "eigenvalue_plus_sqrt2_over3_rank_6": "(1/2)*P_V6*(I+(3/sqrt(2))*N)",
+    "eigenvalue_minus_sqrt2_over3_rank_6": "(1/2)*P_V6*(I-(3/sqrt(2))*N)",
+    "fiber_fluctuations_rank_49": "I-P_Heawood"
+  },
+  "T372_coupled_operator": {
+    "trivial_block": {
+      "matrix": [["6/7", "-1"], ["-1", "3"]],
+      "eigenvalues": ["(27-sqrt(421))/14", "(27+sqrt(421))/14"],
+      "projector_plus": [
+        ["1/2-15/(2*sqrt(421))", "-7/sqrt(421)"],
+        ["-7/sqrt(421)", "1/2+15/(2*sqrt(421))"]
+      ],
+      "eigenspace_dimension_each": 1
+    },
+    "V6_multiplicity_block": {
+      "matrix": [["48/7", "-sqrt(2)/3"], ["-sqrt(2)/3", "3"]],
+      "eigenvalues": ["(207-sqrt(6953))/42", "(207+sqrt(6953))/42"],
+      "projector_plus": [
+        ["1/2+81/(2*sqrt(6953))", "-7*sqrt(2)/sqrt(6953)"],
+        ["-7*sqrt(2)/sqrt(6953)", "1/2-81/(2*sqrt(6953))"]
+      ],
+      "eigenspace_dimension_each": 6
+    }
+  },
+  "scope": "These are graph-normalized and T372 coupled-operator projectors, not projectors for the cubical Hodge Laplacian."
+}
