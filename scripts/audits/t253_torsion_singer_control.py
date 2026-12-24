@@ -75,7 +75,7 @@ def cartan_torsion_transport_control():
 
     theta^1=dx, theta^2=dy; omega^1_2=tau*dx,
     omega^2_1=-tau*dx. Therefore T^1=tau dx^dy, T^2=0,
-    curvature=0. Along a baseline of length L, alpha=-tau*L;
+    curvature=0. Along a baseline of length L, alpha=+tau*L;
     reversing the path reverses alpha.
     """
     tau = Fraction(2, 3)
