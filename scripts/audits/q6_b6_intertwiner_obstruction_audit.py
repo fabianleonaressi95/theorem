@@ -10,6 +10,34 @@ such linear intertwiner exists, even before imposing group relations.
 from fractions import Fraction
 
 
+Matrix = tuple[int, int, int, int]
+
+
+def mm(a: Matrix, b: Matrix) -> Matrix:
+    return (
+        a[0]*b[0] + a[1]*b[2], a[0]*b[1] + a[1]*b[3],
+        a[2]*b[0] + a[3]*b[2], a[2]*b[1] + a[3]*b[3],
+    )
+
+
+def inv(a: Matrix) -> Matrix:
+    det = a[0]*a[3] - a[1]*a[2]
+    assert det in (-1, 1)
+    return (det*a[3], -det*a[1], -det*a[2], det*a[0])
+
+
+def upper(a: int) -> Matrix:
+    return (1, a, 0, 1)
+
+
+def lower(b: int) -> Matrix:
+    return (1, 0, b, 1)
+
+
+def transport(x: int, i: int) -> Matrix:
+    return mm(lower((x + i) % 2), upper((x + 2*i) % 3 - 1))
+
+
 def theta(x: int, i: int) -> tuple[int, int]:
     out0 = out1 = 0
     for j in range(i + 1, 6):
@@ -69,6 +97,7 @@ def rank(rows: list[list[int]]) -> int:
 def generator_system(perm: tuple[int, ...], flip_mask: int):
     # Unknown M = [[a,b],[c,d]]. Each edge gives two linear equations.
     rows = []
+    connection_rows = []
     for x, i in EDGES:
         y, j, orientation = act_on_positive_edge(x, i, perm, flip_mask)
         v = theta(x, i)
@@ -77,7 +106,20 @@ def generator_system(perm: tuple[int, ...], flip_mask: int):
         w1 *= orientation
         rows.append([v[0], v[1], 0, 0, w0])
         rows.append([0, 0, v[0], v[1], w1])
-    return rows
+
+        # Connection equivariance is M U_e = U_{g e} M. If the
+        # transformed oriented edge is reversed, use the inverse link.
+        A = transport(x, i)
+        B = transport(y, j) if orientation == 1 else inv(transport(y, j))
+        a00, a01, a10, a11 = A
+        b00, b01, b10, b11 = B
+        connection_rows.extend([
+            [a00-b00, a10, -b01, 0],
+            [a01, a11-b00, 0, -b01],
+            [-b10, 0, a00-b11, a10],
+            [0, -b10, a01, a11-b11],
+        ])
+    return rows, connection_rows
 
 
 def main() -> None:
@@ -92,17 +134,23 @@ def main() -> None:
 
     certificates = []
     for name, perm, flips in generators:
-        rows = generator_system(perm, flips)
+        rows, connection_rows = generator_system(perm, flips)
         coefficient_rank = rank([row[:4] for row in rows])
         augmented_rank = rank(rows)
+        connection_intertwiner_rank = rank(connection_rows)
         assert coefficient_rank == 4, (name, coefficient_rank)
         assert augmented_rank == 5, (name, augmented_rank)
+        assert connection_intertwiner_rank == 4, (
+            name, connection_intertwiner_rank
+        )
         certificates.append({
             "generator": name,
             "edges_checked": len(EDGES),
-            "rank_coefficient_matrix": coefficient_rank,
-            "rank_augmented_matrix": augmented_rank,
-            "linear_intertwiner_exists": False,
+            "coframe_rank": coefficient_rank,
+            "coframe_augmented_rank": augmented_rank,
+            "coframe_linear_intertwiner_exists": False,
+            "connection_homogeneous_intertwiner_rank": connection_intertwiner_rank,
+            "connection_nonzero_intertwiner_exists": False,
         })
 
     # Small human-checkable witness for the coordinate flip in direction 0.
@@ -130,7 +178,8 @@ def main() -> None:
         "group": "B6 = (C2)^6 semidirect S6",
         "positive_edges": len(EDGES),
         "standard_generators_checked": len(generators),
-        "all_generators_have_no_linear_intertwiner": True,
+        "all_generators_have_no_coframe_linear_intertwiner": True,
+        "all_generators_have_no_nonzero_connection_intertwiner": True,
         "witness_for_flip_0": {
             "edge_data": witness,
             "inconsistent_first_row_equations": [
