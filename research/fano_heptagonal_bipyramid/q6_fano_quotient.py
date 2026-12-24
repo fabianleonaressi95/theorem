@@ -91,6 +91,16 @@ def audit_q6_fano_quotient() -> dict[str, int | bool]:
         "fibers_partition_q6": set().union(*fibers) == set(states)
             and sum(len(f) for f in fibers) == len(states),
         "kernel_is_diagonal": fiber(0) == frozenset((x, x) for x in range(8)),
+        "kernel_has_identity_and_seven_nonzero_diagonal_states": (
+            sum(1 for x, y in fiber(0) if x == 0 and y == 0) == 1
+            and sum(1 for x, y in fiber(0) if x != 0 and y != 0) == 7
+        ),
+        "each_nonzero_fiber_splits_as_one_left_axis_one_right_axis_six_mixed": all(
+            sum(1 for x, y in fiber(v) if x != 0 and y == 0) == 1
+            and sum(1 for x, y in fiber(v) if x == 0 and y != 0) == 1
+            and sum(1 for x, y in fiber(v) if x != 0 and y != 0) == 6
+            for v in range(1, 8)
+        ),
         "fano_points_are_nonzero_quotient": sum(
             1 for v in range(8) if v != 0
         ),
