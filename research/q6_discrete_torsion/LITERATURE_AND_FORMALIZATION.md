@@ -130,6 +130,58 @@ This is not a no-go theorem for equivariance with a nontrivial representation \(
 \]
 together with the connection transformation law. Classifying such representations and the stabilizer of the concrete Q6 data remains **OPEN**.
 
+### 5.1 A rank-two no-go theorem for the whole \(B_6\)-equivariant cochain space
+
+The double-partition classification above yields
+\[
+\dim V_{(\lambda^+,\lambda^-)}
+=\binom{6}{m}f^{\lambda^+}f^{\lambda^-},
+\quad m=|\lambda^+|.
+\]
+Using the hook-length formula, the complete irreducible dimension lists
+for \(m=0,\ldots,6\) are
+\[
+(1,5,9,10,16),\ (6,24,30,36),\ (15,30,45),\
+(20,40,80),\ (15,30,45),\ (6,24,30,36),\
+(1,5,9,10,16).
+\]
+In particular, \(B_6\) has no two-dimensional irreducible representation.
+Maschke's theorem therefore implies that every two-dimensional rational
+representation is a direct sum of two one-dimensional characters.
+
+The abelianization gives the four characters
+\[
+\chi_{\alpha,\beta}(b,\sigma)
+=(-1)^{\alpha\,\operatorname{parity}(b)+
+\beta\,\operatorname{sgn}(\sigma)},\qquad
+\alpha,\beta\in\{0,1\}.
+\]
+The stabilizer of an unoriented coordinate edge contains the transverse
+\(S_5\), which preserves its orientation, and the flip of the edge axis,
+which reverses its orientation. A nonzero equivariant edge value must
+therefore be fixed by transverse transpositions and negated by the axial
+flip. Of the four characters, only the total sign-flip character
+\(\varepsilon=\chi_{1,0}\) meets both conditions.
+
+Since \(B_6\) acts transitively on positive coordinate edges, every
+equivariant 1-cochain in rank two is consequently of the form
+\[
+\theta_i(x)=(-1)^{\operatorname{wt}(x)}v
+\]
+for a fixed vector \(v\) in the \(\varepsilon\)-isotypic subspace.
+Its square coboundary vanishes on every face by direct cancellation.
+Thus **every \(B_6\)-equivariant rank-two edge cochain is closed**.
+This excludes nonzero Burgers torsion for all rank-two coefficient
+representations, not only for the specific cochain used in the audit.
+
+The final cancellation is formalized by the Lean lemma
+alternatingCochain_squareDefect_zero. The finite hook-length,
+character/stabilizer, and 240-face checks are in
+scripts/audits/q6_b6_equivariant_cochain_no_torsion.py.
+
+This conclusion is specific to coefficient rank two and the full \(B_6\)
+action. It does not exclude higher-rank fibres or proper subgroups.
+
 ## 6. Status ledger
 
 | Claim | Status |
