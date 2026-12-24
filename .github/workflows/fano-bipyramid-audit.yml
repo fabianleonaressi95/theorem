@@ -21,4 +21,6 @@ jobs:
       - name: Run exact combinatorial and sheaf tests
         run: python -m unittest discover -s research/fano_heptagonal_bipyramid -v
       - name: Print audit certificate
-        run: python research/fano_heptagonal_bipyramid/fano_bipyramid_sheaf.py
+        run: |
+          python research/fano_heptagonal_bipyramid/fano_bipyramid_sheaf.py
+          python research/fano_heptagonal_bipyramid/q6_fano_sheaf_comparison.py
