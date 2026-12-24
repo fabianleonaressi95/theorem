@@ -451,7 +451,6 @@ Quindi il quoziente di Rayleigh esatto è
 +40\\mu
 +\\nu\\left(16-\\frac{16c(T)}3\\right).
 \\]
-\\]
 Questo è un quoziente di Rayleigh su vettori specifici, non un autovalore del (64\\times64) operatore completo.
 
 ### Che cosa significa qui «anisotropia»
