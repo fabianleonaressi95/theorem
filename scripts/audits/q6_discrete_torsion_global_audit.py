@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact integer audit of a non-closed R^2-valued 1-cochain on Q_6.
+"""Exact integer audit of a non-closed Z^2-valued 1-cochain on Q_6.
 
 No third-party dependencies. Vertices are integers 0,...,63, with bit i
 representing coordinate i. Every edge is oriented in the positive coordinate
@@ -31,14 +31,13 @@ def main() -> None:
     assert len(edges) == 192
     assert len(edge_index) == 192
 
-    # A_ij=(1,i+j+1), i<j. Define theta_i(x)=sum_{j>i} x_j A_ij.
+    # A_ij=(i+1,j+1), i<j. Define theta_i(x)=sum_{j>i} x_j A_ij.
     # This is an exact Z^2-valued edge cochain.
     theta = []
     for x, i in edges:
         theta.append((
-            sum(((x >> j) & 1) for j in range(i + 1, n)),
-            sum(((x >> j) & 1) * (i + j + 1)
-                for j in range(i + 1, n)),
+            sum(((x >> j) & 1) * (i + 1) for j in range(i + 1, n)),
+            sum(((x >> j) & 1) * (j + 1) for j in range(i + 1, n)),
         ))
 
     # Construct all oriented square boundaries and evaluate D_1 theta.
@@ -61,7 +60,7 @@ def main() -> None:
                 )
                 b0 = sum(sign * theta[k][0] for k, sign in boundary)
                 b1 = sum(sign * theta[k][1] for k, sign in boundary)
-                expected = (-1, -(i + j + 1))
+                expected = (-(i + 1), -(j + 1))
                 assert (b0, b1) == expected
                 squares.append((x, i, j))
                 burgers.append((b0, b1))
@@ -89,14 +88,10 @@ def main() -> None:
     assert all(value > 0 for value in q.values())
     weighted_energy = 0
     face_weight_total = 0
-    for x, i, j in squares:
+    for (x, i, j), (bx, by) in zip(squares, burgers):
         face_vertices = (x, x | (1 << i), x | (1 << j),
                          x | (1 << i) | (1 << j))
         q_face = sum(q[v] for v in face_vertices)
-        b = burgers[len(face_weight_total_list := [])] if False else None
-        # The square index is recovered from the deterministic list order.
-        idx = squares.index((x, i, j))
-        bx, by = burgers[idx]
         weighted_energy += q_face * (bx * bx + by * by)
         face_weight_total += q_face
 
