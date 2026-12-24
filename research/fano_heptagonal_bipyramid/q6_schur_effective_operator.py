@@ -61,7 +61,7 @@ def walsh_eigenvalues(matrix):
     values = {}
     for k in range(4):
         character = tuple(1 if i < k else 0 for i in range(3))
-        eigenvalue = -sum(
+        eigenvalue = sum(
             matrix[0][j] * (-1)**sum(a*b for a, b in
                                 zip(character, VERTICES[j]))
             for j in range(8)
