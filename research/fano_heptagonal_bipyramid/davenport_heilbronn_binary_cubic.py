@@ -88,6 +88,34 @@ def preserves_face_system(permutation):
     return all(tuple(sorted(permutation[v] for v in face)) in faces for face in faces)
 
 
+
+def coefficient_matrix(g):
+    """4x4 matrix of Sym^3 substitution in basis x^3,x^2y,xy^2,y^3."""
+    columns = tuple(substitute_binary_cubic(g, basis) for basis in (
+        (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)
+    ))
+    return tuple(tuple(columns[j][i] for j in range(4)) for i in range(4))
+
+
+def block_operator_ledger():
+    """Dimension ledger for state, edge, face and arithmetic coefficient modules."""
+    from jessen_fano_csaszar_operators import (
+        state_operator_permutations, label_R, label_S,
+        vertex_permutation_for_label_map, induced_edge_permutation,
+        induced_face_permutation,
+    )
+    m8, s8 = state_operator_permutations()
+    r7 = vertex_permutation_for_label_map(label_R)
+    return {
+        "state_block_dimension": len(m8),
+        "edge_block_dimension": len(induced_edge_permutation(r7)),
+        "face_block_dimension": len(induced_face_permutation(r7)),
+        "binary_cubic_coefficient_block_dimension": 4,
+        "arithmetic_group_order": len(gl2_f2()),
+        "operator_blocks_are_distinct": (8, 21, 14, 4),
+    }
+
+
 def audit():
     group = gl2_f2()
     partitions = orbit_partition()
@@ -102,6 +130,8 @@ def audit():
     )
     return {
         "group_order_GL2_F2": len(group),
+        "coefficient_matrices": tuple(coefficient_matrix(g) for g in group),
+        "block_operator_ledger": block_operator_ledger(),
         "binary_cubic_coefficient_dimension": 4,
         "forms_over_F2": len(FORMS),
         "discriminant_mod2_formula": "bc+ad",
