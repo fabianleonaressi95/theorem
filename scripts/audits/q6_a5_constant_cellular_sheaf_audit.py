@@ -264,8 +264,12 @@ def main() -> None:
                 sum(abs(h1[k][j]) for j in range(192) if j != k) for k in range(192)
             )),
             "forman_block_each": "2 * I_5",
-            "bochner_positive_eigenvalues": [
+            "bochner_scalar_spectrum": [
                 {"eigenvalue": 2 * k, "multiplicity": 6 * comb(5, k)}
+                for k in range(6)
+            ],
+            "bochner_sheaf_spectrum": [
+                {"eigenvalue": 2 * k, "multiplicity": 30 * comb(5, k)}
                 for k in range(6)
             ],
             "hodge_degree_one_spectrum": [
