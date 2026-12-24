@@ -21,7 +21,7 @@ PRIME = 1_000_003
 
 def cube_cells_0_1_2():
     vertices = tuple(range(64))
-    edges = tuple((v, i) for v in vertices if all((v >> i) & 1 == 0 for i in range(6)))
+    edges = tuple((v, i) for v in vertices for i in range(6) if ((v >> i) & 1) == 0)
     edge_index = {e: j for j, e in enumerate(edges)}
     squares = tuple((v, i, j) for v in vertices for i in range(6)
                     for j in range(i + 1, 6)
