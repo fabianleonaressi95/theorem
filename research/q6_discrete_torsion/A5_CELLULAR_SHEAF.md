@@ -1,0 +1,177 @@
+# Q6 with the constant A5 cellular sheaf
+
+**Exact status:** the cellular incidence ranks, cohomology dimensions, and
+rank-five cochain energy below are certified by
+`scripts/audits/q6_a5_constant_cellular_sheaf_audit.py`.
+
+**Not claimed:** no Cartan coframe has been constructed, and no
+Bochner–Weitzenböck/Forman curvature value is asserted. Those are separate
+geometric and operator-theoretic tasks.
+
+## 1. The sheaf
+
+Let (X=Q_6^{(2)}) be the 2-skeleton of the six-dimensional cube. Its cells
+are the 64 vertices, 192 positively oriented edges, and 240 square faces.
+
+Take the (A_5) root lattice
+[
+Lambda=A_5={zinmathbb Z^6:sum_{r=0}^{5}z_r=0}.
+]
+It has rank five. In the basis
+(alpha_r=e_r-e_5), (0le rle4), its Gram matrix is
+[
+G_{A_5}=I_5+J_5,
+]
+where (J_5) is the all-ones matrix. This is positive definite.
+
+Define the **constant cellular sheaf** (mathcal F_{A_5}) by
+[
+mathcal F_{A_5}(sigma)=Lambda
+quad	ext{for every cell }sigmain X,
+qquad
+mathcal F_{sigmale	au}=operatorname{id}_Lambda
+quad(sigmale	au).
+]
+Functoriality is immediate because every restriction is the identity:
+(mathcal F_{hole	au}=
+mathcal F_{sigmale	au}mathcal F_{holesigma}).
+
+Over (mathbb R), use (Lambda_mathbb R=Lambdaotimesmathbb R) with
+the (A_5) metric. The sheaf coboundaries are exactly the cubical
+incidence coboundaries tensored with (I_5):
+[
+delta^0_{mathcal F} = D_0otimes I_5,qquad
+delta^1_{mathcal F} = D_1otimes I_5.
+]
+
+This is a genuine cellular sheaf, not merely a list of unrelated edge
+fibres. It is also flat in the elementary transport sense: every
+restriction/transport is the identity.
+
+## 2. Cohomology and Hodge ranks
+
+The scalar incidence matrices have dimensions
+[
+D_0:mathbb Z^{64}	omathbb Z^{192},qquad
+D_1:mathbb Z^{192}	omathbb Z^{240}.
+]
+The audit checks (D_1D_0=0) on all 240 square boundaries. It certifies
+[
+operatorname{rank}D_0=63,qquad
+operatorname{rank}D_1=129.
+]
+For the rank certificates, Gaussian elimination is performed over
+(mathbb F_{1000003}). The modular ranks give lower bounds over
+(mathbb Q); connectedness and (D_1D_0=0) give the matching upper
+bounds. A further modular rank check gives
+[
+operatorname{rank}
+egin{pmatrix}D_1\D_0^mathsf Tend{pmatrix}=192,
+]
+so the degree-one Hodge Laplacian has zero kernel.
+
+Tensoring with the five-dimensional fibre gives
+[
+dim C^0=320,quad dim C^1=960,quad dim C^2=1200,
+]
+and
+[
+oxed{dim H^0(X;mathcal F_{A_5})=5,quad
+dim H^1(X;mathcal F_{A_5})=0,quad
+dim H^2(X;mathcal F_{A_5})=555.}
+]
+The corresponding Hodge Laplacian ranks and nullities are
+[
+egin{array}{c|r|r|r}
+	ext{degree}&	ext{dimension}&	ext{rank}&	ext{kernel dimension}\hline
+0&320&315&5\
+1&960&960&0\
+2&1200&645&555
+end{array}
+]
+The (A_5) metric changes adjoints and numerical eigenvalues, but not
+these ranks or kernels: it is positive definite and is the same at every
+cell.
+
+The cohomology statement is consistent with the known topology of the
+cubical 2-skeleton: (H^1=0) and (H^2congmathbb Z^{111}) before
+tensoring with the rank-five constant coefficient lattice. In particular,
+the nonzero 2-cohomology is not torsion.
+
+## 3. The B6-equivariant cochain is a section of C1, not a restriction map
+
+Retain the rank-five construction
+[
+v_i=6e_i-mathbf1in A_5,qquad
+	heta_i(x)=(-1)^{operatorname{wt}(x)}v_i
+quad(x_i=0).
+]
+It defines an element
+[
+	hetain C^1(X;mathcal F_{A_5}).
+]
+The cellular coboundary on a square ((x;i,j)) is
+[
+egin{aligned}
+(delta^1_{mathcal F}	heta)_{ij}(x)
+={}&	heta_i(x)+	heta_j(x+e_i)\
+&-	heta_i(x+e_j)-	heta_j(x)\
+={}&12(-1)^{operatorname{wt}(x)}(e_i-e_j).
+end{aligned}
+]
+Every one of the 240 square values is nonzero. Its (A_5)-norm squared
+is 288, so
+[
+|delta^1_{mathcal F}	heta|^2=240cdot288=69120.
+]
+The cochain norm is (|	heta|^2=192cdot30=5760). With the previous
+positive Fibonacci face weight
+(q_f=sum_{vle f}F_{operatorname{wt}(v)+2}), the audit gives
+[
+sum_fq_f=5655,qquad
+sum_fq_f|(delta^1_{mathcal F}	heta)(f)|^2=1628640.
+]
+
+The distinction matters: (	heta) is a 1-cochain (a section of the
+direct sum of edge stalks). It is **not** one of the sheaf restriction
+maps. Its nonzero coboundary is a closure defect of that cochain. The
+constant sheaf itself remains flat.
+
+This also makes the Hodge statement transparent. Since
+(H^1(X;mathcal F_{A_5})=0), the degree-one Hodge Laplacian is positive
+definite, and this particular nonclosed cochain has positive
+(|delta^1	heta|^2).
+
+## 4. Relation to the cellular Bochner–Weitzenböck paper
+
+Guadagnuolo, Borgi, Thanou and Liò, *A Bochner–Weitzenböck Decomposition
+for Cellular Sheaf Laplacians, Curvature and Neural Sheaf Diffusion*,
+arXiv:2610.28455 (2026), decompose a cellular sheaf Laplacian into a
+positive-semidefinite Bochner part and a block-diagonal Forman term.
+Their framework is the right next operator-level comparison.
+
+This audit does **not** yet compute that decomposition for
+(mathcal F_{A_5}). In particular:
+- the Hodge Laplacian ranks above are not Forman curvature;
+- the positive energy of (delta^1	heta) is not a positivity theorem
+  for the sheaf Forman term;
+- the paper's bipyramid Example 5.3 is not being transplanted to Q6;
+- no Riemannian Ricci curvature or continuous Cartan torsion is claimed.
+
+The next exact task is to implement the paper's degree-one cellular
+Hodge/Bochner decomposition with the (A_5) stalk metric, then compare
+its local Forman blocks with the independent cochain defect above.
+Only after that can one ask whether a different sheaf presentation
+supports nonnegative sheaf curvature.
+
+## 5. Reproduction
+
+Run:
+
+```bash
+python3 scripts/audits/q6_a5_constant_cellular_sheaf_audit.py
+```
+
+The script uses only the Python standard library and checks all counts,
+chain identities, modular rank certificates, the full degree-one Hodge
+rank, all 240 torsion values, and the exact weighted energies.
