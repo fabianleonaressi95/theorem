@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact support-three eigenvector test for the 8x8 VPF fibre reduction.
+"""Support-three containment eigenvector test for the 8x8 VPF fibre reduction.
 
 For T (three of the seven nonzero labels), a supported eigenvector z exists
 iff rank([E_T; H_T-rI])<3 for some r, where E_T=H8[T^c,T].
@@ -15,8 +15,6 @@ from __future__ import annotations
 import argparse
 from fractions import Fraction as F
 from itertools import combinations, permutations
-
-P = list[F]  # polynomial coefficients, ascending powers of r
 
 
 def trim(a):
