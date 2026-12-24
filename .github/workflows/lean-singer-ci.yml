@@ -1,0 +1,47 @@
+name: Lean CI — Singer anisotropy
+
+on:
+  push:
+    branches:
+      - "research/**"
+    paths:
+      - "research/singer_anisotropy/**"
+      - ".github/workflows/lean-singer-ci.yml"
+  pull_request:
+    branches:
+      - "research/**"
+      - "main"
+    paths:
+      - "research/singer_anisotropy/**"
+      - ".github/workflows/lean-singer-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-singer-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build Lean + Mathlib
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: research/singer_anisotropy
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install elan and resolve Lake dependencies
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lake" update -R --keep-toolchain
+      - name: Compile Singer anisotropy project
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: research/singer_anisotropy
+          build: true
+          use-mathlib-cache: true
+          use-github-cache: true
