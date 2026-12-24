@@ -123,4 +123,31 @@ theorem flip0_no_linear_intertwiner (a b : ℚ)
   linarith
 
 
+/-! ## Alternating edge fields have zero cubical coboundary
+
+The rank-two representation-theoretic analysis of B₆ forces any
+equivariant 1-cochain into the sign-alternating form below. This lemma
+isolates the final cubical cancellation in a form independent of the
+representation-theory library. -/
+
+def alternatingCochain
+    (s : CubeVertex → ℤ) (v : V) :
+    Fin 6 → CubeVertex → V :=
+  fun _ x => s x • v
+
+/-- If the scalar coefficient changes sign under every coordinate flip,
+the induced cubical 1-cochain has zero square defect. -/
+theorem alternatingCochain_squareDefect_zero
+    (s : CubeVertex → ℤ) (v : V)
+    (hflip : ∀ x i, x i = false →
+      s (flipCoord x i) = -s x)
+    (x : CubeVertex) (i j : Fin 6)
+    (hij : i ≠ j) (hi : x i = false) (hj : x j = false) :
+    squareDefect (alternatingCochain s v) x i j = 0 := by
+  unfold squareDefect alternatingCochain
+  rw [hflip x i hi, hflip x j hj]
+  simp only [neg_zsmul]
+  abel
+
+
 end Q6DiscreteTorsion
