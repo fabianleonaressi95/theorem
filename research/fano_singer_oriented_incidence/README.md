@@ -115,7 +115,7 @@ C=B^TB-2I_{21}.
 \]
 It is symmetric, has zero diagonal, is 4-regular, and has 84 ordered nonzero entries.
 
-For the explicit bijection Φ above, direct finite calculation gives A_B ≠ C. More strongly, their supports are disjoint: both have 84 ordered nonzero entries, and there are 84 entries at which they differ. Thus the current bijection does **not** preserve face–edge adjacency. This is an obstruction to the proposed identification, not a detail to suppress. A different bijection may be investigated, but no such isomorphism is asserted here.
+For the explicit bijection Φ above, direct finite calculation gives A_B ≠ C. Their supports overlap in exactly 42 ordered entries. Both have 84 ordered nonzero entries, and there are 84 entries at which they differ. Thus the current bijection does **not** preserve face–edge adjacency. This is an obstruction to the proposed identification, not a detail to suppress. A different bijection may be investigated, but no such isomorphism is asserted here.
 
 ## 8. Exact verification script (Python standard library)
 
@@ -205,7 +205,7 @@ assert sum(AB[e][f] * C[e][f]
 
 print("PASS: Fano incidence, 21 flags, flag graph, Singer invariance.")
 print("PASS: explicit flag-edge bijection and bipyramid incidence.")
-print("CONFIRMED: transported Fano adjacency is disjoint from natural bipyramid edge adjacency.")
+print("CONFIRMED: adjacency matrices differ; their supports overlap in 42 ordered entries.")
 ~~~
 
 ## 9. Epistemic status and next tasks
