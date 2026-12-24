@@ -149,17 +149,17 @@ T^1=\tau\,dx\wedge dy,\qquad T^2=0,\qquad \Omega^a{}_b=0.
 \]
 Thus this is a **flat but torsionful** Cartan connection. In particular, torsion and curvature are independent diagnostics here.
 
-Transport a frame along the oriented baseline \(\gamma(s)=(s,0)\), \(0\leq s\leq L\). The connection integral is \(\int_\gamma\omega^1{}_2=\tau L\); with the parallel-frame convention \(du+\omega u=0\), the signed rotation angle is \(\alpha_{L\to R}=-\tau L\). Reversing the baseline gives
+Transport a frame along the oriented baseline \(\gamma(s)=(s,0)\), \(0\leq s\leq L\). The connection integral is \(\int_\gamma\omega^1{}_2=\tau L\); with the parallel-frame convention \(du+\omega u=0\), the signed rotation angle is \(\alpha_{L\to R}=+\tau L\). Reversing the baseline gives
 \[
-\alpha_{R\to L}=+\tau L=-\alpha_{L\to R}.
+\alpha_{R\to L}=-\tau L=-\alpha_{L\to R}.
 \]
 If the two directed transports are used as a deliberately minimal left/right response pair, then
 \[
-V_L=-\tau L,\qquad V_R=+\tau L,
+V_L=+\tau L,\qquad V_R=-\tau L,
 \]
 and hence
 \[
-V_+=0,\qquad V_-=\tau L.
+V_+=0,\qquad V_-=-\tau L.
 \]
 Under \(\tau\mapsto-\tau\), the torsion and \(V_-\) change sign, while \(V_+\) remains zero. This realizes the proposed parity test in an explicit model.
 
