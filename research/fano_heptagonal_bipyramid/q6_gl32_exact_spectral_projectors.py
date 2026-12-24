@@ -110,11 +110,15 @@ def projectors_on_expanded_graph():
     ids = list(named.items())
     idempotent = all(pzero(padd(pmul(p, p), pscale(p, F(-1))))
                      for _, p in ids)
+    # The named projectors include nested coarse projectors (P_H contains
+    # P_triv and P_V6). Orthogonality/completeness is tested on the
+    # mutually orthogonal leaf decomposition, not on nested projectors.
+    leaves = [p_w, p_plus_one, p_minus_one, p_plus_r, p_minus_r]
     orthogonal = all(
-        pzero(pmul(ids[i][1], ids[j][1]))
-        for i in range(len(ids)) for j in range(i+1, len(ids)))
+        pzero(pmul(leaves[i], leaves[j]))
+        for i in range(len(leaves)) for j in range(i+1, len(leaves)))
     total = (q2(),)
-    for _, p in ids:
+    for p in leaves:
         total = padd(total, p)
     sum_identity = pzero(padd(total, (q2(F(-1)),)))
     return {
