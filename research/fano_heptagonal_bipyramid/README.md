@@ -1,72 +1,115 @@
-# Fano plane and heptagonal bipyramid: exact finite audit
+# Fano plane, heptagonal bipyramid, and the Q6 quotient
 
-**Status: combinatorial and sheaf-compatibility audit. Not a curvature proof.**
+**Status: exact finite combinatorial and sheaf-compatibility audit. Not a curvature proof.**
 
-This note constructs the seven nonzero vectors of \\(\\mathbb F_2^3\\), the Fano
-plane incidence structure, a Singer 7-cycle, the combinatorial heptagonal
-bipyramid, and a rank-one scalar cellular sheaf on its face poset.
+This note keeps three structures distinct:
+1. the Fano plane on the seven nonzero vectors of \(\mathbb F_2^3\);
+2. the triangulated heptagonal bipyramid;
+3. the 64-state set \(Q_6=\mathbb F_2^3\times\mathbb F_2^3\), with a canonical quotient onto \(\mathbb F_2^3\).
 
 ## 1. Fano points and lines
 
-Encode \\( (a,b,c)\\in\\mathbb F_2^3\\setminus\\{0\\}\\) by the integer
-\\(4a+2b+c\\in\\{1,\\ldots,7\\}\\). For distinct points (x,y), the
-Fano line through them is \\(\\{x,y,x\\oplus y\\}\\).
+Encode \((a,b,c)\in\mathbb F_2^3\) by \(4a+2b+c\in\{0,\ldots,7\}\).
+The seven Fano points are the nonzero vectors. For distinct points \(x,y\),
+the line through them is \(\{x,y,x+y\}\).
 
 The linear map
-\\[
+\[
 T(a,b,c)=(c,a+c,b)
-\\]
-has one orbit on the seven nonzero vectors. This is the Singer cycle used
-to order the equatorial vertices. The Fano lines in this order are
-\\(\\{p_i,p_{i+1},p_{i+3}\\}\\), with indices modulo 7.
+\]
+has one orbit on the seven nonzero vectors. This Singer cycle orders the
+equatorial vertices. The seven Fano lines in this order are
+\(\{p_i,p_{i+1},p_{i+3}\}\), with indices modulo 7.
 
-**Important distinction:** the seven Fano lines are not the fourteen
-triangular faces of the bipyramid. The Fano incidence structure and the
-bipyramid triangulation coexist on the same seven labels; they are not
-identified.
+**Incidence warning:** the seven Fano lines are not the fourteen triangular
+faces of the bipyramid. These are different incidence structures on seven
+shared labels.
 
-## 2. Bipyramid
+## 2. Bipyramid and scalar sheaf
 
-Take two apices (N,S) and a 7-cycle (p_0,\\ldots,p_6). Its faces are
-\\[
-(N,p_i,p_{i+1}),\\qquad(S,p_i,p_{i+1}),
-\\]
-with indices modulo 7. The exact f-vector is \\( (9,21,14)\\), and
-\\(\\chi=9-21+14=2\\).
+Take two apices \(N,S\) and a 7-cycle \((p_0,\ldots,p_6)\). Its faces are
+\[
+(N,p_i,p_{i+1}),\qquad(S,p_i,p_{i+1}).
+\]
+The exact f-vector is \((9,21,14)\), with Euler characteristic 2.
 
-## 3. Scalar cellular sheaf
+The rank-one scalar sheaf assigns stalk \(\mathbb R\) to each cell. The
+positive vertex weights are \(q_N=q_S=3\) and, in Singer order,
+\[
+(q_{p_0},\ldots,q_{p_6})=(1,6,11,8,11,6,1).
+\]
+For a vertex \(u\) in an edge \(e=\{u,v\}\), set
+\(\rho_{u,e}=q_v\). For \(e=\{u,v\}\subset t=\{u,v,w\}\), set
+\(\rho_{e,t}=q_w\). The two composites from \(u\) to \(t\) both equal
+\(q_vq_w\). The tests check this for every vertex-face flag.
 
-Assign the stalk \\(\\mathbb R\\) to every cell. Let the positive vertex
-weights be (q_N=q_S=3) and, in Singer order,
-\\[
-(q_{p_0},\\ldots,q_{p_6})=(1,6,11,8,11,6,1).
-\\]
-For a vertex (u) contained in an edge (e=\\{u,v\\}), define
-\\(\\rho_{u,e}=q_v\\). For an edge (e=\\{u,v\\}\subset t=\\{u,v,w\\}),
-define \\(\\rho_{e,t}=q_w\\). The composite from a vertex (u) to
-a face (t=\\{u,v,w\\}) is \\(q_vq_w\\), independent of the chosen
-two-step path because scalar multiplication commutes. The implementation
-checks this equality for every vertex-face flag.
+## 3. The exact Q6-to-Fano quotient
 
-## 4. What is and is not established
+Write a Q6 state as \((x,y)\), with \(x,y\in\mathbb F_2^3\). Define
+\[
+\Delta:Q_6\longrightarrow\mathbb F_2^3,\qquad
+\Delta(x,y)=x+y.
+\]
+This is a surjective linear map. Its kernel is the diagonal subspace
+\[
+\ker\Delta=\{(x,x):x\in\mathbb F_2^3\},
+\]
+which has dimension 3 and cardinality 8. Every fiber is a coset of this
+kernel and therefore has exactly 8 states.
 
-The tests establish:
-- seven Fano points and seven lines, with every pair on exactly one line;
-- a Singer orbit of length seven;
-- the bipyramid f-vector and Euler characteristic;
-- exactly two triangular faces incident to each edge;
-- positivity of the assigned scalar restriction maps;
-- path-independence of the sheaf restrictions.
+Consequently:
+- the zero fiber consists of the 8 diagonal states;
+- each of the 7 nonzero quotient vectors is a Fano point and has 8 lifts;
+- the 56 non-diagonal Q6 states map onto the 7 Fano points, eight states
+  per point.
 
-They **do not** establish the Bochner--Weitzenböck curvature inequalities of
-Example 5.3. To claim that result, the paper's precise curvature operator,
+This is the precise sense in which the 64-state set descends to the Fano
+point set: first take the 8-element-kernel quotient \(Q_6/\ker\Delta
+\cong\mathbb F_2^3\), then remove the zero vector to obtain the seven
+Fano points. It is **not** a total map from all 64 states to seven points:
+the diagonal kernel is a distinguished exceptional fiber.
+
+### Equivariance and limits
+
+For the diagonal action of \(GL(3,2)\),
+\[
+g\cdot(x,y)=(gx,gy),
+\]
+the quotient is equivariant:
+\[
+\Delta(gx,gy)=g\Delta(x,y).
+\]
+The map is also invariant under exchanging the two factors, since
+\(x+y=y+x\). The audit enumerates all 168 elements of \(GL(3,2)\) and
+checks this identity on all 64 states.
+
+The construction is **not** claimed to be equivariant under the independent
+product action \(GL(3,2)\times GL(3,2)\), nor to preserve the Hamming
+adjacency of the 6-cube. It is a linear quotient of the state space with
+the diagonal subgroup action. Any stronger compatibility with the Q6
+cubical complex, its sheaf, or its Laplacian requires a separate proof.
+
+## 4. Verification scope
+
+The Python tests check:
+- the seven Fano points and seven lines, with every pair on a unique line;
+- the Singer orbit and its seven-point coverage;
+- the bipyramid f-vector, Euler characteristic, and two-face incidence
+  for every edge;
+- positivity and path compatibility of the scalar sheaf restrictions;
+- the Q6 quotient kernel, all eight-element fibers, and the 8+56 split;
+- equivariance under all 168 diagonal \(GL(3,2)\) transformations and
+  invariance under factor swap.
+
+They **do not** establish the Bochner--Weitzenböck curvature inequalities
+of Example 5.3. To claim that result, the paper's exact curvature operator,
 normalizations, and edge-neighbor relation must be transcribed and evaluated
 independently. The numerical curvature table must not be inferred from the
 weight list alone.
 
-They also do not establish that the construction is induced from all 64
-states of Q6. That requires an explicit map from the Q6 state set to the
-seven Fano points (or a quotient/action) and proofs of its properties.
+They also do not identify Fano lines with bipyramid faces or prove that
+the quotient descends to a map of cubical complexes. Those distinctions
+are deliberate.
 
 ## Reproduction
 
@@ -75,4 +118,5 @@ From the repository root:
 ```bash
 python -m unittest discover -s research/fano_heptagonal_bipyramid -v
 python research/fano_heptagonal_bipyramid/fano_bipyramid_sheaf.py
+python research/fano_heptagonal_bipyramid/q6_fano_quotient.py
 ```
