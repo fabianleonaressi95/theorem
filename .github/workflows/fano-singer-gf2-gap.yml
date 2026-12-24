@@ -4,10 +4,12 @@ on:
   push:
     paths:
       - "scripts/audits/fano_singer_incidence_gf2.g"
+      - "scripts/setup/install_gap_and_run_fano.sh"
       - ".github/workflows/fano-singer-gf2-gap.yml"
   pull_request:
     paths:
       - "scripts/audits/fano_singer_incidence_gf2.g"
+      - "scripts/setup/install_gap_and_run_fano.sh"
       - ".github/workflows/fano-singer-gf2-gap.yml"
   workflow_dispatch:
 
@@ -16,9 +18,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install GAP
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y gap-core
-      - name: Run exact Fano incidence certificate
-        run: gap -q scripts/audits/fano_singer_incidence_gf2.g
+      - name: Install GAP if missing and run exact certificate
+        run: bash scripts/setup/install_gap_and_run_fano.sh
