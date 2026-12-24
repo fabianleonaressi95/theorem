@@ -1,16 +1,16 @@
 """Exact incidence audit for the heptagonal bipyramid over a Singer-labelled Fano plane.
 
-The construction is deliberately a face-to-line correspondence, not a simplicial
-map: each triangular face has two equatorial vertices and one apex, whereas a
-Fano line has three Fano points.  The third Fano point is the unique completion
-of the equatorial edge; the apex is not assigned a Fano point.
+This is a face-to-line correspondence, not a simplicial map: a bipyramid face
+has two equatorial vertices and an apex, while a Fano line has three Fano
+points.  The third Fano point uniquely completes the equatorial edge; the apex
+is not assigned a Fano point.
 """
 from __future__ import annotations
 
 import json
 
-# Powers alpha^0,...,alpha^6 in F_8, with alpha^3 + alpha + 1 = 0,
-# expressed in the basis (1, alpha, alpha^2).
+# Powers alpha^0,...,alpha^6 in F_8, alpha^3 + alpha + 1 = 0,
+# represented in the basis (1, alpha, alpha^2).
 FANO_POINTS = (1, 2, 4, 3, 6, 7, 5)
 NORTH, SOUTH = "N", "S"
 
@@ -27,12 +27,9 @@ def all_fano_lines() -> frozenset[frozenset[int]]:
 
 
 def bipyramid_faces() -> tuple[tuple[str, int, int], ...]:
-    """14 oriented-by-label triangles (pole, equatorial i, equatorial i+1)."""
-    return tuple(
-        (pole, i, (i + 1) % 7)
-        for pole in (NORTH, SOUTH)
-        for i in range(7)
-    )
+    """14 triangles (pole, equatorial i, equatorial i+1)."""
+    return tuple((pole, i, (i + 1) % 7)
+                 for pole in (NORTH, SOUTH) for i in range(7))
 
 
 def bipyramid_edges() -> frozenset[tuple[str, int]]:
@@ -44,7 +41,7 @@ def bipyramid_edges() -> frozenset[tuple[str, int]]:
 
 
 def face_line(face: tuple[str, int, int]) -> frozenset[int]:
-    """Complete the face's equatorial edge to its unique Fano line."""
+    """Complete a face's equatorial edge to its unique Fano line."""
     _pole, i, j = face
     if j != (i + 1) % 7:
         raise ValueError("face base must be a positively indexed cycle edge")
@@ -55,21 +52,20 @@ def certificate() -> dict:
     faces = bipyramid_faces()
     lines = all_fano_lines()
     face_images = [face_line(face) for face in faces]
-    image_multiplicities = {
-        str(i): sum(1 for image in face_images if image == fano_line(i))
-        for i in range(7)
-    }
-    # The seven equatorial edges are in bijection with the seven Fano lines.
+    multiplicities = [sum(image == fano_line(i) for image in face_images)
+                      for i in range(7)]
     edge_line_map = {i: fano_line(i) for i in range(7)}
-    # Every line contains exactly its corresponding cycle edge among the
-    # seven equatorial edges.
-    line_edge_degrees = {
-        str(i): sum(
-            1 for j in range(7)
-            if {FANO_POINTS[j], FANO_POINTS[(j + 1) % 7]}.issubset(fano_line(i))
+    line_edge_degrees = [
+        sum({FANO_POINTS[j], FANO_POINTS[(j + 1) % 7]}.issubset(fano_line(i))
+            for j in range(7))
+        for i in range(7)
+    ]
+    rotation_ok = all(
+        fano_line(i + 1) == frozenset(
+            FANO_POINTS[(j + 1) % 7] for j in (i, i + 1, i + 3)
         )
         for i in range(7)
-    }
+    )
     return {
         "vertices": 9,
         "edges": len(bipyramid_edges()),
@@ -82,18 +78,11 @@ def certificate() -> dict:
             {FANO_POINTS[face[1]], FANO_POINTS[face[2]]}.issubset(face_line(face))
             for face in faces
         ),
-        "each_fano_line_has_one_equatorial_edge": set(line_edge_degrees.values()) == {1},
-        "face_to_line_fibre_sizes": sorted(image_multiplicities.values()),
-        "rotation_equivariant": all(
-            fano_line(i + 1) == frozenset(
-                FANO_POINTS[(j + 1) % 7]
-                for j in fano_line(i)
-                for _ in (0,)
-            )
-            for i in range(7)
-        ),
-        "image_multiplicities": sorted(image_multiplicities.values()),
-        "line_edge_degrees": sorted(line_edge_degrees.values()),
+        "each_fano_line_has_one_equatorial_edge": set(line_edge_degrees) == {1},
+        "face_to_line_fibre_sizes": sorted(multiplicities),
+        "rotation_equivariant": rotation_ok,
+        "image_multiplicities": sorted(multiplicities),
+        "line_edge_degrees": sorted(line_edge_degrees),
         "scope": (
             "exact face-to-line incidence correspondence; not a simplicial map, "
             "not a cellular map Q6-to-bipyramid, and not a Hodge intertwiner"
