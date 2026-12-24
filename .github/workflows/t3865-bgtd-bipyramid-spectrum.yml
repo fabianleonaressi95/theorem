@@ -1,5 +1,12 @@
 name: T386.5 BGTD bipyramid connection spectrum
 on:
+  push:
+    branches:
+      - "research/q6-cartan-IV-bgtd-torsion"
+    paths:
+      - "scripts/audits/q6_b7_bgtd_connection_spectrum.py"
+      - ".github/workflows/t3865-bgtd-bipyramid-spectrum.yml"
+      - "research/q6_cartan_teleparallelism/T386_5_bgtd_connection_spectrum.md"
   pull_request:
     paths:
       - "scripts/audits/q6_b7_bgtd_connection_spectrum.py"
