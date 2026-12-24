@@ -34,8 +34,10 @@ jobs:
           python research/fano_heptagonal_bipyramid/davenport_heilbronn_binary_cubic.py
           python research/fano_heptagonal_bipyramid/davenport_heilbronn_fano_intertwiners.py
           python research/fano_heptagonal_bipyramid/bipyramid_fano_incidence.py
+          python research/fano_heptagonal_bipyramid/singer_face_line_operator.py
 
       # T362: finite GL2(F2) action on binary cubic coefficients and discriminant.
       # T358: exact rational Schur complement and Walsh spectrum.
       # T361: F8 state coding, face permutations, and signed boundary commutation.
       # T364: exact heptagonal-bipyramid face-to-Fano-line incidence.
+      # T365: Singer-equivariant integral face-to-line operator and kernel.
