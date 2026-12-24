@@ -344,7 +344,7 @@ La futura verifica esatta (ad esempio in GAP, Sage o Lean) deve controllare alme
 10. La dimensione 13 e la base esplicita di (H^1_{VPF}).
 11. Le due identità di cochain map: (T_1d_0=d_0U_0) e (T_2d_1=d_1T_1), usando le estensioni lineari dichiarate.
 
-**Nessun test software o CI è dichiarato superato in questo documento.**
+È stato aggiunto lo script riproducibile `scripts/audits/vpf_singer_h1_audit.py`, che usa soltanto la libreria standard Python e verifica con aritmetica intera le identità sulle matrici 7x7, 6x6 e 13x13, il polinomio caratteristico e le tracce delle potenze non identità. La stessa batteria di calcoli è stata riprodotta in ambiente Python durante la preparazione; non è stata eseguita una CI GitHub né verificato il sollevamento sulle matrici complete a 64 stati. Pertanto non si dichiara superata la verifica end-to-end.
 
 ## 10. Sintesi epistemica
 
@@ -355,7 +355,8 @@ La futura verifica esatta (ad esempio in GAP, Sage o Lean) deve controllare alme
 | (H^0=0) per \(\lambda,\mu>0\) | PROVED |
 | (H^1\cong\mathbb R^6\oplus\mathbb R^7) | PROVED sotto le ipotesi dichiarate |
 | Base delle 13 classi | PROVED |
-| Azione ciclica astratta su (H^1) | PROVED |
+| Identità matriciali Singer su 7, 6 e 13 coordinate | EXACT_CHECK (aritmetica intera locale) |
+| Azione ciclica indotta da cochain map algebrico | PROVED per la costruzione con complementi |
 | Sollevamento a cochain map algebrico | PROVED per la costruzione con complementi |
 | Azione isometrica che commuta con tutti i Laplaciani | OPEN |
 | Decomposizione di Fourier | PROVED |
