@@ -17,8 +17,9 @@ class Q6SingerHeawoodCoupledOperatorTests(unittest.TestCase):
         self.assertTrue(c["B_Btranspose_equals_2I_plus_J"])
         self.assertTrue(c["raw_operator_not_Singer_invariant"])
         self.assertTrue(c["Singer_incidence_equivariance_PB_equals_BQ"])
-        self.assertTrue(c["Singer_average_has_closed_form"])
-        self.assertTrue(c["Singer_average_commutes_with_point_action"])
+        self.assertEqual(c["GL32_order"], 168)
+        self.assertTrue(c["GL32_average_has_closed_form"])
+        self.assertTrue(c["GL32_average_commutes_with_Singer"])
 
     def test_positive_definite_coupled_operator(self):
         c = self.c
