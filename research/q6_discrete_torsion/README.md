@@ -171,7 +171,63 @@ This is not a no-go result for a nontrivial representation
 \(\rho:B_6\to GL(2,\mathbb Z)\). Classifying such representations and the
 stabilizer of the concrete cochain/connection remains OPEN.
 
-## 8. Literature and formalization
+## 8. Exact obstruction to a \(B_6\)-intertwiner for the chosen coframe and connection
+
+The previous translation argument assumed the trivial fibre action. We can
+make a stronger, construction-specific statement without classifying all
+representations of \(B_6\): the present coframe admits no linear intertwiner
+even for the single coordinate flip \(t_0\).
+
+For three positive edges, encoded by \((x,i)\), the coframe values and their
+transformed oriented values are
+\[
+\begin{array}{c|c|c}
+(x,i)&\theta_i(x)&t_0\cdot\theta_i(x)\\ \hline
+(2,0)&(1,2)&(-1,-2)\\
+(4,0)&(1,3)&(-1,-3)\\
+(4,1)&(2,3)&(2,3).
+\end{array}
+\]
+If a \(2\times2\) matrix \(M=\begin{pmatrix}a&b\\c&d\end{pmatrix}\)
+intertwined the cochain with this flip, its first row would satisfy
+\[
+a+2b=-1,\qquad a+3b=-1,\qquad 2a+3b=2,
+\]
+which is inconsistent. The Lean theorem flip0_no_linear_intertwiner
+formalizes this contradiction. Thus the chosen coframe cannot be made
+\(B_6\)-equivariant by any linear action on the rank-two coefficient fibre.
+
+The exact audit goes further: for each of the 11 standard generators
+(six coordinate flips and five adjacent coordinate swaps), it checks all
+192 positive edges. The coefficient system has
+\[
+\operatorname{rank}(A)=4,\qquad
+\operatorname{rank}([A\mid b])=5,
+\]
+so no \(2\times2\) rational linear intertwiner exists for any generator.
+
+For the chosen link connection, equivariance would require an invertible
+matrix \(M_g\) satisfying
+\[
+M_g U_e=U_{g e}M_g
+\]
+for every positive edge, using the inverse link when the image edge is
+reversed. For each of the same 11 generators, the homogeneous exact
+intertwiner system has rank 4 in four unknowns, hence only the zero solution.
+Therefore the chosen connection also has no nonzero linear intertwiner for
+any standard generator.
+
+Run:
+
+    python3 scripts/audits/q6_b6_intertwiner_obstruction_audit.py
+
+This is an exact integer/rational rank certificate. It rules out full
+\(B_6\)-equivariance for the current chosen coframe and connection under
+any rank-two linear fibre representation. It does not rule out constructing
+a different coframe/connection that is \(B_6\)-equivariant, nor does it
+classify all \(B_6\)-equivariant sheaves or higher-rank coefficient systems.
+
+## 9. Literature and formalization
 
 See LITERATURE_AND_FORMALIZATION.md for the source-by-source comparison:
 - Dimakis–Müller-Hoissen, arXiv:math-ph/0207014 and arXiv:math-ph/0212054;
