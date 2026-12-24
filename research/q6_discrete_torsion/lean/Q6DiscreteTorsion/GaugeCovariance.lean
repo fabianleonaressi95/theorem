@@ -106,4 +106,21 @@ theorem nonzero_squareDefect_breaks_translation_invariance
     theta htrans x i j hij hi hj)
 
 
+/-! ## Exact obstruction to a B₆-intertwiner for the explicit cochain
+
+For the coordinate flip in direction 0, three positive edges of the
+explicit cochain have values (1,2), (1,3), and (2,3). Their transformed
+oriented values are (-1,-2), (-1,-3), and (2,3). The first row (a,b)
+of any hypothetical linear fibre map would therefore satisfy the three
+inconsistent equations below. -/
+
+/-- No linear map on a rank-two fibre can intertwine the explicit Q6
+cochain with the coordinate flip in direction zero. -/
+theorem flip0_no_linear_intertwiner (a b : ℚ)
+    (h₁ : a + 2 * b = -1)
+    (h₂ : a + 3 * b = -1)
+    (h₃ : 2 * a + 3 * b = 2) : False := by
+  linarith
+
+
 end Q6DiscreteTorsion
