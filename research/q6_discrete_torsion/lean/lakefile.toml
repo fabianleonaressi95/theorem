@@ -1,0 +1,10 @@
+name = "q6DiscreteTorsion"
+version = "0.1.0"
+defaultTargets = ["Q6DiscreteTorsion"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+
+[[lean_lib]]
+name = "Q6DiscreteTorsion"
