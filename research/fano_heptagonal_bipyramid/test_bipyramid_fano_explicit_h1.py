@@ -26,7 +26,7 @@ class ExplicitSingerH1Tests(unittest.TestCase):
         self.assertTrue(c["kernel_annihilated"])
         self.assertEqual(c["kernel_basis_rank"], 7)
 
-    def test_image_and_kernel_split_dimensions(self):
+    def test_kernel_basis_is_saturated_in_the_integer_cycle_lattice(self):\n        c = certificate()\n        self.assertEqual(c["kernel_saturation_index"], 1)\n        self.assertTrue(c["kernel_is_saturated"])\n\n    def test_image_and_kernel_split_dimensions(self):
         c = certificate()
         self.assertEqual(c["induced_H1_rank"] + c["kernel_basis_count"], 8)
 
