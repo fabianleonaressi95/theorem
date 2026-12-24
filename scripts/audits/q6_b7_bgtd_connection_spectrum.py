@@ -241,7 +241,16 @@ def flat_chain_residual():
         Z[2*prev:2*prev+2,14+2*i:16+2*i] += -Q[prev]*I
         Z[2*(7+prev):2*(7+prev)+2,28+2*i:30+2*i] += Q[prev]*I
         Z[2*L:2*L+2,28+2*i:30+2*i] += -Q[j]*I
-    return np.linalg.norm(Z@D0)
+    D0flat = np.zeros((42,18))
+    for i in range(N):
+        j=(i+1)%N
+        D0flat[2*i:2*i+2,2*(2+i):2*(2+i)+2] += -Q[j]*I
+        D0flat[2*i:2*i+2,2*(2+j):2*(2+j)+2] += Q[i]*I
+        D0flat[14+2*i:16+2*i,0:2] += -Q[i]*I
+        D0flat[14+2*i:16+2*i,2*(2+i):2*(2+i)+2] += QA*I
+        D0flat[28+2*i:30+2*i,2:4] += -Q[i]*I
+        D0flat[28+2*i:30+2*i,2*(2+i):2*(2+i)+2] += QB*I
+    return np.linalg.norm(Z@D0flat)
 
 out = {
     "embedding": "unit regular heptagon, apices z=+1 and z=-1",
