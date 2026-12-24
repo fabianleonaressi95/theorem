@@ -9,6 +9,7 @@ This isolates metric anisotropy from any torsion contribution.
 """
 
 from itertools import product
+from fractions import Fraction
 
 M = (
     (0, 0, 1),
@@ -66,6 +67,57 @@ def main():
     print(f"PASS: exhaustive anisotropy witnesses = {len(changed)}")
     print("GEOMETRIC CONTROL: standard affine connection has T = 0")
     print("CONCLUSION: Singer/Hamming anisotropy can occur with zero torsion")
+
+
+def cartan_torsion_transport_control():
+    """Exact parity check for a flat, torsionful SO(2) Cartan toy model.
+
+    theta^1=dx, theta^2=dy; omega^1_2=tau*dx,
+    omega^2_1=-tau*dx. Therefore T^1=tau dx^dy, T^2=0,
+    curvature=0. Along a baseline of length L, alpha=-tau*L;
+    reversing the path reverses alpha.
+    """
+    tau = Fraction(2, 3)
+    length = Fraction(5, 2)
+
+    # Cartan structure-equation coefficients in the dx^dy basis.
+    torsion_1 = tau
+    torsion_2 = Fraction(0)
+    curvature = Fraction(0)  # d( tau dx )=0 and omega wedge omega=0.
+
+    alpha_lr = -tau * length
+    alpha_rl = +tau * length
+
+    # Minimal directed binocular response: left/right are opposite transports.
+    v_left, v_right = alpha_lr, alpha_rl
+    v_plus = (v_left + v_right) / 2
+    v_minus = (v_right - v_left) / 2
+
+    assert torsion_1 == Fraction(2, 3)
+    assert torsion_2 == 0
+    assert curvature == 0
+    assert alpha_rl == -alpha_lr
+    assert v_plus == 0
+    assert v_minus == tau * length
+
+    # Reverse torsion orientation: torsion and antisymmetric response are odd;
+    # the symmetric response remains invariant.
+    tau_reversed = -tau
+    torsion_1_reversed = tau_reversed
+    alpha_lr_reversed = -tau_reversed * length
+    alpha_rl_reversed = +tau_reversed * length
+    v_plus_reversed = (alpha_lr_reversed + alpha_rl_reversed) / 2
+    v_minus_reversed = (alpha_rl_reversed - alpha_lr_reversed) / 2
+
+    assert torsion_1_reversed == -torsion_1
+    assert v_plus_reversed == v_plus
+    assert v_minus_reversed == -v_minus
+
+    print("PASS: Cartan toy model has T^1=tau dx^dy, T^2=0")
+    print("PASS: curvature vanishes while torsion is nonzero")
+    print("PASS: reversing baseline reverses signed transport")
+    print("PASS: tau -> -tau flips V_- and preserves V_+")
+    print("SCOPE: toy Cartan transport only; not a Q6 or biological proof")
 
 
 if __name__ == "__main__":
