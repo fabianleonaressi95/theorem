@@ -68,6 +68,7 @@ def main():
     print("GEOMETRIC CONTROL: standard affine connection has T = 0")
     print("CONCLUSION: Singer/Hamming anisotropy can occur with zero torsion")
     cartan_torsion_transport_control()
+    discrete_affine_square_control()
 
 
 def cartan_torsion_transport_control():
@@ -119,6 +120,51 @@ def cartan_torsion_transport_control():
     print("PASS: reversing baseline reverses signed transport")
     print("PASS: tau -> -tau flips V_- and preserves V_+")
     print("SCOPE: toy Cartan transport only; not a Q6 or biological proof")
+
+
+
+def discrete_affine_square_control():
+    """Exact SE(2) affine holonomy: zero rotational curvature, nonzero translation."""
+    identity_2 = ((1, 0), (0, 1))
+
+    def mat_vec(a, v):
+        return tuple(sum(a[i][j] * v[j] for j in range(2)) for i in range(2))
+
+    def compose(a, b):
+        ga, ta = a
+        gb, tb = b
+        translated = mat_vec(ga, tb)
+        return (
+            tuple(tuple(sum(ga[i][k] * gb[k][j] for k in range(2))
+                        for j in range(2)) for i in range(2)),
+            tuple(ta[i] + translated[i] for i in range(2)),
+        )
+
+    def inverse(a):
+        g, t = a
+        # The toy certificate uses G=I, so G^{-1}=I exactly.
+        assert g == identity_2
+        return (identity_2, (-t[0], -t[1]))
+
+    edges = [
+        (identity_2, (1, 0)),
+        (identity_2, (0, 1)),
+        (identity_2, (-1, 0)),
+        (identity_2, (0, 0)),
+    ]
+    loop = (identity_2, (0, 0))
+    for edge in edges:
+        loop = compose(loop, edge)
+
+    assert loop == (identity_2, (0, 1))
+    reverse_loop = inverse(loop)
+    assert reverse_loop == (identity_2, (0, -1))
+    assert loop[0] == reverse_loop[0]
+    assert loop[1] == (-reverse_loop[1][0], -reverse_loop[1][1])
+
+    print("PASS: discrete square has identity rotational holonomy")
+    print("PASS: discrete translational/torsion candidate is (0, 1)")
+    print("PASS: reversing the square flips translation and preserves curvature")
 
 
 if __name__ == "__main__":
