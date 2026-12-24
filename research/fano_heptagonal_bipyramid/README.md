@@ -378,3 +378,32 @@ diameter 6 and cannot be radius-one local in the Q6 graph.
 This is a necessary bound for the fixed pullback/section pair, not a
 universal obstruction for alternative transfers or auxiliary-stalk
 models. See T356_block_locality_lower_bound.md.
+
+
+
+## 10. T357 — fibre-resolved local auxiliary variables
+
+T356 shows that the fixed split-adjoint identity forces complete quotient
+fibres into each positive block. T357 retains each source lift as an
+explicit auxiliary coordinate rather than compressing a fibre. For a
+target cell \(\tau\), its resolved fibre consists of all source cells
+\(\sigma\) with \(\Delta_\#\sigma=\pm\tau\).
+
+The exact dimensions are:
+- degree 0: 8 target vertices, 8 lifts each, 64 variables;
+- degree 1: 12 target edges, 16 lifts each, 192 variables;
+- degree 2: 6 target squares, 32 non-degenerate lifts each, 192 variables;
+- the remaining 48 source squares are degenerate under the quotient and
+  are retained as additional auxiliary variables, giving all 240 squares.
+
+The audit checks that every source edge/square has boundary supported on
+its immediate codimension-one faces, that \(\partial^2=0\) on every
+source square, and that the quotient is a chain map cell by cell. This is
+a genuinely radius-one *resolved* cellular model because it retains the
+full Q6 incidence complex. It does not compress the fibre degrees of
+freedom or solve the reduced weighted-Hodge problem.
+
+No Q6-to-bipyramid cellular map, Q6/Q3 Hodge intertwining, or
+Bochner--Weitzenböck curvature inequality is claimed. See
+T357_fibre_resolved_local_model.md and reproduce with
+python research/fano_heptagonal_bipyramid/q6_fibre_resolution.py.
