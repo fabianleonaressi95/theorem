@@ -99,11 +99,31 @@ def transformed_face_torsion(x: int, i: int, j: int) -> tuple[int, int]:
             a[1] + b[1] - c[1] - d[1])
 
 
+def plaquette_holonomy(x: int, i: int, j: int) -> Matrix:
+    xi = x | (1 << i)
+    xj = x | (1 << j)
+    path_ij = mm(transport(xi, j), transport(x, i))
+    path_ji = mm(transport(xj, i), transport(x, j))
+    return mm(inv(path_ji), path_ij)
+
+
+def transformed_plaquette_holonomy(x: int, i: int, j: int) -> Matrix:
+    xi = x | (1 << i)
+    xj = x | (1 << j)
+    path_ij = mm(transformed_transport(xi, j),
+                 transformed_transport(x, i))
+    path_ji = mm(transformed_transport(xj, i),
+                 transformed_transport(x, j))
+    return mm(inv(path_ji), path_ij)
+
+
 def main() -> None:
     faces = 0
     nonzero = 0
     distinct = set()
     coordinate_counts = Counter()
+    nontrivial_holonomies = 0
+    distinct_holonomies = set()
     for i in range(6):
         for j in range(i + 1, 6):
             for x in range(64):
@@ -114,8 +134,20 @@ def main() -> None:
                 t_prime = transformed_face_torsion(x, i, j)
                 expected = mv(gauge(x), t)
                 assert t_prime == expected, (
-                    "gauge covariance failed", x, i, j, t_prime, expected
+                    "torsion gauge covariance failed", x, i, j, t_prime, expected
                 )
+
+                h = plaquette_holonomy(x, i, j)
+                h_prime = transformed_plaquette_holonomy(x, i, j)
+                h_expected = mm(mm(gauge(x), h), inv(gauge(x)))
+                assert h_prime == h_expected, (
+                    "holonomy gauge covariance failed", x, i, j,
+                    h_prime, h_expected
+                )
+                if h != I:
+                    nontrivial_holonomies += 1
+                distinct_holonomies.add(h)
+
                 if t != (0, 0):
                     nonzero += 1
                 distinct.add(t)
@@ -129,12 +161,18 @@ def main() -> None:
     assert nonzero == 240
     assert faces - nonzero == 0
     assert len(distinct) == 165
+    assert nontrivial_holonomies == 229
+    assert len(distinct_holonomies) == 34
     assert set(coordinate_counts.values()) == {16}
     result = {
         "status": "EXACT_CERTIFICATE",
         "faces_checked": faces,
         "gauge_covariance_checks": faces,
         "gauge_covariance": "T'_ij(x) = g_x T_ij(x), exact over Z",
+        "holonomy_gauge_covariance_checks": faces,
+        "holonomy_gauge_covariance": "H'_ij(x) = g_x H_ij(x) g_x^(-1), exact over Z",
+        "nontrivial_plaquette_holonomies": nontrivial_holonomies,
+        "distinct_plaquette_holonomies": len(distinct_holonomies),
         "connection_group": "SL(2,Z)",
         "nonzero_torsion_faces": nonzero,
         "zero_torsion_faces": faces - nonzero,
