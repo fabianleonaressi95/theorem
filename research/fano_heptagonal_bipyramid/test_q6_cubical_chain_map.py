@@ -12,7 +12,7 @@ class Q6CubicalChainMapTests(unittest.TestCase):
         self.assertEqual([len(cubical_cells(6, k)) for k in range(3)],
                          [64, 192, 240])
         self.assertEqual([len(cubical_cells(3, k)) for k in range(3)],
-                         [8, 12, 12])
+                         [8, 12, 6])
 
     def test_boundary_squared_is_zero(self):
         for dimension in (3, 6):
@@ -36,7 +36,7 @@ class Q6CubicalChainMapTests(unittest.TestCase):
         self.assertEqual(len(nondegenerate), 192)
         target = cubical_cells(3, 2)
         self.assertTrue(all(
-            sum(1 for cell in nondegenerate if quotient_cell(cell)[0] == t) == 16
+            sum(1 for cell in nondegenerate if quotient_cell(cell)[0] == t) == 32
             for t in target
         ))
 
