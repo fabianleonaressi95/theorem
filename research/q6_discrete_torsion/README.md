@@ -227,6 +227,77 @@ any rank-two linear fibre representation. It does not rule out constructing
 a different coframe/connection that is \(B_6\)-equivariant, nor does it
 classify all \(B_6\)-equivariant sheaves or higher-rank coefficient systems.
 
+### 8.1. Stronger representation-theoretic no-go: rank-two equivariant cochains have zero torsion
+
+This statement is broader than the certificate for the selected cochain.
+Wilson's double-partition classification gives, for a bipartition
+\((\lambda^+,\lambda^-)\) with \(m=|\lambda^+|\),
+\[
+\dim V_{(\lambda^+,\lambda^-)}
+=\binom{6}{m} f^{\lambda^+}f^{\lambda^-},
+\]
+where \(f^\lambda\) is the Specht dimension. The exact hook-length
+enumeration gives the possible irreducible dimensions:
+\[
+\begin{array}{c|c}
+m&\text{dimensions}\\\hline
+0,6&1,5,9,10,16\\
+1,5&6,24,30,36\\
+2,4&15,30,45\\
+3&20,40,80
+\end{array}
+\]
+There are no two-dimensional irreducibles. Since the coefficient field has
+characteristic zero, every two-dimensional rational representation is a
+direct sum of two one-dimensional characters.
+
+The four one-dimensional characters are
+\[
+\chi_{\alpha,\beta}(b,\sigma)
+=(-1)^{\alpha\,\mathrm{parity}(b)+
+       \beta\,\mathrm{sgn}(\sigma)},
+\qquad \alpha,\beta\in\{0,1\}.
+\]
+Fix a canonical edge along coordinate 0 at the origin. Its unoriented
+stabilizer contains \(S_5\) permuting the transverse coordinates and the
+flip of coordinate 0, which reverses the edge orientation. A nonzero
+equivariant cochain value must be fixed by every transverse transposition
+and negated by the axial flip. Among the four characters, only
+\(\chi_{1,0}\), the parity of coordinate flips, satisfies both conditions.
+
+Transitivity on edges then forces every equivariant 1-cochain with this
+rank-two coefficient representation to have the form
+\[
+\theta_i(x)=(-1)^{\mathrm{wt}(x)}v
+\]
+for a fixed vector \(v\) in the \(\chi_{1,0}\)-isotypic subspace (the other
+character components vanish). On every square,
+\[
+\begin{aligned}
+(d\theta)_{ij}(x)
+&=s v-s v-(-s v)-s v\\
+&=0,\qquad s=(-1)^{\mathrm{wt}(x)}.
+\end{aligned}
+\]
+Therefore:
+\[
+\boxed{\text{Every }B_6\text{-equivariant rank-two edge cochain has }d\theta=0.}
+\]
+In particular, nonzero Burgers torsion and full \(B_6\)-equivariance cannot
+coexist in coefficient rank two. This is a theorem about the entire rank-two
+representation class, not merely about the particular cochain selected in
+the earlier audit.
+
+The Lean lemma alternatingCochain_squareDefect_zero formalizes the final
+cubical cancellation. The exact script
+scripts/audits/q6_b6_equivariant_cochain_no_torsion.py enumerates the
+bipartition dimensions, the four characters, the edge-stabilizer
+constraints, and all 240 square defects.
+
+This no-go does not apply to coefficient rank at least three, to a smaller
+symmetry subgroup, or to equivariance with additional geometric data outside
+the stated linear fibre representation.
+
 ## 9. Literature and formalization
 
 See LITERATURE_AND_FORMALIZATION.md for the source-by-source comparison:
