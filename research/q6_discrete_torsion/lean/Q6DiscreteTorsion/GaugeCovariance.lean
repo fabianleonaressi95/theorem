@@ -150,4 +150,26 @@ theorem alternatingCochain_squareDefect_zero
   abel
 
 
+/-- A direction-dependent alternating edge field. -/
+def directionAlternatingCochain
+    (s : CubeVertex → ℤ) (v : Fin 6 → V) :
+    Fin 6 → CubeVertex → V :=
+  fun i x => s x • v i
+
+/-- Its square defect is twice the difference of the two direction vectors.
+This is the algebraic core of the rank-five B₆-equivariant construction. -/
+theorem directionAlternatingCochain_squareDefect
+    (s : CubeVertex → ℤ) (v : Fin 6 → V)
+    (hflip : ∀ x i, x i = false →
+      s (flipCoord x i) = -s x)
+    (x : CubeVertex) (i j : Fin 6)
+    (hij : i ≠ j) (hi : x i = false) (hj : x j = false) :
+    squareDefect (directionAlternatingCochain s v) x i j =
+      (s x • v i - s x • v j) + (s x • v i - s x • v j) := by
+  unfold squareDefect directionAlternatingCochain
+  rw [hflip x i hi, hflip x j hj]
+  simp only [neg_zsmul]
+  abel
+
+
 end Q6DiscreteTorsion
