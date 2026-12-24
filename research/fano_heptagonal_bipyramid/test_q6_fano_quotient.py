@@ -22,6 +22,16 @@ class Q6FanoQuotientTests(unittest.TestCase):
         self.assertEqual(sum(fano_point(s) is None for s in q6_states()), 8)
         self.assertEqual(sum(fano_point(s) is not None for s in q6_states()), 56)
 
+    def test_refines_the_q6_1_plus_7_plus_7_plus_49_partition(self):
+        zero = fiber(0)
+        self.assertEqual(sum(1 for x, y in zero if x == 0 and y == 0), 1)
+        self.assertEqual(sum(1 for x, y in zero if x != 0 and y != 0), 7)
+        for value in range(1, 8):
+            current = fiber(value)
+            self.assertEqual(sum(1 for x, y in current if x != 0 and y == 0), 1)
+            self.assertEqual(sum(1 for x, y in current if x == 0 and y != 0), 1)
+            self.assertEqual(sum(1 for x, y in current if x != 0 and y != 0), 6)
+
     def test_diagonal_gl32_equivariance(self):
         matrices = invertible_matrices()
         self.assertEqual(len(matrices), 168)
