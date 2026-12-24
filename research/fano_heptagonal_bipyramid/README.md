@@ -511,3 +511,18 @@ Reproduce with:
 python -m unittest discover -s research/fano_heptagonal_bipyramid -p 'test_csaszar_automorphism_group.py' -v
 python research/fano_heptagonal_bipyramid/csaszar_automorphism_group.py
 ```
+
+
+## 15. T363 — Singer cycle explained and certified
+
+The common cyclic permutation \(r(i)=i+1\pmod 7\) is a Singer cycle for each Fano system, under two explicit field coordinatizations. For A use \(\mathbb F_8=\mathbb F_2[\alpha]\), \(\alpha^3=\alpha+1\), with primitive polynomial \(t^3+t+1\). Then \(1+\alpha=\alpha^3\), so the orbit of the line \(\{1,\alpha,\alpha^3\}\) gives \(A_i=\{i,i+1,i+3\}\). For B use \(\mathbb F_8=\mathbb F_2[\beta]\), \(\beta^3=\beta^2+1\), with primitive polynomial \(t^3+t^2+1\). Then \(1+\beta^2=\beta^3\), giving \(B_i=\{i,i+2,i+3\}\).
+
+In the bases \((1,\alpha,\alpha^2)\) and \((1,\beta,\beta^2)\), multiplication by the primitive element is represented by
+\[
+M_A=\begin{pmatrix}0&0&1\\1&0&1\\0&1&0\end{pmatrix},
+\qquad
+M_B=\begin{pmatrix}0&0&1\\1&0&0\\0&1&1\end{pmatrix}.
+\]
+Both matrices have order 7 and one orbit on the seven nonzero vectors. The code and tests now check the full orbit, return to the initial vector after seven steps, and the Fano line relation for every cyclic translate. Thus the common seven-cycle in the Császár pair is not merely an arbitrary cycle: it is the Singer subgroup \(C_7\) in each Fano automorphism group.
+
+The normalizer of a Singer subgroup in \(GL(3,2)\) has order 21, isomorphic to \(C_7\rtimes C_3\). In the combined Császár pair, the full affine group has order 42, \(C_7\rtimes C_6\); the order-21 subgroup preserves A and B separately, while the other coset exchanges them. This is a combinatorial/linear action, not an assertion of Euclidean rotational symmetry or a Q6 lift.
