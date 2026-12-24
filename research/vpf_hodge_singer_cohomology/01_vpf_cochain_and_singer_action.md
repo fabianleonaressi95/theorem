@@ -319,11 +319,11 @@ T_{H^1}=\\operatorname{diag}(\\overline R_F,R).
 
 ## 8. Limite hodgeano: il cochain map non è una simmetria metrica
 
-Il cochain map costruito sopra non è, in generale, un'isometria per i prodotti scalari euclidei standard sulle cochain. In particolare, il lift di Singer non preserva la distanza di Hamming e quindi non commuta in generale con il Laplaciano cubico (L_6).
+Il cochain map costruito sopra non è, in generale, un'isometria per i prodotti scalari euclidei standard sulle cochain. L'operatore U_0 è una permutazione degli stati e quindi è ortogonale su C^0; tuttavia il lift di Singer non preserva la distanza di Hamming e quindi U_0 non commuta in generale con il Laplaciano cubico L_6.
 
 Di conseguenza non abbiamo dimostrato
 \\[
-T_0^*H_{VPF}T_0=H_{VPF}
+U_0^*H_{VPF}U_0=H_{VPF}
 \\]
 né la commutazione dei Laplaciani in tutti i gradi. Il risultato è un'equivarianza algebrica del complesso e un'azione indotta sulla coomologia, non una simmetria hodgeana isometrica.
 
