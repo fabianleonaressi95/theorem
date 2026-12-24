@@ -76,7 +76,7 @@ The dependency-free script checks:
 - positivity of every vertex/face weight and of (E_q);
 - the chain identity (D_1D_0=0) on every square boundary.
 
-The calculation is exact over integers; no floating-point arithmetic is used.\n\nFor the stated Fibonacci weight and coframe, the script pins the exact values\n\\(\\sum_f q_f=5655\\) and \\(E_q=777368\\).
+The calculation is exact over integers; no floating-point arithmetic is used.\n\nFor the stated Fibonacci weight and coframe, the script pins the exact values\n\\(\\sum_f q_f=5655\\) and \\(E_q=171535\\).
 
 ## 5. Mathematical interpretation and limits
 
