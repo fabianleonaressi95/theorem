@@ -1,0 +1,24 @@
+name: Fano-heptagonal-bipyramid audit
+
+on:
+  push:
+    paths:
+      - "research/fano_heptagonal_bipyramid/**"
+      - ".github/workflows/fano-bipyramid-audit.yml"
+  pull_request:
+    paths:
+      - "research/fano_heptagonal_bipyramid/**"
+      - ".github/workflows/fano-bipyramid-audit.yml"
+
+jobs:
+  exact-finite-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run exact combinatorial and sheaf tests
+        run: python -m unittest discover -s research/fano_heptagonal_bipyramid -v
+      - name: Print audit certificate
+        run: python research/fano_heptagonal_bipyramid/fano_bipyramid_sheaf.py
