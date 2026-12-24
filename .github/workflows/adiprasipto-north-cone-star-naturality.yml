@@ -1,0 +1,33 @@
+name: Adiprasito north-cone star naturality matrix audit
+
+on:
+  pull_request:
+    paths:
+      - "scripts/audits/adiprasipto_north_cone_star_naturality.py"
+      - ".github/workflows/adiprasipto-north-cone-star-naturality.yml"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/audits/adiprasipto_north_cone_star_naturality.py"
+      - ".github/workflows/adiprasipto-north-cone-star-naturality.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: adiprasito-north-cone-star-naturality
+  cancel-in-progress: false
+
+jobs:
+  exact-degree-one-star-squares:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --disable-pip-version-check sympy
+      - name: Verify all exact rational north-cone star squares
+        run: python scripts/audits/adiprasipto_north_cone_star_naturality.py

@@ -2232,3 +2232,118 @@ matrix identity with the source-defined stress maps.
 
 This is a formal criterion, not a claim that the missing source-specific
 squares have been computed or verified.
+
+## 34. Exact degree-one matrices for the north-cone star-restriction square
+
+This section supplies a finite exact matrix audit of the absolute cone-I
+naturality square in §§20–21. It uses the rational 3-sphere
+\(\Sigma=C_4*C_3\) and its north suspension cone. The coefficient field is
+\(\mathbb Q\); no floating-point tolerance is used.
+
+### 34.1. Rational model and Artinian quotients
+
+Use the seven vertices \(0,\ldots,6\), with facets
+\[
+\{i,j\}\cup\{4,5,6\},
+\quad
+(i,j)\in\{(0,1),(1,2),(2,3),(0,3)\},
+\]
+where the second factor is the 3-cycle on \(4,5,6\). Thus
+\[
+f(\Sigma)=(7,19,24,12),\qquad \chi(\Sigma)=0.
+\]
+The projected rational coordinates in \(\mathbb Q^4\) are
+\[
+\begin{aligned}
+p_0&=(1,0,0,0),&p_1&=(0,1,0,0),\\
+p_2&=(-1,0,0,0),&p_3&=(0,-1,0,0),\\
+p_4&=(0,0,1,0),&
+p_5&=(0,0,-\tfrac12,1),&
+p_6&=(0,0,-\tfrac12,-1).
+\end{aligned}
+\]
+Adjoin the north vertex \(n=e_5\) and lift each base vertex to
+\((p_v,a_v)\in\mathbb Q^5\), with \(a_v=(v-3)/2\). The Artinian degree-one
+spaces are the variable spaces modulo the row spans of the corresponding
+coordinate matrices. In the ordered base variables \(0,\ldots,6\), the
+global quotient has dimension \(7-4=3\); in the cone variables
+\(n,0,\ldots,6\), it has dimension \(8-5=3\).
+
+With the exact RREF quotient bases selected by the audit, the global cone-I
+matrix is
+\[
+T_n=I_3.
+\]
+This is the coordinate-elimination map \(x_n\mapsto-\sum_v a_vx_v\),
+\(x_v\mapsto x_v\), expressed in the chosen quotient bases.
+
+### 34.2. Every closed face-star square
+
+For each face \(\sigma\in\Sigma\), including the empty face, let
+\(V_\sigma\) be the vertex set of \(\operatorname{st}_\sigma\Sigma\).
+The corresponding cone star has vertex set \(\{n\}\cup V_\sigma\).
+Let \(R_\sigma\) and \(R_{n*\sigma}\) be the degree-one restriction
+matrices from the two global Artinian quotients, and let \(T_{n,\sigma}\)
+be the local cone-I map. The audit checks, as an exact rational matrix
+identity,
+\[
+\boxed{T_{n,\sigma}R_\sigma
+      -R_{n*\sigma}T_n=0.}
+\]
+All 63 faces are checked. The local quotient dimensions occur with
+multiplicities
+\[
+\dim A^1(\operatorname{st}_\sigma\pi\Sigma)=
+\begin{cases}
+0&12\text{ faces},\\
+1&28\text{ faces},\\
+2&19\text{ faces},\\
+3&4\text{ faces},
+\end{cases}
+\]
+and the cone-star quotient has the same dimension in each case.
+Every defect matrix has exact rank zero.
+
+For the simultaneous vertex-star restriction map, stacking the seven
+vertex-star restrictions gives matrices of shape \(17\times3\) on both
+sides. Their ranks are both \(3\), their kernels are both zero, and
+\[
+R_{\mathrm{vertices},\,n}\,T_n
+=R_{\mathrm{vertices}}.
+\]
+Thus the degree-one interior-star kernel is transported exactly in this
+finite model (both kernels happen to vanish).
+
+### 34.3. Reproduction and limits
+
+Run the command:
+python scripts/audits/adiprasipto_north_cone_star_naturality.py
+
+The workflow .github/workflows/adiprasipto-north-cone-star-naturality.yml
+runs the exact audit on pull requests and pushes to main.
+
+**Status:**
+- **EXACT_CERTIFICATE:** degree-one cone-I restriction squares for all 63
+  face-stars of this rational \(\Sigma=C_4*C_3\) model.
+- **EXACT_CERTIFICATE:** simultaneous degree-one vertex-star square and
+  equality of its two kernels in this model.
+- **OPEN:** higher-degree matrices, arbitrary rational \(\Sigma\), the
+  relative Cone-II square, the source-defined Hall–Laman target quotient,
+  the barred stress-image transport, and the general iterated Lemma 9.3.
+- **OPEN:** Theorem 9.2 and its Track B Q6 application.
+
+This is an exact finite-model certificate for the absolute cone-I star
+naturality calculation. It is not a universal proof of the source-specific
+socle or Hall–Laman statements.
+
+## 35. Degree-three vertex-star kernel on the 4x3 torus
+
+The degree-three Stanley–Reisner face module includes all degree-three monomials whose support is a face, not only the 24 squarefree triangles. Thus the global monomial basis consists of 12 cubes, 72 monomials supported on edges with a repeated variable, and 24 squarefree triangle monomials: 108 coordinates in total. The 24 triangles are the squarefree top-dimensional part, not the whole degree-three component.
+
+The audit constructs the global relation matrix from all products theta_r*m, where m ranges over allowed degree-two monomials. For each of the twelve actual closed simplicial stars (7 vertices, 12 edges, 6 triangles), it constructs the local degree-three relation matrix in the same way. The simultaneous restriction conditions are obtained from exact rational bases of the nullspaces of these local relation matrices and embedded into the global degree-three monomial coordinates.
+
+The script checks that the global relation space lies in the stacked local constraint kernel, then computes the global Artinian dimension, the induced simultaneous kernel ker^circ_3, and the rank of the simultaneous restriction map. It prints all exact ranks and dimensions from SymPy over Q; no floating-point threshold is used.
+
+Reproduction: python scripts/audits/adiprasipto_torus_c4_vertex_star_kernel_degree3.py. The existing GitHub Actions workflow runs the degree-one, degree-two, and degree-three audits in sequence.
+
+**Scope:** this is a degree-three calculation on the same specific 4x3 toroidal realization only. It does not prove a general formula for ker^circ, the relative suspension augmentation square, barred Hall–Laman transport, Lemma 9.3, railway injections (5′)–(6′), §8 induction, or Theorem 9.2. Those remain **OPEN** until separately established.
