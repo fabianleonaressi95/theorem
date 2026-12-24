@@ -17,6 +17,6 @@ The T366 graph chain map induces an 8×8 integer matrix M. The audit checks:
 
 ## Interpretation
 
-This exposes the precise cycle coordinates retained by the map, the seven independent combinations killed, and the Singer action in both coordinate systems. The image generator is supplied in target fundamental-cycle coordinates. The kernel basis is an integral lattice basis of the rational kernel obtained by clearing denominators from RREF; tests verify independence and annihilation.
+This exposes the precise cycle coordinates retained by the map, the seven independent combinations killed, and the Singer action in both coordinate systems. The image generator is supplied in target fundamental-cycle coordinates. The seven kernel vectors form a saturated sublattice of the source integral cycle lattice. Saturation is certified by the gcd of all maximal 7×7 minors of the 8×7 basis matrix: the gcd is 1. Thus the listed vectors are a genuine Z-basis of ker(M: Z^8→Z^8), not merely a finite-index sublattice. The induced rank-one matrix has entry gcd 1, so its Smith normal form has its sole nonzero invariant factor equal to 1.
 
 This remains the H1 of the two incidence graphs, not the H1 of the original bipyramid surface and not a chain map of the original 2-dimensional complexes. No Q6 lift is claimed.
