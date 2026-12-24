@@ -351,3 +351,30 @@ transfer/retraction, non-diagonal positive metrics, or more general local
 models with auxiliary degrees of freedom. See
 T355_diagonal_metric_obstruction.md and reproduce with
 python research/fano_heptagonal_bipyramid/q6_diagonal_metric_obstruction.py.
+
+
+## 9. T356 — lower bounds for block-local split-Hodge metrics
+
+For a positive block-diagonal Gram matrix \(G_k\) satisfying the fixed
+split-adjoint equation \(G_kP_k=R_k^{\mathsf T}\), restrict to one block
+\(B\). Since \(G_B\) is invertible, the matrix identity implies equality
+of row spaces:
+\[
+\operatorname{rowspan}(P_k)_B
+=\operatorname{rowspan}(R_k^{\mathsf T})_B.
+\]
+These are coordinate subspaces indexed respectively by target cells
+hit by the block and section lifts present in the block. Hence every
+target cell hit by \(B\) must have its section lift in \(B\). Since the
+section lift belongs to a unique block, every lift in that quotient
+fibre must belong to the same block.
+
+Exact fibre sizes therefore force block cardinalities at least 8, 16,
+and 32 in cochain degrees 0, 1, and 2. In degree zero, each fibre is
+\(\{(q+y,y):y\in\mathbb F_2^3\}\), with pairwise Q6 Hamming distances
+2 through 6. Thus a block containing a complete vertex fibre has
+diameter 6 and cannot be radius-one local in the Q6 graph.
+
+This is a necessary bound for the fixed pullback/section pair, not a
+universal obstruction for alternative transfers or auxiliary-stalk
+models. See T356_block_locality_lower_bound.md.
