@@ -182,6 +182,48 @@ scripts/audits/q6_b6_equivariant_cochain_no_torsion.py.
 This conclusion is specific to coefficient rank two and the full \(B_6\)
 action. It does not exclude higher-rank fibres or proper subgroups.
 
+### 5.2 Minimal rank-five example
+
+The rank-two obstruction is sharp. Let
+\[
+\Lambda=A_5=\{z\in\mathbb Z^6:\sum_i z_i=0\},\qquad
+v_i=6e_i-\mathbf 1.
+\]
+Let \(B_6=(\mathbb Z_2)^6\rtimes S_6\) act on \(\Lambda\) by
+\[
+\rho(b,\sigma)=(-1)^{\operatorname{wt}(b)}P_\sigma.
+\]
+For \(x_i=0\), define
+\[
+\theta_i(x)=(-1)^{\operatorname{wt}(x)}v_i,
+\]
+and take the identity link connection \(U_i(x)=I\). The signed edge action
+then gives \(\theta(g e)=\rho(g)\theta(e)\). The exact audit verifies this
+on every positive edge for the six coordinate flips and five adjacent
+transpositions, which generate \(B_6\).
+
+For every square,
+\[
+T_{ij}(x)=2(-1)^{\operatorname{wt}(x)}(v_i-v_j)
+=12(-1)^{\operatorname{wt}(x)}(e_i-e_j)\ne0.
+\]
+All 240 faces have nonzero defect; 30 distinct Burgers vectors occur.
+The link holonomy is nevertheless the identity, so this is a flat-link,
+nonzero-coframe-defect example. The weighted Fibonacci energy is exactly
+\(1\,628\,640\).
+
+Since the irreducible dimension list contains no dimensions 2, 3, or 4,
+no rational representation of total dimension below five can support
+nonzero full-\(B_6\)-equivariant square torsion. The twisted standard
+representation \(V_{(\varnothing,(5,1))}\) has dimension five and realizes
+the construction. Thus the minimum possible coefficient rank is exactly
+five.
+
+The explicit construction and all generator/edge checks are in
+scripts/audits/q6_b6_rank5_equivariant_torsion.py. The generic Lean lemma
+directionAlternatingCochain_squareDefect formalizes its square-defect
+identity once the sign-flip law is supplied.
+
 ## 6. Status ledger
 
 | Claim | Status |
@@ -191,7 +233,7 @@ action. It does not exclude higher-rank fibres or proper subgroups.
 | Nonzero-face count is gauge invariant | Follows from (3.2) |
 | The present cochain is a Cartan coframe arising from a geometric realization | OPEN |
 | Full \(B_6\) equivariance with trivial fibre action and nonzero flat defect | IMPOSSIBLE by the translation argument |
-| Every B6-equivariant rank-two 1-cochain is closed | PROVED from the double-partition classification and edge stabilizer; final cancellation formalized in Lean |\n| Higher-rank B6 representations and equivariant torsion cochains | OPEN |
+| Every B6-equivariant rank-two 1-cochain is closed | PROVED from the double-partition classification and edge stabilizer; final cancellation formalized in Lean |\n| Minimum rank for nonzero full-B6-equivariant square torsion is five | EXACT_CERTIFICATE plus representation-theoretic proof; rank-five example checked on all generator-edge pairs |\n| Rank-five cochain is B6-equivariant and has nonzero torsion on all 240 faces | EXACT_CERTIFICATE; generic defect identity formalized in Lean |\n| Higher-rank B6 representations and equivariant torsion cochains | OPEN |
 | Positive sheaf Forman curvature on Q6 | OPEN |
 | Physical interpretation as a material dislocation/torsion field | OPEN |
 
@@ -201,7 +243,7 @@ action. It does not exclude higher-rank fibres or proper subgroups.
 - Lean theorem: research/q6_discrete_torsion/lean/Q6DiscreteTorsion/GaugeCovariance.lean
 - Lean project: research/q6_discrete_torsion/lean/lakefile.toml and lean-toolchain
 - Exact flat cochain audit: scripts/audits/q6_discrete_torsion_global_audit.py
-- Exact gauge/holonomy audit: scripts/audits/q6_discrete_gauge_covariance_audit.py\n- B6 intertwiner obstruction: scripts/audits/q6_b6_intertwiner_obstruction_audit.py\n- Rank-two B6 no-torsion classification: scripts/audits/q6_b6_equivariant_cochain_no_torsion.py
+- Exact gauge/holonomy audit: scripts/audits/q6_discrete_gauge_covariance_audit.py\n- B6 intertwiner obstruction: scripts/audits/q6_b6_intertwiner_obstruction_audit.py\n- Rank-two B6 no-torsion classification: scripts/audits/q6_b6_equivariant_cochain_no_torsion.py\n- Minimal rank-five B6-equivariant torsion: scripts/audits/q6_b6_rank5_equivariant_torsion.py
 - CI: .github/workflows/q6-discrete-torsion-audit.yml
 
 All finite audits use exact integer arithmetic; no floating-point approximation is involved.
