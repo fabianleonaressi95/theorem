@@ -456,3 +456,19 @@ whose action cycles all seven nonzero field elements.
 For the union of the two face families, the exact tests certify: every edge has two incident faces; every vertex link is one 6-cycle; a coherent orientation exists; the 1-skeleton is connected; and \(\chi=7-21+14=0\). Thus the complex is a connected closed orientable genus-one surface, i.e. the combinatorial Császár torus.
 
 This is not a continuous deformation of the heptagonal bipyramid: its f-vector is \((9,21,14)\) and \(\chi=2\), whereas the torus has \((7,21,14)\) and \(\chi=0\). A geometric embedding and a compatible Jessen/Jitterbug operator remain OPEN. See \`T360_cyclic_fano_csaszar.md\`. The tests are discovered by the existing unittest workflow.
+
+
+## 13. T361 — Operator bridge from F8 states to Fano and Császár faces
+
+The exact coding of the seven nonzero states by powers of \(\alpha\) identifies the state operator \(M(x)=\alpha x\) with the cyclic vertex operator \(R(i)=i+1\). The inversion permutation \(J(x)=x^{-1}\), extended by \(J(0)=0\), identifies with \(S(i)=-i\) on the seven nonzero states.
+
+On the 14 faces, the induced actions are
+\[
+R(A_i)=A_{i+1},\quad R(B_i)=B_{i+1},\quad
+S(A_i)=B_{-i-3},\quad S(B_i)=A_{-i-3}.
+\]
+The script constructs signed simplicial maps on vertices, edges and faces and checks exact boundary commutation in degrees one and two.
+
+The eight-state/ seven-vertex correspondence has a necessary exception: zero is fixed by \(M\), while the 7-cycle \(R\) has no fixed vertex. There is therefore no equivariant map from all eight states to the seven vertices intertwining these actions. The correct map is the restriction to the seven nonzero states, with zero retained as a separate fixed state. Likewise, inversion is a permutation but not an \(\mathbb F_2\)-linear map, and nonzero translations do not preserve the seven nonzero states.
+
+See \`T361_operator_bridge.md\`; exact tests are in \`test_jessen_fano_csaszar_operators.py\`.
