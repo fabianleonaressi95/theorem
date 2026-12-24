@@ -32,6 +32,7 @@ jobs:
           python research/fano_heptagonal_bipyramid/jessen_fano_csaszar.py
           python research/fano_heptagonal_bipyramid/jessen_fano_csaszar_operators.py
           python research/fano_heptagonal_bipyramid/davenport_heilbronn_binary_cubic.py
+          python research/fano_heptagonal_bipyramid/davenport_heilbronn_fano_intertwiners.py
 
       # T362: finite GL2(F2) action on binary cubic coefficients and discriminant.
 
