@@ -1,0 +1,39 @@
+name: Lean CI — Singer anisotropy
+
+on:
+  push:
+    branches:
+      - "research/**"
+    paths:
+      - "research/singer_anisotropy/**"
+      - ".github/workflows/lean-singer-ci.yml"
+  pull_request:
+    branches:
+      - "research/**"
+      - "main"
+    paths:
+      - "research/singer_anisotropy/**"
+      - ".github/workflows/lean-singer-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-singer-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build Lean + Mathlib
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Compile Singer anisotropy project
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: research/singer_anisotropy
+          build: true
+          use-mathlib-cache: true
+          use-github-cache: true
