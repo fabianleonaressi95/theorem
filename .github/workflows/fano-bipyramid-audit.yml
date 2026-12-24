@@ -24,3 +24,4 @@ jobs:
         run: |
           python research/fano_heptagonal_bipyramid/fano_bipyramid_sheaf.py
           python research/fano_heptagonal_bipyramid/q6_fano_sheaf_comparison.py
+          python research/fano_heptagonal_bipyramid/q6_split_hodge_transfer.py
