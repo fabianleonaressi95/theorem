@@ -57,13 +57,13 @@ The other three terms transform in the same way. Thus the vanishing/nonvanishing
 
 Carole J. Twining and Stephen Marsland, “Discrete differential geometry: The nonplanar quadrilateral mesh,” Physical Review E 85, 066708 (2012), DOI [10.1103/PhysRevE.85.066708](https://doi.org/10.1103/PhysRevE.85.066708).
 
-The paper constructs discrete versions of a Levi-Civita connection, covariant exterior derivative, torsion, and curvature on quadrilateral meshes, and derives discrete Cartan structure equations. Crucially, it explicitly distinguishes tensor-calculus and discrete-exterior-calculus constructions and explains that they are not automatically equivalent after discretization. This supports using a facewise parallel-transport formula, but also requires us not to identify every naive mesh closure defect with the continuum Cartan tensor without specifying the discrete coframe calculus.
+The paper constructs discrete versions of a Levi-Civita connection, covariant exterior derivative, torsion, and curvature on quadrilateral meshes, and derives discrete Cartan structure equations. Crucially, it explicitly distinguishes tensor-calculus and discrete-exterior-calculus constructions and explains that they are not automatically equivalent after discretization. This supports using a facewise parallel-transport formula, but also requires us not to identify every naive mesh closure defect with the continuum Cartan tensor without specifying the discrete coframe calculus. In particular, their first Cartan structure equation is written as \\(T^\\alpha=de^\\alpha+\\varpi^\\alpha_{\\ \lambda}\\wedge e^\\lambda\\) (Eq. 67), while their discussion distinguishes this DEC torsion from an attempted tensor-calculus discretization.
 
 ### 4.2 Group lattices and linear connections
 
 Aristophanes Dimakis and Folkert Müller-Hoissen, “Differential Geometry of Group Lattices,” arXiv:[math-ph/0207014](https://arxiv.org/abs/math-ph/0207014) (2002).
 
-This work develops differential calculi on directed graphs/group lattices, higher-order forms, gauge theory, linear connections, parallel transport, and a geometric interpretation of torsion. Its discussion of biangles, triangles, and quadrangles interprets vanishing torsion as preservation of polygonal closure under transport. This is particularly close to the plaquette-level interpretation used here.
+This work develops differential calculi on directed graphs/group lattices, higher-order forms, gauge theory, linear connections, parallel transport, and a geometric interpretation of torsion. It defines torsion of a linear connection by \\(\\Theta=d-\\pi\\circ\\nabla\\) (Eq. 7.5), and the covariant derivative transforms homogeneously under a gauge change (Eq. 6.14 and the sentence following it). Its discussion of biangles, triangles, and quadrangles interprets vanishing torsion as preservation of polygonal closure under transport. It also constructs curvature from plaquette transports and gives a gauge-invariant lattice Yang–Mills action. These are direct precedents for separating the Q6 coframe defect, the connection holonomy, and their gauge laws.
 
 A related paper is Dimakis and Müller-Hoissen, “Riemannian Geometry of Bicovariant Group Lattices,” arXiv:[math-ph/0212054](https://arxiv.org/abs/math-ph/0212054) (2002). It discusses covariance of metric, torsion, and curvature tensors under basis changes, and relates curvature to parallel transport around plaquettes.
 
@@ -118,7 +118,7 @@ together with the connection transformation law. Classifying such representation
 
 ## 7. Reproducibility
 
-- Lean theorem: research/q6_discrete_torsion/lean/GaugeCovariance.lean
+- Lean library root: research/q6_discrete_torsion/lean/Q6DiscreteTorsion.lean\n- Lean theorem: research/q6_discrete_torsion/lean/GaugeCovariance.lean
 - Lean project: research/q6_discrete_torsion/lean/lakefile.toml and lean-toolchain
 - Exact flat cochain audit: scripts/audits/q6_discrete_torsion_global_audit.py
 - Exact gauge-covariance audit: scripts/audits/q6_discrete_gauge_covariance_audit.py
