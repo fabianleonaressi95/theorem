@@ -139,6 +139,8 @@ def main():
 
     assert rank_hist == {2: 7, 3: 28}
     assert len(rank2_cases) == 7
+    assert set(rank2_cases) == {tuple(sorted(((i + k) % 7) + 1 for i in (0, 1, 4))) for k in range(7)}
+    # The seven exceptional triples are exactly the Singer orbit of 014.
     # In the rank-2 cases the only parameter direction is proportional
     # to (lambda,mu,nu)=(0,1,3), which is excluded by lambda>0.
     print("PASS: exact invariant fibre-constant sector has dimension 8")
