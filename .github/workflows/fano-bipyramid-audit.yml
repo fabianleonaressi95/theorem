@@ -36,6 +36,8 @@ jobs:
           python research/fano_heptagonal_bipyramid/bipyramid_fano_incidence.py
           python research/fano_heptagonal_bipyramid/singer_face_line_operator.py
           python research/fano_heptagonal_bipyramid/bipyramid_fano_incidence_chain_map.py
+          python research/fano_heptagonal_bipyramid/bipyramid_fano_singer_homology.py
+          python research/fano_heptagonal_bipyramid/bipyramid_fano_explicit_h1.py
 
       # T362: finite GL2(F2) action on binary cubic coefficients and discriminant.
       # T358: exact rational Schur complement and Walsh spectrum.
@@ -43,3 +45,5 @@ jobs:
       # T364: exact heptagonal-bipyramid face-to-Fano-line incidence.
       # T365: Singer-equivariant integral face-to-line operator and kernel.
       # T366: incidence-graph chain map and induced H1 rank.
+      # T367: Singer representation characters on incidence-graph H1.
+      # T368: explicit integral fundamental cycles, Singer matrices, and H1 kernel.
