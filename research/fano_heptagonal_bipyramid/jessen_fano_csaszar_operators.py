@@ -29,6 +29,7 @@ def inv_nonzero(x):
 
 def state_M(x): return mul_alpha(x)
 def state_S(x): return 0 if x==0 else inv_nonzero(x)
+def state_translation(x,a): return x^a
 def label_R(i): return (i+1)%7
 def label_S(i): return (-i)%7
 
@@ -151,7 +152,7 @@ def audit():
         "S_chain_map_degrees_1_2":chain_map_residuals(s7),
         "inversion_not_F2_linear_witness":nonadditive_witness,
         "no_equivariant_extension_to_all_8_states":no_fixed_target_points,
-        "translation_obstruction":all((x^x)==0 for x in range(8)),
+        "translation_witnesses":{a:state_translation(a,a) for a in range(1,8)},
     }
 
 def state_M_n(x,n):
