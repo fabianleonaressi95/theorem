@@ -105,7 +105,7 @@ def main() -> None:
     for j in range(POINTS):
         column = [incidence[i][j] for i in range(POINTS)]
         lhs = shift_vector(column)
-        shifted_basis_column = (j - 1) % POINTS
+        shifted_basis_column = (j + 1) % POINTS
         rhs = [incidence[i][shifted_basis_column] for i in range(POINTS)]
         assert lhs == rhs
 
