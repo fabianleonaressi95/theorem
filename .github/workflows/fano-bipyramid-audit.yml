@@ -34,6 +34,7 @@ jobs:
           python research/fano_heptagonal_bipyramid/davenport_heilbronn_binary_cubic.py
           python research/fano_heptagonal_bipyramid/davenport_heilbronn_fano_intertwiners.py
           python research/fano_heptagonal_bipyramid/bipyramid_fano_incidence.py
+          python research/fano_heptagonal_bipyramid/bipyramid_fano_operator.py
 
       # T362: finite GL2(F2) action on binary cubic coefficients and discriminant.
       # T358: exact rational Schur complement and Walsh spectrum.
