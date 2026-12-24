@@ -95,8 +95,8 @@ def main() -> None:
         weighted_energy += q_face * (bx * bx + by * by)
         face_weight_total += q_face
 
-    assert weighted_energy > 0
-    assert face_weight_total > 0
+    assert weighted_energy == 777368
+    assert face_weight_total == 5655
 
     result = {
         "status": "EXACT_CERTIFICATE",
