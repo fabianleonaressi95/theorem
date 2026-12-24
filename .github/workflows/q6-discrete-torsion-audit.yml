@@ -18,6 +18,7 @@ on:
       - scripts/audits/q6_discrete_torsion_global_audit.py
       - scripts/audits/q6_discrete_gauge_covariance_audit.py
       - scripts/audits/q6_b6_intertwiner_obstruction_audit.py
+      - scripts/audits/q6_b6_equivariant_cochain_no_torsion.py
       - research/q6_discrete_torsion/**
       - .github/workflows/q6-discrete-torsion-audit.yml
 
