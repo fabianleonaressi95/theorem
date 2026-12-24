@@ -46,3 +46,30 @@ Braune, Gillespie, Tong, Desbrun, *Discrete Torsion of Connection Forms on Simpl
 - **ASSERTIONS IN SCRIPT:** flat-limit chain identity, Gauss–Bonnet, Laplacian symmetry/PSD.
 - **AWAITING CI OUTPUT:** numerical angle table, curvature obstruction norm, full spectrum and kernel dimension.
 - **OPEN:** reproduce the original Example 5.3 sheaf-Ricci table and derive a Bochner–Weitzenböck decomposition.
+
+## First executed numerical certificate
+
+GitHub Actions run [51680504685](https://github.com/fabianleonaressi95/theorem/actions/runs/51680504685) completed with **success** on the gauge-covariant vertex-star implementation (script commit `f34a64e42116d13ca0c2b71da8f22379df56d5b7`). The output was:
+
+| Edge orbit | Hinge angle \\(\\eta\\) | BGTD offset \\(\\lambda\\) | \\(\\alpha^{LC}\\) |
+|---|---:|---:|---:|
+| Ring \\(e_i\\), 7 edges | \\(\\pm180^\\circ\\) | \\(0\\) | \\(\\pi\\pmod{2\\pi}\\) |
+| Upper spokes \\(a_i\\), 7 edges | \\(-35.729^\\circ\\) | \\(-7.266^\\circ\\) | \\(-42.9991893294^\\circ\\) |
+| Lower spokes \\(b_i\\), 7 edges | \\(-35.729^\\circ\\) | \\(-7.266^\\circ\\) | \\(-42.9991893294^\\circ\\) |
+
+The two signs \\( +\\pi\\) and \\(-\\pi\\) on ring edges define the same SO(2) matrix \\(-I_2\\); they arise from the selected local face-frame convention.
+
+The computed observables are:
+\[
+\|D_1^\\alpha D_0^\\alpha\|_F=187.16180230089878,
+\]
+\[
+\lambda_{\min}(\\Delta_1^\\alpha)=16.74879270286786,
+\qquad
+\lambda_{\max}(\\Delta_1^\\alpha)=434.42093935463015.
+\]
+The numerical kernel dimension at tolerance \\(10^{-9}\\) is zero. The flat-limit chain residual is exactly reported as \\(0.0\\), and the angle-defect sum is \\(12.566370614359162\\), agreeing with \\(4\\pi\\) to floating-point precision.
+
+**Interpretation:** for this embedding, barycentric dual, face-frame gauge, and associated SO(2) transport, the degree-one connection Laplacian is strictly positive definite. Since \\(D_1^\\alpha D_0^\\alpha\\ne0\\), this curved covariant system is not a cochain complex; its zero kernel is **not** a statement that sheaf cohomology vanishes. It is a spectral statement about the explicitly defined positive operator.
+
+The full 42-value spectrum and 21 edge angles are stored in `T386_5_bgtd_bipyramid_spectrum.json`. The first prototype's spectrum, computed before vertex-star transport was included, is superseded and must not be cited.
