@@ -326,3 +326,28 @@ python -m unittest discover -s research/fano_heptagonal_bipyramid -v
 python research/fano_heptagonal_bipyramid/q6_split_hodge_transfer.py
 
 See T354_split_hodge_transfer.md for the proof and precise epistemic labels.
+
+
+## 8. T355 — exact obstruction to a diagonal metric
+
+T354's adapted Gram matrix is positive definite but non-diagonal. T355
+asks whether a positive diagonal Gram matrix in the standard cubical-cell
+basis could preserve the same quotient pullback \(P_k\) and section
+retraction \(R_k\), i.e. satisfy \(P_k^*=R_k\).
+
+For a diagonal \(G_k=\operatorname{diag}(g_i)\), this condition is
+\[
+G_kP_k=R_k^{\mathsf T},\qquad
+g_i(P_k)_{ij}=(R_k^{\mathsf T})_{ij}.
+\]
+An exact witness with \((P_k)_{ij}\ne0\) and
+\((R_k^{\mathsf T})_{ij}=0\) forces \(g_i=0\), contradicting strict
+positivity. The new audit finds such witnesses in degrees 0, 1, and 2,
+thereby excluding all positive diagonal metrics for this fixed \((P,R)\)
+pair, not merely a tested family of weights.
+
+This is a scoped impossibility theorem: it does not exclude a different
+transfer/retraction, non-diagonal positive metrics, or more general local
+models with auxiliary degrees of freedom. See
+T355_diagonal_metric_obstruction.md and reproduce with
+python research/fano_heptagonal_bipyramid/q6_diagonal_metric_obstruction.py.
