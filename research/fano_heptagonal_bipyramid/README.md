@@ -435,3 +435,24 @@ It does not establish a degree-one/two result or a map to the bipyramid.
 See T358_schur_effective_operator.md.
 
 The Walsh eigenvalue routine uses the row-action convention: the eigenvalue is the character transform of the Schur matrix row.
+
+
+## 12. T360 — Cyclic Fano pair and Császár torus
+
+The new exact audit in \`jessen_fano_csaszar.py\` separates the affine action on all eight states, the linear Fano action on the seven nonzero states, and the face-incidence topology.
+
+For indices modulo 7 it defines
+\[
+A_i=\{i,i+1,i+3\},\qquad B_i=\{i,i+2,i+3\}.
+\]
+Each family separately is a Fano Steiner triple system. Their union consists of 14 distinct triangles and covers each of the 21 vertex pairs exactly twice. The dihedral generators \(R(i)=i+1\), \(S(i)=-i\) satisfy \(R^7=S^2=1\), \(SRS=R^{-1}\), and \(S(A_i)=B_{-i-3}\).
+
+The audit also checks the \(\mathbb F_8\) realization with \(\alpha^3=\alpha+1\) and multiplication matrix
+\[
+M=\begin{pmatrix}0&0&1\\1&0&1\\0&1&0\end{pmatrix},
+\]
+whose action cycles all seven nonzero field elements.
+
+For the union of the two face families, the exact tests certify: every edge has two incident faces; every vertex link is one 6-cycle; a coherent orientation exists; the 1-skeleton is connected; and \(\chi=7-21+14=0\). Thus the complex is a connected closed orientable genus-one surface, i.e. the combinatorial Császár torus.
+
+This is not a continuous deformation of the heptagonal bipyramid: its f-vector is \((9,21,14)\) and \(\chi=2\), whereas the torus has \((7,21,14)\) and \(\chi=0\). A geometric embedding and a compatible Jessen/Jitterbug operator remain OPEN. See \`T360_cyclic_fano_csaszar.md\`. The tests are discovered by the existing unittest workflow.
