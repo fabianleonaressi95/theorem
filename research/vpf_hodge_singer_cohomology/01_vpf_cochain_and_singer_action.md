@@ -249,14 +249,86 @@ dove (V_m) è il piano reale associato alla coppia di frequenze complesse (m) e 
 
 Il carattere vale 13 sull'identità e -1 su ciascuna potenza non identità del gruppo ciclico di ordine 7.
 
-## 7. Limite di equivarianza: il canale cubico
+## 7. Sollevamento algebrico dell'azione di Singer al complesso
 
-L'azione di ordine 7 è ben definita sulle componenti ausiliarie e sulla coomologia identificata. Tuttavia, il lift lineare (T_0) su (mathbb F_2^6) non è una permutazione delle coordinate cubiche e non preserva in generale la distanza di Hamming.
+Questa sezione distingue una simmetria cellulare geometrica da un cochain map puramente algebrico.
 
-Quindi non è un automorfismo del grafo cubico nella struttura standard. Non si può concludere, da quanto sopra, che esista una permutazione degli spigoli cubici che renda commutativo l'intero diagramma di cochain.
+Sia \\(\\tau: \\mathbb F_2^6\\to\\mathbb F_2^6\\) il lift invertibile di Singer
+\\[
+\\tau(u,v)=(Su,Sv).
+\\]
+Esso permuta i 64 stati. Indichiamo con (U_0) l'operatore di pullback sulle funzioni, ( (U_0f)(x)=f(\\tau^{-1}x) ). Allora (U_0) è invertibile, (U_0^7=I) e preserva le funzioni costanti.
 
-Resta OPEN costruire, oppure dimostrare impossibile, un chain/cochain map cubico naturale compatibile con (d_0^{VPF}) e con la struttura hodgeana. Una possibile realizzazione tramite cammini sulle celle o suddivisioni richiederebbe una costruzione separata e una verifica di compatibilità.
+Con la convenzione ciclica fissata nelle sezioni precedenti, le identità sui canali ausiliari sono
+\\[
+P^TU_0=RP^T,\\qquad N^TU_0=RN^T,
+\\]
+e, scegliendo la stessa orientazione ciclica sugli archi,
+\\[
+B_7RP^T=R_EB_7P^T,
+\\]
+dove (R_E) è la permutazione ciclica degli archi del ciclo. In particolare i due canali ausiliari ammettono il sollevamento ciclico.
 
+### Estensione sulla componente cubica
+
+Poiché (Q_6) è connesso e semplicemente connesso,
+\\[
+\\ker B_6=\\langle\\mathbf1_{64}\\rangle,
+\\qquad
+\\ker d_1^Q=\\operatorname{im}B_6.
+\\]
+Definiamo su \\(\\operatorname{im}B_6\\)
+\\[
+T_{1,Q}(B_6f)=B_6U_0f.
+\\]
+È ben definita: se (B_6f=B_6g), allora (f-g) è costante; (U_0) preserva le costanti, dunque (B_6U_0f=B_6U_0g). È inoltre invertibile e di ordine 7.
+
+Sullo spazio dei 1-cochain estesi, definiamo (T_1) su
+\\[
+\\ker d_1^{VPF}
+=\\operatorname{im}B_6\\oplus\\mathbb R_F^7\\oplus\\mathbb R_C^7
+\\]
+usando rispettivamente (T_{1,Q}), (R) e (R_E). Scegliamo poi un complemento lineare (W) di \\(\\ker d_1^{VPF}\\) in (C^1_{VPF}) e poniamo (T_1=I) su (W). Questa estensione è invertibile, preserva \\(\\ker d_1^{VPF}\\) e soddisfa (T_1^7=I).
+
+Per definire l'azione in grado 2, su \\(\\operatorname{im}d_1^{VPF}\\) poniamo
+\\[
+T_2(d_1^{VPF}z)=d_1^{VPF}(T_1z).
+\\]
+È ben definita perché (T_1) preserva il nucleo di (d_1^{VPF}). La estendiamo come identità su un complemento di \\(\\operatorname{im}d_1^{VPF}\\) in (C^2_{VPF}). Si ottiene
+\\[
+T_2d_1^{VPF}=d_1^{VPF}T_1.
+\\]
+
+Per costruzione sulle tre componenti di (C^1), e per le identità di equivarianza dei canali ausiliari,
+\\[
+T_1d_0^{VPF}=d_0^{VPF}U_0.
+\\]
+Abbiamo quindi un cochain map invertibile:
+\\[
+\\boxed{
+U_0d_0^{*}\text{ non è la relazione usata};\quad
+T_1d_0^{VPF}=d_0^{VPF}U_0,\\qquad
+T_2d_1^{VPF}=d_1^{VPF}T_1.
+}
+\\]
+In particolare esso induce effettivamente l'azione di ordine 7 sulla coomologia (H^1_{VPF}), e nella base scelta l'azione indotta è
+\\[
+T_{H^1}=\\operatorname{diag}(\\overline R_F,R).
+\\]
+
+**Natura della costruzione:** (T_1) e (T_2) sono estensioni lineari scelte su complementi. Il cochain map esiste algebricamente, ma non è una permutazione naturale delle celle cubiche. Non dimostra che Singer sia un automorfismo del grafo o del complesso cellulare cubico.
+
+## 8. Limite hodgeano: il cochain map non è una simmetria metrica
+
+Il cochain map costruito sopra non è, in generale, un'isometria per i prodotti scalari euclidei standard sulle cochain. In particolare, il lift di Singer non preserva la distanza di Hamming e quindi non commuta in generale con il Laplaciano cubico (L_6).
+
+Di conseguenza non abbiamo dimostrato
+\\[
+T_0^*H_{VPF}T_0=H_{VPF}
+\\]
+né la commutazione dei Laplaciani in tutti i gradi. Il risultato è un'equivarianza algebrica del complesso e un'azione indotta sulla coomologia, non una simmetria hodgeana isometrica.
+
+La costruzione di un'azione che preservi anche i prodotti scalari e tutti i Laplaciani resta OPEN.
 ## 8. Checklist di verifica automatica
 
 La futura verifica esatta (ad esempio in GAP, Sage o Lean) deve controllare almeno:
@@ -271,6 +343,7 @@ La futura verifica esatta (ad esempio in GAP, Sage o Lean) deve controllare alme
 8. ((d_0^{VPF})^*d_0^{VPF}=H_{VPF}).
 9. I ranghi (\operatorname{rank}d_0^{VPF}=64) e (\operatorname{rank}d_1^{VPF}=129), sotto le ipotesi sui pesi.
 10. La dimensione 13 e la base esplicita di (H^1_{VPF}).
+11. Le due identità di cochain map: (T_1d_0=d_0U_0) e (T_2d_1=d_1T_1), usando le estensioni lineari dichiarate.
 
 **Nessun test software o CI è dichiarato superato in questo documento.**
 
@@ -283,7 +356,9 @@ La futura verifica esatta (ad esempio in GAP, Sage o Lean) deve controllare alme
 | (H^0=0) per \(\lambda,\mu>0\) | PROVED |
 | (H^1\cong\mathbb R^6\oplus\mathbb R^7) | PROVED sotto le ipotesi dichiarate |
 | Base delle 13 classi | PROVED |
-| Rappresentazione ciclica di Singer su (H^1) | PROVED |
+| Azione ciclica astratta su (H^1) | PROVED |
+| Sollevamento a cochain map algebrico | PROVED per la costruzione con complementi |
+| Azione isometrica che commuta con tutti i Laplaciani | OPEN |
 | Decomposizione di Fourier | PROVED |
 | Equivarianza cubica cellulare naturale | OPEN |
 | Interpretazione geometrica/fisica delle 13 classi | OPEN |
