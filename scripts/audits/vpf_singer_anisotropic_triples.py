@@ -130,7 +130,8 @@ def main() -> None:
     # The Singer lift fails to preserve Hamming adjacency:
     # 0 and (0,0,1;0,0,0) are adjacent, but the latter maps to
     # (1,1,0;0,0,0), at Hamming distance 2 from 0.
-    assert sum((1, 1, 0)) == 2
+    assert mat_vec_s((0, 0, 1)) == (1, 1, 0)
+    assert sum(mat_vec_s((0, 0, 1))) == 2
 
     print("PASS: the 35 triples split into five Singer orbits of size 7")
     print("PASS: exactly one orbit is the seven Fano lines")
