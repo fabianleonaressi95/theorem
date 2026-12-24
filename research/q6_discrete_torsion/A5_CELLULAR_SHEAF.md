@@ -156,23 +156,49 @@ definite, and this particular nonclosed cochain has positive
 
 Guadagnuolo, Borgi, Thanou and Liò, *A Bochner–Weitzenböck Decomposition
 for Cellular Sheaf Laplacians, Curvature and Neural Sheaf Diffusion*,
-arXiv:2610.28455 (2026), decompose a cellular sheaf Laplacian into a
-positive-semidefinite Bochner part and a block-diagonal Forman term.
-Their framework is the right next operator-level comparison.
+arXiv:2610.28455 (2026), decompose a cellular sheaf Hodge Laplacian into
+a positive-semidefinite Bochner part and a block-diagonal Forman term.
+The construction below uses their Definition 3.1.
 
-This audit does **not** yet compute that decomposition for
-\(\mathcal F_{A_5}\). In particular:
-- the Hodge Laplacian ranks above are not Forman curvature;
-- the positive energy of \(\delta^1\theta\) is not a positivity theorem
-  for the sheaf Forman term;
-- the paper's bipyramid Example 5.3 is not being transplanted to Q6;
-- no Riemannian Ricci curvature or continuous Cartan torsion is claimed.
+For the degree-one Hodge sheaf Laplacian
+\[
+H_1^{\mathcal F}=\delta^0_{\mathcal F}(\delta^0_{\mathcal F})^*
++(\delta^1_{\mathcal F})^*\delta^1_{\mathcal F},
+\]
+every off-diagonal block is a scalar multiple of \(I_5\). The exact
+incidence audit finds, for every edge \(e\),
+\[
+(H_1^{\mathcal F})_{ee}=7I_5,\qquad
+\sum_{e'\ne e}|(H_1^{\mathcal F})_{ee'}|=5I_5.
+\]
+Indeed, each edge has 2 lower neighbours, 5 upper cofaces, 10 transverse
+neighbours (both lower and upper adjacent), and 5 parallel neighbours
+(exactly one of lower/upper adjacent). The off-diagonal Hodge blocks are
+\(-I_5\) precisely on those five parallel neighbours and zero otherwise.
 
-The next exact task is to implement the paper's degree-one cellular
-Hodge/Bochner decomposition with the \(A_5\) stalk metric, then compare
-its local Forman blocks with the independent cochain defect above.
-Only after that can one ask whether a different sheaf presentation
-supports nonnegative sheaf curvature.
+By Definition 3.1 of the paper, the block Bochner–Weitzenböck decomposition
+therefore gives
+\[
+(B_1^{\mathcal F})_{ee}=5I_5,\quad
+(B_1^{\mathcal F})_{ee'}=(H_1^{\mathcal F})_{ee'}\ (e\ne e'),
+\qquad
+\boxed{(F_1^{\mathcal F})_{ee}=2I_5.}
+\]
+The Bochner part is a symmetric diagonally dominant block matrix with
+nonpositive off-diagonal blocks, hence positive semidefinite. The Forman
+term is strictly positive definite on every edge stalk. This is a genuine
+sheaf Forman curvature result for this cellular sheaf, not a consequence
+of the positive cochain energy.
+
+The paper's bipyramid Example 5.3 is not being transplanted to Q6.
+Its manifold-specific cohomology theorem is not invoked:
+\(Q_6^{(2)}\) is not a combinatorial 2-manifold. No Riemannian Ricci
+curvature or continuous Cartan torsion is claimed.
+
+The next exact task is to study whether this positive Forman profile is
+stable under \(B_6\)-equivariant changes of sheaf presentation, and to
+relate the sheaf's local curvature blocks to the independent cochain
+defect without conflating the two.
 
 ## 5. Reproduction
 
