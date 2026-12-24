@@ -10,7 +10,7 @@ o := One(F);
 
 B := List([0..6], k ->
     List([0..6], j ->
-        if (j-k) mod 7 in [0,1,3] then o else z fi
+        if Position([0,1,3], (j-k) mod 7) <> fail then o else z fi
     )
 );
 
