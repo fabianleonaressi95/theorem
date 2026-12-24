@@ -160,10 +160,9 @@ def audit():
                       for j in range(7)] for i in range(7)]
     raw_comm = msub(mm(sp, l0), mm(l0, sp))
     schur = msub(lbar, scale(bb_t, F(1, 27)))
-    expected_schur = [[F(1282, 189) - F(179, 189)
-                       for _ in range(7)] for _ in range(7)]
+    expected_schur = [[-F(179, 189) for _ in range(7)] for _ in range(7)]
     for i in range(7):
-        expected_schur[i][i] = F(1282, 189) - F(179, 189)
+        expected_schur[i][i] = F(1103, 189)
 
     # 14x14 block operator H = [[Lbar,-B/3],[-B^T/3,3I]].
     top = [lbar[i] + [ -b[i][j] / 3 for j in range(7)] for i in range(7)]
