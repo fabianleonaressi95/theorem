@@ -115,6 +115,24 @@ The number of nonzero faces is gauge invariant. The number of distinct
 coordinate vectors is not: a change of local frames can change their
 components and their equality pattern.
 
+The same audit also computes the connection plaquette holonomy. Let
+\[
+P_{ij}(x)=U_j(x+e_i)U_i(x),\qquad
+P_{ji}(x)=U_i(x+e_j)U_j(x),
+\]
+and
+\[
+H_{ij}(x)=P_{ji}(x)^{-1}P_{ij}(x)\in SL(2,\mathbb Z).
+\]
+Under a vertex gauge change,
+\[
+H'_{ij}(x)=g_xH_{ij}(x)g_x^{-1}.
+\]
+The exact audit checks this conjugation law on all 240 faces. For the chosen
+connection, 229 face holonomies are nonidentity and 34 distinct matrices
+occur. This is a separate connection-curvature/holonomy diagnostic; it is
+not the same quantity as the coframe torsion \(T_{ij}(x)\).
+
 ## 6. Cohomology and interpretation
 
 The cochain is deliberately not closed: \(d\theta\ne0\). This is consistent
