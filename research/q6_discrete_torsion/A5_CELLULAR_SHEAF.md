@@ -4,9 +4,8 @@
 rank-five cochain energy below are certified by
 scripts/audits/q6_a5_constant_cellular_sheaf_audit.py.
 
-**Not claimed:** no Cartan coframe has been constructed, and no
-Bochner–Weitzenböck/Forman curvature value is asserted. Those are separate
-geometric and operator-theoretic tasks.
+**Open:** no continuous Cartan coframe has been constructed. The discrete
+cellular Forman curvature, however, is computed exactly below.
 
 ## 1. The sheaf
 
