@@ -433,3 +433,5 @@ The certificate is exact over rational numbers and applies only to the
 degree-zero standard graph Laplacian and the chosen coordinate section.
 It does not establish a degree-one/two result or a map to the bipyramid.
 See T358_schur_effective_operator.md.
+
+The Walsh eigenvalue routine uses the row-action convention: the eigenvalue is the character transform of the Schur matrix row.
