@@ -193,7 +193,7 @@ def audit() -> dict[str, object]:
 
     # Pullback on vertex functions is P_0^T, and this one DOES intertwine
     # the graph Laplacians with the exact factor 2.
-    p0_t = transpose(p[0], 8)
+    p0_t = transpose(p[0], 64)
     l6_0 = hodge_laplacian(6, 0)
     l3_0 = hodge_laplacian(3, 0)
     pullback_left = multiply(l6_0, p0_t)
