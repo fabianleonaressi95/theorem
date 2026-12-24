@@ -23,7 +23,7 @@ def plaquetteTorsion
 /-- Change of local frames at the four vertices. -/
 def gaugedPlaquetteTorsion
     (a b c d : V) (u v : G)
-    (g₀ g₁ g₂ g₃ : G) : V :=
+    (g₀ g₁ g₃ : G) : V :=
   plaquetteTorsion
     (g₀ • a) (g₁ • b) (g₀ • c) (g₃ • d)
     (g₁ * u * g₀⁻¹) (g₃ * v * g₀⁻¹)
