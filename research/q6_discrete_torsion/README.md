@@ -21,9 +21,9 @@ e_i(x)+e_j(x+e_i)-e_i(x+e_j)-e_j(x).
 
 For each pair (i<j), set
 [
-A_{ij}=(1,i+j+1)\in\mathbb Z^2.
+A_{ij}=(i+1,j+1)\in\mathbb Z^2.
 ]
-Define an edge cochain (	heta\in C^1(Q_6;\mathbb Z^2)) by
+Define an edge cochain \(\theta\in C^1(Q_6;\mathbb Z^2)\) by
 [
 \theta_i(x)=\sum_{j>i}x_j A_{ij}.
 ]
@@ -35,7 +35,7 @@ For the square ((x;i,j)), the cellular coboundary is
 (d\theta)(x;i,j)
  &=\theta_i(x)+\theta_j(x+e_i)
    -\theta_i(x+e_j)-\theta_j(x)\\
- &=-A_{ij}=(-1,-i-j-1).
+ &=-A_{ij}=(-i-1,-j-1).
 \end{aligned}
 ]
 Thus every one of the 240 square faces has nonzero Burgers vector. There
