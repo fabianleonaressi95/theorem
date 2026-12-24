@@ -146,7 +146,7 @@ together with the connection transformation law. Classifying such representation
 ## 7. Reproducibility
 
 - Lean library root: research/q6_discrete_torsion/lean/Q6DiscreteTorsion.lean
-- Lean theorem: research/q6_discrete_torsion/lean/GaugeCovariance.lean
+- Lean theorem: research/q6_discrete_torsion/lean/Q6DiscreteTorsion/GaugeCovariance.lean
 - Lean project: research/q6_discrete_torsion/lean/lakefile.toml and lean-toolchain
 - Exact flat cochain audit: scripts/audits/q6_discrete_torsion_global_audit.py
 - Exact gauge/holonomy audit: scripts/audits/q6_discrete_gauge_covariance_audit.py
