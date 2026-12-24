@@ -2098,7 +2098,245 @@ Reproduction: scripts/audits/adiprasipto_torus_c4_vertex_star_kernel_degree2.py 
 **Status:** degree-one simultaneous star kernel — EXACT_CERTIFICATE; degree-two simultaneous star kernel on this specific 4x3 torus — EXACT_CERTIFICATE; higher degrees, source-relative augmentation square, barred Hall–Laman transport, iterated Lemma 9.3, railway injections (5′)–(6′), §8 induction, and Theorem 9.2 — OPEN. These two degree computations do not establish a general formula for ker^circ.
 
 
-## 33. Degree-three vertex-star kernel on the 4x3 torus
+## 33. Naturality criterion for the interior-socle quotient
+
+This section isolates the exact formal implication behind the phrase “the cone map descends through the interior socle”. It closes the abstract implication, while keeping the source-specific star squares as explicit hypotheses.
+
+Fix a degree \(r\). For each rational manifold \(M\), let
+\[
+R_M^r:\mathcal A^r(M)\longrightarrow
+\bigoplus_{v\in M^{(0)}}\mathcal A^r(\operatorname{st}_vM)
+\]
+be the simultaneous vertex-star restriction map, and put
+\[
+S_M^r:=\ker R_M^r.
+\]
+Write \(S_M^*=\bigoplus_r S_M^r\) for the graded interior-socle subspace in the source's convention.
+
+Let \(M,N\) be two such complexes. Suppose that in every degree there are isomorphisms
+\[
+f^r:\mathcal A^r(M)\xrightarrow{\sim}\mathcal A^r(N),
+\qquad
+g^r:\bigoplus_{v\in M^{(0)}}\mathcal A^r(\operatorname{st}_vM)
+\xrightarrow{\sim}
+\bigoplus_{w\in N^{(0)}}\mathcal A^r(\operatorname{st}_wN)
+\]
+such that the square commutes:
+\[
+R_N^r f^r=g^r R_M^r. \tag{33.1}
+\]
+
+**Lemma 33.1 (kernel naturality).** Under (33.1),
+\[
+f^r(S_M^r)=S_N^r.
+\]
+Consequently \(f^*=\bigoplus_r f^r\) induces a graded isomorphism
+\[
+\overline f:\mathcal A^*(M)/S_M^*
+\xrightarrow{\sim}
+\mathcal A^*(N)/S_N^*.
+\]
+
+**Proof.** If \(a\in S_M^r\), then \(R_M^r(a)=0\), so
+\(R_N^r(f^r(a))=g^r(R_M^r(a))=0\). Hence
+\(f^r(S_M^r)\subseteq S_N^r\). Conversely, for \(b\in S_N^r\), choose
+\(a=(f^r)^{-1}(b)\). Equation (33.1) gives
+\(g^r(R_M^r(a))=R_N^r(b)=0\). Since \(g^r\) is injective,
+\(R_M^r(a)=0\), so \(a\in S_M^r\) and \(b\in f^r(S_M^r)\).
+The equality of kernels makes the quotient map well-defined; applying the
+same argument to \((f^r)^{-1}\) gives its inverse. \(\square\)
+
+### 33.1. What must be checked for the north-cone map
+
+For the Lemma 7.5/Lemma 9.3 application, the map \(f\) is not an arbitrary
+vector-space isomorphism: it is the source-defined cone-I coordinate map
+(or its relative counterpart). To invoke Lemma 33.1 one must provide, for
+**every** vertex \(v\) in the source, the corresponding target vertex or
+star summand, the source-defined star map \(g_v\), and the commuting
+restriction identity
+\[
+\operatorname{res}_{w}\circ f
+=
+g_v\circ\operatorname{res}_{v}. \tag{33.2}
+\]
+The family must include the suspension vertices and the relative
+star/half-open-star terms occurring in the chosen pair. A bijection of
+external faces, equality of local dimensions, or a starwise coordinate
+calculation for only the north-cone external family does not establish
+(33.2) for the full simultaneous-star map.
+
+Thus Lemma 33.1 proves the **formal descent theorem**. It does not assert
+that the source-defined cone maps satisfy (33.2) in the two different
+pairs \(E_+\) and \(E_-\). Those are still separate source-level checks.
+
+### 33.2. The Hall–Laman kernel requires a second square
+
+After the socle quotient has been constructed, write the source-defined
+restriction defining the unbarred Hall–Laman module as
+\[
+q_M:\mathcal B^*(M)\longrightarrow\mathcal B^*(\Delta\subset M),
+\qquad
+\mathcal K^*(M,\Delta)=\ker q_M.
+\]
+Suppose the cone construction supplies isomorphisms
+\(\bar f:\mathcal B^*(M)\to\mathcal B^*(N)\) and
+\(h:\mathcal B^*(\Delta\subset M)\to
+\mathcal B^*(\Delta'\subset N)\). Then
+\[
+q_N\bar f=hq_M \tag{33.3}
+\]
+implies
+\[
+\bar f\bigl(\mathcal K^*(M,\Delta)\bigr)
+=\mathcal K^*(N,\Delta').
+\]
+This follows by the same two-inclusion argument as Lemma 33.1. Importantly,
+(33.3) is a **second** square: it is not supplied merely by the
+simultaneous-star square (33.1). The source's exact target quotient
+\(\mathcal B^*(\Delta\subset M)\) from (26.2) must be used unchanged.
+
+For the barred/Weil-dual module, the corresponding stress restriction-image
+square must be established independently, or obtained as the adjoint of
+(33.3) after verifying that the pairings are perfect on precisely the
+source-defined quotient spaces. The ambient adjointness identity (25.3)
+alone is insufficient.
+
+### 33.3. Exact certificate format
+
+In finite bases over the source coefficient field, record the matrices
+\(R_M,R_N,f,g\) and verify
+\[
+D_{\mathrm{soc}}:=R_Nf-gR_M=0.
+\]
+Then record \(q_M,q_N,\bar f,h\) and verify
+\[
+D_{\mathrm{HL}}:=q_N\bar f-hq_M=0.
+\]
+Both defects must have exact rank zero. Numerical residuals and dimension
+equality do not qualify. The barred stress-image transport requires its own
+matrix identity with the source-defined stress maps.
+
+**Status after Lemma 33.1**
+- **PROVED FORMALLY:** a commuting isomorphism square on all simultaneous
+  vertex-star restrictions carries the interior-socle kernel onto the
+  interior-socle kernel and descends to the quotient.
+- **PROVED FORMALLY:** once the quotient-level Hall–Laman restriction
+  square (33.3) is established, the unbarred \(\mathcal K\)-kernels are
+  carried isomorphically.
+- **OPEN:** the source-defined full star square (33.2) for the actual
+  suspension pairs; the quotient-level Hall–Laman square (33.3); the
+  independent barred stress-image square; iteration through \(\Delta_i\),
+  radial railway injections (5′)–(6′), and the §8 induction.
+- **OPEN:** Theorem 9.2 as an independently checked proof and its Track B
+  Q6 application.
+
+This is a formal criterion, not a claim that the missing source-specific
+squares have been computed or verified.
+
+## 34. Exact degree-one matrices for the north-cone star-restriction square
+
+This section supplies a finite exact matrix audit of the absolute cone-I
+naturality square in §§20–21. It uses the rational 3-sphere
+\(\Sigma=C_4*C_3\) and its north suspension cone. The coefficient field is
+\(\mathbb Q\); no floating-point tolerance is used.
+
+### 34.1. Rational model and Artinian quotients
+
+Use the seven vertices \(0,\ldots,6\), with facets
+\[
+\{i,j\}\cup\{4,5,6\},
+\quad
+(i,j)\in\{(0,1),(1,2),(2,3),(0,3)\},
+\]
+where the second factor is the 3-cycle on \(4,5,6\). Thus
+\[
+f(\Sigma)=(7,19,24,12),\qquad \chi(\Sigma)=0.
+\]
+The projected rational coordinates in \(\mathbb Q^4\) are
+\[
+\begin{aligned}
+p_0&=(1,0,0,0),&p_1&=(0,1,0,0),\\
+p_2&=(-1,0,0,0),&p_3&=(0,-1,0,0),\\
+p_4&=(0,0,1,0),&
+p_5&=(0,0,-\tfrac12,1),&
+p_6&=(0,0,-\tfrac12,-1).
+\end{aligned}
+\]
+Adjoin the north vertex \(n=e_5\) and lift each base vertex to
+\((p_v,a_v)\in\mathbb Q^5\), with \(a_v=(v-3)/2\). The Artinian degree-one
+spaces are the variable spaces modulo the row spans of the corresponding
+coordinate matrices. In the ordered base variables \(0,\ldots,6\), the
+global quotient has dimension \(7-4=3\); in the cone variables
+\(n,0,\ldots,6\), it has dimension \(8-5=3\).
+
+With the exact RREF quotient bases selected by the audit, the global cone-I
+matrix is
+\[
+T_n=I_3.
+\]
+This is the coordinate-elimination map \(x_n\mapsto-\sum_v a_vx_v\),
+\(x_v\mapsto x_v\), expressed in the chosen quotient bases.
+
+### 34.2. Every closed face-star square
+
+For each face \(\sigma\in\Sigma\), including the empty face, let
+\(V_\sigma\) be the vertex set of \(\operatorname{st}_\sigma\Sigma\).
+The corresponding cone star has vertex set \(\{n\}\cup V_\sigma\).
+Let \(R_\sigma\) and \(R_{n*\sigma}\) be the degree-one restriction
+matrices from the two global Artinian quotients, and let \(T_{n,\sigma}\)
+be the local cone-I map. The audit checks, as an exact rational matrix
+identity,
+\[
+\boxed{T_{n,\sigma}R_\sigma
+      -R_{n*\sigma}T_n=0.}
+\]
+All 63 faces are checked. The local quotient dimensions occur with
+multiplicities
+\[
+\dim A^1(\operatorname{st}_\sigma\pi\Sigma)=
+\begin{cases}
+0&12\text{ faces},\\
+1&28\text{ faces},\\
+2&19\text{ faces},\\
+3&4\text{ faces},
+\end{cases}
+\]
+and the cone-star quotient has the same dimension in each case.
+Every defect matrix has exact rank zero.
+
+For the simultaneous vertex-star restriction map, stacking the seven
+vertex-star restrictions gives matrices of shape \(17\times3\) on both
+sides. Their ranks are both \(3\), their kernels are both zero, and
+\[
+R_{\mathrm{vertices},\,n}\,T_n
+=R_{\mathrm{vertices}}.
+\]
+Thus the degree-one interior-star kernel is transported exactly in this
+finite model (both kernels happen to vanish).
+
+### 34.3. Reproduction and limits
+
+Run the command:
+python scripts/audits/adiprasipto_north_cone_star_naturality.py
+
+The workflow .github/workflows/adiprasipto-north-cone-star-naturality.yml
+runs the exact audit on pull requests and pushes to main.
+
+**Status:**
+- **EXACT_CERTIFICATE:** degree-one cone-I restriction squares for all 63
+  face-stars of this rational \(\Sigma=C_4*C_3\) model.
+- **EXACT_CERTIFICATE:** simultaneous degree-one vertex-star square and
+  equality of its two kernels in this model.
+- **OPEN:** higher-degree matrices, arbitrary rational \(\Sigma\), the
+  relative Cone-II square, the source-defined Hall–Laman target quotient,
+  the barred stress-image transport, and the general iterated Lemma 9.3.
+- **OPEN:** Theorem 9.2 and its Track B Q6 application.
+
+This is an exact finite-model certificate for the absolute cone-I star
+naturality calculation. It is not a universal proof of the source-specific
+socle or Hall–Laman statements.
+
+## 35. Degree-three vertex-star kernel on the 4x3 torus
 
 The degree-three Stanley–Reisner face module includes all degree-three monomials whose support is a face, not only the 24 squarefree triangles. Thus the global monomial basis consists of 12 cubes, 72 monomials supported on edges with a repeated variable, and 24 squarefree triangle monomials: 108 coordinates in total. The 24 triangles are the squarefree top-dimensional part, not the whole degree-three component.
 

@@ -1,0 +1,26 @@
+name: T316 S4 equivariant injection obstruction
+on:
+  push:
+    paths:
+      - 'scripts/audits/t316_s4_equivariant_obstruction.py'
+      - 'research/t316_s4_equivariant_obstruction/01_exact_orbit_obstruction.md'
+      - '.github/workflows/t316-s4-equivariant-obstruction.yml'
+  pull_request:
+    paths:
+      - 'scripts/audits/t316_s4_equivariant_obstruction.py'
+      - 'research/t316_s4_equivariant_obstruction/01_exact_orbit_obstruction.md'
+      - '.github/workflows/t316-s4-equivariant-obstruction.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  t316:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify exact S4 source and target orbit structures
+        run: python3 scripts/audits/t316_s4_equivariant_obstruction.py
