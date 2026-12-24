@@ -148,7 +148,7 @@ def audit_cellular_quotient() -> dict[str, int | bool]:
     )
 
     vertex_fiber_sizes = [
-        sum(1 for v in source[0] if quotient_cell(v)[0] == q)
+        sum(1 for v in source[0] if quotient_cell(v)[0] == (q, ()))
         for q in range(8)
     ]
     edge_preimages = [
