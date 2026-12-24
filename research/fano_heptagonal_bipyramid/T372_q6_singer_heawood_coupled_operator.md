@@ -23,7 +23,7 @@ the resulting 7x7 principal block is
 \]
 and zero otherwise. It is the exact compressed quotient operator.
 
-## 2. Anisotropy and Singer averaging
+## 2. Anisotropy and full automorphism-group averaging
 
 The coordinate/Hamming operator \(L_0\) is not invariant under the Singer
 7-cycle: its commutator with the Singer permutation is nonzero. This is a
@@ -103,12 +103,12 @@ This gives an operator-level bridge with three exact ingredients:
 
 1. the 64-state Q6 cube graph is compressed exactly to an eight-fiber
    quotient;
-2. the nonzero seven-point Dirichlet block is symmetrized under Singer;
+2. the nonzero seven-point Dirichlet block is symmetrized under \(GL(3,2)\), hence under Singer;
 3. Fano point-line incidence couples the seven quotient potentials to the
    seven line potentials of Heawood.
 
-The Reynolds average deliberately removes the coordinate anisotropy of the
-raw quotient in order to obtain Singer symmetry. The raw and averaged
+The full-group Reynolds average deliberately removes the coordinate anisotropy of the
+raw quotient in order to obtain \(GL(3,2)\)-symmetry, and therefore Singer symmetry. The raw and averaged
 operators must therefore be kept distinct in future physical or spectral
 interpretations.
 
