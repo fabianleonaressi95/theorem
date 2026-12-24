@@ -295,9 +295,9 @@ scripts/audits/q6_b6_equivariant_cochain_no_torsion.py enumerates the
 bipartition dimensions, the four characters, the edge-stabilizer
 constraints, and all 240 square defects.
 
-This no-go does not apply to coefficient rank at least three, to a smaller
-symmetry subgroup, or to equivariance with additional geometric data outside
-the stated linear fibre representation.
+This rank-two no-go extends to all coefficient ranks below five. The
+rank-five construction in Section 10 shows sharpness. Smaller symmetry
+subgroups and higher-rank fibres remain possible.
 
 ## 10. Minimal-rank \(B_6\)-equivariant construction with nonzero torsion
 
