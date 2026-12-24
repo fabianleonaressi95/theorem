@@ -128,7 +128,7 @@ def graph_laplacian(values: dict[int, int], dimension: int) -> dict[int, int]:
 def pullback_vertex_function(values: dict[int, int]) -> dict[int, int]:
     if set(values) != set(range(8)):
         raise ValueError("a value is required at every Q3 vertex")
-    return {vertex: values[quotient_vertex(vertex)} for vertex in range(64)}
+    return {vertex: values[quotient_vertex(vertex)] for vertex in range(64)}
 
 
 def audit_cellular_quotient() -> dict[str, int | bool]:
