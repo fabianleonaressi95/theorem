@@ -212,6 +212,31 @@ def matrix_power(a, n):
     return out
 
 
+def determinant_int(matrix):
+    if len(matrix) == 1:
+        return matrix[0][0]
+    total = 0
+    for j, value in enumerate(matrix[0]):
+        minor = [row[:j] + row[j + 1:] for row in matrix[1:]]
+        total += (-1 if j % 2 else 1) * value * determinant_int(minor)
+    return total
+
+
+def kernel_saturation_index(kernel_basis):
+    """GCD of maximal minors; 1 iff the generated rank-7 lattice is saturated."""
+    minors = []
+    for omitted_coordinate in range(8):
+        square = [
+            [vector[j] for vector in kernel_basis]
+            for j in range(8) if j != omitted_coordinate
+        ]
+        minors.append(determinant_int(square))
+    index = 0
+    for minor in minors:
+        index = gcd(index, abs(minor))
+    return index, minors
+
+
 def certificate():
     sv, se = source_data()
     tv, te = target_data()
@@ -223,8 +248,7 @@ def certificate():
     edge_map = incidence_map_edge_indices()
     M = induced_h1_matrix(sb, sn, tb, tn, edge_map)
     K = integer_kernel_basis(M)
-    image = [sum(M[i][j] * (1 if j == 0 else 0) for j in range(8))
-             for i in range(8)]
+    saturation_index, kernel_maximal_minors = kernel_saturation_index(K)
     # A basis column of the image is selected from any nonzero column.
     image = next(([M[i][j] for i in range(8)]
                   for j in range(8) if any(M[i][j] for i in range(8))), [0] * 8)
@@ -247,6 +271,9 @@ def certificate():
         ),
         "kernel_basis_rank": rank_q([[K[j][i] for j in range(len(K))]
                                      for i in range(8)]),
+        "kernel_saturation_index": saturation_index,
+        "kernel_maximal_minors": kernel_maximal_minors,
+        "kernel_is_saturated": saturation_index == 1,
         "image_generator_coordinates": image,
         "source_singer_order_7": matrix_power(As, 7) == identity(8),
         "target_singer_order_7": matrix_power(At, 7) == identity(8),
