@@ -111,6 +111,7 @@ def audit(epsilon=Fraction(3, 5)):
         "south_cap_burgers": str(south_cap[2]),
         "equatorial_burgers": str(equator_full_sum[2]),
         "closed_sphere_total": str(vadd(north_cap, south_cap)[2]),
+        "burgers_vector_nonzero": equator_full_sum != ZERO,
         "burgers_nonzero_iff_epsilon_nonzero": (equator_full_sum != ZERO) == (epsilon != 0),
         "singer_equivariance": "EXACT_C7_BY_CYCLIC_EDGE_LABEL_SHIFT_AND_AXIAL_INVARIANCE",
         "epistemic": {
