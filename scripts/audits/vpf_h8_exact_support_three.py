@@ -100,6 +100,12 @@ def sturm_sequence(p):
     p = trim(p)
     if len(p) <= 1:
         return [p]
+    # Sturm counts distinct roots; make this explicit even when the input
+    # polynomial has repeated factors.
+    p = pdivmod(p, pgcd(p, pderiv(p)))[0]
+    p = trim([c / p[-1] for c in p])
+    if len(p) <= 1:
+        return [p]
     seq = [p, pderiv(p)]
     while not iszero(seq[-1]):
         _, rem = pdivmod(seq[-2], seq[-1])
