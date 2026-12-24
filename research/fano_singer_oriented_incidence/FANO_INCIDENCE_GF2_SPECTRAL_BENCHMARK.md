@@ -22,7 +22,7 @@ The standalone GAP script `scripts/audits/fano_singer_incidence_gf2.g`:
 4. computes `rank(B)=4`, `dim ker(B)=3`, and `|ker(B)|=8`;
 5. verifies the factorization
    `t^7-1=(t+1)(t^3+t+1)(t^3+t^2+1)`
-   by polynomial arithmetic over `GF(2)), and checks irreducibility of both cubics;
+   by polynomial arithmetic over `GF(2)`, and checks irreducibility of both cubics;
 6. checks that every row and column has weight three.
 
 The kernel basis, in coordinate order 0 through 6, is
@@ -41,7 +41,7 @@ The regular permutation module is
 
 `GF(2)[C7] ~= 1 direct_sum W3 direct_sum W3'`,
 
-with the two nontrivial simple modules corresponding to the two irreducible cubic factors. Under the cyclic identification of point and line modules fixed by the indexing convention, the incidence map is multiplication by `1+t+t^3`. It is invertible on the trivial component, zero on the component corresponding to `t^3+t+t^3` (that is, `t^3+t+1`), and invertible on the other cubic component. Thus its module-wise behavior is `isomorphism direct_sum zero direct_sum isomorphism`.
+with the two nontrivial simple modules corresponding to the two irreducible cubic factors. Under the cyclic identification of point and line modules fixed by the indexing convention, the incidence map is multiplication by `1+t+t^3`. It is invertible on the trivial component, zero on the component corresponding to `t^3+t+1), and invertible on the other cubic component. Thus its module-wise behavior is `isomorphism direct_sum zero direct_sum isomorphism`.
 
 This is an equivariant map between point and line permutation modules identified using the chosen Singer labels; it is not a claim that the 7-dimensional permutation representation itself has dimension reduced.
 
