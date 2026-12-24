@@ -53,4 +53,57 @@ theorem plaquetteTorsion_gauge_zero_iff
   · intro h
     simp [h]
 
+/-! ## Translation symmetry obstruction
+
+A translation in a coordinate different from the edge direction moves a
+positive edge to another positive edge of the same direction. Full
+translation invariance with trivial coefficient action therefore implies
+the property below.
+-/
+
+abbrev CubeVertex := Fin 6 → Bool
+
+def flipCoord (x : CubeVertex) (j : Fin 6) : CubeVertex :=
+  Function.update x j (!x j)
+
+/-- Edge cochains invariant under translations in every transverse
+coordinate. This is implied by invariance under the full translation
+subgroup (Z/2)^6 with trivial action on the coefficient fibre. -/
+def TranslationInvariant
+    (theta : Fin 6 → CubeVertex → V) : Prop :=
+  ∀ i j x, i ≠ j → x i = false →
+    theta i (flipCoord x j) = theta i x
+
+/-- Oriented covariant-free square defect of a cubical 1-cochain. -/
+def squareDefect
+    (theta : Fin 6 → CubeVertex → V)
+    (x : CubeVertex) (i j : Fin 6) : V :=
+  theta i x + theta j (flipCoord x i)
+    - theta i (flipCoord x j) - theta j x
+
+/-- A translation-invariant cochain with trivial fibre action has zero
+plaquette defect on every square. -/
+theorem translationInvariant_squareDefect_zero
+    (theta : Fin 6 → CubeVertex → V)
+    (htrans : TranslationInvariant theta)
+    (x : CubeVertex) (i j : Fin 6)
+    (hij : i ≠ j) (hi : x i = false) (hj : x j = false) :
+    squareDefect theta x i j = 0 := by
+  unfold squareDefect
+  rw [htrans i j x hij hi, htrans j i x hij.symm hj]
+  abel
+
+/-- Therefore a nonzero square defect obstructs full transverse
+translation invariance when the coefficient fibre has trivial action. -/
+theorem nonzero_squareDefect_breaks_translation_invariance
+    (theta : Fin 6 → CubeVertex → V)
+    (x : CubeVertex) (i j : Fin 6)
+    (hij : i ≠ j) (hi : x i = false) (hj : x j = false)
+    (hdefect : squareDefect theta x i j ≠ 0) :
+    ¬ TranslationInvariant theta := by
+  intro htrans
+  exact hdefect (translationInvariant_squareDefect_zero
+    theta htrans x i j hij hi hj)
+
+
 end Q6DiscreteTorsion
