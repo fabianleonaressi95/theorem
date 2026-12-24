@@ -107,7 +107,7 @@ def hodge_laplacian(n: int, degree: int) -> Sparse:
         result = add(result, multiply(transpose(lower, size), lower))
     if degree < 2:
         upper = boundary_matrix(n, degree + 1)
-        result = add(result, multiply(upper, transpose(upper, len(cells(n, degree)))))
+        result = add(result, multiply(upper, transpose(upper, len(cells(n, degree + 1)))))
     return result
 
 
