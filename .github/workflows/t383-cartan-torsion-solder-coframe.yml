@@ -1,0 +1,20 @@
+name: T383 Cartan torsion solder coframe
+
+on:
+  push:
+    branches: [research/t383-cartan-torsion-solder-coframe]
+  pull_request:
+    branches: [research/t383-cartan-torsion-solder-coframe, main]
+
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact rational unit tests
+        run: python3 -m unittest tests.test_t383_cartan_torsion_solder_coframe -v
+      - name: Run exact rational audit
+        run: python3 scripts/audits/t383_cartan_torsion_solder_coframe.py
