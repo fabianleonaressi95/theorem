@@ -181,3 +181,60 @@ Bochner-Weitzenbock Example 5.3 follows from this chain map alone.
 
 The new audit is run by the same GitHub Actions workflow and is included
 in the unittest discovery command above.
+
+
+## 6. Exact Laplacian comparison: cubical, Fano, and sheaf levels
+
+The three operators below act on different spaces and must not be conflated.
+
+### 6.1 Cubical graph Laplacian
+
+The vertex map \(\Delta(x,y)=x+y\) is 2-to-1 at the level of coordinate directions: each of the three Q3 directions has two Q6 lifts. For every function \(f:V(Q_3)\to\mathbb R\), pullback satisfies the exact identity
+\[
+L_{Q_6}(f\circ\Delta)=2(L_{Q_3}f)\circ\Delta.
+\]
+The audit verifies this as an integer matrix identity, not merely on a sample function. The Q3 graph-Laplacian spectrum is \(0,2,4,6\), with multiplicities \(1,3,3,1\); on the pulled-back subspace the Q6 eigenvalues are doubled.
+
+### 6.2 Fano incidence operator
+
+Let \(B\) be the \(7\times7\) point-line incidence matrix of the Fano plane. Every point lies on three lines and every pair of distinct points lies on exactly one line, hence
+\[
+BB^{\mathsf T}=2I_7+J_7.
+\]
+Its exact spectrum is \(9\) (multiplicity 1) and \(2\) (multiplicity 6). This is an incidence Gram operator, not the Q3 cube graph Laplacian. In particular, the seven Fano points are the nonzero quotient vectors; the zero vector remains the exceptional eight-state diagonal fibre. No canonical identification of the Q3 cube edges with Fano lines is asserted.
+
+### 6.3 Cubical Hodge Laplacians: a genuine obstruction
+
+Let \(P_k:C_k(Q_6^{(2)})\to C_k(Q_3^{(2)})\) be the signed cellular chain map already defined. It commutes with the boundary. However, the pushforward does **not** intertwine the standard cubical Hodge Laplacians:
+\[
+\mathcal L_k^{Q_3}P_k-P_k\mathcal L_k^{Q_6}\ne0.
+\]
+The exact sparse-matrix audit gives the following residual certificates (all entries are integers):
+
+| degree \(k\) | nonzero entries | maximum absolute entry | Frobenius norm squared |
+|---:|---:|---:|---:|
+| 0 | 256 | 3 | 768 |
+| 1 | 576 | 4 | 3456 |
+| 2 | 960 | 4 | 3840 |
+
+Thus the chain-map theorem is valid, but it does not imply Hodge-Laplacian intertwining. Any normalized transfer or weighted inner product that might restore an intertwining relation must be specified and tested separately; none is claimed here.
+
+### 6.4 Degree-zero Laplacian of the bipyramid scalar sheaf
+
+For the rank-one scalar sheaf already specified above, orient each edge \(e=\{u,v\}\) with \(u<v\). Its coboundary row is
+\[
+(\delta_0 f)(e)=q_u f(v)-q_v f(u),
+\]
+where \(q\) is the existing positive vertex-weight function. The exact audit finds:
+- 9 vertex stalks and 21 edge stalks;
+- \(\operatorname{rank}(\delta_0)=8\);
+- \(\operatorname{tr}(\delta_0^{\mathsf T}\delta_0)=1646\);
+- \(\ker\delta_0=\mathbb R q\), so \(\dim H^0=1\).
+
+This sheaf Laplacian acts on the 9 bipyramid vertex stalks. The Q6 quotient acts on 64 cube vertices and the Fano incidence Gram operator acts on 7 Fano points. There is not yet a cellular map from Q6 to the bipyramid, so no cross-operator intertwining statement between these three spaces is made.
+
+### 6.5 Reproduction
+
+Run the commands **python -m unittest discover -s research/fano_heptagonal_bipyramid -v** and **python research/fano_heptagonal_bipyramid/q6_fano_sheaf_comparison.py**.
+
+The comparison is exact over the integers (and uses rational elimination only for the small sheaf rank check). It establishes the operator identities and obstructions stated here; it does not establish a Bochner--Weitzenböck curvature inequality.
