@@ -1,0 +1,29 @@
+name: T388 Q6 Fano product incidence audit
+
+on:
+  push:
+    branches:
+      - research/q6-vesica-fano-equilibrium-roadmap
+    paths:
+      - "scripts/audits/q6_fano_product_incidence.py"
+      - ".github/workflows/t388-q6-fano-product-incidence.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact Q6-Fano product incidence audit
+        run: python scripts/audits/q6_fano_product_incidence.py | tee /tmp/t388.json
+      - name: Upload exact audit output
+        uses: actions/upload-artifact@v4
+        with:
+          name: t388-q6-fano-product-incidence
+          path: /tmp/t388.json
