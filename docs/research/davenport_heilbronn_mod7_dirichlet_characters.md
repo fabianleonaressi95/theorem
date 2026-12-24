@@ -1,7 +1,7 @@
 # Davenport–Heilbronn di periodo 7: caratteri di Dirichlet e somma di Gauss
 
-Data: 2026-12-07  
-Stato: ricostruzione analitica con verifica numerica indipendente; le identità algebriche sono esplicitate, il test automatico è fornito nello script associato.
+Data: 2026-12-07; exact cyclotomic addendum: 2026-12-22  
+Stato: coefficienti e fase di Gauss verificati esattamente in Q(ζ₄₂) da uno script standard-library; il completamento analitico e la formalizzazione Lean restano distinti.
 
 ## 1. Risultato bibliografico decisivo
 
@@ -174,12 +174,17 @@ la relazione di fase del paragrafo 4 è equivalente a
 \tau(\chi)=-i\sqrt7\frac{1-it_7}{1+it_7}.
 }
 \]
-La seconda uguaglianza è la forma algebrica candidata della relazione di fase: il test numerico la conferma, ma la riduzione simbolica della somma trigonometrica a questa espressione deve ancora essere scritta integralmente. Il polinomio minimo pertinente è
+La seconda uguaglianza è ora verificata come identità esatta nel campo ciclotomico Q(ζ₄₂), non soltanto numericamente. Il polinomio minimo pertinente è
 \[
 (2\cos(2\pi/7))^3+(2\cos(2\pi/7))^2
 -2(2\cos(2\pi/7))-1=0.
 \]
-La dimostrazione esatta in un campo di numeri (o una formalizzazione Lean) resta aperta; non si spaccia il controllo floating-point per prova formale.
+La verifica esatta usa ζ₇=ζ₄₂⁶, ζ₆=ζ₄₂⁷ e la relazione Φ₄₂(X)=X¹²+X¹¹−X⁹−X⁸+X⁶−X⁴−X³+X+1. In questa rappresentazione si certificano sia la trasformata di Fourier dei sei coefficienti sia
+\[
+\tau(\chi)=-G(\chi_7)\frac{1-i t_7}{1+i t_7},
+\qquad G(\chi_7)^2=-7,
+\]
+con \(i t_7=(\zeta_6-\zeta_6^{-1})(2\alpha+1)/3\). Il test riduce entrambi i membri alla stessa classe in \(\mathbb Q[X]/(\Phi_{42})\), usando coefficienti razionali esatti. Non è ancora una formalizzazione Lean né una derivazione indipendente della continuazione analitica.
 
 ## 5. Confronto con il caso classico modulo 5
 
@@ -227,8 +232,35 @@ La coincidenza dello stesso fattore (sqrt7) in:
 
 **Derivato qui:** identificazione di alpha con (1/(2cos(2pi/7))); espansione di f_3 come combinazione dei due L-caratteri primitivi di ordine 6; formula di (t_7); relazione numerica fra il rapporto dei coefficienti e il numero di radice.
 
-**Verificato numericamente dallo script associato:** polinomio di alpha, trasformata caratteristica, valore della somma di Gauss, modulo (sqrt7), relazione di fase.
+**Verificato esattamente dallo script associato:** polinomio di α, supporto Fourier soltanto sui due caratteri coniugati, coefficienti \((1\pm it_7)/2\), quadrato della somma di Gauss quadratica \(-7\), e identità esatta della fase per \(\tau(\chi)\) nel campo \(\mathbb Q(\zeta_{42})\).
 
-**Ancora da formalizzare esattamente:** dimostrazione simbolica della relazione di fase nella base ciclotomica; completamento gamma con tutte le convenzioni; derivazione dell'equazione funzionale direttamente dalla somma di Gauss; formalizzazione Lean delle identità algebriche.
+**Ancora da formalizzare/derivare:** completamento gamma con tutte le convenzioni; ricostruzione autonoma dell'equazione funzionale completa a partire dalle L-serie e dai fattori gamma; formalizzazione Lean delle identità algebriche.
 
 **Aperto:** mappa strutturale Q6 (M_{49}) ↔ dati ciclotomici modulo 7 e compatibilità con gli operatori Hodge/Kirchhoff. Nessuna interpretazione fisica è promossa a teorema in questa nota.
+
+
+## 9. Certificato ciclotomico esatto (2026-12-22)
+
+Lo script `scripts/audits/t301_mod7_gauss_phase_exact.py` ricostruisce il campo
+\[
+\mathbb Q(\zeta_{42})=\mathbb Q(\zeta_7,\zeta_6)
+=\mathbb Q[X]/(\Phi_{42}(X))
+\]
+con aritmetica esatta su coefficienti razionali. Pone \(\zeta_7=X^6\),
+\(\zeta_6=X^7\), riduce ogni prodotto modulo \(\Phi_{42}\), e usa
+eliminazione gaussiana razionale per gli inversi.
+
+Il test certifica esattamente:
+1. \(\alpha^3+2\alpha^2-\alpha-1=0\);
+2. la trasformata di Fourier su \(C_6\), con \(c_0=c_2=c_3=c_4=0\) e
+   \(c_1=(1+it_7)/2,\ c_5=(1-it_7)/2\);
+3. \(G(\chi_7)^2=-7\);
+4. \(\tau(\chi)=-G(\chi_7)(1-it_7)/(1+it_7)\).
+
+Tutti i confronti sono uguaglianze di vettori razionali di lunghezza 12:
+non vengono usati float, tolleranze o librerie esterne. Esecuzione locale:
+`python scripts/audits/t301_mod7_gauss_phase_exact.py`.
+
+**Stato aggiornato:** la relazione di fase è EXACT_CERTIFICATE. La relazione con la serie
+\(f_3\) è quindi esplicitata al livello finito dei caratteri e delle somme di Gauss.
+Il completamento analitico e la mappa verso Q6 restano problemi separati.

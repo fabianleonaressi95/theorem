@@ -58,3 +58,9 @@ Scripts/inline computation on G0=(B3xB3)Z2, order 4608.
   centralizer sizes and fixed dims reproducible from
   `KM.gen_group()`, `KM.vertex_perm_of`,
   `audit_q6_t212_torus.sp6_matrix`.
+
+
+
+## Clarification after T236 — fixed vertices are not fixed subtori
+
+T236 certifies an exact rational $V_6$-multiplicity calculation for the finite permutation modules $\mathbb{Q}[V(Q_6)^g]$: 15 across nonidentity fixed-vertex sectors and 16 including the identity sector. This is a different carrier from the fixed subtori $X^g\subset T^6$ studied here. It does not resolve the age-graded, degree-resolved centralizer representations on $H^*(X^g)$, nor the Borel-equivariant H2 problem. The earlier T217 screen and its OPEN next steps remain in force.

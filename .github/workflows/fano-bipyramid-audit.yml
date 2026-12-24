@@ -1,0 +1,49 @@
+name: Fano-heptagonal-bipyramid audit
+
+on:
+  push:
+    paths:
+      - "research/fano_heptagonal_bipyramid/**"
+      - ".github/workflows/fano-bipyramid-audit.yml"
+  pull_request:
+    paths:
+      - "research/fano_heptagonal_bipyramid/**"
+      - ".github/workflows/fano-bipyramid-audit.yml"
+
+jobs:
+  exact-finite-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run exact combinatorial and sheaf tests
+        run: python -m unittest discover -s research/fano_heptagonal_bipyramid -v
+      - name: Print audit certificate
+        run: |
+          python research/fano_heptagonal_bipyramid/fano_bipyramid_sheaf.py
+          python research/fano_heptagonal_bipyramid/q6_fano_sheaf_comparison.py
+          python research/fano_heptagonal_bipyramid/q6_split_hodge_transfer.py
+          python research/fano_heptagonal_bipyramid/q6_diagonal_metric_obstruction.py
+          python research/fano_heptagonal_bipyramid/q6_block_locality_lower_bound.py
+          python research/fano_heptagonal_bipyramid/q6_fibre_resolution.py
+          python research/fano_heptagonal_bipyramid/q6_schur_effective_operator.py
+          python research/fano_heptagonal_bipyramid/jessen_fano_csaszar.py
+          python research/fano_heptagonal_bipyramid/jessen_fano_csaszar_operators.py
+          python research/fano_heptagonal_bipyramid/davenport_heilbronn_binary_cubic.py
+          python research/fano_heptagonal_bipyramid/davenport_heilbronn_fano_intertwiners.py
+          python research/fano_heptagonal_bipyramid/bipyramid_fano_incidence.py
+          python research/fano_heptagonal_bipyramid/singer_face_line_operator.py
+          python research/fano_heptagonal_bipyramid/bipyramid_fano_incidence_chain_map.py
+          python research/fano_heptagonal_bipyramid/bipyramid_fano_singer_homology.py
+          python research/fano_heptagonal_bipyramid/bipyramid_fano_explicit_h1.py
+
+      # T362: finite GL2(F2) action on binary cubic coefficients and discriminant.
+      # T358: exact rational Schur complement and Walsh spectrum.
+      # T361: F8 state coding, face permutations, and signed boundary commutation.
+      # T364: exact heptagonal-bipyramid face-to-Fano-line incidence.
+      # T365: Singer-equivariant integral face-to-line operator and kernel.
+      # T366: incidence-graph chain map and induced H1 rank.
+      # T367: Singer representation characters on incidence-graph H1.
+      # T368: explicit integral fundamental cycles, Singer matrices, and H1 kernel.

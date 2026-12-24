@@ -1,0 +1,27 @@
+name: T340 Ramanujan original writings and Q6-Kristall boundary
+
+on:
+  push:
+    paths:
+      - "scripts/audits/t340_ramanujan_riemann_q6_kristall.py"
+      - "tests/test_t340_ramanujan_riemann_q6_kristall.py"
+      - "research/t340_ramanujan_riemann_q6_kristall/**"
+      - ".github/workflows/t340-ramanujan-riemann-q6-kristall.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/t340_ramanujan_riemann_q6_kristall.py"
+      - "tests/test_t340_ramanujan_riemann_q6_kristall.py"
+      - "research/t340_ramanujan_riemann_q6_kristall/**"
+      - ".github/workflows/t340-ramanujan-riemann-q6-kristall.yml"
+  workflow_dispatch:
+
+jobs:
+  exact-source-boundary-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/audits/t340_ramanujan_riemann_q6_kristall.py
+      - run: python -m unittest discover -s tests -p 'test_t340_*.py'

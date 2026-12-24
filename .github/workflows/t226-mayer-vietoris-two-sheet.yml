@@ -1,0 +1,21 @@
+name: T226 Mayer-Vietoris two-sheet homology
+on:
+  pull_request:
+    paths:
+      - "theorems/T226-mayer-vietoris-two-sheet.md"
+      - "audits/q6_t226_mayer_vietoris.py"
+      - "tests/test_q6_t226_mayer_vietoris.py"
+      - ".github/workflows/t226-mayer-vietoris-two-sheet.yml"
+  workflow_dispatch:
+jobs:
+  exact-mayer-vietoris:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run exact integral Mayer-Vietoris audit
+        run: python audits/q6_t226_mayer_vietoris.py
+      - name: Run T226 unit tests
+        run: python -m unittest tests.test_q6_t226_mayer_vietoris -v

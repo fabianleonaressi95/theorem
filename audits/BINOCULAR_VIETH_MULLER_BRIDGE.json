@@ -1,0 +1,57 @@
+{
+  "model": "symmetric binocular geometry, y=0 plane, b=1, D=4",
+  "convergence": {
+    "theta_numeric": 0.24870998909352243,
+    "theta_formula": 0.24870998909352288,
+    "abs_error": 4.440892098500626e-16,
+    "status": "EXACT"
+  },
+  "vieth_muller": {
+    "center": [
+      0.0,
+      0.0,
+      1.96875
+    ],
+    "radius": 2.03125,
+    "max_abs_disparity_on_circle": 2.220446049250313e-16,
+    "disparity_off_circle_sample": 0.0034516285970201954,
+    "circle_through_points_residual": {
+      "dist_center_to_EL": 0.0,
+      "dist_center_to_ER": 0.0,
+      "dist_center_to_F": 0.0
+    },
+    "status": "VERIFIED"
+  },
+  "panum_area": {
+    "delta_threshold_rad": 0.02,
+    "n_grid_points": 14641,
+    "n_inside_band": 1300,
+    "n_on_horopter": 7,
+    "band_contains_circle": true,
+    "interpretation": "|delta|<=d_max is a neighborhood of the horopter circle (Panum area), strictly larger than the ideal locus"
+  },
+  "triangulation": {
+    "n_trials": 200,
+    "max_reconstruction_error": 2.876656200481457e-14,
+    "status": "EXACT"
+  },
+  "fusion": {
+    "weights_sum_to_one": true,
+    "convex_combination_exact": true,
+    "note": "w_L meas_L + w_R meas_R with w_L+w_R=1 is the unique convex fusion; verified structurally"
+  },
+  "zernike_mode_counts": {
+    "1": 3,
+    "2": 6,
+    "3": 10,
+    "4": 15,
+    "5": 21,
+    "note": "counts per radial order: n<=1:3, n<=2:6, n<=3:10, n<=4:15, n<=5:21 -- no natural 7"
+  },
+  "epistemic_levels": {
+    "geometry": "VERIFIED (exact/numeric)",
+    "operators_RLH_L+R_RH_R=I": "MODEL -- triangulation exactness supports it; the brain's linear fusion is not claimed",
+    "sampling_to_Q6": "OPEN -- requires explicit discretization map (M8/Zeckendorf still open)"
+  },
+  "verdict": "continuous bridge VERIFIED; discrete bridge remains an open modeling problem"
+}

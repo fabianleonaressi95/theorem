@@ -1,0 +1,26 @@
+name: T317 Jessen to Q6 equivariant fibre quotient
+on:
+  push:
+    paths:
+      - 'scripts/audits/t317_jessen_q6_fibre_quotient.py'
+      - 'research/t317_jessen_q6_fibre_quotient/01_exact_equivariant_quotient.md'
+      - '.github/workflows/t317-jessen-q6-fibre-quotient.yml'
+  pull_request:
+    paths:
+      - 'scripts/audits/t317_jessen_q6_fibre_quotient.py'
+      - 'research/t317_jessen_q6_fibre_quotient/01_exact_equivariant_quotient.md'
+      - '.github/workflows/t317-jessen-q6-fibre-quotient.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  t317:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify explicit S4-equivariant 2-to-1 fibre quotient
+        run: python3 scripts/audits/t317_jessen_q6_fibre_quotient.py

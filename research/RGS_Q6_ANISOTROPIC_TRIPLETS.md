@@ -1,3 +1,5 @@
+> **CORRECTION — 2026-12-10:** The previous FEEC replay treated the 192 rows of Q_tangent as if they were the 192 Q6 edges. This is false: they are 64 vertex-major Cartesian displacement triples. All FEEC numerical tables and symmetry/spectral conclusions below that were derived from the direct identification Q_tangent J_A/B are **SUPERSEDED / INVALID PENDING REPLAY**. The archive-level J_A/J_B and K0 diagnostics in R^188 remain valid. The corrected edge frame is obtained by integrating the piecewise-linear nodal vector field along each oriented Q6 edge, (B_1 u)_e = 1/2 (u_i+u_j) dot (X_j-X_i); implementation: scripts/audit_rgs_q6_anisotropic_triplets.py. This correction does not yet supply the separate bridge from the 64-point Q6 model to the 538-vertex relative métro.
+
 # RGS anisotropic triplets transported to Q6 FEEC
 
 ## Purpose
@@ -6,12 +8,11 @@ This audit preserves the three distinct principal directions in each archived RG
 triplet. It does not replace them with isotropic three-dimensional blocks and
 does not invoke Schur's lemma.
 
-The explicit bridge is the archived isometric map
-\[
-Q_{\mathrm{tangent}}:\mathbb R^{188}\to C^1(Q_6),\qquad
-Y_A=Q_{\mathrm{tangent}}J_A,\quad Y_B=Q_{\mathrm{tangent}}J_B.
-\]
-The archived FEEC edge order is checked before any comparison.
+The archive map Q_tangent sends coefficient vectors to 64 vertex-major
+Cartesian displacement triples. The corrected edge cochains require the
+separate oriented-edge line-integral map B_1 described in the correction
+notice above. Matching the edge ordering is necessary but does not by itself
+identify nodal displacement coordinates with edge cochains.
 
 ## Archived RGS triplet diagnostics
 

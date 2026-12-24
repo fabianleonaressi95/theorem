@@ -1,0 +1,196 @@
+# Formal theorem: elementary-commutator flatness selects the Q6 2-skeleton
+
+**Classification:** conditional theorem on an explicitly stated algebraic and cellular model.  
+**Candidate-side conclusion:** \(\mathrm{PROVED}\).  
+**Identification with the physical kernel-64 source:** \(\mathrm{OPEN}\).
+
+This note isolates the hypotheses needed to derive the Q6 square set, proves the exact face count, and derives \(b_2=111\) by relative homology. It does not infer the hypotheses from the numerical identity \(64=4^3\).
+
+## 1. Algebraic data
+
+Let \(V\) be a set with \(|V|=64\). Suppose there are six maps
+\[
+s_i:V\longrightarrow V,\qquad i=1,\ldots,6,
+\]
+satisfying:
+
+(A1) \(s_i^2=\mathrm{id}_V\) for every \(i\);
+
+(A2) \(s_is_j=s_js_i\) for all \(i,j\);
+
+(A3) the action of \(G=\langle s_1,\ldots,s_6\rangle\) on \(V\) is free and transitive.
+
+Equivalently, after choosing one base state \(v_0\), the map
+\[
+(\mathbb Z/2)^6\longrightarrow V,\qquad
+(\epsilon_1,\ldots,\epsilon_6)\longmapsto
+s_1^{\epsilon_1}\cdots s_6^{\epsilon_6}v_0
+\]
+is a bijection. In particular, the six generators are independent: no nonempty product of distinct generators fixes a state.
+
+The algebraic assumptions identify \(V\), non-canonically, with the six-dimensional binary cube. They imply that the Cayley graph for the six generators is \(Q_6\).
+
+## 2. Cellular flatness axiom
+
+For each unordered pair \(\{i,j\}\), with \(i\ne j\), and each orbit \(O\) of \(\langle s_i,s_j\rangle\), impose:
+
+(F) the four-edge orbit
+\[
+v,\ s_i v,\ s_js_i v=s_is_jv,\ s_jv,\ v
+\]
+is the attaching boundary of one 2-cell.
+
+A1--A3 imply that every such orbit has exactly four distinct vertices. A2 says its commutator holonomy is trivial:
+\[
+h_{ij}(v):=s_is_js_i^{-1}s_j^{-1}v=v.
+\]
+Axiom (F) is logically separate from this equality. Commuting transformations produce a graph 4-cycle; they do not, by themselves, declare that cycle to be a 2-cell. The cellular filling clause is therefore an essential hypothesis.
+
+Let \(Y\) denote the resulting 2-dimensional CW complex, with the Cayley graph as its 1-skeleton and precisely the cells specified by (F).
+
+## 3. Face-selection theorem
+
+**Theorem 3.1.** Under (A1)--(A3) and (F), \(Y\) has exactly 64 vertices, 192 edges, and 240 square 2-cells. Every square is uniquely indexed by a generator pair \(\{i,j\}\) and one of the 16 orbits of \(\langle s_i,s_j\rangle\).
+
+**Proof.**
+
+The free transitive action identifies \(V\) with \((\mathbb Z/2)^6\). Each generator pairs every state with exactly one distinct state, so the Cayley graph is 6-regular. The handshake lemma gives
+\[
+f_1=\frac{64\cdot6}{2}=192.
+\]
+
+Fix \(i<j\). The subgroup \(\langle s_i,s_j\rangle\) has order four. Its action is free, so its orbits partition \(V\) into \(64/4=16\) four-element orbits. Axiom (F) attaches one square for each orbit. There are \(\binom62=15\) generator pairs, and distinct generator pairs have distinct varying coordinate sets. Thus
+\[
+f_2=15\cdot16=240.
+\]
+The vertex count is the given \(|V|=64\). QED.
+
+## 4. Distinguished pairing and the 48/192 split
+
+Choose a partition of the six generators into three labelled pairs:
+\[
+P_1=\{s_1,s_2\},\quad
+P_2=\{s_3,s_4\},\quad
+P_3=\{s_5,s_6\}.
+\]
+This pairing is extra structure; it is not determined by (A1)--(A3).
+
+For a pair of generators in the same \(P_k\), call the corresponding square *internal*. For generators in different \(P_k\), call it *cross-pair*.
+
+There are three internal generator pairs, each contributing 16 squares:
+\[
+f_2^{\mathrm{int}}=3\cdot16=48.
+\]
+There are \(\binom32\cdot 2^2=12\) cross-pair generator pairs, each contributing 16:
+\[
+f_2^{\mathrm{cross}}=12\cdot16=192.
+\]
+Hence
+\[
+f_2=48+192=240.
+\]
+
+Under the two-bit Gray identification
+\[
+00\mapsto0,\quad 01\mapsto1,\quad
+11\mapsto2,\quad 10\mapsto3,
+\]
+each distinguished pair gives one \(C_4\) coordinate. The 192 cross-pair squares are exactly the standard product squares of \(C_4^3\). The 48 internal squares are the 16 coordinate \(C_4\)-loops in each of the three coordinate directions.
+
+Let \(X=(C_4^3)^{(2)}\) be the standard product 2-skeleton. Then \(Y\) is obtained from \(X\) by attaching exactly these 48 internal squares.
+
+## 5. Homological theorem
+
+**Theorem 5.1.** Under (A1)--(A3), (F), and the chosen generator pairing,
+\[
+H_0(Y;\mathbb Z)\cong\mathbb Z,\qquad
+H_1(Y;\mathbb Z)=0,\qquad
+H_2(Y;\mathbb Z)\cong\mathbb Z^{111}.
+\]
+In particular, \((b_0,b_1,b_2)=(1,0,111)\).
+
+**Proof.**
+
+The product cellular chain complex of \(C_4^3\) has chain-group ranks
+\[
+(\operatorname{rank}C_0,\operatorname{rank}C_1,
+\operatorname{rank}C_2,\operatorname{rank}C_3)
+=(64,192,192,64).
+\]
+Its boundary ranks are \(63,126,63\), respectively. Thus for its 2-skeleton \(X\),
+\[
+H_1(X;\mathbb Z)\cong\mathbb Z^3,\qquad
+H_2(X;\mathbb Z)\cong\mathbb Z^{192-126}=\mathbb Z^{66}.
+\]
+
+The relative cellular group \(H_2(Y,X;\mathbb Z)\) is freely generated by the 48 attached internal squares, so it is \(\mathbb Z^{48}\). The connecting homomorphism in the long exact sequence of the pair is
+\[
+\delta:H_2(Y,X;\mathbb Z)\longrightarrow H_1(X;\mathbb Z).
+\]
+The 48 attaching loops split into three families of 16. In family \(k\), every loop is a coordinate \(C_4\)-cycle in direction \(k\), with the other two coordinates fixed. Product squares in \(X\) give cylinders between any two parallel loops in that family. Therefore their homology classes are all the same generator \(e_k\), up to orientation. The matrix of \(\delta\), in suitable bases and orientations, has one signed copy of each \(e_k\) for every member of family \(k\). It follows that
+\[
+\operatorname{rank}\delta=3,\qquad
+\delta\text{ is surjective},\qquad
+\ker\delta\cong\mathbb Z^{45}.
+\]
+
+The relevant exact sequence is
+\[
+0\longrightarrow H_2(X)
+\longrightarrow H_2(Y)
+\longrightarrow \mathbb Z^{48}
+\xrightarrow{\delta}\mathbb Z^3
+\longrightarrow H_1(Y)\longrightarrow0.
+\]
+Surjectivity gives \(H_1(Y)=0\), and the remaining short exact sequence is
+\[
+0\longrightarrow\mathbb Z^{66}
+\longrightarrow H_2(Y)
+\longrightarrow\mathbb Z^{45}\longrightarrow0.
+\]
+Since the quotient is free abelian, the sequence splits as abelian groups. Hence \(H_2(Y)\cong\mathbb Z^{111}\). Connectedness gives \(H_0(Y)\cong\mathbb Z\). QED.
+
+The value 111 is therefore not obtained merely by subtracting an Euler characteristic: the relative sequence identifies the 66 inherited classes and the 45 independent relations among the 48 attached faces.
+
+## 6. Operator and holonomy formulation
+
+The same assumptions can be stated on the 64-dimensional state space. Let \(S_i\) be the permutation operator induced by \(s_i\) on \(\mathbb C[V]\). Then
+\[
+S_i^2=I,\qquad [S_i,S_j]=0.
+\]
+The elementary commutator/plaquette holonomy is
+\[
+U_{ij}=S_iS_jS_i^{-1}S_j^{-1}=I.
+\]
+For a source-derived dynamical model, the \(S_i\) must be constructed from its actual transition operators, not introduced by relabelling the 64 states. Moreover, \(U_{ij}=I\) verifies closure of the boundary path only; the physical rule that fills that path by a 2-cell must be established independently.
+
+## 7. Logical boundary and falsification protocol
+
+The identity \(64=4^3\), by itself, does not imply (A1)--(A3), a distinguished pairing, (F), or \(b_2=111\). The published kernel-64 source presently supplies the scale/count statement but not a labelled 64-state transition system, six involutions, commutator data, or a face-incidence table.
+
+A source-level derivation must provide, with provenance:
+
+1. 64 individually identified aggregate states;
+2. six explicit transition maps on those states;
+3. exact checks that each map is an involution;
+4. proof that the generated action is free and transitive;
+5. exact commutator holonomies for all 15 generator pairs and all 16 orbits per pair;
+6. an independent physical/cellular rule declaring the resulting 240 loops to be filled faces;
+7. the distinguished pairing if the 48/192 split is physically meaningful.
+
+A non-involutive transition, nontrivial commutator, non-free/non-transitive action, missing orbit, or failure of the filling rule falsifies this particular selection law. If the source provides different incidence data, those data must be analysed on their own terms.
+
+## 8. Status ledger
+
+| Statement | Status |
+|---|---|
+| (A1)--(A3) identify the state graph with \(Q_6\) | **PROVED** |
+| (A1)--(A3) give 192 edges | **PROVED** |
+| (F) gives 240 pair-orbit squares | **PROVED** |
+| A chosen pairing gives the exact 48 internal + 192 cross split | **PROVED** |
+| The resulting candidate 2-skeleton has integral homology \((\mathbb Z,0,\mathbb Z^{111})\) in degrees 0,1,2 | **PROVED** |
+| The physical kernel-64 source supplies (A1)--(A3) | **OPEN** |
+| The physical source supplies the pairing and cellular filling rule (F) | **OPEN** |
+| The physical kernel-64 complex therefore has \(b_2=111\) | **OPEN** |
+
+**Conclusion.** The conditional mathematical problem is closed: six independent commuting involutions plus the explicit plaquette-filling axiom select the Q6 2-skeleton and force \(b_2=111\). The physical identification is a separate, falsifiable problem and remains open until the source-derived operators and face rule are supplied.

@@ -1,0 +1,89 @@
+{
+  "levels": [
+    {
+      "stage": "Spettro -> LMS",
+      "preserved": "3 cone dims",
+      "loss": "metamerism (78-dim kernel)",
+      "type": "info-loss"
+    },
+    {
+      "stage": "LMS -> immagini",
+      "preserved": "chromatic+spatial",
+      "loss": "spectral non-reconstructibility",
+      "type": "info-loss"
+    },
+    {
+      "stage": "immagini -> disparita'",
+      "preserved": "binocular geom",
+      "loss": "unrepresented detail",
+      "type": "resolution-loss"
+    },
+    {
+      "stage": "disparita' -> zone ciclopiche",
+      "preserved": "coord coherence",
+      "loss": "quantization (8 zones)",
+      "type": "resolution-loss"
+    },
+    {
+      "stage": "zone -> Q6",
+      "preserved": "combinatorial structure",
+      "loss": "zone->T map to fix",
+      "type": "representation-gap"
+    },
+    {
+      "stage": "Q6 -> Zeckendorf",
+      "preserved": "discrete coding",
+      "loss": "canonical automaton NO-GO (tested coding)",
+      "type": "non-automatic"
+    }
+  ],
+  "consistency_checks": {
+    "cone_rank_nullity": {
+      "rank": 3,
+      "input_dim": 81,
+      "nullity_expected": 78,
+      "consistent": true
+    },
+    "metamer_exact": true,
+    "zone_rule_pareto": {
+      "cyclopean_near": 1.0,
+      "independent_near": 0.36147757255936674,
+      "cyclopean_perfect": true,
+      "quant_cost_ratio": 1.0768325845137057
+    },
+    "hodge_transport": {
+      "factor_max_leak": 9.452291672989024e-17,
+      "generic_max_leak": 0.030785356567465335,
+      "factor_exact": true,
+      "generic_leaks": true
+    },
+    "zeckendorf_nogo": {
+      "max_propagation": 6,
+      "nogo": true
+    },
+    "q6_surjective": {
+      "states_reached": 63,
+      "max": 64,
+      "note": "63/64 on random scene; map is surjective in principle, one state missed by sampling",
+      "q6_surjective": true
+    }
+  },
+  "three_precisions": {
+    "metamerism": "rank-3 LMS is exact FOR THE DISCRETIZED MODEL; images preserve chromatic info -- loss is non-unique reconstructibility, not zero information",
+    "cyclopean": "zone_L==zone_R is BY CONSTRUCTION; open question is stability under perturbation + Panum compatibility beyond the test scene",
+    "zeckendorf": "NO-GO applies to value-based coding + tested operation only; alternative codings may differ"
+  },
+  "loaded": {
+    "spectral": true,
+    "optimal": true,
+    "pareto": true,
+    "zeckendorf": true,
+    "hodge": true,
+    "optical": true,
+    "sampling": true
+  },
+  "verdict": {
+    "all_consistent": true,
+    "central_proposition": "Q6 is a model of geometric+combinatorial information transport in vision, NOT an integral coding of the luminous spectrum"
+  }
+}

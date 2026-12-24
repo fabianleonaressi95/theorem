@@ -1,0 +1,29 @@
+name: FPS Kerr spin connection audit
+on:
+  push:
+    paths:
+      - "scripts/audit_fps_kerr_spin_connection.py"
+      - "tests/test_fps_kerr_spin_connection.py"
+      - "research/FPS_KERR_SPIN_CONNECTION_CARTAN_2026-12-13.md"
+      - ".github/workflows/fps-kerr-spin-connection.yml"
+  pull_request:
+    paths:
+      - "scripts/audit_fps_kerr_spin_connection.py"
+      - "tests/test_fps_kerr_spin_connection.py"
+      - "research/FPS_KERR_SPIN_CONNECTION_CARTAN_2026-12-13.md"
+      - ".github/workflows/fps-kerr-spin-connection.yml"
+jobs:
+  cartan-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install sympy
+      - run: python scripts/audit_fps_kerr_spin_connection.py
+      - run: python -m unittest tests.test_fps_kerr_spin_connection -v
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fps-kerr-spin-connection
+          path: research/data/FPS_KERR_SPIN_CONNECTION_AUDIT_2026-12-13.json

@@ -1,0 +1,35 @@
+name: Q6 B6 orbit canonicalization certificate
+
+on:
+  push:
+    branches: ["q6/**"]
+    paths:
+      - "scripts/q6_matroidal_b6_orbits.py"
+      - "docs/Q6_MATROIDAL_B6_ORBIT_COMPRESSION.md"
+      - ".github/workflows/q6-matroidal-b6-orbits.yml"
+  pull_request:
+    paths:
+      - "scripts/q6_matroidal_b6_orbits.py"
+      - "docs/Q6_MATROIDAL_B6_ORBIT_COMPRESSION.md"
+      - ".github/workflows/q6-matroidal-b6-orbits.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-orbits:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact B6 orbit canonicalization
+        run: python scripts/q6_matroidal_b6_orbits.py
+      - name: Upload exact orbit certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: Q6-MATROIDAL-B6-ORBIT-CERTIFICATE
+          path: q6_matroidal_b6_orbit_certificate.json
+          retention-days: 90

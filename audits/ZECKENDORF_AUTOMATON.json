@@ -1,0 +1,36 @@
+{
+  "encoding": "zone idx -> Zeckendorf string (value-based)",
+  "Z": {
+    "0": "0",
+    "1": "100000",
+    "2": "10000",
+    "3": "1000",
+    "4": "101000",
+    "5": "100",
+    "6": "100100",
+    "7": "10100"
+  },
+  "xor_is_componentwise": "F_2^3 xor = integer xor",
+  "influence_test": {
+    "max_leftward_propagation": 6,
+    "worst_case": [
+      0,
+      1,
+      0,
+      "0",
+      "100000"
+    ],
+    "interpretation": "flip in lowest input bit can change output arbitrarily far left -> UNBOUNDED -> operation is NOT finite-state on Zeckendorf strings"
+  },
+  "theory": "Zeckendorf/Fibonacci addition is classically non-automatic (carry propagation unbounded); successor and addition require unbounded memory in this representation",
+  "alternatives": [
+    "finite transducer on a DIFFERENT coding (not Zeckendorf value strings)",
+    "transducer with bounded lookahead may still compute XOR if encoding chosen well -- OPEN",
+    "accept that Q6 group law lives on F_2^6 labels, not on Zeckendorf strings -- the automaton would be a recoder, not a law-preserver"
+  ],
+  "verdict": {
+    "zeckendorf_preserves_group_law": false,
+    "reason": "unbounded carry propagation; non-automatic (consistent with #1365 exponent obstruction)",
+    "status": "Zeckendorf-automaton for Q6 group law: NO-GO proven for value-string coding; alternative codings remain OPEN"
+  }
+}

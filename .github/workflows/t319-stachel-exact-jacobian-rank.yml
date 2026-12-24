@@ -1,0 +1,22 @@
+name: T319 Stachel exact Jacobian rank
+on:
+  push:
+    branches:
+      - research/t319-stachel-exact-jacobian-rank
+    paths:
+      - "scripts/audits/t319_stachel_exact_jacobian_rank.py"
+      - ".github/workflows/t319-stachel-exact-jacobian-rank.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/t319_stachel_exact_jacobian_rank.py"
+      - ".github/workflows/t319-stachel-exact-jacobian-rank.yml"
+jobs:
+  exact-rank:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Exact rational rank and kernel certificate
+        run: python scripts/audits/t319_stachel_exact_jacobian_rank.py

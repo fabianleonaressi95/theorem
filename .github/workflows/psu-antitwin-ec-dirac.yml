@@ -1,0 +1,41 @@
+name: PSU–Anti-Twin minimal EC-Dirac stress audit
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/audit_ec_dirac_effective_throat.py"
+      - "tests/test_ec_dirac_effective_throat.py"
+      - "research/EC_DIRAC_PSU_ANTITWIN_THROAT_2026-12-13.md"
+      - ".github/workflows/psu-antitwin-ec-dirac.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ec-dirac-stress:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install symbolic dependency
+        run: python -m pip install "sympy>=1.12"
+      - name: Evaluate effective EC-Dirac stress
+        run: |
+          mkdir -p research/data
+          python scripts/audit_ec_dirac_effective_throat.py \
+            --kappa 1 --r0 1 --r2 1 --radial-axial-density 1 \
+            --output research/data/EC_DIRAC_THROAT_2026-12-13.json
+      - name: Run exact stress and NEC tests
+        run: python -m unittest tests.test_ec_dirac_effective_throat -v
+      - name: Upload audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: psu-antitwin-ec-dirac-stress
+          path: research/data/EC_DIRAC_THROAT_2026-12-13.json
+          if-no-files-found: error

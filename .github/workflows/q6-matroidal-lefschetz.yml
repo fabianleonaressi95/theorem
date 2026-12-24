@@ -1,0 +1,74 @@
+name: Q6 matroidal Lefschetz input certificate
+
+on:
+  push:
+    branches: ["q6/**"]
+    paths:
+      - "scripts/q6_matroidal_lefschetz.py"
+      - "scripts/q6_graphic_matroid_low_rank_flats.py"
+      - "scripts/q6_cube_symmetry_certificate.py"
+      - "scripts/q6_chow_relation_representation.py"
+      - "scripts/q6_low_rank_flat_orbits.py"
+      - "scripts/q6_rank3_flat_orbits.py"
+      - "scripts/q6_low_rank_flat_character.py"
+      - "docs/Q6_MATROIDAL_LEFSCHETZ.md"
+      - "docs/Q6_MATROIDAL_SYMMETRY_COMPRESSION.md"
+      - "docs/Q6_CHOW_RELATION_REPRESENTATION.md"
+      - "docs/Q6_LOW_RANK_FLAT_ORBITS.md"
+      - "docs/Q6_RANK3_FLAT_ORBITS.md"
+      - "docs/Q6_LOW_RANK_FLAT_CHARACTER.md"
+      - ".github/workflows/q6-matroidal-lefschetz.yml"
+  pull_request:
+    paths:
+      - "scripts/q6_matroidal_lefschetz.py"
+      - "scripts/q6_graphic_matroid_low_rank_flats.py"
+      - "scripts/q6_cube_symmetry_certificate.py"
+      - "scripts/q6_chow_relation_representation.py"
+      - "scripts/q6_low_rank_flat_orbits.py"
+      - "scripts/q6_rank3_flat_orbits.py"
+      - "docs/Q6_MATROIDAL_LEFSCHETZ.md"
+      - "docs/Q6_MATROIDAL_SYMMETRY_COMPRESSION.md"
+      - "docs/Q6_CHOW_RELATION_REPRESENTATION.md"
+      - "docs/Q6_LOW_RANK_FLAT_ORBITS.md"
+      - "docs/Q6_RANK3_FLAT_ORBITS.md"
+      - ".github/workflows/q6-matroidal-lefschetz.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-input:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate exact Q6 matroidal Lefschetz input certificate
+        run: python scripts/q6_matroidal_lefschetz.py --output q6_matroidal_lefschetz_certificate.json
+      - name: Enumerate low-rank graphic-matroid flats
+        run: python scripts/q6_graphic_matroid_low_rank_flats.py
+      - name: Certify cube automorphism orbits
+        run: python scripts/q6_cube_symmetry_certificate.py
+      - name: Certify degree-one Chow relation representation
+        run: python scripts/q6_chow_relation_representation.py
+      - name: Enumerate complete rank-one and rank-two flat orbits
+        run: python scripts/q6_low_rank_flat_orbits.py
+      - name: Enumerate complete rank-three flat orbits
+        run: python scripts/q6_rank3_flat_orbits.py
+      - name: Compute low-rank flat permutation characters
+        run: python scripts/q6_low_rank_flat_character.py
+      - name: Upload exact certificates
+        uses: actions/upload-artifact@v4
+        with:
+          name: Q6-MATROIDAL-LEFSCHETZ-INPUT
+          path: |
+            q6_matroidal_lefschetz_certificate.json
+            q6_graphic_matroid_low_rank_flats.json
+            q6_cube_symmetry_certificate.json
+            q6_chow_relation_representation.json
+            q6_low_rank_flat_orbits.json
+            q6_rank3_flat_orbits.json
+            q6_low_rank_flat_character.json
+          retention-days: 90

@@ -1,0 +1,72 @@
+name: Q6 cubical Hodge exact audit
+
+on:
+  push:
+    branches:
+      - main
+      - docs/d0-d6-multidimensional-architecture-2026-12-15
+    paths:
+      - "scripts/audit_q6_cubical_hodge.py"
+      - "scripts/audit_q6_c3_orbit_chain_map.py"
+      - "scripts/audit_q6_mixed_fano_structure.py"
+      - "scripts/audit_q6_minkowski_hopf_s2.py"
+      - "scripts/audit_q6_celestial_equal_area_grid.py"
+      - "tests/test_q6_cubical_chain_complex.py"
+      - "tests/test_q6_cubical_hodge_spectral_products.py"
+      - "docs/Q6_MINKOWSKI_HOPF_S2_BRIDGE.md"
+      - "docs/Q6_CELESTIAL_EQUAL_AREA_64_GRID.md"
+      - ".github/workflows/q6-cubical-hodge-audit.yml"
+  pull_request:
+    paths:
+      - "scripts/audit_q6_cubical_hodge.py"
+      - "scripts/audit_q6_c3_orbit_chain_map.py"
+      - "scripts/audit_q6_mixed_fano_structure.py"
+      - "scripts/audit_q6_minkowski_hopf_s2.py"
+      - "scripts/audit_q6_celestial_equal_area_grid.py"
+      - "tests/test_q6_cubical_chain_complex.py"
+      - "tests/test_q6_cubical_hodge_spectral_products.py"
+      - "docs/Q6_MINKOWSKI_HOPF_S2_BRIDGE.md"
+      - "docs/Q6_CELESTIAL_EQUAL_AREA_64_GRID.md"
+      - ".github/workflows/q6-cubical-hodge-audit.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-cubical-hodge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install project and audit dependencies
+        run: python -m pip install -e ".[test,symbolic]"
+      - name: Compile exact audit scripts
+        run: >-
+          python -m py_compile
+          scripts/audit_q6_cubical_hodge.py
+          scripts/audit_q6_c3_orbit_chain_map.py
+          scripts/audit_q6_mixed_fano_structure.py
+          scripts/audit_q6_minkowski_hopf_s2.py
+          scripts/audit_q6_celestial_equal_area_grid.py
+      - name: Run cubical chain-complex and Hodge tests
+        run: >-
+          python -m pytest -q
+          tests/test_q6_cubical_chain_complex.py
+          tests/test_q6_cubical_hodge_spectral_products.py
+      - name: Run exact Q6 cubical and Hodge audit
+        run: python scripts/audit_q6_cubical_hodge.py
+      - name: Run exact C3 orbit chain-map audit
+        run: python scripts/audit_q6_c3_orbit_chain_map.py
+      - name: Run exact 49-state Fano audit
+        run: python scripts/audit_q6_mixed_fano_structure.py
+      - name: Run Minkowski and Hopf S2 audit
+        run: python scripts/audit_q6_minkowski_hopf_s2.py
+      - name: Run 64-cell celestial equal-area grid audit
+        run: python scripts/audit_q6_celestial_equal_area_grid.py

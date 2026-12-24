@@ -1,0 +1,12 @@
+{
+  "schema": "ellis-antitwin-icosahedral-throat-audit-v1",
+  "status": "EXACT_KNOWN_ANALYTIC_SOLUTION_WITH_NUMERICALLY_CHECKED_FINITE_MESH",
+  "metric": "ds^2=-c^2 dt^2+dl^2+(l^2+b^2)dOmega_2^2",
+  "radius": "r(l)=sqrt(l^2+b^2)",
+  "lapse": "alpha(l)=1",
+  "scalar": "phi(l)=atan(l/b)",
+  "field_equation": "R_mu_nu=-2 partial_mu(phi) partial_nu(phi)",
+  "antipodal_action": "(l,Omega,i)->(-l,-Omega,p(i))",
+  "energy_condition": "radial NEC violated by phantom scalar",
+  "warning": "b=ell_P/2 is a model assumption; no PSU source derivation or Q6-to-icosahedron map."
+}

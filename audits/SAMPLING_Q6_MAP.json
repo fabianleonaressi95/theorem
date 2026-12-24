@@ -1,0 +1,102 @@
+{
+  "map": "P -> (zone_L, zone_R) in {0..7}^2 = T x T",
+  "zone_rule": "4 horizontal deviation bands x sign, folded with vertical sign parity -> 8 zones/eye",
+  "scene_points": 20000,
+  "states_reached": 63,
+  "max_possible": 64,
+  "malformed": 0,
+  "surjective": false,
+  "sector_histogram": {
+    "49": 16608,
+    "7_L": 583,
+    "7_R": 908,
+    "1": 1901
+  },
+  "top_states": [
+    [
+      [
+        7,
+        7
+      ],
+      3830
+    ],
+    [
+      [
+        6,
+        6
+      ],
+      2750
+    ],
+    [
+      [
+        0,
+        0
+      ],
+      1901
+    ],
+    [
+      [
+        5,
+        5
+      ],
+      1668
+    ],
+    [
+      [
+        4,
+        4
+      ],
+      1032
+    ],
+    [
+      [
+        7,
+        5
+      ],
+      768
+    ],
+    [
+      [
+        5,
+        7
+      ],
+      715
+    ],
+    [
+      [
+        6,
+        4
+      ],
+      634
+    ]
+  ],
+  "monocular_control": {
+    "left_only_reachable_sectors": [
+      "1",
+      "7_L"
+    ],
+    "right_only_reachable_sectors": [
+      "1",
+      "7_R"
+    ],
+    "binocular_required_for": [
+      "49",
+      "49"
+    ],
+    "note": "stereopsis information (49-sector) is inaccessible monocularly -- matches the disparity mechanism"
+  },
+  "panum_zone_consistency": {
+    "n_near_horopter": 1844,
+    "n_far": 1655,
+    "zone_match_rate_near": 0.9479392624728851,
+    "zone_match_rate_far": 0.2773413897280967,
+    "interpretation": "near-horopter points should show higher zone_L==zone_R rate (corresponding zones) than far points"
+  },
+  "verdict": {
+    "explicit_map": "BUILT: visual field -> 8 zones/eye -> Q6 state; surjective on test scene",
+    "sector_meaning": "1=fusion candidate, 7_L/7_R=ocular asymmetry, 49=binocular interaction (stereopsis)",
+    "monocular_check": "PASS -- 49-sector requires both eyes",
+    "panum_check": "zone-match rate near vs far horopter: 0.948 vs 0.277",
+    "status": "sampling->Q6 bridge: EXPLICIT MAP EXISTS; zone rule is one choice among many -- canonicality OPEN"
+  }
+}

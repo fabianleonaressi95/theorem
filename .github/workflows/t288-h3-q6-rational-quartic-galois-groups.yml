@@ -1,0 +1,22 @@
+name: T288 H3-Q6 rational quartic Galois groups
+on:
+  push:
+    paths:
+      - "audits/t288_h3_q6_rational_quartic_galois_groups.py"
+      - "tests/test_t288_h3_q6_rational_quartic_galois_groups.py"
+      - ".github/workflows/t288-h3-q6-rational-quartic-galois-groups.yml"
+  pull_request:
+    paths:
+      - "audits/t288_h3_q6_rational_quartic_galois_groups.py"
+      - "tests/test_t288_h3_q6_rational_quartic_galois_groups.py"
+jobs:
+  exact-quartic-galois-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install sympy
+      - run: python -m audits.t288_h3_q6_rational_quartic_galois_groups
+      - run: python -m unittest tests.test_t288_h3_q6_rational_quartic_galois_groups -v

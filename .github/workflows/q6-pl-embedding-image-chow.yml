@@ -1,0 +1,37 @@
+name: T247 Q6 PL embedding and Chow transfer audit
+on:
+  push:
+    paths:
+      - "scripts/audits/q6_pl_embedding_image_chow.py"
+      - "scripts/audits/q6_equivariant_pl_nested_map.py"
+      - "scripts/audits/q6_vertex_wedge_matroid_double.py"
+      - "scripts/audits/q6_nested_set_fan.py"
+      - "scripts/generate_q6_adiprasito_matrices.py"
+      - "tests/test_q6_pl_embedding_image_chow.py"
+      - ".github/workflows/q6-pl-embedding-image-chow.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/q6_pl_embedding_image_chow.py"
+      - "scripts/audits/q6_equivariant_pl_nested_map.py"
+      - "scripts/audits/q6_vertex_wedge_matroid_double.py"
+      - "scripts/audits/q6_nested_set_fan.py"
+      - "scripts/generate_q6_adiprasito_matrices.py"
+      - "tests/test_q6_pl_embedding_image_chow.py"
+      - ".github/workflows/q6-pl-embedding-image-chow.yml"
+  workflow_dispatch:
+jobs:
+  exact-pl-embedding:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install sympy
+      - run: python scripts/audits/q6_pl_embedding_image_chow.py
+      - run: python -m unittest discover -s tests -p 'test_q6_pl_embedding_image_chow.py'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: q6-pl-embedding-image-chow
+          path: data/q6_pl_embedding_image_chow_certificate.json

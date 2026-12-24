@@ -1,0 +1,119 @@
+{
+  "combinatorics": {
+    "each_edge_two_faces": true,
+    "edges": 90,
+    "euler": 2,
+    "faces": 32,
+    "faces_equiangular": true,
+    "faces_planar": true,
+    "hexagons": 20,
+    "max_planarity_deviation": 2.220446049250313e-16,
+    "pentagons": 12,
+    "three_regular": true,
+    "uniform_edge_lengths": true,
+    "vertices": 60
+  },
+  "construction": {
+    "alpha": 0.3333333333333333,
+    "coordinates_exact_in": "Q(sqrt(5)) via golden ratio phi",
+    "edge_length_over_icosa_edge": "1/3",
+    "method": "truncated icosahedron: vertices at alpha=1/3 along each icosahedron edge"
+  },
+  "epistemic_status": {
+    "Ih_symmetry_and_axes": "EXACT_CERTIFICATE",
+    "burgers_dislocation_circuits": "OPEN",
+    "c60_to_q6_map": "OPEN",
+    "coordinates_and_combinatorics": "EXACT_CERTIFICATE",
+    "direction_coincidences": "EXACT_CERTIFICATE",
+    "frank_charges": "NUMERIC_EXACT_FORMULA",
+    "kinematic_jitterbug_map": "OPEN",
+    "molecular_vibrations": "OPEN (graph symmetries vs euclidean symmetries vs dynamics kept separate)",
+    "orbit_structure": "NUMERIC_CERTIFICATE"
+  },
+  "frank_charges": {
+    "gauss_bonnet_4pi": true,
+    "hexagon_assigned_charge": 0.0,
+    "pentagon_charge": 1.0471975511965992,
+    "pentagon_count": 12,
+    "total": 12.56637061435919,
+    "vertex_defect": 0.20943951023931984,
+    "vertex_figure": "5.6.6",
+    "vertices": 60
+  },
+  "holonomy": {
+    "around_hexagon_boundary_pentagon_attributed": 0.0,
+    "around_pentagon_boundary": 1.0471975511965992,
+    "around_single_vertex": 0.20943951023931984,
+    "note": "vertex defect pi/15; pentagon-associated Frank charge pi/3; total 4pi"
+  },
+  "jitterbug_links": {
+    "c60_centrosymmetric_achiral": true,
+    "hexagon_centres_equal_icosa_face_directions": true,
+    "kinematic_jitterbug_map": "OPEN",
+    "max_hexagon_direction_residual": 0.0,
+    "max_pentagon_direction_residual": 0.0,
+    "pentagon_centres_equal_icosa_vertex_directions": true,
+    "shares_Ih_with": [
+      "icosahedron",
+      "cuboctahedron",
+      "Jessen icosahedron"
+    ],
+    "snub_cube_chiral_only_O_order_24": true
+  },
+  "mobius_chirality": {
+    "c60_intrinsic_mobius_monodromy": "REFUTED (orientable genus-0 surface; only rotational holonomy from vertex defects)",
+    "chiral_transformations_of_c60": "NONE (centrosymmetric)"
+  },
+  "orbits_under_I": {
+    "pentagon_orbit_sizes": [
+      12
+    ],
+    "regular_action_on_vertices": true,
+    "vertex_orbit_sizes": [
+      60
+    ],
+    "vertex_stabilizer_order": 1
+  },
+  "q6_connection": {
+    "candidate_constructions": [
+      "add 4 fixed/apex states",
+      "I-action with mixed orbit sizes",
+      "quotient or auxiliary 4-state fibre"
+    ],
+    "canonical_map_c60_to_q6": "OPEN (60 != 64; orbit sizes of I divide 60, so any I-action on 64 states needs stabilisers; no construction certified)",
+    "proper_group_order": 60,
+    "q6_states": 64,
+    "vertices_form_regular_I_torsor": true
+  },
+  "status": "PASS_C60_ROTATIONAL_CERTIFICATES",
+  "symmetry": {
+    "axis_table": [
+      {
+        "axes": 6,
+        "carrier": "pairs of opposite pentagon centres (= icosahedron vertex directions)",
+        "fundamental_angle_deg": 72.0,
+        "nontrivial_rotations": 24,
+        "order": 5
+      },
+      {
+        "axes": 10,
+        "carrier": "pairs of opposite hexagon centres (= icosahedron face-centre directions)",
+        "fundamental_angle_deg": 120.0,
+        "nontrivial_rotations": 20,
+        "order": 3
+      },
+      {
+        "axes": 15,
+        "carrier": "pairs of opposite edge-midpoint directions (= icosahedron edge-midpoint directions)",
+        "fundamental_angle_deg": 180.0,
+        "nontrivial_rotations": 15,
+        "order": 2
+      }
+    ],
+    "centrosymmetric": true,
+    "full_group_Ih_order": 120,
+    "group_closed_under_composition": true,
+    "note": "every C60 rotational symmetry preserves the 12 pentagon centres (= icosahedron vertex directions), hence lies in Ih; enumeration over the 31 icosahedral axes is complete once 60 ops are found",
+    "proper_rotation_group_I_order": 60
+  }
+}

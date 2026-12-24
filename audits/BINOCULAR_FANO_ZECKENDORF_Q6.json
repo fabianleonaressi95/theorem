@@ -1,0 +1,46 @@
+{
+  "fibonacci": {
+    "sequence_convention": [1, 2, 3, 5, 8, 13],
+    "three_is_fibonacci": true,
+    "four_is_fibonacci": false,
+    "zeckendorf_7": [5, 2],
+    "zeckendorf_4": [3, 1],
+    "zeckendorf_3": [3],
+    "identity": "7 = 5 + 2"
+  },
+  "octonion_quaternion_split": {
+    "octonion_real_dimension": 8,
+    "quaternion_subalgebra_dimension": 4,
+    "imaginary_quaternion_dimension": 3,
+    "orthogonal_quaternionic_complement_dimension": 4,
+    "imaginary_octonion_dimension": 7,
+    "identity": "Im(O) = Im(H) direct_sum H*l; 7 = 3 + 4",
+    "qualification": "The chosen Fano line selects H; no line is canonical under the full Fano-plane symmetry."
+  },
+  "fano_binocular_pair": {
+    "points": 7,
+    "lines": [[1,2,3],[1,4,5],[1,6,7],[2,4,6],[2,5,7],[3,4,7],[3,5,6]],
+    "unordered_distinct_line_pairs": 21,
+    "all_pairs_intersect_in_exactly_one_point": true,
+    "all_pair_unions_have_five_points": true,
+    "all_pair_complements_have_two_points": true,
+    "decomposition": "7 = 1_shared + 2_left_private + 2_right_private + 2_outside = 5_union + 2_outside"
+  },
+  "q6_binocular_product": {
+    "factor_cardinalities": [8, 8],
+    "total_states": 64,
+    "stratum_sizes": {"reference": 1, "left_only": 7, "right_only": 7, "mixed": 49},
+    "identity": "64 = 1 + 7_L + 7_R + 49",
+    "left_fano_lines": 7,
+    "right_fano_lines": 7,
+    "ordered_pairs_of_eye_lines": 49,
+    "warning": "The count 7*7=49 does not itself identify line-pairs with mixed Q6 vertices; points and lines are different GL(3,2)-sets."
+  },
+  "epistemic_status": {
+    "exact_combinatorics": "PROVED",
+    "standard_octonion_Fano_interpretation": "PROVED",
+    "binocular_physiological_interpretation": "CONDITIONAL",
+    "canonical_line_or_qubit_selection": "OPEN",
+    "physical_quantum_encoding": "OPEN"
+  }
+}

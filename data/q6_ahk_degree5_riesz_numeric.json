@@ -1,0 +1,17 @@
+{
+  "status": "NUMERIC_UNCERTIFIED",
+  "basis_dimension": 126,
+  "distinct_degree_ten_moments": 1001,
+  "working_precision_decimal_digits": 50,
+  "quadrature": "mpmath.quad on exact Plackett one-dimensional representation for five 4D faces",
+  "moment_method": "integration-by-parts recurrence on Boolean coordinate-face lattice",
+  "numerical_gram_condition_number_2_estimate": 6126273.792769702,
+  "linear_system_residual_at_50_dps": "8.377395027904104e-48",
+  "coefficient_scale_min_approx": "-1.35631211467e16",
+  "coefficient_scale_max_approx": "4.28504738563e16",
+  "coefficients_certified": false,
+  "interval_enclosures": false,
+  "warning": "High-precision quadrature and linear solve are not rigorous interval arithmetic. Residual is a linear-system backward check, not an enclosure of coefficient error. CSV coefficients are rounded to approximately 12 significant digits; no certified digits are claimed.",
+  "stored_coefficient_significant_digits_approx": 12,
+  "linear_system_residual_refers_to": "unrounded internal 50-digit solve, not the rounded CSV coefficients"
+}

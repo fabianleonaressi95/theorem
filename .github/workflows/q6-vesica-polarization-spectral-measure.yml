@@ -1,0 +1,25 @@
+name: Q6 Vesica polarization spectral measure
+on:
+  push:
+    branches: [research/q6-vesica-polarization-spectral-measure]
+    paths:
+      - "research/q6_vesica_polarization_spectral_measure/**"
+      - ".github/workflows/q6-vesica-polarization-spectral-measure.yml"
+  pull_request:
+    paths:
+      - "research/q6_vesica_polarization_spectral_measure/**"
+      - ".github/workflows/q6-vesica-polarization-spectral-measure.yml"
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact spectral audit
+        working-directory: research/q6_vesica_polarization_spectral_measure
+        run: python q6_vesica_polarization_spectral_measure.py
+      - name: Run unit tests
+        working-directory: research/q6_vesica_polarization_spectral_measure
+        run: python -m unittest -v

@@ -1,0 +1,27 @@
+name: T339 Ihara prime-cycle audit on Q6 and Kristall
+
+on:
+  push:
+    paths:
+      - "scripts/audits/t339_ihara_prime_cycle_q6_kristall.py"
+      - "tests/test_t339_ihara_prime_cycle_q6_kristall.py"
+      - "research/t339_ihara_prime_cycle_q6_kristall/**"
+      - ".github/workflows/t339-ihara-prime-cycle-q6-kristall.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/t339_ihara_prime_cycle_q6_kristall.py"
+      - "tests/test_t339_ihara_prime_cycle_q6_kristall.py"
+      - "research/t339_ihara_prime_cycle_q6_kristall/**"
+      - ".github/workflows/t339-ihara-prime-cycle-q6-kristall.yml"
+  workflow_dispatch:
+
+jobs:
+  exact-cycle-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/audits/t339_ihara_prime_cycle_q6_kristall.py
+      - run: python -m unittest discover -s tests -p 'test_t339_*.py'

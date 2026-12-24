@@ -1,0 +1,41 @@
+name: PSU–Anti-Twin Einstein–Cartan Cartan-source audit
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/audit_einstein_cartan_throat.py"
+      - "tests/test_einstein_cartan_throat.py"
+      - "research/EINSTEIN_CARTAN_PSU_ANTITWIN_THROAT_2026-12-13.md"
+      - ".github/workflows/psu-antitwin-einstein-cartan.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cartan-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install symbolic dependency
+        run: python -m pip install "sympy>=1.12"
+      - name: Evaluate Cartan source and throat requirement
+        run: |
+          mkdir -p research/data
+          python scripts/audit_einstein_cartan_throat.py \
+            --kappa 1 --r0 1 --r2 1 --matter-null 0 \
+            --output research/data/EINSTEIN_CARTAN_THROAT_2026-12-13.json
+      - name: Run Cartan regression tests
+        run: python -m unittest tests.test_einstein_cartan_throat -v
+      - name: Upload Cartan audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: psu-antitwin-einstein-cartan
+          path: research/data/EINSTEIN_CARTAN_THROAT_2026-12-13.json
+          if-no-files-found: error

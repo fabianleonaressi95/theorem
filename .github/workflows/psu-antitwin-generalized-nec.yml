@@ -1,0 +1,41 @@
+name: PSU–Anti-Twin generalized throat NEC audit
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/audit_generalized_rotating_throat.py"
+      - "tests/test_generalized_rotating_throat.py"
+      - ".github/workflows/psu-antitwin-generalized-nec.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  generalized-throat-nec:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install symbolic dependency
+        run: python -m pip install "sympy>=1.12"
+      - name: Evaluate generalized throat data
+        run: |
+          mkdir -p research/data
+          python scripts/audit_generalized_rotating_throat.py \
+            --N0 1 --r0 1 --N2 0 0.1 -0.1 --r2 1 0.5 \
+            --w1 0 0.1 0.25 0.5 --theta 1.5707963267948966 \
+            --output research/data/GENERALIZED_ROTATING_THROAT_NEC_2026-12-13.json
+      - name: Run regression tests
+        run: python -m unittest tests.test_generalized_rotating_throat -v
+      - name: Upload symbolic and numeric audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: psu-antitwin-generalized-throat-nec
+          path: research/data/GENERALIZED_ROTATING_THROAT_NEC_2026-12-13.json
+          if-no-files-found: error

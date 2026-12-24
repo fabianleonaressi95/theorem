@@ -587,3 +587,42 @@ This is not the same operator as the \(C_6\) angular Laplacian in C.14: the latt
 The exact incidence structure is invariant under golden homothety, so scaling all radii by \(\phi^{-n}\) cannot change the counts 19 centres, 31 intersection points, or 108 incidences. No derivation of the Rapporto Vesica's \(8\times10\), \(10\times12\), or \(14\times18\) ray pairs is claimed.
 
 **Classification:** exact finite geometry and exact symbolic computation for the specified 19-circle arrangement; relation to the source's ray-count sequence remains open; no physical identification with Partiki, the 12 Tree Grid, or 15-dimensional fields is asserted.
+
+
+## C.16 Vesica–sphere identity and the continuous distance parameter
+
+The Vesica and the spherical section are not merely analogous constructions. For two distinct equal circles of radius \(R\), whose centres are separated by \(d\), their common chord has length
+\[
+L(d)=2\sqrt{R^2-\frac{d^2}{4}}.
+\]
+A sphere of radius \(R\), cut by a plane at offset \(z=d/2\), has a circular section of radius
+\[
+r_{\mathrm{sph}}(d/2)=\sqrt{R^2-\frac{d^2}{4}}.
+\]
+Therefore
+\[
+\boxed{L_{\mathrm{Vesica}}(d)=2r_{\mathrm{sph}}(d/2).}
+\]
+The common chord is exactly the diameter of the corresponding spherical section.
+
+With \(x=d/R\), the normalized chord is
+\[
+\frac{L}{R}=\sqrt{4-x^2},\qquad 0<x\leq2.
+\]
+It varies continuously and strictly monotonically through \([0,2)\); the upper endpoint 2 is a degenerate coincident-circle limit, while \(d=2R\) is external tangency and gives zero chord. The inverse parameter is
+\[
+d=\sqrt{4R^2-L^2}.
+\]
+Thus every normalized length below 2 is represented at fixed \(R\), and varying \(R\) permits every nonnegative physical length. This is a continuous parametrization; it is not a claim that every real is obtainable by a finite straightedge-and-compass construction.
+
+The canonical Vesica \(d=R\) gives \(L=\sqrt3R\). The golden spherical section \(z=\pm R/\varphi\) has radius \(R/\sqrt\varphi\), because \(1-\varphi^{-2}=\varphi^{-1}\). Its Vesica representative is \(d=2R/\varphi\), with chord \(L=2R/\sqrt\varphi\). These are distinct points of one continuous family.
+
+For the superaurea root \(\psi^3-\psi^2-1=0\), this project retains \(q=\psi-1=\psi^{-2}\). The scale \(r(t)=R_0q^t\) intersects the golden section at
+\[
+t_*=\frac{\ln\varphi}{4\ln\psi},
+\]
+where \(r(t_*)=R_0/\sqrt\varphi\). This is an exact real parameter, not an integer iterate. The incidence matrix of \(A\mapsto AC,\ B\mapsto A,\ C\mapsto B\) has characteristic polynomial \(\lambda^3-\lambda^2-1\); however, no intertwining map from that full substitution to circle configurations is asserted.
+
+For \(C(n,h)=\{x\in S^2:n\cdot x=h\}\), a rotation \(U\in SO(3)\) sends \(C(n,h)\) to \(C(Un,h)\). Isotropic radial scaling commutes with these rotations, hence with the icosahedral rotation group \(I\) and its fivefold elements. This establishes equivariance of the spherical family, not a spectral identification of the substitution with \(P_5\).
+
+**Classification:** EXACT for the chord/section identity, continuous range and inverse, golden identities, and rotational equivariance; NUMERIC for floating-point audits and plots; OPEN for a geometric representation of the full substitution matrix, a nontrivial coupling to fivefold rotation, and any physical or fine-structure-constant derivation. The reproducible implementation and tests are in [Q6_SPHERE_CONTINUOUS_BRIDGE](../../experiments/Q6_SPHERE_CONTINUOUS_BRIDGE.md).

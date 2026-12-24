@@ -1,0 +1,26 @@
+name: T315 Stachel DAP-axis collapse audit
+on:
+  push:
+    paths:
+      - 'scripts/audits/t315_stachel_dap_axis_collapse.py'
+      - 'research/t315_stachel_dap_axis_collapse/01_stachel_dap_axis_collapse.md'
+      - '.github/workflows/t315-stachel-dap-axis-collapse.yml'
+  pull_request:
+    paths:
+      - 'scripts/audits/t315_stachel_dap_axis_collapse.py'
+      - 'research/t315_stachel_dap_axis_collapse/01_stachel_dap_axis_collapse.md'
+      - '.github/workflows/t315-stachel-dap-axis-collapse.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  t315:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify exact DAP axis-pair and panel-plane multiplicity obstruction
+        run: python3 scripts/audits/t315_stachel_dap_axis_collapse.py

@@ -1,0 +1,34 @@
+name: T324 M_T endpoint singular-gap audit
+on:
+  push:
+    branches:
+      - research/t324-mt-endpoint-singular-gap
+    paths:
+      - 'scripts/audits/t324_mt_endpoint_singular_gap.py'
+      - 'research/T324_MT_ENDPOINT_SINGULAR_GAP.md'
+      - '.github/workflows/t324-mt-endpoint-singular-gap.yml'
+      - 'scripts/audit_vesica_jitterbug_mt_revolute_jacobian.py'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'scripts/audits/t324_mt_endpoint_singular_gap.py'
+      - 'research/T324_MT_ENDPOINT_SINGULAR_GAP.md'
+      - '.github/workflows/t324-mt-endpoint-singular-gap.yml'
+      - 'scripts/audit_vesica_jitterbug_mt_revolute_jacobian.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  endpoint-gap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install numerical linear algebra
+        run: python -m pip install numpy
+      - name: Audit one-sided endpoint singular gap
+        run: python3 scripts/audits/t324_mt_endpoint_singular_gap.py

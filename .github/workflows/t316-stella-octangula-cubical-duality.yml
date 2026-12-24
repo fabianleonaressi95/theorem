@@ -1,0 +1,28 @@
+name: T316 stella octangula cubical duality
+
+on:
+  push:
+    paths:
+      - "scripts/audits/t316_stella_octangula_cubical_duality.py"
+      - "tests/test_t316_stella_octangula_cubical_duality.py"
+      - "research/T316_STELLA_OCTANGULA_CUBICAL_DUALITY.md"
+      - ".github/workflows/t316-stella-octangula-cubical-duality.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/t316_stella_octangula_cubical_duality.py"
+      - "tests/test_t316_stella_octangula_cubical_duality.py"
+      - "research/T316_STELLA_OCTANGULA_CUBICAL_DUALITY.md"
+      - ".github/workflows/t316-stella-octangula-cubical-duality.yml"
+
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run exact audit
+        run: python scripts/audits/t316_stella_octangula_cubical_duality.py
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -p 'test_t316_stella_octangula_cubical_duality.py' -v

@@ -1,0 +1,972 @@
+{
+  "D0_1_period7": {
+    "additive_dft": [
+      {
+        "exact_coeffs": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "k": 0,
+        "value": "0j"
+      },
+      {
+        "exact_coeffs": [
+          "1",
+          "2",
+          "0",
+          "0",
+          "-2",
+          "0",
+          "0",
+          "0",
+          "-2",
+          "-2",
+          "0",
+          "2"
+        ],
+        "k": 1,
+        "value": "(5.551115123125783e-17-2.6457513110645907j)"
+      },
+      {
+        "exact_coeffs": [
+          "-2",
+          "-2",
+          "0",
+          "3",
+          "1",
+          "0",
+          "-2",
+          "0",
+          "2",
+          "4",
+          "0",
+          "-1"
+        ],
+        "k": 2,
+        "value": "(2.498001805406602e-16+4.76747912696241j)"
+      },
+      {
+        "exact_coeffs": [
+          "-1",
+          "0",
+          "0",
+          "3",
+          "-1",
+          "0",
+          "-2",
+          "0",
+          "0",
+          "2",
+          "0",
+          "1"
+        ],
+        "k": 3,
+        "value": "(3.0531133177191805e-16+2.12172781589782j)"
+      },
+      {
+        "exact_coeffs": [
+          "1",
+          "0",
+          "0",
+          "-3",
+          "1",
+          "0",
+          "2",
+          "0",
+          "0",
+          "-2",
+          "0",
+          "-1"
+        ],
+        "k": 4,
+        "value": "(-3.0531133177191805e-16-2.12172781589782j)"
+      },
+      {
+        "exact_coeffs": [
+          "2",
+          "2",
+          "0",
+          "-3",
+          "-1",
+          "0",
+          "2",
+          "0",
+          "-2",
+          "-4",
+          "0",
+          "1"
+        ],
+        "k": 5,
+        "value": "(-2.498001805406602e-16-4.76747912696241j)"
+      },
+      {
+        "exact_coeffs": [
+          "-1",
+          "-2",
+          "0",
+          "0",
+          "2",
+          "0",
+          "0",
+          "0",
+          "2",
+          "2",
+          "0",
+          "-2"
+        ],
+        "k": 6,
+        "value": "(-5.551115123125783e-17+2.6457513110645907j)"
+      }
+    ],
+    "additive_dft_abs2_rational": true,
+    "alpha": {
+      "exact_repr": "-1 + 1*Z^3 + 1*Z^4 + -1*Z^11",
+      "minimal_polynomial_check": true,
+      "value": "(0.8019377358048381+1.1102230246251565e-16j)"
+    },
+    "ambient_field": "Q(zeta_42), degree 12; contains zeta_7, zeta_6, alpha, i*sqrt(3), i*sqrt(7)",
+    "character_decomposition": {
+      "all_six_checks": {
+        "c0_zero": true,
+        "c1_eq_(1+u)/2": true,
+        "c2_zero": true,
+        "c3_zero": true,
+        "c4_zero": true,
+        "c5_eq_(1-u)/2": true
+      },
+      "c1_formula_check": true,
+      "c5_formula_check": true,
+      "coefficients": [
+        {
+          "exact_coeffs": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "m": 0,
+          "value": "0j",
+          "vanishes": true
+        },
+        {
+          "exact_coeffs": [
+            "2/3",
+            "0",
+            "0",
+            "-1/3",
+            "1/3",
+            "0",
+            "0",
+            "-1/3",
+            "0",
+            "0",
+            "2/3",
+            "1/3"
+          ],
+          "m": 1,
+          "value": "(0.5000000000000001+0.7516741022350553j)",
+          "vanishes": false
+        },
+        {
+          "exact_coeffs": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "m": 2,
+          "value": "0j",
+          "vanishes": true
+        },
+        {
+          "exact_coeffs": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "m": 3,
+          "value": "0j",
+          "vanishes": true
+        },
+        {
+          "exact_coeffs": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "m": 4,
+          "value": "0j",
+          "vanishes": true
+        },
+        {
+          "exact_coeffs": [
+            "1/3",
+            "0",
+            "0",
+            "1/3",
+            "-1/3",
+            "0",
+            "0",
+            "1/3",
+            "0",
+            "0",
+            "-2/3",
+            "-1/3"
+          ],
+          "m": 5,
+          "value": "(0.49999999999999994-0.7516741022350553j)",
+          "vanishes": false
+        }
+      ],
+      "generator": 3,
+      "ind_table": {
+        "1": 0,
+        "2": 2,
+        "3": 1,
+        "4": 4,
+        "5": 5,
+        "6": 3
+      },
+      "zero_components": [
+        0,
+        2,
+        3,
+        4
+      ]
+    },
+    "epistemic": {
+      "alpha_minpoly": "EXACT_CERTIFICATE",
+      "dft_and_character_decomposition": "EXACT_CERTIFICATE (Q(zeta_42))",
+      "phase_identity": "EXACT_CERTIFICATE",
+      "root_number_relation": "EXACT_CERTIFICATE",
+      "series_convergence_functional_equation": "CITED (Balanzario-Sanchez-Ortiz; no Euler product)"
+    },
+    "gauss_sums": {
+      "epsilon_unit_modulus": true,
+      "epsilon_value": "(0.3865135727591555+0.9222837188593069j)",
+      "g2_squared_is_minus7": true,
+      "phase_identity_exact": true,
+      "root_number_relation_exact": true,
+      "t7_relation": "u = i*t7, t7 = sqrt(3)(2 alpha+1)/3 = 1.50334820447011...",
+      "tau_chi_value": "(-2.4401333583455367+1.0226187918717942j)",
+      "tau_norm2": "(7+0j)",
+      "tau_norm2_is_seven": true
+    },
+    "source": "docs/research/davenport_heilbronn_mod7_dirichlet_characters.md (Balanzario-Sanchez-Ortiz, Math. Comp. 76 (2007) 2045-2049, eq. (9))"
+  },
+  "D0_1b_arithmetic_bridge": {
+    "dedekind_dirichlet": {
+      "Q_zeta7": "degree 6, CM; maximal real subfield cubic Q(zeta7+zeta7^-1)",
+      "dirichlet_chars_mod7": "six characters = powers of primitive chi_1",
+      "heilbronn_davenport": "DH cubic-form work recorded in repo docs; f_3 is the period-7 member of the non-Eulerian classification (CITED, not re-derived)",
+      "needham_chord_law": "Delta_theta^T Delta_theta = 4 sin^2(theta/2) I PROVED in research/CYCLIC_CHORD_OPERATOR_UNIFYING_LAW.md; numeric recheck in t276c",
+      "sqrt7_not_in_real_subfield": "Q(zeta7)^+ is cubic with no quadratic subfields (repo audit davenport_heilbronn_kappa_fields.py)",
+      "unique_quadratic_subfield_Qzeta7": "Q(sqrt(-7))",
+      "zeta_Qsqrt5_factorization": "zeta_{Q(sqrt5)}(s) = zeta(s) L(s,chi_5) (PROVED classical, cited)"
+    },
+    "eisenstein": {
+      "N(2-omega)": 7,
+      "class_number_Q_sqrt_minus3": "h=1 (Minkowski bound (2/pi)sqrt3 < 2; PROVED classical)",
+      "factorization_7": "7 = (2-omega)(2-omega_bar); check: 4 - 2(w+w^2) + w^3 = 4+2+1 = 7",
+      "splitting": "7 = 1 mod 3 -> splits in Z[omega] (PROVED classical)",
+      "unit_quotient_mod_2minusomega": {
+        "dirichlet_pullback": "chi_m(unit w^j) = zeta_6^{2 m j} under w -> 2 = 3^2 in F_7^*; m -> 2m permutes the character group",
+        "group_iso": "units of Z[omega] -> F_7^* is a group isomorphism C6 -> C6 (quotient by prime ideal of norm 7)",
+        "image": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "is_all_F7star": true,
+        "map": {
+          "-w^0": 6,
+          "-w^1": 5,
+          "-w^2": 3,
+          "w^0": 1,
+          "w^1": 2,
+          "w^2": 4
+        }
+      },
+      "units_order6": [
+        "1",
+        "w",
+        "w^2",
+        "-1",
+        "-w",
+        "-w^2"
+      ]
+    }
+  },
+  "D0_2_spectra": {
+    "fano": {
+      "NNt_equals_2I_plus_J": true,
+      "charpoly_factored": "(x - 9)*(x - 2)**6",
+      "eigenvalues": "9 (mult 1), 2 (mult 6)",
+      "note": "point graph is K7 (each pair of points on exactly one line): adjacency eigenvalues 6, -1x6",
+      "point_graph_charpoly": "(x - 6)*(x + 1)**6",
+      "sqrt7_present": false
+    },
+    "heawood": {
+      "charpoly_factored": "(x - 3)*(x + 3)*(x**2 - 2)**6",
+      "expected": "(x^2-9)(x^2-2)^6 -> eigenvalues +-3 (mult 1), +-sqrt(2) (mult 6 each)",
+      "sqrt2_present": true,
+      "sqrt7_present": false
+    }
+  },
+  "D0_3_moments": {
+    "C60": {
+      "M1_max_abs": "0",
+      "M2": {
+        "0,0": "29/54+1/6*sqrt(5)",
+        "0,1": "0",
+        "0,2": "0",
+        "1,1": "29/54+1/6*sqrt(5)",
+        "1,2": "0",
+        "2,2": "29/54+1/6*sqrt(5)"
+      },
+      "M2_frobenius_sq": "623/486+29/54*sqrt(5)",
+      "M2_trace": "29/18+1/2*sqrt(5)",
+      "M3": {
+        "0,0,0": "0",
+        "0,0,1": "0",
+        "0,0,2": "0",
+        "0,1,1": "0",
+        "0,1,2": "0",
+        "0,2,2": "0",
+        "1,1,1": "0",
+        "1,1,2": "0",
+        "1,2,2": "0",
+        "2,2,2": "0"
+      },
+      "M3_pair_trace": "0",
+      "M3_trace_iii": "0",
+      "M4": {
+        "0,0,0,0": "623/810+29/90*sqrt(5)",
+        "0,0,0,1": "0",
+        "0,0,0,2": "0",
+        "0,0,1,1": "623/2430+29/270*sqrt(5)",
+        "0,0,1,2": "0",
+        "0,0,2,2": "623/2430+29/270*sqrt(5)",
+        "0,1,1,1": "0",
+        "0,1,1,2": "0",
+        "0,1,2,2": "0",
+        "0,2,2,2": "0",
+        "1,1,1,1": "623/810+29/90*sqrt(5)",
+        "1,1,1,2": "0",
+        "1,1,2,2": "623/2430+29/270*sqrt(5)",
+        "1,2,2,2": "0",
+        "2,2,2,2": "623/810+29/90*sqrt(5)"
+      },
+      "M4_double_trace_sum_iijj": "623/162+29/18*sqrt(5)",
+      "M4_frobenius_sq_ordered": "364367/65610+18067/7290*sqrt(5)",
+      "M4_isotropic_coeff_mean": "623/2430+29/270*sqrt(5)",
+      "M4_trace_sum_ijij": "623/162+29/18*sqrt(5)",
+      "_floats": {
+        "M2_trace": 2.729145099861006,
+        "M4_d1": 7.4482329760953405,
+        "fp2": 0.3333333333333333,
+        "fp4": 0.2
+      },
+      "all_vertices_same_norm2": true,
+      "centroid": [
+        "0",
+        "0",
+        "0"
+      ],
+      "centroid_zero": true,
+      "frame_potential_2": "1/3",
+      "frame_potential_4": "1/5",
+      "n": 60,
+      "norm2": "29/18+1/2*sqrt(5)"
+    },
+    "CO": {
+      "M1_max_abs": "0",
+      "M2": {
+        "0,0": "2/3",
+        "0,1": "0",
+        "0,2": "0",
+        "1,1": "2/3",
+        "1,2": "0",
+        "2,2": "2/3"
+      },
+      "M2_frobenius_sq": "4/3",
+      "M2_trace": "2",
+      "M3": {
+        "0,0,0": "0",
+        "0,0,1": "0",
+        "0,0,2": "0",
+        "0,1,1": "0",
+        "0,1,2": "0",
+        "0,2,2": "0",
+        "1,1,1": "0",
+        "1,1,2": "0",
+        "1,2,2": "0",
+        "2,2,2": "0"
+      },
+      "M3_pair_trace": "0",
+      "M3_trace_iii": "0",
+      "M4": {
+        "0,0,0,0": "2/3",
+        "0,0,0,1": "0",
+        "0,0,0,2": "0",
+        "0,0,1,1": "1/3",
+        "0,0,1,2": "0",
+        "0,0,2,2": "1/3",
+        "0,1,1,1": "0",
+        "0,1,1,2": "0",
+        "0,1,2,2": "0",
+        "0,2,2,2": "0",
+        "1,1,1,1": "2/3",
+        "1,1,1,2": "0",
+        "1,1,2,2": "1/3",
+        "1,2,2,2": "0",
+        "2,2,2,2": "2/3"
+      },
+      "M4_double_trace_sum_iijj": "4",
+      "M4_frobenius_sq_ordered": "10/3",
+      "M4_isotropic_coeff_mean": "4/15",
+      "M4_trace_sum_ijij": "4",
+      "_floats": {
+        "M2_trace": 2.0,
+        "M4_d1": 4.0,
+        "fp2": 0.3333333333333333,
+        "fp4": 0.20833333333333334
+      },
+      "all_vertices_same_norm2": true,
+      "centroid": [
+        "0",
+        "0",
+        "0"
+      ],
+      "centroid_zero": true,
+      "frame_potential_2": "1/3",
+      "frame_potential_4": "5/24",
+      "n": 12,
+      "norm2": "2"
+    },
+    "I": {
+      "M1_max_abs": "0",
+      "M2": {
+        "0,0": "5/6+1/6*sqrt(5)",
+        "0,1": "0",
+        "0,2": "0",
+        "1,1": "5/6+1/6*sqrt(5)",
+        "1,2": "0",
+        "2,2": "5/6+1/6*sqrt(5)"
+      },
+      "M2_frobenius_sq": "5/2+5/6*sqrt(5)",
+      "M2_trace": "5/2+1/2*sqrt(5)",
+      "M3": {
+        "0,0,0": "0",
+        "0,0,1": "0",
+        "0,0,2": "0",
+        "0,1,1": "0",
+        "0,1,2": "0",
+        "0,2,2": "0",
+        "1,1,1": "0",
+        "1,1,2": "0",
+        "1,2,2": "0",
+        "2,2,2": "0"
+      },
+      "M3_pair_trace": "0",
+      "M3_trace_iii": "0",
+      "M4": {
+        "0,0,0,0": "3/2+1/2*sqrt(5)",
+        "0,0,0,1": "0",
+        "0,0,0,2": "0",
+        "0,0,1,1": "1/2+1/6*sqrt(5)",
+        "0,0,1,2": "0",
+        "0,0,2,2": "1/2+1/6*sqrt(5)",
+        "0,1,1,1": "0",
+        "0,1,1,2": "0",
+        "0,1,2,2": "0",
+        "0,2,2,2": "0",
+        "1,1,1,1": "3/2+1/2*sqrt(5)",
+        "1,1,1,2": "0",
+        "1,1,2,2": "1/2+1/6*sqrt(5)",
+        "1,2,2,2": "0",
+        "2,2,2,2": "3/2+1/2*sqrt(5)"
+      },
+      "M4_double_trace_sum_iijj": "15/2+5/2*sqrt(5)",
+      "M4_frobenius_sq_ordered": "35/2+15/2*sqrt(5)",
+      "M4_isotropic_coeff_mean": "1/2+1/6*sqrt(5)",
+      "M4_trace_sum_ijij": "15/2+5/2*sqrt(5)",
+      "_floats": {
+        "M2_trace": 3.618033988749895,
+        "M4_d1": 13.090169943749475,
+        "fp2": 0.3333333333333333,
+        "fp4": 0.2
+      },
+      "all_vertices_same_norm2": true,
+      "centroid": [
+        "0",
+        "0",
+        "0"
+      ],
+      "centroid_zero": true,
+      "frame_potential_2": "1/3",
+      "frame_potential_4": "1/5",
+      "n": 12,
+      "norm2": "5/2+1/2*sqrt(5)"
+    },
+    "J": {
+      "M1_max_abs": "0",
+      "M2": {
+        "0,0": "5/3",
+        "0,1": "0",
+        "0,2": "0",
+        "1,1": "5/3",
+        "1,2": "0",
+        "2,2": "5/3"
+      },
+      "M2_frobenius_sq": "25/3",
+      "M2_trace": "5",
+      "M3": {
+        "0,0,0": "0",
+        "0,0,1": "0",
+        "0,0,2": "0",
+        "0,1,1": "0",
+        "0,1,2": "0",
+        "0,2,2": "0",
+        "1,1,1": "0",
+        "1,1,2": "0",
+        "1,2,2": "0",
+        "2,2,2": "0"
+      },
+      "M3_pair_trace": "0",
+      "M3_trace_iii": "0",
+      "M4": {
+        "0,0,0,0": "17/3",
+        "0,0,0,1": "0",
+        "0,0,0,2": "0",
+        "0,0,1,1": "4/3",
+        "0,0,1,2": "0",
+        "0,0,2,2": "4/3",
+        "0,1,1,1": "0",
+        "0,1,1,2": "0",
+        "0,1,2,2": "0",
+        "0,2,2,2": "0",
+        "1,1,1,1": "17/3",
+        "1,1,1,2": "0",
+        "1,1,2,2": "4/3",
+        "1,2,2,2": "0",
+        "2,2,2,2": "17/3"
+      },
+      "M4_double_trace_sum_iijj": "25",
+      "M4_frobenius_sq_ordered": "385/3",
+      "M4_isotropic_coeff_mean": "5/3",
+      "M4_trace_sum_ijij": "25",
+      "_floats": {
+        "M2_trace": 5.0,
+        "M4_d1": 25.0,
+        "fp2": 0.3333333333333333,
+        "fp4": 0.20533333333333334
+      },
+      "all_vertices_same_norm2": true,
+      "centroid": [
+        "0",
+        "0",
+        "0"
+      ],
+      "centroid_zero": true,
+      "frame_potential_2": "1/3",
+      "frame_potential_4": "77/375",
+      "n": 12,
+      "norm2": "5"
+    },
+    "O": {
+      "M1_max_abs": "0",
+      "M2": {
+        "0,0": "1/3",
+        "0,1": "0",
+        "0,2": "0",
+        "1,1": "1/3",
+        "1,2": "0",
+        "2,2": "1/3"
+      },
+      "M2_frobenius_sq": "1/3",
+      "M2_trace": "1",
+      "M3": {
+        "0,0,0": "0",
+        "0,0,1": "0",
+        "0,0,2": "0",
+        "0,1,1": "0",
+        "0,1,2": "0",
+        "0,2,2": "0",
+        "1,1,1": "0",
+        "1,1,2": "0",
+        "1,2,2": "0",
+        "2,2,2": "0"
+      },
+      "M3_pair_trace": "0",
+      "M3_trace_iii": "0",
+      "M4": {
+        "0,0,0,0": "1/3",
+        "0,0,0,1": "0",
+        "0,0,0,2": "0",
+        "0,0,1,1": "0",
+        "0,0,1,2": "0",
+        "0,0,2,2": "0",
+        "0,1,1,1": "0",
+        "0,1,1,2": "0",
+        "0,1,2,2": "0",
+        "0,2,2,2": "0",
+        "1,1,1,1": "1/3",
+        "1,1,1,2": "0",
+        "1,1,2,2": "0",
+        "1,2,2,2": "0",
+        "2,2,2,2": "1/3"
+      },
+      "M4_double_trace_sum_iijj": "1",
+      "M4_frobenius_sq_ordered": "1/3",
+      "M4_isotropic_coeff_mean": "1/15",
+      "M4_trace_sum_ijij": "1",
+      "_floats": {
+        "M2_trace": 1.0,
+        "M4_d1": 1.0,
+        "fp2": 0.3333333333333333,
+        "fp4": 0.3333333333333333
+      },
+      "all_vertices_same_norm2": true,
+      "centroid": [
+        "0",
+        "0",
+        "0"
+      ],
+      "centroid_zero": true,
+      "frame_potential_2": "1/3",
+      "frame_potential_4": "1/3",
+      "n": 6,
+      "norm2": "1"
+    }
+  },
+  "D0_4_jessen_rigidity": {
+    "edges": 30,
+    "epistemic": {
+      "infinitesimal_vs_finite": "rank/kernel certifies INFINITESIMAL flexibility only; finite flex of Jessen's icosahedron remains OPEN (Cauchy-Dehn: infinitesimal does not imply finite)",
+      "rank_nullity_mechanism_stress": "EXACT_CERTIFICATE (over Q)"
+    },
+    "framework": "Jessen icosahedron, integer coords (+-2,+-1,0) cyclic",
+    "long_edges_d2_16": 6,
+    "maxwell": true,
+    "mechanism_nullity_of_stacked": 1,
+    "mechanism_vector_rational": [
+      "0",
+      "-1",
+      "0",
+      "0",
+      "1",
+      "0",
+      "-1",
+      "0",
+      "0",
+      "-1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "-1",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0",
+      "-1",
+      "0",
+      "0",
+      "1",
+      "1",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0",
+      "0",
+      "-1",
+      "0",
+      "0",
+      "1",
+      "0"
+    ],
+    "mechanism_verified_Ru0_and_perp": true,
+    "nullity": 7,
+    "rank_over_Q": 29,
+    "rigid_modes": 6,
+    "rigidity_matrix": "30 x 36 integer",
+    "self_stress_nullity": 1,
+    "self_stress_sign_pattern": {
+      "long": [
+        -1
+      ],
+      "short": [
+        1
+      ]
+    },
+    "self_stress_verified": true,
+    "short_edges_d2_6": 24
+  },
+  "D0_5_partitions": {
+    "a5_image_order": 60,
+    "a5_kernel_size": 1,
+    "max_a5_elements_preserving_any_partition": 6,
+    "obstruction": "A5 image does NOT preserve any 3+3 partition (max preserving elements < 60) -> certified mixing of the 1+7+7+49 trigram sectors",
+    "ordered_3plus3_stabilizer_order": 36,
+    "partitions_tested": 10,
+    "per_partition": [
+      {
+        "a5_elements_preserving": 6,
+        "partition": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            3,
+            4,
+            5
+          ]
+        ]
+      },
+      {
+        "a5_elements_preserving": 6,
+        "partition": [
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            2,
+            4,
+            5
+          ]
+        ]
+      },
+      {
+        "a5_elements_preserving": 6,
+        "partition": [
+          [
+            0,
+            1,
+            4
+          ],
+          [
+            2,
+            3,
+            5
+          ]
+        ]
+      },
+      {
+        "a5_elements_preserving": 6,
+        "partition": [
+          [
+            0,
+            1,
+            5
+          ],
+          [
+            2,
+            3,
+            4
+          ]
+        ]
+      },
+      {
+        "a5_elements_preserving": 6,
+        "partition": [
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            1,
+            4,
+            5
+          ]
+        ]
+      },
+      {
+        "a5_elements_preserving": 6,
+        "partition": [
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            1,
+            3,
+            5
+          ]
+        ]
+      },
+      {
+        "a5_elements_preserving": 6,
+        "partition": [
+          [
+            0,
+            2,
+            5
+          ],
+          [
+            1,
+            3,
+            4
+          ]
+        ]
+      },
+      {
+        "a5_elements_preserving": 6,
+        "partition": [
+          [
+            0,
+            3,
+            4
+          ],
+          [
+            1,
+            2,
+            5
+          ]
+        ]
+      },
+      {
+        "a5_elements_preserving": 6,
+        "partition": [
+          [
+            0,
+            3,
+            5
+          ],
+          [
+            1,
+            2,
+            4
+          ]
+        ]
+      },
+      {
+        "a5_elements_preserving": 6,
+        "partition": [
+          [
+            0,
+            4,
+            5
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ]
+      }
+    ],
+    "s6_order": 720,
+    "stabilizer_structure": "(S3 x S3) order 36 ordered; wreath S3 wr S2 order 72 unordered",
+    "unordered_3plus3_stabilizer_order": 72
+  },
+  "D0_6_q6_reconciliation": {
+    "barycenter_conventions": {
+      "note": "three distinct 'barycenter' objects: flag barycenters (T218), vertex centroid (trivial), RGS seed centroid; not interchangeable",
+      "q6_vertex_centroid": "mean of 64 states = (1/2,...,1/2) in {0,1}^6",
+      "rgs_seed": "64x3 coordinates, different point set entirely",
+      "t218_flags": "barycenters of maximal flags in {0,1}^6 -> R^6, cube vertices are 0/1 vectors (centroid 1/2)"
+    },
+    "cubical_hodge_delta0": {
+      "equals_graph_laplacian": true,
+      "max_abs_diff": 0.0,
+      "note": "uniform cubical complex: Delta_0 = B B^T = 6I - A exactly; higher Hodge Laplacians live on k-cochains (scripts/audit_q6_cubical_hodge.py, exact rational)"
+    },
+    "fourth_moment_conventions": {
+      "cross_check_max_rel_err": 0.0,
+      "note": "conventions differ by centering and normalization; both are stated explicitly; equivalence verified numerically on Jessen vertices",
+      "relation": "feed centered points to bridge: M4_bridge = n * M4_central",
+      "rgs_bridge": "unnormalized SUM over sites, raw (uncentered) coords",
+      "t276d0": "MEAN over sites, CENTRAL moments (centroid subtracted)"
+    },
+    "graph_laplacian": {
+      "identical": true,
+      "repo": "src.q6_dynamic_sheaf.q6_graph_laplacian (6I - A)",
+      "spectrum_expected": "eigenvalues 2k with multiplicity C(6,k), k=0..6 -> {0:1,2:6,4:15,6:20,8:15,10:6,12:1}",
+      "t276c": "same convention"
+    }
+  },
+  "checks": {
+    "a5_no_partition": true,
+    "alpha_exact": true,
+    "c_decomposition_exact": true,
+    "delta0_eq_laplacian": true,
+    "fano_spectrum_exact": true,
+    "gauss_sum_certified": true,
+    "heawood_sqrt2": true,
+    "jessen_mechanism1": true,
+    "jessen_rank29": true,
+    "jessen_stress1": true,
+    "laplacian_conventions_match": true,
+    "moments_all_centroid_zero": true
+  },
+  "epistemic_summary": {
+    "D0_1": "EXACT_CERTIFICATE in Q(zeta_42); functional-equation and Euler-product absence CITED from Balanzario-Sanchez-Ortiz",
+    "D0_1b": "Eisenstein norm/factorization EXACT; Dedekind/L facts PROVED-classical CITED; DH cubic forms CITED",
+    "D0_2": "EXACT_CERTIFICATE (integer char polys over Q)",
+    "D0_3": "EXACT_CERTIFICATE in Q(sqrt(5))",
+    "D0_4": "EXACT_CERTIFICATE over Q; infinitesimal != finite OPEN",
+    "D0_5": "EXACT_CERTIFICATE (finite permutation enumeration)",
+    "D0_6": "NUMERIC_CERTIFICATE cross-checks of repo conventions"
+  },
+  "reproduction": [
+    "PYTHONPATH=. python3 scripts/audits/t276d0_consolidation.py"
+  ],
+  "status": "PASS_T276D0_CONSOLIDATION",
+  "task": "T276D0_independent_consolidation"
+}

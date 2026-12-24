@@ -1,0 +1,17 @@
+{
+  "partition_sizes": {
+    "(False, False)": 1,
+    "(False, True)": 7,
+    "(True, False)": 7,
+    "(True, True)": 49
+  },
+  "sum": 64,
+  "identity": "64 = 1 + 7 + 7 + 49",
+  "swap_symmetric": true,
+  "group_reading": {
+    "regular_Z2_3": "eight 1-dim irreps -- NOT 1+7",
+    "orbit_1_plus_7_2transitive": "1 + (1+6): the 7 is reducible",
+    "verdict": "1+7+7+49 is EXACT as partition; as irrep decomposition it needs a different T"
+  },
+  "status": "EXACT (combinatorial partition); CONDITIONAL (irrep reading)"
+}

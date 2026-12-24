@@ -1,0 +1,48 @@
+name: Q6 antipodal relative-boundary CSS audit
+
+on:
+  push:
+    branches:
+      - research/q6-kitaev-relative-boundary-code-v01
+    paths:
+      - 'scripts/audit_q6_kitaev_antipodal_boundary.py'
+      - 'tests/test_q6_kitaev_antipodal_boundary.py'
+  pull_request:
+    paths:
+      - 'scripts/audit_q6_kitaev_antipodal_boundary.py'
+      - 'tests/test_q6_kitaev_antipodal_boundary.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: q6-antipodal-relative-boundary-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  exact-audit:
+    name: Exact antipodal relative-chain and CSS audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test runner
+        run: python -m pip install --upgrade pytest
+      - name: Run regression tests
+        run: python -m pytest -q tests/test_q6_kitaev_antipodal_boundary.py
+      - name: Run exact audit and save JSON
+        run: |
+          mkdir -p audit-artifacts
+          python scripts/audit_q6_kitaev_antipodal_boundary.py | tee audit-artifacts/q6-antipodal-relative-boundary-audit.json
+      - name: Upload audit result
+        uses: actions/upload-artifact@v4
+        with:
+          name: q6-antipodal-relative-boundary-audit
+          path: audit-artifacts/q6-antipodal-relative-boundary-audit.json
+          if-no-files-found: error

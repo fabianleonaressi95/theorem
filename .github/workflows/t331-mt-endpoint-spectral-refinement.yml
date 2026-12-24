@@ -1,0 +1,21 @@
+name: T331 M_T endpoint spectral refinement
+on:
+  push:
+    branches:
+      - research/t331-mt-endpoint-spectral-refinement
+  pull_request:
+    branches:
+      - research/t330-mt-seeded-continuation
+jobs:
+  endpoint-spectral-refinement:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install numerical dependencies
+        run: python -m pip install numpy==2.2.6 scipy==1.15.3
+      - name: Run T331 endpoint spectral refinement
+        run: python scripts/audits/t331_mt_endpoint_spectral_refinement.py

@@ -1,0 +1,156 @@
+{
+  "title": "RGS-Q6 exact O_h^16 stabilizer classification",
+  "status": "EXACT_CERTIFICATE_FOR_STORED_IEEE754_ARCHIVE_ARRAYS",
+  "scope": "Exact over the dyadic rationals represented by stored float64 arrays; archive producer provenance and unrecorded symbolic construction are not certified.",
+  "archive_sha256": {
+    "188D_FINAL_BUNDLE.zip": "a2660035925a63e04e63ba2ccf15496fb2ef76be75dd3ad9c814977324b76aa2",
+    "A13_RGS_PSU_QLG_KAGGLE_BUNDLE.zip": "7ca0cdfeadbe1d693d4f776a5e22d957630b206b842f4b822f3afb578c488922"
+  },
+  "group": {
+    "ambient_Oh_order": 48,
+    "Q6_adjacency_preserving_order": 16,
+    "closure_exact": true,
+    "isomorphism": "D8 x C2",
+    "index_in_Oh": 3,
+    "normal_in_Oh": false,
+    "element_order_distribution": {
+      "1": 1,
+      "2": 11,
+      "4": 4
+    },
+    "conjugacy_class_sizes": [
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "centre_order": 4,
+    "generators": {
+      "r": [
+        [
+          -1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          -1,
+          0
+        ]
+      ],
+      "s": [
+        [
+          -1,
+          0,
+          0
+        ],
+        [
+          0,
+          -1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "z": [
+        [
+          -1,
+          0,
+          0
+        ],
+        [
+          0,
+          -1,
+          0
+        ],
+        [
+          0,
+          0,
+          -1
+        ]
+      ]
+    },
+    "representation_checks": 256,
+    "B1_equivariance_checks": 16,
+    "normality_tested_exact": true
+  },
+  "exact_stabilizers": {
+    "A_source_nodal": {
+      "exact_rank": 3,
+      "stabilizer_order": 1,
+      "stabilizer": [
+        "identity"
+      ],
+      "nonidentity_exact_rational_witnesses": 15
+    },
+    "B_source_nodal": {
+      "exact_rank": 3,
+      "stabilizer_order": 1,
+      "stabilizer": [
+        "identity"
+      ],
+      "nonidentity_exact_rational_witnesses": 15
+    },
+    "AB_source_nodal": {
+      "exact_rank": 6,
+      "stabilizer_order": 1,
+      "stabilizer": [
+        "identity"
+      ],
+      "nonidentity_exact_rational_witnesses": 15
+    },
+    "A_Q6_edge": {
+      "exact_rank": 3,
+      "stabilizer_order": 1,
+      "stabilizer": [
+        "identity"
+      ],
+      "nonidentity_exact_rational_witnesses": 15
+    },
+    "B_Q6_edge": {
+      "exact_rank": 3,
+      "stabilizer_order": 1,
+      "stabilizer": [
+        "identity"
+      ],
+      "nonidentity_exact_rational_witnesses": 15
+    },
+    "AB_Q6_edge": {
+      "exact_rank": 6,
+      "stabilizer_order": 1,
+      "stabilizer": [
+        "identity"
+      ],
+      "nonidentity_exact_rational_witnesses": 15
+    }
+  },
+  "numeric_leakage_supplement_Euclidean_only": {
+    "A": {
+      "minimum_nonidentity": 0.9224737411427428,
+      "maximum_nonidentity": 0.989797181919733
+    },
+    "B": {
+      "minimum_nonidentity": 0.9461492703723836,
+      "maximum_nonidentity": 0.9842921502279565
+    },
+    "AB": {
+      "minimum_nonidentity": 0.9122201221501386,
+      "maximum_nonidentity": 0.9628220162345485
+    }
+  },
+  "map": "B1 u on edge (i,j) = 1/2 (u_i+u_j) dot (X_j-X_i); exact B1 D_g = T_g B1"
+}

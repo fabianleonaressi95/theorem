@@ -1,0 +1,44 @@
+name: Devin 1581 P5 sign local systems
+
+on:
+  push:
+    branches:
+      - research/devin-1581-p5-sign-local-systems
+    paths:
+      - 'src/sign_local_systems.py'
+      - 'tests/test_sign_local_systems.py'
+      - 'scripts/audits/devin1581_sign_local_systems.py'
+      - 'research/issue_1581/P5_sign_local_system_classification.md'
+      - '.github/workflows/devin1581-sign-local-systems.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/sign_local_systems.py'
+      - 'tests/test_sign_local_systems.py'
+      - 'scripts/audits/devin1581_sign_local_systems.py'
+      - 'research/issue_1581/P5_sign_local_system_classification.md'
+      - '.github/workflows/devin1581-sign-local-systems.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sign-local-systems:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test dependency
+        run: python -m pip install --upgrade pip pytest
+      - name: Run sign-local-system tests
+        env:
+          PYTHONPATH: .
+        run: python -m pytest tests/test_sign_local_systems.py -q
+      - name: Emit reproducible audit
+        env:
+          PYTHONPATH: .
+        run: python scripts/audits/devin1581_sign_local_systems.py

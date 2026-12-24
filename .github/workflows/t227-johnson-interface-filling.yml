@@ -1,0 +1,21 @@
+name: T227 Johnson interface filling
+on:
+  pull_request:
+    paths:
+      - "theorems/T227-johnson-interface-filling.md"
+      - "audits/q6_t227_johnson_interface_filling.py"
+      - "tests/test_q6_t227_johnson_interface_filling.py"
+      - ".github/workflows/t227-johnson-interface-filling.yml"
+  workflow_dispatch:
+jobs:
+  exact-johnson-filling:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run exact Johnson filling audit
+        run: python audits/q6_t227_johnson_interface_filling.py
+      - name: Run T227 unit tests
+        run: python -m unittest tests.test_q6_t227_johnson_interface_filling -v

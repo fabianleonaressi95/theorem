@@ -1,6 +1,8 @@
 # Q6 bridge to Adiprasito Theorem 9.2: dimension-three acceptance plan
 
-**Status:** the closed combinatorial 3-manifold and a simplicial subdivision of Q6 are now generated and CI-certified. The §9.3 railway and dimension-four Artinian/Lefschetz gates remain open.
+> **Scope correction (2026-12-09):** this document concerns the separate 3-dimensional genus-129 handlebody thickening and its double. It is not the Q6 application of Theorem 9.2 to the 6-dimensional full-boundary double (S^6). For the latter, the relevant core is the cubical 2-skeleton (dimension 2), the theorem parameter is (d=7), and the railway maps (5′)–(6′) must be injective through (H_1), not only (H_0). See [the target and railway-degree audit](../research/Q6_THEOREM_9_2_TARGET_AND_RAILWAY_DEGREE_AUDIT_2026-12-09.md). The genus-129 and H0 certificates below must not be used as evidence for those 6-dimensional gates.
+
+**Status:** Theorem 4.1 now formalizes the genus-129 PL handlebody thickening of Q6 and its double \(\#^{129}(S^1\times S^2)\), with a CI-checked explicit triangulation and induced 3-subdivision core. The §9.3 railway homotopy conditions and dimension-four Artinian/Lefschetz gates remain open.
 
 ## 1. Correct target in dimension three
 
@@ -205,39 +207,30 @@ Files:
 - .github/workflows/q6-split-port-local-template.yml
 
 
-## 3G. Symmetric global split-port handlebody and double
+## 3G. Theorem on the global PL handlebody and its double
 
-For each Q6 vertex \(w\), take a cone 3-ball over a copy of the subdivided 32-vertex port sphere. The six distinguished vertices \(p_i\) are assigned to the six Q6 neighbours of \(w\), in the order determined by a deterministic st-numbering of the 3-subdivided Q6 core.
+The local split-port sphere has now been assembled globally. The construction is formalized as **Theorem 4.1 (Q6 handlebody and double)** in [Q6_PL_HANDLEBODY_DOUBLE_THEOREM.md](Q6_PL_HANDLEBODY_DOUBLE_THEOREM.md).
 
-For each Q6 edge \(uv\), let \(p,q\) be its endpoint port vertices and let \((a,b,c)\), \((a',b',c')\) be the two subdivided port triangles, with \(b,b'\) their interior disk centres. Introduce two further handle vertices \(r,s\), and use the path
-\[
-a,b,c,r,s,a',b',c'.
-\]
-The handle 3-ball is the join of the core edge \(pq\) with consecutive edges of this path, together with the two cap tetrahedra
-\[
-(q,a,b,c),\qquad (p,a',b',c').
-\]
-The handle has nine tetrahedra before the middle-cell subdivisions. The three middle tetrahedra are stellarly subdivided. A further 768 interior faces whose vertices all lie on the boundary are stellarly subdivided so that doubling along the boundary yields an honest simplicial complex.
+It proves that:
+- the 64 cone blocks and 192 edge handles form an orientable genus-129 PL handlebody \(H\);
+- \(\partial H\) is the connected genus-129 surface;
+- the simplicial double is a closed orientable PL 3-manifold
+  \[
+  D(H)\cong\#^{129}(S^1\times S^2);
+  \]
+- the induced core is exactly the 3-subdivision of Q6, with 448 vertices, 576 edges, no triangles and cycle rank 129.
 
-The deterministic GitHub Actions certificate reports:
+The verified f-vectors are:
 
-| Object | Vertices | Edges | Triangles | Tetrahedra | Euler characteristic |
+| Object | \(f_0\) | \(f_1\) | \(f_2\) | \(f_3\) | \(\chi\) |
 |---|---:|---:|---:|---:|---:|
-| Handlebody \(H\) | 3,840 | 16,640 | 23,040 | 10,368 | −128 |
-| Boundary \(\partial H\) | 2,048 | 6,912 | 4,608 | — | −256 |
-| Closed double \(D(H)\) | 5,632 | 26,368 | 41,472 | 20,736 | 0 |
+| \(H\) | 3,840 | 16,640 | 23,040 | 10,368 | −128 |
+| \(\partial H\) | 2,048 | 6,912 | 4,608 | — | −256 |
+| \(D(H)\) | 5,632 | 26,368 | 41,472 | 20,736 | 0 |
 
-The double passes closed face-incidence, connectedness, orientability, spherical vertex-link and circular edge-link checks. The core is the exact 3-subdivision of Q6: 448 vertices, 576 edges, no triangles and cycle rank 129. No additional core edges or triangles are introduced.
+The proof object is the explicit tetrahedron construction and finite audit in scripts/audits/q6_global_split_port_handlebody_double.py. GitHub Actions run [48192494957](https://github.com/fabianleonaressi95/theorem/actions/runs/48192494957) passed, including the double, orientability, edge/vertex links, induced-core equality and relative-star checks.
 
-The script checks 18,624 ambient vertex-link cuts: for every ambient vertex and every prefix cut through its core neighbours, both the neighbourhood link and its complementary link are empty, disks or spheres. The core order is an st-numbering, so every proper prefix and suffix of the core graph is connected.
-
-The global construction workflow passed on run [48189378353](https://github.com/fabianleonaressi95/theorem/actions/runs/48189378353). Its uploaded artifact is named q6-global-split-port-double.
-
-Files:
-- scripts/audits/q6_global_split_port_handlebody_double.py
-- .github/workflows/q6-global-split-port-double.yml
-
-
+This theorem settles the PL handlebody/double input. It does not settle the full railway: the strong deformation retractions, Condition (3) homotopy equivalences, degree-two envelope identity and Lefschetz/socle gates remain separate.
 ## 3H. Baseline obstruction in the unrefined double
 
 The local link checks do not imply global connectedness of the complementary manifold. In the deterministic st-order used by the global certificate, the neighbourhood is connected for every proper prefix, but the complement is disconnected for 426 of the 447 proper prefixes. The first failure occurs at prefix size 22, where the neighbourhood has one component and the complement has two.
@@ -277,7 +270,7 @@ are injective for every proper initial segment: all three spaces are connected.
 
 This closes the H0 gate for the current candidate. It does **not** by itself prove the strong deformation retractions in Condition (1), the full homotopy equivalences in Condition (3), the degree-two envelope identity or the Lefschetz/socle statement. Those remain OPEN; no complete métro or Theorem 9.2 application is claimed until those gates are certified.
 
-The implementation and artifact were verified by the passing GitHub Actions run [48191842896](https://github.com/fabianleonaressi95/theorem/actions/runs/48191842896).
+The refined-complex certificate, including the prefix Euler-characteristic comparison, was verified by GitHub Actions run [48192494957](https://github.com/fabianleonaressi95/theorem/actions/runs/48192494957).
 
 Implementation:
 - scripts/audits/q6_global_split_port_handlebody_double.py
@@ -311,44 +304,177 @@ To support the full open-dense conclusion in Theorem 9.2, retain the determinant
 
 Theorem 9.2's biased Poincaré clause applies for \(k<d/2\), hence includes \(k=1\) when \(d=4\). It must be audited separately from the Lefschetz determinant. For every relevant squarefree monomial ideal \(J\), the exact pairing map must have the required nondegeneracy on the first factor. The certificate should enumerate the relevant monomial supports (or give a mathematically justified symmetry reduction), report exact ranks, and include the annihilator/dual formulation where used by the proof.
 
+## 6A. Correct 6-sphere republic: exact simplicial degree-one screen
+
+The companion research note [Q6 Gray-prefix/suffix H1 audit](../research/Q6_GRAY_PREFIX_SUFFIX_H1_AUDIT_2026-12-09.md) now fixes the 6-dimensional target separately from the genus-129 3-dimensional handlebody. It triangulates the cubical 2-skeleton by compatible Freudenthal diagonals, giving a simplicial republic with f-vector (64,432,480), embedded in the equatorial boundary of the doubled cubical 6-ball S^6.
+
+For the binary-reflected Gray order on its 64 vertices, exact rational simplicial boundary ranks certify that all 63 induced prefixes and all 63 induced suffixes are connected and have H1=0. This is the earlier diagonal-triangulation screen and is superseded by §6B's face-centre republic, which also certifies all local link orders.
+
+## 6B. Face-centre republic and hereditary link ordering
+
+The stronger construction is recorded in [Q6 face-centre hereditary republic](../research/Q6_FACE_CENTRE_HEREDITARY_REPUBLIC_2026-12-09.md). Each of the 240 cubical squares is coned to its own face-centre, preserving the original 64-vertex Q6 graph as an induced subcomplex. The resulting simplicial republic has f-vector (304,1152,960).
+
+A single global order is obtained by taking the 64-vertex binary-reflected Gray order and inserting each square-centre between the second and third Gray-ranked corners of its square. This is not a collection of separately chosen local orders. It gives an st-ordering on every one of the 304 vertex links:
+- an original cube-vertex link is the subdivision of K6, with the 15 square-centres subdividing its 15 edges;
+- a square-centre link is the boundary 4-cycle of that square.
+
+The exact audit checks all 2,000 proper prefix/suffix cuts in these links and all 303 global cuts. The global degree-one calculation reduces to exact rational ranks of the cubical square-boundary matrices on the Gray prefixes/suffixes; the partial face-centre fans are cones over paths and cannot create H1. The dedicated workflow and regression tests are included in PR #1155.
+
+**Scope:** this closes the explicit republic and its vertex-link order gates. The codimension-zero métro is still a candidate: the common relative subdivision and its star-union identities have not been realized.
+
+**Correction of terminology:** for Theorem 9.2, §9.3 changes the railway to a codimension-zero métro in M. The hypersurface description in §7.1 is the sphere-case construction and must not be used as the ambient object for this manifold application.
+
+## 6C. Codimension-zero métro in the 6-sphere
+
+The status is corrected in [Q6 codimension-zero métro: status of the PL construction](../research/Q6_CODIM_ZERO_METRO_FILTERED_NEIGHBOURHOODS_2026-12-09.md): a regular neighbourhood of \(\Gamma\) exists, but this alone does not provide the simultaneous star-union identities or a single nested filtration satisfying Conditions (1)–(3). The abstract complement retraction applies to \(\Gamma\setminus\Gamma[W]\), not yet to the complement of an actual manifold piece.
+
+A new ambient audit is recorded in [Q6 ambient-link prefix/suffix homology audit](../research/Q6_AMBIENT_LINK_PREFIX_SUFFIX_H1_2026-12-09.md). The explicit ambient \(S^6\) has 538 vertices and 46,080 six-simplices; \(\Gamma\) is full, with every ambient six-simplex meeting it in exactly one republic triangle. At the 234 external ambient vertices, all 111,990 nonempty local prefix/suffix cuts are connected and have \(H_1(-;\mathbb F_2)=0\), hence rational \(H_1=0\). Together with the 2,000 republic-vertex link cuts, this closes a substantial local homology screen for the PL link repair.
+
+**Still not proved:** that the unions of closed stars are PL manifolds with boundary, the exact star-union identity and strong deformation retractions in Condition (1), the boundary clause (2), the terminal link-complement equivalence (3), or the actual manifold-piece injections (5′)–(6′).
+
+**Definition note:** §9.3 defines the manifold métro as codimension zero and explicitly lists Conditions (1)–(3) and (5′)–(6′). Do not add the hypersurface envelope requirement as a separate métro condition. The algebraic §9.4 passage remains separate.
+
+## 6D. Codimension-two link intervals and six-dimensional square-cap homology
+
+The new audit [Q6 métro: codimension-two star links and complete cap homology](../research/Q6_METRO_CODIM2_AND_CAP_HOMOLOGY_2026-12-09.md) pushes the ambient screen one dimension deeper.
+
+For the 304-prefix star unions in the explicit ambient (S^6), every one of the 222,720 codimension-two faces has a circular link: 184,320 links have length four and 38,400 have length six. Across all 303 cuts, the selected ambient facets form either the empty set, the full cycle, or one connected interval in every such link. The exact threshold sweep checks 67,484,160 link/cut pairs. This rules out multiple boundary arcs at codimension two; it does not recognize all higher-codimension links as PL balls or spheres.
+
+The 111,990 external ambient-link prefix/suffix complexes have now also been audited in degree two. Their (H_2) is computed exactly by the kernel of the cubical boundary map on complete square-fan caps, independently checked against the simplicial triangle-boundary rank. The maximal local (eta_2) values are 1, 7, 31, and 101 for 3-face centres, 4-face centres, 5-face centres, and suspension apices respectively. Nonzero (H_2) is retained as genuine cap topology, not treated as a failed acyclicity gate.
+
+**Terminology:** these six-dimensional square-fan caps are 2-chains in the republic and are distinct from the three-dimensional link disks, railway end balls, and terminal tetrahedral handle caps in [the separate cap calculus](Q6_PL_CAP_CALCULUS_AND_RAILWAY_REPAIR.md). The latter does not automatically supply the six-dimensional embedded cap system.
+
+**Still open:** one common relative subdivision, the actual codimension-zero (U), full higher-codimension PL link recognition, Conditions (1)–(3), and the actual geometric injections (5′)–(6′).
+
+## 6E. Codimension-three link disks and spheres
+
+The next local PL layer is formalized in [Q6 métro: codimension-three link disks](../research/Q6_METRO_CODIM3_LINK_DISKS_2026-12-09.md). For each of the 153,600 ambient 3-faces \\(\\rho\\), the selected triangles in \\(\\operatorname{lk}_M(\\rho)\\cong S^2\\) are checked at every distinct threshold of the tabula filtration. The audit checks 359,656 states: 153,600 full 2-spheres and 206,056 proper disks, with no other state.
+
+**Verification:** the dedicated GitHub Actions workflow for PR #1176 completed successfully (run 48215849039). PR #1176 was merged into the stacked branch \`q6-metro-codim2-caps-audit\`, not into \`main\`; its result is available to downstream branch \`q6-metro-codim4-6-link-screen\`. The codimension-two base PR #1167 remains open against \`main\`.
+
+The disk recognition uses connected selected-triangle dual graph, edge incidences one or two, one connected boundary cycle, Euler characteristic one, and the vertex-link interval/circle condition supplied by the codimension-two audit. Thus these are CI-verified local PL certificates for the stated ambient link states, not evidence that a global codimension-zero métro exists.
+
+**Still open:** links of faces of codimension at least four as PL balls/spheres, one common relative subdivision, the actual codimension-zero \\(U\\), Conditions (1)–(3), and the geometric injections (5′)–(6′).
+
+## 6F. Higher-codimension link diagnostic (dimensions 3, 4 and 5)
+
+The diagnostic in [Q6 higher-codimension link screen](../research/Q6_METRO_CODIM4_6_LINK_SCREEN_2026-12-09.md) enumerates distinct threshold states in links of ambient faces of dimensions 2, 1 and 0, hence link dimensions 3, 4 and 5. For each selected facet union, it records codimension-one incidences, facet-dual connectedness, Euler characteristic and boundary presence.
+
+**Verification:** the dedicated workflow completed successfully in GitHub Actions run 48220713450, including the audit and regression tests. This verifies execution and the diagnostic's internal assertions only. The output is deliberately not a PL ball/sphere recognizer; no PL type is inferred from incidence, connectivity or Euler data.
+
+The ambient face links themselves must also be certified as PL spheres, and the selected subcomplexes require all-face PL certificates. The current diagnostic does not establish either conclusion, nor does it construct the actual codimension-zero métro.
+
+## 6G. All-face recognition of the selected 3-dimensional ambient links
+
+The new theorem card [Q6 selected 3D links: PL manifold recognition](../theorems/Q6_SELECTED_3D_LINKS_PL_MANIFOLD_THEOREM.md) combines the three local strata into one all-face statement. For every ambient 2-face \\(\\tau\\) and prefix cut, let \\(K_{\\tau,r}\\) be the tetrahedron-generated selected subcomplex of \\(\\operatorname{lk}_M(\\tau)\\), whenever nonempty.
+
+Every proper face link of this 3-complex is one of:
+- a selected PL 2-disk or full 2-sphere, from the codimension-three gate;
+- a selected PL 1-interval or full circle, from the codimension-two gate;
+- a singleton or the full two-point sphere \\(S^0\\), from the new codimension-one gate.
+
+The new exact (S^0) audit checks 161,280 ambient codimension-one faces over all 303 cuts, i.e. 48,867,840 states. Its dedicated workflow and regression tests passed (run 48224425375). Together with the earlier codimension-two and codimension-three certificates, Theorem 2.1 (all-link PL recognition) yields Theorem 3.1: every nonempty selected \\(K_{\\tau,r}\\) is a PL 3-manifold with boundary.
+
+**Boundary of the conclusion:** this is a local manifold recognition theorem, not a 3-ball/3-sphere recognition theorem. It does not construct the codimension-zero métro \\(U\\), prove the simultaneous star-union identities, or establish Conditions (1)–(3) and (5′)–(6′). Theorem 9.2 remains open.
+The next local PL layer is formalized in [Q6 métro: codimension-three link disks](../research/Q6_METRO_CODIM3_LINK_DISKS_2026-12-09.md). For each of the 153,600 ambient 3-faces \\(\\rho\\), the selected triangles in \\(\\operatorname{lk}_M(\\rho)\\cong S^2\\) are checked at every distinct threshold of the tabula filtration. The prior exploratory calculation found 359,656 states: 153,600 full 2-spheres and 206,056 proper disks, with no other state. The new script, regression test and dedicated workflow have been pushed on branch `q6-metro-codim3-link-disks`; this result is **pending CI**, not yet a CI-verified gate.
+
+The disk recognition uses connected selected-triangle dual graph, edge incidences one or two, one connected boundary cycle, Euler characteristic one, and the vertex-link interval/circle condition supplied by the codimension-two audit. Thus the codimension-two and codimension-three checks are compatible local PL tests, not independent evidence that a global codimension-zero métro exists.
+
+**Still open:** links of faces of codimension at least four, one common relative subdivision, the actual codimension-zero \\(U\\), Conditions (1)–(3), and the geometric injections (5′)–(6′).
+
 ## 6. Current status
 
-Passed:
-- exact Q6 cubical chain-complex ranks and boundary identities;
-- K'un-referenced split \(64=1+7+7+49\);
-- rational straight-line graph embedding with exact pairwise edge checks;
-- Gray-code coordinate-face/prefix connectivity audit;
-- exact C4 surface Lefschetz witness and exact C4 envelope/stress checks;
-- explicit closed combinatorial 3-manifold containing a simplicial subdivision of Q6, with complete triangle, edge-link, vertex-link, connectedness, and orientability checks.
+Passed for the six-dimensional Theorem 9.2 target:
+- the face-centre simplicial republic \(\Gamma\), with \(f=(304,1152,960)\), preserving the original 64-vertex Q6 graph as an induced subcomplex;
+- one global 304-vertex order, all 2,000 local link prefix/suffix cuts connected;
+- all 303 global prefix/suffix degree-one gates, with exact rational core boundary ranks;
+- explicit combinatorial ambient \(S^6\) and full-subcomplex incidence audit;
+- all 111,990 external ambient-link prefix/suffix homology gates, in addition to the 2,000 republic-vertex link connectivity cuts;\n- CI-verified codimension-two link-interval and codimension-three disk/sphere gates on the stacked railway branch;\n- a CI-passing codimension-four-to-six incidence/connectivity/Euler diagnostic, explicitly not a PL recognition certificate.
 
 Still open:
-- explicit hereditary/octavian railway/métro and the actual (5′)–(6′) maps;
-- dimension-four Artinian/socle computation and \(\ell^2\) witness on this manifold;
-- biased Poincaré nondegeneracy audit for the required squarefree monomial ideals.
+- construct and serialize a codimension-zero PL métro, then machine-check the star-union identities, strong deformation retractions, boundary condition and terminal link-complement condition;
+- complete the \(d=7\) Artinian/socle quotient and certify the four maps
+  \[
+  \ell^7:B^0\to B^7,\quad \ell^5:B^1\to B^6,\quad
+  \ell^3:B^2\to B^5,\quad \ell:B^3\to B^4;
+  \]
+- certify the actual (5′)–(6′) injections on the geometric métro pieces;
+- certify the required biased Poincaré nondegeneracy on squarefree monomial ideals.
 
-**No full Q6 application of Theorem 9.2 is claimed by this plan.**
+The genus-129 3D handlebody and its double remain a separate, valid theorem, but are not the ambient \(S^6\) target for this application.
+
+**Theorem 9.2 is not marked proved.**
 
 Reference: Karim Adiprasito, *Combinatorial Lefschetz Theorems Beyond Positivity*, Theorem 9.2 and §§9.3–9.4.
 
 
-## 3G. Global split-port handlebody double — explicit construction under audit
 
-The local corner-port template now has a global PL realization strategy. For each of the 64 Q6 vertices, take a cone 3-ball over a copy of the split-port link sphere. Subdivide each of its six port triangles by a center vertex. For each of the 192 Q6 edges, attach a triangulated triangular-prism handle \(D^2\times I\) between the corresponding port disks. Each port disk is subdivided into three triangles. The prism is triangulated by the three-tetrahedron staircase on each subtriangle; the ordering puts the distinguished core port vertex last in the two subtriangles containing it. Consequently the only cross-handle edge between core port vertices is the matched pair.
+## 7. Cap calculus: local links versus railway ends
 
-The handlebody has the expected Euler characteristic
-\[
-\chi(H)=64-192=-128,
-\]
-and its boundary is expected to be the connected genus-129 surface, with Euler characteristic \(-256\). Doubling along the full boundary gives a closed orientable 3-manifold candidate. The induced core is the 3-subdivision of Q6: 64 block apices plus 384 port vertices, with 576 edges, no triangles, and cycle rank
-\[
-576-448+1=129.
-\]
-The block apices and port-boundary vertices are all interior vertices after doubling.
+The three cap operations are now separated in [Q6_PL_CAP_CALCULUS_AND_RAILWAY_REPAIR.md](Q6_PL_CAP_CALCULUS_AND_RAILWAY_REPAIR.md): (i) 2-disk caps in vertex links, (ii) 3-ball collar caps at railway ends, and (iii) terminal tetrahedral caps inside the explicit Q6 1-handle blocks. Only type (iii) is part of the already certified genus-129 handlebody construction. The local PL link criterion and the collar-cap/double lemmas are formalized conditionally; a simultaneous embedded link-cap system for every Q6 prefix, its compatibility with complementary links, and the global railway Conditions (1)–(3) remain OPEN. In particular, the 4,160 local band cuts and the 121,600 relative link cuts are not a substitute for the global cap-realization and homotopy proof.
 
-The implementation is in:
-- scripts/audits/q6_global_split_port_handlebody_double.py
-- .github/workflows/q6-global-split-port-double.yml
 
-The script constructs the tetrahedra explicitly and checks triangle incidences, the boundary surface, the Euler characteristics, orientability, all vertex links, all edge links, and the exact induced-core edge set. It also checks the initial-interval star unions at every core vertex. The workflow artifact is q6-global-split-port-double.
+## 6F. Higher-codimension link diagnostic (dimensions 3, 4 and 5)
 
-**Scope warning:** even a successful global PL-double certificate is not yet a proof of the full railway. In particular, the regular-neighborhood property must be checked at every ambient vertex for every initial segment, together with the boundary-trace and link-complement requirements. Conditions (1)–(3), the §9.3 maps (5′)–(6′), the degree-two envelope identity, and the Lefschetz/socle gates remain OPEN until separately certified.
+A new diagnostic in [Q6 higher-codimension link screen](../research/Q6_METRO_CODIM4_6_LINK_SCREEN_2026-12-09.md) enumerates the distinct threshold states in links of ambient faces of dimensions 2, 1 and 0. These links have dimensions 3, 4 and 5, respectively. For each selected facet union, the audit records codimension-one incidences, facet-dual connectedness, Euler characteristic and whether a boundary is present.
+
+**Scope restriction:** this is an incidence/connectivity/Euler diagnostic. It is not a PL ball/sphere recognizer and does not establish the all-face hypotheses of Theorem 2.1. In particular, even a connected pure complex with the expected Euler characteristic need not be a PL ball. The actual codimension-zero métro and all its face links remain to be constructed and recognized.
+
+The dedicated workflow is q6-metro-codim4-6-link-screen.yml. Numerical state counts and anomaly histograms are taken only from its Actions artifact after a successful run; no unexecuted count is asserted here.
+
+
+## 6H. Boundary-disk shelling criterion for selected 3D links
+
+The abstract **Boundary-disk shelling criterion** is formalized in
+`theorems/Q6_SELECTED_3D_LINK_BOUNDARY_DISK_SHELLING_THEOREM.md`.
+It proves by induction that a tetrahedron sequence is a PL 3-ball whenever
+each new tetrahedron meets the preceding union exactly in a nonempty PL
+2-disk contained in the boundaries of both pieces.
+
+The Q6 audit now checks all parts of this sufficient certificate:
+- shared triangles are a disk in the new tetrahedron boundary;
+- each shared triangle has exactly one previous incident tetrahedron, hence
+  lies in the preceding ball boundary;
+- all lower-dimensional shared faces are generated by the shared triangles;
+- vertex links of the attachment patch are intervals on its boundary and
+  circles in its interior.
+
+The deterministic order is supplemented by a bounded alternative-order
+search (20 visited subsets per state). The audit distinguishes fixed-order
+certificates, backtracking-recovered certificates, budget-exhausted searches,
+and unresolved states. Failure of this bounded sufficient test is not a
+non-ball certificate.
+
+The 54,832 ambient 2-faces give 192,286 nonempty threshold states:
+54,832 complete ambient (S^3)-links and 137,454 proper selected states.
+The successful audit run 48295033962 certifies 95,752 proper states by the
+fixed order and 5,100 by bounded backtracking: 100,852 of 137,454. The
+remaining 36,602 states exhausted the 20-subset budget and remain unresolved.
+Until every proper state is certified, universal 3-ball recognition remains
+unproved.
+
+This is still a link-level result. It does not construct the codimension-zero
+metro (U), verify railway Conditions (1)–(3), establish (5′)–(6′), or prove
+Adiprasito's Theorem 9.2.
+
+
+## 6I. Conditional recognition of selected 4D links
+
+The vertex-link criterion is formalized in
+`theorems/Q6_SELECTED_4D_LINKS_PL_MANIFOLD_THEOREM.md`: if every vertex
+link of a finite pure 4-complex is a PL 3-ball or PL 3-sphere, then every
+proper face link is a PL ball or sphere, and the dimension-independent
+all-face theorem recognizes the complex as a PL 4-manifold with boundary.
+
+For an ambient edge \(\sigma\) and cut \(r\), each vertex link of the
+selected 4D link \(K_{\sigma,r}\) is the selected 3D link associated with
+\(\tau=\sigma\cup\{v\}\) at the same cut. The new audit invokes the
+3D shelling certificates and accepts a 4D state only when every one of
+these vertex-link keys is certified as a PL 3-ball or full ambient \(S^3\).
+Complete ambient links are separately recognized as \(S^4\).
+
+This is a conditional, partial 4D-manifold recognition result. Missing 3D
+shelling certificates leave a 4D state unresolved; they do not prove it is
+not a manifold. The audit does not recognize 4-balls/4-spheres, selected
+5D links, or the codimension-zero métro, and it does not close
+Adiprasito's Conditions (1)–(3), (5′)–(6′), or Theorem 9.2.

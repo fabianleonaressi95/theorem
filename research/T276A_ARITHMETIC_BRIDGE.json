@@ -1,0 +1,700 @@
+{
+  "A_distance_fields_and_moments": {
+    "C60": {
+      "M2_eigenvalues": [
+        0.9097150332870019,
+        0.909715033287002,
+        0.909715033287002
+      ],
+      "M2_isotropy_defect": 1.5720538491532982e-16,
+      "integer_squared_distances_squarefree_parts": {},
+      "noninteger_squared_distances": [
+        0.444444444,
+        1.163570662,
+        1.333333333,
+        1.777777778,
+        2.771585768,
+        2.941348439,
+        3.660474657,
+        4.379600874,
+        4.654282647,
+        5.098727091,
+        5.817853308,
+        6.262297753,
+        6.536979526,
+        7.256105743,
+        7.97523196,
+        8.144994632,
+        9.138802622,
+        9.583247066,
+        9.753009738,
+        10.472135955,
+        10.916580399
+      ],
+      "num_vertices": 60,
+      "qsqrt5_expressions": {
+        "0.444444444": [
+          "4/9",
+          "0"
+        ],
+        "1.163570662": [
+          "2/3",
+          "2/9"
+        ],
+        "1.333333333": [
+          "4/3",
+          "0"
+        ],
+        "1.777777778": [
+          "16/9",
+          "0"
+        ],
+        "10.472135955": [
+          "6",
+          "2"
+        ],
+        "10.916580399": [
+          "58/9",
+          "2"
+        ],
+        "2.771585768": [
+          "16/9",
+          "4/9"
+        ],
+        "2.941348439": [
+          "22/9",
+          "2/9"
+        ],
+        "3.660474657": [
+          "8/3",
+          "4/9"
+        ],
+        "4.379600874": [
+          "26/9",
+          "2/3"
+        ],
+        "4.654282647": [
+          "8/3",
+          "8/9"
+        ],
+        "5.098727091": [
+          "28/9",
+          "8/9"
+        ],
+        "5.817853308": [
+          "10/3",
+          "10/9"
+        ],
+        "6.262297753": [
+          "34/9",
+          "10/9"
+        ],
+        "6.536979526": [
+          "32/9",
+          "4/3"
+        ],
+        "7.256105743": [
+          "34/9",
+          "14/9"
+        ],
+        "7.97523196": [
+          "4",
+          "16/9"
+        ],
+        "8.144994632": [
+          "14/3",
+          "14/9"
+        ],
+        "9.138802622": [
+          "14/3",
+          "2"
+        ],
+        "9.583247066": [
+          "46/9",
+          "2"
+        ],
+        "9.753009738": [
+          "52/9",
+          "16/9"
+        ]
+      },
+      "squared_distance_values": [
+        0.444444444,
+        1.163570662,
+        1.333333333,
+        1.777777778,
+        2.771585768,
+        2.941348439,
+        3.660474657,
+        4.379600874,
+        4.654282647,
+        5.098727091,
+        5.817853308,
+        6.262297753,
+        6.536979526,
+        7.256105743,
+        7.97523196,
+        8.144994632,
+        9.138802622,
+        9.583247066,
+        9.753009738,
+        10.472135955,
+        10.916580399
+      ]
+    },
+    "CO": {
+      "M2_eigenvalues": [
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666
+      ],
+      "M2_isotropy_defect": 0.0,
+      "integer_squared_distances_squarefree_parts": {
+        "1": 1,
+        "2": 2,
+        "6": 1
+      },
+      "noninteger_squared_distances": [],
+      "num_vertices": 12,
+      "squared_distance_values": [
+        2.0,
+        4.0,
+        6.0,
+        8.0
+      ]
+    },
+    "I": {
+      "M2_eigenvalues": [
+        1.2060113295832984,
+        1.2060113295832984,
+        1.2060113295832984
+      ],
+      "M2_isotropy_defect": 0.0,
+      "integer_squared_distances_squarefree_parts": {
+        "1": 1
+      },
+      "noninteger_squared_distances": [
+        10.472135955,
+        14.472135955
+      ],
+      "num_vertices": 12,
+      "qsqrt5_expressions": {
+        "10.472135955": [
+          "6",
+          "2"
+        ],
+        "14.472135955": [
+          "10",
+          "2"
+        ],
+        "4.0": [
+          "4",
+          "0"
+        ]
+      },
+      "squared_distance_values": [
+        4.0,
+        10.472135955,
+        14.472135955
+      ]
+    },
+    "J": {
+      "M2_eigenvalues": [
+        1.6666666666666667,
+        1.6666666666666667,
+        1.6666666666666667
+      ],
+      "M2_isotropy_defect": 0.0,
+      "integer_squared_distances_squarefree_parts": {
+        "1": 2,
+        "14": 1,
+        "5": 1,
+        "6": 1
+      },
+      "noninteger_squared_distances": [],
+      "num_vertices": 12,
+      "squared_distance_values": [
+        4.0,
+        6.0,
+        14.0,
+        16.0,
+        20.0
+      ]
+    },
+    "O": {
+      "M2_eigenvalues": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "M2_isotropy_defect": 0.0,
+      "integer_squared_distances_squarefree_parts": {
+        "1": 1,
+        "2": 1
+      },
+      "noninteger_squared_distances": [],
+      "num_vertices": 6,
+      "squared_distance_values": [
+        2.0,
+        4.0
+      ]
+    },
+    "cell600": {
+      "M2_eigenvalues": [
+        0.24999999999999997,
+        0.25,
+        0.25000000000000006,
+        0.25000000000000017
+      ],
+      "M2_isotropy_defect": 1.4946834900704541e-16,
+      "integer_squared_distances_squarefree_parts": {
+        "1": 2,
+        "2": 1,
+        "3": 1
+      },
+      "noninteger_squared_distances": [
+        0.381966011,
+        1.381966011,
+        2.618033989,
+        3.618033989
+      ],
+      "num_vertices": 120,
+      "qsqrt5_expressions": {
+        "0.381966011": [
+          "3/2",
+          "-1/2"
+        ],
+        "1.0": [
+          "1",
+          "0"
+        ],
+        "1.381966011": [
+          "5/2",
+          "-1/2"
+        ],
+        "2.0": [
+          "2",
+          "0"
+        ],
+        "2.618033989": [
+          "3/2",
+          "1/2"
+        ],
+        "3.0": [
+          "3",
+          "0"
+        ],
+        "3.618033989": [
+          "5/2",
+          "1/2"
+        ],
+        "4.0": [
+          "4",
+          "0"
+        ]
+      },
+      "squared_distance_values": [
+        0.381966011,
+        1.0,
+        1.381966011,
+        2.0,
+        2.618033989,
+        3.0,
+        3.618033989,
+        4.0
+      ]
+    }
+  },
+  "B_oppenheim_scope_check": {
+    "x2+3y2-5z2": {
+      "box": 6,
+      "hypothesis_check": "integer coefficients -> Oppenheim's irrationality hypothesis FAILS; Davenport-Heilbronn exponential-sum machinery not invoked",
+      "isotropic_points": 0,
+      "min_nonzero_abs_value": 1
+    },
+    "x2+y2-2z2": {
+      "box": 6,
+      "hypothesis_check": "integer coefficients -> Oppenheim's irrationality hypothesis FAILS; Davenport-Heilbronn exponential-sum machinery not invoked",
+      "isotropic_points": 48,
+      "min_nonzero_abs_value": 1
+    },
+    "x2+y2-7z2": {
+      "box": 6,
+      "hypothesis_check": "integer coefficients -> Oppenheim's irrationality hypothesis FAILS; Davenport-Heilbronn exponential-sum machinery not invoked",
+      "isotropic_points": 0,
+      "min_nonzero_abs_value": 1
+    }
+  },
+  "C_cubic_field_counts": {
+    "cumulative": [
+      {
+        "X": 500,
+        "negative_disc_count": 60,
+        "positive_disc_count": 12
+      },
+      {
+        "X": 2000,
+        "negative_disc_count": 164,
+        "positive_disc_count": 36
+      },
+      {
+        "X": 8000,
+        "negative_disc_count": 190,
+        "positive_disc_count": 38
+      },
+      {
+        "X": 20000,
+        "negative_disc_count": 190,
+        "positive_disc_count": 38
+      },
+      {
+        "X": 50000,
+        "negative_disc_count": 190,
+        "positive_disc_count": 38
+      }
+    ],
+    "note": "counts DISTINCT POLYNOMIALS x^3+ax+b, not field isomorphism classes; several polynomials may define the same cubic field. DH predicts linear growth in X for each sign; range here is far too small for the asymptotic \u2014 NUMERIC illustration only.",
+    "polynomials": 228,
+    "status": "NUMERIC_CONDITIONAL"
+  },
+  "D_eisenstein_fields_gauss": {
+    "N_of_2_minus_omega": 7,
+    "abs_2_minus_omega_squared": 7.000000000000001,
+    "eisenstein_norm_examples": {
+      "1": [
+        [
+          -1,
+          -1
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "12": [
+        [
+          -4,
+          -2
+        ],
+        [
+          -2,
+          -4
+        ],
+        [
+          -2,
+          2
+        ],
+        [
+          2,
+          -2
+        ]
+      ],
+      "13": [
+        [
+          -4,
+          -3
+        ],
+        [
+          -4,
+          -1
+        ],
+        [
+          -3,
+          -4
+        ],
+        [
+          -3,
+          1
+        ]
+      ],
+      "16": [
+        [
+          -4,
+          -4
+        ],
+        [
+          -4,
+          0
+        ],
+        [
+          0,
+          -4
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "3": [
+        [
+          -2,
+          -1
+        ],
+        [
+          -1,
+          -2
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          1,
+          -1
+        ]
+      ],
+      "4": [
+        [
+          -2,
+          -2
+        ],
+        [
+          -2,
+          0
+        ],
+        [
+          0,
+          -2
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "7": [
+        [
+          -3,
+          -2
+        ],
+        [
+          -3,
+          -1
+        ],
+        [
+          -2,
+          -3
+        ],
+        [
+          -2,
+          1
+        ]
+      ],
+      "9": [
+        [
+          -3,
+          -3
+        ],
+        [
+          -3,
+          0
+        ],
+        [
+          0,
+          -3
+        ],
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    "eisenstein_norm_targets": {
+      "2": false,
+      "3": true,
+      "5": false,
+      "6": false,
+      "7": true,
+      "14": false
+    },
+    "gauss_sums_mod7": {
+      "order_2_char_k3": {
+        "abs_squared": 7.000000000000003,
+        "expected_sqrt7_squared": 7.0,
+        "gauss_sum": "(3.1086244689504383e-15+2.645751311064591j)"
+      },
+      "order_3_char_k2": {
+        "abs_squared": 6.999999999999998,
+        "expected_sqrt7_squared": 7.0,
+        "gauss_sum": "(2.3704694055761992-1.1751062918847892j)"
+      },
+      "order_6_char_k1": {
+        "abs_squared": 7.000000000000003,
+        "expected_sqrt7_squared": 7.0,
+        "gauss_sum": "(-2.4401333583455376+1.0226187918717955j)"
+      }
+    },
+    "real_quadratic_fields": {
+      "14": {
+        "class_number_one_certificate": true,
+        "discriminant": 56,
+        "minkowski_bound": 3.7416573867739413,
+        "ring_of_integers": "Z[sqrt d]",
+        "small_prime_ideal_check": {
+          "2": "principal witness (-4, -1, '2')",
+          "3": "inert (prime ideal (p) principal)"
+        }
+      },
+      "2": {
+        "class_number_one_certificate": true,
+        "discriminant": 8,
+        "minkowski_bound": 1.4142135623730951,
+        "ring_of_integers": "Z[sqrt d]",
+        "small_prime_ideal_check": {}
+      },
+      "3": {
+        "class_number_one_certificate": true,
+        "discriminant": 12,
+        "minkowski_bound": 1.7320508075688772,
+        "ring_of_integers": "Z[sqrt d]",
+        "small_prime_ideal_check": {}
+      },
+      "5": {
+        "class_number_one_certificate": true,
+        "discriminant": 5,
+        "minkowski_bound": 1.118033988749895,
+        "ring_of_integers": "Z[(1+sqrt d)/2]",
+        "small_prime_ideal_check": {}
+      },
+      "6": {
+        "class_number_one_certificate": true,
+        "discriminant": 24,
+        "minkowski_bound": 2.449489742783178,
+        "ring_of_integers": "Z[sqrt d]",
+        "small_prime_ideal_check": {
+          "2": "principal witness (-22, -9, '-2')"
+        }
+      }
+    }
+  },
+  "E_dh_period7_fano": {
+    "alpha": 0.8019377358048382,
+    "coefficients_mod7": {
+      "0": 0.0,
+      "1": 1.0,
+      "2": -1.801937735804838,
+      "3": -0.8019377358048382,
+      "4": 0.8019377358048382,
+      "5": 1.801937735804838,
+      "6": -1.0
+    },
+    "coefficients_nonconstant": true,
+    "euler_product_obstruction": {
+      "a2*a3": 1.4450418679126285,
+      "a6": -1.0,
+      "equal": false
+    },
+    "fano_difference_set": {
+      "D": [
+        0,
+        1,
+        3
+      ],
+      "isomorphism_to_repo_fano": {
+        "0": 1,
+        "1": 2,
+        "2": 4,
+        "3": 3,
+        "4": 6,
+        "5": 7,
+        "6": 5
+      },
+      "lines": [
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          0,
+          2,
+          6
+        ],
+        [
+          0,
+          4,
+          5
+        ],
+        [
+          1,
+          2,
+          4
+        ],
+        [
+          1,
+          5,
+          6
+        ],
+        [
+          2,
+          3,
+          5
+        ],
+        [
+          3,
+          4,
+          6
+        ]
+      ],
+      "steiner_axioms_verified": true
+    },
+    "note": "coefficient table verified numerically against the Balanzario-Sanchez-Ortiz period-7 series; the 'unique-series-with-functional-equation' claim is CITED, not reproved here",
+    "period_sum_is_zero": true
+  },
+  "F_q6_trigram_fourier": {
+    "commutator_with_Q6_laplacian_frobenius": 25.129587308083057,
+    "commutator_with_complement_frobenius": 11.092397018484911,
+    "fano_isomorphism_used": {
+      "0": 1,
+      "1": 2,
+      "2": 4,
+      "3": 3,
+      "4": 6,
+      "5": 7,
+      "6": 5
+    },
+    "interpretation": "nonzero commutators => the period-7 Fourier operator on the 49 sector does NOT commute with the hypercube Laplacian or the complement involution under this embedding; a compatible operator remains OPEN (T277)",
+    "operator": "I on boundary + F7(x)F7 on mixed sector",
+    "sector_sizes": {
+      "boundary": 15,
+      "decomposition": "1+7+7+49",
+      "mixed_49": 49
+    },
+    "unitarity_error": 1.5026063997431635e-14
+  },
+  "checks": {
+    "class_number_one_all": true,
+    "dh_coeffs_nonconstant": true,
+    "eisenstein_norm_7": true,
+    "fano_difference_set_axioms": true,
+    "fano_isomorphism_found": true,
+    "gauss_abs_sq_7": true,
+    "no_euler_product": true,
+    "operator_unitary": true
+  },
+  "epistemic_status": {
+    "M2_moments": "NUMERIC_CERTIFICATE",
+    "class_number_one": "EXACT_CERTIFICATE via Minkowski bound + norm-equation witnesses (verified computationally for d in {2,3,5,6,14})",
+    "cubic_counts": "NUMERIC_CONDITIONAL (polynomial counts, tiny range, no field dedup)",
+    "dh_period7_coefficients": "NUMERIC_CERTIFICATE (table) + CITED (functional equation)",
+    "distance_fields": "NUMERIC_CERTIFICATE (squared distances exact for rational-coordinate solids; Q(sqrt5) expressions numeric)",
+    "fano_difference_set": "EXACT_CERTIFICATE",
+    "fano_repo_isomorphism": "EXACT_CERTIFICATE",
+    "gauss_sums": "NUMERIC_CERTIFICATE |tau|^2 = 7",
+    "oppenheim": "REFUTED as applicable (integer coefficients violate irrationality hypothesis); counts NUMERIC only",
+    "q6_fourier_operator": "NUMERIC_CERTIFICATE (finite matrices); commutators nonzero -> incompatibility certified for THIS embedding",
+    "root_field_thesis": "PARTIALLY REFUTED: Jessen distances need sqrt(14) (and sqrt5), outside Q(sqrt2,sqrt3,sqrt5); sqrt14 links to the prime 7 entering via mod-7 arithmetic"
+  },
+  "reproduction": [
+    "PYTHONPATH=. python3 scripts/audits/t276a_arithmetic_bridge.py"
+  ],
+  "status": "PASS_T276A_ARITHMETIC_BRIDGE",
+  "task": "T276A_arithmetic_geometric_bridge"
+}

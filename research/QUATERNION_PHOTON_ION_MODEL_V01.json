@@ -1,0 +1,45 @@
+{
+  "artifact": "quaternion-photon-ion-model-v0.1",
+  "status": "NUMERIC_BASELINE_ONLY",
+  "date": "2026-12-18",
+  "repository": "fabianleonaressi95/theorem",
+  "implementation": [
+    "models/quaternion_photon_ion.py",
+    "audits/quaternion_photon_ion_baseline.py",
+    "tests/test_quaternion_photon_ion.py",
+    "docs/research/QUATERNION_PHOTON_ION_MODEL_V01.md"
+  ],
+  "conventions": {
+    "quaternion_order": "scalar-first (w,x,y,z)",
+    "rotation": "q (0,v) q^-1",
+    "jones_operator": "w I - i (x sigma_x + y sigma_y + z sigma_z)",
+    "pauli_channel": "sum_a p_a sigma_a rho sigma_a",
+    "power_loss_conversion": "eta = 10^(-loss_db/10)"
+  },
+  "illustrative_inputs_only": {
+    "attitude_quaternion": [0.9238795325, 0.0, 0.0, 0.3826834324],
+    "polarization_quaternion": [0.9659258263, 0.2588190451, 0.0, 0.0],
+    "pauli_probabilities": [0.97, 0.01, 0.01, 0.01],
+    "link_loss_db": 55.0
+  },
+  "epistemic_boundaries": [
+    "No experimental data fitting",
+    "No aircraft or telescope time-series reconstruction",
+    "No atmospheric turbulence model",
+    "No q-plate spin-orbit model",
+    "No photon-ion interface model",
+    "No Q6 physical encoding",
+    "No entanglement or repeater claim"
+  ],
+  "validation": {
+    "expected": [
+      "quaternion inverse identity",
+      "rotation norm preservation",
+      "SU(2) unitarity and determinant one",
+      "density matrix trace and positivity preservation",
+      "Pauli channel trace preservation",
+      "55 dB power-transmission conversion"
+    ],
+    "test_command": "pytest -q tests/test_quaternion_photon_ion.py"
+  }
+}

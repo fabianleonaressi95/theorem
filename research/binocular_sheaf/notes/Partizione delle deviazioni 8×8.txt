@@ -1,0 +1,76 @@
+64=1+7+7+49
+T,
+
+R
+
+ 
+
+ 
+
+       
+
+1 — riferimento (0,0)
+
+| 7g — devia il secondo fattore
+
+     
+
+ 
+
+ 
+
+a 7, — devia il primo fattore
+
+ 
+
+a 49 — settore misto
+(entrambi deviano)
+
+ 
+
+ 
+
+ 
+
+«—>
+
+Scambio (i, j) © (j, î):
+1 e 49 restano invariati; 7, © 7R
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+2la]ulaolnialo
+“ESESSÒSSÌ
+s|z|z|/Z|z\/s|z
+s|z|z|/Z|s|=|=
+s|s|\s|=|s|=|=
+sele
+s|z|3|/z|z|s|=
+“|a
+
+ 
+
+LETTURA COME DECOMPOSIZIONE
+
+PARTIZIONE COMBINATORIA: EXACT IN IRRIDUCIBILI: CONDITIONAL
+
+ 
+
+Riferimento: K’un; ogni fattore T ha 8 stati, con 0 come stato di riferimento
+

@@ -1,0 +1,39 @@
+name: T320 exact Q6 H2 GL32 restricted S4 intertwiner
+on:
+  push:
+    branches:
+      - research/t320-explicit-gl32-q6-h2-intertwiner
+    paths:
+      - "scripts/audits/t320_q6_h2_gl32_restricted_s4_intertwiner.py"
+      - "scripts/audits/t319_q6_h2_s4_isotypic_basis.py"
+      - "scripts/audits/t320_dep_gl32_six_dimensional_modules.py"
+      - "scripts/audits/t320_dep_gl32_seven_dimensional_module.py"
+      - "scripts/audits/t320_dep_gl32_eight_dimensional_module.py"
+      - ".github/workflows/t320-q6-h2-gl32-restricted-s4-intertwiner.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "scripts/audits/t320_q6_h2_gl32_restricted_s4_intertwiner.py"
+      - "scripts/audits/t319_q6_h2_s4_isotypic_basis.py"
+      - "scripts/audits/t320_dep_gl32_six_dimensional_modules.py"
+      - "scripts/audits/t320_dep_gl32_seven_dimensional_module.py"
+      - "scripts/audits/t320_dep_gl32_eight_dimensional_module.py"
+      - ".github/workflows/t320-q6-h2-gl32-restricted-s4-intertwiner.yml"
+jobs:
+  exact-intertwiner:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Construct and verify exact restricted intertwiner
+        run: python scripts/audits/t320_q6_h2_gl32_restricted_s4_intertwiner.py
+      - name: Upload exact rational 111x111 matrix
+        uses: actions/upload-artifact@v4
+        with:
+          name: t320-q6-h2-gl32-restricted-s4-intertwiner
+          path: artifacts/t320_q6_h2_gl32_restricted_s4_intertwiner.json
+          if-no-files-found: error

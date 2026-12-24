@@ -14,7 +14,9 @@ every star-union complement is connected.
 """
 from collections import defaultdict
 from itertools import combinations
+import hashlib
 import json
+import struct
 
 import numpy as np
 import scipy.sparse as sp
@@ -324,6 +326,30 @@ def audit_closed_3manifold(tets):
             "euler_characteristic": chi,
             "vertex_links": "S2", "edge_links": "S1",
             "orientable": True}
+
+
+
+def sha256_simplices(simplices):
+    """Hash a canonical set of simplices with length-prefixed little-endian uint32 labels."""
+    canonical = sorted({
+        tuple(sorted(int(v) for v in simplex))
+        for simplex in simplices
+    })
+    digest = hashlib.sha256()
+    for simplex in canonical:
+        digest.update(struct.pack("<I", len(simplex)))
+        digest.update(struct.pack("<" + "I" * len(simplex), *simplex))
+    return digest.hexdigest()
+
+
+def sha256_integer_sequence(values):
+    """Hash an ordered integer sequence with an explicit length prefix."""
+    values = tuple(int(v) for v in values)
+    digest = hashlib.sha256()
+    digest.update(struct.pack("<Q", len(values)))
+    if values:
+        digest.update(struct.pack("<" + "I" * len(values), *values))
+    return digest.hexdigest()
 
 
 def st_numbering(adj, s, t):
@@ -733,6 +759,9 @@ def relative_star_regularization(double_tets, core, core_edges, core_order, core
         "protected_faces": len(protected_faces),
         "protected_edges": len(protected_edges),
         "relative_subdivision": "protected band tets unchanged; all other tets coned from interior centres over relatively triangulated faces",
+        "relative_triangulation_sha256": sha256_simplices(relative_tets),
+        "relative_triangulation_hash_encoding": "canonical sorted unique tetrahedra; each record is length-prefixed little-endian uint32 vertex IDs",
+
         "vertices": vertex_count,
         "edges": edge_count,
         "triangles": face_count,
@@ -1016,6 +1045,13 @@ def main():
         double_tets, core, core_edges, core_order, core_rank
     )
 
+    # Freeze all inputs needed to reconstruct the same ambient face ring and
+    # every prefix piece. The triangulation is represented canonically by its
+    # sorted tetrahedron set; all lower-dimensional faces are its closure.
+    double_tetrahedra_sha256 = sha256_simplices(double_tets)
+    core_edges_sha256 = sha256_simplices(core_edges)
+    core_order_sha256 = sha256_integer_sequence(core_order)
+
     cert = {
         "status": "PASS_GLOBAL_PL_DOUBLE_AND_RELATIVE_STAR_H0_LOCAL_LINKS",
         "q6_core": {
@@ -1042,6 +1078,38 @@ def main():
         },
         "closed_double": closed,
         "induced_core_exact": True,
+        "frozen_input_manifest": {
+            "schema": "q6-pl-m3-input-v1",
+            "ambient": "M3 = double of the explicit genus-129 PL handlebody",
+            "ambient_homeomorphism_type": "#^129(S1 x S2)",
+            "generator": "scripts/audits/q6_global_split_port_handlebody_double.py",
+            "coefficient_field_for_theorem_application": "Q",
+            "simplicial_dimension": 3,
+            "core_encoding": "apex IDs 0..63; oriented port IDs 64..447 assigned by base vertex ascending, then coordinate-bit index 0..5",
+            "core_vertex_count": len(core),
+            "core_edge_count": len(core_edges),
+            "core_edges_sha256": core_edges_sha256,
+            "gray_vertex_order": gray,
+            "core_st_numbering": core_order,
+            "core_st_numbering_sha256": core_order_sha256,
+            "prefix_convention": "W_r is the first r vertices of core_st_numbering; 1 <= r <= 447",
+            "star_union_convention": "a tetrahedron belongs to the prefix star union iff it contains a core vertex of rank < r",
+            "unrefined_double": {
+                "tetrahedra": len(double_tets),
+                "tetrahedra_sha256": double_tetrahedra_sha256
+            },
+            "relative_ambient_triangulation": {
+                "vertices": relative_star_certificate["vertices"],
+                "edges": relative_star_certificate["edges"],
+                "triangles": relative_star_certificate["triangles"],
+                "tetrahedra": relative_star_certificate["tetrahedra"],
+                "tetrahedra_sha256": relative_star_certificate["relative_triangulation_sha256"],
+                "hash_encoding": relative_star_certificate["relative_triangulation_hash_encoding"]
+            },
+            "face_ring_reconstruction": "the Stanley-Reisner complex is the downward closure of the frozen relative ambient tetrahedron set; do not use the unrefined double or the cubical CW complex",
+            "chain_conventions": "unoriented simplex labels sorted increasingly for hashes; orient simplicial boundary columns by increasing vertex order and alternating deletion signs",
+            "mathematical_scope": "freezes the Track A ambient simplicial complex, embedded core, order and conventions; does not certify Conditions (1)-(3) or Theorem 9.2"
+        },
         "ambient_initial_star_link_checks": local_checks,
         "neighbourhood_link_failures": len(bad_neighbourhood_links),
         "complement_link_failures": len(bad_complement_links),

@@ -1,0 +1,55 @@
+{
+  "audit": "q6-kitaev-cubical-css-v0.1",
+  "status": "CODED_NOT_EXECUTED",
+  "field": "F_2",
+  "cell_counts": {
+    "0": 64,
+    "1": 192,
+    "2": 240,
+    "3": 160,
+    "4": 60,
+    "5": 12,
+    "6": 1
+  },
+  "boundary_ranks": {
+    "1": 63,
+    "2": 129,
+    "3": 111,
+    "4": 49,
+    "5": 11,
+    "6": 1
+  },
+  "chain_complex_identity": "d_k d_(k+1)=0",
+  "edge_qubit_kitaev_css": {
+    "qubits": 192,
+    "rank_X_checks": 63,
+    "rank_Z_checks": 129,
+    "encoded_qubits": 0
+  },
+  "face_qubit_dual_css": {
+    "qubits": 240,
+    "rank_X_checks": 129,
+    "rank_Z_checks": 111,
+    "encoded_qubits": 0
+  },
+  "homology": {
+    "H1_of_two_skeleton": 0,
+    "H2_of_two_skeleton": 111,
+    "H2_after_3_cells_are_attached": 0
+  },
+  "epistemic_status": {
+    "cell_counts_and_boundary_ranks": "EXACT_FINITE_ALGEBRA",
+    "edge_qubit_css_encoded_dimension": "PROVED_BY_RANK_FORMULA",
+    "face_qubit_css_encoded_dimension": "PROVED_BY_RANK_FORMULA",
+    "nontrivial_relative_boundary_code": "OPEN",
+    "encoding_from_C_Q6_vertex_space": "OPEN",
+    "D_as_kitaev_boundary_observable": "OPEN"
+  },
+  "limitations": [
+    "The 64-dimensional vertex Hilbert space and 192-edge/240-face physical-qubit Hilbert spaces are distinct.",
+    "No rough/smooth boundary decomposition or relative chain complex is specified.",
+    "No code distance or physical realization is claimed.",
+    "The audit script and tests are committed but not executed."
+  ],
+  "provenance": "Continuation of the existing Q6-Kitaev programme; compares direct cubical CSS incidence construction with the 64-state Q6 logical-qubit factorization."
+}

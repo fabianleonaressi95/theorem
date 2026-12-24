@@ -94,8 +94,17 @@ def test_repository_audit_uses_only_declared_dependency_metadata():
     # The historical T095 adapter was implemented in T094 and its
     # prescribed two-core fixture. All three former T095 declarations now
     # resolve to the actual T094 source rather than an invented card.
-    assert audit["ambiguous_references"] == 0, [r for r in records if r["status"] == "ambiguous"]
+    ambiguous = [r for r in records if r["status"] == "ambiguous"]
+    assert audit["ambiguous_references"] == 0, "; ".join(
+        f"{r['source_path']} -> {r['token']}: {r.get('candidate_paths', [])}"
+        for r in ambiguous
+    )
     assert audit["unresolved_references"] == 0
+    assert any(
+        r["source_path"] == "theorems/T152-mckay-ade-calabi-yau-crepant-resolutions.md"
+        and r.get("target_path") == "theorems/T144-2i-molien-cumulative-hilbert-odd-degree-correspondence.md"
+        for r in records
+    )
     assert not any(r.get("token") == "T095" for r in records)
     for source in (
         "theorems/T096-airy-strain-holonomy-nonidentifiability.md",

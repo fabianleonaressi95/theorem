@@ -1,0 +1,60 @@
+name: T326 Adiprasito–Giesler elliptic torus bridge
+
+on:
+  push:
+    branches:
+      - research/t326-adiprasito-giesler-elliptic-torus
+  pull_request:
+    branches: [main]
+    paths:
+      - "research/T326_ADIPRASITO_GIESLER_ELLIPTIC_TORUS_BRIDGE.md"
+      - "scripts/audits/t326_elliptic_torus_bridge.py"
+      - "tests/test_t326_elliptic_torus_bridge.py"
+      - "scripts/audits/t326_rank_one_paired_subquotient.py"
+      - "scripts/audits/t326_hesse_period_variation.py"
+      - "scripts/audits/t326_hesse_monodromy.py"
+      - "tests/test_t326_rank_one_paired_subquotient.py"
+      - "tests/test_t326_hesse_period_variation.py"
+      - "tests/test_t326_hesse_monodromy.py"
+      - "scripts/audits/adiprasito_torus_c4_*.py"
+      - ".github/workflows/t326-adiprasito-giesler-elliptic-torus.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-bridge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install exact algebra dependency
+        run: python -m pip install --disable-pip-version-check sympy
+      - name: Audit toroidal surface and Fermat cubic
+        run: python scripts/audits/t326_elliptic_torus_bridge.py
+      - name: Run T326 regression tests
+        run: python -m unittest discover -s tests -p "test_t326_elliptic_torus_bridge.py" -v
+      - name: Audit rank-one paired subquotient
+        run: python scripts/audits/t326_rank_one_paired_subquotient.py
+      - name: Test rank-one paired subquotient
+        run: python -m unittest discover -s tests -p "test_t326_rank_one_paired_subquotient.py" -v
+      - name: Audit Hesse pencil smoothness and j-variation
+        run: python scripts/audits/t326_hesse_period_variation.py
+      - name: Test Hesse pencil period variation
+        run: python -m unittest discover -s tests -p "test_t326_hesse_period_variation.py" -v
+      - name: Audit projective Hesse discriminant and local monodromy
+        run: python scripts/audits/t326_hesse_monodromy.py
+      - name: Test Hesse monodromy classification
+        run: python -m unittest discover -s tests -p "test_t326_hesse_monodromy.py" -v
+      - name: Recompute Adiprasito Artinian reduction
+        run: python scripts/audits/adiprasito_torus_c4_artinian.py
+      - name: Recompute Adiprasito degree-three pairing and socle
+        run: python scripts/audits/adiprasito_torus_c4_degree3_pairing.py
+      - name: Recompute geometric stress and C4 restriction
+        run: python scripts/audits/adiprasito_torus_c4_geometric_stress_bridge.py
+      - name: Recompute generic Lefschetz witness
+        run: python scripts/audits/adiprasito_torus_c4_generic_lefschetz.py

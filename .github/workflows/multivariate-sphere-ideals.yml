@@ -1,0 +1,32 @@
+name: Multivariate sphere ideal Groebner audit
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/groebner_sphere_ideals.py'
+      - 'tests/test_groebner_sphere_ideals.py'
+      - 'research/MULTIVARIATE_SPHERE_IDEALS_GROEBNER.md'
+      - '.github/workflows/multivariate-sphere-ideals.yml'
+  push:
+    branches:
+      - 'sphere-number-systems-hyperreal-surreal-padic'
+      - 'sphere-ideal-intersection-elimination'
+    paths:
+      - 'scripts/groebner_sphere_ideals.py'
+      - 'tests/test_groebner_sphere_ideals.py'
+      - 'research/MULTIVARIATE_SPHERE_IDEALS_GROEBNER.md'
+      - '.github/workflows/multivariate-sphere-ideals.yml'
+  workflow_dispatch:
+
+jobs:
+  exact-groebner-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test runner
+        run: python -m pip install pytest
+      - name: Run exact multivariate ideal tests
+        run: python -m pytest -q tests/test_groebner_sphere_ideals.py

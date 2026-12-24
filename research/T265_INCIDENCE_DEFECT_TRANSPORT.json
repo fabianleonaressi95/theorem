@@ -1,0 +1,202 @@
+{
+  "co_to_i_vertex_directions": {
+    "conclusion": "NO rotation maps CO vertex directions onto I vertex directions; any vertex correspondence is kinematic and must come from the motion law",
+    "pairwise_distance_spectra_identical": false,
+    "spectral_max_abs_difference": 0.36275133800000003
+  },
+  "counts": {
+    "CO": [
+      12,
+      24,
+      14
+    ],
+    "I": [
+      12,
+      30,
+      20
+    ],
+    "O": [
+      6,
+      12,
+      8
+    ]
+  },
+  "epistemic_status": {
+    "burgers_dislocation": "OPEN",
+    "charge_transport_rule": "OPEN",
+    "co_to_i_direction_obstruction": "NUMERIC_CERTIFICATE_STRONG",
+    "frank_charges": "NUMERIC_EXACT_FORMULA",
+    "jessen_branch": "OPEN",
+    "kinematic_maps_all_legs": "OPEN",
+    "rectification_incidence_O_CO": "EXACT_CERTIFICATE",
+    "six_sector_eight_panel": "OPEN",
+    "three_way_sign_triple_incidence": "EXACT_CERTIFICATE"
+  },
+  "frank_charges": {
+    "cuboctahedron": {
+      "per_vertex": [
+        1.0471975511965974,
+        1.0471975511965974,
+        1.0471975511965974,
+        1.0471975511965974,
+        1.0471975511965974,
+        1.0471975511965974,
+        1.0471975511965974,
+        1.0471975511965974,
+        1.0471975511965974,
+        1.0471975511965974,
+        1.0471975511965974,
+        1.0471975511965974
+      ],
+      "total": 12.566370614359165
+    },
+    "gauss_bonnet_all_4pi": true,
+    "icosahedron": {
+      "per_vertex": [
+        1.0471975511965965,
+        1.0471975511965965,
+        1.0471975511965965,
+        1.0471975511965965,
+        1.0471975511965965,
+        1.0471975511965965,
+        1.0471975511965965,
+        1.0471975511965965,
+        1.0471975511965965,
+        1.0471975511965965,
+        1.0471975511965965,
+        1.0471975511965965
+      ],
+      "total": 12.566370614359158
+    },
+    "note": "total charge conserved; explicit charge-transport rule under element maps is NOT proved",
+    "octahedron": {
+      "per_vertex": [
+        2.094395102393195,
+        2.094395102393195,
+        2.094395102393195,
+        2.094395102393195,
+        2.094395102393195,
+        2.094395102393195
+      ],
+      "total": 12.566370614359169
+    }
+  },
+  "rectification_incidence": {
+    "bijective": true,
+    "max_direction_residual": 0.0,
+    "octahedron_edges_to_co_vertices": [
+      8,
+      9,
+      4,
+      6,
+      10,
+      11,
+      5,
+      7,
+      0,
+      1,
+      2,
+      3
+    ],
+    "octahedron_faces_to_co_triangles": [
+      0,
+      4,
+      6,
+      2,
+      1,
+      5,
+      7,
+      3
+    ],
+    "octahedron_vertices_to_co_squares": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "rule": "O vertex direction -> CO square-face centre; O edge midpoint direction -> CO vertex; O face centroid direction -> CO triangle centroid"
+  },
+  "source_stachel_status": "PASS",
+  "status": "PASS_INCIDENCE_TRANSPORT_CERTIFICATES",
+  "three_way_sign_triple_incidence": {
+    "bijective": true,
+    "count": 8,
+    "entries": {
+      "+++": {
+        "cuboctahedron_triangle_face": 0,
+        "octahedron_face": 0,
+        "stachel_panel_label": [
+          1,
+          1,
+          1
+        ]
+      },
+      "++-": {
+        "cuboctahedron_triangle_face": 1,
+        "octahedron_face": 4,
+        "stachel_panel_label": [
+          1,
+          1,
+          -1
+        ]
+      },
+      "+-+": {
+        "cuboctahedron_triangle_face": 2,
+        "octahedron_face": 3,
+        "stachel_panel_label": [
+          1,
+          -1,
+          1
+        ]
+      },
+      "+--": {
+        "cuboctahedron_triangle_face": 3,
+        "octahedron_face": 7,
+        "stachel_panel_label": [
+          1,
+          -1,
+          -1
+        ]
+      },
+      "-++": {
+        "cuboctahedron_triangle_face": 4,
+        "octahedron_face": 1,
+        "stachel_panel_label": [
+          -1,
+          1,
+          1
+        ]
+      },
+      "-+-": {
+        "cuboctahedron_triangle_face": 5,
+        "octahedron_face": 5,
+        "stachel_panel_label": [
+          -1,
+          1,
+          -1
+        ]
+      },
+      "--+": {
+        "cuboctahedron_triangle_face": 6,
+        "octahedron_face": 2,
+        "stachel_panel_label": [
+          -1,
+          -1,
+          1
+        ]
+      },
+      "---": {
+        "cuboctahedron_triangle_face": 7,
+        "octahedron_face": 6,
+        "stachel_panel_label": [
+          -1,
+          -1,
+          -1
+        ]
+      }
+    },
+    "index_set": "{+-1}^3 shared by octahedron faces, Stachel panels and cuboctahedron triangles"
+  }
+}

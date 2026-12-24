@@ -1,0 +1,30 @@
+name: T273 binary polyhedral groups
+
+on:
+  push:
+    paths:
+      - 'scripts/audits/t273_binary_polyhedral_groups.py'
+      - 'tests/test_t273_binary_polyhedral_groups.py'
+      - 'research/T273_BINARY_POLYHEDRAL.md'
+      - 'research/T273_BINARY_POLYHEDRAL.json'
+      - '.github/workflows/devin-t273-binary-polyhedral.yml'
+  pull_request:
+    paths:
+      - 'scripts/audits/t273_binary_polyhedral_groups.py'
+      - 'tests/test_t273_binary_polyhedral_groups.py'
+      - 'research/T273_BINARY_POLYHEDRAL.md'
+      - 'research/T273_BINARY_POLYHEDRAL.json'
+      - '.github/workflows/devin-t273-binary-polyhedral.yml'
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy pytest
+      - run: PYTHONPATH=. python3 scripts/audits/t273_binary_polyhedral_groups.py --output research/T273_BINARY_POLYHEDRAL.json
+      - run: PYTHONPATH=. python3 -m unittest tests.test_t273_binary_polyhedral_groups -v

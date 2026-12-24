@@ -1,0 +1,27 @@
+name: T335 rank-two Gauss-Manin obstruction
+
+on:
+  push:
+    paths:
+      - "scripts/audits/t335_rank_two_gauss_manin_obstruction.py"
+      - "tests/test_t335_rank_two_gauss_manin_obstruction.py"
+      - "research/t335_rank_two_gauss_manin_obstruction/**"
+      - ".github/workflows/t335-rank-two-gauss-manin-obstruction.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/t335_rank_two_gauss_manin_obstruction.py"
+      - "tests/test_t335_rank_two_gauss_manin_obstruction.py"
+      - "research/t335_rank_two_gauss_manin_obstruction/**"
+      - ".github/workflows/t335-rank-two-gauss-manin-obstruction.yml"
+  workflow_dispatch:
+
+jobs:
+  exact-obstruction:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/audits/t335_rank_two_gauss_manin_obstruction.py
+      - run: python -m unittest discover -s tests -p 'test_t335_*.py'

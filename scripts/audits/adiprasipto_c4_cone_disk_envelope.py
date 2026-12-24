@@ -153,6 +153,53 @@ def main():
     assert stressE[:5, :] == Matrix.zeros(5, 1)
     assert stressE[9:, :] == Matrix.zeros(4, 1)
 
+    # Exact relative Artinian module for Cone Lemma II.
+    # st^o_a(E) = (E, E-a) = (E, C4), so its relative face module
+    # is I_C4/I_E and is generated in degree one by x_a.
+    # In degree one, A^1(E) has monomial basis x_0,...,x_4.
+    A1_relations = Matrix([
+        [POINTS[v][r] for v in range(5)] for r in range(3)
+    ])
+    assert A1_relations.shape == (3, 5)
+    assert A1_relations.rank() == 3
+    assert A1_relations.rref()[1] == (0, 1, 4)
+    A1_basis = [2, 3]  # quotient basis [x_2], [x_3]
+
+    # Degree-two relative monomials are exactly x_a^2 and x_a*x_v.
+    relative_monomials = [(APEX, APEX)] + [
+        tuple(sorted((APEX, v))) for v in C4
+    ]
+    relative_index = {m: j for j, m in enumerate(relative_monomials)}
+    relative_relations = []
+    for r in range(3):
+        row = [0] * len(relative_monomials)
+        for v in range(5):
+            mon = tuple(sorted((APEX, v)))
+            if mon in relative_index:
+                row[relative_index[mon]] += POINTS[v][r]
+        relative_relations.append(row)
+    A2_relative_relations = Matrix(relative_relations)
+    assert A2_relative_relations.shape == (3, 5)
+    assert A2_relative_relations.rank() == 3
+    assert A2_relative_relations.rref()[1] == (0, 1, 2)
+    A2_relative_basis = [3, 4]  # quotient basis [x_a*x_2], [x_a*x_3]
+
+    # Multiplication by x_a is the face-ring-side map dual to the
+    # partial derivative Cone Lemma II on geometric stress spaces.
+    multiplication_columns = []
+    for j in A1_basis:
+        v = j  # A1 basis monomial x_v
+        image = tuple(sorted((APEX, v)))
+        multiplication_columns.append([
+            int(image == relative_monomials[q])
+            for q in A2_relative_basis
+        ])
+    multiplication_matrix = Matrix(multiplication_columns).T
+    assert multiplication_matrix == Matrix.eye(2)
+    assert A1_relations.rank() == A2_relative_relations.rank() == 3
+    assert 5 - A1_relations.rank() == 2
+    assert 5 - A2_relative_relations.rank() == 2
+
     print("C4 CONE-DISK ENVELOPE AUDIT")
     print("field=Q")
     print(f"E=C4*{{a}}: f-vector={fv}, Euler characteristic={5-8+4}")
@@ -167,6 +214,11 @@ def main():
     print(list(stressC))
     print("restriction/extension-by-zero identifies the two 1D stress spaces: PASS")
     print("dim A^2(E)=dim A^2(C4)=1; induced degree-two map is an isomorphism: PASS")
+    print("Cone Lemma II relative pair (E,C4): A^1(E) basis=[x2,x3]: PASS")
+    print("relative A^2(E,C4) basis=[x_a*x2,x_a*x3]: PASS")
+    print("multiplication by x_a matrix on face modules:")
+    print(multiplication_matrix)
+    print("dual stress map (partial derivative d/dx_a) matrix=I_2: PASS")
     print("E is an explicit PL disk envelope in the chosen rational realization.")
     print("This certifies the envelope, not yet an octavian/hereditary railway.")
 

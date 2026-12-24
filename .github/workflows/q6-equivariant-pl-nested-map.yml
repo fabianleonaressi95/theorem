@@ -1,0 +1,41 @@
+name: T246 Q6 equivariant PL to nested-set map
+
+on:
+  push:
+    paths:
+      - "scripts/audits/q6_equivariant_pl_nested_map.py"
+      - "scripts/audits/q6_vertex_wedge_matroid_double.py"
+      - "scripts/audits/q6_nested_set_fan.py"
+      - "scripts/generate_q6_adiprasito_matrices.py"
+      - "tests/test_q6_equivariant_pl_nested_map.py"
+      - ".github/workflows/q6-equivariant-pl-nested-map.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/q6_equivariant_pl_nested_map.py"
+      - "scripts/audits/q6_vertex_wedge_matroid_double.py"
+      - "scripts/audits/q6_nested_set_fan.py"
+      - "scripts/generate_q6_adiprasito_matrices.py"
+      - "tests/test_q6_equivariant_pl_nested_map.py"
+      - ".github/workflows/q6-equivariant-pl-nested-map.yml"
+  workflow_dispatch:
+
+jobs:
+  exact-equivariant-comparison:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install exact algebra dependency
+        run: python -m pip install sympy
+      - name: Generate T246 exact comparison certificate
+        run: python scripts/audits/q6_equivariant_pl_nested_map.py
+      - name: Run T246 regression tests
+        run: python -m unittest discover -s tests -p 'test_q6_equivariant_pl_nested_map.py'
+      - name: Upload exact comparison certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: q6-equivariant-pl-nested-map
+          path: data/q6_equivariant_pl_nested_map_certificate.json

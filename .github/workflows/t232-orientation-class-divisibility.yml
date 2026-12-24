@@ -1,0 +1,27 @@
+name: T232 exact orientation-class divisibility
+
+on:
+  push:
+    branches:
+      - work/t232-divisibility-orientation-class
+  pull_request:
+    paths:
+      - "audits/q6_t232_orientation_class_divisibility.py"
+      - "tests/test_q6_t232_orientation_class_divisibility.py"
+      - "audits/q6_t231_integral_orientation_class_coordinates.py"
+      - "audits/q6_t230_orientation_cover_two_sheet_map.py"
+      - "theorems/T232-orientation-class-divisibility.md"
+      - ".github/workflows/t232-orientation-class-divisibility.yml"
+
+jobs:
+  exact-integer-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact divisibility audit
+        run: python audits/q6_t232_orientation_class_divisibility.py
+      - name: Run unit tests
+        run: python -m unittest tests.test_q6_t232_orientation_class_divisibility

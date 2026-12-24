@@ -1,0 +1,26 @@
+{
+  "title": "Q6 multiquadratic sqrt2 sqrt3 phi compatibility audit",
+  "field": "Q(sqrt(2),sqrt(3),sqrt(5))",
+  "field_degree": 8,
+  "tensor_dimension": 64,
+  "basis": ["1", "sqrt2", "sqrt3", "sqrt5", "sqrt6", "sqrt10", "sqrt15", "sqrt30"],
+  "geometric_constants": {
+    "square_diagonal_ratio": "sqrt(2)",
+    "vesica_ratio": "sqrt(3)",
+    "regular_pentagon_diagonal_side": "phi=(1+sqrt(5))/2"
+  },
+  "uniform_projector_ranks": {"P0": 1, "PL": 7, "PR": 7, "PM": 49},
+  "mixing_blocks": {
+    "sqrt2": {"rank_Q_L_J": 1, "rank_J_L_Q": 1},
+    "sqrt3": {"rank_Q_L_J": 1, "rank_J_L_Q": 1},
+    "sqrt5": {"rank_Q_L_J": 1, "rank_J_L_Q": 1},
+    "phi": {"rank_Q_L_J": 1, "rank_J_L_Q": 1}
+  },
+  "conclusion": "The 1+7+7+49 orthogonal decomposition is valid as a vector-space projector decomposition, but is not invariant under the tested field multiplication operators.",
+  "status": "EXACT_CERTIFICATE",
+  "interpretation_status": {
+    "K_tensor_K_is_canonically_Q6": "OPEN",
+    "49_sector_is_multiplication_invariant": "FALSE_FOR_TESTED_UNIFORM_PROJECTORS",
+    "49_modes_are_Moire_modes": "OPEN"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "zeckendorf_strings": {
+    "0": "0",
+    "1": "1000000",
+    "2": "100000",
+    "3": "10000",
+    "4": "1010000",
+    "5": "1000",
+    "6": "1001000",
+    "7": "101000"
+  },
+  "coding": "reverse-bits-in-each-half of Zeckendorf pair",
+  "injective": true,
+  "n_codes": 64,
+  "code_length_by_sector": {
+    "1": [
+      3
+    ],
+    "7_R": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "7_L": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "49": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "sector_codeword_overlap": {
+    "1": [],
+    "7_L": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "49": [
+      9
+    ]
+  },
+  "length_range_by_sector": {
+    "1": [
+      3,
+      3
+    ],
+    "7_R": [
+      6,
+      9
+    ],
+    "7_L": [
+      6,
+      9
+    ],
+    "49": [
+      9,
+      15
+    ]
+  },
+  "verdict": {
+    "injective": "YES by construction (unique Zeckendorf rep)",
+    "non_tautological": "the code is NOT positional phi=8a+b -- bit structure differs",
+    "sector_respecting": "NO -- code lengths overlap across sectors; Zeckendorf weight not a sector invariant (PR #1360)",
+    "group_law": "XOR on code strings != Q6 addition (exponent obstruction stands)",
+    "status": "non-tautological injective coding EXISTS; sector/group-law-respecting one remains OPEN"
+  }
+}

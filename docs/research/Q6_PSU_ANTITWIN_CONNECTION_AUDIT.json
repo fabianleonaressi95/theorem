@@ -1,0 +1,105 @@
+{
+  "schema": "q6-psu-antitwin-connection-audit-v1",
+  "epistemic_status": "PENDING_EXECUTION",
+  "scope": "finite cubical Q6 complex; not a physical wormhole solution",
+  "expected_counts": {
+  "epistemic_status": "EXACT_FINITE_INTEGER_CERTIFICATE_CI_VERIFIED",
+  "scope": "Finite cubical Q6 complex only; not a physical wormhole solution.",
+  "counts": {
+    "vertices": 64,
+    "edges": 192,
+    "square_faces": 240
+  },
+  "expected_exact_results_from_definition": {
+    "vertex_antipode_involution": true,
+    "signed_edge_antipode_involution": true,
+    "square_antipode_involution": true,
+    "boundary0_intertwining_residual": 0,
+    "boundary1_intertwining_residual": 0,
+    "candidate_connection_nonzero_edges": 32,
+    "connection_residual_chi_zero": 0,
+    "candidate_curvature_nonzero_faces": 32,
+    "curvature_pullback_is_odd": true,
+    "anti_twin_curvature_residual": 0
+  },
+  "warning": "Expected values are algebraically derived from the explicit construction but have not yet been confirmed by running the committed audit script or CI.",
+  "curvature_sign_correction": "The connection law a_plus=-A^*a_minus+d chi implies F_plus=-A^*F_minus, not the unsigned relation."
+  "candidate_connection": {
+    "definition": "a(v,0)=(-1)^(v_1+v_2); a(v,i)=0 for i!=0",
+    "nonzero_edge_count": 32,
+    "values": [
+      -1,
+      0,
+      1
+    ],
+    "gauge": "chi=0 representative"
+  },
+  "antipodal_actions": {
+    "vertex_involution_max_abs": 0,
+    "signed_edge_involution_max_abs": 0,
+    "square_involution_max_abs": 0,
+    "boundary0_intertwining_max_abs": 0,
+    "boundary1_intertwining_max_abs": 0
+  },
+  "connection": {
+    "pullback_definition": "A^*a = P1.T @ a",
+    "anti_twin_law": "a_plus = -A^*a_minus + d chi",
+    "zero_gauge_residual_max_abs": 0
+  },
+  "curvature": {
+    "definition": "F = D1 @ a",
+    "anti_twin_law": "F_plus = -A^*F_minus",
+    "nonzero_face_count": 32,
+    "values": [
+      -2,
+      0,
+      2
+    ],
+    "pullback_oddness_residual_max_abs": 0,
+    "anti_twin_residual_max_abs": 0
+  },
+  "all_exact_checks_pass": true,
+  "important_correction": "Given a_plus=-A^*a_minus+d chi, exterior differentiation gives F_plus=-A^*F_minus, not +A^*F_minus.",
+  "ci": {
+    "workflow": "Q6 QAT antipodal phase-response audit",
+    "run_id": 50482918742,
+    "run_number": 39,
+    "conclusion": "success",
+    "tested_commit": "09e0141020f52765fa8ac42763f516f60bbbff67",
+    "pull_request": 1537,
+    "tests": [
+      {
+        "command": "pytest -q tests/test_q6_qat_antipodal_phase_response.py",
+        "result": "8 passed"
+      },
+      {
+        "command": "pytest -q tests/test_q6_psu_antitwin_connection_audit.py",
+        "result": "4 passed"
+      },
+      {
+        "command": "pytest -q tests/test_q6_qat_antipodal_phase_response.py tests/test_q6_qat_antipodal_robustness.py",
+        "result": "13 passed"
+      }
+    ],
+    "audit_commands": [
+      {
+        "command": "python scripts/audits/q6_psu_antitwin_connection_audit.py",
+        "result": "success"
+      },
+      {
+        "command": "python scripts/audits/q6_qat_antipodal_phase_response.py --output q6_qat_antipodal_phase_response.json",
+        "result": "success"
+      },
+      {
+        "command": "python scripts/audits/q6_qat_antipodal_robustness.py > q6_qat_antipodal_robustness.json",
+        "result": "success"
+      }
+    ],
+    "artifact_id": 17307797220,
+    "artifact_sha256": "fe229896ac9ce5d6a15dd7337cae24df8c807af49f88482d4bb6cd21d0703ed3"
+  },
+  "limitations": [
+    "No physical PSU gauge field is derived.",
+    "No spacetime connection or Einstein solution is established."
+  ]
+}

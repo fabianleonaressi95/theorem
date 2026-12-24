@@ -1,0 +1,32 @@
+name: T322 exact Stachel finite-motion certificate
+on:
+  push:
+    branches:
+      - research/t322-exact-stachel-finite-motion
+    paths:
+      - 'scripts/audits/t322_exact_stachel_finite_motion.py'
+      - 'research/T322_EXACT_STACHEL_FINITE_MOTION.md'
+      - '.github/workflows/t322-exact-stachel-finite-motion.yml'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'scripts/audits/t322_exact_stachel_finite_motion.py'
+      - 'research/T322_EXACT_STACHEL_FINITE_MOTION.md'
+      - '.github/workflows/t322-exact-stachel-finite-motion.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-finite-motion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install symbolic algebra dependency
+        run: python -m pip install sympy
+      - name: Verify exact finite-motion identities
+        run: python3 scripts/audits/t322_exact_stachel_finite_motion.py

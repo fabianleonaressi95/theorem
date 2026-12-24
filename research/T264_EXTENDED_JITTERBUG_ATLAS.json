@@ -1,0 +1,153 @@
+{
+  "configurations": {
+    "cuboctahedron": {
+      "E": 24,
+      "F": 14,
+      "V": 12,
+      "defect_per_vertex_expected": "pi/3 x12 (2T+2S)",
+      "defects_per_vertex_sr": [
+        1.0471975511965974,
+        1.0471975511965974,
+        1.0471975511965974,
+        1.0471975511965974,
+        1.0471975511965974,
+        1.0471975511965974,
+        1.0471975511965974,
+        1.0471975511965974,
+        1.0471975511965974,
+        1.0471975511965974,
+        1.0471975511965974,
+        1.0471975511965974
+      ],
+      "euler": 2,
+      "face_types": "8 triangles + 6 squares",
+      "gauss_bonnet_residual": 7.105427357601002e-15,
+      "max_defect_residual": 1.0471975511965974,
+      "name": "cuboctahedron",
+      "role": "central CO / classic Jitterbug reference",
+      "total_frank_charge_sr": 12.566370614359165
+    },
+    "icosahedron": {
+      "E": 30,
+      "F": 20,
+      "V": 12,
+      "defect_per_vertex_expected": "pi/3 x12",
+      "defects_per_vertex_sr": [
+        1.0471975511965965,
+        1.0471975511965965,
+        1.0471975511965965,
+        1.0471975511965965,
+        1.0471975511965965,
+        1.0471975511965965,
+        1.0471975511965965,
+        1.0471975511965965,
+        1.0471975511965965,
+        1.0471975511965965,
+        1.0471975511965965,
+        1.0471975511965965
+      ],
+      "euler": 2,
+      "face_types": "20 equilateral triangles",
+      "gauss_bonnet_residual": 1.4210854715202004e-14,
+      "max_defect_residual": 1.0471975511965965,
+      "name": "icosahedron",
+      "role": "convex icosahedron I (distinct from Jessen)",
+      "total_frank_charge_sr": 12.566370614359158
+    },
+    "jessen_icosahedron": {
+      "E": 30,
+      "F": 20,
+      "V": 12,
+      "branch": "classic CO->I->O",
+      "defect_status": "OPEN_REQUIRES_SOURCE_VERIFICATION",
+      "defects_per_vertex_sr": null,
+      "euler": 2,
+      "face_types": "20 triangles (nonconvex)",
+      "name": "jessen_icosahedron",
+      "role": "nonconvex intermediate; NOT the convex icosahedron",
+      "total_frank_charge_sr": null
+    },
+    "octahedron": {
+      "E": 12,
+      "F": 8,
+      "V": 6,
+      "defect_per_vertex_expected": "2pi/3 x6",
+      "defects_per_vertex_sr": [
+        2.094395102393195,
+        2.094395102393195,
+        2.094395102393195,
+        2.094395102393195,
+        2.094395102393195,
+        2.094395102393195
+      ],
+      "euler": 2,
+      "face_types": "8 triangles",
+      "gauss_bonnet_residual": 3.552713678800501e-15,
+      "max_defect_residual": 2.094395102393195,
+      "name": "octahedron",
+      "role": "classic Jitterbug endpoint O",
+      "total_frank_charge_sr": 12.566370614359169
+    },
+    "rhombicuboctahedron": {
+      "E": 48,
+      "F": 26,
+      "V": 24,
+      "defect_status": "OPEN_REQUIRES_EXPLICIT_CELL_COMPLEX",
+      "defects_per_vertex_sr": null,
+      "euler": 2,
+      "face_types": "8 triangles + 18 squares",
+      "name": "rhombicuboctahedron",
+      "role": "RCO endpoint",
+      "total_frank_charge_sr": null
+    },
+    "snub_cube": {
+      "E": 60,
+      "F": 38,
+      "V": 24,
+      "chiralities": 2,
+      "defect_status": "OPEN_REQUIRES_EXPLICIT_CELL_COMPLEX",
+      "defects_per_vertex_sr": null,
+      "euler": 2,
+      "face_types": "6 squares + 32 triangles",
+      "name": "snub_cube",
+      "role": "SC, chiral pair",
+      "total_frank_charge_sr": null
+    }
+  },
+  "dependencies": [
+    "#1597 T257-GEO atlas (counts/dualities, not modified)",
+    "#1602 T263 Gray-Stachel frame transport",
+    "issue #398",
+    "T262 program"
+  ],
+  "epistemic_status": {
+    "Q6_Mobius_AntiTwin_embedding": "OPEN",
+    "cell_counts_euler": "EXACT_CERTIFICATE",
+    "chiral_branch_transport": "OPEN",
+    "continuous_extended_jitterbug_motion": "OPEN",
+    "frank_defects_O_I_CO": "NUMERIC_EXACT_FORMULA",
+    "frank_defects_SC_RCO_Jessen": "OPEN",
+    "inter_configuration_maps": "OPEN",
+    "jessen_monodromy": "OPEN",
+    "theta_22_5deg_rotation": "OPEN"
+  },
+  "note": "O->I->CO->SC->RCO is a proposed geometric sequence (In2Infinity reconstruction); no single continuous kinematic map for all five solids is proved. SC has two chiralities; IN/MID/OUT spheres are radial levels, not time phases.",
+  "sequence_classic_branch": [
+    "CO",
+    "I_Jessen",
+    "O"
+  ],
+  "sequence_extended": [
+    "O",
+    "I",
+    "CO",
+    "SC",
+    "RCO"
+  ],
+  "status": "PASS_ATLAS_COUNTS_DEBTS_OPEN_MAPS",
+  "verified": {
+    "euler_all_six": true,
+    "gauss_bonnet_total_4pi_for_constructed": true,
+    "subdivision_preserves_angle_sums": "verified on cuboctahedron: splitting squares into triangles leaves per-vertex angle sums unchanged"
+  }
+}

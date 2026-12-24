@@ -1,0 +1,25 @@
+name: Q6 ambient closed-star prefix edge-link connectivity
+
+on:
+  push:
+    branches: [q6-track-b-prefix-sdr-lemma-2026-12-10]
+    paths:
+      - "scripts/audits/q6_ambient_closed_star_prefix_edge_link_connectivity.py"
+      - "scripts/audits/q6_ambient_link_prefix_suffix_h1.py"
+      - ".github/workflows/q6-ambient-closed-star-prefix-edge-link-connectivity.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/q6_ambient_closed_star_prefix_edge_link_connectivity.py"
+      - "scripts/audits/q6_ambient_link_prefix_suffix_h1.py"
+      - ".github/workflows/q6-ambient-closed-star-prefix-edge-link-connectivity.yml"
+
+jobs:
+  edge-link-connectivity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run incremental edge-link connectivity screen
+        run: python scripts/audits/q6_ambient_closed_star_prefix_edge_link_connectivity.py

@@ -1,0 +1,27 @@
+name: T307 Analytic Jitterbug path and Spin lift
+
+on:
+  push:
+    branches:
+      - research/t307-jitterbug-analytic-spin-lift
+  pull_request:
+    branches:
+      - main
+      - research/t306-fano-stabilizer-frame-cocycle
+    paths:
+      - "scripts/audit_t307_analytic_jitterbug_spin_lift.py"
+      - "tests/test_t307_analytic_jitterbug_spin_lift.py"
+      - ".github/workflows/t307-analytic-jitterbug-spin-lift.yml"
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Analytic path and Spin lift audit
+        run: python scripts/audit_t307_analytic_jitterbug_spin_lift.py
+      - name: Unit tests
+        run: python -m unittest tests.test_t307_analytic_jitterbug_spin_lift -v

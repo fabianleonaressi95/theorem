@@ -1,0 +1,147 @@
+{
+  "sector_dims": {
+    "1": 1,
+    "7_L": 7,
+    "7_R": 7,
+    "49": 49
+  },
+  "coupling_table": {
+    "1 x 1": {
+      "1": {
+        "rank": 1,
+        "channel_dim": 1
+      }
+    },
+    "1 x 7_L": {
+      "7_L": {
+        "rank": 7,
+        "channel_dim": 7
+      }
+    },
+    "1 x 7_R": {
+      "7_R": {
+        "rank": 7,
+        "channel_dim": 7
+      }
+    },
+    "1 x 49": {
+      "49": {
+        "rank": 49,
+        "channel_dim": 49
+      }
+    },
+    "7_L x 1": {
+      "7_L": {
+        "rank": 7,
+        "channel_dim": 7
+      }
+    },
+    "7_L x 7_L": {
+      "1": {
+        "rank": 1,
+        "channel_dim": 49
+      },
+      "7_L": {
+        "rank": 7,
+        "channel_dim": 49
+      }
+    },
+    "7_L x 7_R": {
+      "49": {
+        "rank": 49,
+        "channel_dim": 49
+      }
+    },
+    "7_L x 49": {
+      "7_R": {
+        "rank": 7,
+        "channel_dim": 343
+      },
+      "49": {
+        "rank": 49,
+        "channel_dim": 343
+      }
+    },
+    "7_R x 1": {
+      "7_R": {
+        "rank": 7,
+        "channel_dim": 7
+      }
+    },
+    "7_R x 7_L": {
+      "49": {
+        "rank": 49,
+        "channel_dim": 49
+      }
+    },
+    "7_R x 7_R": {
+      "1": {
+        "rank": 1,
+        "channel_dim": 49
+      },
+      "7_R": {
+        "rank": 7,
+        "channel_dim": 49
+      }
+    },
+    "7_R x 49": {
+      "7_L": {
+        "rank": 7,
+        "channel_dim": 343
+      },
+      "49": {
+        "rank": 49,
+        "channel_dim": 343
+      }
+    },
+    "49 x 1": {
+      "49": {
+        "rank": 49,
+        "channel_dim": 49
+      }
+    },
+    "49 x 7_L": {
+      "7_R": {
+        "rank": 7,
+        "channel_dim": 343
+      },
+      "49": {
+        "rank": 49,
+        "channel_dim": 343
+      }
+    },
+    "49 x 7_R": {
+      "7_L": {
+        "rank": 7,
+        "channel_dim": 343
+      },
+      "49": {
+        "rank": 49,
+        "channel_dim": 343
+      }
+    },
+    "49 x 49": {
+      "1": {
+        "rank": 1,
+        "channel_dim": 2401
+      },
+      "7_L": {
+        "rank": 7,
+        "channel_dim": 2401
+      },
+      "7_R": {
+        "rank": 7,
+        "channel_dim": 2401
+      },
+      "49": {
+        "rank": 49,
+        "channel_dim": 2401
+      }
+    }
+  },
+  "interpretation": {
+    "rule": "P_C((P_A f)(P_B g)) nonzero channels with ranks; NULL = identically zero for all f,g",
+    "note": "ranks are dimensions of the image of the bilinear product map into sector C"
+  },
+  "verdict": "see table; compare with twisted-Leibniz defect sectors in Q6_LEIBNIZ_SECTORS.json"
+}

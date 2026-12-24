@@ -1,0 +1,29 @@
+name: FPS Q6 Dirac link transport benchmark
+on:
+  push:
+    paths:
+      - "scripts/audit_fps_q6_dirac_link_transport.py"
+      - "tests/test_fps_q6_dirac_link_transport.py"
+      - "research/FPS_Q6_DIRAC_LINK_TRANSPORT_2026-12-13.md"
+      - ".github/workflows/fps-q6-dirac-link-transport.yml"
+  pull_request:
+    paths:
+      - "scripts/audit_fps_q6_dirac_link_transport.py"
+      - "tests/test_fps_q6_dirac_link_transport.py"
+      - "research/FPS_Q6_DIRAC_LINK_TRANSPORT_2026-12-13.md"
+      - ".github/workflows/fps-q6-dirac-link-transport.yml"
+jobs:
+  dirac-links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy scipy
+      - run: python scripts/audit_fps_q6_dirac_link_transport.py
+      - run: python -m unittest tests.test_fps_q6_dirac_link_transport -v
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fps-q6-dirac-link-transport
+          path: research/data/FPS_Q6_DIRAC_LINK_TRANSPORT_2026-12-13.json

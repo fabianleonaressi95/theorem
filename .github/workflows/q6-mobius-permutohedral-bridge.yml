@@ -1,0 +1,43 @@
+name: Q6 Möbius–permutohedral bridge T247
+
+on:
+  push:
+    branches: ["research/q6-mobius-permutohedral-bridge-t247"]
+    paths:
+      - "scripts/audits/q6_mobius_permutohedral_bridge.py"
+      - "tests/test_q6_mobius_permutohedral_bridge.py"
+      - "theorems/T247-q6-mobius-permutohedral-monodromy-obstruction.md"
+      - ".github/workflows/q6-mobius-permutohedral-bridge.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/q6_mobius_permutohedral_bridge.py"
+      - "tests/test_q6_mobius_permutohedral_bridge.py"
+      - "theorems/T247-q6-mobius-permutohedral-monodromy-obstruction.md"
+      - ".github/workflows/q6-mobius-permutohedral-bridge.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-mobius-permutohedral:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test runner
+        run: python -m pip install pytest
+      - name: Run exact bridge tests
+        run: python -m pytest -q tests/test_q6_mobius_permutohedral_bridge.py
+      - name: Emit exact certificate
+        run: |
+          mkdir -p reports
+          python scripts/audits/q6_mobius_permutohedral_bridge.py > reports/Q6_MOBIUS_PERMUTOHEDRAL_BRIDGE.json
+      - name: Upload exact certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: Q6-MOBIUS-PERMUTOHEDRAL-BRIDGE-T247
+          path: reports/Q6_MOBIUS_PERMUTOHEDRAL_BRIDGE.json
+          retention-days: 90

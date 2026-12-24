@@ -1,0 +1,28 @@
+name: Q6 selected 3D link global topology diagnostics
+
+on:
+  push:
+    paths:
+      - "scripts/audits/q6_selected_3d_link_global_diagnostic.py"
+      - "tests/test_q6_selected_3d_link_global_diagnostic.py"
+      - ".github/workflows/q6-selected-3d-link-global-diagnostic.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/q6_selected_3d_link_global_diagnostic.py"
+      - "tests/test_q6_selected_3d_link_global_diagnostic.py"
+      - ".github/workflows/q6-selected-3d-link-global-diagnostic.yml"
+  workflow_dispatch:
+
+jobs:
+  global-diagnostics:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install pytest
+      - name: Audit all selected 3D link states
+        run: python scripts/audits/q6_selected_3d_link_global_diagnostic.py
+      - name: Run regression tests
+        run: python -m pytest -q tests/test_q6_selected_3d_link_global_diagnostic.py

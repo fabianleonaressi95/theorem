@@ -1,0 +1,29 @@
+name: Q6 SU2 link connection and covariant Laplacian
+on:
+  push:
+    paths:
+      - "scripts/audit_q6_su2_link_laplacian.py"
+      - "tests/test_q6_su2_link_laplacian.py"
+      - "research/Q6_SU2_LINK_LAPLACIAN_2026-12-13.md"
+      - ".github/workflows/q6-su2-link-laplacian.yml"
+  pull_request:
+    paths:
+      - "scripts/audit_q6_su2_link_laplacian.py"
+      - "tests/test_q6_su2_link_laplacian.py"
+      - "research/Q6_SU2_LINK_LAPLACIAN_2026-12-13.md"
+      - ".github/workflows/q6-su2-link-laplacian.yml"
+jobs:
+  link-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy
+      - run: python scripts/audit_q6_su2_link_laplacian.py
+      - run: python -m unittest tests.test_q6_su2_link_laplacian -v
+      - uses: actions/upload-artifact@v4
+        with:
+          name: q6-su2-link-laplacian
+          path: research/data/Q6_SU2_LINK_LAPLACIAN_2026-12-13.json

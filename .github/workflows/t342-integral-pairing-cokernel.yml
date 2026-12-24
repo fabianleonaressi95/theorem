@@ -1,0 +1,26 @@
+name: T342 integral pairing cokernel
+on:
+  push:
+    branches:
+      - research/t342-integral-pairing-cokernel
+  pull_request:
+    paths:
+      - "scripts/audits/t342_integral_pairing_cokernel.py"
+      - "tests/test_t342_*.py"
+      - "research/t342_integral_pairing_cokernel/**"
+      - ".github/workflows/t342-integral-pairing-cokernel.yml"
+permissions:
+  contents: read
+jobs:
+  exact-cokernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run T342 exact cokernel audit
+        run: python scripts/audits/t342_integral_pairing_cokernel.py
+      - name: Run T342 tests
+        run: python -m unittest discover -s tests -p 'test_t342_*.py'

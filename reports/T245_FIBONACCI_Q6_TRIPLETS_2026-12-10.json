@@ -1,0 +1,116 @@
+{
+  "title": "T245 Fibonacci-Q6 combinatorial certificate",
+  "status": "EXACT_CERTIFICATE",
+  "composition_counts_1_to_13": [
+    1,
+    2,
+    3,
+    5,
+    8,
+    13,
+    21,
+    34,
+    55,
+    89,
+    144,
+    233,
+    377
+  ],
+  "n7_boundary_encoding": "1=cut; 0=continue within a part of size 2",
+  "admissibility": "no adjacent 00",
+  "hexagram_count": 21,
+  "hexagrams": [
+    "010101",
+    "010110",
+    "010111",
+    "011010",
+    "011011",
+    "011101",
+    "011110",
+    "011111",
+    "101010",
+    "101011",
+    "101101",
+    "101110",
+    "101111",
+    "110101",
+    "110110",
+    "110111",
+    "111010",
+    "111011",
+    "111101",
+    "111110",
+    "111111"
+  ],
+  "reversal_fixed_words": [
+    "011110",
+    "101101",
+    "111111"
+  ],
+  "reversal_orbit_count": 12,
+  "reversal_orbits": [
+    [
+      "010101",
+      "101010"
+    ],
+    [
+      "010110",
+      "011010"
+    ],
+    [
+      "010111",
+      "111010"
+    ],
+    [
+      "011011",
+      "110110"
+    ],
+    [
+      "011101",
+      "101110"
+    ],
+    [
+      "011110",
+      "011110"
+    ],
+    [
+      "011111",
+      "111110"
+    ],
+    [
+      "101011",
+      "110101"
+    ],
+    [
+      "101101",
+      "101101"
+    ],
+    [
+      "101111",
+      "111101"
+    ],
+    [
+      "110111",
+      "111011"
+    ],
+    [
+      "111111",
+      "111111"
+    ]
+  ],
+  "discrete_tensor_signature_count": 20,
+  "discrete_tensor_collision_classes": [
+    [
+      "010101",
+      "101010"
+    ]
+  ],
+  "reversal_fixed_tensor_signature_representatives": [
+    "010101",
+    "011110",
+    "101010",
+    "101101",
+    "111111"
+  ],
+  "archive_matrix_transporter_test": "OPEN_NOT_RUN_IN_THIS_CERTIFICATE"
+}

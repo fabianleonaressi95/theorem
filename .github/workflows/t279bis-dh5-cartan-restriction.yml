@@ -1,0 +1,32 @@
+name: T279-bis period-5 H3 Cartan restriction
+on:
+  push:
+    paths:
+      - "audits/t279bis_dh5_cartan_restriction.py"
+      - "tests/test_t279bis_dh5_cartan_restriction.py"
+      - "audits/dh_q6_central_phase_operator.py"
+      - "audits/t279_h3_q6_plaquette_intertwiner.py"
+      - "audits/t284_h3_q6_noncentral_fourier_blocks.py"
+      - ".github/workflows/t279bis-dh5-cartan-restriction.yml"
+  pull_request:
+    paths:
+      - "audits/t279bis_dh5_cartan_restriction.py"
+      - "tests/test_t279bis_dh5_cartan_restriction.py"
+      - "audits/dh_q6_central_phase_operator.py"
+      - "audits/t279_h3_q6_plaquette_intertwiner.py"
+      - "audits/t284_h3_q6_noncentral_fourier_blocks.py"
+      - ".github/workflows/t279bis-dh5-cartan-restriction.yml"
+  workflow_dispatch:
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install numpy
+      - name: Run exact restriction audit
+        run: python -m audits.t279bis_dh5_cartan_restriction
+      - name: Run regression tests
+        run: python -m unittest tests.test_t279bis_dh5_cartan_restriction -v

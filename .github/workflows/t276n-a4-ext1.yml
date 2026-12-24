@@ -1,0 +1,28 @@
+name: T276-N A4 Ext1 comparison
+
+on:
+  push:
+    paths:
+      - "scripts/audits/t276n_a4_ext1.py"
+      - "tests/test_t276n_a4_ext1.py"
+      - ".github/workflows/t276n-a4-ext1.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/t276n_a4_ext1.py"
+      - "tests/test_t276n_a4_ext1.py"
+      - ".github/workflows/t276n-a4-ext1.yml"
+
+jobs:
+  exact-a4-ext1:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run exact Ext1 audit
+        run: PYTHONPATH=. python3 scripts/audits/t276n_a4_ext1.py
+      - name: Run regression tests
+        run: PYTHONPATH=. python3 -m unittest tests.test_t276n_a4_ext1 -v
+      - name: Re-run indecomposable decomposition tests
+        run: PYTHONPATH=. python3 -m unittest tests.test_t276m_a4_indecomposables -v

@@ -1,0 +1,35 @@
+name: Q6 Möbius curvature and cycle-cover audit (T248)
+
+on:
+  push:
+    branches:
+      - research/q6-mobius-curvature-cover-t248
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'scripts/audits/q6_mobius_curvature_cover_t248.py'
+      - 'tests/test_q6_mobius_curvature_cover_t248.py'
+      - 'scripts/audits/q6_mobius_permutohedral_bridge.py'
+      - '.github/workflows/q6-mobius-curvature-cover-t248.yml'
+
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test dependency
+        run: python -m pip install pytest
+      - name: Run T248 exact tests
+        run: python -m pytest -q tests/test_q6_mobius_curvature_cover_t248.py
+      - name: Emit machine-readable certificate
+        run: python scripts/audits/q6_mobius_curvature_cover_t248.py > q6_mobius_curvature_cover_t248.json
+      - name: Upload certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: Q6-MOBIUS-CURVATURE-COVER-T248
+          path: q6_mobius_curvature_cover_t248.json
+          if-no-files-found: error

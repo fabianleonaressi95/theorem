@@ -1,0 +1,33 @@
+name: Q6 smooth twisted Weitzenboeck audit
+
+on:
+  push:
+    paths:
+      - "src/q6_smooth_cartan.py"
+      - "src/q6_smooth_weitzenboeck.py"
+      - "tests/test_q6_smooth_weitzenboeck.py"
+      - ".github/workflows/q6-smooth-weitzenboeck.yml"
+  pull_request:
+    paths:
+      - "src/q6_smooth_cartan.py"
+      - "src/q6_smooth_weitzenboeck.py"
+      - "tests/test_q6_smooth_weitzenboeck.py"
+      - ".github/workflows/q6-smooth-weitzenboeck.yml"
+
+jobs:
+  smooth-weitzenboeck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --upgrade pip numpy pytest
+      - run: python -m pytest -q tests/test_q6_smooth_weitzenboeck.py
+      - name: Emit reproducible report
+        run: |
+          python - <<'PY'
+          import json
+          from src.q6_smooth_weitzenboeck import smooth_weitzenboeck_report
+          print(json.dumps(smooth_weitzenboeck_report(), indent=2))
+          PY

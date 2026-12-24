@@ -1,0 +1,41 @@
+TAVOLA 2 — Nascita delle relazioni geometriche
+
+ 
+
+® Due punti distinti A e B. @ La distanza d(A,B). Segmento. @ La retta passante per A e B. @ Il piano contenente la retta.
+(unica per incidenza) (incidenze nel piano)
+
+ 
+
+ 
+
+  
+ 
+
+ 
+   
+ 
+
+  
+ 
+
+Solo insiemi. Nessuna distanza, La metrica è una struttura aggiunti L'incidenza è una struttura aggiunti Il piano è una struttura di incidenza:
+
+assegna una distanza al segmento AB. esiste una e una sola retta per due punti distinti. la retta giace nel piano e ne contiene infiniti punti.
+
+nessuna retta, nessun piano.
+
+ 
+
+ 
+
+ 
+
+10, Importante: metrica (distanza) e incidenza (rette e piano) sono strutture aggiuntive,
+
+non derivabili da un unico punto. Nascono come dati indipendenti.
+
+ 
+
+ 
+

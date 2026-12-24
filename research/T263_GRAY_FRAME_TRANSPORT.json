@@ -1,0 +1,470 @@
+{
+  "counts": {
+    "cube_face_cycles": 6,
+    "hinges": 12,
+    "panels": 8
+  },
+  "defect_field_candidates": {
+    "closed_sphere_reference_charge_sr": 12.566370614359172,
+    "coordination_values": [
+      2
+    ],
+    "interpretation": "eight panels alone are not a closed triangulated sphere; excess Frank charge must be carried by the rhombus-subdivision/refined complex -- candidate, not proven",
+    "max_abs_joint_defect_sr": 4.188790204786391,
+    "mean_defect_per_joint_sr": [
+      4.1887902047863905,
+      4.1887902047863905,
+      4.1887902047863905,
+      4.1887902047863905,
+      4.1887902047863905,
+      4.1887902047863905,
+      4.1887902047863905,
+      4.1887902047863905,
+      4.1887902047863905,
+      4.1887902047863905,
+      4.1887902047863905,
+      4.1887902047863905
+    ],
+    "total_frank_charge_sr_max": 50.26548245743671,
+    "total_frank_charge_sr_mean": 50.26548245743672,
+    "total_frank_charge_sr_min": 50.2654824574367
+  },
+  "epistemic_status": {
+    "burgers_dislocation_vector": "OPEN",
+    "frame_field_continuity_and_rigidity": "NUMERIC",
+    "hinge_graph_cube_Q3": "EXACT_COMBINATORIAL",
+    "jitterbug_theta_gamma_identification": "OPEN",
+    "joint_axis_angle_invariant": "EXACT_FROM_STACHEL_SOURCE",
+    "normal_solid_angle_holonomy": "NUMERIC_EXACT_FORMULA",
+    "panel_complex_angle_defect": "NUMERIC_CANDIDATE",
+    "panel_complex_is_closed_triangulation": "FALSE_BY_CHARGE_COUNT",
+    "physical_phase_transport_T098_T101": "OPEN",
+    "refined_complex_defect_field": "OPEN",
+    "relative_transforms_G_ij": "NUMERIC",
+    "six_sector_to_eight_panel_map": "OPEN"
+  },
+  "graph": "hinge graph on eight sign-triple panels is the cube graph Q3 (8 vertices, 12 edges); consecutive hinges differ in exactly one sign coordinate",
+  "invariants": {
+    "note": "joint axis angle is constant in t by the Stachel construction; frame relative-rotation angles are a different quantity and are reported separately",
+    "panel_axis_angle_is_arccos_1_3": true,
+    "panel_axis_angle_rad": 1.230959417340775
+  },
+  "model": "Stachel HEUREKA M_O eight-panel reconstruction, parameter t",
+  "normal_holonomy_solid_angles": [
+    {
+      "cycle": {
+        "fixed_coord": 0,
+        "fixed_sign": 1,
+        "panels": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            -1
+          ],
+          [
+            1,
+            -1,
+            -1
+          ],
+          [
+            1,
+            -1,
+            1
+          ]
+        ],
+        "solid_angle_sr": -2.0943951023931953
+      },
+      "solid_angle_sr_max": -2.0943951023931953,
+      "solid_angle_sr_mean": -2.0943951023931957,
+      "solid_angle_sr_min": -2.0943951023931966
+    },
+    {
+      "cycle": {
+        "fixed_coord": 0,
+        "fixed_sign": -1,
+        "panels": [
+          [
+            -1,
+            1,
+            1
+          ],
+          [
+            -1,
+            1,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            1
+          ]
+        ],
+        "solid_angle_sr": 2.0943951023931953
+      },
+      "solid_angle_sr_max": 2.0943951023931966,
+      "solid_angle_sr_mean": 2.0943951023931957,
+      "solid_angle_sr_min": 2.0943951023931953
+    },
+    {
+      "cycle": {
+        "fixed_coord": 1,
+        "fixed_sign": 1,
+        "panels": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            -1
+          ],
+          [
+            -1,
+            1,
+            -1
+          ],
+          [
+            -1,
+            1,
+            1
+          ]
+        ],
+        "solid_angle_sr": 2.0943951023931966
+      },
+      "solid_angle_sr_max": 2.0943951023931966,
+      "solid_angle_sr_mean": 2.0943951023931953,
+      "solid_angle_sr_min": 2.0943951023931953
+    },
+    {
+      "cycle": {
+        "fixed_coord": 1,
+        "fixed_sign": -1,
+        "panels": [
+          [
+            1,
+            -1,
+            1
+          ],
+          [
+            1,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            1
+          ]
+        ],
+        "solid_angle_sr": -2.0943951023931966
+      },
+      "solid_angle_sr_max": -2.0943951023931953,
+      "solid_angle_sr_mean": -2.0943951023931953,
+      "solid_angle_sr_min": -2.0943951023931966
+    },
+    {
+      "cycle": {
+        "fixed_coord": 2,
+        "fixed_sign": 1,
+        "panels": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            -1,
+            1
+          ],
+          [
+            -1,
+            -1,
+            1
+          ],
+          [
+            -1,
+            1,
+            1
+          ]
+        ],
+        "solid_angle_sr": -2.094395102393195
+      },
+      "solid_angle_sr_max": -2.094395102393195,
+      "solid_angle_sr_mean": -2.0943951023931953,
+      "solid_angle_sr_min": -2.094395102393196
+    },
+    {
+      "cycle": {
+        "fixed_coord": 2,
+        "fixed_sign": -1,
+        "panels": [
+          [
+            1,
+            1,
+            -1
+          ],
+          [
+            1,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            1,
+            -1
+          ]
+        ],
+        "solid_angle_sr": 2.094395102393195
+      },
+      "solid_angle_sr_max": 2.094395102393196,
+      "solid_angle_sr_mean": 2.0943951023931953,
+      "solid_angle_sr_min": 2.094395102393195
+    }
+  ],
+  "per_hinge_relative_rotation": {
+    "0": {
+      "max_rad": 1.9106332362490188,
+      "mean_rad": 1.9106332362490188,
+      "min_rad": 1.9106332362490184,
+      "pair": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          -1
+        ]
+      ]
+    },
+    "1": {
+      "max_rad": 1.9106332362490188,
+      "mean_rad": 1.9106332362490188,
+      "min_rad": 1.9106332362490184,
+      "pair": [
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "10": {
+      "max_rad": 1.9106332362490188,
+      "mean_rad": 1.9106332362490188,
+      "min_rad": 1.9106332362490184,
+      "pair": [
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          -1,
+          -1,
+          1
+        ]
+      ]
+    },
+    "11": {
+      "max_rad": 1.9106332362490188,
+      "mean_rad": 1.9106332362490188,
+      "min_rad": 1.9106332362490184,
+      "pair": [
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "2": {
+      "max_rad": 1.9106332362490188,
+      "mean_rad": 1.9106332362490188,
+      "min_rad": 1.9106332362490184,
+      "pair": [
+        [
+          -1,
+          1,
+          1
+        ],
+        [
+          -1,
+          1,
+          -1
+        ]
+      ]
+    },
+    "3": {
+      "max_rad": 1.9106332362490188,
+      "mean_rad": 1.9106332362490188,
+      "min_rad": 1.9106332362490184,
+      "pair": [
+        [
+          -1,
+          -1,
+          1
+        ],
+        [
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "4": {
+      "max_rad": 1.9106332362490188,
+      "mean_rad": 1.9106332362490188,
+      "min_rad": 1.9106332362490184,
+      "pair": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          -1,
+          1
+        ]
+      ]
+    },
+    "5": {
+      "max_rad": 1.9106332362490188,
+      "mean_rad": 1.9106332362490188,
+      "min_rad": 1.9106332362490184,
+      "pair": [
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "6": {
+      "max_rad": 1.9106332362490188,
+      "mean_rad": 1.9106332362490188,
+      "min_rad": 1.9106332362490184,
+      "pair": [
+        [
+          -1,
+          1,
+          1
+        ],
+        [
+          -1,
+          -1,
+          1
+        ]
+      ]
+    },
+    "7": {
+      "max_rad": 1.9106332362490188,
+      "mean_rad": 1.9106332362490188,
+      "min_rad": 1.9106332362490184,
+      "pair": [
+        [
+          -1,
+          1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "8": {
+      "max_rad": 1.9106332362490188,
+      "mean_rad": 1.9106332362490188,
+      "min_rad": 1.9106332362490184,
+      "pair": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          -1,
+          1,
+          1
+        ]
+      ]
+    },
+    "9": {
+      "max_rad": 1.9106332362490188,
+      "mean_rad": 1.9106332362490188,
+      "min_rad": 1.9106332362490184,
+      "pair": [
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          -1,
+          1,
+          -1
+        ]
+      ]
+    }
+  },
+  "residuals": {
+    "max_frame_determinant_error": 4.440892098500626e-16,
+    "max_frame_lipschitz_per_dt": 4.850829787254186,
+    "max_frame_orthonormality_error": 2.220446049250313e-16,
+    "max_hinge_transform_lipschitz_per_dt": 8.31976411630665
+  },
+  "sample_count": 19,
+  "status": "PASS_NUMERIC_FRAME_TRANSPORT",
+  "t_range": [
+    0.1,
+    0.9
+  ],
+  "warnings": [
+    "G_ij(t)=F_i(t)^{-1}F_j(t) telescopes to identity on closed loops; holonomy is instead measured by the spherical solid angle of the outward-normal polygon, a different invariant.",
+    "The Stachel parameter t is not identified with Fuller/Jitterbug theta or gamma angles.",
+    "No T098/T101 phase, Vesica angle, pentagonal alpha, or 64-TG embedding is equated with panel motion."
+  ]
+}

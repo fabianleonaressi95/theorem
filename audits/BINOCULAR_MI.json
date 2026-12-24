@@ -1,0 +1,59 @@
+{
+  "stimuli": 1617,
+  "sigma": 0.05,
+  "nobs": 300,
+  "zone_map": "corrected bijective band x v_sign",
+  "convergence": {
+    "60": {
+      "I64": 3.0521168464117183,
+      "I8": 2.0241301720733986,
+      "I4": 0.7526025388613802
+    },
+    "150": {
+      "I64": 2.9990065941490593,
+      "I8": 2.0030961060943087,
+      "I4": 0.7475365703994642
+    },
+    "300": {
+      "I64": 2.97787723294246,
+      "I8": 1.998154005704342,
+      "I4": 0.746783951762088
+    },
+    "900": {
+      "I64": 2.964112660047607,
+      "I8": 1.9941248263124531,
+      "I4": 0.744266805538728
+    }
+  },
+  "mutual_information": {
+    "I_S_Z64_binocular_bits": {
+      "mean": 2.9746069064869,
+      "std": 0.0013572028504219857,
+      "ci95": [
+        2.971946788900073,
+        2.977267024073727
+      ]
+    },
+    "I_S_Z8_monocular_bits": {
+      "mean": 1.997633092848146,
+      "std": 0.0013355798012917037
+    },
+    "I_S_sector4_bits": {
+      "mean": 0.7481968160751777,
+      "std": 0.0008631219227007449
+    },
+    "second_eye_gain_bits": 0.9769738136387538,
+    "fine_structure_gain_bits": 2.226410090411722
+  },
+  "interpretation": {
+    "binocular_vs_monocular": "I64 - I8 = information added by second eye",
+    "sector_vs_full": "I64 - I4 = information in fine structure beyond the 4 ANOVA sectors -- measures whether the 49 mixed modes carry distinguishable signal",
+    "max_bits": 6.0
+  },
+  "verdict": {
+    "true_binocular_MI": "computed on 64-state channel",
+    "uncertainty": "bootstrap replicates, CI reported",
+    "honest_limits": "MI is channel capacity under this noise model, NOT ideal-observer performance (needs decision task + loss); zone edges are quantile-fixed on synthetic scene",
+    "status": "binocular channel audited; second-eye and 49-sector contributions quantified"
+  }
+}
