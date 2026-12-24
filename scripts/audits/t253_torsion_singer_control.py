@@ -86,8 +86,8 @@ def cartan_torsion_transport_control():
     torsion_2 = Fraction(0)
     curvature = Fraction(0)  # d( tau dx )=0 and omega wedge omega=0.
 
-    alpha_lr = -tau * length
-    alpha_rl = +tau * length
+    alpha_lr = +tau * length
+    alpha_rl = -tau * length
 
     # Minimal directed binocular response: left/right are opposite transports.
     v_left, v_right = alpha_lr, alpha_rl
@@ -99,14 +99,14 @@ def cartan_torsion_transport_control():
     assert curvature == 0
     assert alpha_rl == -alpha_lr
     assert v_plus == 0
-    assert v_minus == tau * length
+    assert v_minus == -tau * length
 
     # Reverse torsion orientation: torsion and antisymmetric response are odd;
     # the symmetric response remains invariant.
     tau_reversed = -tau
     torsion_1_reversed = tau_reversed
-    alpha_lr_reversed = -tau_reversed * length
-    alpha_rl_reversed = +tau_reversed * length
+    alpha_lr_reversed = +tau_reversed * length
+    alpha_rl_reversed = -tau_reversed * length
     v_plus_reversed = (alpha_lr_reversed + alpha_rl_reversed) / 2
     v_minus_reversed = (alpha_rl_reversed - alpha_lr_reversed) / 2
 
