@@ -1,0 +1,29 @@
+name: Q6 discrete torsion audit
+
+on:
+  push:
+    branches:
+      - research/q6-discrete-torsion-global-audit
+    paths:
+      - scripts/audits/q6_discrete_torsion_global_audit.py
+      - research/q6_discrete_torsion/**
+      - .github/workflows/q6-discrete-torsion-audit.yml
+  pull_request:
+    branches:
+      - main
+    paths:
+      - scripts/audits/q6_discrete_torsion_global_audit.py
+      - research/q6_discrete_torsion/**
+      - .github/workflows/q6-discrete-torsion-audit.yml
+
+jobs:
+  exact-integer-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run exact Q6 torsion audit
+        run: python3 scripts/audits/q6_discrete_torsion_global_audit.py
