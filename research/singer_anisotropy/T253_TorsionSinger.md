@@ -166,3 +166,34 @@ Under \(\tau\mapsto-\tau\), the torsion and \(V_-\) change sign, while \(V_+\) r
 **Scope warning:** this is a Cartan-geometric toy model, not yet a derivation of human binocular vision, Panum's fusional area, or Vieth–Müller geometry. The assignment of the two directed transports to the two eye channels is a modeling choice. To apply it to Q6, one must construct a discrete/continuous solder form and connection on the relevant binocular state bundle, specify the eye-exchange involution, and derive the response map rather than stipulate it.
 
 The companion audit checks the exact coefficient identities and the reversal parity using rational arithmetic; it does not claim a Lean proof or a Q6 realization.
+
+
+## 9. Discrete bridge to the Q6 square complex
+
+The continuous toy model suggests the correct discrete object is not a scalar weight on vertices, but an affine frame transport on oriented edges. On each oriented edge \(i\to j\), assign
+\[
+A_{ij}=(G_{ij},t_{ij})\in SE(2),
+\]
+where \(G_{ij}\in SO(2)\) transports frames and \(t_{ij}\in\mathbb R^2\) is the solder/translation part. Use the semidirect-product law
+\[
+(G,t)(H,u)=(GH,\,t+Gu),\qquad
+(G,t)^{-1}=(G^{-1},-G^{-1}t).
+\]
+For an oriented square \(f=(0,1,2,3,0)\) in the Q6 2-skeleton, define its affine loop transport by
+\[
+A_f=A_{01}A_{12}A_{23}A_{30}=(H_f,T_f).
+\]
+Here \(H_f\) is the rotational holonomy (curvature channel), while \(T_f\) is the translational holonomy (a discrete torsion candidate). This is the finite affine/Cartan analogue of separating curvature from torsion. Its precise relation to the continuum torsion 2-form requires a compatible solder form and a refinement/limit theorem; it is not automatic from the graph alone.
+
+An exact one-square control takes all \(G_{ij}=I\) and translations
+\[
+t_{01}=(1,0),\quad t_{12}=(0,1),\quad
+t_{23}=(-1,0),\quad t_{30}=(0,0).
+\]
+Then
+\[
+H_f=I,\qquad T_f=(0,1)\ne0.
+\]
+Reversing the square gives \(A_f^{-1}=(I,(0,-1))\): the curvature channel is unchanged and the oriented translational/torsion candidate changes sign. This is the discrete parity control that can be implemented face-by-face on the 240 squares of Q6.
+
+**Q6 construction still OPEN:** choose a single edge assignment on all 192 oriented cubical edges (with \(A_{ji}=A_{ij}^{-1}\)); compute \((H_f,T_f)\) on all 240 squares; define the Singer pullback and the left-right exchange on the same bundle; then test whether the torsion-odd component couples to the binocular antisymmetric channel. The one-square certificate is only a local control, not a global Q6 solution.
