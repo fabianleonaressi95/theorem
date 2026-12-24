@@ -167,9 +167,10 @@ Consequently, a cochain with nonzero square defect cannot be invariant under
 the full translation subgroup with trivial fibre action, and hence cannot
 be fully \(B_6\)-equivariant in that restricted sense.
 
-This is not a no-go result for a nontrivial representation
-\(\rho:B_6\to GL(2,\mathbb Z)\). Classifying such representations and the
-stabilizer of the concrete cochain/connection remains OPEN.
+The representation-theoretic analysis in Section 8.1 strengthens this:
+for every rank-two rational fibre representation, full B6-equivariance
+forces the edge cochain to be sign-alternating and therefore closed.
+Higher-rank representations and proper symmetry subgroups remain OPEN.
 
 ## 8. Exact obstruction to a \(B_6\)-intertwiner for the chosen coframe and connection
 
