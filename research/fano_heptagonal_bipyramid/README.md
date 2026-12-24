@@ -238,3 +238,50 @@ This sheaf Laplacian acts on the 9 bipyramid vertex stalks. The Q6 quotient acts
 Run the commands **python -m unittest discover -s research/fano_heptagonal_bipyramid -v** and **python research/fano_heptagonal_bipyramid/q6_fano_sheaf_comparison.py**.
 
 The comparison is exact over the integers (and uses rational elimination only for the small sheaf rank check). It establishes the operator identities and obstructions stated here; it does not establish a Bochner--Weitzenböck curvature inequality.
+
+
+## 6. Cochain pullback versus cellular Hodge Laplacians
+
+The chain map induces a cochain pullback
+\[
+P_k=\Delta_\#^{\,T}:C^k(Q_3;\mathbb Z)\longrightarrow C^k(Q_6;\mathbb Z).
+\]
+With the standard orthonormal cubical-cell bases, the audit constructs the
+integer boundary matrices and the cellular Hodge operators
+\[
+\mathcal L_k=d_{k-1}d_{k-1}^{*}+d_k^{*}d_k,
+\]
+omitting terms outside degrees 0, 1, 2. It checks the cochain identity
+\[
+d_{Q_6}P_k=P_{k+1}d_{Q_3},\qquad k=0,1,
+\]
+exactly; both checks pass.
+
+**The corresponding Hodge-Laplacian intertwining does not hold** for these
+standard inner products:
+\[
+\mathcal L^{Q_6}_kP_k\ne P_k\mathcal L^{Q_3}_k
+\quad (k=0,1,2).
+\]
+The exact sparse-integer matrix comparison reports the following numbers
+of nonzero entries in the difference and maximum absolute entry:
+
+| Degree | Nonzero entries | Maximum absolute entry |
+|---:|---:|---:|
+| 0 | 256 | 3 |
+| 1 | 576 | 4 |
+| 2 | 960 | 4 |
+
+The tests also require a concrete nonzero matrix witness in every degree.
+This is not a numerical-roundoff effect. The chain map preserves the
+coboundary, but its pullback is not an isometry and does not preserve the
+adjoint operators for the standard cell inner products. Therefore the
+previous vertex-graph factor-two identity must not be generalized to
+higher cellular degrees.
+
+This obstruction is specific to the stated inner products and quotient
+pullback. It does not rule out a weighted inner product, a normalized
+transfer/averaging operator, or a separately constructed sheaf morphism.
+Those would be new constructions and must be defined and audited before
+any intertwining or Bochner--Weitzenböck claim is made. The bipyramid scalar
+sheaf remains a separate object at this stage.
