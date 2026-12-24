@@ -8,6 +8,7 @@ ranks exact over Q. The script has no third-party dependencies.
 from __future__ import annotations
 
 import json
+from math import comb
 
 N = 6
 P = 1_000_003
@@ -160,6 +161,14 @@ def main() -> None:
         assert len(nonzero_off_diagonal) == 5
         assert set(nonzero_off_diagonal) == {-1}
         assert (len(lower), len(upper), len(transverse), len(parallel)) == (10, 15, 10, 5)
+        expected_parallel = {
+            EDGE_INDEX[(edge[0] ^ (1 << j), edge[1])]
+            for j in range(N) if j != edge[1]
+        }
+        actual_parallel = {
+            k for k in range(192) if k != edge_number and h1[edge_number][k] != 0
+        }
+        assert actual_parallel == expected_parallel
         # Definition 3.1: F_ee = H_ee - sum_{e' != e} |H_ee'|.
         forman_values.append(diagonal - absolute_off_diagonal_sum)
 
@@ -255,6 +264,15 @@ def main() -> None:
                 sum(abs(h1[k][j]) for j in range(192) if j != k) for k in range(192)
             )),
             "forman_block_each": "2 * I_5",
+            "bochner_positive_eigenvalues": [
+                {"eigenvalue": 2 * k, "multiplicity": 6 * comb(5, k)}
+                for k in range(6)
+            ],
+            "hodge_degree_one_spectrum": [
+                {"eigenvalue": 2 + 2 * k, "multiplicity": 30 * comb(5, k)}
+                for k in range(6)
+            ],
+            "hodge_degree_one_spectral_gap": 2,
             "forman_positive_definite": True,
             "bochner_part_positive_semidefinite": True,
         },
