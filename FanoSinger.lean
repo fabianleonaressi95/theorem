@@ -93,4 +93,34 @@ theorem v2_nonzero : v2 0 = 1 := by
 theorem v3_nonzero : v3 1 = 1 := by
   decide
 
+def commonLines (a b : Index) : Finset Index :=
+  Finset.univ.filter (fun k => Incident k a ∧ Incident k b)
+
+theorem commonLines_card :
+    ∀ a b : Index, a ≠ b →
+      (commonLines a b).card = 1 := by
+  classical
+  intro a b hab
+  fin_cases a <;> fin_cases b <;>
+    norm_num at hab <;> decide
+
+theorem unique_line_through_pair :
+    ∀ a b : Index, a ≠ b →
+      ∃! k : Index, Incident k a ∧ Incident k b := by
+  classical
+  intro a b hab
+  have hcard : (commonLines a b).card = 1 :=
+    commonLines_card a b hab
+  obtain ⟨k, hk⟩ := Finset.card_eq_one.mp hcard
+  refine ⟨k, ?_, ?_⟩
+  · have hmem : k ∈ commonLines a b := by
+      rw [hk]
+      simp
+    exact (Finset.mem_filter.mp hmem).2
+  · intro y hy
+    have hmem : y ∈ commonLines a b :=
+      Finset.mem_filter.mpr ⟨Finset.mem_univ y, hy⟩
+    rw [hk] at hmem
+    exact Finset.mem_singleton.mp hmem
+
 end FanoSinger
