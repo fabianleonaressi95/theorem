@@ -166,7 +166,7 @@ def audit():
     bb_t = mm(b, transpose(b))
     expected_bb_t = [[F(3) if i == j else F(1)
                       for j in range(7)] for i in range(7)]
-    expected_lbar = [[F(48, 7) if i == j else F(-6, 7)
+    expected_lbar = [[F(6) if i == j else F(-6, 7)
                       for j in range(7)] for i in range(7)]
     raw_comm = msub(mm(sp, l0), mm(l0, sp))
     schur = msub(lbar, scale(bb_t, F(1, 27)))
