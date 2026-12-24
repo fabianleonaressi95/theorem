@@ -34,6 +34,11 @@ class OperatorBridgeTests(unittest.TestCase):
         x,y=m.audit()["inversion_not_F2_linear_witness"]
         self.assertNotEqual(m.state_S(x^y),m.state_S(x)^m.state_S(y))
 
+    def test_nonzero_translations_do_not_preserve_fano_points(self):
+        for a in range(1,8):
+            self.assertEqual(m.state_translation(a,a),0)
+            self.assertNotIn(m.state_translation(a,a),m.POWERS)
+
     def test_no_equivariant_extension_including_zero(self):
         # A map intertwining M on V and R on seven vertices would send
         # M-fixed zero to an R-fixed vertex, but R has no fixed vertices.
