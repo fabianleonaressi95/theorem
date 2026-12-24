@@ -382,3 +382,97 @@ I 35 tripletti si dividono sotto l'azione ciclica di Singer in cinque orbite, ci
 Quindi i 7 tripletti Fano costituiscono una singola orbita; gli altri 28 tripletti non-Fano costituiscono quattro orbite distinte di Singer. Il risultato è esatto e dipende soltanto dalla struttura di \\(\\mathbb F_8\\) e dall'azione ciclica.
 
 È stato aggiunto lo script scripts/audits/fano_singer_triple_orbits.py, che enumera tutti i 35 tripletti, verifica la partizione in cinque orbite di taglia 7 e controlla la condizione di somma nulla. La logica è stata eseguita localmente con aritmetica esatta. Questo non prova ancora un'anisotropia metrica: per quella occorre dichiarare una forma quadratica, una forma bilineare o un tensore di accoppiamento sullo spazio considerato.
+
+
+## 11. Tripletti di punti: orbite di Singer e anisotropia cubica
+
+Identifichiamo i sette punti con (p_k=\\alpha^k), (k\\in\\mathbb Z/7\\mathbb Z). I 35 sottoinsiemi di tre punti si dividono sotto il ciclo di Singer in cinque orbite, ciascuna di cardinalità 7. I rappresentanti possono essere scelti come
+\\[
+012,\\quad 013,\\quad 014,\\quad 015,\\quad 024.
+\\]
+Qui, per esempio, (013) significa \\(\\{p_0,p_1,p_3\\}\\). L'orbita di (013) è precisamente quella delle sette rette di Fano, perché (1+\\alpha+\\alpha^3=0). Le altre quattro orbite sono costituite da tripletti non allineati.
+
+Per un tripletto (T\\subset\\mathbb Z/7\\mathbb Z), \\(|T|=3\\), definiamo due statistiche distinte:
+
+- (m(T)): numero delle tre coppie \\({i,j\\}\\subset T\\) per cui \\(p_i+p_j\\) è uno dei tre vettori di base \\((1,\\alpha,\\alpha^2)\\) di \\(\\mathbb F_8\\) visto come spazio vettoriale su \\(\\mathbb F_2\\);
+- (c(T)): numero di lati del ciclo \\(C_7\\) indotti dal tripletto.
+
+Il calcolo esatto dà, in ciascuna delle cinque orbite,
+\\[
+\\#\\{T:m(T)=0\\}=1,\\quad
+\\#\\{T:m(T)=1\\}=3,\\quad
+\\#\\{T:m(T)=2\\}=3.
+\\]
+La statistica (c(T)), invece, è costante sull'orbita:
+
+| Rappresentante | Tipo Fano | (c(T)) |
+|---|---:|---:|
+| 012 | no | 2 |
+| 013 | sì | 1 |
+| 014 | no | 1 |
+| 015 | no | 1 |
+| 024 | no | 0 |
+
+### Forma quadratica esatta sui vettori di fibra
+
+Sia (x_T\\in\\mathbb R^7) il vettore indicatore del tripletto e (f_T=Px_T\\in\\mathbb R^{64}). Allora
+\\[
+\\|f_T\\|^2=24.
+\\]
+La compressione cubica sulle sette fibre non nulle è
+\\[
+G=P^TL_6P,\\qquad
+G_{ii}=48,\\qquad
+G_{ij}= \\begin{cases}
+-16,&p_i+p_j\\in\\{1,\\alpha,\\alpha^2\\},\\\\
+0,&\\text{altrimenti},
+\\end{cases}
+\\quad i\\ne j.
+\\]
+Ne segue
+\\[
+f_T^TL_6f_T=144-32m(T).
+\\]
+Per il canale Fano, (MM^T=2I+J), dunque
+\\[
+f_T^TNN^Tf_T
+=64x_T^TMM^Tx_T=960,
+\\]
+indipendentemente dal tripletto. Per il canale circolare,
+\\[
+f_T^TPL_7P^Tf_T
+=64x_T^TL_7x_T=64(6-2c(T)).
+\\]
+Quindi il quoziente di Rayleigh esatto è
+\\[
+\\boxed{
+\\frac{\\langle f_T,H_{VPF}f_T\\rangle}{\\|f_T\\|^2}
+=\\lambda\\left(6-\\frac{4m(T)}3\\right)
++40\\mu
++\\nu\\left(16-\\frac{16c(T)}3\\right).
+\\]
+\\]
+Questo è un quoziente di Rayleigh su vettori specifici, non un autovalore del (64\\times64) operatore completo.
+
+### Che cosa significa qui «anisotropia»
+
+Per \\(\\lambda>0\\), il termine cubico distingue i valori (m=0,1,2), anche all'interno della stessa orbita di Singer. La distribuzione di questi tre valori è uguale in tutte e cinque le orbite, ma il valore del singolo tripletto cambia sotto Singer. Il canale Fano, in questo test, è isotropo sui 35 tripletti: contribuisce sempre con (40\\mu) al quoziente normalizzato. Il canale circolare distingue invece le tre classi (c=0,1,2).
+
+In particolare la compressione (G=P^TL_6P) non è preservata dallo shift di Singer. Più fortemente, il lift sui 64 stati non preserva l'adiacenza cubica: lo stato zero e lo stato \\((0,0,1;0,0,0)\\) sono adiacenti, mentre le loro immagini sono a distanza di Hamming 2. Poiché i canali Fano e circolare sono Singer-equivarianti, per \\(\\lambda>0\\) segue
+\\[
+U_0^*H_{VPF}U_0-H_{VPF}
+=\\lambda\\big(U_0^*L_6U_0-L_6\\big)\\ne0.
+\\]
+Questa è una dimostrazione precisa di anisotropia rispetto al lift di Singer, non una prova che i quozienti di Rayleigh siano lo spettro completo.
+
+Lo script scripts/audits/vpf_singer_anisotropic_triples.py enumera i 35 tripletti, controlla le cinque orbite, la distinzione Fano/non-Fano, le statistiche m,c, le identità quadratiche e la mancata invarianza di G. Usa soltanto aritmetica intera e la libreria standard Python.
+
+| Affermazione | Stato |
+|---|---|
+| Cinque orbite di Singer sui 35 tripletti, ciascuna di taglia 7 | EXACT_CHECK |
+| Una sola orbita coincide con le rette di Fano | EXACT_CHECK |
+| Distribuzione m=0,1,2 uguale a 1,3,3 in ogni orbita | EXACT_CHECK |
+| Formula esatta dei tre contributi quadratici su Px_T | PROVED |
+| Quoziente di Rayleigh riportato sopra | PROVED |
+| Anisotropia cubica rispetto a Singer per lambda>0 | PROVED |
+| Interpretazione dei quozienti come autovalori completi | NOT CLAIMED |
