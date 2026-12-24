@@ -44,4 +44,16 @@ theorem singer_factorization :
   rw [two_eq_zero_P, four_eq_zero_P]
   simp
 
+/-- The complementary Singer cubic has no root over F₂. -/
+theorem complementaryPolynomial_no_roots :
+    ∀ x : K, eval x complementaryPolynomial ≠ 0 := by
+  intro x
+  fin_cases x <;> norm_num [complementaryPolynomial]
+
+/-- The incidence Singer cubic has no root over F₂. -/
+theorem incidencePolynomial_no_roots :
+    ∀ x : K, eval x incidencePolynomial ≠ 0 := by
+  intro x
+  fin_cases x <;> norm_num [incidencePolynomial]
+
 end SingerAnisotropy
