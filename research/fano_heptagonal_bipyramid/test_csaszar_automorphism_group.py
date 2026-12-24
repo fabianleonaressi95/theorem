@@ -2,7 +2,7 @@ import unittest
 
 from csaszar_automorphism_group import (
     A, B, C, affine_permutation, audit_automorphism_group,
-    image_family, permutation_order,
+    image_family, permutation_order, audit_singer_cycles,
 )
 
 
@@ -53,3 +53,7 @@ class CsaszarAutomorphismGroupTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_singer_cycles_realize_both_fano_systems(self):
+        result = audit_singer_cycles()
+        self.assertTrue(all(result.values()), result)
