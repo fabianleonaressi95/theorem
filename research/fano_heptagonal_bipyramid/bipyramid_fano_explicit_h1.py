@@ -271,7 +271,10 @@ def certificate():
         ),
         "kernel_basis_rank": rank_q([[K[j][i] for j in range(len(K))]
                                      for i in range(8)]),
-        "kernel_saturation_index": saturation_index,\n        "kernel_maximal_minors": kernel_maximal_minors,\n        "kernel_is_saturated": saturation_index == 1,\n        "image_generator_coordinates": image,
+        "kernel_saturation_index": saturation_index,
+        "kernel_maximal_minors": kernel_maximal_minors,
+        "kernel_is_saturated": saturation_index == 1,
+        "image_generator_coordinates": image,
         "source_singer_order_7": matrix_power(As, 7) == identity(8),
         "target_singer_order_7": matrix_power(At, 7) == identity(8),
         "equivariance_on_H1": matmul(At, M) == matmul(M, As),
