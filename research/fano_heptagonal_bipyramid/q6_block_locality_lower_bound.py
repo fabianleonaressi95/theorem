@@ -49,9 +49,10 @@ def block_fibre_audit(degree: int) -> dict[str, object]:
         lifted = section_cell(cell)
         section_rows[target_idx] = source_cells.index(lifted)
 
-    # Matrix-rank criterion: every block that hits a target label must
-    # contain its designated section row. Unique block membership then
-    # forces all lifts of that target label into that same block.
+    # Invertibility of G_B in G_B P_B = R^T_B gives equality of row
+    # spaces, not only equality of ranks. Those are coordinate subspaces
+    # indexed by target labels hit in B and section rows present in B.
+    # Unique block membership then forces every lift into that block.
     section_in_each_fibre = {
         target_idx: section_rows[target_idx] in rows
         for target_idx, rows in fibres.items()
