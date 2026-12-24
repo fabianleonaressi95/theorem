@@ -14,6 +14,14 @@ class Q6CubicalChainMapTests(unittest.TestCase):
         self.assertEqual([len(cubical_cells(3, k)) for k in range(3)],
                          [8, 12, 6])
 
+    def test_vertex_fibers_have_eight_lifts(self):
+        for target_vertex in range(8):
+            self.assertEqual(
+                sum(1 for source_vertex in cubical_cells(6, 0)
+                    if quotient_cell(source_vertex)[0] == (target_vertex, ())),
+                8,
+            )
+
     def test_boundary_squared_is_zero(self):
         for dimension in (3, 6):
             for cell in cubical_cells(dimension, 2):
