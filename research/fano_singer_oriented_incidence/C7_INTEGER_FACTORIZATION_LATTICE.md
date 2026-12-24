@@ -56,3 +56,58 @@ integer problems.
 
 **OPEN:** the exact minimum of that objective, and the classification of all
 minimizers. No claim that support 91 is minimal is made here.
+
+
+## Exact global support minimum
+
+For one orbit with shift s, put
+
+    F_s(b) = ||b||_0 + ||b+x||_0 + ||e||_0,
+    e_d = [d=0] - b_d - b_(d+1),
+
+where b is any integer 7-vector and x is the unique vector listed above.
+
+If x_d is nonzero, b_d and b_d+x_d cannot both vanish, so their two
+coordinate contributions total at least one. If x_d=0, their contribution
+is nonnegative. Hence
+
+    ||b||_0 + ||b+x||_0 >= ||x||_0.
+
+Also e cannot be the zero vector: if e_d=0 for every d, summing
+b_d+b_(d+1)=[d=0] over d gives 2 sum_d b_d=1, impossible for integer b.
+Thus ||e||_0 >= 1, and
+
+    F_s(b) >= ||x||_0 + 1.
+
+For s=0, x=0 and the sharper direct bound F_0(b)>=1 follows because
+b=0 gives e_0=1, while any nonzero b contributes at least two to
+||b||_0+||b+x||_0. For s=1 and s=3, ||x||_0 is respectively 6 and 4.
+The choice b=0 attains all three bounds. Therefore the exact minima are
+
+    min F_0 = 1,   min F_1 = 7,   min F_3 = 5.
+
+The global minimum is 13 nonzero cyclic coefficient slots, hence exactly
+91 nonzero entries in the 21-by-21 block-circulant matrix. This is a global
+integer-lattice proof; no bounded search or coefficient-size assumption is
+used.
+
+### Exact description of every minimizer
+
+Equality in the lower bound for s=1 or s=3 holds precisely when both
+conditions below hold:
+
+1. For every d with x_d=0, b_d=0; for every d with x_d nonzero,
+   b_d belongs to {0,-x_d}.
+2. The vector e has exactly one nonzero coordinate.
+
+These conditions are necessary and sufficient, so they describe all
+minimizers without restricting the integer lattice to a finite box. For
+s=0 the unique minimizer is b=0. In particular b=0 is a minimizer for
+all three shifts, but uniqueness for s=1 or s=3 is not asserted.
+
+## Epistemic status (supersedes the previous OPEN statement)
+
+**PROVED:** exact global minimum 13 cyclic coefficient slots / 91 matrix
+entries; the orbitwise minima are 1, 7, and 5; the equality conditions above
+give an exact characterization of all minimizers. The earlier statement
+that the minimum remained OPEN is superseded by this proof.
