@@ -306,7 +306,6 @@ T_1d_0^{VPF}=d_0^{VPF}U_0.
 Abbiamo quindi un cochain map invertibile:
 \\[
 \\boxed{
-U_0d_0^{*}\text{ non è la relazione usata};\quad
 T_1d_0^{VPF}=d_0^{VPF}U_0,\\qquad
 T_2d_1^{VPF}=d_1^{VPF}T_1.
 }
@@ -329,7 +328,7 @@ T_0^*H_{VPF}T_0=H_{VPF}
 né la commutazione dei Laplaciani in tutti i gradi. Il risultato è un'equivarianza algebrica del complesso e un'azione indotta sulla coomologia, non una simmetria hodgeana isometrica.
 
 La costruzione di un'azione che preservi anche i prodotti scalari e tutti i Laplaciani resta OPEN.
-## 8. Checklist di verifica automatica
+## 9. Checklist di verifica automatica
 
 La futura verifica esatta (ad esempio in GAP, Sage o Lean) deve controllare almeno:
 
@@ -347,7 +346,7 @@ La futura verifica esatta (ad esempio in GAP, Sage o Lean) deve controllare alme
 
 **Nessun test software o CI è dichiarato superato in questo documento.**
 
-## 9. Sintesi epistemica
+## 10. Sintesi epistemica
 
 | Affermazione | Stato |
 |---|---|
