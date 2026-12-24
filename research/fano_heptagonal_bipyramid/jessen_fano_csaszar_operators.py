@@ -7,8 +7,8 @@ from __future__ import annotations
 from itertools import combinations
 
 N=7
-A=tuple(sorted((i,(i+1)%7,(i+3)%7)) for i in range(7))
-B=tuple(sorted((i,(i+2)%7,(i+3)%7)) for i in range(7))
+A=tuple(tuple(sorted((i,(i+1)%7,(i+3)%7))) for i in range(7))
+B=tuple(tuple(sorted((i,(i+2)%7,(i+3)%7))) for i in range(7))
 FACES=A+B
 EDGES=tuple(combinations(range(7),2))
 POWERS=(1,2,4,3,6,7,5)  # 1, alpha, ..., alpha^6 in bit encoding a+2b+4c
