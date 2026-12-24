@@ -50,13 +50,7 @@ def inverse_matrix(cols):
 
 def transpose_inverse_action(inv_cols, y):
     """Return (M^{-1})^T y from the column encoding of M^{-1}."""
-    rows = []
-    for i in range(3):
-        rows.append(sum(((inv_cols[j] >> i) & 1) << j for j in range(3)))
-    out = 0
-    for i, row in enumerate(rows):
-        out |= parity(row & y) << i
-    return out
+    return sum(parity(col & y) << j for j, col in enumerate(inv_cols))
 
 
 def q6_state_action(p, state):
