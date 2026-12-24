@@ -108,3 +108,38 @@ operator are defined here. Those must be constructed and audited separately.
    breaking if not.
 
 No claim of a completed sheaf-curvature or physical model is made here.
+
+
+## 7. Nontrivial connection and gauge covariance
+
+The second audit equips every vertex with a fiber \(\mathbb Z^2\) and every
+positive-coordinate edge \(x\to x+e_i\) with a transport
+\(U_i(x)\in SL(2,\mathbb Z)\). The face torsion, based at \(x\), is
+\[
+T_{ij}(x)=\theta_i(x)+U_i(x)^{-1}\theta_j(x+e_i)
+-\theta_j(x)-U_j(x)^{-1}\theta_i(x+e_j).
+\]
+
+For arbitrary vertex frames \(g_x\in SL(2,\mathbb Z)\), transform
+\[
+\theta'_i(x)=g_x\theta_i(x),\qquad
+U'_i(x)=g_{x+e_i}U_i(x)g_x^{-1}.
+\]
+Direct substitution gives the exact covariance identity
+\[
+\boxed{T'_{ij}(x)=g_xT_{ij}(x).}
+\]
+Consequently, vanishing/nonvanishing of each face torsion is independent
+of the local frame. The script uses explicit integral elementary shears
+for all link transports and vertex gauges, then checks this identity on
+all 240 faces using integer arithmetic.
+
+Run:
+```sh
+python3 scripts/audits/q6_discrete_gauge_covariance_audit.py
+```
+
+This certifies covariance for the stated discrete convention and chosen
+SL(2,Z) test connection. It does not yet prove equivariance under the
+hyperoctahedral automorphism group of the cube, nor positivity of a sheaf
+Bochner curvature.
