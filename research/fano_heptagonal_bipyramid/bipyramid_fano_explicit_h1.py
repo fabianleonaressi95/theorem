@@ -248,8 +248,7 @@ def certificate():
     edge_map = incidence_map_edge_indices()
     M = induced_h1_matrix(sb, sn, tb, tn, edge_map)
     K = integer_kernel_basis(M)
-    image = [sum(M[i][j] * (1 if j == 0 else 0) for j in range(8))
-             for i in range(8)]
+    saturation_index, kernel_maximal_minors = kernel_saturation_index(K)
     # A basis column of the image is selected from any nonzero column.
     image = next(([M[i][j] for i in range(8)]
                   for j in range(8) if any(M[i][j] for i in range(8))), [0] * 8)
