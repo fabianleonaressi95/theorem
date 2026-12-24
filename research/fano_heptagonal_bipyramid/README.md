@@ -472,3 +472,42 @@ The script constructs signed simplicial maps on vertices, edges and faces and ch
 The eight-state/ seven-vertex correspondence has a necessary exception: zero is fixed by \(M\), while the 7-cycle \(R\) has no fixed vertex. There is therefore no equivariant map from all eight states to the seven vertices intertwining these actions. The correct map is the restriction to the seven nonzero states, with zero retained as a separate fixed state. Likewise, inversion is a permutation but not an \(\mathbb F_2\)-linear map, and nonzero translations do not preserve the seven nonzero states.
 
 See \`T361_operator_bridge.md\`; exact tests are in \`test_jessen_fano_csaszar_operators.py\`.
+
+
+## 14. T363 — Full automorphism group of the cyclic Fano pair
+
+The two Steiner triple systems from T360 have a common labelled vertex set
+\(\mathbb Z/7\mathbb Z\):
+\[
+A_i=\{i,i+1,i+3\},\qquad B_i=\{i,i+2,i+3\}.
+\]
+The new exhaustive audit enumerates all \(7!=5040\) vertex permutations.
+It finds
+\[
+|\operatorname{Aut}(A)|=|\operatorname{Aut}(B)|=168,
+\quad |\operatorname{Aut}(A\cup B)|=42.
+\]
+Exactly 21 automorphisms preserve A and B separately, and exactly 21
+exchange them. The full group is the affine group
+\[
+\operatorname{Aut}(A\cup B)\cong\operatorname{AGL}(1,7)
+\cong C_7\rtimes C_6.
+\]
+With \(r(i)=i+1\) and \(h(i)=3i\), the exact relation is
+\(hrh^{-1}=r^3\); h exchanges the two Fano systems. The order-21
+preserving subgroup consists of affine maps with multiplier in
+\(\{1,2,4\}\), while multipliers \(\{3,5,6\}\) exchange the systems.
+The element-order distribution is 1 element of order 1, 7 of order 2,
+14 of order 3, 14 of order 6, and 6 of order 7.
+
+This is the automorphism group of the abstract simplicial complex. It
+does not assert that every combinatorial automorphism is realized by a
+Euclidean isometry of a chosen embedding. Compatibility with the full
+Q6 action remains a separate lifting problem; T363 does not claim that
+all 42 automorphisms lift through the quotient.
+
+Reproduce with:
+```bash
+python -m unittest discover -s research/fano_heptagonal_bipyramid -p 'test_csaszar_automorphism_group.py' -v
+python research/fano_heptagonal_bipyramid/csaszar_automorphism_group.py
+```
