@@ -11,7 +11,6 @@ import json
 
 N = 6
 P = 1_000_003
-FIBRE_RANK = 5
 VERTICES = list(range(1 << N))
 EDGES = [(x, i) for x in VERTICES for i in range(N) if not ((x >> i) & 1)]
 EDGE_INDEX = {edge: k for k, edge in enumerate(EDGES)}
@@ -103,6 +102,80 @@ def main() -> None:
     hodge_one_stack_rank_mod_p = rank_mod(d1 + d0_transpose, P)
     assert hodge_one_stack_rank_mod_p == 192
 
+    # Build H_1 = D0 D0^T + D1^T D1 exactly over Z.
+    h1 = [[0] * 192 for _ in range(192)]
+    for vertex in VERTICES:
+        incident = []
+        for edge_number, (base, direction) in enumerate(EDGES):
+            if base == vertex:
+                incident.append((edge_number, -1))
+            elif (base | (1 << direction)) == vertex:
+                incident.append((edge_number, 1))
+        for a, ca in incident:
+            for b, cb in incident:
+                h1[a][b] += ca * cb
+    for face_row in d1:
+        boundary_edges = [(k, value) for k, value in enumerate(face_row) if value]
+        for a, ca in boundary_edges:
+            for b, cb in boundary_edges:
+                h1[a][b] += ca * cb
+
+    # For every cubical edge: 2 lower neighbours, 5 upper cofaces,
+    # 10 transverse neighbours, and 5 parallel neighbours.
+    lower_counts = []
+    upper_counts = []
+    transverse_counts = []
+    parallel_counts = []
+    forman_values = []
+    for edge_number, edge in enumerate(EDGES):
+        lower = {
+            k for k, other in enumerate(EDGES)
+            if k != edge_number
+            and bool(set((edge[0], edge[0] | (1 << edge[1]))).intersection(
+                (other[0], other[0] | (1 << other[1]))
+            ))
+        }
+        upper = {
+            k for k in range(192)
+            if k != edge_number and any(
+                d1[face][edge_number] and d1[face][k] for face in range(240)
+            )
+        }
+        transverse = lower & upper
+        parallel = lower ^ upper
+        lower_counts.append(len(lower))
+        upper_counts.append(len(upper))
+        transverse_counts.append(len(transverse))
+        parallel_counts.append(len(parallel))
+
+        diagonal = h1[edge_number][edge_number]
+        absolute_off_diagonal_sum = sum(
+            abs(h1[edge_number][k]) for k in range(192) if k != edge_number
+        )
+        nonzero_off_diagonal = [
+            h1[edge_number][k] for k in range(192) if k != edge_number and h1[edge_number][k]
+        ]
+        assert diagonal == 7
+        assert absolute_off_diagonal_sum == 5
+        assert len(nonzero_off_diagonal) == 5
+        assert set(nonzero_off_diagonal) == {-1}
+        assert (len(lower), len(upper), len(transverse), len(parallel)) == (10, 15, 10, 5)
+        # Definition 3.1: F_ee = H_ee - sum_{e' != e} |H_ee'|.
+        forman_values.append(diagonal - absolute_off_diagonal_sum)
+
+    assert set(forman_values) == {2}
+    # The Bochner part B has off-diagonal H_ee' and diagonal sum |H_ee'|.
+    # It is symmetric, has nonpositive off-diagonal entries, and is weakly
+    # diagonally dominant, hence positive semidefinite.
+    for i in range(192):
+        assert h1[i][i] - forman_values[i] == sum(
+            abs(h1[i][j]) for j in range(192) if i != j
+        )
+        for j in range(192):
+            assert h1[i][j] == h1[j][i]
+            if i != j:
+                assert h1[i][j] <= 0
+
     # A5-valued cochain: v_i = 6 e_i - (1,...,1), stored in first 5
     # ambient coordinates; the sixth coordinate is minus their sum.
     def v(i: int) -> tuple[int, ...]:
@@ -148,8 +221,6 @@ def main() -> None:
     assert weighted_face_sum == 5_655
     assert weighted_energy == 1_628_640
 
-    # Constant sheaf F_A5: every stalk is A5 and every face-poset
-    # restriction is the identity. All coboundary ranks multiply by 5.
     result = {
         "status": "EXACT_CERTIFICATE",
         "complex": {"vertices": 64, "edges": 192, "squares": 240},
@@ -158,6 +229,7 @@ def main() -> None:
             "stalk_rank": 5,
             "all_restrictions": "identity",
             "a5_gram_matrix": "I_5 + J_5",
+            "B6_equivariant_stalk_action": "(-1)^wt(b) * P_sigma",
         },
         "scalar_incidence_ranks": {
             "d0": rank_d0_mod_p,
@@ -166,15 +238,25 @@ def main() -> None:
             "rank_field": f"F_{P}",
             "rank_d1_plus_d0_transpose": hodge_one_stack_rank_mod_p,
         },
-        "sheaf_cohomology_dimensions": {
-            "H0": 5,
-            "H1": 0,
-            "H2": 555,
-        },
+        "sheaf_cohomology_dimensions": {"H0": 5, "H1": 0, "H2": 555},
         "sheaf_hodge_laplacian": {
             "degree_0": {"dimension": 320, "kernel_dimension": 5, "rank": 315},
             "degree_1": {"dimension": 960, "kernel_dimension": 0, "rank": 960},
             "degree_2": {"dimension": 1200, "kernel_dimension": 555, "rank": 645},
+        },
+        "degree_one_forman_curvature": {
+            "edge_count": 192,
+            "lower_neighbours_each": sorted(set(lower_counts)),
+            "upper_cofaces_each": sorted(set(upper_counts)),
+            "transverse_neighbours_each": sorted(set(transverse_counts)),
+            "parallel_neighbours_each": sorted(set(parallel_counts)),
+            "hodge_diagonal_each": sorted(set(h1[k][k] for k in range(192))),
+            "absolute_off_diagonal_sum_each": sorted(set(
+                sum(abs(h1[k][j]) for j in range(192) if j != k) for k in range(192)
+            )),
+            "forman_block_each": "2 * I_5",
+            "forman_positive_definite": True,
+            "bochner_part_positive_semidefinite": True,
         },
         "rank5_cochain": {
             "edge_cochain_count": len(theta),
@@ -190,7 +272,6 @@ def main() -> None:
             "sheaf_is_flat_constant": True,
             "cochain_is_closed": False,
             "cartan_coframe_identification": "OPEN",
-            "bochner_forman_curvature": "NOT_COMPUTED",
         },
     }
     print(json.dumps(result, indent=2, sort_keys=True))
