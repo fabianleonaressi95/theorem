@@ -181,7 +181,7 @@ See LITERATURE_AND_FORMALIZATION.md for the source-by-source comparison:
 - Guadagnuolo–Borgi–Thanou–Liò, arXiv:2610.28455 (2026).
 
 Lean formalization:
-- lean/GaugeCovariance.lean
+- lean/Q6DiscreteTorsion/GaugeCovariance.lean
 - lean/lakefile.toml
 - lean/lean-toolchain
 
