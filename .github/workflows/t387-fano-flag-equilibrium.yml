@@ -1,0 +1,29 @@
+name: T387 Fano flag C3 holonomy audit
+
+on:
+  push:
+    branches:
+      - research/q6-vesica-fano-equilibrium-roadmap
+    paths:
+      - "scripts/audits/q6_fano_flag_c3_holonomy.py"
+      - ".github/workflows/t387-fano-flag-equilibrium.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact Fano flag and holonomy audit
+        run: python scripts/audits/q6_fano_flag_c3_holonomy.py | tee /tmp/t387.json
+      - name: Upload exact audit output
+        uses: actions/upload-artifact@v4
+        with:
+          name: t387-fano-flag-c3-holonomy
+          path: /tmp/t387.json
