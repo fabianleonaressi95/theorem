@@ -115,7 +115,7 @@ C=B^TB-2I_{21}.
 \]
 It is symmetric, has zero diagonal, is 4-regular, and has 84 ordered nonzero entries.
 
-For the explicit bijection Φ above, direct finite calculation gives A_B ≠ C. Their supports overlap in exactly 42 ordered entries. Both have 84 ordered nonzero entries, and there are 84 entries at which they differ. Thus the current bijection does **not** preserve face–edge adjacency. This is an obstruction to the proposed identification, not a detail to suppress. A different bijection may be investigated, but no such isomorphism is asserted here.
+For the explicit bijection Φ above, direct finite calculation gives A_B ≠ C. Their supports overlap in exactly 42 ordered entries. Both have 84 ordered nonzero entries, and there are 84 entries at which they differ. More decisively, the fourth spectral moments differ: tr(A^4)=588 whereas tr(C^4)=644. Since trace of the fourth power is invariant under graph isomorphism (indeed under matrix conjugation by any permutation), the two 4-regular graphs are **not isomorphic**. Consequently no bijection—Singer-equivariant or otherwise—can identify the Fano flag-adjacency graph with the natural bipyramid edge-adjacency graph.
 
 ## 8. Exact verification script (Python standard library)
 
@@ -196,23 +196,41 @@ C = [[sum(B[f][e] * B[f][g] for f in range(14))
 assert all(sum(row) == 4 for row in C)
 assert sum(map(sum, C)) == 84
 
+# Fourth spectral moments are graph-isomorphism invariants.
+def matmul(U, V):
+    return [[sum(U[i][k] * V[k][j] for k in range(21))
+             for j in range(21)] for i in range(21)]
+
+def trace_power_four(U):
+    U2 = matmul(U, U)
+    U4 = matmul(U2, U2)
+    return sum(U4[i][i] for i in range(21))
+
+trA4 = trace_power_four(A)
+trC4 = trace_power_four(C)
+assert trA4 == 588
+assert trC4 == 644
+assert trA4 != trC4
+
 # The proposed bijection is NOT a face-edge adjacency isomorphism.
 assert AB != C
 assert sum(AB[e][f] != C[e][f]
            for e in range(21) for f in range(21)) == 84
 assert sum(AB[e][f] * C[e][f]
-           for e in range(21) for f in range(21)) == 0
+           for e in range(21) for f in range(21)) == 42
 
 print("PASS: Fano incidence, 21 flags, flag graph, Singer invariance.")
 print("PASS: explicit flag-edge bijection and bipyramid incidence.")
-print("CONFIRMED: adjacency matrices differ; their supports overlap in 42 ordered entries.")
+print("PASS: fourth moments tr(A^4)=588 and tr(C^4)=644.")
+print("CONFIRMED: no graph isomorphism exists, hence no Singer-equivariant one.")
 ~~~
 
 ## 9. Epistemic status and next tasks
 
 - **EXACT_COMBINATORIAL:** Fano incidence model, 21 flags, cyclic orientation on each finite line, 4-regular flag graph, Singer invariance, and explicit flag–edge bijection.
-- **EXACT_NEGATIVE_CHECK:** the displayed bijection does not preserve the bipyramid's natural face–edge adjacency.
+- **EXACT_NEGATIVE_CHECK:** the displayed bijection does not preserve natural face–edge adjacency; moreover, tr(A^4)=588 and tr(C^4)=644 prove that the two adjacency graphs are not isomorphic under any bijection.
 - **NOT CLAIMED:** a Euclidean realization by 21 ordinary semirays; an incidence-preserving geometric identification of Fano and bipyramid; a face-preserving isomorphism.
-- **OPEN:** determine whether another Singer-equivariant bijection can relate the flag graph to the natural edge-adjacency graph; if not, prove a graph-invariant obstruction. Separately specify any intended Euclidean/projective ambient construction and its ray equivalence relation.
+- **CLOSED NEGATIVE RESULT:** no graph isomorphism, and therefore no Singer-equivariant graph isomorphism, exists between these two adjacency graphs.
+- **OPEN:** specify any intended Euclidean/projective ambient construction and its ray equivalence relation; investigate alternative incidence structures or operators if a face-preserving correspondence is still desired.
 
 No merge is implied by this research note.
