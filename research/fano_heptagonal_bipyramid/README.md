@@ -63,6 +63,17 @@ Consequently:
 - the 56 non-diagonal Q6 states map onto the 7 Fano points, eight states
   per point.
 
+This quotient also refines the familiar \(1+7+7+49\) partition of Q6.
+The zero fiber is \(1+7\): the origin \((0,0)\) and the seven nonzero
+diagonal states \((x,x)\). Each nonzero Fano fiber has type \(1+1+6\):
+one state on the left coordinate axis \((d,0)\), one on the right axis
+\((0,d)\), and six states with both coordinates nonzero. Across all seven
+nonzero fibers this gives \(7+7+42\), so altogether
+\[
+64=(1+7)+(7+7+42)=1+7+7+49.
+\]
+The tests check these fiber counts individually, not just their totals.
+
 This is the precise sense in which the 64-state set descends to the Fano
 point set: first take the 8-element-kernel quotient \(Q_6/\ker\Delta
 \cong\mathbb F_2^3\), then remove the zero vector to obtain the seven
