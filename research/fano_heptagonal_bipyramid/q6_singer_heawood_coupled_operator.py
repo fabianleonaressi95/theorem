@@ -7,8 +7,9 @@ Laplacian is 2*L(Q_3). Setting the zero fiber to Dirichlet value 0 gives
 a 7x7 operator on the seven nonzero Fano points.
 
 The raw Dirichlet quotient remembers the coordinate/Hamming anisotropy and
-is not Singer invariant. We apply the Reynolds average over the order-7
-Singer group. This yields Lbar=(48/7)I-(6/7)J.
+is not Singer invariant. We apply the Reynolds average over the full group
+GL(3,2), of order 168. Since Singer C7 is a subgroup, the result is Singer
+invariant. This yields Lbar=(48/7)I-(6/7)J.
 
 Let B be the 7x7 Fano point-line incidence matrix, B B^T=2I+J.
 The coupled 14x14 operator is
@@ -20,6 +21,7 @@ All certificates below use exact Fraction arithmetic.
 """
 from __future__ import annotations
 from fractions import Fraction as F
+from itertools import permutations
 import json
 
 SINGER_ROWS = (1, 5, 2)
@@ -145,24 +147,32 @@ def audit():
     sp = permutation_matrix(point_images)
     sl = permutation_matrix(line_images)
 
-    # Reynolds projection: average conjugates over the Singer C7 action.
+    # Enumerate GL(3,2) as the exact 168 permutations of nonzero vectors
+    # preserving the Fano line set, then take its Reynolds average.
+    line_set = set(lines)
+    gl32_permutations = []
+    for image in permutations(POINTS):
+        image_of = dict(zip(POINTS, image))
+        if all(tuple(sorted(image_of[p] for p in line)) in line_set
+               for line in lines):
+            gl32_permutations.append(tuple(POINTS.index(image_of[p])
+                                           for p in POINTS))
+    gl32_matrices = [permutation_matrix(perm) for perm in gl32_permutations]
     lbar = zeros(7, 7)
-    power = eye(7)
-    for _ in range(7):
-        lbar = madd(lbar, mm(mm(power, l0), transpose(power)))
-        power = mm(sp, power)
-    lbar = scale(lbar, F(1, 7))
+    for action in gl32_matrices:
+        lbar = madd(lbar, mm(mm(action, l0), transpose(action)))
+    lbar = scale(lbar, F(1, len(gl32_matrices)))
 
     bb_t = mm(b, transpose(b))
-    expected_bb_t = [[F(2 + 1) if i == j else F(1)
+    expected_bb_t = [[F(3) if i == j else F(1)
                       for j in range(7)] for i in range(7)]
     expected_lbar = [[F(48, 7) if i == j else F(-6, 7)
                       for j in range(7)] for i in range(7)]
     raw_comm = msub(mm(sp, l0), mm(l0, sp))
     schur = msub(lbar, scale(bb_t, F(1, 27)))
-    expected_schur = [[-F(179, 189) for _ in range(7)] for _ in range(7)]
+    expected_schur = [[-F(169, 189) for _ in range(7)] for _ in range(7)]
     for i in range(7):
-        expected_schur[i][i] = F(1103, 189)
+        expected_schur[i][i] = F(1113, 189)
 
     # 14x14 block operator H = [[Lbar,-B/3],[-B^T/3,3I]].
     top = [lbar[i] + [ -b[i][j] / 3 for j in range(7)] for i in range(7)]
@@ -180,8 +190,8 @@ def audit():
     singer_equivariance = mat_eq(mm(mm(singer14, h), transpose(singer14)), h)
 
     # Exact Schur complement eigenvalues certify strict positivity:
-    # 29/189 on constants and 1282/189 on the 6-dimensional orthogonal space.
-    schur_eigenvalues = [F(29, 189), F(1282, 189)]
+    # 11/21 on constants and 1282/189 on the 6-dimensional orthogonal space.
+    schur_eigenvalues = [F(11, 21), F(1282, 189)]
     bridge_spectrum = {
         "trivial_plus": "(27 + sqrt(421))/14",
         "trivial_minus": "(27 - sqrt(421))/14",
@@ -211,12 +221,13 @@ def audit():
             tuple(sorted(singer(p) for p in line)) in lines for line in lines
         ),
         "Singer_incidence_equivariance_PB_equals_BQ": mat_eq(mm(sp, b), mm(b, sl)),
-        "Singer_Reynolds_average_Lbar": lbar,
-        "Singer_average_has_closed_form": mat_eq(lbar, expected_lbar),
-        "Singer_average_commutes_with_point_action": mat_eq(mm(sp, lbar), mm(lbar, sp)),
+        "GL32_Reynolds_average_Lbar": lbar,
+        "GL32_order": len(gl32_matrices),
+        "GL32_average_has_closed_form": mat_eq(lbar, expected_lbar),
+        "GL32_average_commutes_with_Singer": mat_eq(mm(sp, lbar), mm(lbar, sp)),
         "Schur_complement": schur,
         "Schur_complement_closed_form": mat_eq(schur, expected_schur),
-        "Schur_complement_eigenvalues_exact": ["29/189 (multiplicity 1)",
+        "Schur_complement_eigenvalues_exact": ["11/21 (multiplicity 1)",
                                                 "1282/189 (multiplicity 6)"],
         "coupled_operator_14x14": h,
         "coupled_operator_is_symmetric": mat_eq(h, transpose(h)),
@@ -225,7 +236,7 @@ def audit():
         "coupled_operator_spectrum_exact": bridge_spectrum,
         "coupled_operator_spectrum_numeric": bridge_spectrum_numeric,
         "scope": (
-            "new Singer-symmetrized quotient/incidence coupled operator; "
+            "new GL(3,2)-symmetrized, hence Singer-invariant, quotient/incidence coupled operator; "
             "not the ordinary cubical Q6 Laplacian, not the ordinary Heawood "
             "Laplacian, and not a chain-map-induced H1 transfer"
         ),
