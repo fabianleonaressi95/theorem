@@ -20,10 +20,8 @@ class T380DiscreteCartanTorsionTests(unittest.TestCase):
     def test_zero_and_nonzero_parameter(self):
         for epsilon in (Fraction(0), Fraction(1, 5), Fraction(-2, 3)):
             result = audit(epsilon)
-            self.assertEqual(
-                result["burgers_nonzero_iff_epsilon_nonzero"],
-                epsilon != 0,
-            )
+            self.assertTrue(result["burgers_nonzero_iff_epsilon_nonzero"])
+            self.assertEqual(result["burgers_vector_nonzero"], epsilon != 0)
 
     def test_rotational_curvature_zero(self):
         result = audit()
