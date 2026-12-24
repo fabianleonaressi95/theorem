@@ -146,18 +146,61 @@ def rot(a):
     c,s = math.cos(a),math.sin(a)
     return np.array([[c,-s],[s,c]])
 
+I = np.eye(2)
+# Face adjacency carries the same BGTD connection used on edge->face maps.
+# BGTD alpha maps right-face coordinates to left-face coordinates.
+face_adj = {f: [] for f in faces}
+for r, a in zip(records, alpha):
+    L, R = r["left"], r["right"]
+    face_adj[R].append((L, rot(a)))
+    face_adj[L].append((R, rot(-a)))
+
+def vertex_reference_face(v):
+    return next(f for f in faces if v in f)
+
+def transport_between_faces(v, source, target):
+    """Parallel transport in the dual star of v, source-frame -> target-frame."""
+    if source == target:
+        return I.copy()
+    queue = [source]
+    parent = {source: None}
+    step = {}
+    for cur in queue:
+        for nxt, T in face_adj[cur]:
+            if v not in nxt or nxt in parent:
+                continue
+            parent[nxt] = cur
+            step[nxt] = T
+            queue.append(nxt)
+    if target not in parent:
+        raise RuntimeError(f"no dual-star path at vertex {v}")
+    path = []
+    cur = target
+    while cur != source:
+        path.append((cur, step[cur]))
+        cur = parent[cur]
+    P = I.copy()
+    for _, T in reversed(path):
+        P = T @ P
+    return P
+
+# A vertex stalk is framed by its canonical first incident face.
+# An edge stalk is framed by its left face. D0 therefore includes the
+# BGTD parallel transport along the vertex dual star to that left face.
 D0 = np.zeros((42,18))
 D1 = np.zeros((28,42))
-I = np.eye(2)
-# D0: edge order e[0:7], a[7:14], b[14:21]; vertices A,B,v0..v6.
-for i in range(N):
-    j=(i+1)%N
-    D0[2*i:2*i+2,2*(2+i):2*(2+i)+2] += -Q[j]*I
-    D0[2*i:2*i+2,2*(2+j):2*(2+j)+2] += Q[i]*I
-    D0[14+2*i:16+2*i,0:2] += -Q[i]*I
-    D0[14+2*i:16+2*i,2*(2+i):2*(2+i)+2] += QA*I
-    D0[28+2*i:30+2*i,2:4] += -Q[i]*I
-    D0[28+2*i:30+2*i,2*(2+i):2*(2+i)+2] += QB*I
+qv = {0: QA, 1: QB}
+qv.update({2+i: Q[i] for i in range(N)})
+for edge_id, r in enumerate(records):
+    u,v = r["u"],r["v"]
+    left = r["left"]
+    fu = vertex_reference_face(u)
+    fv = vertex_reference_face(v)
+    Pu = transport_between_faces(u, fu, left)
+    Pv = transport_between_faces(v, fv, left)
+    rr = slice(2*edge_id,2*edge_id+2)
+    D0[rr,2*u:2*u+2] += -qv[v]*Pu
+    D0[rr,2*v:2*v+2] += qv[u]*Pv
 
 # Edge angle indexing: e_i= i, a_i=7+i, b_i=14+i.
 # U_i: e_i and a_i plus incidence; a_i's other incidence U_{i-1}.
