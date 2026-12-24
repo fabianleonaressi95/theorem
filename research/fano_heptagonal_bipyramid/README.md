@@ -407,3 +407,29 @@ No Q6-to-bipyramid cellular map, Q6/Q3 Hodge intertwining, or
 Bochner--Weitzenböck curvature inequality is claimed. See
 T357_fibre_resolved_local_model.md and reproduce with
 python research/fano_heptagonal_bipyramid/q6_fibre_resolution.py.
+
+
+
+## 11. T358 — exact Schur effective operator
+
+Retain the coordinate section \(y=0\) in \(Q_6=Q_3^{(x)}\square Q_3^{(y)}\)
+and eliminate the other 56 vertices from the standard graph Laplacian.
+The exact rational Schur complement \(S=A-BC^{-1}B^T\) has entries
+depending only on Hamming distance:
+- diagonal: \(46504/9065\);
+- distance 1: \(-37096/27195\);
+- distance 2: \(-7304/27195\);
+- distance 3: \(-2104/9065\).
+
+It is therefore a weighted complete-graph Laplacian on the eight retained
+vertices, not a radius-one \(Q_3\) Laplacian. Its Walsh eigenvalues for
+character weights \(0,1,2,3\) are respectively
+\(0,64/15,320/49,320/37\), with multiplicities \(1,3,3,1\).
+All nonconstant modes are positive. The distance-2 and distance-3
+coefficients exhibit the nonlocal interactions induced by exact
+elimination of the 56 auxiliary vertices.
+
+The certificate is exact over rational numbers and applies only to the
+degree-zero standard graph Laplacian and the chosen coordinate section.
+It does not establish a degree-one/two result or a map to the bipyramid.
+See T358_schur_effective_operator.md.
