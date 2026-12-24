@@ -153,7 +153,7 @@ def main():
     print(f"weights: lambda={a.lam}, mu={a.mu}, nu={a.nu}")
     print("supports checked: 35")
     if not found:
-        print("RESULT: no exact-support-3 eigenvector in the 8D fibre-constant space")
+        print("RESULT: no nonzero eigenvector supported inside any tested triple in the 8D fibre-constant space")
     else:
         print(f"candidate supports: {len(found)}")
         for t, g in found:
