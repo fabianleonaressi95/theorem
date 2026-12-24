@@ -1,0 +1,35 @@
+name: Adiprasito relative augmentation matrix verifier
+
+on:
+  pull_request:
+    paths:
+      - "scripts/audits/adiprasito_relative_augmentation_matrix.py"
+      - "tests/test_adiprasito_relative_augmentation_matrix.py"
+      - ".github/workflows/adiprasito-relative-augmentation-matrix.yml"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/audits/adiprasito_relative_augmentation_matrix.py"
+      - "tests/test_adiprasito_relative_augmentation_matrix.py"
+      - ".github/workflows/adiprasito-relative-augmentation-matrix.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: adiprasito-relative-augmentation-matrix
+  cancel-in-progress: false
+
+jobs:
+  exact-matrix-verifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --disable-pip-version-check sympy
+      - name: Run exact rational matrix-verifier tests
+        run: python -m unittest tests.test_adiprasito_relative_augmentation_matrix -v
