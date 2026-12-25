@@ -57,33 +57,21 @@ theorem trivial_idempotent (z : K) (hz : z ^ 3 = 1) :
     eTrivial z * eTrivial z = eTrivial z := by
   have hz4 : z ^ 4 = z := cubic_root_fourth_power z hz
   unfold eTrivial
-  field_simp
-  calc
-    (1 + z + z ^ 2) ^ 2 =
-        1 + 2 * z + 3 * z ^ 2 + 2 * z ^ 3 + z ^ 4 := by ring
-    _ = (1 + z + z ^ 2) * 3 := by rw [hz, hz4]; ring
+  field_simp <;> nlinarith [hz, hz4]
 
 /-- The balanced-sector idempotent is idempotent at z^3 = 1. -/
 theorem balanced_idempotent (z : K) (hz : z ^ 3 = 1) :
     eBalanced z * eBalanced z = eBalanced z := by
   have hz4 : z ^ 4 = z := cubic_root_fourth_power z hz
   unfold eBalanced
-  field_simp
-  calc
-    (2 - z - z ^ 2) ^ 2 =
-        4 - 4 * z - 3 * z ^ 2 + 2 * z ^ 3 + z ^ 4 := by ring
-    _ = (2 - z - z ^ 2) * 3 := by rw [hz, hz4]; ring
+  field_simp <;> nlinarith [hz, hz4]
 
 /-- The two idempotents are orthogonal at z^3 = 1. -/
 theorem idempotents_orthogonal (z : K) (hz : z ^ 3 = 1) :
     eTrivial z * eBalanced z = 0 := by
   have hz4 : z ^ 4 = z := cubic_root_fourth_power z hz
   unfold eTrivial eBalanced
-  field_simp
-  calc
-    (1 + z + z ^ 2) * (2 - z - z ^ 2) =
-        2 + z - 2 * z ^ 3 - z ^ 4 := by ring
-    _ = 0 := by rw [hz, hz4]; ring
+  field_simp <;> nlinarith [hz, hz4]
 
 end TriphaseC3
 
