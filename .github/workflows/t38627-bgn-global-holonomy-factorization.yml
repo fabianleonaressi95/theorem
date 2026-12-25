@@ -1,0 +1,25 @@
+name: T386.27 BGN global facewise holonomy factorization
+on:
+  push:
+    branches: [research/q6-bgn-global-holonomy-factorization]
+    paths:
+      - 'scripts/audits/q6_bgn_global_holonomy_factorization.py'
+      - 'scripts/audits/q6_bgn_global_covariant_dirac.py'
+      - '.github/workflows/t38627-bgn-global-holonomy-factorization.yml'
+  pull_request:
+    paths:
+      - 'scripts/audits/q6_bgn_global_holonomy_factorization.py'
+      - 'scripts/audits/q6_bgn_global_covariant_dirac.py'
+      - '.github/workflows/t38627-bgn-global-holonomy-factorization.yml'
+jobs:
+  global-holonomy-factorization:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install sparse algebra dependencies
+        run: python -m pip install sympy numpy scipy
+      - name: Verify global facewise finite-holonomy factorization
+        run: python scripts/audits/q6_bgn_global_holonomy_factorization.py
