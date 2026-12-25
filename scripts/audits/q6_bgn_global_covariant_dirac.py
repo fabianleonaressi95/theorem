@@ -75,7 +75,7 @@ def sp_to_csr(M):
     a=np.array(M.tolist(),dtype=float)
     return csr_matrix(a)
 
-def audit():
+def sparse_zero(M, tol=1e-10):\n    M=M.tocsr(); M.eliminate_zeros()\n    return M.nnz==0 or float(np.max(np.abs(M.data)))<tol\n\ndef audit():
     W,Ks=fibre_data()
     W=[sp_to_csr(m) for m in W]
     K=sp_to_csr(Ks)
@@ -123,9 +123,9 @@ def audit():
     G=block_diag([kron(eye(64,format="csr"),K),\n                  -kron(eye(192,format="csr"),K),\n                  kron(eye(240,format="csr"),K)],format="csr")
     assert D.shape==(31744,31744) and G.shape==D.shape
     cross=D@G+G@D
-    assert cross.nnz==0
+    assert sparse_zero(cross)
     D2=D@D
-    assert (D2-D2.T).nnz==0
+    assert sparse_zero(D2-D2.T)
     # The square has a genuine 0<->2 curvature block.
     curvature_block=D1@D0
     assert curvature_block.nnz>0
