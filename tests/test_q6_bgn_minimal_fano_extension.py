@@ -10,6 +10,8 @@ class TestBGNMinimalFanoExtension(unittest.TestCase):
         self.assertEqual(result["observability_matrix_shape"], [35, 64])
         self.assertGreaterEqual(result["minimal_quotient_dimension"], 7)
         self.assertLessEqual(result["minimal_quotient_dimension"], 35)
+        self.assertEqual(result["minimal_quotient_dimension"], 21)
+        self.assertEqual(result["dimension_of_K_invariant_kernel"], 43)
         self.assertEqual(result["induced_operator_relation"], "S O = O K (EXACT)")
 
     def test_minimality_and_invariance(self):
