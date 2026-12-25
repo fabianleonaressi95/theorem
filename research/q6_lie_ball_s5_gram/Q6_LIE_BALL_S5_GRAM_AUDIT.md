@@ -747,3 +747,77 @@ La notazione corretta è che l'immagine di \(S_6\) nella rappresentazione standa
 - Dimensione uno dello spazio fisso sotto \(S_6\): **PROVED** per l'argomento degli invarianti simmetrici.
 - Elenco completo delle irriducibili e delle molteplicità: **OPEN**, in attesa del calcolo caratteriale esatto.
 - Estensione geometrica al Lie ball e identificazione del fattore \(SO(2)\): **OPEN**.
+
+
+## 20. Verifica caratteriale esatta di Y4(H5) come S6-modulo
+
+Completiamo l'audit lasciato aperto nella §19. Sia \(V=H_5\) la rappresentazione standard di \(S_6\). Per la decomposizione di Fischer, come rappresentazioni di \(S_6\),
+\[
+\operatorname{Sym}^4(V)=\mathcal Y_4(V)\oplus \operatorname{Sym}^2(V),
+\]
+dove il secondo addendo è moltiplicato per la forma quadratica invariante. Pertanto
+\[
+\chi_{\mathcal Y_4}(g)=\chi_{\operatorname{Sym}^4(V)}(g)
+-\chi_{\operatorname{Sym}^2(V)}(g).
+\]
+
+Per un elemento con tipo ciclico \(\mu=(1^{m_1}2^{m_2}\cdots)\), il carattere delle potenze simmetriche è ricavato dalla funzione generatrice
+\[
+\sum_{n\ge0}\chi_{\operatorname{Sym}^n(V)}(g)t^n
+=\frac{1-t}{\prod_{r\ge1}(1-t^r)^{m_r}}.
+\]
+Il fattore \((1-t)\) rimuove la rappresentazione banale dalla rappresentazione di permutazione su sei coordinate.
+
+La tabella seguente riporta il carattere di \(\mathcal Y_4(V)\) su tutte le undici classi di coniugio di \(S_6\). La colonna \(|C_\mu|\) è la cardinalità della classe.
+
+| Tipo ciclico \(\mu\) | \(|C_\mu|\) | \(\chi_{\mathcal Y_4}(\mu)\) |
+|---|---:|---:|
+| \(1^6\) | 1 | 55 |
+| \(2\,1^4\) | 15 | 15 |
+| \(2^2\,1^2\) | 45 | 3 |
+| \(2^3\) | 15 | 3 |
+| \(3\,1^3\) | 40 | 4 |
+| \(3\,2\,1\) | 120 | 0 |
+| \(3^2\) | 40 | -2 |
+| \(4\,1^2\) | 90 | 1 |
+| \(4\,2\) | 90 | 1 |
+| \(5\,1\) | 144 | 0 |
+| \(6\) | 120 | 0 |
+
+Il prodotto scalare dei caratteri è
+\[
+\langle\chi,\psi\rangle_{S_6}
+=\frac1{720}\sum_{\mu\vdash6}|C_\mu|\,
+\chi(\mu)\overline{\psi(\mu)}.
+\]
+Applicandolo ai caratteri irriducibili indicizzati dalle partizioni di 6, le sole molteplicità non nulle sono:
+
+| Partizione \(\lambda\) | Dimensione \(\dim[\lambda]\) | Molteplicità in \(\mathcal Y_4(H_5)\) |
+|---|---:|---:|
+| \([6]\) | 1 | 1 |
+| \([5,1]\) | 5 | 2 |
+| \([4,2]\) | 9 | 2 |
+| \([4,1,1]\) | 10 | 1 |
+| \([3,2,1]\) | 16 | 1 |
+
+Tutte le altre partizioni di 6 hanno molteplicità zero. Quindi la decomposizione completa è
+\[
+\boxed{
+\mathcal Y_4(H_5)\cong
+[6]\oplus2[5,1]\oplus2[4,2]
+\oplus[4,1,1]\oplus[3,2,1].
+}
+\]
+La verifica dimensionale è
+\[
+1+2\cdot5+2\cdot9+10+16=55.
+\]
+
+**Stato: PROVED — carattere calcolato su tutte le classi e prodotti scalari con i caratteri irriducibili.** La formula generatrice determina il carattere; la decomposizione segue dall'ortogonalità dei caratteri irriducibili di \(S_6\).
+
+In particolare, la molteplicità di \([6]\) è uno: lo spazio fisso \(\mathcal Y_4(H_5)^{S_6}\) è unidimensionale ed è generato da
+\[
+\mathcal K_4(u)=\sum_i u_i^4-\frac5{14}\left(\sum_i u_i^2\right)^2,
+\qquad u\in H_5.
+\]
+Questo conferma indipendentemente, tramite caratteri, l'argomento diretto sugli invarianti simmetrici della §19.1.
