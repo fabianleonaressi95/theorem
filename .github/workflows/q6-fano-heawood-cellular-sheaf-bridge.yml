@@ -22,7 +22,11 @@ jobs:
         run: python3 scripts/audits/q6_fano_heawood_cellular_sheaf_bridge.py
       - name: Run BGN local-system descent audit
         run: python3 scripts/audits/q6_bgn_sheaf_descent_audit.py
+      - name: Run minimal BGN Fano extension audit
+        run: python3 scripts/audits/q6_bgn_minimal_fano_extension.py
       - name: Run Q6–Fano–Heawood bridge tests
         run: python3 -m unittest discover -s tests -p "test_q6_fano_heawood_cellular_sheaf_bridge.py" -v
       - name: Run BGN sheaf descent tests
         run: python3 -m unittest discover -s tests -p "test_q6_bgn_sheaf_descent_audit.py" -v
+      - name: Run minimal BGN Fano extension tests
+        run: python3 -m unittest discover -s tests -p "test_q6_bgn_minimal_fano_extension.py" -v
