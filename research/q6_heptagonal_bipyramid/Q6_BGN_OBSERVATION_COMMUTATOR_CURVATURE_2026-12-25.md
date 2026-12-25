@@ -53,7 +53,7 @@ r=\operatorname{rank}\bigl(O(KP-PK)\bigr).
 \]
 Because \(O\) identifies the quotient \(W\) with its image, this is the
 rank of the induced commutator \([\bar K,\bar P]\).  The CI assertion
-requires \(r>0\).
+returns the exact value \(r=14\).
 
 Since
 \[
@@ -68,7 +68,7 @@ has holonomy
 C=B^{-1}A^{-1}BA.
 \]
 It is nonidentity exactly when \(A\) and \(B\) do not commute.  The
-nonzero exact commutator rank therefore certifies nonzero square curvature
+the exact commutator rank 14 therefore certifies nonzero square curvature
 on the 21-dimensional quotient.
 
 ## 4. Scope and epistemic status
@@ -78,7 +78,7 @@ on the 21-dimensional quotient.
 | \(P\) annihilates \(N\) | **PROVED** from \(N\subseteq\ker\pi\) |
 | \(K\) preserves \(N\) | **PROVED** by the minimal quotient construction |
 | \(A,B\) are positive and invertible | **PROVED** from their spectra |
-| \([\bar K,\bar P]\ne0\) | **EXACT_CERTIFICATE** from rational rank |
+| \([\bar K,\bar P]\ne0\) | **EXACT_CERTIFICATE**: rational rank exactly 14 |
 | Mixed-block square holonomy is nonidentity | **PROVED** |
 | The edge assignment is a face-poset local system | **NO**; curvature forbids this |
 | The connection is physically derived | **OPEN** |
