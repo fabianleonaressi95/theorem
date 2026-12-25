@@ -945,3 +945,51 @@ Il potenziale quartico canonico \(\mathcal K_4\) seleziona sullo spazio standard
 - famiglie critiche degeneri associate alle partizioni in tre coppie.
 
 Questo risultato è un'informazione esatta sulla restrizione di un armonico quartico a \(S^4\). Il confronto con gli invarianti del dominio di Lie \(SO(5,2)/(SO(5)\times SO(2))\), e in particolare con il fattore compatto \(SO(2)\), rimane **OPEN**: la classificazione critica non costituisce da sola una derivazione della formula di Wyler.
+
+
+## 22. Audit dell'Hessiano vincolato e correzione della classificazione locale
+
+Questa sezione precisa lo spettro dell'Hessiano della funzione di Lagrange. Si usa
+\[
+L(u)=P_4(u)-\lambda\left(\sum_i u_i^2-1\right)-\mu\sum_i u_i,
+\]
+per cui le equazioni stazionarie sono \(4u_i^3=2\lambda u_i+\mu\) e la forma quadratica dell'Hessiano ristretto alla tangente è
+\[
+Q_u(v)=\sum_i(12u_i^2-2\lambda)v_i^2,
+\quad \sum_i v_i=0,\quad \sum_i u_iv_i=0.
+\]
+La tangente ha dimensione quattro.
+
+**Correzione importante della descrizione preliminare:** nella configurazione 1+5 l'Hessiano non è negativo definito. Le quattro direzioni che redistribuiscono le cinque coordinate uguali hanno autovalore zero. La classificazione come massimo stretto richiede quindi termini di ordine superiore; non va chiamato massimo non degenere.
+
+### 22.1 Spettri esatti
+
+| Tipo critico | Spettro dell'Hessiano ristretto | Conclusione locale dall'Hessiano |
+|---|---|---|
+| 1+5 | \(0\) con molteplicità 4 | completamente degenere |
+| 2+4 | \(3\) con molteplicità 1; \(0\) con molteplicità 3 | degenere, direzione positiva |
+| 3+3 | \(4/3\) con molteplicità 4 | minimo non degenere |
+| 1+1+4 | \(2\) con molteplicità 1; \(-2\) con molteplicità 3 | sella non degenere |
+| 2+2+2, valori \(x,y,z\) | \(0\) lungo la circonferenza; \(12x^2-1,12y^2-1,12z^2\) trasversalmente | sella trasversa nei punti con valori distinti |
+
+Per 1+5, ponendo \(a=-5b\) non sarebbe corretto: i vincoli danno invece \(a=-5b\) e \(a^2+5b^2=1\), dunque \(b^2=1/30\), \(a^2=5/6\). Il moltiplicatore è \(2\lambda=12b^2=2/5\); pertanto il coefficiente sulle cinque coordinate uguali è \(12b^2-2\lambda=0\). Le quattro direzioni interne al blocco di cinque coordinate sono quindi nulle.
+
+Per 2+4, i valori sono \(a=\pm1/\sqrt3\), \(b=\mp1/\sqrt{12}\), con \(2\lambda=1\). Il coefficiente sulle due coordinate \(a\) è 3 e quello sulle quattro coordinate \(b\) è zero. La condizione tangente lascia una direzione positiva e tre nulle.
+
+Per 3+3, i valori sono \(\pm1/\sqrt6\), con \(2\lambda=2/3\), e tutti i quattro autovalori tangenti sono \(12/6-2/3=4/3\).
+
+Per 1+1+4, i valori sono \((a,-a,0,0,0,0)\), \(a^2=1/2\), e \(2\lambda=2\). La restrizione alle quattro direzioni tangenti ha un autovalore 2 e tre autovalori -2.
+
+Per 2+2+2, i valori soddisfano \(x+y+z=0\), \(x^2+y^2+z^2=1/2\), e \(2\lambda=1\). Le tre direzioni che rompono separatamente le coppie hanno i coefficienti indicati nella tabella; la direzione tangente alla circonferenza critica è nulla. Nei punti con \(x,y,z\) distinti, i coefficienti trasversali hanno segni misti: la famiglia è quindi di sella trasversa.
+
+### 22.2 Stato epistemico aggiornato
+
+- Minimo 3+3: **PROVED**, minimo non degenere.
+- Sella 1+1+4: **PROVED**, sella non degenere.
+- Famiglie 2+2+2 con tre valori distinti: **PROVED**, degenerazione tangenziale e sella trasversa.
+- Configurazioni 2+4: **OPEN** per la natura locale completa, a causa delle tre direzioni nulle.
+- Configurazioni 1+5: **OPEN** per la natura locale Hessiana-degenere; la loro realizzazione come massimi globali è già provata dal confronto globale dei valori critici, ma la classificazione locale di ordine superiore non è svolta qui.
+
+Il massimo globale resta il valore \(12/35\) sulle configurazioni 1+5, e il minimo globale resta \(-4/21\) sulle configurazioni 3+3. La correzione riguarda la non-degenerazione e la natura locale Hessiana, non i valori globali della sezione 21.
+
+Il ponte con il Lie ball rimane **OPEN**.
