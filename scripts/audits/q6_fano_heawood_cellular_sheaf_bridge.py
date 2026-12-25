@@ -77,7 +77,7 @@ def build_audit():
     points, lines, B = fano_data()
     Bt = transpose(B)
     BBt = matmul(B, Bt)
-    expected = [[2 + int(i == j) for j in range(7)] for i in range(7)]
+    expected = [[1 + 2 * int(i == j) for j in range(7)] for i in range(7)]
     assert BBt == expected
     assert rank(B) == 7
     det_b = determinant(B)
