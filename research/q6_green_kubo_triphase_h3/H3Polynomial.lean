@@ -223,4 +223,23 @@ theorem decomposition_unique
   · subst u'
     exact add_left_cancel hsum
 
+
+/--
+Every vector admits a canonical decomposition into the fixed subspace
+of an idempotent and the kernel of that idempotent. The two summands
+are P x and (1 - P) x; uniqueness follows from
+`decomposition_unique`.
+-/
+theorem canonical_decomposition
+    (P : Module.End K V) (hP : P * P = P) (x : V) :
+    ∃ u v, P u = u ∧ P v = 0 ∧ u + v = x := by
+  refine ⟨P x, complement P x, ?_, ?_, ?_⟩
+  · change (P * P) x = P x
+    rw [hP]
+  · have hPQ : P * complement P = 0 := left_orthogonal P hP
+    change (P * complement P) x = 0
+    rw [hPQ]
+    simp
+  · exact vector_decomposition P x
+
 end IdempotentComplement
