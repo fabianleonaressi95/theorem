@@ -20,5 +20,9 @@ jobs:
           python-version: "3.11"
       - name: Run exact bridge audit
         run: python3 scripts/audits/q6_fano_heawood_cellular_sheaf_bridge.py
-      - name: Run unit tests
+      - name: Run BGN local-system descent audit
+        run: python3 scripts/audits/q6_bgn_sheaf_descent_audit.py
+      - name: Run Q6–Fano–Heawood bridge tests
         run: python3 -m unittest discover -s tests -p "test_q6_fano_heawood_cellular_sheaf_bridge.py" -v
+      - name: Run BGN sheaf descent tests
+        run: python3 -m unittest discover -s tests -p "test_q6_bgn_sheaf_descent_audit.py" -v
