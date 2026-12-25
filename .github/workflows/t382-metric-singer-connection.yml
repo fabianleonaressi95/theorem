@@ -1,0 +1,31 @@
+name: T382 metric Singer connection
+
+on:
+  push:
+    paths:
+      - 'research/fano_heptagonal_bipyramid/T382_metric_singer_connection.md'
+      - 'scripts/audits/t382_metric_singer_connection.py'
+      - 'tests/test_t382_metric_singer_connection.py'
+      - '.github/workflows/t382-metric-singer-connection.yml'
+  pull_request:
+    paths:
+      - 'research/fano_heptagonal_bipyramid/T382_metric_singer_connection.md'
+      - 'scripts/audits/t382_metric_singer_connection.py'
+      - 'tests/test_t382_metric_singer_connection.py'
+      - '.github/workflows/t382-metric-singer-connection.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  t382:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest tests.test_t382_metric_singer_connection -v
+      - run: python scripts/audits/t382_metric_singer_connection.py
