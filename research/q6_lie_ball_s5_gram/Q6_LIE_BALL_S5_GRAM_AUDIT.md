@@ -680,11 +680,21 @@ Lo spazio dei polinomi omogenei di grado 4 su `H_5` si decompone in somma di arm
 La dimensione complessiva è
 
 \\[
-\\dim\\operatorname{Sym}^4(\\mathbb R^5)
-=\\binom84=70,
+\\dim\\operatorname{Sym}^4(\\mathbb R^5)=\\binom84=70.
 \\]
 
-e le dimensioni armoniche sono `dim Y_4=35`, `dim Y_2=14`, `dim Y_0=1`, con `35+14+1=50`? No: la decomposizione corretta per polinomi omogenei di grado 4 è `35+14+1=50` solo se si confonde il numero di armonici con quello dei polinomi. La dimensione corretta di `Sym^4(R^5)` è 70 e `dim Y_4(R^5)=` `binom(8,4)-binom(6,2)=70-15=55`; `dim Y_2(R^5)=14`; `dim Y_0=1`. Quindi `55+14+1=70`.
+Per la formula delle dimensioni degli armonici in cinque dimensioni:
+
+\\[
+\\dim\\mathcal Y_4(\\mathbb R^5)=\\binom84-\\binom62=70-15=55,
+\\]
+\\[
+\\dim\\mathcal Y_2(\\mathbb R^5)=\\binom62-\\binom40=15-1=14,
+\\qquad
+\\dim\\mathcal Y_0=1.
+\\]
+
+Quindi la decomposizione ha dimensioni `55+14+1=70`.
 
 Il compito successivo è decomporre `Y_4(H_5)` come rappresentazione di `S_6`, identificare il sottospazio fisso e verificare esattamente in quale componente cade `mathcal K_4`. Il ponte con `SO(5,2)` resta `OPEN`.
 
