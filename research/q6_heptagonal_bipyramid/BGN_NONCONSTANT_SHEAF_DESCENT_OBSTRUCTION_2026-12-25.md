@@ -95,7 +95,11 @@ where the dashed arrow is not defined. The defect is the nonzero map
 \mathfrak d_K:=\pi K|_{\ker\pi}:
 \ker\pi\longrightarrow\mathbb Q^7.
 \]
-The audit computes its exact rational rank and supplies the explicit witness above.
+The exact rational audit gives
+\[
+\operatorname{rank}(\mathfrak d_K)=7,
+\]
+so the defect is surjective onto the entire seven-dimensional Fano point module, not merely nonzero. The audit also supplies the explicit witness above.
 
 This suggests the next mathematically legitimate bridge: enlarge the seven-point coefficient stalk by precisely the image of the defect, or retain the 57-dimensional kernel as an extension sector, rather than quotienting it away. Any such extension must be specified by actual block matrices and checked for square-flatness.
 
