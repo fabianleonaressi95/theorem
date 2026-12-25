@@ -148,3 +148,44 @@ theorem trivialAveragingNumerator_square
       noncomm_ring
 
 end TriphaseC3Operators
+
+
+/--
+For any idempotent endomorphism, its algebraic complement is idempotent.
+This isolates the complement argument from the C3-specific normalization.
+-/
+namespace IdempotentComplement
+
+variable {K : Type*} [Field K]
+variable {V : Type*} [AddCommGroup V] [Module K V]
+
+def complement (P : Module.End K V) : Module.End K V :=
+  1 - P
+
+theorem complement_idempotent
+    (P : Module.End K V) (hP : P * P = P) :
+    complement P * complement P = complement P := by
+  unfold complement
+  calc
+    (1 - P) * (1 - P) = 1 - P - P + P * P := by noncomm_ring
+    _ = 1 - P := by rw [hP]; noncomm_ring
+
+theorem left_orthogonal
+    (P : Module.End K V) :
+    P * complement P = 0 := by
+  unfold complement
+  noncomm_ring
+
+theorem right_orthogonal
+    (P : Module.End K V) :
+    complement P * P = 0 := by
+  unfold complement
+  noncomm_ring
+
+theorem sum_is_identity
+    (P : Module.End K V) :
+    P + complement P = 1 := by
+  unfold complement
+  noncomm_ring
+
+end IdempotentComplement
