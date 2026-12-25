@@ -1,0 +1,49 @@
+name: T386.6 Hodge, Lefschetz and torsion-parity audit
+
+on:
+  push:
+    paths:
+      - "scripts/audits/q6_b7_hodge_lefschetz.py"
+      - "scripts/audits/q6_b7_q6_equivariant_chain_map.py"
+      - "scripts/audits/q6_b7_torsion_parity.py"
+      - "scripts/audits/q6_affine_teleparallel_torsion.py"
+      - "scripts/audits/q6_torsion_exterior_operator.py"
+      - "research/q6_cartan_teleparallelism/T386_6_hodge_lefschetz.md"
+      - "research/q6_cartan_teleparallelism/T386_7_equivariant_chain_map.md"
+      - "research/q6_cartan_teleparallelism/T386_8_torsion_parity_selection_rules.md"
+      - "research/q6_cartan_teleparallelism/T386_9_q6_affine_teleparallel_torsion.md"
+      - "research/q6_cartan_teleparallelism/T386_10_torsion_exterior_operator.md"
+      - ".github/workflows/t3866-hodge-lefschetz.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/q6_b7_hodge_lefschetz.py"
+      - "scripts/audits/q6_b7_q6_equivariant_chain_map.py"
+      - "scripts/audits/q6_b7_torsion_parity.py"
+      - "scripts/audits/q6_affine_teleparallel_torsion.py"
+      - "research/q6_cartan_teleparallelism/T386_6_hodge_lefschetz.md"
+      - "research/q6_cartan_teleparallelism/T386_7_equivariant_chain_map.md"
+      - "research/q6_cartan_teleparallelism/T386_8_torsion_parity_selection_rules.md"
+      - "research/q6_cartan_teleparallelism/T386_9_q6_affine_teleparallel_torsion.md"
+      - ".github/workflows/t3866-hodge-lefschetz.yml"
+  workflow_dispatch:
+
+jobs:
+  exact-hodge-lefschetz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install exact algebra dependency
+        run: python -m pip install sympy
+      - name: Run exact Hodge and Lefschetz assertions
+        run: python scripts/audits/q6_b7_hodge_lefschetz.py
+      - name: Run exact equivariant chain-map assertions
+        run: python scripts/audits/q6_b7_q6_equivariant_chain_map.py
+      - name: Run exact torsion parity selection-rule assertions
+        run: python scripts/audits/q6_b7_torsion_parity.py
+      - name: Run exact affine teleparallel torsion assertions
+        run: python scripts/audits/q6_affine_teleparallel_torsion.py
+      - name: Run exact exterior torsion operator assertions
+        run: python scripts/audits/q6_torsion_exterior_operator.py

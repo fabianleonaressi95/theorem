@@ -1,0 +1,27 @@
+name: T386.11 BGN global Dirac audit
+
+on:
+  push:
+    paths:
+      - "scripts/audits/q6_bgn_global_dirac.py"
+      - "research/q6_cartan_teleparallelism/T386_11_bgn_global_dirac.md"
+      - ".github/workflows/t38611-bgn-dirac-audit.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/q6_bgn_global_dirac.py"
+      - "research/q6_cartan_teleparallelism/T386_11_bgn_global_dirac.md"
+      - ".github/workflows/t38611-bgn-dirac-audit.yml"
+  workflow_dispatch:
+
+jobs:
+  exact-bgn-global-dirac:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install exact algebra dependency
+        run: python -m pip install sympy
+      - name: Run exact BGN global Dirac audit
+        run: python scripts/audits/q6_bgn_global_dirac.py
