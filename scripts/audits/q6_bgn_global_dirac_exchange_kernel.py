@@ -4,7 +4,7 @@ import importlib.util, json
 from itertools import combinations
 from pathlib import Path
 import numpy as np
-from scipy.sparse import coo_matrix, block_diag, csr_matrix
+from scipy.sparse import coo_matrix, block_diag, csr_matrix, kron
 from scipy.sparse.linalg import eigsh, ArpackNoConvergence
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -55,7 +55,7 @@ def global_exchange():
                 target = fi[(swap_vertex(x),pi,pj)]
             rows.append(target); cols.append(n); data.append(sign)
         C = coo_matrix((data,(rows,cols)),shape=(len(cells),len(cells))).tocsr()
-        blocks.append(csr_matrix(np.kron(C.toarray(),S.toarray())))
+        blocks.append(kron(C, S, format="csr"))
     return block_diag(blocks,format="csr")
 
 def maxabs(A):
