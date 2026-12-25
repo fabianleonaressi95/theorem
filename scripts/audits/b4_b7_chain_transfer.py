@@ -117,8 +117,8 @@ for j, (apex, b, c) in enumerate(old_triangles):
         v_i = 2 * (b - 2) + 2
         w_i = v_i + 1
         v_next = v_i + 2
-        pieces = (tuple(sorted((apex, v_i, w_i)),
-                   tuple(sorted((apex, w_i, v_next)))
+        pieces = (tuple(sorted((apex, v_i, w_i))),
+                  tuple(sorted((apex, w_i, v_next))))
         for piece in pieces:
             T2[new_triangle_index[piece]][j] += 1
     else:
