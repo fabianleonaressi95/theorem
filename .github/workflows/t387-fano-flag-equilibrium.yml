@@ -1,0 +1,34 @@
+name: T387-T388 exact Fano and Q6 incidence audits
+
+on:
+  push:
+    branches:
+      - research/q6-vesica-fano-equilibrium-roadmap
+    paths:
+      - "scripts/audits/q6_fano_flag_c3_holonomy.py"
+      - "scripts/audits/q6_fano_product_incidence.py"
+      - ".github/workflows/t387-fano-flag-equilibrium.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-audits:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact Fano flag C3 holonomy audit
+        run: python scripts/audits/q6_fano_flag_c3_holonomy.py > /tmp/t387.json
+      - name: Run exact Q6 Fano product incidence audit
+        run: python scripts/audits/q6_fano_product_incidence.py > /tmp/t388.json
+      - name: Upload exact audit outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: t387-t388-fano-q6-exact-audits
+          path: |
+            /tmp/t387.json
+            /tmp/t388.json
