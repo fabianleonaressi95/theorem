@@ -7,10 +7,12 @@ on:
       - "scripts/audits/q6_b7_q6_equivariant_chain_map.py"
       - "scripts/audits/q6_b7_torsion_parity.py"
       - "scripts/audits/q6_affine_teleparallel_torsion.py"
+      - "scripts/audits/q6_torsion_exterior_operator.py"
       - "research/q6_cartan_teleparallelism/T386_6_hodge_lefschetz.md"
       - "research/q6_cartan_teleparallelism/T386_7_equivariant_chain_map.md"
       - "research/q6_cartan_teleparallelism/T386_8_torsion_parity_selection_rules.md"
       - "research/q6_cartan_teleparallelism/T386_9_q6_affine_teleparallel_torsion.md"
+      - "research/q6_cartan_teleparallelism/T386_10_torsion_exterior_operator.md"
       - ".github/workflows/t3866-hodge-lefschetz.yml"
   pull_request:
     paths:
@@ -43,3 +45,5 @@ jobs:
         run: python scripts/audits/q6_b7_torsion_parity.py
       - name: Run exact affine teleparallel torsion assertions
         run: python scripts/audits/q6_affine_teleparallel_torsion.py
+      - name: Run exact exterior torsion operator assertions
+        run: python scripts/audits/q6_torsion_exterior_operator.py
