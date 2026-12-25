@@ -39,13 +39,15 @@ def face_data():
     return sorted(edges), sorted(triangles), adjacency
 
 
-def degree_three_rows(edges, triangles):
-    rows = [(v, v, v) for v in range(N_VERTICES)]
+def degree_three_rows(edges, triangles, n_vertices=N_VERTICES):
+    """Enumerate degree-three face-ring monomials for a supplied 1/2-skeleton."""
+    rows = [(v, v, v) for v in range(n_vertices)]
     for u, v in edges:
         rows.extend(((u, u, v), (u, v, v)))
     rows.extend(triangles)
     rows.sort()
-    assert len(rows) == 73_946 and len(set(rows)) == len(rows)
+    assert len(rows) == n_vertices + 2 * len(edges) + len(triangles)
+    assert len(set(rows)) == len(rows)
     return rows
 
 
