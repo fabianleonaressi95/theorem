@@ -86,6 +86,22 @@ def audit():
         fiber_bases[v] = sp.Matrix.hstack(*covariance[v].columnspace())
         assert fiber_bases[v].shape == (6, 4)
 
+    # Cache exact fibre metrics and left inverses once per base vertex.
+    # This replaces hundreds of repeated Gauss-Jordan coordinate solves.
+    fiber_grams = {v: fiber_bases[v].T * fiber_bases[v] for v in vertices}
+    fiber_gram_inverses = {v: fiber_grams[v].inv() for v in vertices}
+    fiber_left_inverses = {
+        v: fiber_gram_inverses[v] * fiber_bases[v].T for v in vertices
+    }
+
+    def fiber_coordinates(target_base, source_base, ambient_map):
+        """Exact coordinate map for ambient_map: U_source -> U_target."""
+        target = fiber_bases[target_base]
+        source = fiber_bases[source_base]
+        coords = fiber_left_inverses[target_base] * ambient_map * source
+        assert target * coords == ambient_map * source
+        return coords
+
     for u, v in edges:
         i, j = exchange_indices(u, v)
         assert len((i, j)) == 2
@@ -115,7 +131,7 @@ def audit():
         H = transport[(w, u)] * transport[(v, w)] * transport[(u, v)]
         Bu = fiber_bases[u]
         assert sp.Matrix.hstack(Bu, H * Bu).rank() == 4
-        C = Bu.gauss_jordan_solve(H * Bu)[0]
+        C = fiber_coordinates(u, u, H)
         assert C**2 == sp.eye(4)
         assert sp.trace(C) == 2
         assert C.det() == -1
@@ -156,9 +172,7 @@ def audit():
     face_bases = {face: fiber_bases[face[0]] for face in faces}
     edge_coord_transport = {}
     for u, v in edges:
-        edge_coord_transport[(u, v)] = fiber_bases[u].gauss_jordan_solve(
-            transport[(u, v)] * fiber_bases[v]
-        )[0]
+        edge_coord_transport[(u, v)] = fiber_coordinates(u, v, transport[(u, v)])
 
     vertex_block = {v: 4 * i for i, v in enumerate(vertices)}
     edge_block = {e: 4 * i for i, e in enumerate(edges)}
@@ -178,21 +192,20 @@ def audit():
                 if block[i, j] != 0:
                     M[row + i, col + j] = block[i, j]
 
-    def put_gram(M, Minv, offset, B):
-        gram = B.T * B
-        put_block(M, offset, offset, gram)
-        put_block(Minv, offset, offset, gram.inv())
+    def put_gram(M, Minv, offset, base_vertex):
+        put_block(M, offset, offset, fiber_grams[base_vertex])
+        put_block(Minv, offset, offset, fiber_gram_inverses[base_vertex])
 
     for v in vertices:
-        put_gram(G0, G0inv, vertex_block[v], fiber_bases[v])
+        put_gram(G0, G0inv, vertex_block[v], v)
     for edge in edges:
-        put_gram(G1, G1inv, edge_block[edge], edge_bases[edge])
+        put_gram(G1, G1inv, edge_block[edge], edge[0])
         u, v = edge
         row = edge_block[edge]
         put_block(DA0, row, vertex_block[u], -sp.eye(4))
         put_block(DA0, row, vertex_block[v], edge_coord_transport[(u, v)])
     for face in faces:
-        put_gram(G2, G2inv, face_block[face], face_bases[face])
+        put_gram(G2, G2inv, face_block[face], face[0])
         u, v, w = face
         row = face_block[face]
         e_uv, e_uw, e_vw = (u, v), (u, w), (v, w)
@@ -234,16 +247,24 @@ def audit():
     face_curl_term = DA1_star * DA1
     assert DeltaA1 == vertex_star_term + face_curl_term
 
-    vertex_star_offdiag_pairs = set()
-    face_curl_offdiag_pairs = set()
-    for i in range(len(edges)):
-        for j in range(i + 1, len(edges)):
-            bi = vertex_star_term[4*i:4*i+4, 4*j:4*j+4]
-            bf = face_curl_term[4*i:4*i+4, 4*j:4*j+4]
-            if bi != sp.zeros(4, 4):
-                vertex_star_offdiag_pairs.add(tuple(sorted((edges[i], edges[j]))))
-            if bf != sp.zeros(4, 4):
-                face_curl_offdiag_pairs.add(tuple(sorted((edges[i], edges[j]))))
+    def nonzero_block_positions(matrix, block_size=4):
+        """Return exact nonzero block coordinates without dense block slicing."""
+        sparse = sp.SparseMatrix(matrix)
+        return {
+            (row // block_size, col // block_size)
+            for (row, col), value in sparse.todok().items()
+            if value != 0
+        }
+
+    def offdiag_edge_pairs(matrix):
+        return {
+            tuple(sorted((edges[i], edges[j])))
+            for i, j in nonzero_block_positions(matrix)
+            if i < j
+        }
+
+    vertex_star_offdiag_pairs = offdiag_edge_pairs(vertex_star_term)
+    face_curl_offdiag_pairs = offdiag_edge_pairs(face_curl_term)
 
     # Rough connection Laplacian on the edge-adjacency graph (line graph
     # induced by the triangular faces). For adjacent edge-cells e,f with
@@ -276,7 +297,7 @@ def audit():
             Q = Q * transport[(z, bf)]
         Be, Bf = fiber_bases[be], fiber_bases[bf]
         assert sp.Matrix.hstack(Be, Q * Bf).rank() == 4
-        Tef = Be.gauss_jordan_solve(Q * Bf)[0]
+        Tef = fiber_coordinates(be, bf, Q)
         assert Tef.T * (Be.T * Be) * Tef == Bf.T * Bf
         rough_transports[(e, fedge)] = Tef
         ie, jf = edge_basis_index[e], edge_basis_index[fedge]
@@ -324,7 +345,7 @@ def audit():
         if z != bf:
             Q = Q * transport[(z, bf)]
         Be, Bf = fiber_bases[be], fiber_bases[bf]
-        Tef = Be.gauss_jordan_solve(Q * Bf)[0]
+        Tef = fiber_coordinates(be, bf, Q)
         assert Tef.T * (Be.T * Be) * Tef == Bf.T * Bf
         full_star_transports[(e, fedge)] = Tef
         ie, jf = edge_basis_index[e], edge_basis_index[fedge]
@@ -364,12 +385,7 @@ def audit():
     face_residual = DeltaA1 - Lstar_divergence
     assert face_residual == face_curl_term
 
-    face_residual_offdiag_pairs = set()
-    for i in range(len(edges)):
-        for j in range(i + 1, len(edges)):
-            block = face_residual[4*i:4*i+4, 4*j:4*j+4]
-            if block != sp.zeros(4, 4):
-                face_residual_offdiag_pairs.add(tuple(sorted((edges[i], edges[j]))))
+    face_residual_offdiag_pairs = offdiag_edge_pairs(face_residual)
     assert face_residual_offdiag_pairs == edge_face_pairs
     assert len(face_residual_offdiag_pairs) == 180
     face_residual_is_block_diagonal = not face_residual_offdiag_pairs
@@ -389,7 +405,7 @@ def audit():
             Bu = fiber_bases[u]
             Hcoords = face_holonomy_matrices[fi]
             Q = sp.eye(6) if be == u else transport[(be, u)]
-            T = Be.gauss_jordan_solve(Q * Bu)[0]
+            T = fiber_coordinates(be, u, Q)
             block += T * (sp.eye(4) - Hcoords) * T.inv()
         Rholonomy[4*ie:4*ie+4, 4*ie:4*ie+4] = block
     assert G1 * Rholonomy == Rholonomy.T * G1
@@ -397,15 +413,11 @@ def audit():
     # Test the complete-star rough candidate against the independently
     # defined face-holonomy endomorphism. Keep the residual explicit.
     full_star_residual = DeltaA1 - Lfullstar - Rholonomy
-    full_star_residual_nonzero_blocks = 0
-    full_star_residual_diagonal_blocks = 0
-    for i in range(len(edges)):
-        for j in range(len(edges)):
-            block = full_star_residual[4*i:4*i+4, 4*j:4*j+4]
-            if block != sp.zeros(4, 4):
-                full_star_residual_nonzero_blocks += 1
-                if i == j:
-                    full_star_residual_diagonal_blocks += 1
+    full_star_residual_positions = nonzero_block_positions(full_star_residual)
+    full_star_residual_nonzero_blocks = len(full_star_residual_positions)
+    full_star_residual_diagonal_blocks = sum(
+        1 for i, j in full_star_residual_positions if i == j
+    )
     full_star_candidate_exact = full_star_residual.is_zero_matrix
 
     # Test the non-tautological candidate identity. The curvature term
@@ -413,15 +425,11 @@ def audit():
     # adjacency; neither is defined using the Hodge residual.
     weitzenboeck_residual = DeltaA1 - Lrough - Rholonomy
     weitzenboeck_candidate_exact = weitzenboeck_residual.is_zero_matrix
-    residual_nonzero_blocks = 0
-    residual_diagonal_blocks = 0
-    for i in range(len(edges)):
-        for j in range(len(edges)):
-            block = weitzenboeck_residual[4*i:4*i+4, 4*j:4*j+4]
-            if block != sp.zeros(4, 4):
-                residual_nonzero_blocks += 1
-                if i == j:
-                    residual_diagonal_blocks += 1
+    residual_positions = nonzero_block_positions(weitzenboeck_residual)
+    residual_nonzero_blocks = len(residual_positions)
+    residual_diagonal_blocks = sum(
+        1 for i, j in residual_positions if i == j
+    )
     assert weitzenboeck_residual == DeltaA1 - Lrough - Rholonomy
 
     # Exact witness outside the line graph: DeltaA1 has a nonzero block,
