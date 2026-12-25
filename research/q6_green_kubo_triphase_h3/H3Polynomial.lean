@@ -207,3 +207,23 @@ theorem vector_decomposition
   simp [complement, add_sub_cancel]
 
 end IdempotentComplement
+
+
+/--
+The images of an idempotent and its complement have trivial
+intersection: a vector fixed by both projections must vanish.
+-/
+theorem range_intersection_zero
+    (P : Module.End K V) (x : V)
+    (hPx : P x = x)
+    (hQx : complement P x = x) :
+    x = 0 := by
+  have hzero : P (complement P x) = 0 := by
+    change (P * complement P) x = 0
+    rw [right_orthogonal]
+    simp
+  have hPzero : P x = 0 := by
+    rw [← hQx]
+    exact hzero
+  rw [hPx] at hPzero
+  exact hPzero
