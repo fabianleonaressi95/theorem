@@ -87,3 +87,38 @@ theorem idempotents_orthogonal (z : K) (hz : z ^ 3 = 1) :
   all_goals ring
 
 end TriphaseC3
+
+
+namespace TriphaseC3Operators
+
+variable {K : Type*} [Field K] [CharZero K]
+variable {V : Type*} [AddCommMonoid V] [Module K V]
+
+/-- The averaged projector associated with the trivial character of C3. -/
+def PTrivial (T : Module.End K V) : Module.End K V :=
+  (3 : K)⁻¹ • (1 + T + T ^ 2)
+
+/-- The complementary projector onto the balanced sector. -/
+def PBalanced (T : Module.End K V) : Module.End K V :=
+  1 - PTrivial T
+
+/--
+If the complete generator commutes with the C3 action, it commutes
+with the averaged trivial-character operator.
+-/
+theorem generator_commutes_with_PTrivial
+    (T L : Module.End K V) (hLT : L * T = T * L) :
+    L * PTrivial T = PTrivial T * L := by
+  simp only [PTrivial, mul_smul, smul_mul_assoc, mul_add, add_mul,
+    one_mul, mul_one, pow_two]
+  rw [hLT]
+  noncomm_ring
+
+/-- The complementary balanced-sector operator inherits commutation. -/
+theorem generator_commutes_with_PBalanced
+    (T L : Module.End K V) (hLT : L * T = T * L) :
+    L * PBalanced T = PBalanced T * L := by
+  simp only [PBalanced, sub_mul, mul_sub, one_mul, mul_one]
+  rw [generator_commutes_with_PTrivial T L hLT]
+
+end TriphaseC3Operators
