@@ -145,7 +145,9 @@ theorem trivialAveragingNumerator_square
         1 + 2 * T + 3 * T ^ 2 + 2 * T ^ 3 + T ^ 4 := by noncomm_ring
     _ = (3 : K) • (1 + T + T ^ 2) := by
       rw [hT, hT4]
-      simp only [smul_add]
+      rw [← Algebra.smul_def]
+      push_cast
+      noncomm_ring
 
 end TriphaseC3Operators
 
@@ -171,16 +173,20 @@ theorem complement_idempotent
     _ = 1 - P := by rw [hP]; noncomm_ring
 
 theorem left_orthogonal
-    (P : Module.End K V) :
+    (P : Module.End K V) (hP : P * P = P) :
     P * complement P = 0 := by
   unfold complement
-  noncomm_ring
+  calc
+    P * (1 - P) = P - P * P := by noncomm_ring
+    _ = 0 := by rw [hP]; simp
 
 theorem right_orthogonal
-    (P : Module.End K V) :
+    (P : Module.End K V) (hP : P * P = P) :
     complement P * P = 0 := by
   unfold complement
-  noncomm_ring
+  calc
+    (1 - P) * P = P - P * P := by noncomm_ring
+    _ = 0 := by rw [hP]; simp
 
 theorem sum_is_identity
     (P : Module.End K V) :
@@ -219,13 +225,13 @@ variable {K : Type*} [Field K]
 variable {V : Type*} [AddCommGroup V] [Module K V]
 
 theorem range_intersection_zero
-    (P : Module.End K V) (x : V)
+    (P : Module.End K V) (hP : P * P = P) (x : V)
     (hPx : P x = x)
     (hQx : complement P x = x) :
     x = 0 := by
   have hzero : P (complement P x) = 0 := by
     change (P * complement P) x = 0
-    rw [left_orthogonal]
+    exact left_orthogonal P hP
     simp
   have hPzero : P x = 0 := by
     rw [← hQx]
