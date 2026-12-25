@@ -70,3 +70,30 @@ distinct; the exact Frobenius projection data are also reported.
 The coefficient identity is an **EXACT_RATIONAL_LOCAL_CERTIFICATE** for the
 specified Cayley discretization. The full finite-\(t=1\) holonomy contains
 higher-order terms, and no global continuum limit is claimed.
+
+
+## CI verification
+
+Workflow [#51799729700](https://github.com/fabianleonaressi95/theorem/actions/runs/51799729700)
+passed on commit \`7d790f95a7f2e80976f1fa186b76d72161950f2f\`.
+Across all 30 coordinate-pair/background cases (\(15\) pairs and
+\(\tau=\pm1\)) the exact rational audit verified:
+- the coefficient of \(t^2\) in the vector plaquette holonomy is exactly
+  \([\Omega_i,\Omega_j]\);
+- its induced exterior infinitesimal action is exactly
+  \(\rho_*([\Omega_i,\Omega_j])\);
+- the exterior representation respects products exactly;
+- the degree-one block of the finite incidence defect is exactly
+  \(U_iU_j-U_jU_i\).
+
+For the \(+\) background there are six active within-block pairs and nine
+zero mixed pairs. The finite incidence defect is not equal or proportional
+to the infinitesimal curvature lift on the active pairs; its exact
+Frobenius projection coefficient is zero and its relative residual is one.
+This negative comparison is not a failure of curvature recovery: it compares
+the incidence composition defect with a Lie-algebra curvature lift, whereas
+the group-valued plaquette holonomy has the correct quadratic Taylor term.
+
+Classification: **EXACT_RATIONAL_LOCAL_CERTIFICATE** for the Taylor coefficient
+and representation identities; the finite incidence-versus-infinitesimal
+projection remains an exact rational local comparison.
