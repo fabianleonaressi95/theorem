@@ -1,0 +1,25 @@
+name: T386.22 finite versus infinitesimal curvature lift
+on:
+  push:
+    branches: [research/q6-cartan-IV-bgtd-torsion]
+    paths:
+      - 'scripts/audits/q6_bgn_finite_infinitesimal_curvature.py'
+      - 'scripts/audits/q6_bgn_global_covariant_dirac.py'
+      - '.github/workflows/t38622-bgn-finite-infinitesimal-curvature.yml'
+  pull_request:
+    paths:
+      - 'scripts/audits/q6_bgn_finite_infinitesimal_curvature.py'
+      - 'scripts/audits/q6_bgn_global_covariant_dirac.py'
+      - '.github/workflows/t38622-bgn-finite-infinitesimal-curvature.yml'
+jobs:
+  finite-infinitesimal-curvature:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install exact algebra dependency
+        run: python -m pip install sympy
+      - name: Compare exact local curvature lifts
+        run: python scripts/audits/q6_bgn_finite_infinitesimal_curvature.py
