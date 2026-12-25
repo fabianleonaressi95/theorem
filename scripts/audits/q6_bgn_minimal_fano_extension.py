@@ -108,6 +108,23 @@ def audit():
     r = rank_q(O)
     assert 7 <= r <= 35
 
+    # Exact spectral multiplicity totals for the induced operator on W.
+    # rank(O p(K)) equals rank(p(Kbar)) because O: V -> W is surjective.
+    K2 = matmul(K, K)
+    I64 = identity(DIM)
+    K2_minus_I = [[K2[i][j] - I64[i][j] for j in range(DIM)] for i in range(DIM)]
+    K2_minus_2I = [[K2[i][j] - 2 * I64[i][j] for j in range(DIM)] for i in range(DIM)]
+    rank_Kbar = rank_q(matmul(O, K))
+    rank_K2_minus_I = rank_q(matmul(O, K2_minus_I))
+    rank_K2_minus_2I = rank_q(matmul(O, K2_minus_2I))
+    mult_zero = rank_K2_minus_I + rank_K2_minus_2I - r
+    mult_pm_one_total = rank_K2_minus_2I - mult_zero
+    mult_pm_sqrt2_total = rank_K2_minus_I - mult_zero
+    assert min(mult_zero, mult_pm_one_total, mult_pm_sqrt2_total) >= 0
+    assert mult_zero + mult_pm_one_total + mult_pm_sqrt2_total == r
+    assert rank_Kbar == mult_pm_one_total + mult_pm_sqrt2_total
+    assert mult_pm_sqrt2_total % 2 == 0
+
     # N=ker(O) is K-invariant. Since the first seven rows of O are pi,
     # N is contained in ker(pi). It is the largest K-invariant subspace
     # contained in ker(pi), hence gives the smallest quotient retaining pi.
@@ -121,6 +138,12 @@ def audit():
         "observability_matrix_shape": [35, 64],
         "minimal_quotient_dimension": r,
         "dimension_of_K_invariant_kernel": 64 - r,
+        "induced_K_rank": rank_Kbar,
+        "induced_spectrum_multiplicities": {
+            "zero": mult_zero,
+            "plus_minus_one_total": mult_pm_one_total,
+            "plus_minus_sqrt2_total": mult_pm_sqrt2_total,
+        },
         "quotient_kernel_is_K_invariant": True,
         "quotient_kernel_subset_kernel_pi": True,
         "induced_operator_relation": "S O = O K (EXACT)",
