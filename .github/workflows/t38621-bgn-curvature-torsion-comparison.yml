@@ -1,0 +1,29 @@
+name: T386.21 BGN curvature commutators versus torsion operator
+on:
+  push:
+    branches: [research/q6-cartan-IV-bgtd-torsion]
+    paths:
+      - 'scripts/audits/q6_bgn_curvature_torsion_comparison.py'
+      - 'scripts/audits/q6_bgn_global_dirac_exchange_covariance.py'
+      - 'scripts/audits/q6_bgn_global_dirac_exchange_kernel_corrected.py'
+      - 'scripts/audits/q6_bgn_global_covariant_dirac.py'
+      - '.github/workflows/t38621-bgn-curvature-torsion-comparison.yml'
+  pull_request:
+    paths:
+      - 'scripts/audits/q6_bgn_curvature_torsion_comparison.py'
+      - 'scripts/audits/q6_bgn_global_dirac_exchange_covariance.py'
+      - 'scripts/audits/q6_bgn_global_dirac_exchange_kernel_corrected.py'
+      - 'scripts/audits/q6_bgn_global_covariant_dirac.py'
+      - '.github/workflows/t38621-bgn-curvature-torsion-comparison.yml'
+jobs:
+  local-curvature-torsion-comparison:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install numerical dependencies
+        run: python -m pip install sympy scipy numpy
+      - name: Compare local curvature commutators with torsion operator
+        run: python scripts/audits/q6_bgn_curvature_torsion_comparison.py
