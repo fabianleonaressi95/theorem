@@ -27,6 +27,6 @@ jobs:
         with:
           python-version: "3.11"
       - name: Run exact S3 quotient and curvature audit
-        run: python scripts/audits/q6_bgn_s3_curved_edge_connection.py
+        run: python -m scripts.audits.q6_bgn_s3_curved_edge_connection
       - name: Run focused regression tests
         run: python -m unittest discover -s tests -p 'test_q6_bgn_s3_curved_edge_connection.py'
