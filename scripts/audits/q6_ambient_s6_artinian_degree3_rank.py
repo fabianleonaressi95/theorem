@@ -49,16 +49,19 @@ def degree_three_rows(edges, triangles):
     return rows
 
 
-def relation_column(monomial, power, row_index, adjacency, prime=PRIME):
+def relation_support(monomial, adjacency):
+    """Return the degree-three monomial rows supporting theta*m."""
     u, v = monomial
     if u == v:
         valid_w = [u, *sorted(adjacency[u])]
     else:
-        common = adjacency[u].intersection(adjacency[v])
-        valid_w = [u, v, *sorted(common)]
+        valid_w = [u, v, *sorted(adjacency[u].intersection(adjacency[v]))]
+    return [(w, tuple(sorted((u, v, w)))) for w in valid_w]
+
+
+def relation_column(monomial, power, row_index, adjacency, prime=PRIME):
     column = {}
-    for w in valid_w:
-        triple = tuple(sorted((u, v, w)))
+    for w, triple in relation_support(monomial, adjacency):
         row = row_index[triple]
         value = pow(w + 1, power, prime)
         if value:
@@ -68,9 +71,28 @@ def relation_column(monomial, power, row_index, adjacency, prime=PRIME):
     return column
 
 
+def minimum_degree_row_order(degree_two_monomials, rows, adjacency):
+    """Order sparse rows by increasing input support degree to limit fill-in."""
+    original_row_index = {monomial: i for i, monomial in enumerate(rows)}
+    frequencies = [0] * len(rows)
+    for monomial in degree_two_monomials:
+        for _, triple in relation_support(monomial, adjacency):
+            frequencies[original_row_index[triple]] += 7
+    order = sorted(range(len(rows)), key=lambda row: (frequencies[row], row))
+    return order, frequencies
+
+
 def sparse_modular_elimination(edges, rows, adjacency):
-    row_index = {monomial: i for i, monomial in enumerate(rows)}
     degree_two_monomials = [(v, v) for v in range(N_VERTICES)] + edges
+    row_order, row_frequencies = minimum_degree_row_order(
+        degree_two_monomials, rows, adjacency
+    )
+    row_rank = {original: rank for rank, original in enumerate(row_order)}
+    original_row_index = {monomial: i for i, monomial in enumerate(rows)}
+    row_index = {
+        monomial: row_rank[original]
+        for monomial, original in original_row_index.items()
+    }
     pivots = {}
     pivot_columns = {}
     max_pivot_nnz = 0
@@ -103,11 +125,20 @@ def sparse_modular_elimination(edges, rows, adjacency):
                         del column[row]
                 total_reductions += 1
 
-    pairs = sorted((row, pivot_columns[row]) for row in pivot_columns)
+    # Convert the heuristic row order back to the frozen public monomial order.
+    pairs = sorted(
+        (row_order[rank], pivot_columns[rank]) for rank in pivot_columns
+    )
     digest = sha256(
-        ("\n".join(f"{row},{col}" for row, col in pairs) + "\n").encode()
+        ("\\n".join(f"{row},{col}" for row, col in pairs) + "\\n").encode()
     ).hexdigest()
-    return len(pairs), digest, pairs, max_pivot_nnz, total_reductions
+    order_digest = sha256(
+        ("\\n".join(str(row) for row in row_order) + "\\n").encode()
+    ).hexdigest()
+    return (
+        len(pairs), digest, pairs, max_pivot_nnz, total_reductions,
+        order_digest, max(row_frequencies, default=0),
+    )
 
 
 def write_basis(rows, pivot_pairs):
@@ -131,9 +162,10 @@ def write_basis(rows, pivot_pairs):
 def audit(export_basis=True):
     edges, triangles, adjacency = face_data()
     rows = degree_three_rows(edges, triangles)
-    rank, pivot_digest, pivot_pairs, max_nnz, reductions = sparse_modular_elimination(
-        edges, rows, adjacency
-    )
+    (
+        rank, pivot_digest, pivot_pairs, max_nnz, reductions,
+        row_order_digest, max_input_row_frequency,
+    ) = sparse_modular_elimination(edges, rows, adjacency)
     report = {
         "status": "MODULAR_RANK_WITNESS",
         "degree": 3,
@@ -146,6 +178,9 @@ def audit(export_basis=True):
         "pivot_pairs_sha256": pivot_digest,
         "max_normalized_pivot_nnz": max_nnz,
         "column_reductions": reductions,
+        "row_order": "increasing initial support degree (stable original-row tie break)",
+        "row_order_sha256": row_order_digest,
+        "maximum_initial_row_frequency": max_input_row_frequency,
         "Cohen_Macaulay_Hilbert_upper_bound_for_relation_rank": len(rows) - EXPECTED_QUOTIENT_DIMENSION,
         "expected_relation_rank": EXPECTED_RANK,
         "quotient_dimension_from_h_vector": EXPECTED_QUOTIENT_DIMENSION,
