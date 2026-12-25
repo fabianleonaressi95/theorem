@@ -173,6 +173,9 @@ def audit():
     edge_coord_transport = {}
     for u, v in edges:
         edge_coord_transport[(u, v)] = fiber_coordinates(u, v, transport[(u, v)])
+    edge_coord_transport_inverse = {
+        edge: matrix.inv() for edge, matrix in edge_coord_transport.items()
+    }
 
     vertex_block = {v: 4 * i for i, v in enumerate(vertices)}
     edge_block = {e: 4 * i for i, e in enumerate(edges)}
@@ -191,6 +194,12 @@ def audit():
             for j in range(4):
                 if block[i, j] != 0:
                     M[row + i, col + j] = block[i, j]
+
+    def add_block(M, row, col, block):
+        for i in range(4):
+            for j in range(4):
+                if block[i, j] != 0:
+                    M[row + i, col + j] += block[i, j]
 
     def put_gram(M, Minv, offset, base_vertex):
         put_block(M, offset, offset, fiber_grams[base_vertex])
@@ -283,7 +292,7 @@ def audit():
                 edge_face_pairs.add((e, fedge))
 
     edge_basis_index = {edge: i for i, edge in enumerate(edges)}
-    Krough = sp.zeros(4 * len(edges), 4 * len(edges))
+    Krough = sp.MutableSparseMatrix(4 * len(edges), 4 * len(edges), {})
     rough_transports = {}
     for e, fedge in sorted(edge_face_pairs):
         common = set(e).intersection(fedge)
@@ -304,10 +313,10 @@ def audit():
         re, rf = 4 * ie, 4 * jf
         Ge, Gf = Be.T * Be, Bf.T * Bf
         cross = -Be.T * Q * Bf
-        Krough[re:re+4, re:re+4] += Ge
-        Krough[rf:rf+4, rf:rf+4] += Gf
-        Krough[re:re+4, rf:rf+4] += cross
-        Krough[rf:rf+4, re:re+4] += cross.T
+        add_block(Krough, re, re, Ge)
+        add_block(Krough, rf, rf, Gf)
+        add_block(Krough, re, rf, cross)
+        add_block(Krough, rf, re, cross.T)
     assert Krough == Krough.T
     Lrough = G1inv * Krough
     assert G1 * Lrough == Lrough.T * G1
@@ -332,7 +341,7 @@ def audit():
     # Unlike the rejected face-line graph, every unordered pair of edges
     # sharing a vertex is included. Transport follows base(f)->z->base(e).
     full_star_pairs = set(all_incident_edge_pairs)
-    Kfullstar = sp.zeros(4 * len(edges), 4 * len(edges))
+    Kfullstar = sp.MutableSparseMatrix(4 * len(edges), 4 * len(edges), {})
     full_star_transports = {}
     for e, fedge in sorted(full_star_pairs):
         common = set(e).intersection(fedge)
@@ -352,10 +361,10 @@ def audit():
         re, rf = 4 * ie, 4 * jf
         Ge, Gf = Be.T * Be, Bf.T * Bf
         cross = -Be.T * Q * Bf
-        Kfullstar[re:re+4, re:re+4] += Ge
-        Kfullstar[rf:rf+4, rf:rf+4] += Gf
-        Kfullstar[re:re+4, rf:rf+4] += cross
-        Kfullstar[rf:rf+4, re:re+4] += cross.T
+        add_block(Kfullstar, re, re, Ge)
+        add_block(Kfullstar, rf, rf, Gf)
+        add_block(Kfullstar, re, rf, cross)
+        add_block(Kfullstar, rf, re, cross.T)
     assert Kfullstar == Kfullstar.T
     Lfullstar = G1inv * Kfullstar
     assert G1 * Lfullstar == Lfullstar.T * G1
@@ -376,7 +385,7 @@ def audit():
         row = edge_block[edge]
         Tuv = edge_coord_transport[(u, v)]  # coordinates at v -> coordinates at u
         put_block(StarDiv, vertex_block[u], row, -sp.eye(4))
-        put_block(StarDiv, vertex_block[v], row, Tuv.inv())
+        put_block(StarDiv, vertex_block[v], row, edge_coord_transport_inverse[edge])
     assert StarDiv.shape == (80, 360)
     star_divergence_matches_metric_adjoint = StarDiv == DA0_star
     assert star_divergence_matches_metric_adjoint
@@ -394,7 +403,7 @@ def audit():
     # incident triangles, parallel-transported from the face basepoint
     # to the basepoint of each edge-cell. Each summand is positive
     # semidefinite and metric-self-adjoint. No coefficient is fitted.
-    Rholonomy = sp.zeros(4 * len(edges), 4 * len(edges))
+    Rholonomy = sp.MutableSparseMatrix(4 * len(edges), 4 * len(edges), {})
     for edge in edges:
         ie = edge_basis_index[edge]
         be = edge[0]
@@ -407,7 +416,7 @@ def audit():
             Q = sp.eye(6) if be == u else transport[(be, u)]
             T = fiber_coordinates(be, u, Q)
             block += T * (sp.eye(4) - Hcoords) * T.inv()
-        Rholonomy[4*ie:4*ie+4, 4*ie:4*ie+4] = block
+        put_block(Rholonomy, 4 * ie, 4 * ie, block)
     assert G1 * Rholonomy == Rholonomy.T * G1
 
     # Test the complete-star rough candidate against the independently
