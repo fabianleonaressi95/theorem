@@ -179,9 +179,9 @@ $$
 Then
 $$
 \partial_2U_k=e_k-n_{k+1}+n_k,\qquad
-\partial_2D_k=-e_k+s_k-s_{k+1},
+\partial_2D_k=-e_k-s_k+s_{k+1},
 $$
-and $\partial_1\partial_2=0$. The ranks are 8 and 13, with Betti numbers $(1,0,1)$.
+and $\partial_1\partial_2=0$ face by face. In particular, summing all 14 oriented faces gives the fundamental cycle $\sum_{k=0}^6(U_k+D_k)$: equatorial edges cancel between the two hemispheres and the north/south spoke contributions telescope. The ranks are 8 and 13, with Betti numbers $(1,0,1)$.
 
 The diagonal edge metric is
 $$
