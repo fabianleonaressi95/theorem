@@ -45,7 +45,8 @@ def compare_to_K(C, K):
 def audit():
     plus_W, plus_K = local_data(+1)
     minus_W, minus_K = local_data(-1)
-    S = np.asarray(lift.exterior_swap_basis_order(), dtype=float)
+    S0 = lift.exterior_swap_basis_order()
+    S = S0.toarray() if hasattr(S0, "toarray") else np.asarray(S0, dtype=float)
     pairs = [(i, j) for i in range(6) for j in range(i + 1, 6)]
     records, exchange_errors = [], []
     for i, j in pairs:
