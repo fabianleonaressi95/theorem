@@ -821,3 +821,127 @@ In particolare, la molteplicità di \([6]\) è uno: lo spazio fisso \(\mathcal Y
 \qquad u\in H_5.
 \]
 Questo conferma indipendentemente, tramite caratteri, l'argomento diretto sugli invarianti simmetrici della §19.1.
+
+
+## 21. Punti critici del potenziale quartico su S4
+
+Consideriamo la sfera unitaria dello spazio standard
+\[
+S(H_5)=\{u\in\mathbb R^6:\ \sum_i u_i=0,\ \sum_i u_i^2=1\}
+\cong S^4
+\]
+e il potenziale
+\[
+V_4(u)=\mathcal K_4(u)=\sum_{i=1}^6u_i^4-\frac5{14}.
+\]
+Sulla sfera il termine costante non influenza i punti critici. Poniamo quindi
+\(P_4(u)=\sum_i u_i^4\).
+
+### 21.1 Equazioni di Lagrange e numero di valori coordinati
+
+Le condizioni di stazionarietà sono
+\[
+4u_i^3=2\lambda u_i+\mu,\qquad
+\sum_i u_i=0,\qquad \sum_i u_i^2=1.
+\]
+Ogni coordinata è radice del medesimo polinomio cubico
+\[
+4x^3-2\lambda x-\mu=0.
+\]
+Il coefficiente di \(x^2\) è nullo; se il cubico ha tre radici distinte \(a,b,c\), esse soddisfano
+\[
+a+b+c=0.
+\]
+Pertanto un punto critico ha al massimo tre valori coordinati distinti. La classificazione si riduce alle molteplicità dei valori e ai vincoli lineari e quadratici.
+
+### 21.2 Configurazioni con due valori
+
+Se un valore \(a\) compare \(m\) volte e un valore \(b\) compare \(6-m\) volte, i vincoli danno
+\[
+ma+(6-m)b=0,\qquad ma^2+(6-m)b^2=1.
+\]
+Ne segue
+\[
+P_4=\frac{6}{m(6-m)}-\frac12.
+\]
+A meno dello scambio dei due valori, i casi sono:
+
+| Molteplicità | \(P_4\) | \(V_4=P_4-5/14\) |
+|---|---:|---:|
+| 1+5 | \(7/10\) | \(12/35\) |
+| 2+4 | \(1/4\) | \(-3/28\) |
+| 3+3 | \(1/6\) | \(-4/21\) |
+
+Per 1+5 i valori sono \(a=\pm\sqrt{5/6}\) e \(b=\mp1/\sqrt{30}\), con 12 punti in totale. Per 3+3 sono tre coordinate \(+1/\sqrt6\) e tre \(-1/\sqrt6\), con 20 punti.
+
+### 21.3 Tre valori distinti
+
+Siano \(a,b,c\) distinti, con molteplicità positive \(m,n,p\), \(m+n+p=6\). Le condizioni sono
+\[
+a+b+c=0,\qquad ma+nb+pc=0,
+\]
+oltre alla normalizzazione quadratica.
+
+Le partizioni di 6 in tre molteplicità positive sono 1+1+4, 1+2+3 e 2+2+2.
+
+- **1+1+4:** le due equazioni lineari impongono che i valori delle due coordinate singole siano opposti e che il valore ripetuto quattro volte sia zero. Si ottengono le permutazioni di
+  \[
+  (1/\sqrt2,-1/\sqrt2,0,0,0,0),
+  \]
+  con 30 punti. Qui \(P_4=1/2\) e \(V_4=1/7\).
+
+- **1+2+3:** le equazioni lineari forzano due dei tre valori a coincidere; non dà quindi un caso genuinamente a tre valori distinti ed è già incluso nella classificazione a due valori.
+
+- **2+2+2:** le condizioni si riducono a
+  \[
+  u=(x,x,y,y,z,z),\qquad x+y+z=0,\qquad
+  2(x^2+y^2+z^2)=1.
+  \]
+  Per ogni partizione delle sei coordinate in tre coppie si ottiene una circonferenza di punti critici. Le partizioni sono
+  \[
+  \frac{6!}{(2!)^3 3!}=15.
+  \]
+  Su tali circonferenze
+  \[
+  P_4=\frac14,\qquad V_4=-\frac3{28}.
+  \]
+  I punti in cui due tra \(x,y,z\) coincidono sono configurazioni a due valori 2+4: le circonferenze non sono disgiunte.
+
+### 21.4 Valori critici e classificazione globale degli estremi
+
+I valori critici distinti sono quindi
+\[
+\boxed{P_4\in\left\{\frac16,\frac14,\frac12,\frac7{10}\right\}.}
+\]
+I corrispondenti valori di \(V_4\) sono
+\[
+\boxed{V_4\in\left\{-\frac4{21},-\frac3{28},\frac17,\frac{12}{35}\right\}.}
+\]
+
+La sfera \(S(H_5)\) è compatta, quindi gli estremi globali sono punti critici. Il confronto dei valori classificati dimostra
+\[
+\boxed{\min_{S(H_5)}V_4=-\frac4{21}}
+\]
+raggiunto esattamente dalle configurazioni 3+3, e
+\[
+\boxed{\max_{S(H_5)}V_4=\frac{12}{35}}
+\]
+raggiunto esattamente dalle configurazioni 1+5.
+
+Il minimo è anche coerente con Cauchy–Schwarz:
+\[
+\sum_i u_i^4\geq\frac{(\sum_i u_i^2)^2}{6}=\frac16,
+\]
+con uguaglianza quando tutti i \(|u_i|\) sono uguali; il vincolo di somma zero impone tre segni positivi e tre negativi.
+
+**Stato: PROVED**, per la classificazione dei tipi critici, i valori critici e gli estremi globali, mediante le equazioni di Lagrange e la classificazione delle molteplicità. Non è ancora classificato qui l'indice dell'Hessiano vincolato per ogni orbita né la struttura locale delle intersezioni fra le 15 circonferenze critiche.
+
+### 21.5 Conseguenza per il programma Q6–Lie ball
+
+Il potenziale quartico canonico \(\mathcal K_4\) seleziona sullo spazio standard cinque-dimensionale una geometria critica con:
+- orbita massimizzante 1+5;
+- orbita minimizzante 3+3;
+- orbita intermedia 1+1+4;
+- famiglie critiche degeneri associate alle partizioni in tre coppie.
+
+Questo risultato è un'informazione esatta sulla restrizione di un armonico quartico a \(S^4\). Il confronto con gli invarianti del dominio di Lie \(SO(5,2)/(SO(5)\times SO(2))\), e in particolare con il fattore compatto \(SO(2)\), rimane **OPEN**: la classificazione critica non costituisce da sola una derivazione della formula di Wyler.
