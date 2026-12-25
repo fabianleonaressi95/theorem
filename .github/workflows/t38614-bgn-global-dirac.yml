@@ -1,0 +1,27 @@
+name: T386.14 BGN global sparse covariant Dirac audit
+
+on:
+  push:
+    paths:
+      - "scripts/audits/q6_bgn_global_covariant_dirac.py"
+      - "research/q6_cartan_teleparallelism/T386_14_bgn_global_covariant_dirac.md"
+      - ".github/workflows/t38614-bgn-global-dirac.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/q6_bgn_global_covariant_dirac.py"
+      - "research/q6_cartan_teleparallelism/T386_14_bgn_global_covariant_dirac.md"
+      - ".github/workflows/t38614-bgn-global-dirac.yml"
+  workflow_dispatch:
+
+jobs:
+  sparse-global-bgn-dirac:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install exact local algebra and sparse assembly dependencies
+        run: python -m pip install sympy scipy numpy
+      - name: Run global sparse BGN covariant Dirac audit
+        run: python scripts/audits/q6_bgn_global_covariant_dirac.py
