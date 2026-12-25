@@ -22,7 +22,7 @@ The transports in this finite model are position-independent, so the same coordi
 - 96 same-block faces: nonzero incidence defect and nontrivial finite holonomy;
 - 144 mixed-block faces: zero incidence defect and identity finite holonomy;
 - orientation reversal checked for all 15 coordinate pairs;
-- all 64 Q6 vertices occur as a base of at least one face.
+- 22 admissible face-base vertices occur (those with at least two zero coordinates); vertices with fewer than two zero coordinates cannot base a coordinate square.
 
 The classification follows the two 3-coordinate blocks \(\{0,1,2\}\) and \(\{3,4,5\}\).
 
