@@ -1,0 +1,27 @@
+name: T386.19 BGN two-background exchange covariance
+on:
+  push:
+    branches: [research/q6-cartan-IV-bgtd-torsion]
+    paths:
+      - 'scripts/audits/q6_bgn_global_dirac_exchange_covariance.py'
+      - 'scripts/audits/q6_bgn_global_dirac_exchange_kernel_corrected.py'
+      - 'scripts/audits/q6_bgn_global_covariant_dirac.py'
+      - '.github/workflows/t38619-bgn-two-background-covariance.yml'
+  pull_request:
+    paths:
+      - 'scripts/audits/q6_bgn_global_dirac_exchange_covariance.py'
+      - 'scripts/audits/q6_bgn_global_dirac_exchange_kernel_corrected.py'
+      - 'scripts/audits/q6_bgn_global_covariant_dirac.py'
+      - '.github/workflows/t38619-bgn-two-background-covariance.yml'
+jobs:
+  covariance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install sparse numerical dependencies
+        run: python -m pip install sympy scipy numpy
+      - name: Run two-background exchange covariance audit
+        run: python scripts/audits/q6_bgn_global_dirac_exchange_covariance.py
