@@ -1,0 +1,27 @@
+name: T386.6 Hodge and Lefschetz audit
+
+on:
+  push:
+    paths:
+      - "scripts/audits/q6_b7_hodge_lefschetz.py"
+      - "research/q6_cartan_teleparallelism/T386_6_hodge_lefschetz.md"
+      - ".github/workflows/t3866-hodge-lefschetz.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/q6_b7_hodge_lefschetz.py"
+      - "research/q6_cartan_teleparallelism/T386_6_hodge_lefschetz.md"
+      - ".github/workflows/t3866-hodge-lefschetz.yml"
+  workflow_dispatch:
+
+jobs:
+  exact-hodge-lefschetz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install exact algebra dependency
+        run: python -m pip install sympy
+      - name: Run exact Hodge and Lefschetz assertions
+        run: python scripts/audits/q6_b7_hodge_lefschetz.py
