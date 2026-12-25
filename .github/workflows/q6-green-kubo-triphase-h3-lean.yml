@@ -15,13 +15,18 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Setup Lean and Mathlib
+      - name: Install Lean toolchain
         uses: leanprover/lean-action@v1
         with:
           lake-package-directory: formalization/incidence
           auto-config: false
           build: false
-          use-mathlib-cache: true
+          use-github-cache: false
+      - name: Resolve Mathlib dependency and download cache
+        working-directory: formalization/incidence
+        run: |
+          lake update
+          lake exe cache get
       - name: Compile standalone H3 and C3 formalization
         working-directory: formalization/incidence
         run: lake env lean ../../research/q6_green_kubo_triphase_h3/H3Polynomial.lean
