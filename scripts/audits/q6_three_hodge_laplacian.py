@@ -154,6 +154,18 @@ def run():
     assert sum(x["multiplicity"] for x in l1_exact) == 192
     assert sum(x["multiplicity"] for x in l2_skeleton_exact) == 240
     assert sum(x["multiplicity"] for x in l2_skeleton_positive) == ranks["rank_B2"]
+    l2_full_exact = [
+        {"eigenvalue": 2 * (2 + j), "multiplicity": int(sp.binomial(6, 2) * sp.binomial(4, j))}
+        for j in range(5)
+    ]
+    assert sum(x["multiplicity"] for x in l2_full_exact) == 240
+    assert l2_full_exact == [
+        {"eigenvalue": 4, "multiplicity": 15},
+        {"eigenvalue": 6, "multiplicity": 60},
+        {"eigenvalue": 8, "multiplicity": 90},
+        {"eigenvalue": 10, "multiplicity": 60},
+        {"eigenvalue": 12, "multiplicity": 15},
+    ]
     assert l1_exact == [
         {"eigenvalue": 2, "multiplicity": 6},
         {"eigenvalue": 4, "multiplicity": 30},
@@ -185,7 +197,7 @@ def run():
             "L2_2_skeleton": "B2^T B2",
             "L2_full_cube": "B2^T B2 + B3 B3^T",
         },
-        "L0_exact_spectrum": expected_l0,\n        "L1_exact_spectrum": l1_exact,\n        "L2_2_skeleton_exact_spectrum": l2_skeleton_exact,
+        "L0_exact_spectrum": expected_l0,\n        "L1_exact_spectrum": l1_exact,\n        "L2_2_skeleton_exact_spectrum": l2_skeleton_exact,\n        "L2_full_cube_exact_spectrum": l2_full_exact,
         "L0_numeric_check": actual_l0,
         "L1_numeric_spectrum": spectrum_summary(l1),
         "L2_2_skeleton_numeric_spectrum": spectrum_summary(l2_skeleton),
@@ -202,7 +214,7 @@ def run():
     out.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({k: result[k] for k in (
         "cell_counts", "exact_chain_checks", "exact_ranks",
-        "exact_nullities", "L0_exact_spectrum", "L1_exact_spectrum",\n        "L2_2_skeleton_exact_spectrum", "epistemic_status"
+        "exact_nullities", "L0_exact_spectrum", "L1_exact_spectrum",\n        "L2_2_skeleton_exact_spectrum", "L2_full_cube_exact_spectrum", "epistemic_status"
     )}, indent=2))
     print(f"Wrote {out}")
 
