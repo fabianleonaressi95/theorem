@@ -7,6 +7,8 @@ on:
     paths:
       - scripts/audits/q6_three_hodge_laplacian.py
       - tests/test_q6_three_hodge_laplacian.py
+      - scripts/audits/q6_s6_exact_spectral_characters.py
+      - tests/test_q6_s6_exact_spectral_characters.py
       - research/Q6_THREE_HODGE_LAPLACIAN_AUDIT_2026-12-25.md
       - .github/workflows/q6-three-hodge-laplacian.yml
 jobs:
