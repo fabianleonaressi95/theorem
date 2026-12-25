@@ -1,0 +1,27 @@
+name: T386.12 BGN Cartan curvature audit
+
+on:
+  push:
+    paths:
+      - "scripts/audits/q6_bgn_cartan_curvature.py"
+      - "research/q6_cartan_teleparallelism/T386_12_bgn_cartan_curvature.md"
+      - ".github/workflows/t38612-bgn-cartan-curvature.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/q6_bgn_cartan_curvature.py"
+      - "research/q6_cartan_teleparallelism/T386_12_bgn_cartan_curvature.md"
+      - ".github/workflows/t38612-bgn-cartan-curvature.yml"
+  workflow_dispatch:
+
+jobs:
+  exact-bgn-cartan-curvature:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install exact algebra dependency
+        run: python -m pip install sympy
+      - name: Run exact BGN Cartan curvature audit
+        run: python scripts/audits/q6_bgn_cartan_curvature.py
