@@ -15,16 +15,15 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Install Lean toolchain
-        uses: leanprover/lean-action@v1
-        with:
-          lake-package-directory: formalization/incidence
-          auto-config: false
-          build: false
-          use-github-cache: false
+      - name: Install pinned Lean toolchain with elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.37.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Resolve Mathlib dependency and download cache
         working-directory: formalization/incidence
         run: |
+          lean --version
+          lake --version
           lake update
           lake exe cache get
       - name: Compile standalone H3 and C3 formalization
