@@ -1,0 +1,27 @@
+name: T378 bipyramid barycentric susceptibility
+on:
+  pull_request:
+    paths:
+      - "research/fano_heptagonal_bipyramid/T378_barycentric_gradient_susceptibility.md"
+      - "scripts/audits/t378_bipyramid_barycentric_susceptibility.py"
+      - "scripts/audits/test_t378_bipyramid_barycentric_susceptibility.py"
+      - ".github/workflows/t378-barycentric-bipyramid.yml"
+  push:
+    branches: [main]
+    paths:
+      - "research/fano_heptagonal_bipyramid/T378_barycentric_gradient_susceptibility.md"
+      - "scripts/audits/t378_bipyramid_barycentric_susceptibility.py"
+      - "scripts/audits/test_t378_bipyramid_barycentric_susceptibility.py"
+      - ".github/workflows/t378-barycentric-bipyramid.yml"
+jobs:
+  exact-model-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run T378 regression tests
+        run: python -m unittest scripts/audits/test_t378_bipyramid_barycentric_susceptibility.py -v
+      - name: Run T378 model report
+        run: python scripts/audits/t378_bipyramid_barycentric_susceptibility.py
