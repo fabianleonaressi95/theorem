@@ -10,7 +10,7 @@ class TestQ6FanoHeawoodCellularSheafBridge(unittest.TestCase):
         _, _, b = fano_data()
         self.assertEqual(
             matmul(b, transpose(b)),
-            [[2 + int(i == j) for j in range(7)] for i in range(7)],
+            [[1 + 2 * int(i == j) for j in range(7)] for i in range(7)],
         )
 
     def test_exact_bridge_and_split_section(self):
