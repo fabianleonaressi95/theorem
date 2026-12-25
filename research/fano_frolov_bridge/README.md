@@ -185,19 +185,28 @@ Only after those data are fixed should one define incidence matrices, adjoints, 
 | Seven nonzero vectors in \\(\\mathbb F_2^3\\) sit in the left 3-dimensional subspace of Q6 | **PROVED** algebraically |
 | Length/area scaling in the warped spherical ansatz | **PROVED** under the stated assumptions |
 | Antipodal sheet exchange for even \\(r\\) | **PROVED** under the stated definitions |
-| Every nonzero vector in \\(\\mathbb R^3\\) has radial-direction decomposition | **PROVED** |
+| Every nonzero vector in a real normed space has radial-direction decomposition | **PROVED**; standalone Lean file added (execution pending) |
 | \\(SO(3)\\) acts transitively on \\(S^2\\) | **PROVED** |
 | A specific Frolov spacetime realizes the ansatz | **OPEN** until its exact metric and hypotheses are fixed |
 | Canonical Fano-to-icosahedron correspondence | **OPEN** |
 | Tree Grid / Kristall are equivalent propagation laws | **OPEN** |
 | Universal representation of arbitrary mathematical objects | **OPEN** and requires a precise category of objects and a faithful encoding theorem |
 
-## 10. Verification protocol
+## 10. Lean radial decomposition
+
+The standalone file `formalization/FanoFrolov/RadialDirection.lean` proves, for every nonzero vector in a real normed space, the exact decomposition
+\\[
+v=\\|v\\|\\,n(v),\\qquad n(v)=\\|v\\|^{-1}v,\\qquad \\|n(v)\\|=1.
+\\]
+It also proves positivity of the radial factor. The result is stronger than the three-dimensional instance and gives the algebraic core of the direction-sphere picture. The zero vector is excluded from the direction map and handled separately. The file does not yet formalize the transitive action of \\(SO(3)\\) on \\(S^2\\), nor a faithful embedding theorem for arbitrary discrete structures.
+
+## 11. Verification protocol
 
 From the repository root:
 
 ```sh
 lake env lean formalization/FanoFrolov/FanoIncidence.lean
+lake env lean formalization/FanoFrolov/RadialDirection.lean
 ```
 
-The Lean file is intended to be self-contained relative to Mathlib and contains no project-local imports and no `sorry`. This commit is documentation/formalization work only; no successful Lean run or CI result is claimed until the command is actually executed in the target environment.
+Both Lean files are intended to be self-contained relative to Mathlib and contain no project-local imports and no `sorry`. The new radial-decomposition file has been committed, but no successful Lean run or CI result is claimed until the commands are actually executed in the target environment.
