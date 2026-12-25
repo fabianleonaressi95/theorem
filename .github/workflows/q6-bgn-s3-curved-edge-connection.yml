@@ -20,6 +20,10 @@ on:
       - "tests/test_q6_bgn_s3_curved_edge_connection.py"
       - "research/q6_heptagonal_bipyramid/Q6_BGN_S3_CURVED_EDGE_CONNECTION_2026-12-25.md"
       - ".github/workflows/q6-bgn-s3-curved-edge-connection.yml"
+      - "scripts/audits/q6_bgn_observation_commutator_curvature.py"
+      - "tests/test_q6_bgn_observation_commutator_curvature.py"
+      - "research/q6_heptagonal_bipyramid/Q6_BGN_OBSERVATION_COMMUTATOR_CURVATURE_2026-12-25.md"
+      - ".github/workflows/q6-bgn-observation-commutator-curvature.yml"
   workflow_dispatch:
 
 jobs:
