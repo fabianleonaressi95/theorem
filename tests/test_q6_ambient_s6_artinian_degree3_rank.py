@@ -26,13 +26,13 @@ class Q6A3RankWitnessPrimitiveTests(unittest.TestCase):
     def test_degree_three_row_count_on_small_complex(self):
         edges = [(0, 1), (0, 2), (1, 2)]
         triangles = [(0, 1, 2)]
-        rows = degree_three_rows(edges, triangles)
+        rows = degree_three_rows(edges, triangles, n_vertices=3)
         self.assertEqual(len(rows), 10)
         self.assertEqual(len(set(rows)), 10)
         self.assertEqual(rows, sorted(rows))
 
     def test_row_order_is_a_stable_permutation(self):
-        rows = [(0, 0, 0), (0, 0, 1), (0, 1, 1), (0, 1, 2)]
+        rows = [(0, 0, 0), (0, 0, 1), (0, 0, 2), (0, 1, 1), (0, 1, 2)]
         adjacency = [{1, 2}, {0, 2}, {0, 1}]
         monomials = [(0, 0), (0, 1)]
         order, frequencies = minimum_degree_row_order(monomials, rows, adjacency)
