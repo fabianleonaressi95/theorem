@@ -22,7 +22,7 @@ jobs:
       - run: python -m pip install --upgrade pip
       - run: python -m pip install numpy sympy pytest
       - run: python scripts/audits/q6_three_hodge_laplacian.py
-      - run: pytest -q tests/test_q6_three_hodge_laplacian.py
+      - run: pytest -q tests/test_q6_three_hodge_laplacian.py tests/test_q6_s6_exact_spectral_characters.py
       - uses: actions/upload-artifact@v4
         with:
           name: q6-three-hodge-laplacian-audit
