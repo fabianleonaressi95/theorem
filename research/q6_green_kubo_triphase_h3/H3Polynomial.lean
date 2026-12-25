@@ -213,6 +213,11 @@ end IdempotentComplement
 The images of an idempotent and its complement have trivial
 intersection: a vector fixed by both projections must vanish.
 -/
+namespace IdempotentComplement
+
+variable {K : Type*} [Field K]
+variable {V : Type*} [AddCommGroup V] [Module K V]
+
 theorem range_intersection_zero
     (P : Module.End K V) (x : V)
     (hPx : P x = x)
@@ -220,10 +225,12 @@ theorem range_intersection_zero
     x = 0 := by
   have hzero : P (complement P x) = 0 := by
     change (P * complement P) x = 0
-    rw [right_orthogonal]
+    rw [left_orthogonal]
     simp
   have hPzero : P x = 0 := by
     rw [← hQx]
     exact hzero
   rw [hPx] at hPzero
   exact hPzero
+
+end IdempotentComplement
