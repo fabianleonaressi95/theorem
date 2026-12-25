@@ -58,6 +58,47 @@ B_1B_2=0,\qquad B_2B_3=0.
 
 The rank/nullity statements are derived from exact integer incidence matrices and exact rational ranks. The script separately computes floating-point eigenvalues of (L_1), (L_2^{(2)}), and (L_2^{(6)}); these are labelled **NUMERIC**, not exact algebraic spectra.
 
+
+## Exact spectra of the edge and 2-cochain operators
+
+The numerical diagonalizations above are now accompanied by exact multiplicity formulas.
+
+The cubical 6-cube is the tensor product of six copies of the interval complex. On one interval, the vertex Laplacian has eigenvalues 0 and 2, while the 1-cochain Laplacian has eigenvalue 2. Tensor-product additivity therefore gives, on degree-one cochains,
+[
+\operatorname{Spec}(L_1)=
+\{2(1+j)\text{ with multiplicity }6\binom{5}{j}:j=0,\ldots,5\}.
+]
+Explicitly:
+
+| Eigenvalue | Multiplicity |
+|---:|---:|
+| 2 | 6 |
+| 4 | 30 |
+| 6 | 60 |
+| 8 | 60 |
+| 10 | 30 |
+| 12 | 6 |
+
+For the 2-skeleton, use the exact orthogonal decomposition
+[
+L_1=B_1^TB_1+B_2B_2^T,
+\qquad
+\operatorname{im}(B_1^T)\perp\operatorname{im}(B_2),
+]
+which follows from (B_1B_2=0). The nonzero spectrum of (B_1^TB_1) is the positive graph spectrum, with eigenvalue (2k) of multiplicity (inom{6}{k}). The nonzero spectrum of (B_2B_2^T) equals that of (B_2^TB_2=L_2^{(2)}). Subtracting the former multiplicities from the exact (L_1) multiplicities gives the positive spectrum of (L_2^{(2)}); its zero eigenspace has dimension 111 from the exact rank calculation.
+
+| Eigenvalue | Multiplicity in (L_2^{(2)}) |
+|---:|---:|
+| 0 | 111 |
+| 2 | 0 |
+| 4 | 15 |
+| 6 | 40 |
+| 8 | 45 |
+| 10 | 24 |
+| 12 | 5 |
+
+Thus the exact spectra are labelled **EXACT_COMBINATORIAL**, not inferred from floating-point clustering. The numerical diagonalizations remain as independent implementation cross-checks. The exact derivation is encoded with assertions in the audit script and is exercised by the existing pytest target.
+
 ## Reproduction
 
 ```bash
