@@ -478,6 +478,86 @@ Questa struttura separa:
 
 Il calcolo esplicito delle relazioni di prodotto \(A_iA_j\) e della tabella completa dei polinomi di Krawtchouk è un'estensione naturale dell'audit, non è necessario per la formula di Gram già dimostrata.
 
+
+### 11.1 Tabella completa degli autovalori di Krawtchouk
+
+Fissiamo la convenzione: la riga \(j\) indica il peso del carattere di Walsh \(\chi_S\), con \(|S|=j\); la colonna \(i\) indica la matrice di distanza \(A_i\). L'autovalore di \(A_i\) su tale carattere è
+
+\[
+K_i(j)=\sum_{\ell=0}^{i}(-1)^\ell
+\binom{j}{\ell}\binom{6-j}{i-\ell},
+\]
+
+dove i coefficienti binomiali fuori intervallo sono zero. La tabella completa è
+
+\[
+\begin{array}{c|rrrrrrr}
+j\backslash i&0&1&2&3&4&5&6\\
+\hline
+0&1&6&15&20&15&6&1\\
+1&1&4&5&0&-5&-4&-1\\
+2&1&2&-1&-4&-1&2&1\\
+3&1&0&-3&0&3&0&-1\\
+4&1&-2&-1&4&-1&-2&1\\
+5&1&-4&5&0&-5&4&-1\\
+6&1&-6&15&-20&15&-6&1
+\end{array}
+\]
+
+La molteplicità della riga \(j\) è \(\binom6j\), cioè
+
+\[
+1,6,15,20,15,6,1.
+\]
+
+Questa tabella diagonalizza simultaneamente tutte le sette matrici \(A_i\), perché ogni carattere di Walsh è autovettore comune.
+
+Come controllo, per la matrice delle distanze \(D=\sum_{i=0}^6 iA_i\), la somma pesata delle colonne fornisce gli autovalori
+
+\[
+192,-32,0,0,0,0,0
+\]
+
+sui livelli \(j=0,1,2,3,4,5,6\), rispettivamente. Questo recupera lo spettro usato nella sezione 10.
+
+### 11.2 Numeri di intersezione e relazioni di prodotto
+
+Le matrici di distanza soddisfano
+
+\[
+A_iA_j=\sum_{k=0}^6p_{ij}^{\,k}A_k.
+\]
+
+Per calcolare \(p_{ij}^{\,k}\), scegliamo due vertici \(x,y\) a distanza di Hamming \(k\). Un vertice \(z\) che soddisfa \(d_H(x,z)=i\) e \(d_H(z,y)=j\) deve differire da \(x\) in un certo numero \(a\) delle \(k\) coordinate in cui \(x,y\) differiscono, e in un numero \(r\) delle restanti \(6-k\) coordinate, dove \(x,y\) coincidono.
+
+Le equazioni sono
+
+\[
+i=a+r,\qquad j=k-a+r.
+\]
+
+Quindi
+
+\[
+a=\frac{i-j+k}{2},\qquad
+r=\frac{i+j-k}{2}.
+\]
+
+Ne segue la formula esatta
+
+\[
+\boxed{
+p_{ij}^{\,k}=
+\binom{k}{(i-j+k)/2}
+\binom{6-k}{(i+j-k)/2}
+}
+\]
+
+quando entrambi gli indici inferiori sono interi compresi nei rispettivi intervalli; in tutti gli altri casi \(p_{ij}^{\,k}=0\).
+
+Questa formula fornisce tutte le relazioni di prodotto dell'algebra di Bose–Mesner senza dover enumerare separatamente le 64 configurazioni. In particolare, i coefficienti sono interi non negativi e dipendono solo da \(i,j,k\), non dalla scelta dei vertici \(x,y\).
+
+
 ## 12. Che cosa il ponte Q6–Lie ball dimostra e che cosa non dimostra
 
 La decomposizione ortogonale
