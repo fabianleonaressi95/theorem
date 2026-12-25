@@ -6,18 +6,22 @@ on:
       - "scripts/audits/q6_b7_hodge_lefschetz.py"
       - "scripts/audits/q6_b7_q6_equivariant_chain_map.py"
       - "scripts/audits/q6_b7_torsion_parity.py"
+      - "scripts/audits/q6_affine_teleparallel_torsion.py"
       - "research/q6_cartan_teleparallelism/T386_6_hodge_lefschetz.md"
       - "research/q6_cartan_teleparallelism/T386_7_equivariant_chain_map.md"
       - "research/q6_cartan_teleparallelism/T386_8_torsion_parity_selection_rules.md"
+      - "research/q6_cartan_teleparallelism/T386_9_q6_affine_teleparallel_torsion.md"
       - ".github/workflows/t3866-hodge-lefschetz.yml"
   pull_request:
     paths:
       - "scripts/audits/q6_b7_hodge_lefschetz.py"
       - "scripts/audits/q6_b7_q6_equivariant_chain_map.py"
       - "scripts/audits/q6_b7_torsion_parity.py"
+      - "scripts/audits/q6_affine_teleparallel_torsion.py"
       - "research/q6_cartan_teleparallelism/T386_6_hodge_lefschetz.md"
       - "research/q6_cartan_teleparallelism/T386_7_equivariant_chain_map.md"
       - "research/q6_cartan_teleparallelism/T386_8_torsion_parity_selection_rules.md"
+      - "research/q6_cartan_teleparallelism/T386_9_q6_affine_teleparallel_torsion.md"
       - ".github/workflows/t3866-hodge-lefschetz.yml"
   workflow_dispatch:
 
@@ -37,3 +41,5 @@ jobs:
         run: python scripts/audits/q6_b7_q6_equivariant_chain_map.py
       - name: Run exact torsion parity selection-rule assertions
         run: python scripts/audits/q6_b7_torsion_parity.py
+      - name: Run exact affine teleparallel torsion assertions
+        run: python scripts/audits/q6_affine_teleparallel_torsion.py
