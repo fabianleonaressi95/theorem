@@ -21,7 +21,7 @@ class TestBGNObservationCommutatorCurvature(unittest.TestCase):
         self.assertTrue(self.result["B_positive_invertible"])
 
     def test_nonzero_curvature_on_the_21d_quotient(self):
-        self.assertGreater(self.result["induced_commutator_rank"], 0)
+        self.assertEqual(self.result["induced_commutator_rank"], 14)
         self.assertTrue(self.result["square_holonomy_nonidentity"])
         self.assertEqual(
             self.result["status"],
