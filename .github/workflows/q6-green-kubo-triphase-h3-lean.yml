@@ -1,9 +1,16 @@
 name: Q6 Green-Kubo triphase H3 Lean check
 
 on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "research/q6_green_kubo_triphase_h3/**"
+      - ".github/workflows/q6-green-kubo-triphase-h3-lean.yml"
   push:
     branches:
       - research/q6-green-kubo-triphase-h3-polynomial
+      - fix/q6-green-kubo-triphase-h3-lean-ci
   workflow_dispatch:
 
 permissions:

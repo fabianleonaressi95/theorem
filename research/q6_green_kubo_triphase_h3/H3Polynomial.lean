@@ -58,10 +58,8 @@ theorem trivial_idempotent (z : K) (hz : z ^ 3 = 1) :
   have hz4 : z ^ 4 = z := cubic_root_fourth_power z hz
   unfold eTrivial
   field_simp
-  calc
-    (1 + z + z ^ 2) ^ 2 =
-        1 + 2 * z + 3 * z ^ 2 + 2 * z ^ 3 + z ^ 4 := by ring
-    _ = (1 + z + z ^ 2) * 3 := by rw [hz, hz4]; ring
+  ring_nf
+  linear_combination 2 * hz + hz4
 
 /-- The balanced-sector idempotent is idempotent at z^3 = 1. -/
 theorem balanced_idempotent (z : K) (hz : z ^ 3 = 1) :
@@ -69,10 +67,8 @@ theorem balanced_idempotent (z : K) (hz : z ^ 3 = 1) :
   have hz4 : z ^ 4 = z := cubic_root_fourth_power z hz
   unfold eBalanced
   field_simp
-  calc
-    (2 - z - z ^ 2) ^ 2 =
-        4 - 4 * z - 3 * z ^ 2 + 2 * z ^ 3 + z ^ 4 := by ring
-    _ = (2 - z - z ^ 2) * 3 := by rw [hz, hz4]; ring
+  ring_nf
+  linear_combination 2 * hz + hz4
 
 /-- The two idempotents are orthogonal at z^3 = 1. -/
 theorem idempotents_orthogonal (z : K) (hz : z ^ 3 = 1) :
@@ -80,34 +76,23 @@ theorem idempotents_orthogonal (z : K) (hz : z ^ 3 = 1) :
   have hz4 : z ^ 4 = z := cubic_root_fourth_power z hz
   unfold eTrivial eBalanced
   field_simp
-  calc
-    (1 + z + z ^ 2) * (2 - z - z ^ 2) =
-        2 + z - 2 * z ^ 3 - z ^ 4 := by ring
-    _ = 0 := by rw [hz, hz4]; ring
-  all_goals ring
+  ring_nf
+  linear_combination -2 * hz - hz4
 
 end TriphaseC3
-
-
 
 namespace TriphaseC3Operators
 
 variable {K : Type*} [Field K] [CharZero K]
 variable {V : Type*} [AddCommMonoid V] [Module K V]
 
-/--
-The numerator of the real C3 averaging projector. The normalization by
-three is deliberately kept separate here so that commutation is proved
-without hiding scalar-algebra steps.
--/
+/-- The unnormalized numerator of the trivial-character C3 averaging operator. -/
 def trivialAveragingNumerator (T : Module.End K V) : Module.End K V :=
   1 + T + T ^ 2
 
 /--
-If the complete generator L commutes with the C3 action T, then it
-commutes with the numerator of the trivial-character averaging operator.
-This is the operator-level symmetry statement needed before restricting
-the full Green–Kubo generator to the two sectors.
+If the complete generator L commutes with the C3 action T, it commutes
+with the numerator of the trivial-character averaging operator.
 -/
 theorem generator_commutes_with_trivialAveragingNumerator
     (T L : Module.End K V) (hLT : L * T = T * L) :
@@ -124,16 +109,15 @@ theorem generator_commutes_with_trivialAveragingNumerator
     _ = T * (T * L) := by rw [hLT]
     _ = (T * T) * L := by rw [mul_assoc]
 
-
 /--
-Under the cubic relation T^3 = 1, the averaging numerator squares to
-three times itself. This is the algebraic core of the normalized
-trivial-character projection.
+Under T^3 = 1, the averaging numerator squares to three times itself.
+The scalar 3 is written as the corresponding central endomorphism,
+avoiding an unnecessary coercion between scalar smul and algebraMap.
 -/
 theorem trivialAveragingNumerator_square
     (T : Module.End K V) (hT : T ^ 3 = 1) :
     trivialAveragingNumerator T * trivialAveragingNumerator T =
-      (3 : K) • trivialAveragingNumerator T := by
+      (3 : Module.End K V) * trivialAveragingNumerator T := by
   have hT4 : T ^ 4 = T := by
     calc
       T ^ 4 = T ^ 3 * T := by simp [pow_succ]
@@ -143,24 +127,18 @@ theorem trivialAveragingNumerator_square
   calc
     (1 + T + T ^ 2) * (1 + T + T ^ 2) =
         1 + 2 * T + 3 * T ^ 2 + 2 * T ^ 3 + T ^ 4 := by noncomm_ring
-    _ = (3 : K) • (1 + T + T ^ 2) := by
+    _ = (3 : Module.End K V) * (1 + T + T ^ 2) := by
       rw [hT, hT4]
-      rw [← Algebra.smul_def]
-      push_cast
       noncomm_ring
 
 end TriphaseC3Operators
 
-
-/--
-For any idempotent endomorphism, its algebraic complement is idempotent.
-This isolates the complement argument from the C3-specific normalization.
--/
 namespace IdempotentComplement
 
 variable {K : Type*} [Field K]
 variable {V : Type*} [AddCommGroup V] [Module K V]
 
+/-- The algebraic complement of an endomorphism. -/
 def complement (P : Module.End K V) : Module.End K V :=
   1 - P
 
@@ -194,36 +172,16 @@ theorem sum_is_identity
   unfold complement
   noncomm_ring
 
-end IdempotentComplement
-
-
-/--
-Every vector splits as the sum of its projected and complementary parts.
-This is the pointwise decomposition formula; no finite-dimensionality
-assumption is needed.
--/
-namespace IdempotentComplement
-
-variable {K : Type*} [Field K]
-variable {V : Type*} [AddCommGroup V] [Module K V]
-
+/-- Every vector splits into its projected and complementary parts. -/
 theorem vector_decomposition
     (P : Module.End K V) (x : V) :
     P x + complement P x = x := by
   simp [complement, add_sub_cancel]
 
-end IdempotentComplement
-
-
 /--
-The images of an idempotent and its complement have trivial
-intersection: a vector fixed by both projections must vanish.
+A vector fixed by both complementary idempotents belongs to their
+intersection and must vanish.
 -/
-namespace IdempotentComplement
-
-variable {K : Type*} [Field K]
-variable {V : Type*} [AddCommGroup V] [Module K V]
-
 theorem range_intersection_zero
     (P : Module.End K V) (hP : P * P = P) (x : V)
     (hPx : P x = x)
@@ -238,5 +196,31 @@ theorem range_intersection_zero
     exact hzero
   rw [hPx] at hPzero
   exact hPzero
+
+/--
+A decomposition into a P-fixed part and a P-annihilated part is unique.
+This is the direct-sum uniqueness criterion.
+-/
+theorem decomposition_unique
+    (P : Module.End K V) (u v u' v' : V)
+    (hPu : P u = u) (hPv : P v = 0)
+    (hPu' : P u' = u') (hPv' : P v' = 0)
+    (hsum : u + v = u' + v') :
+    u = u' ∧ v = v' := by
+  have hleft : P (u + v) = u := by
+    rw [map_add, hPu, hPv]
+    simp
+  have hright : P (u' + v') = u' := by
+    rw [map_add, hPu', hPv']
+    simp
+  have hu : u = u' := by
+    calc
+      u = P (u + v) := hleft.symm
+      _ = P (u' + v') := congrArg P hsum
+      _ = u' := hright
+  constructor
+  · exact hu
+  · subst u'
+    exact add_left_cancel hsum
 
 end IdempotentComplement
