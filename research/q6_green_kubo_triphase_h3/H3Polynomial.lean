@@ -84,5 +84,6 @@ theorem idempotents_orthogonal (z : K) (hz : z ^ 3 = 1) :
     (1 + z + z ^ 2) * (2 - z - z ^ 2) =
         2 + z - 2 * z ^ 3 - z ^ 4 := by ring
     _ = 0 := by rw [hz, hz4]; ring
+  all_goals ring
 
 end TriphaseC3
