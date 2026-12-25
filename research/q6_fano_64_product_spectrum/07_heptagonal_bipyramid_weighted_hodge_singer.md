@@ -44,9 +44,9 @@ Orient the upper faces by (U_k=[N,V_k,V_{k+1}]) and the lower faces by (D_k=[S,V
 \partial_2U_k=e_k-n_{k+1}+n_k,
 ]
 [
-\partial_2D_k=-e_k+s_k-s_{k+1}.
+\partial_2D_k=-e_k-s_k+s_{k+1}.
 ]
-The minus sign in the lower equatorial edge is required by the chosen orientation; it makes the two hemispheres induce opposite orientations on their common equator.
+The signs of all three terms are fixed by the declared orientation: since $\partial[S,V]=[V]-[S]$, the boundary is $[V_k,V_{k+1}]-[S,V_k]+[S,V_{k+1}]$ after expanding the oriented simplex boundary, i.e. $-e_k-s_k+s_{k+1}$ in the declared edge basis. Thus each face separately has zero boundary-of-boundary. Moreover, summing over all seven upper and seven lower faces gives $\sum_k(\partial_2U_k+\partial_2D_k)=0$: the equatorial terms cancel, and the north and south spoke terms telescope. The two hemispheres therefore induce opposite orientations on their common equator.
 
 Let (\partial_1:C_1\to C_0) be the oriented vertex-edge incidence matrix (size (9\times21)) and (\partial_2:C_2\to C_1) the face-boundary matrix (size (21\times14)). By construction,
 [
@@ -183,7 +183,7 @@ is a research target, not a consequence of the metric or of the flag-edge biject
 ### Exact from the stated definitions
 - (NS=\sqrt3a), equal to the vesica common chord.
 - The edge lengths and diagonal matrix (G_1).
-- The oriented boundary formulas and (\partial_1\partial_2=0).
+- The oriented boundary formulas, including $\partial_2D_k=-e_k-s_k+s_{k+1}$, the facewise identity $\partial_1\partial_2=0$, and the closed oriented fundamental 2-cycle $\sum_k(U_k+D_k)$.
 - The ranks (8,13), Betti numbers ((1,0,1)), and Euler characteristic 2.
 - The weighted graph Laplacian (L_0) and its stated (C_7)-Fourier spectrum.
 - The explicitly defined weighted cochain adjoints and Hodge operators.
@@ -200,7 +200,7 @@ is a research target, not a consequence of the metric or of the flag-edge biject
 ## 8. Reproducibility checklist
 
 A subsequent audit should construct the matrices in the declared edge/face order and check:
-1. (\partial_1\partial_2=0);
+1. (\partial_1\partial_2=0) face by face, and $\partial_2\sum_k(U_k+D_k)=0$;
 2. ranks (8) and (13);
 3. (G_1P_E=P_EG_1);
 4. the nine eigenvalues of (L_0) against the closed forms above;
