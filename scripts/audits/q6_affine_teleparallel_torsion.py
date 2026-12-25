@@ -119,13 +119,18 @@ def audit(tau=Fraction(1)):
         assert st == expected
 
     # The coframe family is exchanged by tau -> -tau.
+    positive_edges_checked = 0
     for base in product((0, 1), repeat=6):
         sb = swap_vertex(base)
         for k in range(6):
+            if base[k] != 0:
+                continue
+            positive_edges_checked += 1
             sk = (k + 3) % 6
             lhs = swap_vector(edge_coframe(base, k, tau))
             rhs = edge_coframe(sb, sk, -tau)
             assert lhs == rhs
+    assert positive_edges_checked == 192
 
     by_block = {
         "left_internal_squares": sum(1 for _, i, j, t in nonzero
@@ -143,6 +148,7 @@ def audit(tau=Fraction(1)):
 
     return {
         "vertices": 64,
+        "positive_edges_checked": positive_edges_checked,
         "edges": 192,
         "squares": len(rows),
         "rotational_curvature_nonidentity_squares": rotational_holonomy_nonidentity,
