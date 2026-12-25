@@ -1,0 +1,32 @@
+name: Q6 BGN S3 curved edge connection
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/audits/q6_bgn_minimal_fano_extension.py"
+      - "scripts/audits/q6_bgn_s3_curved_edge_connection.py"
+      - "tests/test_q6_bgn_s3_curved_edge_connection.py"
+      - "research/q6_heptagonal_bipyramid/Q6_BGN_S3_CURVED_EDGE_CONNECTION_2026-12-25.md"
+      - ".github/workflows/q6-bgn-s3-curved-edge-connection.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/q6_bgn_minimal_fano_extension.py"
+      - "scripts/audits/q6_bgn_s3_curved_edge_connection.py"
+      - "tests/test_q6_bgn_s3_curved_edge_connection.py"
+      - "research/q6_heptagonal_bipyramid/Q6_BGN_S3_CURVED_EDGE_CONNECTION_2026-12-25.md"
+      - ".github/workflows/q6-bgn-s3-curved-edge-connection.yml"
+  workflow_dispatch:
+
+jobs:
+  exact-curved-edge-connection:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run exact S3 quotient and curvature audit
+        run: python -m scripts.audits.q6_bgn_s3_curved_edge_connection
+      - name: Run focused regression tests
+        run: python -m unittest discover -s tests -p 'test_q6_bgn_s3_curved_edge_connection.py'
