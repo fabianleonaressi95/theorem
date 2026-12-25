@@ -701,3 +701,49 @@ Il compito successivo è decomporre `Y_4(H_5)` come rappresentazione di `S_6`, i
 ## 18. Stato dei test
 
 Questo aggiornamento aggiunge derivazioni simboliche e rappresentazionali al documento di ricerca. Non dichiara test Lean, GAP o CI eseguiti. Nessuna derivazione fisica di `alpha` o identificazione del Lie ball è rivendicata.
+
+
+## 19. Audit della componente invariante quartica e della decomposizione di S6
+
+Questa sezione formalizza il risultato invariante e distingue ciò che segue da un argomento diretto da ciò che richiede ancora un controllo caratteriale completo.
+
+### 19.1 Unicità dell'invariante quartico: dimostrazione diretta
+
+Gli invarianti polinomiali di grado 4 per la permutazione delle sei coordinate sono combinazioni lineari di
+\[
+p_4(u)=\sum_i u_i^4,\qquad
+p_2(u)^2=\left(\sum_i u_i^2\right)^2,
+\]
+oltre a termini esprimibili tramite le funzioni simmetriche elementari. Sul sottospazio \(p_1=\sum_i u_i=0\), ogni polinomio simmetrico omogeneo di grado 4 è combinazione di \(p_4\) e \(p_2^2\). Il Laplaciano intrinseco soddisfa
+\[
+\Delta_{H_5}p_4=10p_2,\qquad
+\Delta_{H_5}p_2^2=28p_2.
+\]
+La condizione armonica impone quindi il rapporto dei coefficienti \(10/28=5/14\). Ne segue
+\[
+\mathcal K_4=p_4-\frac5{14}p_2^2,
+\qquad
+\dim\bigl(\mathcal Y_4(H_5)^{S_6}\bigr)=1.
+\]
+Questo risultato è **PROVED** senza dover assumere una decomposizione completa in irriducibili.
+
+### 19.2 Decomposizione irriducibile: controllo richiesto
+
+La decomposizione proposta nel testo di lavoro è
+\[
+\mathcal Y_4(H_5)\stackrel{?}{\cong}
+[6]\oplus2[5,1]\oplus2[4,2]\oplus[4,1,1]\oplus[3,2,1].
+\]
+Le dimensioni sommano a 55, ma la sola verifica dimensionale non dimostra l'identità di rappresentazioni. Prima di etichettarla **PROVED** occorre calcolare il carattere di \(\operatorname{Sym}^4(H_5)-\operatorname{Sym}^2(H_5)\) su tutte le classi di coniugio di \(S_6\) e fare i prodotti scalari con i caratteri irriducibili. Pertanto la decomposizione completa è qui classificata **OPEN — exact character audit pending**. Non viene usata come premessa per l'unicità dell'invariante, già dimostrata direttamente sopra.
+
+### 19.3 Correzione del linguaggio sul confronto con SO(5)
+
+La notazione corretta è che l'immagine di \(S_6\) nella rappresentazione standard ortogonale è un sottogruppo finito di \(O(H_5)\), e l'immagine di \(A_6\) è contenuta in \(SO(H_5)\). Non si intende che \(SO(5)\) sia contenuto in \(S_6\), né che i due gruppi siano uguali. La rappresentazione armonica di grado 4 è irriducibile sotto \(SO(5)\); la sua restrizione al sottogruppo finito \(S_6\) può invece decomporsi.
+
+### 19.4 Stato epistemico
+
+- Formula di \(\mathcal K_4\) e armonicità intrinseca: **PROVED**.
+- Dimensione 55 di \(\mathcal Y_4(H_5)\): **PROVED**.
+- Dimensione uno dello spazio fisso sotto \(S_6\): **PROVED** per l'argomento degli invarianti simmetrici.
+- Elenco completo delle irriducibili e delle molteplicità: **OPEN**, in attesa del calcolo caratteriale esatto.
+- Estensione geometrica al Lie ball e identificazione del fattore \(SO(2)\): **OPEN**.
