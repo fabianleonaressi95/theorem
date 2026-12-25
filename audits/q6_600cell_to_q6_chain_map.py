@@ -48,7 +48,7 @@ def same_columns(left, right):
     return len(left) == len(right) and all(a == b for a, b in zip(left, right))
 
 
-def build_square_projection():
+def build_square_projection(target_pair=(0, 1), return_data=False):
     vertices, edges, triangles, tetrahedra, _ = six_hundred_cell_facets()
     source_vertices = [(i,) for i in range(len(vertices))]
     b1 = simplicial_boundary_columns(edges, source_vertices)
@@ -61,7 +61,14 @@ def build_square_projection():
         tetrahedra, triangles, orientations=orientations
     )
 
-    # The target is the Q6 square with free coordinates (0,1), all others 0.
+    if (
+        len(target_pair) != 2
+        or target_pair[0] == target_pair[1]
+        or any(coordinate not in range(6) for coordinate in target_pair)
+    ):
+        raise ValueError("target_pair must contain two distinct Q6 coordinates")
+
+    # The target is the Q6 square through the origin on target_pair.
     target_vertices = cube_cells(6, 0)
     target_edges = cube_cells(6, 1)
     target_squares = cube_cells(6, 2)
@@ -70,7 +77,8 @@ def build_square_projection():
     target_square_index = {cell: i for i, cell in enumerate(target_squares)}
     d1 = cube_boundary_columns(6, 1)
     d2 = cube_boundary_columns(6, 2)
-    square_cell = ((0, 1), (0, 0, 0, 0, 0, 0))
+    zero_base = (0, 0, 0, 0, 0, 0)
+    square_cell = (tuple(sorted(target_pair)), zero_base)
     square_index = target_square_index[square_cell]
 
     # Positive boundary cycle of dx_0 wedge dx_1:
@@ -78,15 +86,12 @@ def build_square_projection():
     corners = [(0, 0), (1, 0), (1, 1), (0, 1)]
     corner_index = {corner: i for i, corner in enumerate(corners)}
 
-    def vertex_image(vertex_id):
-        v = vertices[vertex_id]
-        bits = (1 if v[0] > 0 else 0, 1 if v[1] > 0 else 0)
-        return target_vertex_index[(((), (bits[0], bits[1], 0, 0, 0, 0)),)]
-
     # cube_cells(6,0) stores each vertex as ((), full_bit_tuple).
     def target_vertex_for_corner(corner):
-        bits = (corner[0], corner[1], 0, 0, 0, 0)
-        return target_vertex_index[((), bits)]
+        bits = [0] * 6
+        bits[target_pair[0]] = corner[0]
+        bits[target_pair[1]] = corner[1]
+        return target_vertex_index[((), tuple(bits))]
 
     f0 = []
     source_corner = []
@@ -100,17 +105,18 @@ def build_square_projection():
     def oriented_cycle_step(start_corner, end_corner):
         """Return the oriented Q6 edge for one directed perimeter step."""
         differing = [
-            coordinate
-            for coordinate in range(2)
-            if start_corner[coordinate] != end_corner[coordinate]
+            local_coordinate
+            for local_coordinate in range(2)
+            if start_corner[local_coordinate] != end_corner[local_coordinate]
         ]
         if len(differing) != 1:
             raise ValueError(
                 f"not a perimeter edge: {start_corner} -> {end_corner}"
             )
-        coordinate = differing[0]
+        local_coordinate = differing[0]
+        coordinate = target_pair[local_coordinate]
         base = [0] * 6
-        base[0], base[1] = start_corner
+        base[target_pair[0]], base[target_pair[1]] = start_corner
         # A cubical edge is indexed by its free coordinate and the base
         # vertex with that coordinate set to zero.
         base[coordinate] = 0
@@ -120,7 +126,7 @@ def build_square_projection():
         except KeyError as exc:
             raise AssertionError(f"missing target edge {edge_key}") from exc
         coefficient = (
-            1 if start_corner[coordinate] == 0 else -1
+            1 if start_corner[local_coordinate] == 0 else -1
         )
         return edge_id, coefficient
 
@@ -157,7 +163,9 @@ def build_square_projection():
     # Since H_1(perimeter) is Z, it is an integer multiple of the square
     # boundary; use that coefficient as the image 2-cell.
     square_boundary = d2[square_index]
-    pivot_edge = target_edge_index[((0,), (0, 0, 0, 0, 0, 0))]
+    pivot_base = [0] * 6
+    pivot_base[target_pair[1]] = 0
+    pivot_edge = target_edge_index[((target_pair[0],), tuple(pivot_base))]
     pivot_coefficient = square_boundary[pivot_edge]
     f2 = []
     for triangle in triangles:
@@ -190,10 +198,12 @@ def build_square_projection():
     assert nonzero_f1 > 0
     assert nonzero_f2 > 0
 
-    return {
+    result = {
         "source_cells": [120, 720, 1200, 600],
         "target_cells": [64, 192, 240],
-        "target_support": "single Q6 square (free coordinates 0,1)",
+        "target_support": (
+            f"single Q6 square (free coordinates {target_pair[0]},{target_pair[1]})"
+        ),
         "vertex_rule": "sign of first two H4 coordinates; zero maps to bit 0",
         "edge_rule": "deterministic shortest path on square perimeter; positive tie-break",
         "chain_map_equations": [
@@ -210,10 +220,81 @@ def build_square_projection():
         "psu_anti_twin_identification": False,
         "status": "EXACT_CERTIFICATE for this explicit non-equivariant chain map",
     }
+    if return_data:
+        return {
+            "summary": result,
+            "f0": f0,
+            "f1": f1,
+            "f2": f2,
+            "b1": b1,
+            "b2": b2,
+            "b3": b3,
+            "d1": d1,
+            "d2": d2,
+            "target_square_index": square_index,
+        }
+    return result
+
+
+def sum_columns(column_families):
+    total = [dict() for _ in column_families[0]]
+    for family in column_families:
+        if len(family) != len(total):
+            raise ValueError("cannot sum chain maps with different source bases")
+        for index, column in enumerate(family):
+            add_scaled(total[index], column)
+    return total
+
+
+def build_multi_square_projection():
+    pairs = [(i, j) for i in range(6) for j in range(i + 1, 6)]
+    components = [
+        build_square_projection(target_pair=pair, return_data=True)
+        for pair in pairs
+    ]
+    f0 = sum_columns([component["f0"] for component in components])
+    f1 = sum_columns([component["f1"] for component in components])
+    f2 = sum_columns([component["f2"] for component in components])
+    b1, b2, b3 = components[0]["b1"], components[0]["b2"], components[0]["b3"]
+    d1, d2 = components[0]["d1"], components[0]["d2"]
+
+    assert same_columns(compose(f1, d1), compose(b1, f0))
+    assert same_columns(compose(f2, d2), compose(b2, f1))
+    assert all(not column for column in compose(b3, f2))
+
+    square_support = {
+        component["target_square_index"]
+        for component in components
+        if any(column.get(component["target_square_index"], 0) for column in component["f2"])
+    }
+    assert len(square_support) == 15
+    assert any(f0) and any(f1) and any(f2)
+
+    return {
+        "source_cells": [120, 720, 1200, 600],
+        "target_cells": [64, 192, 240],
+        "target_support": "all 15 coordinate 2-faces through the Q6 origin",
+        "target_support_square_count": len(square_support),
+        "construction": "sum over all 15 coordinate-pair square projections",
+        "verified_over": "Z",
+        "chain_map_equations": [
+            "d_Q1 F_1 = F_0 B_1",
+            "d_Q2 F_2 = F_1 B_2",
+            "F_2 B_3 = 0 (F_3=0)",
+        ],
+        "coordinate_pair_symmetrized": True,
+        "source_A5_equivariant": False,
+        "canonical": False,
+        "psu_anti_twin_identification": False,
+        "status": "EXACT_CERTIFICATE for the sum of 15 explicit chain maps",
+    }
 
 
 def audit():
-    return build_square_projection()
+    return {
+        "single_square": build_square_projection(),
+        "multi_square": build_multi_square_projection(),
+    }
 
 
 if __name__ == "__main__":
