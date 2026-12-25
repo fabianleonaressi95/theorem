@@ -6,6 +6,9 @@ on:
       - research/q6-green-kubo-triphase-h3-polynomial
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   compile-h3-polynomial:
     runs-on: ubuntu-latest
@@ -15,7 +18,9 @@ jobs:
       - name: Setup Lean and Mathlib
         uses: leanprover/lean-action@v1
         with:
-          lakeDir: formalization/incidence
+          lake-package-directory: formalization/incidence
+          auto-config: false
+          build: false
           use-mathlib-cache: true
       - name: Compile standalone H3 and C3 formalization
         working-directory: formalization/incidence
