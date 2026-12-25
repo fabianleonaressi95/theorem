@@ -23,6 +23,7 @@ class TestBGNObservationCommutatorCurvature(unittest.TestCase):
     def test_nonzero_curvature_on_the_21d_quotient(self):
         self.assertEqual(self.result["induced_commutator_rank"], 14)
         self.assertTrue(self.result["square_holonomy_nonidentity"])
+        self.assertEqual(self.result["square_holonomy_defect_rank"], 14)
         self.assertEqual(
             self.result["status"],
             "EXACT_NONFLAT_OBSERVATION_BGNC_CONNECTION",
