@@ -113,6 +113,44 @@ The full cubical 6-cube degree-two operator also has an exact tensor-product spe
 
 Thus the exact spectra are labelled **EXACT_COMBINATORIAL**, not inferred from floating-point clustering. The numerical diagonalizations remain as independent implementation cross-checks. The exact derivation is encoded with assertions in the audit script and is exercised by the existing pytest target.
 
+
+## Exact decomposition into irreducible S6-types
+
+A separate audit, `scripts/audits/q6_s6_exact_spectral_characters.py`, resolves
+the scalar eigenspaces into irreducible representations of the coordinate
+permutation group (S_6). It reuses the exact Murnaghan–Nakayama character
+implementation from the already merged T-Q6-SHEAF-004 work, but does **not**
+reuse its numerical eigenspace diagonalization.
+
+For the full cubical complex, the eigenvalue (2(k+j)) in degree (k) has
+a basis indexed by disjoint subsets ((I,J)) of the six coordinate axes,
+with (|I|=k) and (|J|=j). The set (I) records oriented cochain axes;
+permuting these axes contributes the sign of the induced permutation on
+(I). The set (J) records Walsh characters and carries the ordinary
+permutation action. Therefore each eigenspace character is computed exactly
+by summing signed fixed pairs ((I,J)) over a conjugacy-class representative.
+
+For the 2-skeleton, the positive (L_2) eigenspace at eigenvalue (2r)
+is equivariantly isomorphic, via the boundary map (B_2), to the complement
+of the graph-gradient eigenspace inside the (L_1) eigenspace at (2r).
+Its character is thus the exact difference
+[
+\chi_{L_2^{(2)},2r}=\chi_{L_1,2r}-\chi_{L_0,2r}.
+]
+The zero eigenspace character is the degree-two cell character minus the
+sum of all positive eigenspace characters. This gives the (S_6)-module
+structure of the 111-dimensional harmonic sector directly.
+
+All eleven conjugacy classes, signed fixed-pair traces, irreducible character
+values, and inner products are integer computations. No floating-point
+eigenvalue clustering or rounded restricted traces enter this audit. The
+test checks that every isotypic decomposition recovers the exact sector
+dimension, in addition to the known eigenvalue multiplicities.
+
+Epistemic status: **EXACT_REPRESENTATION_THEORETIC_CERTIFICATE** for the
+coordinate-permutation action on the scalar cubical Hodge eigenspaces.
+This does not extend the claim to curved coefficient systems or PSU physics.
+
 ## Reproduction
 
 ```bash
