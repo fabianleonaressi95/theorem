@@ -1,0 +1,29 @@
+name: T386.20 BGN quadratic Dirac covariance
+on:
+  push:
+    branches: [research/q6-cartan-IV-bgtd-torsion]
+    paths:
+      - 'scripts/audits/q6_bgn_global_dirac_quadratic_covariance.py'
+      - 'scripts/audits/q6_bgn_global_dirac_exchange_covariance.py'
+      - 'scripts/audits/q6_bgn_global_dirac_exchange_kernel_corrected.py'
+      - 'scripts/audits/q6_bgn_global_covariant_dirac.py'
+      - '.github/workflows/t38620-bgn-quadratic-covariance.yml'
+  pull_request:
+    paths:
+      - 'scripts/audits/q6_bgn_global_dirac_quadratic_covariance.py'
+      - 'scripts/audits/q6_bgn_global_dirac_exchange_covariance.py'
+      - 'scripts/audits/q6_bgn_global_dirac_exchange_kernel_corrected.py'
+      - 'scripts/audits/q6_bgn_global_covariant_dirac.py'
+      - '.github/workflows/t38620-bgn-quadratic-covariance.yml'
+jobs:
+  quadratic-covariance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install sparse numerical dependencies
+        run: python -m pip install sympy scipy numpy
+      - name: Audit quadratic Dirac covariance and curvature defect
+        run: python scripts/audits/q6_bgn_global_dirac_quadratic_covariance.py
