@@ -77,7 +77,7 @@ S_*b(\tau)=b(-\tau),
 T_{S(f)}(\tau)=-S\,T_f(\tau),
 \]
 where the second identity uses the induced orientation on the square.
-The audit checks the edge-coframe identity on all 384 directed positive
+The audit checks the edge-coframe identity on all 192 positively oriented
 edges and the plaquette identity on all 240 squares.
 
 This is an exchange-odd torsion family: block exchange maps the model at
