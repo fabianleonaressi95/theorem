@@ -1,6 +1,6 @@
 # T386.20 — Quadratic BGN Dirac covariance and curvature-defect blocks
 
-**Status:** exact finite sparse-matrix audit, pending CI.
+**Status:** CI superata — workflow #51797905036 (`success`).
 
 ## Construction
 
@@ -41,3 +41,22 @@ Threshold for floating sparse matrix comparisons: \(10^{-10}\). These are exact 
 ## Scope
 
 This is **not** yet a Bochner–Weitzenböck formula. No decomposition into scalar curvature, torsion norm, or a curvature endomorphism has been derived. No smooth limit, exact global kernel, or full spectrum is claimed. The result is a quadratic covariance audit with the non-flat composition defect explicitly retained.
+
+
+## CI results
+
+The run completed successfully on 25 December 2026. All tested covariance errors were exactly zero in the sparse matrix representation:
+
+| Quantity | Maximum error |
+|---|---:|
+| Full quadratic operator, +τ → −τ | 0 |
+| Full quadratic operator, −τ → +τ | 0 |
+| Degree-0 diagonal block | 0 |
+| Degree-1 diagonal block | 0 |
+| Degree-2 diagonal block | 0 |
+| Curvature-defect block C | 0 |
+| Adjoint curvature-defect block C* | 0 |
+
+For each torsion background, the assembled defect C has 9,216 nonzero entries and maximum absolute entry 0.22145328719723184. This confirms it is not being discarded as zero. The same defect magnitude occurs for both signs of τ, while the exchange maps the full defect block exactly between backgrounds.
+
+Workflow: https://github.com/fabianleonaressi95/theorem/actions/runs/51797905036
