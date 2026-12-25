@@ -182,7 +182,7 @@ La mappa baricentrica sui 64 stati
 \[
 \widetilde\beta_\lambda(x,y)=\beta_\lambda(x+y)
 \]
-è costante sulle fibre di \(\Delta\), ed è equivarante rispetto all'azione diagonale di Singer e compatibile con lo scambio dei fattori. Qui \(\beta_\lambda\) è una scelta di realizzazione dei sette punti non nulli; non è canonica senza dati geometrici aggiuntivi.
+è costante sulle fibre di \(\Delta\) ed è compatibile con lo scambio dei fattori. L'equivarianza rispetto a Singer non è automatica: richiede che la realizzazione \(\beta_\lambda\) sia a sua volta equivarante. Qui \(\beta_\lambda\) è una scelta geometrica non canonica.
 
 ## 7. Collegamento con bipiramide eptagonale
 
@@ -244,13 +244,27 @@ Questi risultati sono compatibili: escludono identificazioni invertibili specifi
 ## 10. Teorema candidato e programma
 
 **Teorema (sollevamento Fano–Singer delle realizzazioni baricentriche di Q6).**  
-Data una realizzazione baricentrica \(\beta_\lambda\) dei sette punti non nulli di \(\mathbb F_2^3\), la composizione
+Data una mappa \(\beta_\lambda:\mathbb F_2^3\to\mathbb R^2\), la composizione
 \[
 \widetilde\beta_\lambda=\beta_\lambda\circ\Delta
 \]
-è costante sulle fibre di Q6, equivarante rispetto all'azione diagonale di Singer e compatibile con lo scambio dei due fattori.
+è costante sulle fibre di Q6 e compatibile con lo scambio dei due fattori. Inoltre, se \(\beta_\lambda(Au)=S\beta_\lambda(u)\) per ogni \(u\), allora \(\widetilde\beta_\lambda\) è equivarante rispetto a \(\widetilde A\) e \(S\).
 
-La dimostrazione delle proprietà di costanza ed equivarianza è immediata dalle definizioni e dalle identità del quoziente. La classificazione delle realizzazioni che producono Tree Grid o Kristall è OPEN.
+**Dimostrazione.** Se \(\Delta(z)=\Delta(z')\), allora le immagini mediante \(\beta_\lambda\) coincidono. Inoltre \(\Delta\circ\tau=\Delta\), quindi \(\widetilde\beta_\lambda\circ\tau=\widetilde\beta_\lambda\). Infine \(\Delta\circ\widetilde A=A\circ\Delta\); componendo a sinistra con \(\beta_\lambda\) e usando l'ipotesi \(\beta_\lambda\circ A=S\circ\beta_\lambda\), si ottiene \(\widetilde\beta_\lambda\circ\widetilde A=S\circ\widetilde\beta_\lambda\). QED.
+
+**Criterio esplicito per la realizzazione isoscele.** Sia \(q_j=A^jq_0\), \(j=0,\ldots,6\), il ciclo di Singer e sia
+\[
+g_j=s_j(\cos\phi_j,\sin\phi_j),\qquad
+s_j=\frac{2r_j}{3}\cos\frac{\theta_j}{2}.
+\]
+Per \(S=R(2\pi m/7)\), con \(m\in\{1,2,3\}\), la condizione \(g_{j+1}=Sg_j\) (indici modulo 7) equivale a
+\[
+s_j=s_0\quad\text{e}\quad
+\phi_j=\phi_0+\frac{2\pi m j}{7}\pmod{2\pi}.
+\]
+Quindi la famiglia di triangoli isosceli può variare nei parametri \(r_j,\theta_j\) purché il prodotto \(r_j\cos(\theta_j/2)\) resti costante; la sola mappa baricentrica non distingue tali deformazioni con lo stesso baricentro. La condizione al punto zero è \(\beta_\lambda(0)=S\beta_\lambda(0)\); scegliendo \(\beta_\lambda(0)=0\) essa è soddisfatta.
+
+La classificazione delle realizzazioni che producono Tree Grid o Kristall è OPEN.
 
 ### Programma di lavoro
 1. Definire in modo indipendente e preciso gli oggetti Tree Grid e Kristall (vertici, archi, regole generative, coordinate e parametri).
