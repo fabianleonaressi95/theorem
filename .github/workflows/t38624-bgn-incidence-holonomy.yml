@@ -1,0 +1,25 @@
+name: T386.24 BGN incidence-holonomy factorization
+on:
+  push:
+    branches: [research/q6-cartan-IV-bgtd-torsion]
+    paths:
+      - 'scripts/audits/q6_bgn_incidence_holonomy_factorization.py'
+      - 'scripts/audits/q6_bgn_global_covariant_dirac.py'
+      - '.github/workflows/t38624-bgn-incidence-holonomy.yml'
+  pull_request:
+    paths:
+      - 'scripts/audits/q6_bgn_incidence_holonomy_factorization.py'
+      - 'scripts/audits/q6_bgn_global_covariant_dirac.py'
+      - '.github/workflows/t38624-bgn-incidence-holonomy.yml'
+jobs:
+  incidence-holonomy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install exact algebra dependency
+        run: python -m pip install sympy numpy scipy
+      - name: Verify finite holonomy factorization
+        run: python scripts/audits/q6_bgn_incidence_holonomy_factorization.py
