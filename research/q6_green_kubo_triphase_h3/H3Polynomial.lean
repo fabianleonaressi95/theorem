@@ -145,8 +145,7 @@ theorem trivialAveragingNumerator_square
         1 + 2 * T + 3 * T ^ 2 + 2 * T ^ 3 + T ^ 4 := by noncomm_ring
     _ = (3 : K) • (1 + T + T ^ 2) := by
       rw [hT, hT4]
-      rw [Algebra.smul_def]
-      push_cast
+      simp only [Algebra.smul_def]
       noncomm_ring
 
 end TriphaseC3Operators
@@ -194,9 +193,6 @@ theorem sum_is_identity
   unfold complement
   noncomm_ring
 
-end IdempotentComplement
-
-
 /--
 Every vector splits as the sum of its projected and complementary parts.
 This is the pointwise decomposition formula; no finite-dimensionality
@@ -212,10 +208,7 @@ theorem vector_decomposition
     P x + complement P x = x := by
   simp [complement, add_sub_cancel]
 
-end IdempotentComplement
-
-
-/--
+ /--
 The images of an idempotent and its complement have trivial
 intersection: a vector fixed by both projections must vanish.
 -/
