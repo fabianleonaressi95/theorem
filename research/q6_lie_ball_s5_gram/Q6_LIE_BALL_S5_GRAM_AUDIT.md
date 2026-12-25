@@ -972,7 +972,7 @@ La tangente ha dimensione quattro.
 | 1+1+4 | \(2\) con molteplicità 1; \(-2\) con molteplicità 3 | sella non degenere |
 | 2+2+2, valori \(x,y,z\) | \(0\) lungo la circonferenza; \(12x^2-1,12y^2-1,12z^2\) trasversalmente | sella trasversa nei punti con valori distinti |
 
-Per 1+5, ponendo \(a=-5b\) non sarebbe corretto: i vincoli danno invece \(a=-5b\) e \(a^2+5b^2=1\), dunque \(b^2=1/30\), \(a^2=5/6\). Il moltiplicatore è \(2\lambda=12b^2=2/5\); pertanto il coefficiente sulle cinque coordinate uguali è \(12b^2-2\lambda=0\). Le quattro direzioni interne al blocco di cinque coordinate sono quindi nulle.
+Per 1+5, i vincoli danno invece \\(a=-5b\\) e \\(a^2+5b^2=1\\), dunque \\(b^2=1/30\\), \\(a^2=5/6\\). Il moltiplicatore è \(2\lambda=12b^2=2/5\); pertanto il coefficiente sulle cinque coordinate uguali è \(12b^2-2\lambda=0\). Le quattro direzioni interne al blocco di cinque coordinate sono quindi nulle.
 
 Per 2+4, i valori sono \(a=\pm1/\sqrt3\), \(b=\mp1/\sqrt{12}\), con \(2\lambda=1\). Il coefficiente sulle due coordinate \(a\) è 3 e quello sulle quattro coordinate \(b\) è zero. La condizione tangente lascia una direzione positiva e tre nulle.
 
