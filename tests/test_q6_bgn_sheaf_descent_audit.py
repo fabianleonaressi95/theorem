@@ -14,7 +14,7 @@ class TestBGNSheafDescent(unittest.TestCase):
         result = audit()
         self.assertEqual(result["rank_pi"], 7)
         self.assertEqual(result["dim_ker_pi"], 57)
-        self.assertGreater(result["rank_pi_K_restricted_to_ker_pi"], 0)
+        self.assertEqual(result["rank_pi_K_restricted_to_ker_pi"], 7)
         self.assertFalse(result["BGN_operator_descends_to_Fano_quotient"])
         self.assertEqual(result["K_witness_output_delta"], 6)
 
