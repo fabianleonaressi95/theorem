@@ -1,0 +1,31 @@
+name: T380 discrete Cartan coframe torsion audit
+
+on:
+  push:
+    paths:
+      - 'research/fano_heptagonal_bipyramid/T380_discrete_cartan_coframe_torsion.md'
+      - 'scripts/audits/t380_discrete_cartan_coframe_torsion.py'
+      - 'tests/test_t380_discrete_cartan_coframe_torsion.py'
+      - '.github/workflows/t380-discrete-cartan-coframe-torsion.yml'
+  pull_request:
+    paths:
+      - 'research/fano_heptagonal_bipyramid/T380_discrete_cartan_coframe_torsion.md'
+      - 'scripts/audits/t380_discrete_cartan_coframe_torsion.py'
+      - 'tests/test_t380_discrete_cartan_coframe_torsion.py'
+      - '.github/workflows/t380-discrete-cartan-coframe-torsion.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  t380:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest tests.test_t380_discrete_cartan_coframe_torsion -v
+      - run: python scripts/audits/t380_discrete_cartan_coframe_torsion.py

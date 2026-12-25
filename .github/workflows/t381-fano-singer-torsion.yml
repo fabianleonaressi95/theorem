@@ -1,0 +1,31 @@
+name: T381 Fano Singer torsion reduction
+
+on:
+  push:
+    paths:
+      - 'research/fano_heptagonal_bipyramid/T381_fano_singer_torsion_reduction.md'
+      - 'scripts/audits/t381_fano_singer_torsion_reduction.py'
+      - 'tests/test_t381_fano_singer_torsion_reduction.py'
+      - '.github/workflows/t381-fano-singer-torsion.yml'
+  pull_request:
+    paths:
+      - 'research/fano_heptagonal_bipyramid/T381_fano_singer_torsion_reduction.md'
+      - 'scripts/audits/t381_fano_singer_torsion_reduction.py'
+      - 'tests/test_t381_fano_singer_torsion_reduction.py'
+      - '.github/workflows/t381-fano-singer-torsion.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  t381:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest tests.test_t381_fano_singer_torsion_reduction -v
+      - run: python scripts/audits/t381_fano_singer_torsion_reduction.py

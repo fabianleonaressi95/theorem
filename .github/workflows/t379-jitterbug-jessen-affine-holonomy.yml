@@ -1,0 +1,31 @@
+name: T379 Jitterbug Jessen affine holonomy audit
+
+on:
+  push:
+    paths:
+      - 'research/fano_heptagonal_bipyramid/T379_jitterbug_jessen_affine_holonomy.md'
+      - 'scripts/audits/t379_jitterbug_jessen_affine_holonomy.py'
+      - 'tests/test_t379_jitterbug_jessen_affine_holonomy.py'
+      - '.github/workflows/t379-jitterbug-jessen-affine-holonomy.yml'
+  pull_request:
+    paths:
+      - 'research/fano_heptagonal_bipyramid/T379_jitterbug_jessen_affine_holonomy.md'
+      - 'scripts/audits/t379_jitterbug_jessen_affine_holonomy.py'
+      - 'tests/test_t379_jitterbug_jessen_affine_holonomy.py'
+      - '.github/workflows/t379-jitterbug-jessen-affine-holonomy.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  t379:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest tests.test_t379_jitterbug_jessen_affine_holonomy -v
+      - run: python scripts/audits/t379_jitterbug_jessen_affine_holonomy.py
