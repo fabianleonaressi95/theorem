@@ -112,9 +112,16 @@ La traccia 69 non implica che \(Q_{H_3}\) abbia rango 69, né che sia idempotent
 
 Se \(L_{H_3}\) commuta con l'azione ciclica, allora anche ogni polinomio in \(L_{H_3}\), in particolare \(Q_{H_3}\), commuta con \(P_0,P_\perp\). La separazione delle tracce sui due settori richiede di calcolare le tracce ristrette.
 
-## 5. Nucleo Lean
+## 5. Formalizzazione Lean
 
-Il file `H3Polynomial.lean` formalizza in ℚ l'espansione del polinomio e il certificato aritmetico condizionato alle due tracce. Non formalizza ancora l'azione H3, i proiettori, le tracce delle matrici o la dinamica Green–Kubo.
+Il file `H3Polynomial.lean` formalizza:
+- l'espansione del polinomio razionale `f`;
+- il certificato aritmetico della traccia 69 e la sua dipendenza dalle due identità di momento;
+- in un campo di caratteristica zero, per ogni `z` con `z^3 = 1`, le identità dei due elementi valutati `eTrivial(z)=(1+z+z^2)/3` ed `eBalanced(z)=(2-z-z^2)/3`: somma uguale a 1, idempotenza e ortogonalità.
+
+Queste ultime sono identità scalari condizionate a `z^3=1`; non sono ancora una formalizzazione completa dell'algebra di gruppo `K[C3]`, dei suoi ideali come sottospazi, né dei proiettori su una rappresentazione Q6. Non formalizzano inoltre l'azione H3 concreta, le tracce delle matrici o la dinamica Green–Kubo.
+
+Il workflow `.github/workflows/q6-green-kubo-triphase-h3-lean.yml` compila il file usando il progetto Mathlib già presente in `formalization/incidence` (Lean 4.37.0). La compilazione va considerata verificata soltanto quando il relativo run GitHub Actions termina con successo.
 
 ## 6. Stato epistemico e verifiche mancanti
 
