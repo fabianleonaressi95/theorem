@@ -20,6 +20,13 @@ class TestBGNObservationCommutatorCurvature(unittest.TestCase):
         self.assertTrue(self.result["A_positive_invertible"])
         self.assertTrue(self.result["B_positive_invertible"])
 
+    def test_global_parallel_sections_from_joint_kernel(self):
+        rank = self.result["stacked_parallel_constraint_rank"]
+        dimension = self.result["global_parallel_section_dimension"]
+        self.assertEqual(dimension, 21 - rank)
+        self.assertGreaterEqual(dimension, 0)
+        self.assertLessEqual(dimension, 21)
+
     def test_nonzero_curvature_on_the_21d_quotient(self):
         self.assertEqual(self.result["induced_commutator_rank"], 14)
         self.assertTrue(self.result["square_holonomy_nonidentity"])
