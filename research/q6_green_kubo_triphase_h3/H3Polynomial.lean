@@ -189,3 +189,14 @@ theorem sum_is_identity
   noncomm_ring
 
 end IdempotentComplement
+
+
+/--
+Every vector splits as the sum of its projected and complementary parts.
+This is the pointwise decomposition formula; no finite-dimensionality
+assumption is needed.
+-/
+theorem vector_decomposition
+    (P : Module.End K V) (x : V) :
+    P x + complement P x = x := by
+  simp [complement, add_sub_cancel]
