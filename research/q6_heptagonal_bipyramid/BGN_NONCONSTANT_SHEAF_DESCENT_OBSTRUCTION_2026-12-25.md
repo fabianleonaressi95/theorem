@@ -104,7 +104,7 @@ This suggests the next mathematically legitimate bridge: enlarge the seven-point
 Run:
 \`\`\`bash
 python3 scripts/audits/q6_bgn_sheaf_descent_audit.py
-python3 -m unittest tests.test_q6_bgn_sheaf_descent_audit -v
+python3 -m unittest discover -s tests -p 'test_q6_bgn_sheaf_descent_audit.py' -v
 \`\`\`
 
 The audit checks:
