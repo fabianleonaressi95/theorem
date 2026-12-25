@@ -1,0 +1,75 @@
+# Q6 — Three distinct Hodge Laplacians: incidence audit
+
+**Status:** exact incidence/rank/nullity checks; numerical spectra for degrees 1 and 2. No physical PSU interpretation is asserted.
+
+## Conventions
+
+Let (C_k) be the real cellular chain space on positively oriented (k)-faces of the standard cubical (6)-cube. Let
+(B_k:C_k\to C_{k-1}) be the signed boundary matrix. The audit uses
+(D_k=B_{k+1}^{T}) for the cochain coboundary.
+
+The cell counts are
+[
+(\dim C_0,\dim C_1,\dim C_2,\dim C_3)=(64,192,240,160).
+]
+
+The boundary identities are checked exactly:
+[
+B_1B_2=0,\qquad B_2B_3=0.
+]
+
+## Operators — do not conflate them
+
+1. **Graph Laplacian on vertices**
+   [
+   L_0=B_1B_1^T= D-A\quad (64\times64).
+   ]
+   Its exact spectrum is (2k), with multiplicity \(\binom 6k\), for (k=0,\ldots,6). This is the Walsh-character spectrum of the ordinary hypercube graph.
+
+2. **Cellular Hodge Laplacian on edge 1-cochains**
+   [
+   L_1=B_1^TB_1+B_2B_2^T\quad (192\times192).
+   ]
+   This combines the lower and upper incidence contributions.
+
+3. **2-cochain Laplacian on the 2-skeleton**
+   [
+   L_2^{(2)}=B_2^TB_2\quad (240\times240).
+   ]
+   There are no 3-cells in the 2-skeleton. Its harmonic kernel has dimension 111.
+
+4. **2-cochain Laplacian in the full cubical 6-cube**
+   [
+   L_2^{(6)}=B_2^TB_2+B_3B_3^T\quad (240\times240).
+   ]
+   The upper term is present because the full cube contains 3-cells. The full cube is contractible, so this operator has zero kernel.
+
+## Exact checkpoints
+
+| Quantity | Expected exact value |
+|---|---:|
+| rank (B_1) | 63 |
+| rank (B_2) | 129 |
+| rank (B_3) | 111 |
+| nullity (L_0) | 1 |
+| nullity (L_1) | 0 |
+| nullity (L_2^{(2)}) | 111 |
+| nullity (L_2^{(6)}) | 0 |
+
+The rank/nullity statements are derived from exact integer incidence matrices and exact rational ranks. The script separately computes floating-point eigenvalues of (L_1), (L_2^{(2)}), and (L_2^{(6)}); these are labelled **NUMERIC**, not exact algebraic spectra.
+
+## Reproduction
+
+```bash
+python scripts/audits/q6_three_hodge_laplacian.py
+pytest -q tests/test_q6_three_hodge_laplacian.py
+```
+
+The JSON report is written to `reports/Q6_THREE_HODGE_LAPLACIAN_AUDIT.json`.
+
+## Scope
+
+- The exact graph spectrum does not determine the spectra of (L_1) or (L_2).
+- The 111-dimensional kernel belongs to the **2-skeleton** operator (L_2^{(2)}), not the full-cube operator.
+- The full-cube (B_3) term removes these degree-two harmonic classes by filling them with 3-cells.
+- No curved connection, PSU dynamics, physical energy, torsion, or continuum limit is inferred.
