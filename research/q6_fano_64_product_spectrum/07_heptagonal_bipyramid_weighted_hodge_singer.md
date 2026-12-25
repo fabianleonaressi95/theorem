@@ -46,7 +46,7 @@ Orient the upper faces by (U_k=[N,V_k,V_{k+1}]) and the lower faces by (D_k=[S,V
 [
 \partial_2D_k=-e_k-s_k+s_{k+1}.
 ]
-The signs of all three terms are fixed by the declared orientation: since $\partial[S,V]=[V]-[S]$, the boundary is $[V_k,V_{k+1}]-[S,V_k]+[S,V_{k+1}]$ after expanding the oriented simplex boundary, i.e. $-e_k-s_k+s_{k+1}$ in the declared edge basis. Thus each face separately has zero boundary-of-boundary. Moreover, summing over all seven upper and seven lower faces gives $\sum_k(\partial_2U_k+\partial_2D_k)=0$: the equatorial terms cancel, and the north and south spoke terms telescope. The two hemispheres therefore induce opposite orientations on their common equator.
+The signs of all three terms are fixed by the declared orientation: since $\partial[S,V]=[V]-[S]$, the boundary is $[V_{k+1},V_k]-[S,V_k]+[S,V_{k+1}]$ after expanding the oriented simplex boundary, i.e. $-e_k-s_k+s_{k+1}$ in the declared edge basis. Thus each face separately has zero boundary-of-boundary. Moreover, summing over all seven upper and seven lower faces gives $\sum_k(\partial_2U_k+\partial_2D_k)=0$: the equatorial terms cancel, and the north and south spoke terms telescope. The two hemispheres therefore induce opposite orientations on their common equator.
 
 Let (\partial_1:C_1\to C_0) be the oriented vertex-edge incidence matrix (size (9\times21)) and (\partial_2:C_2\to C_1) the face-boundary matrix (size (21\times14)). By construction,
 [
