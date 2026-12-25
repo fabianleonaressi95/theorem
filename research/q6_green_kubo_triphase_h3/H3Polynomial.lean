@@ -198,11 +198,6 @@ Every vector splits as the sum of its projected and complementary parts.
 This is the pointwise decomposition formula; no finite-dimensionality
 assumption is needed.
 -/
-namespace IdempotentComplement
-
-variable {K : Type*} [Field K]
-variable {V : Type*} [AddCommGroup V] [Module K V]
-
 theorem vector_decomposition
     (P : Module.End K V) (x : V) :
     P x + complement P x = x := by
@@ -212,11 +207,6 @@ theorem vector_decomposition
 The images of an idempotent and its complement have trivial
 intersection: a vector fixed by both projections must vanish.
 -/
-namespace IdempotentComplement
-
-variable {K : Type*} [Field K]
-variable {V : Type*} [AddCommGroup V] [Module K V]
-
 theorem range_intersection_zero
     (P : Module.End K V) (hP : P * P = P) (x : V)
     (hPx : P x = x)
