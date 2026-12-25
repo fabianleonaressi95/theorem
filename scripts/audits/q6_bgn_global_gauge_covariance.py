@@ -62,10 +62,14 @@ def audit():
         cov_res=Cface-cov; cov_res.eliminate_zeros()
         cov_err=float(np.max(np.abs(cov_res.data))) if cov_res.nnz else 0.0
         max_covariance_error=max(max_covariance_error,cov_err); assert cov_err<1e-11
+        factor.eliminate_zeros()
+        factor_norm=float(np.max(np.abs(factor.data))) if factor.nnz else 0.0
         if i//3==j//3:
-            assert factor.nnz>0; nonflat+=1
+            assert factor_norm>1e-11; nonflat+=1
         else:
-            assert factor.nnz==0; flat+=1
+            # Exact flatness can leave roundoff-sized entries after floating
+            # products; classify by norm, not sparse storage nnz.
+            assert factor_norm<1e-11; flat+=1
         checked+=1
     assert (checked,nonflat,flat)==(240,96,144)
     return {"stage":"T386.28","global_dimension":31744,
