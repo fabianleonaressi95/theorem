@@ -73,6 +73,17 @@ def audit():
         "active_pair_records": active,
         "all_pair_exchange_covariance_max_error": max(exchange_errors, default=0.0),
         "all_pair_exchange_covariance": bool(max(exchange_errors, default=0.0) <= 1e-9),
+        "active_commutators_orthogonal_to_K_T": bool(all(
+            abs(r[side]["projection_coefficient_onto_K"]) <= 1e-12
+            for r in active for side in ("plus", "minus")
+        )),
+        "active_commutator_ranks": sorted(set(
+            r["plus"]["commutator_rank"] for r in active
+        )),
+        "active_relative_projection_residuals": sorted(set(
+            round(r[side]["relative_residual_after_K_projection"], 12)
+            for r in active for side in ("plus", "minus")
+        )),
         "interpretation": "Each local curvature block is [W_i,W_j]. Its Frobenius projection onto K_T and residual are reported separately; no identification with K_T is assumed.",
         "status": "NUMERIC_LOCAL_OPERATOR_COMPARISON",
     }
@@ -83,3 +94,6 @@ if __name__ == "__main__":
     assert result["nonzero_plus_background_commutators"] == 6
     assert result["zero_mixed_block_commutators"] == 9
     assert result["all_pair_exchange_covariance"]
+    assert result["active_commutators_orthogonal_to_K_T"]
+    assert result["active_commutator_ranks"] == [32]
+    assert result["active_relative_projection_residuals"] == [1.0]
