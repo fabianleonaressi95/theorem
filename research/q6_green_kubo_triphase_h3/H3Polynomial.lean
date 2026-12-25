@@ -47,7 +47,8 @@ theorem cubic_root_fourth_power (z : K) (hz : z ^ 3 = 1) :
 /-- The two idempotents sum to the identity. -/
 theorem idempotents_sum (z : K) :
     eTrivial z + eBalanced z = 1 := by
-  simp [eTrivial, eBalanced]
+  unfold eTrivial eBalanced
+  field_simp
   ring
 
 /-- The trivial-character idempotent is idempotent at z^3 = 1. -/
@@ -56,7 +57,8 @@ theorem trivial_idempotent (z : K) (hz : z ^ 3 = 1) :
   have hz4 : z ^ 4 = z := cubic_root_fourth_power z hz
   unfold eTrivial
   field_simp
-  nlinarith [hz, hz4]
+  rw [hz, hz4]
+  ring
 
 /-- The balanced-sector idempotent is idempotent at z^3 = 1. -/
 theorem balanced_idempotent (z : K) (hz : z ^ 3 = 1) :
