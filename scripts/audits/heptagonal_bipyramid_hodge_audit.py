@@ -108,8 +108,6 @@ def main():
         want = {k:-1, 14+k:-1, 14+(k+1)%7:1}
         assert got == want, (k, got, want)
 
-    def singer_v(v):
-        return v if v < 2 else V(v-1+1)
     # V indices are 2,...,8, so rotate k -> k+1.
     def singer_v(v):
         return v if v < 2 else V((v-2)+1)
