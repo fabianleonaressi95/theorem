@@ -38,6 +38,16 @@ def audit():
     curvature_rank = rank_q(quotient_commutator)
     assert curvature_rank == 14
 
+    # A global parallel section must be fixed by both A and B, hence
+    # satisfy Kbar*v=0 and Pbar*v=0.  O identifies W with im(O), so
+    # rank([O K; O P]) computes the joint constraint rank on W.
+    K_constraints = matmul(O, K)
+    P_constraints = matmul(O, P)
+    stacked_constraints = K_constraints + P_constraints
+    stacked_rank = rank_q(stacked_constraints)
+    parallel_dimension = dim_w - stacked_rank
+    assert 0 <= parallel_dimension <= dim_w
+
     # Positive transports:
     # spec(K) subset {0,+/-1,+/-sqrt(2)}, so I+K/2 > 0.
     # pi*pi^T=8 I_7, hence P has spectrum {0,8}; I+P/16 > 0.
@@ -64,6 +74,8 @@ def audit():
         "N_annihilated_by_P": True,
         "commutator": "[K,P]",
         "induced_commutator_rank": curvature_rank,
+        "stacked_parallel_constraint_rank": stacked_rank,
+        "global_parallel_section_dimension": parallel_dimension,
         "square_holonomy": "B^(-1) A^(-1) B A",
         "square_holonomy_nonidentity": True,
         "square_holonomy_defect_rank": curvature_rank,
