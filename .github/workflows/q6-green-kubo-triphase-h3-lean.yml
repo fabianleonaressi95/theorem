@@ -1,0 +1,31 @@
+name: Q6 Green-Kubo triphase H3 Lean check
+
+on:
+  push:
+    branches:
+      - research/q6-green-kubo-triphase-h3-polynomial
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compile-h3-polynomial:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install pinned Lean toolchain with elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.37.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Resolve Mathlib dependency and download cache
+        working-directory: formalization/incidence
+        run: |
+          lean --version
+          lake --version
+          lake update
+          lake exe cache get
+      - name: Compile standalone H3 and C3 formalization
+        working-directory: formalization/incidence
+        run: lake env lean ../../research/q6_green_kubo_triphase_h3/H3Polynomial.lean
