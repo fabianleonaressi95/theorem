@@ -106,19 +106,19 @@ In matrix terms, the Heawood vertex-edge incidence matrix has size \(14\times21\
 
 ## 5. Relation to the vesica and the two meanings of nine
 
-For the vesica formed by two radius-\(R\) circles whose centers are separated by \(R\), the two intersection points are
+For two radius-\(R\) circles whose centers are separated by \(R\), the two vesica intersections are at distance \(\sqrt3R/2\) on either side of the midpoint of the centers. Embed the circle plane in \(\mathbb R^3\), and choose coordinates so that the two intersections become
 \[
-N=(0,\sqrt3R/2),\qquad S=(0,-\sqrt3R/2)
+N=(0,0,h),\qquad S=(0,0,-h),\qquad h=\sqrt3R/2.
 \]
-in the plane of the circles. They may be used as the two apices of a spatially embedded heptagonal bipyramid, with the heptagon in the perpendicular equatorial plane. If the seven equatorial vertices have zero vector sum, the nine-vertex barycenter is
+Place the regular heptagon in the perpendicular plane \(z=0\), centered at the origin:
 \[
-\frac17\sum_{k=0}^6 V_k+\frac{N+S}{9}=0
+V_k=\rho\bigl(\cos(2\pi k/7),\sin(2\pi k/7),0\bigr).
 \]
-when the apices are placed symmetrically about the origin; more directly,
+Then \(\sum_{k=0}^6V_k=0\) and \(N+S=0\), so the nine-vertex barycenter is exactly
 \[
-\frac{1}{9}\left(\sum_{k=0}^6V_k+N+S\right)=0.
+\frac19\left(\sum_{k=0}^6V_k+N+S\right)=0.
 \]
-Here the first displayed expression is not the barycenter formula; the second is the defining formula.
+The scale \(\rho>0\) is independent of the apical height \(h\); this barycenter identity is affine and does not determine the heptagon's radius.
 
 There are two distinct occurrences of 9:
 - the bipyramid has nine geometric vertices;
