@@ -23,13 +23,46 @@ from sympy.polys.matrices import DomainMatrix
 from scripts import audit_vesica_jitterbug_case3_exact_kernel_sample as exact
 
 
+def _symbolic_geometry(sc, sd):
+    """Build the same frames without repeated generic-expression simplification.
+
+    The exact rational specialization is independently checked against
+    exact._exact_geometry in the regression suite.  Here all operations stay
+    in the rational-function field, so eager simplify() calls only expand
+    and refactor expressions before DomainMatrix can use them.
+    """
+    a, b, c, d = exact._four_bar_nodes(sc)
+    _a, _b, e, f = exact._four_bar_nodes(sd)
+    nodes = dict(zip(("A", "B", "C", "D", "E", "F"), (a, b, c, d, e, f)))
+    reference_node = {
+        "A": "B", "B": "A", "C": "A",
+        "D": "B", "E": "A", "F": "B",
+    }
+
+    frames = {}
+    for panel in exact.PANEL_LIST:
+        label = exact.PANEL_LABELS[panel]
+        node_name = exact.NORMAL_NODE[label]
+        normal = nodes[node_name]
+        reference = nodes[reference_node[node_name]]
+        tangent_u = (
+            reference - sp.Rational(1, 3) * normal
+        ) / (2 * exact.SQRT2 / 3)
+        tangent_v = normal.cross(tangent_u)
+        frames[panel] = (tangent_u, tangent_v)
+
+    edges, incident = exact.panel_incidence()
+    cycles = exact.fundamental_cycle_matrix()
+    return frames, edges, incident, cycles
+
+
 def symbolic_phase_cycle_matrix(s_c, s_d, chirality):
     """Build the same 15x16 phase matrix over the rational-function field."""
     signs = tuple(int(value) for value in chirality)
     if len(signs) != 8 or any(value not in (-1, 1) for value in signs):
         raise ValueError("chirality must contain eight signs in {-1,+1}")
 
-    frames, edges, incident, cycles = exact._exact_geometry(s_c, s_d)
+    frames, edges, incident, cycles = _symbolic_geometry(s_c, s_d)
     matrix = sp.zeros(15, 16)
 
     for edge_index, edge in enumerate(edges):
