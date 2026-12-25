@@ -1,0 +1,28 @@
+name: T386.18 corrected BGN global exchange audit
+
+on:
+  push:
+    paths:
+      - "scripts/audits/q6_bgn_global_covariant_dirac.py"
+      - "scripts/audits/q6_bgn_global_dirac_exchange_kernel_corrected.py"
+      - ".github/workflows/t38618-bgn-global-exchange-corrected.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/q6_bgn_global_covariant_dirac.py"
+      - "scripts/audits/q6_bgn_global_dirac_exchange_kernel_corrected.py"
+      - ".github/workflows/t38618-bgn-global-exchange-corrected.yml"
+  workflow_dispatch:
+
+jobs:
+  corrected-global-exchange:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install sparse numerical dependencies
+        run: python -m pip install sympy scipy numpy
+      - name: Run corrected global exchange audit
+        run: python scripts/audits/q6_bgn_global_dirac_exchange_kernel_corrected.py
