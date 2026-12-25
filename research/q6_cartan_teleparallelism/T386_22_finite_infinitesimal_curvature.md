@@ -36,3 +36,37 @@ and that the degree-one block of \(C_{ij}^{\mathrm{fin}}\) equals \(U_iU_j-U_jU_
 This is a local, finite-dimensional comparison for the specified rational Cayley discretization. It does not assert that the finite commutator equals the infinitesimal Lie-algebra curvature, nor does it identify the affine teleparallel connection of T386.9 with this metric Cartan lift. No global smooth-limit theorem or Bochner–Weitzenböck formula is claimed.
 
 Classification: **EXACT_RATIONAL_LOCAL_COMPARISON**.
+
+
+## Important distinction: incidence defect versus plaquette holonomy
+
+The composition \(d_1^\nabla d_0^\nabla\) in the chosen cellular incidence convention
+is the finite difference
+\[
+C_{ij}^{\rm inc}=W_iW_j-W_jW_i.
+\]
+It is not the group-valued loop holonomy. The latter is
+\[
+\mathcal H_{ij}(t)=U_i(t)U_j(t)U_i(t)^{-1}U_j(t)^{-1},
+\qquad
+U_k(t)=\operatorname{Cayley}(t\Omega_k/2).
+\]
+Using exact rational power-series multiplication through order \(t^2\), the audit
+checks
+\[
+\mathcal H_{ij}(t)=I+t^2[\Omega_i,\Omega_j]+O(t^3)
+\]
+for every pair and both backgrounds. Thus the quadratic coefficient is exactly
+the vector curvature \(F_{ij}=[\Omega_i,\Omega_j]\). Its induced exterior
+infinitesimal action is exactly \(\rho_*(F_{ij})\).
+
+This is the correct infinitesimal comparison: the leading small-step term of
+the loop holonomy recovers the Lie-algebra curvature. It does **not** imply
+that the finite incidence defect \(W_iW_j-W_jW_i\) equals that curvature lift.
+The audit records these as separate objects. In the active pairs, the
+finite incidence defect and the infinitesimal lift are both nonzero but
+distinct; the exact Frobenius projection data are also reported.
+
+The coefficient identity is an **EXACT_RATIONAL_LOCAL_CERTIFICATE** for the
+specified Cayley discretization. The full finite-\(t=1\) holonomy contains
+higher-order terms, and no global continuum limit is claimed.
