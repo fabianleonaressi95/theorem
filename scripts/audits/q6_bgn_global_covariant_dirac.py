@@ -8,7 +8,7 @@ No global spectrum is claimed in this stage.
 from itertools import combinations
 import sympy as sp
 import numpy as np
-from scipy.sparse import bmat, csr_matrix, block_diag
+from scipy.sparse import bmat, csr_matrix, block_diag, eye, kron
 
 N=6
 verts=list(range(64))
@@ -120,7 +120,7 @@ def audit():
     Z02=csr_matrix((4096,15360)); Z11=csr_matrix((12288,12288))
     Z12=csr_matrix((12288,15360)); Z22=csr_matrix((15360,15360))
     D=bmat([[Z00,D0.T,Z02],[D0,Z11,D1.T],[Z02.T,D1,Z22]],format="csr")
-    G=block_diag([K,-K,K],format="csr")
+    G=block_diag([kron(eye(64,format="csr"),K),\n                  -kron(eye(192,format="csr"),K),\n                  kron(eye(240,format="csr"),K)],format="csr")
     assert D.shape==(31744,31744) and G.shape==D.shape
     cross=D@G+G@D
     assert cross.nnz==0
