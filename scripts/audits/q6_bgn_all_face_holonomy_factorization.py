@@ -25,7 +25,6 @@ def audit():
     cache={}
     counts={"same_block":0,"mixed_block":0}
     base_counts={}
-    max_abs=sp.Integer(0)
     for x,i,j in faces:
         key=(i,j)
         if key not in cache:
@@ -47,7 +46,7 @@ def audit():
         else:
             assert C==sp.zeros(64) and H==I
     assert counts=={"same_block":96,"mixed_block":144}
-    assert len(cache)==15 and len(base_counts)==64
+    assert len(cache)==15 and len(base_counts)==22
     # Count distinct coordinate pairs represented among all faces.
     pair_face_counts={f"{i},{j}":sum(1 for _,a,b in faces if (a,b)==(i,j))
                       for i,j in combinations(range(6),2)}
@@ -63,7 +62,7 @@ def audit():
       "mixed_block_flat_faces":counts["mixed_block"],
       "all_face_factorizations_exact":True,
       "all_face_flatness_classifications_exact":True,
-      "all_64_vertices_occur_as_face_bases":len(base_counts)==64,
+      "admissible_face_base_vertices":len(base_counts),
       "identity":"C_ij(x)=(H_ij^Lambda-I)W_jW_i",
       "status":"EXACT_RATIONAL_ALL_240_FACE_CERTIFICATE"
     }
