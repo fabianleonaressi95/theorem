@@ -68,6 +68,29 @@ def build_local(tau):
     finally:
         base.edge_coframe=original
 
+def mul_series2(a,b):
+    """Multiply matrix power series modulo t^3."""
+    return [
+        a[0]*b[0],
+        a[0]*b[1]+a[1]*b[0],
+        a[0]*b[2]+a[1]*b[1]+a[2]*b[0],
+    ]
+
+def cayley_series2(O):
+    I=sp.eye(6)
+    return [I,O,O*O/2]
+
+def inverse_cayley_series2(O):
+    I=sp.eye(6)
+    return [I,-O,O*O/2]
+
+def holonomy_quadratic_coefficient(Oi,Oj):
+    """Coefficient of t^2 in Cayley(tOi/2) Cayley(tOj/2) ... inverse loop."""
+    p=mul_series2(cayley_series2(Oi),cayley_series2(Oj))
+    p=mul_series2(p,inverse_cayley_series2(Oi))
+    p=mul_series2(p,inverse_cayley_series2(Oj))
+    return p[2]
+
 def audit():
     results=[]
     for tau in (+1,-1):
@@ -76,6 +99,8 @@ def audit():
             F=Omega[i]*Omega[j]-Omega[j]*Omega[i]
             C=W[i]*W[j]-W[j]*W[i]
             R=derivation_rep(F)
+            hol2=holonomy_quadratic_coefficient(Omega[i],Omega[j])
+            assert hol2 == F
             # Exact functoriality of the exterior representation:
             assert W[i]*W[j] == wedge_rep(U[i]*U[j])
             assert W[j]*W[i] == wedge_rep(U[j]*U[i])
@@ -94,6 +119,8 @@ def audit():
                 "finite_commutator_rank":exact_rank(C),
                 "frobenius_projection_coefficient":str(alpha),
                 "relative_residual":float(sp.sqrt(r2/c2)) if c2 else 0.0,
+                "exact_holonomy_taylor_t2_equals_vector_curvature":hol2==F,
+                "exact_holonomy_taylor_t2_equals_vector_curvature_lift":derivation_rep(hol2)==R,
                 "exactly_equal_to_lie_curvature_lift":C==R,
                 "exactly_proportional_to_lie_curvature_lift":residual==sp.zeros(64),
                 "vector_curvature_matrix":str(F.tolist()),
@@ -110,7 +137,9 @@ def audit():
         "all_30_pair_background_cases":len(results),
         "plus_background_active_pairs":len(active),
         "plus_background_mixed_zero_pairs":sum(not r["within_block"] and not r["finite_exterior_commutator_nonzero"] for r in plus),
-        "all_finite_commutators_equal_infinitesimal_lifts":all(r["exactly_equal_to_lie_curvature_lift"] for r in results),
+        "all_holonomy_taylor_t2_coefficients_equal_vector_curvature":all(r["exact_holonomy_taylor_t2_equals_vector_curvature"] for r in results),
+        "all_holonomy_taylor_t2_coefficients_equal_exterior_lie_lifts":all(r["exact_holonomy_taylor_t2_equals_vector_curvature_lift"] for r in results),
+        "all_finite_incidence_commutators_equal_infinitesimal_lifts":all(r["exactly_equal_to_lie_curvature_lift"] for r in results),
         "all_active_finite_commutators_proportional_to_lie_lifts":all(r["exactly_proportional_to_lie_curvature_lift"] for r in results if r["finite_exterior_commutator_nonzero"]),
         "records":results,
         "status":"EXACT_RATIONAL_LOCAL_COMPARISON",
@@ -121,3 +150,5 @@ if __name__=="__main__":
     print(json.dumps(out,indent=2,sort_keys=True))
     assert out["plus_background_active_pairs"]==6
     assert out["plus_background_mixed_zero_pairs"]==9
+    assert out["all_holonomy_taylor_t2_coefficients_equal_vector_curvature"]
+    assert out["all_holonomy_taylor_t2_coefficients_equal_exterior_lie_lifts"]
