@@ -293,7 +293,6 @@ def audit():
 
     edge_basis_index = {edge: i for i, edge in enumerate(edges)}
     Krough = sp.MutableSparseMatrix(4 * len(edges), 4 * len(edges), {})
-    rough_transports = {}
     for e, fedge in sorted(edge_face_pairs):
         common = set(e).intersection(fedge)
         assert len(common) == 1
@@ -308,7 +307,6 @@ def audit():
         assert sp.Matrix.hstack(Be, Q * Bf).rank() == 4
         Tef = fiber_coordinates(be, bf, Q)
         assert Tef.T * (Be.T * Be) * Tef == Bf.T * Bf
-        rough_transports[(e, fedge)] = Tef
         ie, jf = edge_basis_index[e], edge_basis_index[fedge]
         re, rf = 4 * ie, 4 * jf
         Ge, Gf = Be.T * Be, Bf.T * Bf
@@ -342,7 +340,6 @@ def audit():
     # sharing a vertex is included. Transport follows base(f)->z->base(e).
     full_star_pairs = set(all_incident_edge_pairs)
     Kfullstar = sp.MutableSparseMatrix(4 * len(edges), 4 * len(edges), {})
-    full_star_transports = {}
     for e, fedge in sorted(full_star_pairs):
         common = set(e).intersection(fedge)
         assert len(common) == 1
@@ -356,7 +353,6 @@ def audit():
         Be, Bf = fiber_bases[be], fiber_bases[bf]
         Tef = fiber_coordinates(be, bf, Q)
         assert Tef.T * (Be.T * Be) * Tef == Bf.T * Bf
-        full_star_transports[(e, fedge)] = Tef
         ie, jf = edge_basis_index[e], edge_basis_index[fedge]
         re, rf = 4 * ie, 4 * jf
         Ge, Gf = Be.T * Be, Bf.T * Bf
