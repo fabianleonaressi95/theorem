@@ -12,6 +12,10 @@ class TestBGNMinimalFanoExtension(unittest.TestCase):
         self.assertLessEqual(result["minimal_quotient_dimension"], 35)
         self.assertEqual(result["minimal_quotient_dimension"], 21)
         self.assertEqual(result["dimension_of_K_invariant_kernel"], 43)
+        spectrum = result["induced_spectrum_multiplicities"]
+        self.assertEqual(sum(spectrum.values()), 21)
+        self.assertEqual(spectrum["plus_minus_sqrt2_total"] % 2, 0)
+        self.assertEqual(result["induced_K_rank"], 21 - spectrum["zero"])
         self.assertEqual(result["induced_operator_relation"], "S O = O K (EXACT)")
 
     def test_minimality_and_invariance(self):
