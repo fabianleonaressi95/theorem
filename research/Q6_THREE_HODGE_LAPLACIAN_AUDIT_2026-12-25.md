@@ -97,6 +97,20 @@ which follows from (B_1B_2=0). The nonzero spectrum of (B_1^TB_1) is the positiv
 | 10 | 24 |
 | 12 | 5 |
 
+The full cubical 6-cube degree-two operator also has an exact tensor-product spectrum:
+[
+\operatorname{Spec}(L_2^{(6)})=
+\{2(2+j)\text{ with multiplicity }\binom{6}{2}\binom{4}{j}:j=0,\ldots,4\}.
+]
+
+| Eigenvalue | Multiplicity in (L_2^{(6)}) |
+|---:|---:|
+| 4 | 15 |
+| 6 | 60 |
+| 8 | 90 |
+| 10 | 60 |
+| 12 | 15 |
+
 Thus the exact spectra are labelled **EXACT_COMBINATORIAL**, not inferred from floating-point clustering. The numerical diagonalizations remain as independent implementation cross-checks. The exact derivation is encoded with assertions in the audit script and is exercised by the existing pytest target.
 
 ## Reproduction
