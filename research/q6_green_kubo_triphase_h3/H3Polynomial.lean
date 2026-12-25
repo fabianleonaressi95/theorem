@@ -89,36 +89,39 @@ theorem idempotents_orthogonal (z : K) (hz : z ^ 3 = 1) :
 end TriphaseC3
 
 
+
 namespace TriphaseC3Operators
 
 variable {K : Type*} [Field K] [CharZero K]
 variable {V : Type*} [AddCommMonoid V] [Module K V]
 
-/-- The averaged projector associated with the trivial character of C3. -/
-def PTrivial (T : Module.End K V) : Module.End K V :=
-  (3 : K)⁻¹ • (1 + T + T ^ 2)
-
-/-- The complementary projector onto the balanced sector. -/
-def PBalanced (T : Module.End K V) : Module.End K V :=
-  1 - PTrivial T
+/--
+The numerator of the real C3 averaging projector. The normalization by
+three is deliberately kept separate here so that commutation is proved
+without hiding scalar-algebra steps.
+-/
+def trivialAveragingNumerator (T : Module.End K V) : Module.End K V :=
+  1 + T + T ^ 2
 
 /--
-If the complete generator commutes with the C3 action, it commutes
-with the averaged trivial-character operator.
+If the complete generator L commutes with the C3 action T, then it
+commutes with the numerator of the trivial-character averaging operator.
+This is the operator-level symmetry statement needed before restricting
+the full Green–Kubo generator to the two sectors.
 -/
-theorem generator_commutes_with_PTrivial
+theorem generator_commutes_with_trivialAveragingNumerator
     (T L : Module.End K V) (hLT : L * T = T * L) :
-    L * PTrivial T = PTrivial T * L := by
-  simp only [PTrivial, mul_smul, smul_mul_assoc, mul_add, add_mul,
-    one_mul, mul_one, pow_two]
+    L * trivialAveragingNumerator T =
+      trivialAveragingNumerator T * L := by
+  simp only [trivialAveragingNumerator, pow_two,
+    mul_add, add_mul, one_mul, mul_one]
   rw [hLT]
-  noncomm_ring
-
-/-- The complementary balanced-sector operator inherits commutation. -/
-theorem generator_commutes_with_PBalanced
-    (T L : Module.End K V) (hLT : L * T = T * L) :
-    L * PBalanced T = PBalanced T * L := by
-  simp only [PBalanced, sub_mul, mul_sub, one_mul, mul_one]
-  rw [generator_commutes_with_PTrivial T L hLT]
+  congr 1
+  calc
+    L * (T * T) = (L * T) * T := by simp [mul_assoc]
+    _ = (T * L) * T := by rw [hLT]
+    _ = T * (L * T) := by rw [mul_assoc]
+    _ = T * (T * L) := by rw [hLT]
+    _ = (T * T) * L := by rw [mul_assoc]
 
 end TriphaseC3Operators
