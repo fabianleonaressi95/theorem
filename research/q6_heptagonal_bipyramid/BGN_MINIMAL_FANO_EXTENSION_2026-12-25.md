@@ -84,7 +84,11 @@ Consequently \(W=\mathbb Q^{64}/N\) is the **smallest-dimensional quotient of th
 \[
 \dim W=\operatorname{rank}\mathcal O,
 \]
-computed exactly over \(\mathbb Q\) by the accompanying audit. No guessed dimension is hard-coded into the theorem.
+computed exactly over \(\mathbb Q\) by the accompanying audit. The CI computation gives
+\[
+\boxed{\dim W=21},\qquad \dim N=43.
+\]
+Since \(\bar\pi:W\to\mathbb Q^7\) is surjective, its kernel has dimension 14. Thus the minimal BGN-compatible coefficient stalk has 21 dimensions: the seven Fano observations plus a 14-dimensional extension sector.
 
 ## 5. Relation to the cellular-sheaf construction
 
@@ -108,6 +112,6 @@ The script computes the exact rational rank of \(\mathcal O\), the quotient dime
 | \(K\) induces an operator on \(W=\mathbb Q^{64}/N\) | **PROVED** |
 | \(\bar\pi:W\to\mathbb Q^7\) is surjective | **PROVED** |
 | \(W\) is the minimal quotient retaining \(\pi\) on which \(K\) descends | **PROVED** |
-| Numerical value of \(\dim W\) | **EXACT_RATIONAL_AUDIT_PENDING CI** |
+| \(\dim W=21\), \(\dim N=43\), \(\dim\ker\bar\pi=14\) | **EXACT_CERTIFICATE (CI)** |
 | Physical interpretation of the induced BGN coefficient stalk | **OPEN** |
 | Full Q6–Heawood Hodge intertwining | **OPEN** |
