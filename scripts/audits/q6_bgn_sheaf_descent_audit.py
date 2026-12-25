@@ -112,7 +112,7 @@ def audit():
     # Exact obstruction to descent: ker(pi) is not K-invariant.
     defect = matmul(matmul(pi, K), Z)
     defect_rank = rank_q(defect)
-    assert defect_rank > 0
+    assert defect_rank == 7
 
     # A concrete kernel vector: e_(x=0,y=1) - e_(x=2,y=3).
     # In masks these are 8 and 26; both have delta=1.
