@@ -1,6 +1,6 @@
 # Q6 Green–Kubo, trifase e polinomio H3
 
-**Stato:** CONDITIONAL / FORMALIZATION DRAFT — non ancora verificato con Lean né con test numerici.
+**Stato:** LEAN-CHECKED (formalizzazione astratta) / CONDITIONAL (applicazione al generatore Q6 concreto). Il workflow GitHub Actions ha compilato con successo il file `H3Polynomial.lean` al commit `313450a930852270e0f25efffa5fff9fcbef6166`.
 
 ## 1. Scopo
 
@@ -117,11 +117,12 @@ Se \(L_{H_3}\) commuta con l'azione ciclica, allora anche ogni polinomio in \(L_
 Il file `H3Polynomial.lean` formalizza:
 - l'espansione del polinomio razionale `f`;
 - il certificato aritmetico della traccia 69 e la sua dipendenza dalle due identità di momento;
-- in un campo di caratteristica zero, per ogni `z` con `z^3 = 1`, le identità dei due elementi valutati `eTrivial(z)=(1+z+z^2)/3` ed `eBalanced(z)=(2-z-z^2)/3`: somma uguale a 1, idempotenza e ortogonalità.
+- in un campo di caratteristica zero, per ogni `z` con `z^3 = 1`, le identità dei due elementi valutati `eTrivial(z)=(1+z+z^2)/3` ed `eBalanced(z)=(2-z-z^2)/3`: somma uguale a 1, idempotenza e ortogonalità;
+- per endomorfismi lineari `T,L`, se `L*T=T*L`, la commutazione di `L` con il numeratore dell'operatore medio `I+T+T²`. La normalizzazione scalare `1/3` è separata da questo certificato, e la proprietà va applicata al generatore completo, non al solo blocco trifase.
 
-Queste ultime sono identità scalari condizionate a `z^3=1`; non sono ancora una formalizzazione completa dell'algebra di gruppo `K[C3]`, dei suoi ideali come sottospazi, né dei proiettori su una rappresentazione Q6. Non formalizzano inoltre l'azione H3 concreta, le tracce delle matrici o la dinamica Green–Kubo.
+Le identità scalari sono condizionate a `z^3=1`. Il risultato sugli endomorfismi è una commutazione operatoriale condizionata a `L*T=T*L`; non prova ancora idempotenza e decomposizione diretta dei sottospazi immagine/nucleo, né verifica la commutazione per il generatore Q6 concreto. Non formalizza inoltre l'azione H3 concreta, le tracce delle matrici o la dinamica Green–Kubo.
 
-Il workflow `.github/workflows/q6-green-kubo-triphase-h3-lean.yml` compila il file usando il progetto Mathlib già presente in `formalization/incidence` (Lean 4.37.0). La compilazione va considerata verificata soltanto quando il relativo run GitHub Actions termina con successo.
+Il workflow `.github/workflows/q6-green-kubo-triphase-h3-lean.yml` compila il file usando il progetto Mathlib già presente in `formalization/incidence` (Lean 4.37.0). Run superato: [51797505160](https://github.com/fabianleonaressi95/theorem/actions/runs/51797505160).
 
 ## 6. Stato epistemico e verifiche mancanti
 
