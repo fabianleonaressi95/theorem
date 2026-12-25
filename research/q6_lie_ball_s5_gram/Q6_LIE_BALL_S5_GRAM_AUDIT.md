@@ -947,49 +947,122 @@ Il potenziale quartico canonico \(\mathcal K_4\) seleziona sullo spazio standard
 Questo risultato è un'informazione esatta sulla restrizione di un armonico quartico a \(S^4\). Il confronto con gli invarianti del dominio di Lie \(SO(5,2)/(SO(5)\times SO(2))\), e in particolare con il fattore compatto \(SO(2)\), rimane **OPEN**: la classificazione critica non costituisce da sola una derivazione della formula di Wyler.
 
 
-## 22. Audit dell'Hessiano vincolato e correzione della classificazione locale
+## 22. Audit corretto dell'Hessiano vincolato
 
-Questa sezione precisa lo spettro dell'Hessiano della funzione di Lagrange. Si usa
+Si considera
 \[
 L(u)=P_4(u)-\lambda\left(\sum_i u_i^2-1\right)-\mu\sum_i u_i,
+\qquad P_4(u)=\sum_i u_i^4.
 \]
-per cui le equazioni stazionarie sono \(4u_i^3=2\lambda u_i+\mu\) e la forma quadratica dell'Hessiano ristretto alla tangente è
+Le equazioni stazionarie sono \(4u_i^3=2\lambda u_i+\mu\). La forma quadratica dell'Hessiano ristretto alla tangente è
 \[
 Q_u(v)=\sum_i(12u_i^2-2\lambda)v_i^2,
 \quad \sum_i v_i=0,\quad \sum_i u_iv_i=0.
 \]
-La tangente ha dimensione quattro.
+La tangente a \(S(H_5)\) ha dimensione quattro.
 
-**Correzione importante della descrizione preliminare:** nella configurazione 1+5 l'Hessiano non è negativo definito. Le quattro direzioni che redistribuiscono le cinque coordinate uguali hanno autovalore zero. La classificazione come massimo stretto richiede quindi termini di ordine superiore; non va chiamato massimo non degenere.
+### 22.1 Spettri e classificazione locale
 
-### 22.1 Spettri esatti
-
-| Tipo critico | Spettro dell'Hessiano ristretto | Conclusione locale dall'Hessiano |
+| Tipo critico | Spettro dell'Hessiano ristretto | Natura locale |
 |---|---|---|
-| 1+5 | \(0\) con molteplicità 4 | completamente degenere |
-| 2+4 | \(3\) con molteplicità 1; \(0\) con molteplicità 3 | degenere, direzione positiva |
-| 3+3 | \(4/3\) con molteplicità 4 | minimo non degenere |
-| 1+1+4 | \(2\) con molteplicità 1; \(-2\) con molteplicità 3 | sella non degenere |
-| 2+2+2, valori \(x,y,z\) | \(0\) lungo la circonferenza; \(12x^2-1,12y^2-1,12z^2\) trasversalmente | sella trasversa nei punti con valori distinti |
+| 1+5 | \(-12/5\), molteplicità 4 | massimo stretto non degenere |
+| 2+4 | \(3\), molteplicità 1; \(0\), molteplicità 3 | sella degenere, risolta al terzo ordine |
+| 3+3 | \(4/3\), molteplicità 4 | minimo stretto non degenere |
+| 1+1+4 | \(2\), molteplicità 1; \(-2\), molteplicità 3 | sella non degenere |
+| 2+2+2 | \(0\) lungo la circonferenza; \(12x^2-1,12y^2-1,12z^2-1\) trasversalmente | sella trasversa per \(x,y,z\) distinti |
 
-Per 1+5, i vincoli danno invece \\(a=-5b\\) e \\(a^2+5b^2=1\\), dunque \\(b^2=1/30\\), \\(a^2=5/6\\). Il moltiplicatore è \(2\lambda=12b^2=2/5\); pertanto il coefficiente sulle cinque coordinate uguali è \(12b^2-2\lambda=0\). Le quattro direzioni interne al blocco di cinque coordinate sono quindi nulle.
+**Correzione della versione precedente.** Nel caso 1+5, siano \(a\) la coordinata singola e \(b\) le cinque coordinate uguali. I vincoli danno \(a=-5b\), \(30b^2=1\). Sottraendo le equazioni di Lagrange:
+\[
+2\lambda=4(a^2+ab+b^2)=\frac{14}{5}.
+\]
+Il coefficiente dell'Hessiano sulle quattro direzioni interne al blocco di cinque coordinate è
+\[
+12b^2-2\lambda=\frac25-\frac{14}{5}=-\frac{12}{5}.
+\]
+Non vi sono altre direzioni tangenti: l'Hessiano è negativo definito e il punto è un massimo locale stretto non degenere.
 
-Per 2+4, i valori sono \(a=\pm1/\sqrt3\), \(b=\mp1/\sqrt{12}\), con \(2\lambda=1\). Il coefficiente sulle due coordinate \(a\) è 3 e quello sulle quattro coordinate \(b\) è zero. La condizione tangente lascia una direzione positiva e tre nulle.
+Per 2+4, i valori sono \(a=-2b\), \(12b^2=1\), e \(2\lambda=1\). La direzione che differenzia le due coordinate \(a\) ha autovalore \(3\); le tre direzioni interne al blocco di quattro coordinate hanno autovalore zero.
 
-Per 3+3, i valori sono \(\pm1/\sqrt6\), con \(2\lambda=2/3\), e tutti i quattro autovalori tangenti sono \(12/6-2/3=4/3\).
+Per 3+3, i valori sono \(\pm1/\sqrt6\), e \(2\lambda=2/3\); tutte le quattro direzioni tangenti hanno autovalore \(4/3\).
 
-Per 1+1+4, i valori sono \((a,-a,0,0,0,0)\), \(a^2=1/2\), e \(2\lambda=2\). La restrizione alle quattro direzioni tangenti ha un autovalore 2 e tre autovalori -2.
+Per 1+1+4, i valori sono \((a,-a,0,0,0,0)\), \(a^2=1/2\), e \(2\lambda=2\); lo spettro tangente è \(2,-2,-2,-2\).
 
-Per 2+2+2, i valori soddisfano \(x+y+z=0\), \(x^2+y^2+z^2=1/2\), e \(2\lambda=1\). Le tre direzioni che rompono separatamente le coppie hanno i coefficienti indicati nella tabella; la direzione tangente alla circonferenza critica è nulla. Nei punti con \(x,y,z\) distinti, i coefficienti trasversali hanno segni misti: la famiglia è quindi di sella trasversa.
+Nel caso 2+2+2, i valori \(x,y,z\) soddisfano
+\[
+x+y+z=0,\qquad 2(x^2+y^2+z^2)=1,\qquad 2\lambda=1.
+\]
+La direzione tangente alla circonferenza critica è nulla. Le tre direzioni che rompono separatamente le coppie hanno coefficienti \(12x^2-1\), \(12y^2-1\), \(12z^2-1\). Per valori distinti questi coefficienti hanno segni misti, quindi la famiglia è di sella trasversalmente.
 
-### 22.2 Stato epistemico aggiornato
+### 22.2 Risoluzione esatta della degenerazione 2+4
 
-- Minimo 3+3: **PROVED**, minimo non degenere.
-- Sella 1+1+4: **PROVED**, sella non degenere.
-- Famiglie 2+2+2 con tre valori distinti: **PROVED**, degenerazione tangenziale e sella trasversa.
-- Configurazioni 2+4: **OPEN** per la natura locale completa, a causa delle tre direzioni nulle.
-- Configurazioni 1+5: **OPEN** per la natura locale Hessiana-degenere; la loro realizzazione come massimi globali è già provata dal confronto globale dei valori critici, ma la classificazione locale di ordine superiore non è svolta qui.
+Scegliamo il punto base con due coordinate \(a_0=-2b_0\), quattro coordinate \(b_0\), dove \(b_0=\pm1/\sqrt{12}\). Siano \(w_1,\ldots,w_4\) tali che \(\sum_iw_i=0\), e poniamo
+\[
+b_i(\varepsilon)=y(\varepsilon)+\varepsilon w_i,\qquad
+a_1(\varepsilon)=a_2(\varepsilon)=-2y(\varepsilon),
+\]
+\[
+y(\varepsilon)^2=\frac{1-\varepsilon^2s_2}{12},
+\qquad s_j=\sum_{i=1}^4w_i^j.
+\]
+Questa curva soddisfa esattamente sia la condizione \(\sum u_i=0\) sia la norma unitaria. Per il ramo con \(y(0)=b_0\), lo sviluppo è
+\[
+P_4(\varepsilon)=\frac14+4b_0s_3\varepsilon^3+
+\left(s_4-\frac{s_2^2}{4}\right)\varepsilon^4+O(\varepsilon^5).
+\]
+Prendendo \(w=(3,-1,-1,-1)\), si ha \(s_3=24\ne0\). Il termine cubico cambia segno quando \(\varepsilon\) cambia segno. Ogni intorno del punto contiene quindi valori di \(P_4\) sia maggiori sia minori di \(1/4\): il punto 2+4 è una sella degenere. La conclusione è **PROVED**.
 
-Il massimo globale resta il valore \(12/35\) sulle configurazioni 1+5, e il minimo globale resta \(-4/21\) sulle configurazioni 3+3. La correzione riguarda la non-degenerazione e la natura locale Hessiana, non i valori globali della sezione 21.
+### 22.3 Stato epistemico
 
-Il ponte con il Lie ball rimane **OPEN**.
+- 1+5: **PROVED**, massimo stretto non degenere.
+- 3+3: **PROVED**, minimo stretto non degenere.
+- 1+1+4: **PROVED**, sella non degenere.
+- 2+4: **PROVED**, sella degenere con termine cubico non nullo.
+- 2+2+2 con tre valori distinti: **PROVED**, sella trasversa lungo la famiglia critica.
+
+Il massimo globale resta \(12/35\) sulle configurazioni 1+5; il minimo globale resta \(-4/21\) sulle configurazioni 3+3. Il ponte con il Lie ball rimane **OPEN**.
+
+## 23. Combinatoria delle 15 circonferenze critiche 2+2+2
+
+Una circonferenza è indicizzata da una partizione perfetta dei sei indici in tre coppie:
+\[
+\pi=\{\{i_1,i_2\},\{i_3,i_4\},\{i_5,i_6\}\}.
+\]
+Per ciascuna partizione si impongono coordinate uguali all'interno di ogni coppia:
+\[
+u_{i_1}=u_{i_2}=x,\quad
+u_{i_3}=u_{i_4}=y,\quad
+u_{i_5}=u_{i_6}=z,
+\]
+con \(x+y+z=0\) e \(2(x^2+y^2+z^2)=1\). Lo spazio dei parametri è una circonferenza in un piano bidimensionale.
+
+Il numero delle partizioni perfette di sei elementi è
+\[
+\frac{6!}{2^3\,3!}=15.
+\]
+Quindi la famiglia critica contiene 15 circonferenze etichettate.
+
+### 23.1 Quando due circonferenze si intersecano
+
+Siano \(\pi,\rho\) due partizioni perfette distinte. Consideriamo il grafo sull'insieme dei sei indici che unisce gli archi delle due partizioni. Ogni vertice ha grado due, contando un arco comune due volte: le componenti sono cicli alternati. Se le partizioni non hanno coppie in comune, l'unione è un unico ciclo di lunghezza sei; l'uguaglianza delle coordinate lungo il ciclo costringerebbe tutte le coordinate a essere uguali, incompatibilmente con \(\sum_i u_i=0\) e \(\|u\|=1\). Se invece condividono una coppia, gli altri quattro indici formano un ciclo alternato di lunghezza quattro. Le coordinate sono allora costanti sulla coppia comune e sul blocco dei quattro rimanenti: si ottiene precisamente una configurazione 2+4.
+
+Dunque due circonferenze distinte si intersecano se e solo se le rispettive partizioni condividono una coppia. In tal caso si incontrano nei due punti antipodali 2+4 associati a quella coppia:
+\[
+(a,a,b,b,b,b),\qquad (a,b)\text{ tali che }a=-2b,\quad 2a^2+4b^2=1,
+\]
+con le posizioni coordinate permutate.
+
+### 23.2 Numeri di incidenza
+
+Fissata una partizione \(\pi\), si può scegliere una delle sue tre coppie da mantenere comune; sulle quattro posizioni restanti esistono due altre partizioni diverse da quella originaria. Pertanto ogni circonferenza interseca esattamente sei altre circonferenze, in due punti per ciascuna.
+
+Il grafo d'intersezione delle 15 circonferenze è quindi 6-regolare e ha
+\[
+\frac{15\cdot6}{2}=45
+\]
+archi. Ogni punto 2+4 è determinato dalla scelta della coppia di coordinate distinte (15 possibilità) e dal segno (2 possibilità): ci sono 30 punti. In ciascun punto, le quattro coordinate uguali possono essere partizionate in coppie in tre modi; quindi passano esattamente tre circonferenze per ogni punto. Il conteggio delle incidenze è coerente:
+\[
+15\cdot6=30\cdot3=90.
+\]
+Inoltre, ogni punto triplo determina le tre intersezioni a coppie fra le tre circonferenze incidenti; complessivamente \(30\cdot3=90=45\cdot2\), cioè ogni coppia di circonferenze adiacenti si incontra nei due punti antipodali.
+
+Questa struttura d'incidenza è **PROVED** combinatoriamente. Non implica che le circonferenze siano disgiunte: al contrario, si intersecano esattamente nei punti 2+4 descritti sopra.
