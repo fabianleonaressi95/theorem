@@ -124,7 +124,11 @@ def audit():
     Z02=csr_matrix((4096,15360)); Z11=csr_matrix((12288,12288))
     Z12=csr_matrix((12288,15360)); Z22=csr_matrix((15360,15360))
     D=bmat([[Z00,D0.T,Z02],[D0,Z11,D1.T],[Z02.T,D1,Z22]],format="csr")
-    G=block_diag([kron(eye(64,format="csr"),K),\n                  -kron(eye(192,format="csr"),K),\n                  kron(eye(240,format="csr"),K)],format="csr")
+    G=block_diag([
+        kron(eye(64,format="csr"),K),
+        -kron(eye(192,format="csr"),K),
+        kron(eye(240,format="csr"),K),
+    ],format="csr")
     assert D.shape==(31744,31744) and G.shape==D.shape
     cross=D@G+G@D
     assert sparse_zero(cross)
