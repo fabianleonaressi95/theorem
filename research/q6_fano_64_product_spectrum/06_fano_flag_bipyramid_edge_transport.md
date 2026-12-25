@@ -1,0 +1,134 @@
+# Fano flags to the heptagonal bipyramid: an explicit Singer transport
+
+**Status:** EXACT_COMBINATORIAL for the flag-edge bijection and its equivariance; EXACT_SPECTRAL for the spectrum derived below. This is not an incidence isomorphism between the Heawood graph and the bipyramid graph.
+
+## 1. Cyclic Fano model
+
+Work in \(\mathbb Z/7\mathbb Z\) and use the cyclic difference set
+\[
+D=\{0,1,3\}.
+\]
+Label the seven Fano points \(p_j\) and the seven lines \(\ell_k\) so that
+\[
+p_j\in\ell_k\quad\Longleftrightarrow\quad j-k\in D.
+\]
+Thus the 21 flags are indexed without repetition by
+\[
+F_{k,d}=(p_{k+d},\ell_k),\qquad k\in\mathbb Z_7,\ d\in D.
+\]
+The Singer generator acts by \(F_{k,d}\mapsto F_{k+1,d}\).
+
+Let \(B\) be the point-line incidence matrix, with rows indexed by \(j\) and columns by \(k\):
+\[
+B_{jk}=\mathbf1_{j-k\in D}.
+\]
+The difference-set property gives
+\[
+BB^{\mathsf T}=2I_7+J_7,
+\qquad \operatorname{Spec}(BB^{\mathsf T})=\{9^{(1)},2^{(6)}\}.
+\]
+
+## 2. Bipyramid and the explicit edge transport
+
+Let the bipyramid have vertices
+\[
+N,S,V_0,\ldots,V_6
+\]
+and edges
+\[
+E_k=\{V_k,V_{k+1}\},\quad
+N_k=\{N,V_k\},\quad
+S_k=\{S,V_k\}.
+\]
+Define
+\[
+\Phi(F_{k,0})=E_k,\qquad
+\Phi(F_{k,1})=N_k,\qquad
+\Phi(F_{k,3})=S_k.
+\]
+This is a bijection: the three values of \(d\) map to three disjoint seven-edge families, and the index \(k\) is retained. It is Singer-equivariant because
+\[
+\Phi(F_{k+1,d})=\sigma(\Phi(F_{k,d})),
+\]
+where \(\sigma\) increments every equatorial index and fixes the two apices.
+
+If flags and edges are ordered compatibly by \((k,d)\) and by edge type/index, \(\Phi\) is represented by a 21-by-21 permutation matrix \(T\). Hence
+\[
+T^{\mathsf T}T=TT^{\mathsf T}=I_{21},
+\qquad TP_F=P_ET.
+\]
+This is a transport of the **21-element edge/flag sets**, not a graph isomorphism.
+
+## 3. Vertex-edge incidence operator of the bipyramid
+
+Let \(A\in\{0,1\}^{9\times21}\) be the unsigned vertex-edge incidence matrix of the bipyramid: column \(e\) has a 1 at each of its two endpoints. Put
+\[
+Q_{\rm bip}=AA^{\mathsf T}.
+\]
+Its diagonal entries are vertex degrees; its off-diagonal entries are 1 exactly for adjacent vertices.
+
+The seven equatorial vertices induce a cycle. Each has degree 4, while each apex has degree 7. In the Fourier decomposition for the cyclic action, the six nonconstant real Fourier modes on the equator give
+\[
+4+2\cos(2\pi m/7),\qquad m=1,2,3,
+\]
+each with real multiplicity two. On the constant equatorial mode and the symmetric apex mode, the remaining matrix is
+\[
+\begin{pmatrix}6&\sqrt{14}\\\sqrt{14}&7\end{pmatrix},
+\]
+whose eigenvalues are \((13\pm\sqrt{57})/2\). The antisymmetric apex mode has eigenvalue 7. Therefore
+\[
+\boxed{
+\operatorname{Spec}(Q_{\rm bip})=
+\left\{
+\left(\frac{13+\sqrt{57}}2\right)^{(1)},
+\left(\frac{13-\sqrt{57}}2\right)^{(1)},
+7^{(1)},
+\left(4+2\cos\frac{2\pi m}{7}\right)^{(2)}_{m=1,2,3}
+\right\}.}
+\]
+The characteristic polynomial can equivalently be written
+\[
+\chi_{Q_{\rm bip}}(x)
+=(x-7)(x^2-13x+28)
+\left((x-4)^3+(x-4)^2-2(x-4)-1\right)^2.
+\]
+The cubic factor uses the minimal polynomial of \(2\cos(2\pi/7)\).
+
+## 4. Why this is not an incidence isomorphism
+
+The Fano point-line incidence graph (the Heawood graph) has 14 vertices, all of degree 3, and 21 edges. The bipyramid graph has 9 vertices with degree sequence
+\[
+(7,7,4,4,4,4,4,4,4).
+\]
+Consequently no graph isomorphism can identify the two incidence structures. The Singer-equivariant bijection \(\Phi\) identifies their 21-element edge/flag sets only.
+
+In matrix terms, the Heawood vertex-edge incidence matrix has size \(14\times21\), whereas \(A\) has size \(9\times21\). The column transport \(T\) does not supply a row-space identification, and no such identification can preserve endpoint incidence because the vertex-degree data differ.
+
+## 5. Relation to the vesica and the two meanings of nine
+
+For the vesica formed by two radius-\(R\) circles whose centers are separated by \(R\), the two intersection points are
+\[
+N=(0,\sqrt3R/2),\qquad S=(0,-\sqrt3R/2)
+\]
+in the plane of the circles. They may be used as the two apices of a spatially embedded heptagonal bipyramid, with the heptagon in the perpendicular equatorial plane. If the seven equatorial vertices have zero vector sum, the nine-vertex barycenter is
+\[
+\frac17\sum_{k=0}^6 V_k+\frac{N+S}{9}=0
+\]
+when the apices are placed symmetrically about the origin; more directly,
+\[
+\frac{1}{9}\left(\sum_{k=0}^6V_k+N+S\right)=0.
+\]
+Here the first displayed expression is not the barycenter formula; the second is the defining formula.
+
+There are two distinct occurrences of 9:
+- the bipyramid has nine geometric vertices;
+- the Fano Gram operator \(BB^{\mathsf T}\) has the simple eigenvalue 9 on the constant vector.
+
+They coexist in the same construction but are not identified by the flag-edge bijection. In particular, the spectrum of \(AA^{\mathsf T}\) is the spectrum displayed in Section 3, not \(\{9,2\}\).
+
+## 6. Exact scope of the result
+
+- **PROVED / EXACT_COMBINATORIAL:** the 21-flag to 21-edge bijection and Singer equivariance.
+- **EXACT_SPECTRAL:** the spectrum and characteristic polynomial of \(AA^{\mathsf T}\).
+- **GEOMETRIC_CONSTRUCTION:** the symmetric placement of the two vesica intersections as bipyramid apices and the resulting zero vertex barycenter.
+- **OPEN:** any stronger incidence-preserving or canonical geometric identification between the Fano plane and the bipyramid; the present construction does not assert one.
