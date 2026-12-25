@@ -223,3 +223,31 @@ theorem range_intersection_zero
   exact hPzero
 
 end IdempotentComplement
+
+
+/--
+A decomposition into a P-fixed part and a P-annihilated part is unique.
+This is the algebraic direct-sum criterion, stated without relying on
+finite-dimensionality or a particular submodule API.
+-/
+theorem decomposition_unique
+    (P : Module.End K V) (u v u' v' : V)
+    (hPu : P u = u) (hPv : P v = 0)
+    (hPu' : P u' = u') (hPv' : P v' = 0)
+    (hsum : u + v = u' + v') :
+    u = u' ∧ v = v' := by
+  have hleft : P (u + v) = u := by
+    rw [map_add, hPu, hPv]
+    simp
+  have hright : P (u' + v') = u' := by
+    rw [map_add, hPu', hPv']
+    simp
+  have hu : u = u' := by
+    calc
+      u = P (u + v) := hleft.symm
+      _ = P (u' + v') := congrArg P hsum
+      _ = u' := hright
+  constructor
+  · exact hu
+  · subst u'
+    exact add_left_cancel hsum
