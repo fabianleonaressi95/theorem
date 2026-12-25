@@ -1,0 +1,30 @@
+name: T386.15 BGN global covariant Dirac Ritz spectrum
+
+on:
+  push:
+    paths:
+      - "scripts/audits/q6_bgn_global_covariant_dirac.py"
+      - "scripts/audits/q6_bgn_global_dirac_spectrum.py"
+      - "research/q6_cartan_teleparallelism/T386_15_bgn_global_dirac_spectrum.md"
+      - ".github/workflows/t38615-bgn-global-dirac-spectrum.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/q6_bgn_global_covariant_dirac.py"
+      - "scripts/audits/q6_bgn_global_dirac_spectrum.py"
+      - "research/q6_cartan_teleparallelism/T386_15_bgn_global_dirac_spectrum.md"
+      - ".github/workflows/t38615-bgn-global-dirac-spectrum.yml"
+  workflow_dispatch:
+
+jobs:
+  global-bgn-dirac-ritz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install sparse numerical dependencies
+        run: python -m pip install sympy scipy numpy
+      - name: Run global BGN low-energy Ritz audit
+        run: python scripts/audits/q6_bgn_global_dirac_spectrum.py
