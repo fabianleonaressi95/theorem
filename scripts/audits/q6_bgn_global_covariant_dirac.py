@@ -75,7 +75,11 @@ def sp_to_csr(M):
     a=np.array(M.tolist(),dtype=float)
     return csr_matrix(a)
 
-def sparse_zero(M, tol=1e-10):\n    M=M.tocsr(); M.eliminate_zeros()\n    return M.nnz==0 or float(np.max(np.abs(M.data)))<tol\n\ndef audit():
+def sparse_zero(M, tol=1e-10):
+    M=M.tocsr(); M.eliminate_zeros()
+    return M.nnz==0 or float(np.max(np.abs(M.data)))<tol
+
+def audit():
     W,Ks=fibre_data()
     W=[sp_to_csr(m) for m in W]
     K=sp_to_csr(Ks)
