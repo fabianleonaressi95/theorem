@@ -31,6 +31,28 @@ def rank(matrix):
     return r
 
 
+def determinant(matrix):
+    a = [[F(x) for x in row] for row in matrix]
+    n = len(a)
+    det = F(1)
+    for c in range(n):
+        pivot = next((i for i in range(c, n) if a[i][c]), None)
+        if pivot is None:
+            return F(0)
+        if pivot != c:
+            a[c], a[pivot] = a[pivot], a[c]
+            det = -det
+        z = a[c][c]
+        det *= z
+        for i in range(c + 1, n):
+            if a[i][c]:
+                factor = a[i][c] / z
+                for j in range(c + 1, n):
+                    a[i][j] -= factor * a[c][j]
+                a[i][c] = F(0)
+    return det
+
+
 def matmul(a, b):
     if not a:
         return []
@@ -58,6 +80,8 @@ def build_audit():
     expected = [[2 + int(i == j) for j in range(7)] for i in range(7)]
     assert BBt == expected
     assert rank(B) == 7
+    det_b = determinant(B)
+    assert abs(det_b) == 24
 
     states = tuple(product(range(8), repeat=2))
     delta = {s: s[0] ^ s[1] for s in states}
@@ -109,6 +133,7 @@ def build_audit():
     for (li, s), j in e_edge_index.items():
         q1[h_edge_index[(li, delta[s])]][j] = 1
     assert matmul(q0, DE) == matmul(DH, q1)
+    assert rank(DE) == 62 and rank(DH) == 13
 
     # Chain section: p -> (p,0), each line fixed; each incidence edge lifted likewise.
     s0 = [[0] * len(h_vertices) for _ in e_vertices]
@@ -130,6 +155,7 @@ def build_audit():
         "Fano_incidence_edges": 21,
         "BBt": BBt,
         "rank_B_over_Q": rank(B),
+        "det_B": str(det_b),
         "abs_det_B": 24,
         "state_count": 64,
         "fiber_sizes_delta_0_to_7": [len(fibers[p]) for p in range(8)],
@@ -137,6 +163,8 @@ def build_audit():
         "kernel_pi_dimension": 57,
         "expanded_graph": {"vertices": 63, "edges": 168, "cycle_rank": 106},
         "Heawood_graph": {"vertices": 14, "edges": 21, "cycle_rank": 8},
+        "boundary_rank_expanded": 62,
+        "boundary_rank_Heawood": 13,
         "q_chain_map": "PASS exact",
         "section_chain_map": "PASS exact",
         "q_after_section": "IDENTITY",
