@@ -1,0 +1,32 @@
+name: Q6 BGN observation commutator curvature
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/audits/q6_bgn_minimal_fano_extension.py"
+      - "scripts/audits/q6_bgn_observation_commutator_curvature.py"
+      - "tests/test_q6_bgn_observation_commutator_curvature.py"
+      - "research/q6_heptagonal_bipyramid/Q6_BGN_OBSERVATION_COMMUTATOR_CURVATURE_2026-12-25.md"
+      - ".github/workflows/q6-bgn-observation-commutator-curvature.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/q6_bgn_minimal_fano_extension.py"
+      - "scripts/audits/q6_bgn_observation_commutator_curvature.py"
+      - "tests/test_q6_bgn_observation_commutator_curvature.py"
+      - "research/q6_heptagonal_bipyramid/Q6_BGN_OBSERVATION_COMMUTATOR_CURVATURE_2026-12-25.md"
+      - ".github/workflows/q6-bgn-observation-commutator-curvature.yml"
+  workflow_dispatch:
+
+jobs:
+  exact-observation-curvature:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run exact quotient commutator audit
+        run: python -m scripts.audits.q6_bgn_observation_commutator_curvature
+      - name: Run focused regression tests
+        run: python -m unittest discover -s tests -p 'test_q6_bgn_observation_commutator_curvature.py'
