@@ -52,12 +52,28 @@ This is a bijection: the three values of \(d\) map to three disjoint seven-edge 
 \]
 where \(\sigma\) increments every equatorial index and fixes the two apices.
 
-If flags and edges are ordered compatibly by \((k,d)\) and by edge type/index, \(\Phi\) is represented by a 21-by-21 permutation matrix \(T\). Hence
+Choose the flag-column order
+\[
+(F_{0,0},\ldots,F_{6,0},F_{0,1},\ldots,F_{6,1},F_{0,3},\ldots,F_{6,3})
+\]
+and the edge-row order
+\[
+(E_0,\ldots,E_6,N_0,\ldots,N_6,S_0,\ldots,S_6).
+\]
+In these orders the transport matrix is explicitly
+\[
+T=\operatorname{diag}(I_7,I_7,I_7)=I_{21}.
+\]
+If instead flags are ordered by \(k\) first and then \(d\), \(T\) is the corresponding shuffle permutation. With \(C_7\) the cyclic shift matrix, the Singer matrices in the displayed block orders are
+\[
+P_F=P_E=\operatorname{diag}(C_7,C_7,C_7),
+\]
+so
 \[
 T^{\mathsf T}T=TT^{\mathsf T}=I_{21},
 \qquad TP_F=P_ET.
 \]
-This is a transport of the **21-element edge/flag sets**, not a graph isomorphism.
+If \(A\) is the 9-by-21 bipyramid endpoint-incidence matrix, then \(AT\) is that same endpoint-incidence data expressed in flag-column coordinates. This is a transport of the **21-element edge/flag sets**, not a graph isomorphism.
 
 ## 3. Vertex-edge incidence operator of the bipyramid
 
