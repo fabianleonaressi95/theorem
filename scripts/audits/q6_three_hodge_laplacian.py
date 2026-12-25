@@ -129,6 +129,48 @@ def run():
     ]
     assert actual_pairs == expected_pairs
 
+    # Exact spectra from the tensor-product cubical chain complex.
+    # On a 1-cochain of the 6-cube, one coordinate contributes eigenvalue 2;
+    # each of the other five coordinates contributes either 0 or 2.
+    l1_exact = [
+        {"eigenvalue": 2 * (1 + j), "multiplicity": int(6 * sp.binomial(5, j))}
+        for j in range(6)
+    ]
+    # L1 splits orthogonally into im(B1^T) and im(B2). The first summand
+    # has the positive graph spectrum (2k, binom(6,k)); the second has the
+    # positive spectrum of B2^T B2 on the 2-skeleton.
+    l2_skeleton_positive = []
+    for k in range(1, 7):
+        multiplicity = int(6 * sp.binomial(5, k - 1) - sp.binomial(6, k))
+        assert multiplicity >= 0
+        if multiplicity:
+            l2_skeleton_positive.append(
+                {"eigenvalue": 2 * k, "multiplicity": multiplicity}
+            )
+    l2_skeleton_exact = [
+        {"eigenvalue": 0, "multiplicity": exact_nullities["L2_2_skeleton"]},
+        *l2_skeleton_positive,
+    ]
+    assert sum(x["multiplicity"] for x in l1_exact) == 192
+    assert sum(x["multiplicity"] for x in l2_skeleton_exact) == 240
+    assert sum(x["multiplicity"] for x in l2_skeleton_positive) == ranks["rank_B2"]
+    assert l1_exact == [
+        {"eigenvalue": 2, "multiplicity": 6},
+        {"eigenvalue": 4, "multiplicity": 30},
+        {"eigenvalue": 6, "multiplicity": 60},
+        {"eigenvalue": 8, "multiplicity": 60},
+        {"eigenvalue": 10, "multiplicity": 30},
+        {"eigenvalue": 12, "multiplicity": 6},
+    ]
+    assert l2_skeleton_exact == [
+        {"eigenvalue": 0, "multiplicity": 111},
+        {"eigenvalue": 4, "multiplicity": 15},
+        {"eigenvalue": 6, "multiplicity": 40},
+        {"eigenvalue": 8, "multiplicity": 45},
+        {"eigenvalue": 10, "multiplicity": 24},
+        {"eigenvalue": 12, "multiplicity": 5},
+    ]
+
     result = {
         "title": "Q6 three Hodge Laplacians: incidence audit",
         "dimension": 6,
@@ -143,7 +185,7 @@ def run():
             "L2_2_skeleton": "B2^T B2",
             "L2_full_cube": "B2^T B2 + B3 B3^T",
         },
-        "L0_exact_spectrum": expected_l0,
+        "L0_exact_spectrum": expected_l0,\n        "L1_exact_spectrum": l1_exact,\n        "L2_2_skeleton_exact_spectrum": l2_skeleton_exact,
         "L0_numeric_check": actual_l0,
         "L1_numeric_spectrum": spectrum_summary(l1),
         "L2_2_skeleton_numeric_spectrum": spectrum_summary(l2_skeleton),
@@ -151,7 +193,7 @@ def run():
         "epistemic_status": {
             "incidence_chain_ranks_nullities": "EXACT_COMBINATORIAL",
             "L0_spectrum": "EXACT_COMBINATORIAL (Walsh character basis)",
-            "L1_and_L2_eigenvalues": "NUMERIC (numpy.linalg.eigvalsh)",
+            "L1_and_L2_eigenvalues": "EXACT_COMBINATORIAL (tensor-product and orthogonal-boundary decomposition); numeric cross-checks also retained",
             "physical_interpretation": "OPEN; no PSU claim is made",
         },
     }
@@ -160,7 +202,7 @@ def run():
     out.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({k: result[k] for k in (
         "cell_counts", "exact_chain_checks", "exact_ranks",
-        "exact_nullities", "L0_exact_spectrum", "epistemic_status"
+        "exact_nullities", "L0_exact_spectrum", "L1_exact_spectrum",\n        "L2_2_skeleton_exact_spectrum", "epistemic_status"
     )}, indent=2))
     print(f"Wrote {out}")
 
