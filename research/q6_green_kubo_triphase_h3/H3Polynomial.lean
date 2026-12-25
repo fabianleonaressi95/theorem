@@ -231,7 +231,7 @@ theorem range_intersection_zero
     x = 0 := by
   have hzero : P (complement P x) = 0 := by
     change (P * complement P) x = 0
-    exact left_orthogonal P hP
+    rw [left_orthogonal P hP]
     simp
   have hPzero : P x = 0 := by
     rw [← hQx]
