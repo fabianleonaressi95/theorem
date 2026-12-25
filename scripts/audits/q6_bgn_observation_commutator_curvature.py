@@ -36,7 +36,7 @@ def audit():
     commutator = subtract(matmul(K, P), matmul(P, K))
     quotient_commutator = matmul(O, commutator)
     curvature_rank = rank_q(quotient_commutator)
-    assert curvature_rank > 0
+    assert curvature_rank == 14
 
     # Positive transports:
     # spec(K) subset {0,+/-1,+/-sqrt(2)}, so I+K/2 > 0.
