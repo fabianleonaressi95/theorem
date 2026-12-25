@@ -196,7 +196,14 @@ Every vector splits as the sum of its projected and complementary parts.
 This is the pointwise decomposition formula; no finite-dimensionality
 assumption is needed.
 -/
+namespace IdempotentComplement
+
+variable {K : Type*} [Field K]
+variable {V : Type*} [AddCommGroup V] [Module K V]
+
 theorem vector_decomposition
     (P : Module.End K V) (x : V) :
     P x + complement P x = x := by
   simp [complement, add_sub_cancel]
+
+end IdempotentComplement
