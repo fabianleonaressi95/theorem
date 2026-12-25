@@ -145,7 +145,7 @@ theorem trivialAveragingNumerator_square
         1 + 2 * T + 3 * T ^ 2 + 2 * T ^ 3 + T ^ 4 := by noncomm_ring
     _ = (3 : K) • (1 + T + T ^ 2) := by
       rw [hT, hT4]
-      rw [← Algebra.smul_def]
+      rw [Algebra.smul_def]
       push_cast
       noncomm_ring
 
