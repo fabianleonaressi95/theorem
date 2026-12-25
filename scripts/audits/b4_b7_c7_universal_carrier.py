@@ -108,7 +108,7 @@ assert PF == mul(F, A)
 assert det(A) == 1
 # Exact sequence is not integrally split: every P-fixed vector is m*(1,...,1),
 # whose augmentation is 7m, never 1.
-assert all(P[i][j] == int(i == j) for i in range(7)) is False
+assert P != I7
 assert sum([1] * 7) == 7
 
 # Restricted boundary P-I on I has determinant 7.
