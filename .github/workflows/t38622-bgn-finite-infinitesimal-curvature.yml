@@ -20,6 +20,6 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install exact algebra dependency
-        run: python -m pip install sympy numpy
+        run: python -m pip install sympy numpy scipy
       - name: Compare exact local curvature lifts
         run: python scripts/audits/q6_bgn_finite_infinitesimal_curvature.py
