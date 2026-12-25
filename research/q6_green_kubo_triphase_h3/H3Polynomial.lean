@@ -26,3 +26,52 @@ theorem h3_trace_from_moments
   norm_num
 
 end H3Polynomial
+
+namespace TriphaseC3
+
+variable {K : Type*} [Field K] [CharZero K]
+
+/-- The trivial-character idempotent evaluated at a cubic root of unity. -/
+def eTrivial (z : K) : K := (1 + z + z ^ 2) / 3
+
+/-- The complementary, balanced-sector idempotent. -/
+def eBalanced (z : K) : K := (2 - z - z ^ 2) / 3
+
+theorem cubic_root_fourth_power (z : K) (hz : z ^ 3 = 1) :
+    z ^ 4 = z := by
+  calc
+    z ^ 4 = z * z ^ 3 := by ring
+    _ = z * 1 := by rw [hz]
+    _ = z := by ring
+
+/-- The two idempotents sum to the identity. -/
+theorem idempotents_sum (z : K) :
+    eTrivial z + eBalanced z = 1 := by
+  simp [eTrivial, eBalanced]
+  ring
+
+/-- The trivial-character idempotent is idempotent at z^3 = 1. -/
+theorem trivial_idempotent (z : K) (hz : z ^ 3 = 1) :
+    eTrivial z * eTrivial z = eTrivial z := by
+  have hz4 : z ^ 4 = z := cubic_root_fourth_power z hz
+  unfold eTrivial
+  field_simp
+  nlinarith [hz, hz4]
+
+/-- The balanced-sector idempotent is idempotent at z^3 = 1. -/
+theorem balanced_idempotent (z : K) (hz : z ^ 3 = 1) :
+    eBalanced z * eBalanced z = eBalanced z := by
+  have hz4 : z ^ 4 = z := cubic_root_fourth_power z hz
+  unfold eBalanced
+  field_simp
+  nlinarith [hz, hz4]
+
+/-- The two idempotents are orthogonal at z^3 = 1. -/
+theorem idempotents_orthogonal (z : K) (hz : z ^ 3 = 1) :
+    eTrivial z * eBalanced z = 0 := by
+  have hz4 : z ^ 4 = z := cubic_root_fourth_power z hz
+  unfold eTrivial eBalanced
+  field_simp
+  nlinarith [hz, hz4]
+
+end TriphaseC3
