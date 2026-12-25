@@ -71,7 +71,28 @@ It is nonidentity exactly when \(A\) and \(B\) do not commute.  The
 the exact commutator rank 14 therefore certifies nonzero square curvature
 on the 21-dimensional quotient.
 
-## 4. Scope and epistemic status
+## 4. Global parallel sections: exact joint-kernel computation
+
+A section is globally parallel for this constant-direction edge assignment
+exactly when it is fixed by both transports. Since
+\(A=I+K/2\) and \(B=I+P/16\), this is equivalent to
+\(\bar K v=0\) and \(\bar P v=0\). The audit forms the stacked rational
+constraint matrix
+\[
+S=\begin{bmatrix}OK\\OP\end{bmatrix}.
+\]
+Because \(N=\ker O\) is killed by both induced constraints, the common
+kernel on the quotient has dimension
+\[
+\dim\ker(\bar K)\cap\ker(\bar P)
+=21-\operatorname{rank}(S).
+\]
+The audit reports this exact dimension without constructing the much larger
+full graph-gradient matrix. This is the space of global parallel sections
+of the graph connection; it is not being identified with the cohomology of
+a flat local system, since the connection is curved.
+
+## 5. Scope and epistemic status
 
 | Statement | Status |
 |---|---|
@@ -88,7 +109,7 @@ preferred individual direction inside either triple is asserted.  The model
 is a mathematically defined graph connection, not a derivation of Kerr,
 optical, PSU, or experimental physics.
 
-## 5. Reproducibility
+## 6. Reproducibility
 
 \x60\x60\x60bash
 python -m scripts.audits.q6_bgn_observation_commutator_curvature
