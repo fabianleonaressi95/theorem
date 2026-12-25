@@ -4,7 +4,9 @@ on:
   push:
     paths:
       - "scripts/audits/q6_b7_hodge_lefschetz.py"
+      - "scripts/audits/q6_b7_q6_equivariant_chain_map.py"
       - "research/q6_cartan_teleparallelism/T386_6_hodge_lefschetz.md"
+      - "research/q6_cartan_teleparallelism/T386_7_equivariant_chain_map.md"
       - ".github/workflows/t3866-hodge-lefschetz.yml"
   pull_request:
     paths:
@@ -25,3 +27,5 @@ jobs:
         run: python -m pip install sympy
       - name: Run exact Hodge and Lefschetz assertions
         run: python scripts/audits/q6_b7_hodge_lefschetz.py
+      - name: Run exact equivariant chain-map assertions
+        run: python scripts/audits/q6_b7_q6_equivariant_chain_map.py
