@@ -1,0 +1,27 @@
+name: T386.13 BGN parallel torsion audit
+
+on:
+  push:
+    paths:
+      - "scripts/audits/q6_bgn_parallel_torsion.py"
+      - "research/q6_cartan_teleparallelism/T386_13_bgn_parallel_torsion.md"
+      - ".github/workflows/t38613-bgn-parallel-torsion.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/q6_bgn_parallel_torsion.py"
+      - "research/q6_cartan_teleparallelism/T386_13_bgn_parallel_torsion.md"
+      - ".github/workflows/t38613-bgn-parallel-torsion.yml"
+  workflow_dispatch:
+
+jobs:
+  exact-bgn-parallel-torsion:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install exact algebra dependency
+        run: python -m pip install sympy
+      - name: Run exact BGN parallel torsion audit
+        run: python scripts/audits/q6_bgn_parallel_torsion.py
