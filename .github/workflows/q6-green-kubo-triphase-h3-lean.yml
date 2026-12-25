@@ -1,0 +1,22 @@
+name: Q6 Green-Kubo triphase H3 Lean check
+
+on:
+  push:
+    branches:
+      - research/q6-green-kubo-triphase-h3-polynomial
+  workflow_dispatch:
+
+jobs:
+  compile-h3-polynomial:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Lean and Mathlib
+        uses: leanprover/lean-action@v1
+        with:
+          lakeDir: formalization/incidence
+          use-mathlib-cache: true
+      - name: Compile standalone H3 and C3 formalization
+        working-directory: formalization/incidence
+        run: lake env lean ../../research/q6_green_kubo_triphase_h3/H3Polynomial.lean
