@@ -124,4 +124,27 @@ theorem generator_commutes_with_trivialAveragingNumerator
     _ = T * (T * L) := by rw [hLT]
     _ = (T * T) * L := by rw [mul_assoc]
 
+
+/--
+Under the cubic relation T^3 = 1, the averaging numerator squares to
+three times itself. This is the algebraic core of the normalized
+trivial-character projection.
+-/
+theorem trivialAveragingNumerator_square
+    (T : Module.End K V) (hT : T ^ 3 = 1) :
+    trivialAveragingNumerator T * trivialAveragingNumerator T =
+      (3 : K) • trivialAveragingNumerator T := by
+  have hT4 : T ^ 4 = T := by
+    calc
+      T ^ 4 = T ^ 3 * T := by simp [pow_succ]
+      _ = 1 * T := by rw [hT]
+      _ = T := by simp
+  unfold trivialAveragingNumerator
+  calc
+    (1 + T + T ^ 2) * (1 + T + T ^ 2) =
+        1 + 2 * T + 3 * T ^ 2 + 2 * T ^ 3 + T ^ 4 := by noncomm_ring
+    _ = (3 : K) • (1 + T + T ^ 2) := by
+      rw [hT, hT4]
+      noncomm_ring
+
 end TriphaseC3Operators
