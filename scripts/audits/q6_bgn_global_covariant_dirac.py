@@ -79,7 +79,7 @@ def sparse_zero(M, tol=1e-10):
     M=M.tocsr(); M.eliminate_zeros()
     return M.nnz==0 or float(np.max(np.abs(M.data)))<tol
 
-def audit():
+def audit(return_operators=False):
     W,Ks=fibre_data()
     W=[sp_to_csr(m) for m in W]
     K=sp_to_csr(Ks)
@@ -137,6 +137,8 @@ def audit():
     # The square has a genuine 0<->2 curvature block.
     curvature_block=D1@D0
     assert curvature_block.nnz>0
+    if return_operators:
+        return D,G
     return {
       "cells":[64,192,240],"global_dimension":31744,
       "D0_shape":list(D0.shape),"D1_shape":list(D1.shape),
