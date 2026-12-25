@@ -66,6 +66,8 @@ def audit():
         "induced_commutator_rank": curvature_rank,
         "square_holonomy": "B^(-1) A^(-1) B A",
         "square_holonomy_nonidentity": True,
+        "square_holonomy_defect_rank": curvature_rank,
+        "rank_identity": "rank(C-I)=rank(BA-AB)=rank([Kbar,Pbar])=14",
         "status": "EXACT_NONFLAT_OBSERVATION_BGNC_CONNECTION",
         "scope": (
             "Discrete connection on Q6^(1), with first 3 coordinate "
