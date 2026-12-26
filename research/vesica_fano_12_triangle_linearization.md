@@ -63,3 +63,12 @@ I due blocchi \(\{(u,0):u\ne0\}\) e \(\{(0,v):v\ne0\}\) sono le due copie di pun
 3. Costruire la matrice di incidenza geometrica triangolo–vertice/lato.
 4. Dimostrare che il quoziente e la mappa indotti da tale matrice coincidono, a meno di permutazione delle basi, con la codifica binaria formalizzata qui.
 5. Solo allora classificare il ponte Vesica–Fano come PROVED.
+
+
+## Correzione geometrica: audit dell'antipodalità
+
+L'audit `antipodal_chart_audit.md` mostra che la griglia originaria di tre quadrati per fascia non è preservata dall'antipodalità: nella coordinata riscalata \(s=3\alpha\theta/(2\pi)\), la mappa induce \(s\mapsto s+3\alpha/2\), cioè uno spostamento di una volta e mezza la larghezza di un quadrato. Un quadrato viene quindi spezzato fra due quadrati, e non è lecito identificare automaticamente i sei triangoli a coppie antipodali.
+
+La conseguenza è che il quoziente astratto \(W/R\) resta un modello algebrico, ma non è ancora il quoziente geometrico della partizione proposta. Prima di derivare Fano occorre scegliere una cellulation antipodalmente invariante (per esempio con un numero pari di settori longitudinali per fascia) e una regola delle diagonali equivarante.
+
+Questo audit corregge esplicitamente la precedente identificazione geometrica; non modifica il certificato algebrico Fano.
