@@ -159,3 +159,18 @@ Il controllo stabilisce una separazione necessaria:
 È stato inoltre eseguito un test esatto in coordinate per \(H_{ABC}\): nella proiezione stereografica dal vertice escluso \(P=(-1,1,1)\), i sei punti diventano \((-3,3),(-6,-6),(0,-6),(6,-6),(3,3),(0,12)\). La matrice dei coefficienti dell'equazione conica generale ha determinante \(-34012224\ne0\), quindi questi sei punti non appartengono a una conica in questa proiezione. È un'ostruzione per questa scelta naturale, non per ogni possibile proiezione o scelta di sei punti.
 
 Conclusione: il ponte Fano via \(K_4\) resta esatto; il ponte Pascal/Pappo/Desargues richiede una configurazione distinta di sei punti su conica, costruita prima del quoziente antipodale. Non identifichiamo il piano reale con quello di Fano.
+
+
+## Configurazione esatta di Pascal dalle due circonferenze della Vesica
+
+Nuovo file: research/vesica_fano_12_triangle_linearization/vesica_pascal_exact_configuration.md.
+
+Sono state scelte due circonferenze unitarie con centri \((-1/2,0)\) e \((1/2,0)\), e sei punti razionali, tre su ciascuna. I sei punti appartengono alla conica non singolare
+\(4x^2+24y^2+24y-1=0\), il cui determinante omogeneo è \(672\).
+
+Per l'ordine \(P_1,\ldots,P_6\), le tre intersezioni dei lati opposti sono
+\([13:44:-30]\), \([3:-1:0]\), \([11:6:-6]\). Sono allineate sulla retta esatta
+\(6X+18Y+29Z=0\); il determinante dei tre vettori omogenei è zero.
+
+**EXACT_CERTIFICATE:** configurazione razionale di Pascal verificata.
+**OPEN:** derivare questa scelta dalla suddivisione sferica precedente e costruire la compatibilità con l'antipodalità e con il modello Fano via \(K_4\). Non si afferma alcuna immersione di Fano in \(\mathbb{RP}^2\).
