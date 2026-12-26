@@ -1,0 +1,31 @@
+name: Q6 A5 extension and odd-sector audit
+
+on:
+  push:
+    branches:
+      - research/vesica-triphase-icosahedral-q6
+    paths:
+      - 'scripts/audits/q6_a5_h1_5d.py'
+      - '.github/workflows/q6-a5-extensions.yml'
+  pull_request:
+    paths:
+      - 'scripts/audits/q6_a5_h1_5d.py'
+      - '.github/workflows/q6-a5-extensions.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run exact A5 cohomology, extension, and odd-sector audit
+        run: python scripts/audits/q6_a5_h1_5d.py
