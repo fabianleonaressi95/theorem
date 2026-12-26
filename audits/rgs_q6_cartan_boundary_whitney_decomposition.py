@@ -126,7 +126,7 @@ def boundary_whitney_pairing(links, face_data, coeffs, varied_key, X):
     return total
 
 
-def audit_background(links, label, max_links=None):
+def audit_background(links, label, max_links=None, generator_indices=None):
     face_data = c.all_face_wedge_coframes(links, q.EDGE_COFRAMES)
     db_data = c.all_covariant_three_cell_residuals(links, q.EDGE_COFRAMES)
     coeffs = boundary_coefficients()
@@ -134,10 +134,13 @@ def audit_background(links, label, max_links=None):
     if max_links is not None:
         edges = edges[:max_links]
     basis = q.lorentz_sl2_basis()
+    if generator_indices is None:
+        generator_indices = range(len(basis))
     rows = []
     for u, v, _direction in edges:
         key = (u, v)
-        for gi, X in enumerate(basis):
+        for gi in generator_indices:
+            X = basis[gi]
             split = av.action_directional_derivative_split(
                 links, q.EDGE_COFRAMES, varied_link=key, X=X)
             bulk = bulk_whitney_pairing(links, db_data, key, X)
@@ -178,15 +181,15 @@ def audit_background(links, label, max_links=None):
     }
 
 
-def run(max_links=None):
+def run(max_links=None, generator_indices=None):
     flat = {(u, v): q.I2 for u, v, _ in q.q6_edges()}
     return {
         "boundary_incidence_formula_matches_enumeration": all(
             boundary_coefficients()[key] == expected_boundary_coefficient(*key)
             for key in boundary_coefficients()
         ),
-        "flat": audit_background(flat, "flat_identity", max_links),
-        "nonflat": audit_background(q.LINKS, "existing_nonflat", max_links),
+        "flat": audit_background(flat, "flat_identity", max_links, generator_indices),
+        "nonflat": audit_background(q.LINKS, "existing_nonflat", max_links, generator_indices),
         "conventions": {
             "bulk_sign": -1,
             "boundary_sign": 1,
