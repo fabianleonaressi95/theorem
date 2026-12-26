@@ -75,6 +75,82 @@ def cell_boundary_pairing(links, face_data, cell, varied_key, X):
     return total
 
 
+
+def curvature_derivative_transport_split(free, base, links, varied_key, X):
+    """Split dF into base-path transport and face-holonomy/log derivatives."""
+    parts = {}
+    for p in range(4):
+        for r in range(p + 1, 4):
+            i, j = free[p], free[r]
+            k, l = [axis for axis in free if axis not in (i, j)]
+            transverse = [axis for axis in free if axis not in (k, l)]
+            transport_sum = [[0.0] * 4 for _ in range(4)]
+            holonomy_sum = [[0.0] * 4 for _ in range(4)]
+            for bits in itertools.product((0, 1), repeat=2):
+                start = base | sum(bit << axis for bit, axis in zip(bits, transverse))
+                face = (start, start | (1 << k),
+                        start | (1 << k) | (1 << l), start | (1 << l))
+                path = [base]
+                current = base
+                for axis in free:
+                    if start & (1 << axis):
+                        current |= 1 << axis
+                        path.append(current)
+                P, dP = av.path_and_derivative(path, links, varied_key, X)
+                H, dH = av.face_holonomy_and_derivative(face, links, varied_key, X)
+                Omega, dOmega = av.log_series_and_derivative(H, dH)
+                Pinv = q.inv(P)
+                dPinv = av.inverse_derivative(P, dP)
+                d_based_transport = av.add(
+                    av.mul(av.mul(dP, Omega), Pinv),
+                    av.mul(av.mul(P, Omega), dPinv))
+                d_based_holonomy = av.mul(av.mul(P, dOmega), Pinv)
+                Ftransport = q.lorentz_generator_from_sl2(d_based_transport)
+                Fholonomy = q.lorentz_generator_from_sl2(d_based_holonomy)
+                for a in range(4):
+                    for b in range(4):
+                        transport_sum[a][b] += Ftransport[a][b] / 4.0
+                        holonomy_sum[a][b] += Fholonomy[a][b] / 4.0
+            parts[(p, r)] = (
+                tuple(tuple(row) for row in transport_sum),
+                tuple(tuple(row) for row in holonomy_sum))
+    return parts
+
+
+def cell_action_three_sector_split(links, cell, varied_key, X):
+    """Exact action derivative split: coframe transport / curvature transport / log."""
+    free, base = cell
+    e, de = av.cell_coframe_and_derivative(
+        free, base, links, q.EDGE_COFRAMES, varied_key, X)
+    dF_parts = curvature_derivative_transport_split(
+        free, base, links, varied_key, X)
+    coframe_part = 0.0
+    curvature_transport_part = 0.0
+    curvature_holonomy_part = 0.0
+    for p in range(4):
+        for r in range(p + 1, 4):
+            k, l = [axis for axis in free
+                    if axis not in (free[p], free[r])]
+            Ftransport, Fholonomy = dF_parts[(p, r)]
+            F = q.cell_face_curvature(free, base, k, l, links)
+            cell_sign = q.epsilon((p, r, free.index(k), free.index(l)))
+            for a, b, c0, d in itertools.permutations(range(4)):
+                prefactor = cell_sign * q.epsilon((a, b, c0, d)) / q.ETA[d]
+                coframe_part += prefactor * (
+                    de[p][a] * e[r][b] * F[c0][d]
+                    + e[p][a] * de[r][b] * F[c0][d])
+                curvature_transport_part += (
+                    prefactor * e[p][a] * e[r][b] * Ftransport[c0][d])
+                curvature_holonomy_part += (
+                    prefactor * e[p][a] * e[r][b] * Fholonomy[c0][d])
+    return {
+        "coframe_transport_sector": coframe_part,
+        "curvature_base_transport_sector": curvature_transport_part,
+        "curvature_holonomy_log_sector": curvature_holonomy_part,
+        "total": coframe_part + curvature_transport_part + curvature_holonomy_part,
+    }
+
+
 def decompose_background(links, label, varied_key=(0, 1), generator_index=0):
     basis = q.lorentz_sl2_basis()
     X = basis[generator_index]
@@ -87,6 +163,7 @@ def decompose_background(links, label, varied_key=(0, 1), generator_index=0):
         bulk = cell_bulk_pairing(links, db_data, cell, varied_key, X)
         boundary = cell_boundary_pairing(links, face_data, cell, varied_key, X)
         boundary_minus_bulk = boundary - bulk
+        three_sector = cell_action_three_sector_split(links, cell, varied_key, X)
         rows.append({
             "cell_index": index,
             "free_axes": list(cell[0]),
@@ -94,6 +171,15 @@ def decompose_background(links, label, varied_key=(0, 1), generator_index=0):
             "action_total": split["total"],
             "action_coframe_sector": split["coframe_sector"],
             "action_curvature_sector": split["curvature_sector"],
+            "coframe_transport_sector": three_sector["coframe_transport_sector"],
+            "curvature_base_transport_sector": three_sector["curvature_base_transport_sector"],
+            "curvature_holonomy_log_sector": three_sector["curvature_holonomy_log_sector"],
+            "three_sector_total": three_sector["total"],
+            "three_sector_reconciliation_error": three_sector["total"] - split["total"],
+            "curvature_sector_reconciliation_error": (
+                three_sector["curvature_base_transport_sector"]
+                + three_sector["curvature_holonomy_log_sector"]
+                - split["curvature_sector"]),
             "boundary_pairing": boundary,
             "bulk_DA_B_pairing": bulk,
             "boundary_minus_bulk": boundary_minus_bulk,
