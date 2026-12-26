@@ -304,3 +304,45 @@ unverified cancellation.
 
 This is a chain-level incidence result, independent of the numerical
 connection, coframes, logarithm truncation, or floating-point implementation.
+
+
+## 10. Executable boundary/bulk decomposition
+
+The new audit script at
+audits/rgs_q6_cartan_boundary_whitney_decomposition.py computes, for a test
+variation on a canonical link and one of the six real generators:
+
+- the exact forward derivative of the implemented action, split into its
+  coframe and curvature sectors;
+- the 4D tensor-product Whitney bulk pairing of the independently computed
+  3-cochain \(D_A B_h\) with the link variation (weight \(1/16\));
+- the 3D tensor-product Whitney boundary pairing of \(B_h\) with the link
+  variation on the actual boundary chain (weight \(1/8\)), multiplied by
+  the exact incidence coefficients from Section 9;
+- the signed remainder
+  \[
+  R_{e,X}=\mathcal E_{e,X}-
+  \left(\mathcal B_{e,X}-\mathcal W_{e,X}\right).
+  \]
+
+The script evaluates both the identity-link background and the existing
+non-flat link background. It supports a --max-links debug option; omitting
+that option requests all 192 links and all six generators. The output retains
+every signed component and reports the maximum and mean absolute remainder.
+The remainder is explicitly named
+unexplained_quadrature_assembly_difference: it is a measured discrepancy,
+not a correction fitted to force an identity.
+
+The accompanying test
+tests/test_rgs_q6_cartan_boundary_whitney_decomposition.py checks the exact
+160-face incidence distribution and formula, and checks finiteness of the
+boundary, bulk and analytic derivative quantities on one-link samples of
+both backgrounds. These tests do not assert that the weak-form identity
+holds.
+
+The action derivative includes the connection dependence of the transported
+cell coframes as well as that of the face logarithms. This is why the
+coframe-sector derivative is retained separately and why the remainder
+cannot yet be called a pure curvature quadrature error. A genuine discrete
+integration-by-parts theorem would have to account for this transport
+dependence and the different cell-average versus Whitney quadratures.
