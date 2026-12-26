@@ -32,7 +32,7 @@ The multiplicity of either icosahedral 3D character is computed by its ordinary 
 
 | Module | Identity (1 element) | Order 2 (15) | Order 3 (20) | Order 5 (24 total) |
 |---|---:|---:|---:|---:|
-| (\\mathbb F_2[A_5/D_{10}]) | 32 | 8 | 0 | 2 |
+| (\\mathbb F_2[A_5/D_{10}]) | 32 | 8 | 2 | 2 |
 | (\\operatorname{Sym}_2(\\mathbb F_4)) | 32 | 8 | 2 | 2 |
 | (\\operatorname{Sym}_2(\\mathbb F_4)^*) | 32 | 8 | 2 | 2 |
 
@@ -42,7 +42,7 @@ For the coset permutation module, (j=(1,1,1,1,1,1)). The cycle types on the six 
 - order 3: (3^2);
 - order 5: (1\,5).
 
-A fixed covector is constant on cycles; its odd parity is the sum of the cycle length times its cycle value. This gives (32,8,0,2).
+A fixed covector is constant on cycles; its odd parity is the sum of the cycle length times its cycle value. This gives (32,8,2,2): for two 3-cycles, odd parity imposes one nontrivial linear equation on the two cycle values, leaving two solutions.
 
 For the symmetric-matrix module, identify (A_5\cong SL_2(4)) and write a symmetric matrix as
 \\[
@@ -80,3 +80,8 @@ Run:
 ```bash
 python3 scripts/audits/q6_a5_aov_three_6d_modules.py
 ```
+
+
+## 6. Correction record
+
+The order-three coset count is **2**, not 0. For cycle type 3^2, a fixed covector has one bit on each cycle, and oddness requires their sum to be 1; there are exactly two solutions. The corrected script asserts this value. This correction does not change either 3D multiplicity because both icosahedral characters vanish on the order-three class.
