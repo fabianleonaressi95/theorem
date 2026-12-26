@@ -24,6 +24,8 @@ class CellwiseDiscrepancyTests(unittest.TestCase):
                 row["action_total"],
                 row["action_coframe_sector"] + row["action_curvature_sector"],
                 places=10)
+            self.assertLess(abs(row["three_sector_reconciliation_error"]), 1e-10)
+            self.assertLess(abs(row["curvature_sector_reconciliation_error"]), 1e-10)
 
 
 if __name__ == "__main__":
