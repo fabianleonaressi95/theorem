@@ -27,5 +27,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Run one-link flat/non-flat decomposition sample
+        run: python audits/rgs_q6_cartan_boundary_whitney_decomposition.py --max-links 1 --generator-indices 0
       - name: Run boundary and Whitney decomposition tests
         run: python -m unittest tests.test_rgs_q6_cartan_boundary_whitney_decomposition -v
