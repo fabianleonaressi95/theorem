@@ -51,19 +51,19 @@
         26.312264673418618
       ],
       "dirac_gap_samples": [
-        3.3643,
-        3.6748,
-        3.8723,
-        4.0925,
-        4.21,
-        4.3316,
-        4.4571,
-        4.5861,
-        4.8531,
-        5.1295
+        3.364299,
+        3.674769,
+        3.872322,
+        4.092529,
+        4.209928,
+        4.331599,
+        4.45713,
+        4.586129,
+        4.853058,
+        5.129548
       ],
       "sampled_min_lambda": 11.318506675326901,
-      "sampled_min_dirac_gap": 3.364298838588347,
+      "sampled_min_dirac_gap": 3.364299,
       "sampled_monotone_nondecreasing": true,
       "scope": "NUMERIC_FINITE_SAMPLES_NOT_A_CONTINUOUS_CERTIFICATE"
     },
@@ -96,19 +96,19 @@
         10.507144296901178
       ],
       "dirac_gap_samples": [
-        3.1518,
-        3.0278,
-        3.1155,
-        3.1884,
-        3.2106,
-        3.2251,
-        3.2339,
-        3.2388,
-        3.2418,
-        3.2414
+        3.15182,
+        3.027761,
+        3.115461,
+        3.188359,
+        3.210578,
+        3.225109,
+        3.233953,
+        3.238837,
+        3.241838,
+        3.241473
       ],
       "sampled_min_lambda": 9.167336760036916,
-      "sampled_min_dirac_gap": 3.0277610143531666,
+      "sampled_min_dirac_gap": 3.027761,
       "sampled_monotone_nondecreasing": false,
       "scope": "NUMERIC_FINITE_SAMPLES_NOT_A_CONTINUOUS_CERTIFICATE"
     }
