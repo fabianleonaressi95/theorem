@@ -1,95 +1,57 @@
 {
-  "status": "PASS",
-  "audit": "EXACT_RATIONAL_CELLULAR_DECK_PARITY_AUDIT",
-  "source_archive": "A13_RGS_PSU_QLG_KAGGLE_BUNDLE.zip",
-  "antipode": "geometrically reconstructed from X_Oh_reconstructed; not assumed to be 63-v",
-  "original_chain_dimensions": [
-    64,
-    192,
-    240
-  ],
+  "status": "EXACT_INTEGER_SMITH_AND_RATIONAL_DECK_PARITY_AUDIT",
+  "antipode": "geometrically reconstructed from X_Oh_reconstructed",
+  "original_chain_dimensions": [64, 192, 240],
+  "original_boundary_smith_invariants": {
+    "d1": {"1": 63},
+    "d2": {"1": 129}
+  },
   "plus_sector": {
-    "chain_dimensions": [
-      32,
-      96,
-      120
-    ],
-    "boundary_shapes": [
-      [
-        32,
-        96
-      ],
-      [
-        96,
-        120
-      ]
-    ],
-    "boundary_ranks_over_Q": [
-      31,
-      65
-    ],
-    "betti_over_Q": [
-      1,
-      0,
-      55
-    ],
+    "chain_dimensions": [32, 96, 120],
+    "boundary_shapes": [[32, 96], [96, 120]],
+    "boundary_ranks_over_Q": [31, 65],
+    "betti_over_Q": [1, 0, 55],
+    "smith_invariant_summary": {
+      "d1": {"1": 31},
+      "d2": {"1": 64, "2": 1}
+    },
     "d_squared_zero_exact": true,
     "sector_preserved_exactly": true
   },
   "minus_sector": {
-    "chain_dimensions": [
-      32,
-      96,
-      120
-    ],
-    "boundary_shapes": [
-      [
-        32,
-        96
-      ],
-      [
-        96,
-        120
-      ]
-    ],
-    "boundary_ranks_over_Q": [
-      32,
-      64
-    ],
-    "betti_over_Q": [
-      0,
-      0,
-      56
-    ],
+    "chain_dimensions": [32, 96, 120],
+    "boundary_shapes": [[32, 96], [96, 120]],
+    "boundary_ranks_over_Q": [32, 64],
+    "betti_over_Q": [0, 0, 56],
+    "smith_invariant_summary": {
+      "d1": {"1": 31, "2": 1},
+      "d2": {"1": 64}
+    },
     "d_squared_zero_exact": true,
     "sector_preserved_exactly": true
   },
-  "sum_of_sector_betti": [
-    1,
-    0,
-    111
-  ],
+  "sum_of_sector_betti": [1, 0, 111],
   "checks": {
     "64_vertices_192_edges_240_faces": true,
     "deck_free_on_all_cells": true,
     "plus_sector_expected": true,
     "minus_sector_expected": true,
     "total_betti_is_1_0_111": true,
-    "euler_characteristic_112": true,
-    "cellular_deck_equivariance": true
+    "full_integer_smith_expected": true,
+    "plus_integer_smith_expected": true,
+    "minus_integer_smith_expected": true,
+    "cellular_deck_equivariance": true,
+    "euler_characteristic_112": true
   },
-  "execution": {
-    "py_compile": "PASS",
-    "pytest": "1 passed in 1.62s",
-    "numpy": "2.3.5",
-    "sympy": "1.14.0",
-    "pytest_version": "9.0.2"
+  "integral_interpretation": {
+    "full_complex_H0": "Z",
+    "full_complex_H1": "0",
+    "full_complex_H2": "Z^111",
+    "plus_sector_H0": "Z",
+    "plus_sector_H1": "Z/2",
+    "minus_sector_H0": "Z/2",
+    "minus_sector_H1": "0",
+    "warning": "The plus/minus eigensublattices split the chain complex over Q but do not give an integral direct-sum decomposition of the original cellular chain lattice. The sector 2-torsion is a lattice-gluing effect; it cancels in the full integral complex."
   },
-  "epistemic_status": {
-    "cellular_chain_identities": "EXACT_INTEGER_CERTIFICATE",
-    "ranks_and_betti": "EXACT_RATIONAL_RANKS",
-    "integral_torsion_smith_normal_form": "OPEN",
-    "archived_nonflat_rank_two_su2_connection_cohomology": "OPEN_NOT_COMPUTED"
-  },
-  "interpretation": "The plus sector is invariant homology; the minus sector is anti-invariant homology and the rank-one sign local-system homology of the antipodal quotient. These are not cohomology groups of the archived non-flat SU(2) connection."
+  "interpretation": "Plus is invariant homology; minus is the rank-one sign local system. Neither is cohomology of the archived non-flat SU(2) connection."
 }
