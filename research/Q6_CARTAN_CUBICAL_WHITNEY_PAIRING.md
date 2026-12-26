@@ -435,3 +435,47 @@ The sample and four unit tests passed in GitHub Actions run
 suite verifies finiteness and incidence, while the numerical sample supplies
 the explicit values above. The full 192-link by six-generator sweep remains
 unexecuted.
+
+
+## 13. Cellwise isolation of the non-flat remainder
+
+A second audit,
+`audits/rgs_q6_cartan_cellwise_discrepancy.py`, now resolves the comparison
+on each of the 60 oriented action 4-cubes separately. For a fixed varied link
+and Lie-algebra generator, and for each cell (C), it computes
+
+[
+R_C=mathcal E_C-
+left(mathcal B_C-mathcal W_Cight),
+]
+
+where:
+
+- (mathcal E_C) is the analytic derivative of the implemented cell action,
+  obtained by restricting `action_directional_derivative_split` to the
+  singleton cell ((C));
+- (mathcal W_C) is the local four-dimensional Whitney bulk pairing on
+  that same cell, with weight (1/16);
+- (mathcal B_C) is the boundary pairing over the six oriented 3-faces of
+  that cell, using the cell's own incidence coefficient
+  ((-1)^r(2s-1)) and the square Whitney weight (1/8).
+
+The local boundary coefficient is deliberately (pm1), before assembly.
+Summing local cell boundaries reproduces the global coefficients
+(pm1,pm3) from Section 9. This prevents a global incidence multiplicity
+from being applied prematurely to an individual cell contribution.
+
+The audit retains all 60 signed rows, the action coframe and curvature
+sectors, the ten largest absolute cell remainders, and the sums of every
+column. It independently recomputes the original global audit for the same
+link/generator and checks that the sums of local action, boundary, bulk and
+remainder agree with the global implementation to numerical precision.
+No cellwise correction is fitted.
+
+The focused workflow now executes the decomposition for edge ((0,1)),
+generator 0, on both the identity-link and existing non-flat backgrounds,
+then runs the local/global reconciliation tests. This is still a one-direction
+diagnostic: it does not establish a general discrete integration-by-parts
+identity, nor does it replace the pending (192\times6) sweep. The cellwise
+numerical output must be read from the corresponding Actions run; this section
+does not pre-empt its result.
