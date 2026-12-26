@@ -155,10 +155,11 @@ def incident_four_cells(varied_key):
     """Return only 4-cubes containing the varied positive coordinate edge."""
     u, v = varied_key
     axis = (u ^ v).bit_length() - 1
-    outside_mask = 0b111111 ^ sum(1 << a for a in range(6) if a in (axis,))
     return [
         (index, cell) for index, cell in enumerate(q.q6_four_cells())
-        if axis in cell[0] and (cell[1] & outside_mask) == (u & outside_mask)
+        if axis in cell[0]
+        and (cell[1] & (0b111111 ^ sum(1 << a for a in cell[0])))
+            == (u & (0b111111 ^ sum(1 << a for a in cell[0])))
     ]
 
 
@@ -203,7 +204,8 @@ def decompose_direction(links, label, varied_key, generator_index,
         "action_total", "action_coframe_sector", "action_curvature_sector",
         "coframe_transport_sector", "curvature_base_transport_sector",
         "curvature_holonomy_log_sector", "boundary_pairing",
-        "bulk_DA_B_pairing", "boundary_minus_bulk", "cell_discrepancy")
+        "bulk_DA_B_pairing", "boundary_minus_bulk", "cell_discrepancy",
+        "three_sector_total")
     sums = {name: sum(row[name] for row in rows) for name in names}
     result = {
         "background": label,
