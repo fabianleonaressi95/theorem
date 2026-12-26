@@ -90,7 +90,9 @@ This is an integer-only certificate; no numerical approximation to \(\varphi\) i
 |---|---|
 | Every 5D quotient Q satisfies AOV's involution-rank hypothesis | PROVED |
 | At most four quotient isomorphism types occur | PROVED from AOV |
-| All extension classes H^1(A5,Q*) have been enumerated | OPEN |
+| H^1 for split quotients W1+1 and W2+1 | EXACT_COMPUTATIONAL_RESULT: dimensions 0 and 2; see note 23 and script q6_a5_h1_split_quotients.py |
+| Explicit extension representatives and classification modulo Aut_A5(Q) | OPEN |
+| H^1 for indecomposable quotients E1 and E2 | OPEN |
 | Universal vanishing/nonvanishing of the icosahedral 3D multiplicities | OPEN |
 
 The exact source is Andersen–Oliver–Ventura, Appendix A, Lemma A.8 and the paragraph immediately following its proof, pp. 49–50. The GAP reps package can supply composition factors, fixed spaces, homomorphism bases, radical/socle series; its documented limitations require independent checks of every resulting classification.
