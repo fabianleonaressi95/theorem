@@ -117,49 +117,69 @@ def cubical_boundary(cell):
     return {face: sign for face, sign in out.items() if sign}
 
 
+def transfer_sparse_cochain(cochain, coefficient_map):
+    """Apply a coefficient map to a sparse cell⊗coefficient cochain."""
+    out = {}
+    for (cell, coefficient), value in cochain.items():
+        for target, scale in coefficient_map(coefficient).items():
+            key = (cell, target)
+            out[key] = out.get(key, 0) + value * scale
+    return {key: value for key, value in out.items() if value}
+
+
+def cubical_differential_basis(cell, coefficient, degree):
+    """Apply the cubical coboundary to one cell/coefficient basis vector."""
+    return {
+        (face, coefficient): sign
+        for face, sign in cubical_boundary(cell).items()
+    }
+
+
 def verify_constant_coefficient_cochain_maps():
-    """Check d⊗I commutes with pi and B^T pi on every Q6 cell incidence."""
+    """Exhaustively check d∘pi=pi∘d and d∘Bᵀpi=Bᵀpi∘d on Q6 cells."""
     points, lines, _ = fano_data()
-    state_basis = tuple(product(range(8), repeat=2))
-    point_images = {
-        state: (state[0] ^ state[1]) or None for state in state_basis
-    }
-    point_to_lines = {
-        p: tuple(i for i, line in enumerate(lines) if p in line)
-        for p in points
-    }
+    states = tuple(product(range(8), repeat=2))
+
+    def pi_basis(state):
+        point = state[0] ^ state[1]
+        return {} if point == 0 else {point: 1}
+
+    def incidence_basis(point):
+        return {i: 1 for i, line in enumerate(lines) if point in line}
+
+    def composite_basis(state):
+        return {
+            line: 1
+            for point in pi_basis(state)
+            for line in incidence_basis(point)
+        }
 
     for degree in (1, 2):
         for cell in cubical_cells(6, degree):
-            boundary_terms = cubical_boundary(cell)
-            for state in state_basis:
-                # Coboundary first, then coefficient transfer.
-                after_pi = {}
-                after_incidence = {}
-                point = point_images[state]
-                for face, sign in boundary_terms.items():
-                    if point is not None:
-                        key = (face, point)
-                        after_pi[key] = after_pi.get(key, 0) + sign
-                        for line_index in point_to_lines[point]:
-                            key_line = (face, line_index)
-                            after_incidence[key_line] = after_incidence.get(key_line, 0) + sign
+            for state in states:
+                d_then_pi = transfer_sparse_cochain(
+                    cubical_differential_basis(cell, state, degree), pi_basis
+                )
+                pi_then_d = {
+                    (face, point): sign * coefficient
+                    for face, sign in cubical_boundary(cell).items()
+                    for point, coefficient in pi_basis(state).items()
+                }
+                if d_then_pi != pi_then_d:
+                    return False
 
-                # Coefficient transfer first, then the same cubical coboundary.
-                before_pi = {}
-                before_incidence = {}
-                if point is not None:
-                    for face, sign in boundary_terms.items():
-                        key = (face, point)
-                        before_pi[key] = before_pi.get(key, 0) + sign
-                        for line_index in point_to_lines[point]:
-                            key_line = (face, line_index)
-                            before_incidence[key_line] = before_incidence.get(key_line, 0) + sign
-
-                if after_pi != before_pi or after_incidence != before_incidence:
+                d_then_incidence = transfer_sparse_cochain(
+                    cubical_differential_basis(cell, state, degree),
+                    composite_basis,
+                )
+                incidence_then_d = {
+                    (face, line): sign * coefficient
+                    for face, sign in cubical_boundary(cell).items()
+                    for line, coefficient in composite_basis(state).items()
+                }
+                if d_then_incidence != incidence_then_d:
                     return False
     return True
-
 
 def build_audit():
     points, lines, B = fano_data()
