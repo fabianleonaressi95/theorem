@@ -7,7 +7,7 @@
 
 ## 1. Risultato della ricognizione
 
-La ricognizione dei dossier pertinenti individua **20 risultati centrali** da conoscere per orientarsi nel programma. Non sono 20 teoremi tutti dello stesso tipo: alcuni sono teoremi algebrici, altri costruzioni combinatorie esatte o certificati di algebra lineare razionale. Per questo l'inventario mantiene separati enunciato, livello epistemico e limiti.
+La ricognizione dei dossier pertinenti individua **20 blocchi concettuali centrali** da conoscere per orientarsi nel programma. Non sono 20 teoremi tutti dello stesso tipo: alcuni sono teoremi algebrici, altri costruzioni combinatorie esatte o certificati di algebra lineare razionale. Per questo l'inventario mantiene separati enunciato, livello epistemico e limiti.
 
 Sono inoltre individuati:
 - **2 risultati di supporto** per il ramo Császár/operatori;
@@ -16,7 +16,7 @@ Sono inoltre individuati:
 
 Il conteggio riguarda i risultati selezionati per il percorso BBGN, non il numero totale di file o di lemmi del repository.
 
-## 2. I 20 risultati centrali
+## 2. I 20 blocchi centrali
 
 ### A. Fano, bipiramide e incidenza
 
