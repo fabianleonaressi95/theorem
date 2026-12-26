@@ -113,3 +113,50 @@ Per iniziare, Alessio non deve leggere centinaia di file: deve padroneggiare il 
 - la connessione discreta e la torsione.
 
 Sono costruzioni compatibili in alcuni passaggi, ma non sono un'unica identificazione globale già dimostrata.
+
+
+## 9. Mappa di riproducibilità: script, test, Lean e CI
+
+Questa sezione associa ai **22 risultati/documenti** i punti d'ingresso eseguibili trovati nel repository. La presenza di uno script o di un test non equivale a una sua esecuzione in questa ricognizione. Le righe marcate **da completare** indicano che il dossier matematico descrive un controllo, ma non è stato trovato un audit autonomo che lo riproduca integralmente.
+
+| Risultato | Script / audit | Test automatico | Riproduzione dal root | Lean / CI |
+|---|---|---|---|---|
+| T364 — punti, rette e corrispondenza faccia–retta | `research/fano_heptagonal_bipyramid/bipyramid_fano_incidence.py` | `test_bipyramid_fano_incidence.py` | `python -m unittest research.fano_heptagonal_bipyramid.test_bipyramid_fano_incidence -v` e poi lo script | Nessun file Lean collegato identificato; workflow dedicato non identificato. |
+| T365 — operatore edge-cochain → coordinate Fano | `bipyramid_fano_operator.py` | `test_bipyramid_fano_operator.py` | `python -m unittest research.fano_heptagonal_bipyramid.test_bipyramid_fano_operator -v` e poi lo script | Nessun file Lean/workflow dedicato identificato. |
+| T365 — fold Singer 14→7 | `singer_face_line_operator.py` | `test_singer_face_line_operator.py` | `python -m unittest research.fano_heptagonal_bipyramid.test_singer_face_line_operator -v` e poi lo script | Nessun file Lean/workflow dedicato identificato. |
+| T366 — chain map dei grafi d'incidenza | `bipyramid_fano_incidence_chain_map.py` | `test_bipyramid_fano_incidence_chain_map.py` | `python -m unittest research.fano_heptagonal_bipyramid.test_bipyramid_fano_incidence_chain_map -v` e poi lo script | Nessun file Lean/workflow dedicato identificato. |
+| T366 — rango della mappa su H1 | Stesso audit T366; controllo di rango razionale nel medesimo script | Stesso test T366 | Comando T366 sopra | Non è un certificato separato da T366. |
+| T367 — caratteri della rappresentazione Singer su H1 | `bipyramid_fano_singer_homology.py` | `test_bipyramid_fano_singer_homology.py` | `python -m unittest research.fano_heptagonal_bipyramid.test_bipyramid_fano_singer_homology -v` e poi lo script | Nessun file Lean/workflow dedicato identificato. |
+| T368 — matrici Singer e base integrale del kernel | `bipyramid_fano_explicit_h1.py` | `test_bipyramid_fano_explicit_h1.py` | `python -m unittest research.fano_heptagonal_bipyramid.test_bipyramid_fano_explicit_h1 -v` e poi lo script | Nessun file Lean/workflow dedicato identificato. |
+| Q6→Fano — quoziente affine (risultato 9) | `q6_fano_quotient.py` | `test_q6_fano_quotient.py` | `python -m unittest research.fano_heptagonal_bipyramid.test_q6_fano_quotient -v` e poi lo script | Nessun file Lean/workflow dedicato identificato. |
+| Q6→Q3 — chain map cubica (risultato 10) | `q6_cubical_chain_map.py` | `test_q6_cubical_chain_map.py` | `python -m unittest research.fano_heptagonal_bipyramid.test_q6_cubical_chain_map -v` e poi lo script | Nessun file Lean/workflow dedicato identificato. |
+| Q6–Fano–Heawood — trasferimento di coefficienti (risultato 11) | Nel dossier sono indicati i controlli finiti da aggiungere; non è stato identificato un audit autonomo che copra tutta la costruzione | Test autonomo completo non identificato | **Da completare:** implementare e testare separatamente il trasferimento di fasci costanti e la suriettività coomologica | Nessun file Lean/workflow dedicato identificato. |
+| Q6–Fano–Heawood — grafo espanso→Heawood (risultato 12) | Il dossier specifica matrici e sezione; non è stato identificato un audit autonomo completo per il grafo a 63 vertici | Test autonomo completo non identificato | **Da completare:** costruire `q0,q1), verificare (q s=I), identità di bordo e rango H1=8/106 | Nessun file Lean/workflow dedicato identificato. |
+| BGN minimal Fano extension (risultato 13) | `scripts/audits/q6_bgn_minimal_fano_extension.py` | `tests/test_q6_bgn_minimal_fano_extension.py` | `python3 scripts/audits/q6_bgn_minimal_fano_extension.py` e `python3 -m unittest discover -s tests -p 'test_q6_bgn_minimal_fano_extension.py' -v` | Il dossier dichiara certificato esatto in CI; nessun file Lean collegato identificato. |
+| T354 — split-Hodge transfer (risultato 14) | `q6_split_hodge_transfer.py` | Suite `test_*` della cartella | `python -m unittest discover -s research/fano_heptagonal_bipyramid -v` e `python research/fano_heptagonal_bipyramid/q6_split_hodge_transfer.py` | Nessun file Lean/workflow dedicato identificato. |
+| T355 — ostruzione metrica diagonale (risultato 15) | `q6_diagonal_metric_obstruction.py` | Suite `test_*` della cartella | `python -m unittest discover -s research/fano_heptagonal_bipyramid -v` e `python research/fano_heptagonal_bipyramid/q6_diagonal_metric_obstruction.py` | Nessun file Lean/workflow dedicato identificato. |
+| T356 — lower bound blocchi locali (risultato 16) | `q6_block_locality_lower_bound.py` | Suite `test_*` della cartella | `python -m unittest discover -s research/fano_heptagonal_bipyramid -v` e `python research/fano_heptagonal_bipyramid/q6_block_locality_lower_bound.py` | Nessun file Lean/workflow dedicato identificato. |
+| T357 — modello locale fibre-resolved (risultato 17) | `q6_fibre_resolution.py` | Suite `test_*` della cartella | `python -m unittest discover -s research/fano_heptagonal_bipyramid -v` e `python research/fano_heptagonal_bipyramid/q6_fibre_resolution.py` | Nessun file Lean/workflow dedicato identificato. |
+| T358 — operatore efficace di Schur (risultato 18) | `q6_schur_effective_operator.py` | Suite `test_*` della cartella | `python -m unittest discover -s research/fano_heptagonal_bipyramid -v` e `python research/fano_heptagonal_bipyramid/q6_schur_effective_operator.py` | Nessun file Lean/workflow dedicato identificato. |
+| T378 — suscettibilità baricentrica (risultato 19) | `scripts/audits/t378_bipyramid_barycentric_susceptibility.py` | `scripts/audits/test_t378_bipyramid_barycentric_susceptibility.py` | `python3 -m unittest scripts.audits.test_t378_bipyramid_barycentric_susceptibility -v` e poi lo script | Workflow `.github/workflows/t378-barycentric-bipyramid.yml`; nessun file Lean identificato. |
+| T379 — olonomia affine (risultato 20a) | `scripts/audits/t379_jitterbug_jessen_affine_holonomy.py` | `tests/test_t379_jitterbug_jessen_affine_holonomy.py` | `python3 -m unittest tests.test_t379_jitterbug_jessen_affine_holonomy -v` e poi lo script | Workflow `.github/workflows/t379-jitterbug-jessen-affine-holonomy.yml`; nessun file Lean identificato. |
+| T380 — coframe e torsione Cartan (risultato 20b) | `scripts/audits/t380_discrete_cartan_coframe_torsion.py` | `tests/test_t380_discrete_cartan_coframe_torsion.py` | `python3 -m unittest tests.test_t380_discrete_cartan_coframe_torsion -v` e poi lo script | Workflow `.github/workflows/t380-discrete-cartan-coframe-torsion.yml`; nessun file Lean identificato. |
+| T381 — riduzione Fano–Singer della torsione (risultato 20c) | `scripts/audits/t381_fano_singer_torsion_reduction.py` | `tests/test_t381_fano_singer_torsion_reduction.py` | `python3 -m unittest tests.test_t381_fano_singer_torsion_reduction -v` e poi lo script | Workflow `.github/workflows/t381-fano-singer-torsion.yml`; nessun file Lean identificato. |
+
+### Stato CI della presente ricognizione
+
+- La PR di questo inventario è **#1984**, branch `research/bbgn-essential-theorem-inventory`.
+- Al controllo del commit `2074237f7eebfeccb638f99f298af04bb7716fdc`, GitHub restituisce stato **pending** con zero status registrati (`total_count=0`). Non è quindi corretto scrivere “CI passata” per questa modifica.
+- I workflow T378–T381 esistono nel repository; la loro presenza non prova, da sola, che siano stati eseguiti con esito positivo sul commit corrente.
+- Per T364–T368 e T354–T358 sono presenti script/test Python, ma in questa ricognizione non è stato individuato un workflow CI dedicato per ciascun risultato.
+- **Lean:** nei dossier e nei percorsi eseguibili associati ai 22 risultati non è stato individuato un corrispondente file Lean autonomo. La verifica qui è quindi Python standard-library / algebra razionale, non formalizzazione Lean.
+
+### Comando rapido per Borgi
+
+Per eseguire l'intera suite della cartella principale Fano–bipiramide–Q6:
+
+```bash
+python -m unittest discover -s research/fano_heptagonal_bipyramid -v
+```
+
+Questo comando copre i test collocati in quella cartella, non sostituisce gli audit sotto `scripts/audits/` e `tests/` (in particolare T378–T381 e BGN minimal). Questi ultimi vanno lanciati con i comandi puntuali della tabella. I due controlli Q6–Fano–Heawood segnalati come **da completare** non devono essere presentati come riproducibili finché non vengono implementati.
