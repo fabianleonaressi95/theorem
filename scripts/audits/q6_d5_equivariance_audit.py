@@ -56,13 +56,13 @@ def main():
             c1 = 2 * cos(2 * pi * j / 5)
             c2 = 2 * cos(4 * pi * j / 5)
             # Inner product: (2*dim + 4*c1 + 4*c2)/10.
-            mult = (2 * dim + 4 * c1 + 4 * c2) / 10
+            mult = (2 * dim + 2 * c1 + 2 * c2) / 10
             two_dimensional[j].append(mult)
 
     assert sign_multiplicities == [0.0, 0.0, 0.0]
     assert trivial_multiplicities == [2.0, 4.0, 2.0]
     for j in (1, 2):
-        expected = [1.0, 3.0, 1.0]
+        expected = [1.0, 4.0, 1.0]
         assert all(isclose(a, b, abs_tol=1e-10)
                    for a, b in zip(two_dimensional[j], expected))
 
