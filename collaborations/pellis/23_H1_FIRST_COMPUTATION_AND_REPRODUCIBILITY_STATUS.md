@@ -43,7 +43,7 @@ uses the explicit generator matrices already recorded in
 
 The linear-system ranks are respectively 296 and 294 in the 300-dimensional space of all functions \(A_5\to Q^*\). The coboundary ranks are both 4.
 
-The computation is performed on the dual 5D modules \(W_i^*\oplus\mathbf1\), as required by the extension group. The result for \(W_1\) is consistent with the AOV projectivity/injectivity statement.
+The computation is performed on the dual 5D modules \(W_i^*\oplus\mathbf1\), as required by the extension group. The labels are fixed by an explicit Sylow-\(V_4\) restriction check: the S module restricts regularly (hence is projective), while T does not. Thus S is the AOV projective module \(W_1\), and T is \(W_2\). The script now includes this check.
 
 For \(W_2\oplus\mathbf1\), the two-dimensional cohomology space contains four classes before quotienting by \(\operatorname{Aut}_{A_5}(Q)\). These four classes need not give four non-isomorphic six-dimensional modules.
 
