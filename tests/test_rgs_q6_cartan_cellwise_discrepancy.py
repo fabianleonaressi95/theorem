@@ -15,6 +15,16 @@ class CellwiseDiscrepancyTests(unittest.TestCase):
             self.assertLess(error, 1e-10)
         self.assertLess(abs(result["sums"]["cell_discrepancy"]), 1e-10)
 
+    def test_nonflat_three_sector_split_reconciles(self):
+        result = cellwise.decompose_background(
+            q.LINKS, "existing_nonflat_test", varied_key=(0, 1), generator_index=0)
+        self.assertEqual(result["four_cells"], 60)
+        for row in result["cells"]:
+            self.assertLess(abs(row["three_sector_reconciliation_error"]), 1e-10)
+            self.assertLess(abs(row["curvature_sector_reconciliation_error"]), 1e-10)
+        for error in result["global_reconciliation_abs_errors"].values():
+            self.assertLess(error, 1e-10)
+
     def test_cell_rows_retain_separate_action_sectors(self):
         flat = {(u, v): q.I2 for u, v, _ in q.q6_edges()}
         result = cellwise.decompose_background(
