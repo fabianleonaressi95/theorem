@@ -91,7 +91,7 @@ for g in A5:
     coset_counts[o][odd_fixed_from_cycles(cyc)] += 1
 assert coset_counts[1] == Counter({32: 1})
 assert coset_counts[2] == Counter({8: 15})
-assert coset_counts[3] == Counter({0: 20})
+assert coset_counts[3] == Counter({2: 20})
 assert coset_counts[5] == Counter({2: 24})
 
 # ---------- SL(2,4) and symmetric 2x2 matrices over GF(4) ----------
