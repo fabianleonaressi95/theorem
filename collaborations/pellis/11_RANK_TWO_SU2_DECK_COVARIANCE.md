@@ -103,9 +103,9 @@ This construction must be distinguished from the separate homogeneous quaternion
 
 Reproduce the exact link certificate with:
 
-\`\`\`bash
+```bash
 python audits/q6_rank2_su2_exact_deck_covariance.py
 python -m pytest tests/test_q6_rank2_su2_exact_deck_covariance.py -q
-\`\`\`
+```
 
 The rational audit certifies the finite link algebra only. It does not derive these links from the RGS/PRISM coframe, a continuum spin connection, a PSU physical field, or a refinement limit.
