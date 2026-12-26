@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Exact full-group GF(2) computation of H^1(A5,Q*) for Q=W+1.
+"""Exact GF(2) H^1 and odd-sector audit for the split A5 quotients.
 
-The two 4D modules are the S and T generator pairs used in
-q6_a5_two_four_dimensional_modules.py. We generate the full group (60
-elements), construct the dual 5D module W* + 1, impose the cocycle
-identity for every ordered pair (g,h), and quotient Z^1 by B^1.
+The S and T generator matrices are shared with
+q6_a5_two_four_dimensional_modules.py. We generate the full group A5,
+construct W* + 1, impose the cocycle identity for every ordered pair,
+compute a basis of H^1, and audit all extension classes.
 
-No floating-point arithmetic or external packages are used.
+All arithmetic is exact over F2; no external packages are required.
 """
 from collections import Counter, deque
 
@@ -54,7 +54,7 @@ def generated_group(a, b):
     return list(seen.values())
 
 
-def order(g):
+def element_order(g):
     I, x = ident(len(g)), ident(len(g))
     for k in range(1, 61):
         x = mm(x, g)
@@ -63,20 +63,19 @@ def order(g):
     raise AssertionError("element order exceeds 60")
 
 
-def class_sizes(group):
+def class_representatives(group):
     remaining = {key(g): g for g in group}
-    sizes = []
+    out = []
     while remaining:
         g = next(iter(remaining.values()))
-        gi = inverse(g)
         cls = {}
         for h in group:
             c = mm(mm(h, g), inverse(h))
             cls[key(c)] = c
-        sizes.append(len(cls))
+        out.append((g, len(cls), element_order(g)))
         for k in cls:
             remaining.pop(k, None)
-    return sorted(sizes)
+    return out
 
 
 def rank_gf2(rows):
@@ -93,12 +92,73 @@ def rank_gf2(rows):
     return len(pivots)
 
 
+def nullspace_basis_gf2(rows, nvars):
+    """Kernel basis for bit-packed equations, using descending pivots."""
+    pivots = {}
+    for value in rows:
+        x = value
+        while x:
+            p = x.bit_length() - 1
+            if p in pivots:
+                x ^= pivots[p]
+            else:
+                pivots[p] = x
+                break
+    free = [j for j in range(nvars) if j not in pivots]
+    basis = []
+    # A pivot row has no variables above its pivot. Solve pivots upward.
+    for f in free:
+        v = 1 << f
+        for p in sorted(pivots):
+            rest = pivots[p] ^ (1 << p)
+            if (rest & v).bit_count() & 1:
+                v |= 1 << p
+        basis.append(v)
+    assert all(not (row & v).bit_count() % 2
+               for v in basis for row in rows)
+    return basis
+
+
+def independent_vectors(vectors):
+    pivots, out = {}, []
+    for value in vectors:
+        x = value
+        while x:
+            p = x.bit_length() - 1
+            if p in pivots:
+                x ^= pivots[p]
+            else:
+                pivots[p] = x
+                out.append(value)
+                break
+    return out
+
+
+def quotient_representatives(z_basis, b_basis):
+    pivots = {}
+
+    def add(value):
+        x = value
+        while x:
+            p = x.bit_length() - 1
+            if p in pivots:
+                x ^= pivots[p]
+            else:
+                pivots[p] = x
+                return True
+        return False
+
+    for value in b_basis:
+        assert add(value)
+    reps = [v for v in z_basis if add(v)]
+    return reps
+
+
 def dual_five_dimensional_matrices(group):
-    """Matrices for W* + 1; row-action convention A_(gh)=A_g A_h."""
+    """Right-action matrices for W* + 1, with A_(gh)=A_g A_h."""
     out = []
     for g in group:
         gi = inverse(g)
-        # Dual representation is inverse-transpose.
         d = tuple(tuple(gi[j][i] for j in range(4)) for i in range(4))
         out.append(tuple(
             tuple(d[i][j] if i < 4 and j < 4 else
@@ -108,19 +168,10 @@ def dual_five_dimensional_matrices(group):
     return out
 
 
-def h1_dimensions(a, b):
-    group = generated_group(a, b)
-    assert len(group) == 60
-    assert class_sizes(group) == [1, 12, 12, 15, 20]
-    assert Counter(order(g) for g in group) == Counter({1: 1, 2: 15, 3: 20, 5: 24})
-
-    index = {key(g): i for i, g in enumerate(group)}
-    mats = dual_five_dimensional_matrices(group)
+def cocycle_system(group, mats):
     n, m = 5, len(group)
-
-    # Variables are b_g[k], indexed by (group element, coordinate).
-    # For every g,h,k impose b_(gh)[k]+b_h[k]+sum_i b_g[i] A_h[i,k]=0.
-    cocycle_equations = []
+    index = {key(g): i for i, g in enumerate(group)}
+    equations = []
     for gi, g in enumerate(group):
         for hi, h in enumerate(group):
             ghi = index[key(mm(g, h))]
@@ -130,34 +181,91 @@ def h1_dimensions(a, b):
                 for i in range(n):
                     if Ah[i][k]:
                         row ^= 1 << (gi*n+i)
-                cocycle_equations.append(row)
+                equations.append(row)
+    return equations
 
-    relation_rank = rank_gf2(cocycle_equations)
-    z1_dim = m*n - relation_rank
 
-    # Coboundaries: delta(w)(g)=w A_g-w. Their span is B^1.
-    coboundary_columns = []
+def coboundary_basis(mats):
+    n, m = 5, len(mats)
+    columns = []
     for i in range(n):
         column = 0
         for gi, Ag in enumerate(mats):
             for k in range(n):
-                value = Ag[i][k] ^ int(i == k)
-                if value:
+                if Ag[i][k] ^ int(i == k):
                     column |= 1 << (gi*n+k)
-        coboundary_columns.append(column)
-    b1_dim = rank_gf2(coboundary_columns)
-    assert b1_dim <= z1_dim
-    return z1_dim, b1_dim, z1_dim-b1_dim, relation_rank
+        columns.append(column)
+    return independent_vectors(columns)
+
+
+def vector_at(v, gi):
+    return tuple((v >> (5*gi+k)) & 1 for k in range(5))
+
+
+def extension_matrix(A, b):
+    return ((1,) + tuple(b),) + tuple((0,) + tuple(row) for row in A)
+
+
+def odd_fixed(M):
+    count = 0
+    for x in range(32):
+        c = (1,) + tuple((x >> i) & 1 for i in range(5))
+        image = tuple(sum(c[i]*M[i][j] for i in range(6)) % 2
+                      for j in range(6))
+        if image == c:
+            count += 1
+    return count
+
+
+def audit_extension(a, b, cocycle, group, mats):
+    index = {key(g): i for i, g in enumerate(group)}
+    gs = extension_matrix(mats[index[key(a)]], vector_at(cocycle, index[key(a)]))
+    gt = extension_matrix(mats[index[key(b)]], vector_at(cocycle, index[key(b)]))
+    ext_group = generated_group(gs, gt)
+    assert len(ext_group) == 60
+    classes = class_representatives(ext_group)
+    data = sorted((size, order, odd_fixed(g)) for g, size, order in classes)
+    assert data == [(1, 1, 32), (12, 5, 2), (12, 5, 2),
+                    (15, 2, 8), (20, 3, 2)]
+    # For each 3D icosahedral character, phi+phi'=1.
+    numerator = 32*3 - 15*8 + 12*2*(1)
+    assert numerator == 0
+    return data
+
+
+def h1_and_extensions(label, a, b):
+    group = generated_group(a, b)
+    assert len(group) == 60
+    assert sorted(size for _, size, _ in class_representatives(group)) == [1, 12, 12, 15, 20]
+    assert Counter(element_order(g) for g in group) == Counter({1: 1, 2: 15, 3: 20, 5: 24})
+
+    mats = dual_five_dimensional_matrices(group)
+    equations = cocycle_system(group, mats)
+    z_basis = nullspace_basis_gf2(equations, 5*len(group))
+    b_basis = coboundary_basis(mats)
+    assert len(b_basis) <= len(z_basis)
+    h1_basis = quotient_representatives(z_basis, b_basis)
+    z_dim, b_dim, h_dim = len(z_basis), len(b_basis), len(h1_basis)
+    assert rank_gf2(equations) == 5*len(group)-z_dim
+
+    print(f"{label}: dim Z1={z_dim}, dim B1={b_dim}, dim H1={h_dim}")
+    if label == "W1+1":
+        assert (z_dim, b_dim, h_dim) == (4, 4, 0)
+    if label == "W2+1":
+        assert (z_dim, b_dim, h_dim) == (6, 4, 2)
+        # All four cohomology classes: 0, e1, e2, e1+e2.
+        classes = [0] + h1_basis + [h1_basis[0] ^ h1_basis[1]]
+        assert len(classes) == 4
+        for i, cocycle in enumerate(classes):
+            data = audit_extension(a, b, cocycle, group, mats)
+            print(f"  extension class {i}: class data {data}; both 3D multiplicities = 0")
+    return z_dim, b_dim, h_dim
 
 
 def main():
-    for label, a, b in (("W1+1", S_A, S_B), ("W2+1", T_A, T_B)):
-        z1, b1, h1, rel_rank = h1_dimensions(a, b)
-        print(f"{label}: dim Z1={z1}, dim B1={b1}, dim H1={h1}, "
-              f"cocycle-equation rank={rel_rank}")
-    assert h1_dimensions(S_A, S_B)[:3] == (4, 4, 0)
-    assert h1_dimensions(T_A, T_B)[:3] == (6, 4, 2)
-    print("PASS: exact full-group GF(2) H^1 dimensions reproduced.")
+    h1_and_extensions("W1+1", S_A, S_B)
+    h1_and_extensions("W2+1", T_A, T_B)
+    print("PASS: full-group GF(2) H1 and all W2+1 extension-class audits.")
 
 
 if __name__ == "__main__":
