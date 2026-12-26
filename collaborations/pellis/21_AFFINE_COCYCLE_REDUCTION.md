@@ -80,16 +80,17 @@ The already audited families are:
 - the three AOV indecomposable 6D modules satisfying the involution-rank hypothesis.
 
 Still to be enumerated:
-- the two AOV indecomposable 5D modules, each direct-summed with a trivial 1D module;
-- six-dimensional modules outside AOV's involution-rank hypothesis;
-- all affine extension classes for each possible 5D quotient.
+- all extension classes 0→1→V→Q→0 for the four possible 5D quotient types Q;
+- quotient identifications under Aut_A5(Q) and rescaling of the fixed line.
 
 ## 6. Epistemic status
 
 | Claim | Status |
 |---|---|
 | Odd sector is an affine 5-space and \(\Theta_j(g)\) is its affine fixed-point count | PROVED |
-| Faithful 6D modules have composition factors \(4,1,1\) | PROVED from the list of simple modules |
+| Faithful 6D modules have composition factors (4,1,1) | PROVED from the list of simple modules |
+| Every 5D quotient Q=V/⟨j⟩ satisfies AOV's involution-rank hypothesis | PROVED: square-zero rank bound plus the 4D factor |
+| At most four 5D quotient types need be considered | PROVED from AOV Lemma A.8 and its dimension-5 indecomposable count |
 | AOV's three 6D modules exhaust all faithful 6D modules with fixed \(j\) | FALSE / not implied |
 | Both icosahedral multiplicities vanish for the three audited AOV 6D modules | EXACT_CHARACTER_CERTIFICATE |
 | Universal vanishing for all faithful actions fixing \(j\) | OPEN |
