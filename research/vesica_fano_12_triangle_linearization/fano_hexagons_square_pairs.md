@@ -94,3 +94,54 @@ S^2\supset \rho(\partial[-1,1]^3)
 \cong PG(2,\mathbb F_2),
 \]
 with the seven Fano points realized as four hexagons and three antipodal square pairs.
+
+
+## 7. Full seven-line incidence certificate
+
+Fix the point labels:
+\[
+\begin{array}{c|l}
+p_1&H_{ABC}\\
+p_2&H_{ABD}\\
+p_3&S_{ACBD}\\
+p_4&H_{ACD}\\
+p_5&S_{ABCD}\\
+p_6&S_{ABDC}\\
+p_7&H_{BCD}
+\end{array}
+\]
+Here \(H\) denotes a lifted spherical hexagon and \(S\) an antipodal pair of opposite square faces. The seven Fano lines are exactly
+\[
+123,\quad145,\quad167,\quad246,\quad257,\quad347,\quad356.
+\]
+Their geometric meanings are:
+- \(123=(H_{ABC},H_{ABD},S_{ACBD})\);
+- \(145=(H_{ABC},H_{ACD},S_{ABCD})\);
+- \(167=(H_{ABC},S_{ABDC},H_{BCD})\);
+- \(246=(H_{ABD},H_{ACD},S_{ABDC})\);
+- \(257=(H_{ABD},S_{ABCD},H_{BCD})\);
+- \(347=(S_{ACBD},H_{ACD},H_{BCD})\);
+- \(356=(S_{ACBD},S_{ABCD},S_{ABDC})\).
+
+With rows ordered as \(123,145,167,246,257,347,356\), the incidence matrix is
+\[
+M=\begin{pmatrix}
+1&1&1&0&0&0&0\\
+1&0&0&1&1&0&0\\
+1&0&0&0&0&1&1\\
+0&1&0&1&0&1&0\\
+0&1&0&0&1&0&1\\
+0&0&1&1&0&0&1\\
+0&0&1&0&1&1&0
+\end{pmatrix}.
+\]
+Exact finite checks give:
+- every row sum is 3 (each line has three points);
+- every column sum is 3 (each point lies on three lines);
+- every pair of distinct points occurs together in exactly one row;
+- every pair of distinct rows intersects in exactly one column;
+- \(\operatorname{rank}_{\mathbb F_2}(M)=4\).
+
+These properties are a complete finite incidence certificate for the Fano plane under the stated point labelling. The Pascal line already obtained corresponds to \(356\), the line consisting of the three square-pair points. This is a match of one incidence triple under the edge/cycle dictionary, not a claim that the real Pascal configuration itself is a Fano subplane.
+
+**Status: EXACT_COMBINATORIAL incidence certificate.** The construction of further real Pappus/Desargues configurations and their relation to this finite incidence certificate remains OPEN.
