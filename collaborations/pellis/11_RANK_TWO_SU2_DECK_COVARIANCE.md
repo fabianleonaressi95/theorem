@@ -1,7 +1,7 @@
 # Rank-two SU(2) connection: deck covariance and exact sector reduction
 
 **Date:** 3 December 2026  
-**Status:** PROVED — finite-dimensional algebraic criterion; NUMERICALLY VERIFIED — explicit 6-cube example.  
+**Status:** PROVED — finite-dimensional algebraic criterion; EXACT_CERTIFICATE — explicit rational rank-two Q6 link field; NUMERICALLY VERIFIED — full two-sheet embedding residuals.  
 **Scope:** a rank-two internal fibre on the Q6 graph and a two-sheet scalar-sheet bundle. This is not a continuum gauge theory or a physical identification of PSU.
 
 ## 1. Hilbert spaces and link variables
@@ -85,3 +85,27 @@ The audit checks link unitarity and determinant, Hermiticity, deck covariance, i
 - Refinement, Mosco/resolvent convergence, spinorial continuum limit, and any Lorentzian or physical PSU interpretation.
 
 The immediate research task is now concrete: compute the actual Q6 edge transporters proposed by the RGS–PRISM construction, test (C) edge by edge, and record any obstruction before attempting a continuum limit.
+
+
+## 5. Exact rational certificate and distinction from the homogeneous Sp(1) example
+
+The new audit `audits/q6_rank2_su2_exact_deck_covariance.py` removes floating-point arithmetic from the link-level checks. It represents every entry in \(\mathbb Q(i)\) by a pair of rational numbers and verifies exactly:
+
+- \(Q_i^*Q_i=I\) and \(\det Q_i=1\) for all six generators;
+- \(R Q_iR^{-1}=Q_i^*\), with \(R=\sigma_x=R^{-1}\);
+- edge reversal \(A_i(v+e_i)=A_i(v)^*\);
+- deck covariance \(A_i(v+j)=R A_i(v)R^{-1}\) for all \(64\cdot6=384\) oriented link slots;
+- noncommutation of the alternating \(z\)- and \(y\)-axis generators.
+
+The exact commutator of the first two generators is nonzero (its off-diagonal entries are \(32i/25\)), so the example is genuinely non-Abelian. By the theorem in Section 2, the edgewise certificate implies \([L_A,J_R]=0\) exactly. The full 256-by-128 sheet embedding and its residual checks remain in the earlier floating-point audit; this new certificate does not relabel those numerical residuals as exact.
+
+This construction must be distinguished from the separate homogeneous quaternionic assignment \(q_1=i,q_2=j,q_3=\cdots=q_6=1\). That older assignment has its own central plaquette-flux result, but it does not satisfy the present noncentral deck covariance with \(R=\sigma_x\). The two link fields solve different finite problems and must not be conflated.
+
+Reproduce the exact link certificate with:
+
+\`\`\`bash
+python audits/q6_rank2_su2_exact_deck_covariance.py
+python -m pytest tests/test_q6_rank2_su2_exact_deck_covariance.py -q
+\`\`\`
+
+The rational audit certifies the finite link algebra only. It does not derive these links from the RGS/PRISM coframe, a continuum spin connection, a PSU physical field, or a refinement limit.
