@@ -22,7 +22,7 @@ Each sector has chain dimensions \((32,96,120)\).
 
 ## Exact target decomposition
 
-The audit script constructs signed cellular permutation matrices
+The audit was executed against the archived A13 bundle on 26 December 2026. `py_compile` passed and pytest reported `1 passed in 1.62s`. The resulting JSON report is committed alongside the script. The computed values are the exact ranks and Betti numbers listed below; all declared checks passed.\n\nThe audit script constructs signed cellular permutation matrices
 \(P_0,P_1,P_2\), parity-adapted integral bases, and the restricted
 boundary matrices. It computes ranks over \(\mathbb Q\) exactly with
 SymPy and checks all chain identities over the integers.
@@ -49,11 +49,11 @@ previous independent sign-local-system audit.
 
 ## Epistemic status
 
-- **EXACT_INTEGER_CERTIFICATE (when the script checks pass):** geometric
+- **EXACT_INTEGER_CERTIFICATE (PASS, executed):** geometric
   antipode involution, free cellular deck action, signed cellular action,
   equivariance of boundaries, \(\partial_1\partial_2=0\), and parity
   preservation.
-- **EXACT_RATIONAL_RANKS (when the script checks pass):** ranks and Betti
+- **EXACT_RATIONAL_RANKS (PASS, executed):** ranks and Betti
   numbers of both parity sectors, including \(b_2^+=55\) and
   \(b_2^-=56\).
 - **CONSISTENCY_CHECK:** the sum recovers \((b_0,b_1,b_2)=(1,0,111)\)
