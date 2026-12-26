@@ -32,7 +32,7 @@ def main():
     numerator = (SIZES["1A"]*fixed["1A"]*3
                  + SIZES["2A"]*fixed["2A"]*(-1)
                  + SIZES["3A"]*fixed["3A"]*0
-                 + 2*SIZES["5A"]*fixed["5A"]*1)
+                 + SIZES["5A"]*fixed["5A"]*1)
     assert numerator == 0
     print("PASS fixed odd characters:", fixed)
     print("PASS multiplicity numerator for each of 3, 3':", numerator)
