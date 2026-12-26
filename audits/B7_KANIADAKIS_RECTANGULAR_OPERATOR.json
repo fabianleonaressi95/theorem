@@ -1,0 +1,250 @@
+{
+  "audit": "B7_KANIADAKIS_RECTANGULAR_OPERATOR",
+  "construction": {
+    "A_shape": [
+      46,
+      42
+    ],
+    "polar_decomposition": "A=U(A^T A)^(1/2)",
+    "deformed_operator": "A_kappa,t=U*g_kappa,t(A^T A)^(1/2)",
+    "g": "1-exp_kappa_K(-t*lambda)",
+    "kappa_BBGN_and_kappa_K_independent": true
+  },
+  "theorem": {
+    "if_rank_A_42": {
+      "rank_deformed_A": 42,
+      "kernel_dimension": 0,
+      "cokernel_dimension": 4,
+      "image_preserved": true,
+      "kernel_preserved": true,
+      "transpose_index": 4,
+      "minimum_singular_value": "sqrt(1-exp_kappa_K(-t*sigma_min(A)^2))"
+    },
+    "status": "PROVED_CONDITIONALLY_ON_FULL_COLUMN_RANK_OF_INPUT_A"
+  },
+  "source_dossier19": {
+    "flat_exact_rank_certificate": {
+      "scalar_rank": 21,
+      "rank_2_flat_rank": 42
+    },
+    "finite_regimes_rank42": 7,
+    "scope": "FLAT_EXACT_CERTIFICATE / OTHER_REGIMES_NUMERIC"
+  },
+  "sweeps": {
+    "bgtd_LC": {
+      "label": "bgtd_LC",
+      "bbgn_kappa_samples": [
+        -2,
+        -1,
+        -0.5,
+        0,
+        0.25,
+        0.5,
+        0.75,
+        1,
+        1.5,
+        2
+      ],
+      "lambda_min_AstarA_samples": [
+        11.318506675326901,
+        13.503925489735972,
+        14.99488114316953,
+        16.748792702867775,
+        17.72349067003183,
+        18.762750390032146,
+        19.866008197952933,
+        21.03258257804758,
+        23.552172752820027,
+        26.312264673418618
+      ],
+      "kappa_K_grid": [
+        0,
+        0.2,
+        0.5,
+        0.8
+      ],
+      "time_scale": 1,
+      "transformed": {
+        "0": {
+          "kappa_K": 0,
+          "minimum_singular_gap_samples": [
+            0.999993926957,
+            0.999999317206,
+            0.999999846264,
+            0.999999973389,
+            0.999999989959,
+            0.999999996449,
+            0.999999998822,
+            0.999999999633,
+            0.99999999997,
+            0.999999999998
+          ],
+          "sampled_minimum": 0.999993926957,
+          "positive_and_below_one": true
+        },
+        "0.2": {
+          "kappa_K": 0.2,
+          "minimum_singular_gap_samples": [
+            0.999790667145,
+            0.999907631399,
+            0.999943638955,
+            0.999966740112,
+            0.999974651087,
+            0.999980741247,
+            0.999985394348,
+            0.999988929675,
+            0.999993625392,
+            0.999996297141
+          ],
+          "sampled_minimum": 0.999790667145,
+          "positive_and_below_one": true
+        },
+        "0.5": {
+          "kappa_K": 0.5,
+          "minimum_singular_gap_samples": [
+            0.996149415754,
+            0.997284088266,
+            0.997793388583,
+            0.998228635637,
+            0.9984170641,
+            0.998586723457,
+            0.998738665659,
+            0.998874170897,
+            0.999101451407,
+            0.999279625829
+          ],
+          "sampled_minimum": 0.996149415754,
+          "positive_and_below_one": true
+        },
+        "0.8": {
+          "kappa_K": 0.8,
+          "minimum_singular_gap_samples": [
+            0.986576662781,
+            0.989237100864,
+            0.990559272801,
+            0.991779941334,
+            0.992341816471,
+            0.99286901911,
+            0.993361205389,
+            0.9938188421,
+            0.994635046438,
+            0.995329842765
+          ],
+          "sampled_minimum": 0.986576662781,
+          "positive_and_below_one": true
+        }
+      },
+      "scope": "NUMERIC_FINITE_SAMPLES"
+    },
+    "bgtd_apex_anti": {
+      "label": "bgtd_apex_anti",
+      "bbgn_kappa_samples": [
+        -2,
+        -1,
+        -0.5,
+        0,
+        0.25,
+        0.5,
+        0.75,
+        1,
+        1.5,
+        2
+      ],
+      "lambda_min_AstarA_samples": [
+        9.933967745945495,
+        9.167336760036916,
+        9.706095156874714,
+        10.165632066502438,
+        10.307813026158442,
+        10.401330910072677,
+        10.458450780676687,
+        10.490066661398492,
+        10.509510404952787,
+        10.507144296901178
+      ],
+      "kappa_K_grid": [
+        0,
+        0.2,
+        0.5,
+        0.8
+      ],
+      "time_scale": 1,
+      "transformed": {
+        "0": {
+          "kappa_K": 0,
+          "minimum_singular_gap_samples": [
+            0.999975750215,
+            0.999947801554,
+            0.999969543987,
+            0.999980764819,
+            0.999983314189,
+            0.999984803881,
+            0.999985647563,
+            0.999986094233,
+            0.999986362003,
+            0.999986329696
+          ],
+          "sampled_minimum": 0.999947801554,
+          "positive_and_below_one": true
+        },
+        "0.2": {
+          "kappa_K": 0.2,
+          "minimum_singular_gap_samples": [
+            0.999622344045,
+            0.99946098898,
+            0.999581197126,
+            0.999659379007,
+            0.999679987921,
+            0.999692742179,
+            0.999700237241,
+            0.999704292916,
+            0.999706754983,
+            0.999706456672
+          ],
+          "sampled_minimum": 0.99946098898,
+          "positive_and_below_one": true
+        },
+        "0.5": {
+          "kappa_K": 0.5,
+          "minimum_singular_gap_samples": [
+            0.995021068755,
+            0.994170979745,
+            0.9947888024,
+            0.995241719923,
+            0.995369992712,
+            0.9954515699,
+            0.995500345796,
+            0.995527008415,
+            0.995543288986,
+            0.995541312534
+          ],
+          "sampled_minimum": 0.994170979745,
+          "positive_and_below_one": true
+        },
+        "0.8": {
+          "kappa_K": 0.8,
+          "minimum_singular_gap_samples": [
+            0.984197511855,
+            0.982528884496,
+            0.983732373776,
+            0.984646465028,
+            0.984910808956,
+            0.985080260228,
+            0.985182086967,
+            0.985237913005,
+            0.985272058713,
+            0.985267911108
+          ],
+          "sampled_minimum": 0.982528884496,
+          "positive_and_below_one": true
+        }
+      },
+      "scope": "NUMERIC_FINITE_SAMPLES"
+    }
+  },
+  "limitations": {
+    "continuous_rank_of_original_BBGN_family": "OPEN",
+    "D1D0_defect_compatibility": "OPEN",
+    "torsion_relation": "OPEN"
+  }
+}
