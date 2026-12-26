@@ -1,0 +1,122 @@
+{
+  "audit": "B7_DIRAC_INDEX_GAP_STABILITY",
+  "theorem": {
+    "domain_dimension_C1": 42,
+    "codomain_dimension_C0_plus_C2": 46,
+    "index_A_transpose": 4,
+    "identity": "dim ker(A^T) - dim ker(A) = 46 - rank(A) - (42 - rank(A)) = 4",
+    "protected_cokernel_lower_bound": 4,
+    "exact_statement": "For every linear A:R^42->R^46, ind(A^T)=4. If rank(A)=42, then ker(A)=0 and dim ker(A^T)=4.",
+    "rank_drop_statement": "If rank(A)=42-s, then dim ker(A)=s and dim ker(A^T)=4+s; the s additional zero modes occur in matched pairs in the 88x88 chiral Dirac operator.",
+    "gap_statement": "For a continuous family A(t) on a compact parameter space, if rank(A(t))=42 for every t, then sigma_min(A(t)) has a strictly positive uniform minimum. The Dirac spectrum is 0 (multiplicity 4) and +/- singular values of A(t); Delta_1=A(t)^T A(t) has gap sigma_min(A(t))^2.",
+    "status": "PROVED"
+  },
+  "source_dossier19": {
+    "file": "audits/B7_DIRAC_INDEX_RANK_GAUGE_AUDIT.json",
+    "regimes_rank42": 7,
+    "all_seven_regimes_rank42": true,
+    "flat_exact_rank_certificate": {
+      "scalar_rank": 21,
+      "rank_2_flat_rank": 42
+    },
+    "status": "EXACT_CERTIFICATE_FLAT / NUMERIC_OTHER_REGIMES"
+  },
+  "kappa_sweeps": {
+    "bgtd_LC": {
+      "label": "bgtd_LC",
+      "sample_count": 10,
+      "kappa_samples": [
+        -2,
+        -1,
+        -0.5,
+        0,
+        0.25,
+        0.5,
+        0.75,
+        1,
+        1.5,
+        2
+      ],
+      "rank_A_at_all_samples": 42,
+      "lambda_min_Delta1_samples": [
+        11.318506675326901,
+        13.503925489735972,
+        14.99488114316953,
+        16.748792702867775,
+        17.72349067003183,
+        18.762750390032146,
+        19.866008197952933,
+        21.03258257804758,
+        23.552172752820027,
+        26.312264673418618
+      ],
+      "dirac_gap_samples": [
+        3.3643,
+        3.6748,
+        3.8723,
+        4.0925,
+        4.21,
+        4.3316,
+        4.4571,
+        4.5861,
+        4.8531,
+        5.1295
+      ],
+      "sampled_min_lambda": 11.318506675326901,
+      "sampled_min_dirac_gap": 3.364298838588347,
+      "sampled_monotone_nondecreasing": true,
+      "scope": "NUMERIC_FINITE_SAMPLES_NOT_A_CONTINUOUS_CERTIFICATE"
+    },
+    "bgtd_apex_anti": {
+      "label": "bgtd_apex_anti",
+      "sample_count": 10,
+      "kappa_samples": [
+        -2,
+        -1,
+        -0.5,
+        0,
+        0.25,
+        0.5,
+        0.75,
+        1,
+        1.5,
+        2
+      ],
+      "rank_A_at_all_samples": 42,
+      "lambda_min_Delta1_samples": [
+        9.933967745945495,
+        9.167336760036916,
+        9.706095156874714,
+        10.165632066502438,
+        10.307813026158442,
+        10.401330910072677,
+        10.458450780676687,
+        10.490066661398492,
+        10.509510404952787,
+        10.507144296901178
+      ],
+      "dirac_gap_samples": [
+        3.1518,
+        3.0278,
+        3.1155,
+        3.1884,
+        3.2106,
+        3.2251,
+        3.2339,
+        3.2388,
+        3.2418,
+        3.2414
+      ],
+      "sampled_min_lambda": 9.167336760036916,
+      "sampled_min_dirac_gap": 3.0277610143531666,
+      "sampled_monotone_nondecreasing": false,
+      "scope": "NUMERIC_FINITE_SAMPLES_NOT_A_CONTINUOUS_CERTIFICATE"
+    }
+  },
+  "interpretation": {
+    "continuous_path_rank": "OPEN_NOT_ESTABLISHED_BY_FINITE_SAMPLING",
+    "continuous_gap_lower_bound": "OPEN",
+    "monotonicity_on_entire_interval": "OPEN",
+    "note": "A finite kappa grid cannot exclude a rank drop or a gap minimum between sample points. In particular, the apex-anti sampled gap is not monotone."
+  }
+}
