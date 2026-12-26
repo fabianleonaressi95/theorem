@@ -38,6 +38,14 @@ class CellwiseDiscrepancyTests(unittest.TestCase):
         self.assertLess(reduced["max_abs_three_sector_reconciliation_error"], 1e-10)
         self.assertLess(reduced["max_abs_curvature_sector_reconciliation_error"], 1e-10)
 
+    def test_incident_cell_selection_at_upper_corner_edge(self):
+        cells = cellwise.incident_four_cells((62, 63))
+        self.assertEqual(len(cells), 10)
+        for _, (free, base) in cells:
+            self.assertIn(0, free)
+            fixed_mask = 0b111111 ^ sum(1 << axis for axis in free)
+            self.assertEqual(base & fixed_mask, 62 & fixed_mask)
+
     def test_cell_rows_retain_separate_action_sectors(self):
         flat = {(u, v): q.I2 for u, v, _ in q.q6_edges()}
         result = cellwise.decompose_background(
