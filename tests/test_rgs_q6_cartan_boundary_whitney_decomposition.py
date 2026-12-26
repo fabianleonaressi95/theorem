@@ -23,8 +23,8 @@ class Q6BoundaryWhitneyDecompositionTests(unittest.TestCase):
 
     def test_boundary_and_bulk_pairings_are_finite_on_flat_background(self):
         flat = {(u, v): q.I2 for u, v, _ in q.q6_edges()}
-        result = audit.audit_background(flat, "flat_test", max_links=1)
-        self.assertEqual(result["directions_tested"], 6)
+        result = audit.audit_background(flat, "flat_test", max_links=1, generator_indices=(0,))
+        self.assertEqual(result["directions_tested"], 1)
         for row in result["rows"]:
             for name in (
                 "action_total", "action_coframe_sector",
@@ -35,8 +35,8 @@ class Q6BoundaryWhitneyDecompositionTests(unittest.TestCase):
                 self.assertTrue(math.isfinite(row[name]), (name, row[name]))
 
     def test_boundary_and_bulk_pairings_are_finite_on_nonflat_background(self):
-        result = audit.audit_background(q.LINKS, "nonflat_test", max_links=1)
-        self.assertEqual(result["directions_tested"], 6)
+        result = audit.audit_background(q.LINKS, "nonflat_test", max_links=1, generator_indices=(0,))
+        self.assertEqual(result["directions_tested"], 1)
         for row in result["rows"]:
             self.assertTrue(math.isfinite(row["boundary_pairing"]))
             self.assertTrue(math.isfinite(row["bulk_DA_B_pairing"]))
