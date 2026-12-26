@@ -85,3 +85,32 @@ Riferimenti interni:
 Il quoziente è una cellulation di \(\mathbb{RP}^2\) con 4 vertici, 9 spigoli e 6 facce triangolari. Le matrici di bordo soddisfano \(D_1D_2=0\), con ranghi 3 e 5; la omologia su \(\mathbb F_2\) ha dimensioni \((1,1,1)\). Questo è un risultato combinatorio esatto, ma **non** è ancora il piano di Fano: il quoziente reale \(\mathbb{RP}^2\) e il piano finito \(PG(2,\mathbb F_2)\) sono oggetti distinti.
 
 La precedente proposta di suddividere le fasce in sei settori longitudinali è superata come soluzione preferita: il cubo inscritto conserva direttamente il numero desiderato di sei celle e dodici triangoli.
+
+
+## Derivazione canonica del piano di Fano dal grafo quoziente
+
+Il nuovo risultato è nel file research/vesica_fano_12_triangle_linearization/fano_from_k4_cycle_space.md.
+
+Le quattro orbite di vertici antipodali sono \(A,B,C,D\). Le sei orbite degli spigoli del cubo collegano tutte le coppie distinte fra queste quattro classi: il grafo quoziente è quindi \(K_4\).
+
+Il suo spazio dei cicli binari ha dimensione
+\[
+\dim Z_1(K_4;\mathbb F_2)=6-(4-1)=3.
+\]
+I sette elementi non nulli di questo spazio sono i sette punti di \(PG(2,\mathbb F_2)\). Le rette sono forzate dalla somma simmetrica:
+\[
+\{x,y,x+y\},\qquad x\ne y,\quad x,y\ne0.
+\]
+Con la base di cicli triangolari \(b_1=AB+AC+BC\), \(b_2=AB+AD+BD\), \(b_3=AC+AD+CD\), le sette terne risultano esattamente
+\[
+123,\ 145,\ 246,\ 347,\ 167,\ 257,\ 356.
+\]
+
+Quindi il ponte combinatorio è ora **EXACT_COMBINATORIAL**:
+\[
+S^2\text{ (cubo inscritto)}
+\to K_4\text{ (quoziente antipodale degli spigoli)}
+\to Z_1(K_4;\mathbb F_2)\cong\mathbb F_2^3
+\to PG(2,\mathbb F_2).
+\]
+La costruzione produce il piano di Fano come geometria del ciclo-spazio del grafo quoziente. Non afferma un'immersione di Fano in \(\mathbb{RP}^2\). Le dodici facce triangolari forniscono la cellulation antipodale; i sette punti di Fano sono invece i sette cicli binari non nulli del suo grafo quoziente \(K_4\), non i sei triangoli-orbita.
