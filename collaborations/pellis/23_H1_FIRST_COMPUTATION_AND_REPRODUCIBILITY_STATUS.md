@@ -1,9 +1,9 @@
 # First H^1(A5,Q*) computation: split quotients
 
 **Programme:** Baldi–Borgi–Guadagnuolo–Naressi (BBGN) / RIFOR  
-**Related:** Pellis/Q6 notes 21–22  
+**Related:** Pellis/Q6 notes 21–22 and 24  
 **Target:** PR #1973, branch \`research/vesica-triphase-icosahedral-q6\`  
-**Status:** SPLIT-QUOTIENT DIMENSIONS REPRODUCED BY FULL-GROUP GF(2) LINEAR ALGEBRA; CLASSIFICATION OF EXTENSIONS OPEN
+**Status:** SPLIT-QUOTIENT COHOMOLOGY AND ALL W2+1 EXTENSION ODD-SECTOR COUNTS COMPUTED; INDECOMPOSABLE QUOTIENTS OPEN
 
 ## 1. Extension problem
 
@@ -77,3 +77,14 @@ Still required:
 ## 5. Reference
 
 K. K. S. Andersen, B. Oliver, J. Ventura, *Reduced fusion systems over 2-groups of small order*, Appendix A, especially Lemma A.8 and the discussion immediately following its proof. The two indecomposable five-dimensional quotient types and their role in the reduction are recorded in note 22.
+
+
+## 6. Follow-up: all classes over W2 + 1
+
+The H^1 basis has now been used to construct all four cohomology classes for \(Q=W_2\oplus\mathbf1\). Each lifted six-dimensional representation generates a group of order 60 and has odd-sector fixed-point data
+\[
+(32,8,2,2,2)
+\]
+on the identity, involution, order-three, and two order-five classes. Thus both icosahedral 3D multiplicities vanish for all four extension classes. See note 24 for the full table and exact character calculation.
+
+The indecomposable quotient cases \(E_1,E_2\) remain OPEN. The script has not yet been reported as executed by repository CI.
