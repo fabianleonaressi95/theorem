@@ -1,0 +1,46 @@
+{
+  "audit": "B7_TO_Q6_CARTAN_TORSION_BRIDGE",
+  "status": "EXACT_CERTIFICATE over Z/Q",
+  "q6_torsion_summary": {
+    "total_squares": 240,
+    "nonzero_torsion_squares": 96,
+    "antipodal_active_pairs": 48,
+    "nonzero_by_fano_sector_support": {
+      "fano_L_7+origin_1": 3,
+      "fano_R_7+origin_1": 3,
+      "fano_R_7+mixed_49": 21,
+      "fano_R_7": 3,
+      "fano_L_7": 3,
+      "fano_L_7+mixed_49": 21,
+      "mixed_49": 42
+    }
+  },
+  "t386_7_cycle_z_pairing": {
+    "c012_nonzero_faces": 6,
+    "c345_nonzero_faces": 6,
+    "c012_torsion_integral": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "minus_c345_torsion_integral": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "z_total_torsion_integral": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}
