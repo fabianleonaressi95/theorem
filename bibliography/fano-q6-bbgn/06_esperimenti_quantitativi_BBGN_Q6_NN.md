@@ -107,3 +107,40 @@ Valori `media ± IC95%` su 5 seed (`240` campioni: `120` train, `60` val calibra
 1. **Il segno fisso collassa in profondità su segnali omofili ($L=16$, Regime B)**: `Fixed_Sign_BBGN` scende a **`0.470 ± 0.044`** (casuale), mentre `Val_Selected_Sign_BBGN` (`0.910 ± 0.022`) e `Learnable_Sign_BBGN` (`0.907 ± 0.030`) recuperano **+44 punti percentuali**.
 2. **In profondità su segnali eterofili ($L=16$, Regime A)**, `Learnable_Sign_BBGN` apprende autonomamente il segno opposto tra i settori ($\bar\gamma_L=+0.57, \bar\gamma_R=-0.25$) e ottiene la migliore accuratezza (`0.653 ± 0.028`) e la migliore NLL (`0.631`).
 3. **A bassa profondità ($L=4$, Regime B)**, la selezione discreta su validazione (`0.813`) batte l'ottimizzazione a gradiente a pochi passi (`0.737`), indicando che la scelta discreta $\gamma_R \in \{+1,-1\}$ o un miglior scheduling di ottimizzazione su $\gamma$ è preferibile a $L$ piccolo.
+
+---
+
+## 7. Robustezza Statistica Appaiata, Verifica Anti-Leakage e Costo Parametrico
+
+**Script di audit:** `scripts/audits/q6_bbgn_sign_statistical_audit.py`  
+**Output JSON:** `audits/Q6_BBGN_SIGN_STATISTICAL_AUDIT.json`  
+*(I risultati delle Sezioni 1–6 restano invariati).*
+
+### 7.1 Verifica Anti-Leakage (separazione `120 / 60 / 60`)
+- **`train` (`0..119`)**: usato esclusivamente per `optimize_learnable_params` ($\theta_L,\theta_R,\gamma_L,\gamma_R$) e per il fit dei pesi ridge $W$.
+- **`val` (`120..179`)**: usato esclusivamente per la selezione discreta $s_R \in \{+1,-1\}$ in `Val_Selected_Sign_BBGN` e per la calibrazione della temperatura $T$.
+- **`test` (`180..239`)**: completamente isolato (verificato programmaticamente in `verify_anti_leakage`: l'output di ottimizzazione, selezione del segno e calibrazione $T$ è invariante rispetto a qualsiasi perturbazione di `test`).
+
+### 7.2 Costo parametrico esatto
+
+| Variante | Parametri sheaf appresi | Bit selezione su `val` | Pesi ridge ($256\times 2$) | Temperatura $T$ | Totale fittati |
+|---|---:|---:|---:|---:|---:|
+| `Fixed_Sign_BBGN` | $0$ | $0$ | $512$ | $1$ | **$513$** |
+| `Val_Selected_Sign_BBGN` | $0$ | $1$ bit ($\gamma_R \in \{\pm 1\}$) | $512$ | $1$ | **$513$** ($+1$ bit `val`) |
+| `Learnable_Sign_BBGN` | $4$ ($\theta_L,\theta_R,\gamma_L,\gamma_R$) | $0$ | $512$ | $1$ | **$517$** ($+0.78\%$) |
+
+### 7.3 Confronto statistico appaiato per seed (IC 95% $t$-Student, $df=4$, $t_{0.975,4}=2.776$)
+
+| Regime & Profondità | Confronto appaiato | $\Delta\text{Acc}$ (`media ± IC95%`) | Vittorie | $\Delta\text{NLL}$ (`media ± IC95%`) | $\Delta\text{Acc}$ per seed (`202601..202605`) |
+|---|---|---:|---:|---:|---|
+| **$L=4$, Regime A** | `Learnable − Fixed` | $-0.010 \pm 0.106$ | 2/5 | $+0.013 \pm 0.133$ | `[-0.083, +0.117, -0.083, -0.033, +0.033]` |
+| **$L=4$, Regime A** | `ValSelected − Fixed` | $-0.017 \pm 0.046$ | 0/5 | $-0.008 \pm 0.022$ | `[0.000, 0.000, -0.083, 0.000, 0.000]` |
+| **$L=4$, Regime B** | `ValSelected − Fixed` | **$+0.100 \pm 0.060$** | **5/5** | **$-0.160 \pm 0.058$** | `[+0.067, +0.133, +0.083, +0.167, +0.050]` |
+| **$L=4$, Regime B** | `Learnable − ValSel` | $-0.077 \pm 0.058$ | 0/5 | $+0.092 \pm 0.079$ | `[-0.033, -0.117, -0.067, -0.033, -0.133]` |
+| **$L=16$, Regime A** | `Learnable − Fixed` | $+0.033 \pm 0.069$ | 3/5 | $-0.032 \pm 0.086$ | `[+0.050, -0.033, +0.083, -0.017, +0.083]` |
+| **$L=16$, Regime A** | `ValSelected − Fixed` | $+0.007 \pm 0.060$ | 1/5 | $+0.009 \pm 0.042$ | `[0.000, 0.000, +0.083, -0.050, 0.000]` |
+| **$L=16$, Regime B** | `Learnable − Fixed` | **$+0.437 \pm 0.079$** | **5/5** | **$-0.471 \pm 0.167$** | `[+0.383, +0.383, +0.467, +0.417, +0.533]` |
+| **$L=16$, Regime B** | `ValSelected − Fixed` | **$+0.440 \pm 0.070$** | **5/5** | **$-0.475 \pm 0.097$** | `[+0.367, +0.433, +0.517, +0.417, +0.467]` |
+| **$L=16$, Regime B** | `Learnable − ValSel` | $-0.003 \pm 0.061$ | 2/5 | $+0.004 \pm 0.108$ | `[+0.017, -0.050, -0.050, 0.000, +0.067]` |
+
+**Lettura statistica rigorosa:** il guadagno di `Val_Selected` e `Learnable` su `Fixed_Sign` in **Regime B** ($+10.0\%$ a $L=4$ per `Val_Selected`; $+43.7\%$ / $+44.0\%$ a $L=16$, **5/5 seed**) è statisticamente significativo ($p < 0.05$, IC 95% $t$-appaiato interamente positivo). In **Regime A**, le differenze tra le tre varianti hanno IC 95% che attraversa lo zero e non risultano statisticamente significative su $n=5$ seed.
