@@ -145,3 +145,17 @@ Con la numerazione Fano già fissata, le sette rette diventano:
 Qui \(H\) indica il sollevamento esagonale di un triangolo del quoziente; \(S\) indica la coppia antipodale di facce che solleva un ciclo Hamiltoniano. Le rette sono relazioni di somma simmetrica fra cicli, non ancora configurazioni classiche di Pascal/Pappo/Desargues.
 
 Il confronto con Pascal, Pappo e Desargues resta il passo successivo: richiede una proiezione e una mappa d'incidenza esplicite, non una semplice analogia visiva.
+
+
+## Audit di compatibilità Pascal–antipodalità
+
+Nuovo file: research/vesica_fano_12_triangle_linearization/pascal_antipodal_compatibility_audit.md.
+
+Il controllo stabilisce una separazione necessaria:
+- prima del quoziente, ogni esagono sollevato ha sei vertici sferici distinti;
+- dopo il quoziente antipodale, quei sei vertici diventano soltanto tre punti distinti;
+- pertanto non si può applicare Pascal ai sei vertici **dopo** il quoziente.
+
+È stato inoltre eseguito un test esatto in coordinate per \(H_{ABC}\): nella proiezione stereografica dal vertice escluso \(P=(-1,1,1)\), i sei punti diventano \((-3,3),(-6,-6),(0,-6),(6,-6),(3,3),(0,12)\). La matrice dei coefficienti dell'equazione conica generale ha determinante \(-34012224\ne0\), quindi questi sei punti non appartengono a una conica in questa proiezione. È un'ostruzione per questa scelta naturale, non per ogni possibile proiezione o scelta di sei punti.
+
+Conclusione: il ponte Fano via \(K_4\) resta esatto; il ponte Pascal/Pappo/Desargues richiede una configurazione distinta di sei punti su conica, costruita prima del quoziente antipodale. Non identifichiamo il piano reale con quello di Fano.
