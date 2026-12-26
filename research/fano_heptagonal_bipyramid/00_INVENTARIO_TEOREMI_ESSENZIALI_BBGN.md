@@ -146,7 +146,10 @@ Questa sezione associa ai **22 risultati/documenti** i punti d'ingresso eseguibi
 ### Stato CI della presente ricognizione
 
 - La PR di questo inventario è **#1984**, branch `research/bbgn-essential-theorem-inventory`.
-- Al controllo del commit `2074237f7eebfeccb638f99f298af04bb7716fdc`, GitHub restituisce stato **pending** con zero status registrati (`total_count=0`). Non è quindi corretto scrivere “CI passata” per questa modifica.
+- Commit del codice di audit Q6–Fano–Heawood: `30971f932162955d5d5a572202bac606d5fc8583`.
+- Workflow [Q6 Fano Heawood cellular-sheaf bridge, run #41](https://github.com/fabianleonaressi95/theorem/actions/runs/52022352483): **success**. Hanno superato l'audit esatto, l'audit BGN local-system descent, l'audit minimal Fano extension e i tre gruppi di test corrispondenti.
+- Workflow [Fano-heptagonal-bipyramid audit, run #313](https://github.com/fabianleonaressi95/theorem/actions/runs/52022352498): **success**.
+- I due workflow sono stati eseguiti sul commit `30971f932162955d5d5a572202bac606d5fc8583`. Gli aggiornamenti documentali successivi non modificano il codice sottoposto a quei test.
 - I workflow T378–T381 esistono nel repository; la loro presenza non prova, da sola, che siano stati eseguiti con esito positivo sul commit corrente.
 - Per T364–T368 e T354–T358 sono presenti script/test Python, ma in questa ricognizione non è stato individuato un workflow CI dedicato per ciascun risultato.
 - **Lean:** nei dossier e nei percorsi eseguibili associati ai 22 risultati non è stato individuato un corrispondente file Lean autonomo. La verifica qui è quindi Python standard-library / algebra razionale, non formalizzazione Lean.
