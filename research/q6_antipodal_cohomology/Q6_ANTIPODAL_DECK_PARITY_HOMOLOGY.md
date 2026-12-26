@@ -106,3 +106,33 @@ a skip is not a verification.
 - **SEPARATE / NOT COMPUTED:** cohomology for the archived rank-two
   SU(2) connection. Its face holonomies are nontrivial, so the
   covariant derivative is not in general a cochain differential.
+
+
+## Integral H2 lattice gluing: exact index
+
+A separate exact computation compares the integral cycle lattices, not
+only the rational eigenspaces. For each of the three complexes, a
+saturated integral basis of ker(partial_2) is extracted from the
+unimodular transformations in the Smith decomposition. The 55 even cycles
+and 56 odd cycles are expressed in a saturated basis of the full
+111-dimensional integral cycle lattice.
+
+The resulting inclusion matrix has Smith invariant factors
+56 copies of 1 and 55 copies of 2. Therefore
+
+    [H2(Q6;Z) : H2_even,eig direct_sum H2_odd,eig] = 2^55
+
+and the quotient is (Z/2Z)^55. Here the two eigenlattices mean the
+images of the integral parity cycle lattices inside full integral H2.
+The quotient measures the index of their sum; it is not torsion in full
+H2, which remains Z^111.
+
+Reduction of the inclusion matrix modulo 2 has rank 56, independently
+matching the 55 elementary divisors equal to 2. This is an exact
+integral lattice-gluing certificate.
+
+Reproduce with q6_antipodal_h2_lattice_gluing.py and the archived A13
+bundle. The dedicated test is
+test_q6_antipodal_h2_lattice_gluing.py; it requires Q6_RGS_PSU_BUNDLE
+and is skipped if the archive is not supplied.
+
