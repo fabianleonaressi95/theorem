@@ -205,6 +205,8 @@ if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser()
     parser.add_argument("--max-links", type=int, default=None,
-                        help="debug subset; omit for all 192 links x six generators")
+                        help="debug subset; omit for all 192 links")
+    parser.add_argument("--generator-indices", type=int, nargs="*", default=None,
+                        help="optional subset of the six real generator indices")
     args = parser.parse_args()
-    print(json.dumps(run(args.max_links), indent=2))
+    print(json.dumps(run(args.max_links, args.generator_indices), indent=2))
