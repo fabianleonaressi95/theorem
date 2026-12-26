@@ -88,7 +88,8 @@ def determinant_interval(matrix):
         p=a[j][j]
         determinant*=p
         for i in range(j+1,n):
-            if interval_excludes_zero(a[i][j]):
+            is_exact_zero = (a[i][j].a == 0 and a[i][j].b == 0)
+            if not is_exact_zero:
                 factor=a[i][j]/p
                 for k in range(j+1,n):
                     a[i][k]=a[i][k]-factor*a[j][k]
