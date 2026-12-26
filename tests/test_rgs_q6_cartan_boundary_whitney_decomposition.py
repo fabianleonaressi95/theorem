@@ -41,7 +41,7 @@ class Q6BoundaryWhitneyDecompositionTests(unittest.TestCase):
             self.assertTrue(math.isfinite(row["boundary_pairing"]))
             self.assertTrue(math.isfinite(row["bulk_DA_B_pairing"]))
             self.assertTrue(math.isfinite(
-                row["unexplained_quadrature_assembly_difference"))
+                row["unexplained_quadrature_assembly_difference"]))
 
 
 if __name__ == "__main__":
