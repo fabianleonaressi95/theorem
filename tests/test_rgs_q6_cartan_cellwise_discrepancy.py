@@ -25,6 +25,19 @@ class CellwiseDiscrepancyTests(unittest.TestCase):
         for error in result["global_reconciliation_abs_errors"].values():
             self.assertLess(error, 1e-10)
 
+    def test_incident_cell_reduction_matches_full_cell_audit(self):
+        full = cellwise.decompose_background(
+            q.LINKS, "existing_nonflat_full_test",
+            varied_key=(0, 1), generator_index=0)
+        reduced = cellwise.decompose_direction(
+            q.LINKS, "existing_nonflat_reduced",
+            varied_key=(0, 1), generator_index=0)
+        self.assertEqual(reduced["incident_four_cells"], 10)
+        for key in full["sums"]:
+            self.assertAlmostEqual(reduced["sums"][key], full["sums"][key], places=10)
+        self.assertLess(reduced["max_abs_three_sector_reconciliation_error"], 1e-10)
+        self.assertLess(reduced["max_abs_curvature_sector_reconciliation_error"], 1e-10)
+
     def test_cell_rows_retain_separate_action_sectors(self):
         flat = {(u, v): q.I2 for u, v, _ in q.q6_edges()}
         result = cellwise.decompose_background(
