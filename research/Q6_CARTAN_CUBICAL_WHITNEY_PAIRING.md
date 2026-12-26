@@ -479,3 +479,159 @@ diagnostic: it does not establish a general discrete integration-by-parts
 identity, nor does it replace the pending (192\times6) sweep. The cellwise
 numerical output must be read from the corresponding Actions run; this section
 does not pre-empt its result.
+
+
+## 14. Executed cellwise and transport-resolved result
+
+The cellwise audit was executed by GitHub Actions run
+[\#31](https://github.com/actions/runs/51973011001), job
+\`boundary-whitney-tests\`, on the canonical variation
+\(e=(0,1)\), generator \(X_0\) (boost index 0). Both the identity and
+existing non-flat backgrounds were evaluated over all 60 action 4-cubes.
+The workflow completed successfully, including the global and cellwise
+unit tests.
+
+The derivative was further resolved analytically into three pieces. Writing
+\(P\) for the monotone path transporter from the 4-cube base to a face base,
+\(\Omega=\operatorname{Log}_{80}(H)\), and
+\(F=P\Omega P^{-1}\), the exact product rule is
+
+\[
+\dot F=
+\underbrace{\dot P\,\Omega P^{-1}
++P\Omega\,\dot P^{-1}}_{\text{base-transport derivative}}
++
+\underbrace{P\dot\Omega P^{-1}}_{\text{face holonomy/log derivative}},
+\qquad
+\dot P^{-1}=-P^{-1}\dot P P^{-1}.
+\]
+
+The audit maps these two matrix contributions separately to the Lorentz
+bivector representation and contracts them with the same averaged cell
+coframes used by the action. The coframe derivative is separately the
+derivative of its eight transported edge coframes. Thus, cellwise,
+
+\[
+\mathcal E_C
+=\mathcal E_C^{e\text{-transport}}
++\mathcal E_C^{F\text{-base-transport}}
++\mathcal E_C^{F\text{-holonomy/log}}.
+\]
+
+The three-sector reconstruction agrees with the existing two-sector
+analytic derivative to below \(10^{-10}\) in every cell in both backgrounds.
+
+### Flat identity-link control
+
+All 60 local remainders vanish. The sums are
+
+\[
+\mathcal E=0.5,\quad
+\mathcal B=0.5,\quad
+\mathcal W=0,\quad
+\sum_C R_C=0.
+\]
+
+The three derivative sectors sum to \(0+0+0.5\), respectively. The
+local-to-global reconciliation errors are exactly zero at displayed
+precision.
+
+### Existing non-flat background
+
+For the same link and generator, summing the 60 local cells gives
+
+\[
+\begin{aligned}
+\mathcal E^{e\text{-transport}}&=-0.005928654522326917,\\
+\mathcal E^{F\text{-base-transport}}&=+0.027880085311068906,\\
+\mathcal E^{F\text{-holonomy/log}}&=+0.49874615841349995,\\
+\mathcal E&=+0.5206975892022422.
+\end{aligned}
+\]
+
+The independent Whitney terms remain
+
+\[
+\mathcal B=0.48694185333111195,\qquad
+\mathcal W=-0.01125259127036965,
+\]
+so
+\[
+\mathcal B-\mathcal W=0.49819444460148155,\qquad
+\sum_C R_C=0.022503144600760618.
+\]
+
+This yields the analytically resolved identity of measured components
+
+\[
+\boxed{
+\sum_C R_C
+=
+\mathcal E^{e\text{-transport}}
++\mathcal E^{F\text{-base-transport}}
++\left(\mathcal E^{F\text{-holonomy/log}}-(\mathcal B-\mathcal W)\right)
+}
+\]
+
+with the last, non-transport quadrature/log difference equal to
+
+\[
+0.49874615841349995-0.49819444460148155
+=0.00055171381201840.
+\]
+
+Thus the main part of this sampled non-flat remainder is not an unexplained
+face-log error: it is the explicit derivative of the base-point transport
+paths, with contributions from both the averaged coframe and the based
+curvature. The remaining \(5.52\times10^{-4}\) is the mismatch between the
+implemented face-log derivative contraction and the independently assembled
+Whitney boundary-minus-bulk pairing. This is a decomposition for this
+background/direction, not a universal identity.
+
+### Local support of the non-flat remainder
+
+Exactly ten of the 60 cells contribute for the edge \((0,1)\): these are
+the ten 4-cubes containing that edge, with free axes
+\((0,i,j,k)\), where \(\{i,j,k\}\) ranges over the 3-subsets of
+\(\{1,2,3,4,5\}\), and lower base vertex \(0\). The other 50 cells have
+zero contribution because they do not contain the varied link.
+
+The ten local remainders, ordered by the cell enumeration, are:
+
+| Cell | Free axes | \(R_C\) |
+|---:|:---|---:|
+| 0 | (0,1,2,3) | +0.006319137118542373 |
+| 4 | (0,1,2,4) | −0.000674766145888537 |
+| 8 | (0,1,2,5) | −0.005928626984950669 |
+| 12 | (0,1,3,4) | −0.006458691104460015 |
+| 16 | (0,1,3,5) | +0.008713753427756654 |
+| 20 | (0,1,4,5) | +0.002904656845889698 |
+| 24 | (0,2,3,4) | +0.009401973300626698 |
+| 28 | (0,2,3,5) | +0.012608921286068608 |
+| 32 | (0,2,4,5) | +0.001159725652846222 |
+| 36 | (0,3,4,5) | −0.005542938795670416 |
+
+The largest absolute local discrepancy is therefore
+\(0.012608921286068608\), at cell 28, axes \((0,2,3,5)\).
+The signed cell remainders sum to \(0.022503144600760618\).
+
+### Independent reconciliation
+
+The sums of the cellwise action, boundary, bulk and remainder agree with
+the separate global implementation with absolute errors
+
+\[
+\begin{aligned}
+|\Delta\mathcal E|&=1.22\times10^{-15},\\
+|\Delta\mathcal B|&=3.33\times10^{-16},\\
+|\Delta\mathcal W|&=1.73\times10^{-18},\\
+|\Delta R|&=1.52\times10^{-15}.
+\end{aligned}
+\]
+
+This validates the cellwise assembly for the tested direction. It does not
+validate the proposed discrete integration-by-parts identity: the measured
+non-flat remainder remains nonzero. The next extension is to repeat this
+transport-resolved analysis over the full \(192\times6\) link-generator
+covector, or first over a stratified sample of links that separates edge
+position and incidence type.
