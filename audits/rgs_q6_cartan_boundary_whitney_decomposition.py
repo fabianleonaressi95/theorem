@@ -110,7 +110,7 @@ def boundary_whitney_pairing(links, face_data, coeffs, varied_key, X):
             transverse = tangent
             for side in (0, 1):
                 face_base = base | ((1 << normal) if side else 0)
-                B = face_data[(face_base, tangent)]
+                B = face_data[(face_base, tangent[0], tangent[1])]
                 if side:
                     Pface = path_to_vertex(base, face_base, axes, links)
                     B = c.transport_bivector(Pface, B)
