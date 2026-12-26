@@ -49,7 +49,10 @@ def epsilon_pair(B, X):
     for a, b, d0, d1 in itertools.permutations(range(4)):
         total += (q.epsilon((a, b, d0, d1)) * B[a][b]
                   * X[d0][d1] / q.ETA[d1])
-    return total
+    # The stored face cochain is the raw antisymmetric wedge A^[a B^b]
+    # (without 1/2). The implemented action sums only p<q and contracts
+    # e_p^a e_q^b, so the matching bivector pairing carries this 1/2.
+    return 0.5 * total
 
 
 def path_to_vertex(base, target, axes, links):
