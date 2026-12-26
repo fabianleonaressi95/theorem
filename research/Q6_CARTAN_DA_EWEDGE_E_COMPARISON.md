@@ -96,3 +96,17 @@ Then compute R_e=E_e-(D_A B)_e for all links and six real generators on flat and
 - **OPEN:** continuum Palatini limit.
 
 No numerical values for R_e are asserted here; the operator comparison has not yet been executed.
+
+
+## 8. Executable audit added
+
+The degree-aware implementation is now in:
+
+- `audits/rgs_q6_cartan_da_ewedge_e_comparison.py`
+- `tests/test_rgs_q6_cartan_da_ewedge_e_comparison.py`
+
+It reuses the existing analytic variation module and the existing cubical 2-to-3 covariant coboundary module. It computes the 160 bivector-valued 3-cell outputs, checks gauge covariance, and checks the action's analytic link derivative against central finite differences at three step sizes on a fixed one-cell test.
+
+The audit reports the two domains separately: 160 three-cell bivectors for (D_A(E\wedge E)), versus 192 links times 6 real Lie-algebra generators (1,152 scalar directional components) for the action link covector. It intentionally does not subtract these unlike objects or label their norm difference an Euler–Lagrange residual.
+
+**Execution status:** source and tests committed; GitHub Actions run not yet observed for these commits. The numerical output and CI verdict remain pending. The next mathematical step is to define a discrete integration-by-parts pairing (including the cellwise cup/quadrature and boundary convention) that maps the 3-cochain to the dual link space.
