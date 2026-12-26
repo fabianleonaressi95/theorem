@@ -195,3 +195,70 @@ The following are distinct claims:
 In particular, this construction is a declared comparison map between a
 3-cochain and a link-space covector. It does not retroactively identify the
 160-component 3-cochain with the 1152-component link covector.
+
+
+## 8. Sign, boundary term, and action-quadrature caveat (binding correction)
+
+For a degree-two field \(B\), the covariant Leibniz rule gives
+\[
+D_A(B\wedge\delta A)
+=(D_A B)\wedge\delta A+B\wedge D_A\delta A.
+\]
+Therefore the continuum integration-by-parts identity is
+\[
+B\wedge D_A\delta A
+=d\,\langle B\wedge\delta A\rangle
+-(D_A B)\wedge\delta A,
+\]
+with the invariant internal pairing understood. Thus the **bulk sign is fixed
+to minus**, not left as a fit choice:
+\[
+\delta_A S
+=\text{boundary contribution}
+-\int (D_A B)\wedge\delta A.
+\]
+Accordingly, in a discretization that exactly realizes this integration by
+parts, the bulk candidate is \(-\mathsf P_{Q_6}\), plus the explicitly
+assembled boundary contribution. The earlier wording in Section 5 suggesting
+that the sign could be selected after the numerical comparison is superseded
+by this derivation.
+
+There is a second, independent obstruction to claiming equality at this
+stage. The implemented Palatini action does **not** currently use the same
+quadrature object as \(B_h\): it builds cell coframes by averaging eight
+transported edge coframes and builds curvature from averages of four
+transported face logarithms, then contracts them in a one-point cell action.
+By contrast, \(B_h\) in the 3-cochain routine is the exact square integral of
+the tensor-product Whitney interpolants. The derivative of the implemented
+action therefore cannot be identified with the Whitney weak form merely by
+invoking continuum integration by parts.
+
+The 60 selected coordinate 4-cubes also do not yet constitute a demonstrated
+closed oriented 4-cycle. Their 3-face boundary contributions must be assembled
+with their actual incidence signs and multiplicities. No boundary cancellation
+is to be assumed. The correct comparison target is consequently
+\[
+\mathcal E_{e,X}
+\stackrel{?}{=}
+-\mathcal W_{e,X}+\mathcal B_{e,X}
++\mathcal Q_{e,X},
+\]
+where \(\mathcal B_{e,X}\) is the explicitly computed boundary/incidence term
+and \(\mathcal Q_{e,X}\) records the difference between the implemented
+cell-average action quadrature and the Whitney product quadrature. These terms
+must be derived from the discrete definitions, not fitted to the residual.
+
+The implementation plan must therefore proceed in this order:
+
+1. enumerate oriented incidences of every 3-face in the 60 action 4-cubes;
+2. derive and compute the boundary/incidence assembly term;
+3. derive the action's actual curvature-sector quadrature as a link-linear
+   functional, without replacing its cell-average coframes by \(B_h\);
+4. compute the Whitney pairing independently;
+5. compare the three terms on flat and non-flat backgrounds, with all 192
+   links and six generators;
+6. only claim an identity if the residual is explained by independently
+   derived boundary and quadrature terms.
+
+Until then the pairing is a **well-defined candidate weak-form comparison**,
+not a proved discrete Palatini field equation.
