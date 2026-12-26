@@ -17,13 +17,13 @@ With
 \[
 \beta_{\rm eff}=\frac{a_s^4}{g_7^2},\qquad
 \lambda_{\rm eff}=\frac{12}{a_s^2},\qquad
-\Omega=\sqrt{\beta_{\rm eff}\lambda_{\rm eff}},
+\Omega=\sqrt{\lambda_{\rm eff}}=\frac{\sqrt{12}}{a_s},
 \]
-the oscillator chart is
+put \(\kappa=\beta_{\rm eff}\Omega\). The oscillator chart is
 \[
-z_j=\frac{\sqrt{\beta_{\rm eff}\Omega}\,q_j+
- i\,p_j/\sqrt{\beta_{\rm eff}\Omega}}{\sqrt{20}}.
+z_j=\frac{\sqrt{\kappa}\,q_j+i\,p_j/\sqrt{\kappa}}{\sqrt{20}}.
 \]
+Its real Jacobian is \(d^{10}z=20^{-5}d\mu_L\), or \(d\mu_L=20^5d^{10}z\).
 Write
 \[
 N(z)=1-2z^\dagger z+|z^Tz|^2.
