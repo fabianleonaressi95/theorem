@@ -174,3 +174,15 @@ Per l'ordine \(P_1,\ldots,P_6\), le tre intersezioni dei lati opposti sono
 
 **EXACT_CERTIFICATE:** configurazione razionale di Pascal verificata.
 **OPEN:** derivare questa scelta dalla suddivisione sferica precedente e costruire la compatibilità con l'antipodalità e con il modello Fano via \(K_4\). Non si afferma alcuna immersione di Fano in \(\mathbb{RP}^2\).
+
+
+## Certificati razionali di Pappo e Desargues
+
+Nuovo file: research/vesica_fano_12_triangle_linearization/pappus_desargues_exact_certificates.md.
+
+**Pappo:** due rette \(y=0\), \(y=1\), con triple \(A=(0,0),B=(1,0),C=(2,0)\) e \(a=(0,1),b=(1,1),c=(3,1)\). I tre punti \(Ab\cap aB\), \(Ac\cap aC\), \(Bc\cap bC\) sono \([1:1:2]\), \([6:2:5]\), \([5:1:3]\), sulla retta \(x+7y-4z=0\). È la configurazione di Pappo come caso degenere di Pascal.
+
+**Desargues:** centro \(O=[0:0:1]\), triangoli \(ABC\) e \(A'B'C'\) con \(A=[1:0:1]\), \(B=[0:1:1]\), \(C=[1:1:1]\), \(A'=[2:0:1]\), \(B'=[0:3:1]\), \(C'=[4:4:1]\). Le intersezioni dei lati corrispondenti sono \([4:-3:1]\), \([1:-2:1]\), \([-8:1:1]\), sulla retta \(x+3y+5z=0\).
+
+**EXACT_CERTIFICATE:** entrambi i calcoli sono razionali e verificabili per sostituzione/determinante.
+**OPEN:** una codifica canonica dei dati completi Pappo/Desargues nello spazio dei cicli di \(K_4\); non si postula un'immersione in Fano, impossibile per cardinalità e struttura d'incidenza.
