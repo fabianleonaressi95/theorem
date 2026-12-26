@@ -91,7 +91,8 @@ This is an integer-only certificate; no numerical approximation to \(\varphi\) i
 | Every 5D quotient Q satisfies AOV's involution-rank hypothesis | PROVED |
 | At most four quotient isomorphism types occur | PROVED from AOV |
 | H^1 for split quotients W1+1 and W2+1 | EXACT_COMPUTATIONAL_RESULT: dimensions 0 and 2; see note 23 and script q6_a5_h1_split_quotients.py |
-| Explicit extension representatives and classification modulo Aut_A5(Q) | OPEN |
+| Four extension representatives over W2+1 constructed and odd-sector audited | EXACT_COMPUTATIONAL_RESULT; see note 24 |
+| Isomorphism classification modulo Aut_A5(Q) | OPEN |
 | H^1 for indecomposable quotients E1 and E2 | OPEN |
 | Universal vanishing/nonvanishing of the icosahedral 3D multiplicities | OPEN |
 
