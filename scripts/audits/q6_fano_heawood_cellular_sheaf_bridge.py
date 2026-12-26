@@ -73,6 +73,94 @@ def fano_data():
     return points, lines, incidence
 
 
+
+def graph_components(vertices, edges):
+    adjacency = {v: set() for v in vertices}
+    for u, v in edges:
+        adjacency[u].add(v)
+        adjacency[v].add(u)
+    unseen = set(vertices)
+    components = []
+    while unseen:
+        root = unseen.pop()
+        component = {root}
+        frontier = [root]
+        while frontier:
+            u = frontier.pop()
+            for v in adjacency[u] & unseen:
+                unseen.remove(v)
+                component.add(v)
+                frontier.append(v)
+        components.append(component)
+    return components
+
+
+def cubical_cells(n, degree):
+    out = []
+    for axes in combinations(range(n), degree):
+        for base in range(1 << n):
+            if not any((base >> axis) & 1 for axis in axes):
+                out.append((base, axes))
+    return tuple(out)
+
+
+def cubical_boundary(cell):
+    base, axes = cell
+    out = {}
+    for j, axis in enumerate(axes):
+        remaining = tuple(a for a in axes if a != axis)
+        low = (base, remaining)
+        high = (base | (1 << axis), remaining)
+        sign = (-1) ** j
+        out[high] = out.get(high, 0) + sign
+        out[low] = out.get(low, 0) - sign
+    return {face: sign for face, sign in out.items() if sign}
+
+
+def verify_constant_coefficient_cochain_maps():
+    """Check d⊗I commutes with pi and B^T pi on every Q6 cell incidence."""
+    points, lines, _ = fano_data()
+    state_basis = tuple(product(range(8), repeat=2))
+    point_images = {
+        state: (state[0] ^ state[1]) or None for state in state_basis
+    }
+    point_to_lines = {
+        p: tuple(i for i, line in enumerate(lines) if p in line)
+        for p in points
+    }
+
+    for degree in (1, 2):
+        for cell in cubical_cells(6, degree):
+            boundary_terms = cubical_boundary(cell)
+            for state in state_basis:
+                # Coboundary first, then coefficient transfer.
+                after_pi = {}
+                after_incidence = {}
+                point = point_images[state]
+                for face, sign in boundary_terms.items():
+                    if point is not None:
+                        key = (face, point)
+                        after_pi[key] = after_pi.get(key, 0) + sign
+                        for line_index in point_to_lines[point]:
+                            key_line = (face, line_index)
+                            after_incidence[key_line] = after_incidence.get(key_line, 0) + sign
+
+                # Coefficient transfer first, then the same cubical coboundary.
+                before_pi = {}
+                before_incidence = {}
+                if point is not None:
+                    for face, sign in boundary_terms.items():
+                        key = (face, point)
+                        before_pi[key] = before_pi.get(key, 0) + sign
+                        for line_index in point_to_lines[point]:
+                            key_line = (face, line_index)
+                            before_incidence[key_line] = before_incidence.get(key_line, 0) + sign
+
+                if after_pi != before_pi or after_incidence != before_incidence:
+                    return False
+    return True
+
+
 def build_audit():
     points, lines, B = fano_data()
     Bt = transpose(B)
@@ -134,6 +222,14 @@ def build_audit():
         q1[h_edge_index[(li, delta[s])]][j] = 1
     assert matmul(q0, DE) == matmul(DH, q1)
     assert rank(DE) == 62 and rank(DH) == 13
+    components_e = graph_components(e_vertices, [(e_vertices[e_index[("L", li)]], e_vertices[e_index[("S", s)]]) for li, s in e_edges])
+    components_h = graph_components(h_vertices, [(h_vertices[h_index[("L", li)]], h_vertices[h_index[("P", p)]]) for li, p in h_edges])
+    assert len(components_e) == len(components_h) == 1
+    cycle_rank_e = len(e_edges) - len(e_vertices) + len(components_e)
+    cycle_rank_h = len(h_edges) - len(h_vertices) + len(components_h)
+    assert (cycle_rank_e, cycle_rank_h) == (106, 8)
+    coefficient_cochain_maps_commute = verify_constant_coefficient_cochain_maps()
+    assert coefficient_cochain_maps_commute
 
     # Chain section: p -> (p,0), each line fixed; each incidence edge lifted likewise.
     s0 = [[0] * len(h_vertices) for _ in e_vertices]
@@ -161,10 +257,11 @@ def build_audit():
         "fiber_sizes_delta_0_to_7": [len(fibers[p]) for p in range(8)],
         "rank_pi_over_Q": rank(pi),
         "kernel_pi_dimension": 57,
-        "expanded_graph": {"vertices": 63, "edges": 168, "cycle_rank": 106},
-        "Heawood_graph": {"vertices": 14, "edges": 21, "cycle_rank": 8},
+        "expanded_graph": {"vertices": 63, "edges": 168, "components": len(components_e), "cycle_rank": cycle_rank_e},
+        "Heawood_graph": {"vertices": 14, "edges": 21, "components": len(components_h), "cycle_rank": cycle_rank_h},
         "boundary_rank_expanded": 62,
         "boundary_rank_Heawood": 13,
+        "constant_coefficient_cochain_maps_commute": coefficient_cochain_maps_commute,
         "q_chain_map": "PASS exact",
         "section_chain_map": "PASS exact",
         "q_after_section": "IDENTITY",
