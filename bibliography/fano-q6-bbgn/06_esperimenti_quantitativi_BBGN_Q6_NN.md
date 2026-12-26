@@ -79,3 +79,31 @@ Valori `media ± IC95%` su 5 seed (`240` campioni: `120` train, `60` val calibra
 ### Raccomandazione motivata
 - **Mantenere**: (1) la partizione $1+7+7+49$ e la riduzione antipodale $C$ ($192 \to 96$ coppie) come parametrizzazione compatta; (2) la coppia di operatori $H_0 = B_0 + F_0$ e $L_1 = D_0 D_0^T + D_1^T D_1$ quando il segno dell'accoppiamento (omofilo vs eterofilo) è **appreso dai dati** (es. angoli $\theta_e$ apprendibili invece che segno forzato $-1$).
 - **Rimuovere / rendere condizionale**: il segno eterofilo forzato (*exchange-odd* hard-coded) sui compiti omofili o privi di simmetria antipodale, perché degrada severamente le prestazioni in Regime B.
+
+---
+
+## 6. Ablation Controllata sul Segno: Fisso vs Selezionato su Validazione vs Apprendibile
+
+**Script riproducibile:** `scripts/audits/q6_bbgn_sign_ablation_controlled.py`  
+**Output JSON:** `audits/Q6_BBGN_SIGN_ABLATION.json`  
+**Condizioni identiche:** 5 seed (`202601..202605`), split `120 / 60 / 60`, stalk $d=4$, riduzione antipodale a $96$ coppie, stessa testa ridge + calibrazione temperatura.
+
+| Profondità & Regime | Variante | Acc (`media ± IC95%`) | NLL | $E_{\text{Dir}}$ | Segno / $\gamma$ appreso o selezionato |
+|---|---|---:|---:|---:|---|
+| **$L=4$, Regime A** (eterofilo) | `Fixed_Sign_BBGN` | **$0.713 \pm 0.081$** | $0.589$ | $8.889$ | $\gamma_L=+1, \gamma_R=-1$ (fisso) |
+| **$L=4$, Regime A** | `Val_Selected_Sign_BBGN` | $0.697 \pm 0.095$ | **$0.581$** | $8.911$ | $\bar\gamma_R = -0.60$ |
+| **$L=4$, Regime A** | `Learnable_Sign_BBGN` | $0.703 \pm 0.064$ | $0.602$ | $19.983$ | $\bar\gamma_L = +0.39,\ \bar\gamma_R = -0.05$ |
+| **$L=4$, Regime B** (omofilo) | `Fixed_Sign_BBGN` | $0.713 \pm 0.028$ | $0.588$ | $8.830$ | $\gamma_L=+1, \gamma_R=-1$ (fisso) |
+| **$L=4$, Regime B** | `Val_Selected_Sign_BBGN` | **$0.813 \pm 0.030$** | **$0.428$** | $8.860$ | $\bar\gamma_R = +1.00$ (5/5 seed) |
+| **$L=4$, Regime B** | `Learnable_Sign_BBGN` | $0.737 \pm 0.052$ | $0.519$ | $19.333$ | $\bar\gamma_L = +0.43,\ \bar\gamma_R = +0.26$ |
+| **$L=16$, Regime A** (eterofilo) | `Fixed_Sign_BBGN` | $0.620 \pm 0.066$ | $0.663$ | $0.229$ | $\gamma_L=+1, \gamma_R=-1$ (fisso) |
+| **$L=16$, Regime A** | `Val_Selected_Sign_BBGN` | $0.627 \pm 0.053$ | $0.672$ | $0.167$ | $\bar\gamma_R = -0.20$ |
+| **$L=16$, Regime A** | `Learnable_Sign_BBGN` | **$0.653 \pm 0.028$** | **$0.631$** | $0.239$ | $\bar\gamma_L = +0.57,\ \bar\gamma_R = -0.25$ |
+| **$L=16$, Regime B** (omofilo) | `Fixed_Sign_BBGN` | $0.470 \pm 0.044$ | $0.731$ | $0.223$ | collasso per segno forzato |
+| **$L=16$, Regime B** | `Val_Selected_Sign_BBGN` | **$0.910 \pm 0.022$** | **$0.255$** | $0.122$ | $\bar\gamma_R = +1.00$ (5/5 seed) |
+| **$L=16$, Regime B** | `Learnable_Sign_BBGN` | $0.907 \pm 0.030$ | $0.259$ | $0.181$ | $\bar\gamma_L = +0.92,\ \bar\gamma_R = +0.71$ |
+
+### Conclusioni dell'ablation controllata
+1. **Il segno fisso collassa in profondità su segnali omofili ($L=16$, Regime B)**: `Fixed_Sign_BBGN` scende a **`0.470 ± 0.044`** (casuale), mentre `Val_Selected_Sign_BBGN` (`0.910 ± 0.022`) e `Learnable_Sign_BBGN` (`0.907 ± 0.030`) recuperano **+44 punti percentuali**.
+2. **In profondità su segnali eterofili ($L=16$, Regime A)**, `Learnable_Sign_BBGN` apprende autonomamente il segno opposto tra i settori ($\bar\gamma_L=+0.57, \bar\gamma_R=-0.25$) e ottiene la migliore accuratezza (`0.653 ± 0.028`) e la migliore NLL (`0.631`).
+3. **A bassa profondità ($L=4$, Regime B)**, la selezione discreta su validazione (`0.813`) batte l'ottimizzazione a gradiente a pochi passi (`0.737`), indicando che la scelta discreta $\gamma_R \in \{+1,-1\}$ o un miglior scheduling di ottimizzazione su $\gamma$ è preferibile a $L$ piccolo.
