@@ -243,9 +243,12 @@ def h1_and_extensions(label, a, b):
     equations = cocycle_system(group, mats)
     z_basis = nullspace_basis_gf2(equations, 5*len(group))
     b_basis = coboundary_basis(mats)
+    assert all(not ((row & v).bit_count() & 1)
+               for v in b_basis for row in equations)
     assert len(b_basis) <= len(z_basis)
     h1_basis = quotient_representatives(z_basis, b_basis)
     z_dim, b_dim, h_dim = len(z_basis), len(b_basis), len(h1_basis)
+    assert h_dim == z_dim - b_dim
     assert rank_gf2(equations) == 5*len(group)-z_dim
 
     print(f"{label}: dim Z1={z_dim}, dim B1={b_dim}, dim H1={h_dim}")
