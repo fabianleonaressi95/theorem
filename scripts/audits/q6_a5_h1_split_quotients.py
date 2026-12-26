@@ -9,6 +9,7 @@ compute a basis of H^1, and audit all extension classes.
 All arithmetic is exact over F2; no external packages are required.
 """
 from collections import Counter, deque
+from itertools import product
 
 S_A = ((0,0,1,0),(1,0,0,0),(0,1,0,0),(0,0,0,1))
 S_B = ((1,0,0,0),(0,1,0,0),(1,1,1,1),(0,0,1,0))
@@ -76,6 +77,58 @@ def class_representatives(group):
         for k in cls:
             remaining.pop(k, None)
     return out
+
+
+def paired_group_map(a1, b1, a2, b2):
+    """Match elements represented by the same generator words."""
+    I = ident(len(a1))
+    seen, todo = {key(I): (I, I)}, deque([(I, I)])
+    while todo:
+        x, y = todo.popleft()
+        for g1, g2 in ((a1, a2), (b1, b2)):
+            xx, yy = mm(x, g1), mm(y, g2)
+            if key(xx) not in seen:
+                seen[key(xx)] = (xx, yy)
+                todo.append((xx, yy))
+    assert len(seen) == 60
+    return seen
+
+
+def sylow_four(group):
+    involutions = [g for g in group if element_order(g) == 2]
+    I = ident(len(group[0]))
+    for x in involutions:
+        for y in involutions:
+            if x != y and mm(x, y) == mm(y, x):
+                xy = mm(x, y)
+                if xy not in (I, x, y):
+                    return (I, x, y, xy)
+    raise AssertionError("Sylow V4 not found")
+
+
+def row_apply(v, M):
+    return tuple(sum(v[i]*M[i][j] for i in range(len(v))) % 2
+                 for j in range(len(v)))
+
+
+def has_regular_v4_vector(mats):
+    for v in product((0, 1), repeat=4):
+        orbit = [row_apply(v, M) for M in mats]
+        rows = [sum(bit << j for j, bit in enumerate(w)) for w in orbit]
+        if rank_gf2(rows) == 4:
+            return True
+    return False
+
+
+def check_projective_labels():
+    group_s = generated_group(S_A, S_B)
+    group_t = generated_group(T_A, T_B)
+    paired = paired_group_map(S_A, S_B, T_A, T_B)
+    v4_s = sylow_four(group_s)
+    v4_t = tuple(paired[key(g)][1] for g in v4_s)
+    assert has_regular_v4_vector(v4_s)
+    assert not has_regular_v4_vector(v4_t)
+    print("Sylow V4 restriction: S is regular/projective; T is not.")
 
 
 def rank_gf2(rows):
@@ -266,6 +319,7 @@ def h1_and_extensions(label, a, b):
 
 
 def main():
+    check_projective_labels()
     h1_and_extensions("W1+1", S_A, S_B)
     h1_and_extensions("W2+1", T_A, T_B)
     print("PASS: full-group GF(2) H1 and all W2+1 extension-class audits.")
