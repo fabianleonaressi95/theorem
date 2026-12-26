@@ -370,3 +370,68 @@ convention in Sections 3–4 is therefore
 with the same \(\eta\)-raising convention as the action. The audit's
 epsilon_pair routine now includes this factor. It is fixed algebraically,
 not tuned from the comparison output.
+
+
+## 12. First executed numerical decomposition (one link, one generator)
+
+The focused Actions workflow executed the complete decomposition for the
+canonical link \(e=(0,1)\) and generator index \(0\) (the first boost generator)
+on both the identity-link background and the existing non-flat background.
+This is a one-direction diagnostic, not the full \(192\times6\) covector.
+
+### Flat identity-link background
+
+\[
+\begin{aligned}
+\mathcal E_{(0,1),0}&=0.500000000000000,\\
+\mathcal B_{(0,1),0}&=0.500000000000000,\\
+\mathcal W_{(0,1),0}&=0,\\
+\mathcal B-\mathcal W&=0.500000000000000,\\
+R_{(0,1),0}&=0.
+\end{aligned}
+\]
+The action derivative splits as coframe sector \(0\) and curvature sector
+\(0.5\). For this sampled flat direction, the proposed boundary-minus-bulk
+decomposition matches exactly at displayed precision.
+
+### Existing non-flat background
+
+\[
+\begin{aligned}
+\mathcal E_{(0,1),0}&=0.5206975892022434,\\
+\mathcal E^{(e)}_{(0,1),0}&=-0.005928654522326908,\\
+\mathcal E^{(F)}_{(0,1),0}&=0.5266262437245703,\\
+\mathcal B_{(0,1),0}&=0.4869418533311116,\\
+\mathcal W_{(0,1),0}&=-0.011252591270369648,\\
+\mathcal B-\mathcal W&=0.49819444460148127,\\
+R_{(0,1),0}&=0.022503144600762137.
+\end{aligned}
+\]
+The curvature-sector discrepancy is
+\[
+\mathcal E^{(F)}-(\mathcal B-\mathcal W)
+=0.028431799123089074,
+\]
+and adding the independently computed coframe-sector derivative gives
+\[
+0.028431799123089074-0.005928654522326908
+=0.022503144600762166,
+\]
+agreeing with the reported total remainder up to floating-point rounding.
+
+### Interpretation
+
+The flat sample supports the sign, incidence and normalization conventions in
+this one direction. The non-flat sample **does not satisfy** the proposed
+boundary-minus-bulk identity: its residual is nonzero and decomposes into a
+curvature/quadrature/transport discrepancy plus the separately computed
+coframe-transport derivative. No universal equality is claimed. The next
+mathematical task is to derive these two non-flat contributions from the
+specific four-cube action quadrature and transport paths, rather than to
+calibrate or subtract the measured residual.
+
+The sample and four unit tests passed in GitHub Actions run
+51972091961 (workflow “Q6 Cartan boundary Whitney decomposition”). The test
+suite verifies finiteness and incidence, while the numerical sample supplies
+the explicit values above. The full 192-link by six-generator sweep remains
+unexecuted.
