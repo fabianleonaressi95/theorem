@@ -1,0 +1,197 @@
+# Q6 Palatini: cubical pairing between the Cartan 3-cochain and link variations
+
+## Status
+
+**PROPOSED DISCRETE PAIRING — NOT YET IDENTIFIED WITH THE ACTION GRADIENT.**
+
+This note defines a concrete, gauge-covariant candidate pairing for comparing the
+3-cochain
+\[
+(D_A B_h)(c^3),\qquad B_h=E\wedge_h E,
+\]
+with a link variation \(\delta A\) on each four-dimensional coordinate cube.
+It does not claim that the resulting scalar equals the derivative of the
+implemented logarithmic-holonomy action. That equality is the next numerical
+and analytic test.
+
+## 1. Correct cell dimensions
+
+The action routine **q6_four_cells()** enumerates
+\[
+\binom64 2^{6-4}=60
+\]
+oriented coordinate 4-cubes. The covariant coboundary routine
+**q6_three_cells()** enumerates
+\[
+\binom63 2^{6-3}=160
+\]
+oriented coordinate 3-cubes. The 240 squares are the 2-faces used to build
+\(B_h\). These are different cell families and must not be interchanged.
+
+Fix a 4-cube
+\[
+C=(b; i_0<i_1<i_2<i_3),
+\]
+with lower vertex \(b\) and ordered free axes
+\(I=(i_0,i_1,i_2,i_3)\). Write \(r\in\{0,1,2,3\}\) for a position
+in this ordered list and \(m=i_r\) for the corresponding transverse axis.
+
+Its two boundary 3-faces normal to \(m\) are denoted
+\(f_{m,0}\) and \(f_{m,1}\). Their oriented tangent axes are the increasing
+list \(I\setminus\{m\}\). The cochain value \((D_A B_h)(f_{m,s})\)
+is the output of **all_covariant_three_cell_residuals**, with the same base-point
+and upper-face transport conventions as that routine.
+
+## 2. Whitney reconstruction of the complementary 1-form
+
+Let \(\alpha_m(e)\in\mathfrak{so}(1,3)\) be the left-trivialized
+variation assigned to a positively oriented edge \(e\) parallel to \(m\).
+There are eight such edges in \(C\), indexed by the three transverse bits
+\(\epsilon\in\{0,1\}^{I\setminus\{m\}}\).
+
+Use the tensor-product lowest-order cubical Whitney reconstruction
+\[
+\alpha_m(x)=
+\sum_{\epsilon\in\{0,1\}^{3}}
+\left(\prod_{q\ne r}\lambda_{\epsilon_q}(x_q)\right)
+\alpha_m(e_{m,\epsilon}),
+\qquad
+\lambda_0(t)=1-t,\quad \lambda_1(t)=t.
+\]
+The normal Whitney shape function of the face at side \(s\) is
+\(\lambda_s(x_m)\). Consequently,
+\[
+\int_{[0,1]^4}
+\lambda_s(x_m)
+\prod_{q\ne r}\lambda_{\epsilon_q}(x_q)\,d^4x
+=\frac12\,\frac18=\frac1{16}.
+\]
+This fixes the quadrature weight; it is not an adjustable fit parameter.
+
+## 3. Orientation and gauge transport
+
+The orientation sign for moving the ordered 3-form tangent block past the
+normal 1-form is
+\[
+\sigma_r=(-1)^{3-r},
+\]
+because
+\[
+dx_{I\setminus\{i_r\}}\wedge dx_{i_r}
+=(-1)^{3-r}\,dx_{i_0}\wedge dx_{i_1}
+\wedge dx_{i_2}\wedge dx_{i_3}.
+\]
+
+All factors in a summand must be expressed in the 4-cube base frame. For each
+face, transport its 3-cochain value from the face's lower vertex to \(b\)
+using the same canonical monotone path convention as the existing cubical
+transport code. For each parallel edge, transport its Lie-algebra variation
+from the edge source to \(b\) by the adjoint action of the path transporter.
+The path ordering must be identical to **cell_path()** / **_path_to_face()**.
+
+Use the invariant internal epsilon contraction with exactly the same index
+raising convention as the Palatini action:
+\[
+\langle X,Y\rangle_\epsilon
+:=\epsilon_{abcd}X^{ab}Y^{cd},
+\]
+where the second internal index is raised/lowered using the repository's
+\(\eta=(-1,1,1,1)\) convention wherever the stored arrays are mixed-index
+rather than fully raised.
+
+## 4. Candidate cell pairing
+
+With \(\operatorname{PT}_{b\leftarrow f}\) and
+\(\operatorname{Ad}_{b\leftarrow e}\) denoting the just-specified transports,
+define
+\[
+\boxed{
+\mathsf P_C(D_A B_h,\alpha)
+=
+\sum_{r=0}^{3}\sigma_r\,
+\frac1{16}
+\sum_{s=0}^{1}
+\sum_{\epsilon\in\{0,1\}^{3}}
+\left\langle
+\operatorname{PT}_{b\leftarrow f_{i_r,s}}
+ (D_A B_h)(f_{i_r,s}),
+\operatorname{Ad}_{b\leftarrow e_{i_r,\epsilon}}
+ \alpha(e_{i_r,\epsilon})
+\right\rangle_\epsilon .
+}
+\]
+The global pairing is the sum over the 60 four-cubes:
+\[
+\mathsf P_{Q_6}(D_A B_h,\alpha)
+=\sum_{C\in q6\_four\_cells()}\mathsf P_C(D_A B_h,\alpha).
+\]
+
+This is the tensor-product Whitney integral of the reconstructed 3-form
+against the complementary reconstructed 1-form, with explicit cubical
+orientation, quadrature and base-point transport. Since adjacent 4-cubes share
+faces and edges, the global sum intentionally includes each 4-cube's local
+contribution; no quotient by incidence multiplicity is applied unless a
+separate global assembly convention proves it necessary.
+
+## 5. Comparison target
+
+For a fixed link \(e\) and Lie-algebra generator \(X\), let
+\(\alpha^{(e,X)}\) vanish on all other links and equal \(X\) on \(e\).
+The two scalar quantities to compare are:
+
+1. the analytic derivative
+\[
+\mathcal E_{e,X}
+=\left.\frac{d}{dt}\right|_{0}
+S_{\mathrm{Palatini}}[\exp(tX)U_e, E],
+\]
+computed by **action_directional_derivative_split(...)[total]**;
+
+2. the candidate weak-form value
+\[
+\mathcal W_{e,X}
+=\mathsf P_{Q_6}(D_A B_h,\alpha^{(e,X)}).
+\]
+
+The comparison must be performed for every one of the 192 links and all six
+real generators, first on the identity (flat) connection and then on the
+existing non-flat connection. Record signed values, absolute and relative
+residuals, and the maximum residual. Do not normalize either side after
+seeing the result. If the convention inherited from the variation
+\(\delta S=\int B\wedge D_A\delta A\) introduces an overall minus sign,
+that sign must be fixed in the derivation before examining the numerical
+outcome.
+
+## 6. Required checks before any identification claim
+
+- **Gauge covariance:** transform links, coframes and the test variation
+  together; the scalar pairing must be invariant.
+- **Orientation:** reverse a 4-cube orientation and verify the expected sign.
+- **Incidence:** verify that every local face and edge is attached to the
+  correct 4-cube and that the 60-cell sum has no accidental duplicate or
+  omission.
+- **Flat connection:** compare at \(U_e=I\), where the face logarithm
+  differential reduces to the holonomy differential at first order.
+- **Non-flat connection:** repeat with the existing non-flat links, retaining
+  all prefix, inverse-link and base-transport variations.
+- **Step-free derivative:** use the analytic forward derivative already
+  implemented; finite differences are a secondary independent check only.
+
+## 7. Epistemic boundary
+
+The following are distinct claims:
+
+- **PROVED BY DEFINITION:** the coefficient \(1/16\) is the exact integral
+  of the stated tensor-product Whitney shape functions on the unit 4-cube.
+- **PROVED BY DEFINITION:** the orientation sign is
+  \((-1)^{3-r}\) for the stated ordered coordinate convention.
+- **OPEN:** the candidate pairing is gauge covariant under the full implemented
+  non-abelian transport convention (must be tested in code).
+- **OPEN:** \(\mathcal E_{e,X}=\pm\mathcal W_{e,X}\) for the implemented
+  action and all link-generator directions.
+- **OPEN:** equality on non-flat backgrounds, a discrete integration-by-parts
+  theorem, and any continuum Palatini/Einstein--Cartan limit.
+
+In particular, this construction is a declared comparison map between a
+3-cochain and a link-space covector. It does not retroactively identify the
+160-component 3-cochain with the 1152-component link covector.
