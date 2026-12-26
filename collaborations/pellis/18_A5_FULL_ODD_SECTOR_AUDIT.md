@@ -41,7 +41,7 @@ The two real 3D irreducible characters of (A_5) are
 with (\varphi+\varphi'=1). Their inner products with (\chi_{Q^-}) are both
 \[
 \frac{1}{60}\left(32\cdot3+15\cdot8(-1)+20\cdot8\cdot0
-+12\cdot2(\varphi+\varphi')+12\cdot2(\varphi+\varphi')\right)
++12\cdot2\varphi+12\cdot2\varphi'\right)
 =\frac{96-120+24}{60}=0.
 \]
 Consequently,
