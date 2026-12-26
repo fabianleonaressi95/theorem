@@ -29,14 +29,14 @@ The reported double-precision estimates are
 \[
 \boxed{c_{\rm num}\approx 1.019437455870308\times10^{-3}},
 \qquad
-\boxed{C_{\rm num}\approx 7.339293734661183}.
+\boxed{C_{\rm num}\approx 7.339293734661184}.
 \]
 
 These are the smallest and largest computed generalized eigenvalues of \((K_6,D_6)\) on degrees 1--6. The estimated distortion ratio is
 
 \[
 \frac{C_{\rm num}}{c_{\rm num}}
-\approx 7199.35655924622.
+\approx 7199.356559235531.
 \]
 
 The computed restricted matrix \(K_6\) is positive definite in floating-point arithmetic; its smallest ordinary eigenvalue is approximately \(1.42103788085286\times10^{-2}\). The evaluation matrix has numerical rank 49.
