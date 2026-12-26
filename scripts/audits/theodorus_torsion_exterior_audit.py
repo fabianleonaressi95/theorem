@@ -4,7 +4,6 @@
 Uses only the Python standard library. Coefficients are pairs (a,b) denoting
 a + b*sqrt(2), so all matrix operations and the rank computation are exact.
 """
-
 from fractions import Fraction as F
 
 ZERO = (F(0), F(0))
@@ -51,8 +50,8 @@ def wedge_basis(form_mask, basis_mask):
     return (form_mask | basis_mask, wedge_sign(form_mask, basis_mask))
 
 
-def add_entry(M, i, j, value):
-    M[i][j] = add(M[i][j], value)
+def add_entry(matrix, i, j, value):
+    matrix[i][j] = add(matrix[i][j], value)
 
 
 def rank_over_qsqrt2(matrix):
@@ -84,7 +83,6 @@ def main():
     index = {mask: i for i, mask in enumerate(basis)}
     K = [[ZERO for _ in basis] for _ in basis]
 
-    # Creation plus adjoint for e123 and e456.
     for form_mask, coefficient in ((0b000111, ONE),
                                    (0b111000, SQRT2)):
         for mask in basis:
@@ -97,25 +95,25 @@ def main():
             add_entry(K, i, j, value)
             add_entry(K, j, i, value)
 
-    # Exact self-adjointness.
     assert all(K[i][j] == K[j][i]
                for i in range(64) for j in range(64))
 
-    # Exact rank over Q(sqrt(2)).
     rank = rank_over_qsqrt2(K)
     assert rank == 28, rank
 
-    # Since K is symmetric, Tr(K^2) = sum_ij K_ij^2.
     trace_square = ZERO
     for row in K:
         for value in row:
             trace_square = add(trace_square, mul(value, value))
     assert trace_square == (F(48), F(0)), trace_square
 
-    # Total-degree parity Gamma anticommutes with K.
+    # Gamma is diagonal with Gamma(e_I)=(-1)^|I| e_I.
     parity = [(-1) ** mask.bit_count() for mask in basis]
-    assert all(parity[i] * parity[j] * K[i][j] == neg(K[i][j])
-               for i in range(64) for j in range(64))
+    for i in range(64):
+        for j in range(64):
+            if K[i][j] != ZERO:
+                sign = parity[i] * parity[j]
+                assert sign == -1
 
     # The invariant block decomposition gives the exact characteristic
     # polynomial x^36 (x^2-3)^2 (x^2-1)^6 (x^2-2)^6.
