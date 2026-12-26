@@ -24,18 +24,20 @@ d\mu_L=\frac{\omega_L^5}{5!}
 
 For the oscillator normalization used in the five-mode construction, put
 \[
-\Omega=\sqrt{\beta\lambda},\qquad
-z=\Phi(q,p)=\frac{\sqrt{\Omega}\,q+i\,p/\sqrt{\Omega}}{\sqrt{20}},
+\Omega=\sqrt{\lambda_{\rm eff}}=\frac{\sqrt{12}}{a_s},\qquad
+\kappa=\beta_{\rm eff}\Omega,\qquad
+z=\Phi(q,p)=\frac{\sqrt{\kappa}\,q+i\,p/\sqrt{\kappa}}{\sqrt{20}},
 \]
 with the effective parameters understood in the corresponding five-mode reduction. On the Cartan-IV chart \(D_5\), define
 \[
 N(z)=1-2z^\dagger z+|z^Tz|^2.
 \]
-The established chart-level measure identity is
+The linear oscillator chart has Jacobian \(d^{10}z=20^{-5}d\mu_L\), equivalently \(d\mu_L=20^5d^{10}z\). In the chosen Bergman normalization, write \(dV_{B,D_5}=C_{D_5}N(z)^{-5}d^{10}z\); hence
 \[
-\Phi^*dV_{B,D_5}=N(\Phi(q,p))^{-5}\,d\mu_L.
+\Phi^*dV_{B,D_5}=C_{D_5}20^{-5}N(\Phi(q,p))^{-5}\,d\mu_L.
 \tag{1}
 \]
+The constant depends on the fixed metric/volume normalization and must not be silently dropped.
 Equation (1) is a density identity in the stated chart. It does **not** assert that \(\Phi\) is a global symplectomorphism; the previously established symplectic identification is local at the origin.
 
 ## 2. A necessary reduction step: a shell is not a curve restriction of a volume form
