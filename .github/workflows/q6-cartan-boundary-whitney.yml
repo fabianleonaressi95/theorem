@@ -1,0 +1,43 @@
+name: Q6 Cartan boundary Whitney decomposition
+
+on:
+  push:
+    paths:
+      - "audits/rgs_q6_cartan_boundary_whitney_decomposition.py"
+      - "audits/rgs_q6_cartan_cellwise_discrepancy.py"
+      - "audits/rgs_q6_cartan_analytic_variation.py"
+      - "audits/rgs_q6_cubical_cartan_3cochain.py"
+      - "audits/rgs_q6_link_cartan_feec.py"
+      - "tests/test_rgs_q6_cartan_boundary_whitney_decomposition.py"
+      - "tests/test_rgs_q6_cartan_cellwise_discrepancy.py"
+      - ".github/workflows/q6-cartan-boundary-whitney.yml"
+  pull_request:
+    paths:
+      - "audits/rgs_q6_cartan_boundary_whitney_decomposition.py"
+      - "audits/rgs_q6_cartan_cellwise_discrepancy.py"
+      - "audits/rgs_q6_cartan_analytic_variation.py"
+      - "audits/rgs_q6_cubical_cartan_3cochain.py"
+      - "audits/rgs_q6_link_cartan_feec.py"
+      - "tests/test_rgs_q6_cartan_boundary_whitney_decomposition.py"
+      - "tests/test_rgs_q6_cartan_cellwise_discrepancy.py"
+      - ".github/workflows/q6-cartan-boundary-whitney.yml"
+  workflow_dispatch:
+
+jobs:
+  boundary-whitney-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run one-link flat/non-flat global decomposition
+        run: python -m audits.rgs_q6_cartan_boundary_whitney_decomposition --max-links 1 --generator-indices 0
+      - name: Run cellwise decomposition on all 60 four-cubes
+        run: python -m audits.rgs_q6_cartan_cellwise_discrepancy --edge 0 1 --generator-index 0
+      - name: Run coordinate-axis stratified non-flat sweep (72 directions)
+        run: python -m audits.rgs_q6_cartan_cellwise_discrepancy --sweep --edge-indices 0 112 1 113 2 114 3 115 4 116 5 68 --generator-indices 0 1 2 3 4 5
+      - name: Run global boundary and Whitney tests
+        run: python -m unittest tests.test_rgs_q6_cartan_boundary_whitney_decomposition -v
+      - name: Run cellwise reconciliation tests
+        run: python -m unittest tests.test_rgs_q6_cartan_cellwise_discrepancy -v
