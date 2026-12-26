@@ -144,3 +144,25 @@ Valori `media ± IC95%` su 5 seed (`240` campioni: `120` train, `60` val calibra
 | **$L=16$, Regime B** | `Learnable − ValSel` | $-0.003 \pm 0.061$ | 2/5 | $+0.004 \pm 0.108$ | `[+0.017, -0.050, -0.050, 0.000, +0.067]` |
 
 **Lettura statistica rigorosa:** il guadagno di `Val_Selected` e `Learnable` su `Fixed_Sign` in **Regime B** ($+10.0\%$ a $L=4$ per `Val_Selected`; $+43.7\%$ / $+44.0\%$ a $L=16$, **5/5 seed**) è statisticamente significativo ($p < 0.05$, IC 95% $t$-appaiato interamente positivo). In **Regime A**, le differenze tra le tre varianti hanno IC 95% che attraversa lo zero e non risultano statisticamente significative su $n=5$ seed.
+
+---
+
+## 8. Replica a 20 Seed con Correzione Holm–Bonferroni (12 Test Globali)
+
+**Script:** `scripts/audits/q6_bbgn_sign_20seed_holm.py` (`202601..202620`, $df=19$, $t_{0.975,19}=2.093$)  
+**Output JSON:** `audits/Q6_BBGN_SIGN_20SEED_HOLM.json`
+
+| Condizione | Confronto appaiato | $\Delta\text{Acc}$ (`media ± IC95%`) | Vittorie | $p_{\text{raw}}$ (Acc) | $p_{\text{Holm}}$ (Acc) | $\Delta\text{NLL}$ | $p_{\text{Holm}}$ (NLL) |
+|---|---|---:|---:|---:|---:|---:|---:|
+| **$L=4$, Regime A** | `Learnable − Fixed` | $+0.010 \pm 0.033$ | 11/20 | $0.5363$ | $1.000$ | $-0.005$ | $1.000$ |
+| **$L=4$, Regime A** | `ValSelected − Fixed` | $+0.012 \pm 0.028$ | 8/20 | $0.3953$ | $1.000$ | $-0.004$ | $1.000$ |
+| **$L=4$, Regime B** | `Learnable − Fixed` | **$+0.068 \pm 0.036$** | **17/20** | $7.71\times 10^{-4}$ | **$0.00694$** | $-0.097$ | **$5.22\times 10^{-5}$** |
+| **$L=4$, Regime B** | `ValSelected − Fixed` | **$+0.093 \pm 0.036$** | **18/20** | $3.01\times 10^{-5}$ | **$3.01\times 10^{-4}$** | $-0.137$ | **$4.12\times 10^{-6}$** |
+| **$L=4$, Regime B** | `Learnable − ValSel` | $-0.025 \pm 0.025$ | 6/20 | $0.0478$ | $0.3824$ (NS) | $+0.039$ | $0.0668$ (NS) |
+| **$L=16$, Regime A** | `Learnable − Fixed` | $+0.023 \pm 0.028$ | 13/20 | $0.1023$ | $0.7164$ (NS) | $-0.022$ | $0.8829$ (NS) |
+| **$L=16$, Regime A** | `ValSelected − Fixed` | $+0.007 \pm 0.025$ | 3/20 | $0.5848$ | $1.000$ | $-0.009$ | $1.000$ |
+| **$L=16$, Regime B** | `Learnable − Fixed` | **$+0.422 \pm 0.021$** | **20/20** | $4.44\times 10^{-20}$ | **$5.32\times 10^{-19}$** | $-0.480$ | **$3.49\times 10^{-15}$** |
+| **$L=16$, Regime B** | `ValSelected − Fixed` | **$+0.436 \pm 0.024$** | **20/20** | $2.49\times 10^{-19}$ | **$2.74\times 10^{-18}$** | $-0.501$ | **$6.40\times 10^{-18}$** |
+| **$L=16$, Regime B** | `Learnable − ValSel` | $-0.014 \pm 0.018$ | 4/20 | $0.1216$ | $0.7296$ (NS) | $+0.021$ | $1.000$ |
+
+**Esito della replica a 20 seed:** tutti i guadagni su **Regime B** rispetto al segno fisso sopravvivono alla correzione globale di Holm–Bonferroni ($p_{\text{Holm}} \le 0.00694$ a $L=4$; $p_{\text{Holm}} < 10^{-17}$ a $L=16$); la differenza tra `Learnable` e `ValSelected` a $L=4$ non è significativa dopo correzione Holm ($p_{\text{Holm}} = 0.3824$); in **Regime A** nessuna differenza raggiunge la significatività dopo correzione.
