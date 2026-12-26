@@ -635,3 +635,77 @@ non-flat remainder remains nonzero. The next extension is to repeat this
 transport-resolved analysis over the full \(192\times6\) link-generator
 covector, or first over a stratified sample of links that separates edge
 position and incidence type.
+
+
+## 15. Coordinate-axis stratified link/generator sweep
+
+The optimized incident-cell audit was extended to two link positions for each
+of the six coordinate directions, with all six Lorentz generators at every
+selected link. The reproducible sample is:
+
+| Coordinate axis | Selected links | Directions |
+|---:|:---|---:|
+| 0 | (0,1), (32,33) | 12 |
+| 1 | (0,2), (32,34) | 12 |
+| 2 | (0,4), (32,36) | 12 |
+| 3 | (0,8), (32,40) | 12 |
+| 4 | (0,16), (32,48) | 12 |
+| 5 | (0,32), (16,48) | 12 |
+| **Total** | **12 links** | **72** |
+
+Every direction was evaluated on its ten incident 4-cubes. The workflow
+completed successfully in Actions run
+[\#45](https://github.com/actions/runs/51998161810), including the global
+boundary/Whitney tests and the cellwise reconciliation tests.
+
+Across the 72 sampled link-generator directions on the existing non-flat
+background:
+
+\[
+\begin{aligned}
+\max |R| &= 0.06553958272081341,\\
+\operatorname{mean}|R| &= 0.021470314385979006,\\
+\max |\mathcal E^{e\text{-transport}}
++\mathcal E^{F\text{-base-transport}}|
+&=0.04939911028313332,\\
+\max |\mathcal E^{F\text{-holonomy/log}}-(\mathcal B-\mathcal W)|
+&=0.039509092812127555.
+\end{aligned}
+\]
+
+The axis-resolved mean absolute remainders are:
+
+| Axis | Mean \(|R|\) | Maximum \(|R|\) |
+|---:|---:|---:|
+| 0 | 0.016672129592400844 | 0.03517156863668085 |
+| 1 | 0.02278452443635483 | 0.04296198118025341 |
+| 2 | 0.01903695252511988 | 0.044382083830879306 |
+| 3 | 0.02554774873069641 | 0.04337960329439399 |
+| 4 | 0.016053215730581764 | 0.050297327439402954 |
+| 5 | 0.028727315300720316 | 0.06553958272081341 |
+
+The generator-resolved mean absolute remainders are:
+
+| Generator | Mean \(|R|\) | Maximum \(|R|\) |
+|---:|---:|---:|
+| 0 | 0.02301359728627135 | 0.05303099642740789 |
+| 1 | 0.025798988649549773 | 0.050297327439402954 |
+| 2 | 0.018839961291045187 | 0.06553958272081341 |
+| 3 | 0.02268764600649552 | 0.046277095967401614 |
+| 4 | 0.019551720269331455 | 0.032435557038711225 |
+| 5 | 0.01892997281318076 | 0.03517156863668085 |
+
+The nonzero remainder persists on every coordinate axis in this sample.
+Its decomposition is not uniform: some directions are dominated by the
+explicit coframe/base-transport terms, while others retain a substantial
+holonomy/log versus Whitney gap. In particular, the maximum sampled
+holonomy/Whitney gap is \(0.039509092812127555\), so the small gap observed
+for the original link \((0,1)\), generator 0, is not representative of
+all directions.
+
+This is a coordinate-axis stratified diagnostic, not the full
+\(192\times6=1152\) link-generator covector. It establishes neither a
+universal bound nor a discrete integration-by-parts identity. The next
+mathematical target is to identify the local algebraic source of the
+holonomy/log–Whitney mismatch, now that the explicit transport contribution
+has been separated across all six coordinate directions.
