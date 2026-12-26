@@ -177,6 +177,83 @@ for label, six_action in (("E1",sym_cols),("E2",dual6_cols)):
             quotient_reps.append(r)
         if len(quotient_reps)==z_dim-b_dim: break
     assert len(quotient_reps)==z_dim-b_dim
+    # Lift each cohomology representative to a 6D extension.
+    # With row-action block matrices R_g=[[1,b_g],[0,A_g]], set
+    # b_g = z(g)^T A_g; this converts the left cocycle for A_g^{-T}
+    # into the extension identity b_gh=b_h+b_g A_h.
+    def block_extension(A,b):
+        return ((1,)+tuple(b),)+tuple((0,)+tuple(row) for row in A)
+    def mul6(A,B):
+        return tuple(tuple(sum(A[i][k]*B[k][j] for k in range(6))%2
+                           for j in range(6)) for i in range(6))
+    def inv6(A):
+        aug=[list(A[i])+[int(i==j) for j in range(6)] for i in range(6)]
+        for c in range(6):
+            p=next(i for i in range(c,6) if aug[i][c])
+            aug[c],aug[p]=aug[p],aug[c]
+            for i in range(6):
+                if i!=c and aug[i][c]: aug[i]=[x^y for x,y in zip(aug[i],aug[c])]
+        return tuple(tuple(row[6:]) for row in aug)
+    def order6(A):
+        X=identity(6)
+        for n in range(1,121):
+            X=mul6(X,A)
+            if X==identity(6): return n
+        raise AssertionError("element order exceeds 120")
+    def fixed_odd(R):
+        A=tuple(tuple(R[i+1][j+1] for j in range(5)) for i in range(5))
+        b=tuple(R[0][j+1] for j in range(5))
+        return sum(1 for xcode in range(32)
+                   if tuple((b[j]^sum(((xcode>>k)&1)*A[k][j] for k in range(5))%2)
+                            for j in range(5))==tuple((xcode>>j)&1 for j in range(5)))
+    class_reps=None
+    for class_index, rep in enumerate([identity(6)]):
+        pass
+    ext_results=[]
+    for mask in range(1<<len(quotient_reps)):
+        zcode=0
+        for i,rep in enumerate(quotient_reps):
+            if (mask>>i)&1: zcode^=rep
+        zs=tuple((zcode>>i)&1 for i in range(5))
+        zt=tuple((zcode>>(5+i))&1 for i in range(5))
+        bs=tuple(sum(zs[k]*Qs[k][j] for k in range(5))%2 for j in range(5))
+        bt=tuple(sum(zt[k]*Qt[k][j] for k in range(5))%2 for j in range(5))
+        Rs=block_extension(Qs,bs); Rt=block_extension(Qt,bt)
+        # Verify the defining relations and enumerate the full group.
+        assert mul6(Rs,Rs)==identity(6)
+        assert mul6(mul6(Rt,Rt),Rt)==identity(6)
+        st6=mul6(Rs,Rt); st6p=identity(6)
+        for _ in range(5): st6p=mul6(st6p,st6)
+        assert st6p==identity(6)
+        group={identity(6)}; todo=[identity(6)]
+        while todo:
+            x=todo.pop()
+            for g in (Rs,Rt):
+                y=mul6(x,g)
+                if y not in group: group.add(y); todo.append(y)
+        assert len(group)==60, (label,mask,len(group))
+        # Conjugacy classes, obtained intrinsically in the generated group.
+        remaining=set(group); classes=[]
+        while remaining:
+            g=next(iter(remaining))
+            cls={mul6(mul6(h,g),inv6(h)) for h in group}
+            classes.append(cls); remaining-=cls
+        classes.sort(key=lambda C:(order6(next(iter(C))),len(C)))
+        class_data=[]
+        for C in classes:
+            rep=next(iter(C)); class_data.append((len(C),order6(rep),fixed_odd(rep)))
+        assert sorted((n,o) for n,o,_ in class_data)==[(1,1),(12,5),(12,5),(15,2),(20,3)]
+        theta2=next(v for n,o,v in class_data if o==2)
+        theta3=next(v for n,o,v in class_data if o==3)
+        theta5=sorted(v for n,o,v in class_data if o==5)
+        # Character multiplicities are equal to zero iff the exact
+        # sqrt(5)-coefficient and rational part both vanish.
+        m3_zero=(theta5[0]==theta5[1] and 96-15*theta2+12*theta5[0]==0)
+        ext_results.append((mask,tuple(class_data),m3_zero))
+    print(f"{label}: extension classes (mask, (class size, order, Theta), m3=m3'=0) = {ext_results}")
+    assert len(ext_results)==(1<< (z_dim-b_dim))
+    assert all(len(data)==5 for _,data,_ in ext_results)
+
     print(f"{label}: rank(relator constraints)={10-z_dim}; dim Z1={z_dim}; dim B1={b_dim}; dim H1={z_dim-b_dim}")
     print(f"{label}: quotient cocycle representatives (10-bit; low 5=z(s), high 5=z(t)) = {quotient_reps}")
 
