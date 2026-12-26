@@ -26,18 +26,6 @@ def fixed_by_reflection(k):
     return coeff[k]
 
 
-def multiplicity(k, character_at_rotation, character_at_reflection):
-    dim = comb(6, k)
-    rot_fixed = fixed_by_rotation(k)
-    refl_fixed = fixed_by_reflection(k)
-    # D5 conjugacy classes: 1 (size 1), {r,r^-1} (size 2),
-    # {r^2,r^-2} (size 2), reflections (size 5).
-    # All reflections are conjugate because the polygon has odd order.
-    return (dim + 2 * rot_fixed * character_at_rotation
-            + 2 * rot_fixed * character_at_reflection
-            + 5 * refl_fixed * character_at_reflection) / 10
-
-
 def main():
     odd_weights = (1, 3, 5)
     # The sign representation is trivial on rotations and -1 on reflections.
