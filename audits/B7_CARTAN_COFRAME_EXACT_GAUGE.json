@@ -1,0 +1,49 @@
+{
+  "audit": "B7_CARTAN_COFRAME_EXACT_GAUGE",
+  "exact_equatorial_gauge_proof": {
+    "exact_rational_verification": true,
+    "weierstrass_delta": {
+      "t": "1/5",
+      "cos_delta": "12/13",
+      "sin_delta": "5/13"
+    },
+    "algebraic_reason": "SO(2) is abelian; G2=R(-delta) on {L_i}, G1=R(-delta) on {b_i}, G0=R(-delta) on B commutes with lower-star transports and shifts e_i right-face maps by R(-delta)."
+  },
+  "cartan_structure_equation_T_eq_d_alpha_theta": {
+    "0_flat_alpha_0": {
+      "total_cartan_torsion_frobenius": 3.246888594940618,
+      "upper_faces_mean_norm": 0.8677674782351161,
+      "lower_faces_mean_norm": 0.8677674782351161,
+      "max_face_norm": 0.8677674782351165,
+      "min_face_norm": 0.8677674782351161
+    },
+    "1_pure_hinge_eta": {
+      "total_cartan_torsion_frobenius": 6.125121657294927e-16,
+      "upper_faces_mean_norm": 9.890608931068427e-17,
+      "lower_faces_mean_norm": 1.6775655864257918e-16,
+      "max_face_norm": 2.7755575615628914e-16,
+      "min_face_norm": 0.0
+    },
+    "2_bgtd_levi_civita_alpha_LC": {
+      "total_cartan_torsion_frobenius": 0.6705914200455556,
+      "upper_faces_mean_norm": 0.17922309573719145,
+      "lower_faces_mean_norm": 0.1792230957371914,
+      "max_face_norm": 0.17922309573719192,
+      "min_face_norm": 0.17922309573719114
+    },
+    "3_bgtd_plus_equatorial_tau_0.25": {
+      "total_cartan_torsion_frobenius": 1.0187390314734979,
+      "upper_faces_mean_norm": 0.17922309573719145,
+      "lower_faces_mean_norm": 0.34079377675576417,
+      "max_face_norm": 0.34079377675576494,
+      "min_face_norm": 0.1792230957371913
+    },
+    "4_bgtd_plus_apex_antisym_tau_0.25": {
+      "total_cartan_torsion_frobenius": 1.4753363599803389,
+      "upper_faces_mean_norm": 0.1741000163570263,
+      "lower_faces_mean_norm": 0.5297494913651463,
+      "max_face_norm": 0.5297494913651468,
+      "min_face_norm": 0.17410001635702604
+    }
+  }
+}
