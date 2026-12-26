@@ -32,9 +32,9 @@ def audit():
             "kappa_samples": [row["kappa"] for row in rows],
             "rank_A_at_all_samples": n,
             "lambda_min_Delta1_samples": vals,
-            "dirac_gap_samples": [v ** 0.5 for v in vals],
+            "dirac_gap_samples": [round(v ** 0.5, 6) for v in vals],
             "sampled_min_lambda": min(vals),
-            "sampled_min_dirac_gap": min(vals) ** 0.5,
+            "sampled_min_dirac_gap": round(min(vals) ** 0.5, 6),
             "sampled_monotone_nondecreasing": all(
                 vals[i] <= vals[i + 1] for i in range(len(vals) - 1)
             ),
