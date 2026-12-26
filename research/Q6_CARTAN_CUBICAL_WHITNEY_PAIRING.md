@@ -262,3 +262,45 @@ The implementation plan must therefore proceed in this order:
 
 Until then the pairing is a **well-defined candidate weak-form comparison**,
 not a proved discrete Palatini field equation.
+
+
+## 9. Exact incidence boundary of the 60-cube action chain
+
+The non-closure warning can be sharpened combinatorially. Give every one of
+the 60 coordinate 4-cubes its increasing-axis orientation and coefficient
+\(+1\), exactly as in the current q6_four_cells() sum. For a 4-cube with
+ordered axes \(I=(i_0<i_1<i_2<i_3)\), its cubical boundary is
+\[
+\partial C
+=\sum_{r=0}^{3}(-1)^r
+\bigl(C_{r,+}-C_{r,-}\bigr).
+\]
+
+Fix any 3-cube with free-axis set \(J\), \(|J|=3\), and fixed bits
+\(s_m\in\{0,1\}\) on the three complementary axes \(m\notin J\). It is a
+boundary face of exactly three of the selected 4-cubes: for each
+\(m\notin J\), free the axis \(m\) and retain the other two fixed bits.
+Its coefficient in the total boundary is therefore
+\[
+c(J,s)=
+\sum_{m\notin J}
+(-1)^{\,|\{j\in J:j<m\}|}(2s_m-1).
+\]
+The three summands are independently \(+1\) or \(-1\), since the three fixed
+bits vary independently. Hence this coefficient is never zero. For each
+fixed \(J\), among its eight choices of fixed bits the distribution is:
+one coefficient \(+3\), one coefficient \(-3\), three coefficients \(+1\),
+and three coefficients \(-1\). Across all 20 choices of \(J\), the 160
+oriented 3-cubes have boundary-coefficient distribution
+\[
+\#(c=+3)=20,\quad \#(c=-3)=20,\quad
+\#(c=+1)=60,\quad \#(c=-1)=60.
+\]
+Thus the unweighted sum of the 60 positively oriented coordinate 4-cubes is
+**not a 4-cycle**, and in fact every one of the 160 3-cubes has nonzero
+incidence coefficient. Any integration-by-parts comparison must retain this
+boundary chain (and its gauge transports); it cannot discard it as an
+unverified cancellation.
+
+This is a chain-level incidence result, independent of the numerical
+connection, coframes, logarithm truncation, or floating-point implementation.
