@@ -93,7 +93,7 @@ Use the invariant internal epsilon contraction with exactly the same index
 raising convention as the Palatini action:
 \[
 \langle X,Y\rangle_\epsilon
-:=\epsilon_{abcd}X^{ab}Y^{cd},
+:=\frac12\epsilon_{abcd}X^{ab}Y^{cd},
 \]
 where the second internal index is raised/lowered using the repository's
 \(\eta=(-1,1,1,1)\) convention wherever the stored arrays are mixed-index
@@ -346,3 +346,27 @@ coframe-sector derivative is retained separately and why the remainder
 cannot yet be called a pure curvature quadrature error. A genuine discrete
 integration-by-parts theorem would have to account for this transport
 dependence and the different cell-average versus Whitney quadratures.
+
+
+## 11. Internal bivector normalization correction
+
+The executable square cochain face_wedge_coframe stores the raw
+antisymmetric tensor
+\[
+B_{\mathrm{raw}}^{ab}=E_i^aE_j^b-E_i^bE_j^a
+\]
+with no factor \(1/2\). The action, however, contracts the ordered
+directional product \(e_p^a e_r^b\) only for \(p<r\). Since
+\[
+\epsilon_{abcd}B_{\mathrm{raw}}^{ab}F^{cd}
+=2\epsilon_{abcd}e_p^a e_r^bF^{cd},
+\]
+the comparison pairing must include a factor \(1/2\). The contraction
+convention in Sections 3–4 is therefore
+\[
+\langle B_{\mathrm{raw}},X\rangle_\epsilon
+=\frac12\epsilon_{abcd}B_{\mathrm{raw}}^{ab}X^{cd},
+\]
+with the same \(\eta\)-raising convention as the action. The audit's
+epsilon_pair routine now includes this factor. It is fixed algebraically,
+not tuned from the comparison output.
