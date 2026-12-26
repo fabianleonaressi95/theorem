@@ -114,3 +114,34 @@ S^2\text{ (cubo inscritto)}
 \to PG(2,\mathbb F_2).
 \]
 La costruzione produce il piano di Fano come geometria del ciclo-spazio del grafo quoziente. Non afferma un'immersione di Fano in \(\mathbb{RP}^2\). Le dodici facce triangolari forniscono la cellulation antipodale; i sette punti di Fano sono invece i sette cicli binari non nulli del suo grafo quoziente \(K_4\), non i sei triangoli-orbita.
+
+
+## Raffinamento geometrico: i sette punti Fano come quattro esagoni e tre coppie di quadrati
+
+Nuovo file: research/vesica_fano_12_triangle_linearization/fano_hexagons_square_pairs.md.
+
+La copertura a due fogli \(Q_3\to K_4\) permette di sollevare:
+- i quattro triangoli di \(K_4\) in quattro cicli esagonali antipodalmente invarianti sul cubo sferico;
+- i tre cicli Hamiltoniani di \(K_4\) in tre coppie di facce quadrate opposte.
+
+Quindi i sette elementi non nulli dello spazio dei cicli hanno una realizzazione geometrica concreta:
+\[
+7=4\text{ esagoni sferici}+3\text{ coppie antipodali di quadrati}.
+\]
+La costruzione contiene in particolare i sei quadrati e due esagoni distinti richiesti nel programma iniziale; la simmetria completa del cubo ne forza altri due.
+
+Con la numerazione Fano già fissata, le sette rette diventano:
+\[
+\begin{array}{lll}
+(H_{ABC},H_{ABD},S_{ACBD}),&
+(H_{ABC},H_{ACD},S_{ABCD}),\\
+(H_{ABD},H_{ACD},S_{ABDC}),&
+(S_{ACBD},H_{ACD},H_{BCD}),\\
+(H_{ABC},S_{ABDC},H_{BCD}),&
+(H_{ABD},S_{ABCD},H_{BCD}),\\
+(S_{ACBD},S_{ABCD},S_{ABDC}).
+\end{array}
+\]
+Qui \(H\) indica il sollevamento esagonale di un triangolo del quoziente; \(S\) indica la coppia antipodale di facce che solleva un ciclo Hamiltoniano. Le rette sono relazioni di somma simmetrica fra cicli, non ancora configurazioni classiche di Pascal/Pappo/Desargues.
+
+Il confronto con Pascal, Pappo e Desargues resta il passo successivo: richiede una proiezione e una mappa d'incidenza esplicite, non una semplice analogia visiva.
