@@ -190,6 +190,7 @@ def decompose_direction(links, label, varied_key, generator_index,
             "coframe_transport_sector": three_sector["coframe_transport_sector"],
             "curvature_base_transport_sector": three_sector["curvature_base_transport_sector"],
             "curvature_holonomy_log_sector": three_sector["curvature_holonomy_log_sector"],
+            "three_sector_total": three_sector["total"],
             "three_sector_reconciliation_error": three_sector["total"] - split["total"],
             "curvature_sector_reconciliation_error": (
                 three_sector["curvature_base_transport_sector"]
