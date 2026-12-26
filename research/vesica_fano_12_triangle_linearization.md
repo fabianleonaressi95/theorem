@@ -72,3 +72,16 @@ L'audit `antipodal_chart_audit.md` mostra che la griglia originaria di tre quadr
 La conseguenza è che il quoziente astratto \(W/R\) resta un modello algebrico, ma non è ancora il quoziente geometrico della partizione proposta. Prima di derivare Fano occorre scegliere una cellulation antipodalmente invariante (per esempio con un numero pari di settori longitudinali per fascia) e una regola delle diagonali equivarante.
 
 Questo audit corregge esplicitamente la precedente identificazione geometrica; non modifica il certificato algebrico Fano.
+
+
+## Nuova cellulation antipodalmente invariante: cubo inscritto
+
+La soluzione che conserva esattamente **sei quadrilateri e dodici triangoli** è la proiezione radiale della superficie di un cubo centrato nell'origine sulla sfera. Le sei facce del cubo diventano sei celle sferiche; ogni faccia viene divisa in due triangoli con diagonali scelte equivariantemente sulle facce opposte. L'antipodalità accoppia esattamente i dodici triangoli in sei orbite.
+
+Riferimenti interni:
+- `research/vesica_fano_12_triangle_linearization/cube_sphere_antipodal_cellulation.md`: definizione della cellulation.
+- `research/vesica_fano_12_triangle_linearization/quotient_chain_complex.md`: complesso cellulare del quoziente antipodale.
+
+Il quoziente è una cellulation di \(\mathbb{RP}^2\) con 4 vertici, 9 spigoli e 6 facce triangolari. Le matrici di bordo soddisfano \(D_1D_2=0\), con ranghi 3 e 5; la omologia su \(\mathbb F_2\) ha dimensioni \((1,1,1)\). Questo è un risultato combinatorio esatto, ma **non** è ancora il piano di Fano: il quoziente reale \(\mathbb{RP}^2\) e il piano finito \(PG(2,\mathbb F_2)\) sono oggetti distinti.
+
+La precedente proposta di suddividere le fasce in sei settori longitudinali è superata come soluzione preferita: il cubo inscritto conserva direttamente il numero desiderato di sei celle e dodici triangoli.
