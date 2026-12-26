@@ -2,7 +2,7 @@
 
 ## Status and reproducibility
 
-**EXACT_ASSEMBLY_IDENTITY (within the implemented finite-dimensional action and floating-point tolerance):** the action-matched cubical 2+2 contraction agrees with the implemented Palatini curvature-sector directional derivative in all 144 sampled link-generator cases for both placement conventions when the curvature is averaged over all four complementary faces, the bivector is built from cell-averaged coframes, and the full derivative of transport is included.
+**NUMERIC (CI-verified):** the action-matched cubical 2+2 contraction agrees with the implemented Palatini curvature-sector directional derivative in all 144 sampled link-generator cases for both placement conventions when the curvature is averaged over all four complementary faces, the bivector is built from cell-averaged coframes, and the full derivative of transport is included.
 
 CI: [run #18](https://github.com/fabianleonaressi95/theorem/actions/runs/47162638980), commit `4b28c5c0685346e6344ed62ec2204b73dfe51e38`. The 16-way audit evaluated 2,304 cases; the matched-kernel and factorial tests passed (5 tests). The full matrix is a numerical computation using the implemented 80-term logarithm polynomial, up to floating-point arithmetic.
 
