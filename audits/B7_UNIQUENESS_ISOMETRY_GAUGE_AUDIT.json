@@ -1,0 +1,178 @@
+{
+  "audit": "B7_UNIQUENESS_ISOMETRY_GAUGE_AUDIT",
+  "expanded_minimality": {
+    "box": "a=1, b in [1,15], c in [1,20], d in [1,20], r in [1,8] (48,000 vectors)",
+    "total_positive_F1_solutions": 632,
+    "unique_min_by_sum_q": {
+      "vec": [
+        1,
+        6,
+        11,
+        8,
+        3
+      ],
+      "sum_q": 50,
+      "trace_L0": 1646,
+      "min_F1": 2,
+      "max_F1": 194
+    },
+    "unique_min_by_trace_L0": {
+      "vec": [
+        1,
+        6,
+        11,
+        8,
+        3
+      ],
+      "sum_q": 50,
+      "trace_L0": 1646,
+      "min_F1": 2,
+      "max_F1": 194
+    },
+    "top5_by_sum_q": [
+      {
+        "vec": [
+          1,
+          6,
+          11,
+          8,
+          3
+        ],
+        "sum_q": 50,
+        "trace_L0": 1646,
+        "min_F1": 2,
+        "max_F1": 194
+      },
+      {
+        "vec": [
+          1,
+          6,
+          11,
+          8,
+          4
+        ],
+        "sum_q": 52,
+        "trace_L0": 1744,
+        "min_F1": 2,
+        "max_F1": 194
+      },
+      {
+        "vec": [
+          1,
+          6,
+          11,
+          8,
+          5
+        ],
+        "sum_q": 54,
+        "trace_L0": 1870,
+        "min_F1": 2,
+        "max_F1": 194
+      },
+      {
+        "vec": [
+          1,
+          6,
+          11,
+          8,
+          6
+        ],
+        "sum_q": 56,
+        "trace_L0": 2024,
+        "min_F1": 2,
+        "max_F1": 194
+      },
+      {
+        "vec": [
+          1,
+          7,
+          13,
+          9,
+          3
+        ],
+        "sum_q": 57,
+        "trace_L0": 2202,
+        "min_F1": 6,
+        "max_F1": 275
+      }
+    ],
+    "top5_by_trace_L0": [
+      {
+        "vec": [
+          1,
+          6,
+          11,
+          8,
+          3
+        ],
+        "sum_q": 50,
+        "trace_L0": 1646,
+        "min_F1": 2,
+        "max_F1": 194
+      },
+      {
+        "vec": [
+          1,
+          6,
+          11,
+          8,
+          4
+        ],
+        "sum_q": 52,
+        "trace_L0": 1744,
+        "min_F1": 2,
+        "max_F1": 194
+      },
+      {
+        "vec": [
+          1,
+          6,
+          11,
+          8,
+          5
+        ],
+        "sum_q": 54,
+        "trace_L0": 1870,
+        "min_F1": 2,
+        "max_F1": 194
+      },
+      {
+        "vec": [
+          1,
+          6,
+          11,
+          8,
+          6
+        ],
+        "sum_q": 56,
+        "trace_L0": 2024,
+        "min_F1": 2,
+        "max_F1": 194
+      },
+      {
+        "vec": [
+          1,
+          7,
+          13,
+          9,
+          3
+        ],
+        "sum_q": 57,
+        "trace_L0": 2202,
+        "min_F1": 6,
+        "max_F1": 275
+      }
+    ]
+  },
+  "isometric_automorphisms": {
+    "aut_B7_verified": 28,
+    "max_frobenius_error_D0_isometry": 0.0,
+    "max_frobenius_error_D1_isometry": 0.0
+  },
+  "equatorial_torsion_gauge_proof": {
+    "delta_rad": 0.25,
+    "G0_G1_G2_orthogonal": true,
+    "frobenius_error_G1_D0_G0T_minus_D0eq": 3.618189411527534e-15,
+    "frobenius_error_G2_D1_G1T_minus_D1eq": 3.614624287906422e-15
+  }
+}
