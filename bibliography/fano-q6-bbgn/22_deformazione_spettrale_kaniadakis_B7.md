@@ -73,3 +73,11 @@ né identifica il difetto con la torsione di Cartan. Un eventuale legame quantit
 | Proprietà di semigruppo per κ_K≠0 | In generale falsa |
 
 **Conclusione.** Il ponte Kaniadakis–BBGN è rigoroso come trasformazione spettrale condizionata al rango: conserva esattamente i quattro modi zero e manda il primo autovalore positivo in un gap positivo esplicito. Non fornisce, da solo, una certificazione continua del rango della famiglia BBGN, una legge di monotonia o una nuova identità per la torsione.
+
+
+## 8. Riferimenti
+
+- Kaniadakis, G. and Scarfone, A. M. (2002), “A new one-parameter deformation of the exponential function”, *Physica A* 305, 69–75, DOI: 10.1016/S0378-4371(01)00642-2.
+- Kaniadakis, G. (2013), “Theoretical Foundations and Mathematical Formalism of the Power-Law Tailed Statistical Distributions”, *Entropy* 15, 3983–4010, DOI: 10.3390/e15103983.
+- Kaniadakis, G., Baldi, M. M. et al. (2020), “The κ-statistics approach to epidemiology”, *Scientific Reports* 10, 19949, DOI: 10.1038/s41598-020-76673-3. Applicazione statistica, non fonte della dimostrazione spettrale qui proposta.
+- Baldi, M. M., Galuzzi, B. G., Messina, E. and Kaniadakis, G. (2026), “Classification methods based on κ-logistic models”, *Mathematics and Computers in Simulation* 240, 347–366, DOI: 10.1016/j.matcom.2025.07.001. Motivazione applicativa per la famiglia κ, non prova del teorema di preservazione del nucleo.
