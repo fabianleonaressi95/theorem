@@ -190,7 +190,9 @@ def decompose_background(links, label, varied_key=(0, 1), generator_index=0):
         for name in ("action_total", "action_coframe_sector",
                      "action_curvature_sector", "boundary_pairing",
                      "bulk_DA_B_pairing", "boundary_minus_bulk",
-                     "cell_discrepancy")
+                     "cell_discrepancy", "coframe_transport_sector",
+                     "curvature_base_transport_sector",
+                     "curvature_holonomy_log_sector", "three_sector_total")
     }
     # Independent global implementation: compare sums, not a fitted correction.
     global_result = global_audit.audit_background(
