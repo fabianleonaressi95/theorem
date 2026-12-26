@@ -1,4 +1,4 @@
-# Q6: exact antipodal deck-parity decomposition of cellular homology
+# Q6: exact antipodal deck-parity homology and integral Smith audit
 
 ## Scope
 
@@ -20,14 +20,9 @@ C_*(Q_6;\mathbb Q)=C_*^+\oplus C_*^-.
 \]
 Each sector has chain dimensions \((32,96,120)\).
 
-## Exact target decomposition
+## Rational parity decomposition
 
-The audit was executed against the archived A13 bundle on 26 December 2026. `py_compile` passed and pytest reported `1 passed in 1.62s`. The resulting JSON report is committed alongside the script. The computed values are the exact ranks and Betti numbers listed below; all declared checks passed.\n\nThe audit script constructs signed cellular permutation matrices
-\(P_0,P_1,P_2\), parity-adapted integral bases, and the restricted
-boundary matrices. It computes ranks over \(\mathbb Q\) exactly with
-SymPy and checks all chain identities over the integers.
-
-The expected certificate is:
+The exact rational ranks and Betti numbers are:
 
 | Sector | rank \(\partial_1\) | rank \(\partial_2\) | \((b_0,b_1,b_2)\) |
 |---|---:|---:|---:|
@@ -35,46 +30,79 @@ The expected certificate is:
 | Deck-odd \(-\) | 32 | 64 | \((0,0,56)\) |
 | Sum | — | — | \((1,0,111)\) |
 
-Thus the second homology decomposes as
+Thus
 \[
 H_2(Q_6;\mathbb Q)=H_2(Q_6;\mathbb Q)^+
 \oplus H_2(Q_6;\mathbb Q)^-,
 \qquad 111=55+56.
 \]
+The deck-even sector is invariant homology. The deck-odd sector is the
+rank-one sign-local-system sector of the antipodal double cover.
 
-The deck-even sector is the invariant homology of the quotient. The
-deck-odd sector is the homology with the rank-one sign local system
-associated with the antipodal double cover. The latter agrees with the
-previous independent sign-local-system audit.
+## Integral Smith normal forms
 
-## Epistemic status
+The Smith normal forms were computed exactly over \(\mathbb Z\), not
+inferred from rational ranks.
 
-- **EXACT_INTEGER_CERTIFICATE (PASS, executed):** geometric
-  antipode involution, free cellular deck action, signed cellular action,
-  equivariance of boundaries, \(\partial_1\partial_2=0\), and parity
-  preservation.
-- **EXACT_RATIONAL_RANKS (PASS, executed):** ranks and Betti
-  numbers of both parity sectors, including \(b_2^+=55\) and
-  \(b_2^-=56\).
-- **CONSISTENCY_CHECK:** the sum recovers \((b_0,b_1,b_2)=(1,0,111)\)
-  and Euler characteristic 112.
-- **OPEN:** integral torsion analysis via Smith normal form is not included.
-  Nor does this compute cohomology for the archived rank-two SU(2)
-  connection: its face holonomies are nontrivial, so the associated
-  covariant derivative is not in general a cochain differential.
+| Chain complex | \(\partial_1\) nonzero invariant factors | \(\partial_2\) nonzero invariant factors |
+|---|---|---|
+| Full integral complex | \(1^{63}\) | \(1^{129}\) |
+| Deck-even eigenlattice | \(1^{31}\) | \(1^{64},2\) |
+| Deck-odd eigenlattice | \(1^{31},2\) | \(1^{64}\) |
+
+For the full cellular complex, the Smith data certify
+\[
+H_0(Q_6;\mathbb Z)\cong\mathbb Z,\qquad
+H_1(Q_6;\mathbb Z)=0,\qquad
+H_2(Q_6;\mathbb Z)\cong\mathbb Z^{111}.
+\]
+In particular, the full \(H_2\) is torsion-free.
+
+The integral homology of the two parity eigenlattices separately is
+different:
+\[
+H_0^+\cong\mathbb Z,\quad H_1^+\cong\mathbb Z/2,
+\qquad
+H_0^-\cong\mathbb Z/2,\quad H_1^-=0.
+\]
+The order-two class in \(H_1^+\) follows from the index-two saturation
+of the image of \(\partial_2^+\) in \(\ker\partial_1^+\); the order-two
+class in \(H_0^-\) is the cokernel torsion of \(\partial_1^-\).
+
+**Crucial integral caveat.** The plus/minus eigenlattices split the
+cellular chain complex over \(\mathbb Q\), but their sum is not the full
+integral cellular lattice as a direct sum. The sum/difference basis on
+each antipodal cell pair has determinant \(2\). Consequently, the
+sectorial \(\mathbb Z/2\) terms are lattice-gluing effects and must not
+be added as though they were torsion in the homology of the original
+complex. The full integral Smith computation gives \(H_1=0\) and
+\(H_2=\mathbb Z^{111}\), with no torsion.
 
 ## Reproduction
 
-Set `Q6_RGS_PSU_BUNDLE` to the archived
-`A13_RGS_PSU_QLG_KAGGLE_BUNDLE.zip` and run:
+Set \`Q6_RGS_PSU_BUNDLE\` to the archived
+\`A13_RGS_PSU_QLG_KAGGLE_BUNDLE.zip\` and run:
 
-```bash
-python q6_antipodal_deck_parity_audit.py \
-  --bundle "$Q6_RGS_PSU_BUNDLE" \
+\`\`\`bash
+python q6_antipodal_deck_parity_audit.py \\
+  --bundle "$Q6_RGS_PSU_BUNDLE" \\
   --out q6_antipodal_deck_parity_report.json
 
 pytest -q test_q6_antipodal_deck_parity_audit.py
-```
+\`\`\`
 
 The test is deliberately skipped when the archive path is not supplied;
 a skip is not a verification.
+
+## Epistemic status
+
+- **EXACT_INTEGER_CERTIFICATE:** full boundary Smith invariant factors,
+  giving integral homology \((\mathbb Z,0,\mathbb Z^{111})\).
+- **EXACT_INTEGER_CERTIFICATE:** sector Smith factors and the two
+  sectorial \(\mathbb Z/2\) phenomena.
+- **EXACT_RATIONAL_CERTIFICATE:** parity-sector ranks and Betti numbers.
+- **EXACT_INTEGER_CERTIFICATE:** deck involution, free action on all
+  cells, cellular equivariance, and \(\partial_1\partial_2=0\).
+- **SEPARATE / NOT COMPUTED:** cohomology for the archived rank-two
+  SU(2) connection. Its face holonomies are nontrivial, so the
+  covariant derivative is not in general a cochain differential.
