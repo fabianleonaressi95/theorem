@@ -151,6 +151,129 @@ def cell_action_three_sector_split(links, cell, varied_key, X):
     }
 
 
+def incident_four_cells(varied_key):
+    """Return only 4-cubes containing the varied positive coordinate edge."""
+    u, v = varied_key
+    axis = (u ^ v).bit_length() - 1
+    outside_mask = 0b111111 ^ sum(1 << a for a in range(6) if a in (axis,))
+    return [
+        (index, cell) for index, cell in enumerate(q.q6_four_cells())
+        if axis in cell[0] and (cell[1] & outside_mask) == (u & outside_mask)
+    ]
+
+
+def decompose_direction(links, label, varied_key, generator_index,
+                        face_data=None, db_data=None, include_cells=False,
+                        reconcile_global=False):
+    """Efficiently audit one link/generator using only its incident 4-cubes."""
+    basis = q.lorentz_sl2_basis()
+    X = basis[generator_index]
+    if face_data is None:
+        face_data = c.all_face_wedge_coframes(links, q.EDGE_COFRAMES)
+    if db_data is None:
+        db_data = c.all_covariant_three_cell_residuals(links, q.EDGE_COFRAMES)
+    rows = []
+    for index, cell in incident_four_cells(varied_key):
+        split = av.action_directional_derivative_split(
+            links, q.EDGE_COFRAMES, varied_link=varied_key, X=X, cells=(cell,))
+        bulk = cell_bulk_pairing(links, db_data, cell, varied_key, X)
+        boundary = cell_boundary_pairing(links, face_data, cell, varied_key, X)
+        three_sector = cell_action_three_sector_split(links, cell, varied_key, X)
+        rows.append({
+            "cell_index": index,
+            "free_axes": list(cell[0]),
+            "base_vertex": cell[1],
+            "action_total": split["total"],
+            "action_coframe_sector": split["coframe_sector"],
+            "action_curvature_sector": split["curvature_sector"],
+            "coframe_transport_sector": three_sector["coframe_transport_sector"],
+            "curvature_base_transport_sector": three_sector["curvature_base_transport_sector"],
+            "curvature_holonomy_log_sector": three_sector["curvature_holonomy_log_sector"],
+            "three_sector_reconciliation_error": three_sector["total"] - split["total"],
+            "curvature_sector_reconciliation_error": (
+                three_sector["curvature_base_transport_sector"]
+                + three_sector["curvature_holonomy_log_sector"]
+                - split["curvature_sector"]),
+            "boundary_pairing": boundary,
+            "bulk_DA_B_pairing": bulk,
+            "boundary_minus_bulk": boundary - bulk,
+            "cell_discrepancy": split["total"] - (boundary - bulk),
+        })
+    names = (
+        "action_total", "action_coframe_sector", "action_curvature_sector",
+        "coframe_transport_sector", "curvature_base_transport_sector",
+        "curvature_holonomy_log_sector", "boundary_pairing",
+        "bulk_DA_B_pairing", "boundary_minus_bulk", "cell_discrepancy")
+    sums = {name: sum(row[name] for row in rows) for name in names}
+    result = {
+        "background": label,
+        "varied_edge": list(varied_key),
+        "generator_index": generator_index,
+        "incident_four_cells": len(rows),
+        "sums": sums,
+        "max_abs_cell_discrepancy": max(
+            (abs(row["cell_discrepancy"]) for row in rows), default=0.0),
+        "max_abs_three_sector_reconciliation_error": max(
+            (abs(row["three_sector_reconciliation_error"]) for row in rows), default=0.0),
+        "max_abs_curvature_sector_reconciliation_error": max(
+            (abs(row["curvature_sector_reconciliation_error"]) for row in rows), default=0.0),
+    }
+    if include_cells:
+        result["cells"] = rows
+    if reconcile_global:
+        global_result = global_audit.audit_background(
+            links, label, max_links=None, generator_indices=(generator_index,))
+        global_row = next(row for row in global_result["rows"]
+                          if row["edge"] == list(varied_key))
+        result["global_reconciliation_abs_errors"] = {
+            "action": abs(sums["action_total"] - global_row["action_total"]),
+            "boundary": abs(sums["boundary_pairing"] - global_row["boundary_pairing"]),
+            "bulk": abs(sums["bulk_DA_B_pairing"] - global_row["bulk_DA_B_pairing"]),
+            "remainder": abs(
+                sums["cell_discrepancy"]
+                - global_row["unexplained_quadrature_assembly_difference"]),
+        }
+    return result
+
+
+def sweep_nonflat(max_links=None, generator_indices=None, edge_indices=None):
+    """Run a reproducible link/generator sweep on the existing non-flat field."""
+    edges = q.q6_edges()
+    if edge_indices is not None:
+        edges = [edges[i] for i in edge_indices]
+    elif max_links is not None:
+        edges = edges[:max_links]
+    basis = q.lorentz_sl2_basis()
+    if generator_indices is None:
+        generator_indices = range(len(basis))
+    face_data = c.all_face_wedge_coframes(q.LINKS, q.EDGE_COFRAMES)
+    db_data = c.all_covariant_three_cell_residuals(q.LINKS, q.EDGE_COFRAMES)
+    rows = []
+    for u, v, _direction in edges:
+        for gi in generator_indices:
+            rows.append(decompose_direction(
+                q.LINKS, "existing_nonflat", (u, v), gi,
+                face_data=face_data, db_data=db_data))
+    residuals = [abs(row["sums"]["cell_discrepancy"]) for row in rows]
+    transport = [
+        row["sums"]["coframe_transport_sector"]
+        + row["sums"]["curvature_base_transport_sector"] for row in rows]
+    holonomy_gap = [
+        row["sums"]["curvature_holonomy_log_sector"]
+        - row["sums"]["boundary_minus_bulk"] for row in rows]
+    return {
+        "links_tested": len(edges),
+        "generators_tested": len(tuple(generator_indices)),
+        "directions_tested": len(rows),
+        "max_abs_remainder": max(residuals, default=0.0),
+        "mean_abs_remainder": sum(residuals) / len(residuals) if residuals else 0.0,
+        "max_abs_transport_contribution": max((abs(x) for x in transport), default=0.0),
+        "max_abs_holonomy_whitney_gap": max((abs(x) for x in holonomy_gap), default=0.0),
+        "rows": rows,
+        "status": "STRATIFIED_OR_FULL_NUMERICAL_AUDIT_NOT_A_GENERAL_IDENTITY",
+    }
+
+
 def decompose_background(links, label, varied_key=(0, 1), generator_index=0):
     basis = q.lorentz_sl2_basis()
     X = basis[generator_index]
@@ -241,5 +364,15 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--edge", nargs=2, type=int, default=(0, 1))
     parser.add_argument("--generator-index", type=int, default=0)
+    parser.add_argument("--sweep", action="store_true")
+    parser.add_argument("--max-links", type=int, default=1)
+    parser.add_argument("--generator-indices", type=int, nargs="*", default=[0])
+    parser.add_argument("--edge-indices", type=int, nargs="*")
     args = parser.parse_args()
-    print(json.dumps(run(tuple(args.edge), args.generator_index), indent=2))
+    if args.sweep:
+        print(json.dumps(sweep_nonflat(
+            max_links=args.max_links,
+            generator_indices=args.generator_indices,
+            edge_indices=args.edge_indices), indent=2))
+    else:
+        print(json.dumps(run(tuple(args.edge), args.generator_index), indent=2))
