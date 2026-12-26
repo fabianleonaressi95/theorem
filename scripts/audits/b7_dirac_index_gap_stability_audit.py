@@ -36,7 +36,7 @@ def audit():
             "sampled_min_lambda": min(vals),
             "sampled_min_dirac_gap": min(vals) ** 0.5,
             "sampled_monotone_nondecreasing": all(
-                vals[i] <= vals[i + +1] for i in range(len(vals) - 1)
+                vals[i] <= vals[i + 1] for i in range(len(vals) - 1)
             ),
             "scope": "NUMERIC_FINITE_SAMPLES_NOT_A_CONTINUOUS_CERTIFICATE",
         }
