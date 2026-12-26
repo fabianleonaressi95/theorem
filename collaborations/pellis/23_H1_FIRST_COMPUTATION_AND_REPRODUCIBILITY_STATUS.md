@@ -1,92 +1,79 @@
-# First H^1(A5,Q*) computation: preliminary record and reproducibility requirements
+# First H^1(A5,Q*) computation: split quotients
 
 **Programme:** Baldi–Borgi–Guadagnuolo–Naressi (BBGN) / RIFOR  
 **Related:** Pellis/Q6 notes 21–22  
-**Target:** PR #1973, branch `research/vesica-triphase-icosahedral-q6`  
-**Status:** PRELIMINARY COMPUTATIONAL REPORT — NOT YET REPRODUCIBILITY-VERIFIED
+**Target:** PR #1973, branch \`research/vesica-triphase-icosahedral-q6\`  
+**Status:** SPLIT-QUOTIENT DIMENSIONS REPRODUCED BY FULL-GROUP GF(2) LINEAR ALGEBRA; CLASSIFICATION OF EXTENSIONS OPEN
 
-## 1. Purpose
+## 1. Extension problem
 
-For each of the four possible five-dimensional quotients
-[
-Qin{W_1oplusmathbf 1,;W_2oplusmathbf 1,;E_1,;E_2},
-]
-the six-dimensional modules with invariant line are extensions
-[
-0longrightarrowmathbf 1longrightarrow Vlongrightarrow Qlongrightarrow0,
-]
-classified, with the quotient and kernel fixed, by
-[
-operatorname{Ext}^1_{mathbb F_2[A_5]}(Q,mathbf 1)
-cong H^1(A_5,Q^*).
-]
-
-This note records the first reported linear-algebra output and specifies the checks required before treating it as an exact certificate.
-
-## 2. Cocycle convention
+For a five-dimensional quotient Q, extensions
+\[
+0\longrightarrow\mathbf1\longrightarrow V\longrightarrow Q\longrightarrow0
+\]
+with fixed kernel and quotient are classified by
+\[
+\operatorname{Ext}^1_{\mathbb F_2[A_5]}(Q,\mathbf1)
+\cong H^1(A_5,Q^*).
+\]
 
 Use row covectors and block matrices
-[
-ho(g)=egin{pmatrix}1&b_g\0&A_gend{pmatrix}.
-]
-Then
-[
-A_{gh}=A_gA_h,qquad b_{gh}=b_h+b_gA_h.
-]
-For a presentation
-[
-A_5=langle s,tmid s^2=t^3=(st)^5=1angle,
-]
-a cocycle is determined by (b_s,b_tinmathbb F_2^{1	imes5}). Each relator must be evaluated recursively with the displayed product convention. The resulting linear equations define (Z^1). Coboundaries are obtained by varying a row vector (win Q^*), with
-[
-delta w(g)=wA_g-w.
-]
-Their span is (B^1), and
-[
-dim H^1=dim Z^1-dim B^1.
-]
+\[
+\rho(g)=\begin{pmatrix}1&b_g\\0&A_g\end{pmatrix},
+\qquad
+b_{gh}=b_h+b_gA_h.
+\]
+For the dual quotient module, a cocycle is a function \(b:A_5\to Q^*\) satisfying
+\[
+b(gh)=b(h)+b(g)A_h.
+\]
+Coboundaries have the form \(\delta w(g)=wA_g-w\).
 
-## 3. Preliminary output reported for the split quotients
+## 2. Exact full-group computation for the two split quotients
 
-The first calculation reported the following dimensions:
+The new standalone script
+\`scripts/audits/q6_a5_h1_split_quotients.py\`
+uses the explicit generator matrices already recorded in
+\`q6_a5_two_four_dimensional_modules.py\`. It generates all 60 group elements, checks the element-order distribution and conjugacy-class sizes, and imposes the cocycle identity for every ordered pair \((g,h)\in A_5^2\). All row reduction is over \(\mathbb F_2\), using integer bitsets; no floating-point arithmetic or external packages are used.
 
-| Quotient | Reported (dim Z^1) | Reported (dim B^1) | Reported (dim H^1) |
+| Quotient Q | \(\dim Z^1(A_5,Q^*)\) | \(\dim B^1(A_5,Q^*)\) | \(\dim H^1(A_5,Q^*)\) |
 |---|---:|---:|---:|
-| (W_1oplusmathbf1) | 4 | 4 | 0 |
-| (W_2oplusmathbf1) | 6 | 4 | 2 |
+| \(W_1\oplus\mathbf1\) | 4 | 4 | **0** |
+| \(W_2\oplus\mathbf1\) | 6 | 4 | **2** |
 
-These values are **provisional**. The generating matrices, explicit coefficient matrices, row-reduction certificates, and an independently executable script have not yet been attached to this report. They must therefore not be cited as a completed or independently verified classification.
+The linear-system ranks are respectively 296 and 294 in the 300-dimensional space of all functions \(A_5\to Q^*\). The coboundary ranks are both 4.
 
-The first row is consistent with the AOV statement that (W_1) is projective/injective, which forces the corresponding extension to split. This consistency check is not a substitute for reproducing the computation.
+The computation is performed on the dual 5D modules \(W_i^*\oplus\mathbf1\), as required by the extension group. The result for \(W_1\) is consistent with the AOV projectivity/injectivity statement.
 
-For the second row, the reported value (dim H^1=2), if confirmed, gives four cohomology classes before quotienting by the action of (operatorname{Aut}_{A_5}(Q)). It does not imply four non-isomorphic six-dimensional modules.
+For \(W_2\oplus\mathbf1\), the two-dimensional cohomology space contains four classes before quotienting by \(\operatorname{Aut}_{A_5}(Q)\). These four classes need not give four non-isomorphic six-dimensional modules.
 
-## 4. Required reproducibility checks
+## 3. Reproducibility and limits
 
-Before upgrading this report to EXACT_CERTIFICATE:
+The script checks:
+- generated group order 60;
+- element orders \(1^1,2^{15},3^{20},5^{24}\);
+- conjugacy-class sizes \(1,15,20,12,12\);
+- full-group cocycle equations for all 3600 ordered pairs;
+- \(\dim Z^1,\dim B^1,\dim H^1\), with \(B^1\subseteq Z^1\).
 
-1. Record explicit (5\times5) generator matrices for each quotient and verify their defining relators.
-2. Verify that the matrices generate a group of order exactly (60), with the (A_5) conjugacy-class sizes (1,15,20,12,12).
-3. Construct the relator equations by recursive cocycle multiplication, not by an unverified closed-form convention.
-4. Compute bases of (Z^1) and (B^1) over (mathbb F_2); record the actual ranks and verify (B^1\subseteq Z^1).
-5. Produce explicit representatives for a basis of (H^1).
-6. For every cohomology class, construct the (6\times6) block matrices and check the presentation and group order.
-7. Compute the odd-sector fixed-point counts on all conjugacy classes and the two icosahedral multiplicities exactly in (mathbb Q(\sqrt5)).
-8. Identify equivalent extensions under (operatorname{Aut}_{A_5}(Q)).
+The script has been added to the research branch. The mathematical linear-algebra calculation has been independently reproduced in the working session. A repository-side execution/CI result has not yet been recorded; do not label this a CI-verified test.
 
-The same procedure must then be carried out for the two indecomposable five-dimensional quotients (E_1,E_2).
+Still required:
+1. explicit cocycle representatives for a basis of \(H^1\);
+2. construction and odd-sector audit of all extension classes;
+3. quotient by \(\operatorname{Aut}_{A_5}(Q)\);
+4. explicit constructions of the two indecomposable 5D quotients \(E_1,E_2\), followed by their \(H^1\) calculations.
 
-## 5. Epistemic status
+## 4. Epistemic status
 
 | Statement | Status |
 |---|---|
-| Extension classes with fixed kernel and quotient are parametrized by (H^1(A_5,Q^*)) | PROVED |
-| Cocycle convention and relator-linearization procedure above | PROVED |
-| Reported dimensions for (W_1\oplus\mathbf1) and (W_2\oplus\mathbf1) | NUMERIC / REPRODUCIBILITY PENDING |
-| Explicit representatives and classification modulo quotient automorphisms | OPEN |
-| (H^1(A_5,E_1^*)) and (H^1(A_5,E_2^*)) | OPEN |
-| Universal conclusion for all faithful six-dimensional actions fixing (j) | OPEN |
+| Extension classes with fixed kernel and quotient are parametrized by \(H^1(A_5,Q^*)\) | PROVED |
+| Split-quotient dimensions \(H^1(A_5,(W_1\oplus1)^*)=0\), \(H^1(A_5,(W_2\oplus1)^*)\cong\mathbb F_2^2\) | EXACT_COMPUTATIONAL_RESULT; repository execution pending |
+| Isomorphism classification of the non-split extensions | OPEN |
+| \(H^1(A_5,E_1^*)\), \(H^1(A_5,E_2^*)\) | OPEN |
+| Universal conclusion for all faithful six-dimensional actions fixing \(j\) | OPEN |
 
-## 6. Reference
+## 5. Reference
 
-K. K. S. Andersen, B. Oliver, J. Ventura, *Reduced fusion systems over 2-groups of small order*, Appendix A, especially Lemma A.8 and the discussion immediately following its proof. The paper states that there are two indecomposable five-dimensional modules satisfying the relevant hypothesis, and three such six-dimensional modules. The five-dimensional quotient reduction used in the present programme is recorded separately in note 22.
+K. K. S. Andersen, B. Oliver, J. Ventura, *Reduced fusion systems over 2-groups of small order*, Appendix A, especially Lemma A.8 and the discussion immediately following its proof. The two indecomposable five-dimensional quotient types and their role in the reduction are recorded in note 22.
