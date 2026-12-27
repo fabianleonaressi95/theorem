@@ -416,3 +416,26 @@ Questo controllo distingue tre livelli:
 3. **Cobordi e metriche del fascio:** non sono identificati automaticamente dal precedente intertwiner. La matrice BGTD pubblicata nel relativo script è un fascio di rango due sul complesso primale, con \(D_0\in M_{42\times18}\) e \(D_1\in M_{28\times42}\), mentre il fit appena costruito vive sul grafo duale. Per confrontare i cobordi occorre ancora definire mappe di identificazione degli stalk primali/duali, i trasporti indotti su ogni stalk e verificare le identità di commutazione. Analogamente, l'ortogonalità delle rotazioni \(R(\phi_w)\) preserva la metrica euclidea standard sui singoli stalk \(\mathbb R^2\), ma non certifica l'isometria dei pesi/metriche globali usati nei Laplaciani BGTD.
 
 **Stato epistemico:** il codice fornisce un test numerico esplicito di gauge-intertwining delle 21 matrici di trasporto \(SO(2)\); il risultato è da considerare **NUMERIC_DIAGNOSTIC** fino al completamento CI. L'equivalenza dei complessi di co-catene pesati e l'equivalenza metrica globale restano **OPEN**.
+
+
+## 13. Intertwining matriciale del cobordo sul grafo duale
+
+Dopo aver determinato le fasi di gauge sui 14 vertici duali, si costruisce esplicitamente il cobordo di grafo a coefficienti in R^2. Ogni stalk di vertice è R^2; ogni stalk di spigolo duale è espresso nel frame del vertice di arrivo. Per un arco orientato u→v, la convenzione è
+\[
+(D_0x)_{uv}=x_v-R(\alpha_{uv})x_u.
+\]
+Le matrici hanno dimensione D0 in M_(42×28)(R).
+
+Sia G0=⊕v R(φv) la gauge sui 14 stalk di vertice e sia G1 la somma delle rotazioni R(φv) sugli stalk degli spigoli, usando la fase del vertice di arrivo. Dalla relazione spigolo per spigolo della §12 segue il diagramma
+\[
+\boxed{D_{0,\mathrm{BGTD}}G_0=G_1D_{0,C_7}.}
+\]
+Il nuovo script scripts/audits/q6_b7_dual_graph_d0_gauge_audit.py assembla entrambe le matrici e controlla direttamente questa identità, non soltanto i singoli angoli. Controlla inoltre
+\[
+G_0^TG_0=I_{28},\qquad G_1^TG_1=I_{42},
+\]
+quindi la gauge preserva le metriche euclidee standard dei singoli stalk.
+
+**Portata esatta del risultato:** è un'intertwining matriciale del cobordo 0→1 sul grafo duale comune, per le connessioni di rango due considerate. Non è ancora l'intertwining del cobordo duale 1→2, né l'identificazione con i cobordi primali pesati BGTD D0 in M_(42×18)(R), D1 in M_(28×42)(R). La dualità cellulare scambia infatti i gradi 0 e 2: per confrontare il fascio primale con quello duale servono mappe esplicite sugli stalk di facce/vertici, orientazioni e pesi, non una semplice rinomina degli indici. La preservazione delle metriche standard sui singoli stalk non certifica inoltre l'isometria dei prodotti scalari globali con pesi geometrici.
+
+**Stato epistemico:** l'identità matriciale è sottoposta a verifica numerica con tolleranza esplicita 10^-8, e viene eseguita in CI. Se il run è superato, classificare il risultato come NUMERIC_MATRIX_IDENTITY_VERIFIED; la compatibilità del cobordo 1→2 e l'equivalenza dei complessi pesati restano OPEN.
