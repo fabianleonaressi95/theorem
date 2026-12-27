@@ -20,6 +20,7 @@ on:
   push:
     branches:
       - "docs/fano-q6-bbgn-dossier-completion"
+      - "research/q6-b7-dual-gauge-d0-intertwining"
     paths:
       - "scripts/audits/q6_fano_b7_audit.py"
       - "scripts/audits/q6_b7_curved_transport_audit.py"
@@ -29,6 +30,8 @@ on:
       - "scripts/audits/q6_b7_c7_equivariant_inverse_audit.py"
       - "scripts/audits/q6_b7_c7_gauge_intertwining_audit.py"
       - "scripts/audits/q6_b7_dual_graph_d0_gauge_audit.py"
+      - "scripts/audits/q6_b7_dual_graph_d1_gauge_audit.py"
+      - "scripts/audits/q6_b7_primal_dual_hodge_star_audit.py"
       - "scripts/audits/q6_b7_bgtd_connection_spectrum.py"
       - ".github/workflows/q6-fano-b7-audit.yml"
       - "bibliography/fano-q6-bbgn/21_q6_fibratura_fano_b7.md"
