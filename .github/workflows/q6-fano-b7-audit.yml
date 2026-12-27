@@ -107,3 +107,5 @@ jobs:
         with:
           name: q6-b7-bgtd-fourier-holonomy
           path: audits/Q6_B7_BGTD_FOURIER_HOLONOMY_COMPARISON.json
+
+# Fail-fast is enabled on all numerical audit pipelines above.
