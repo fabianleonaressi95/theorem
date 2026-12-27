@@ -1,0 +1,154 @@
+# Dossier 25 — Confronto dei difetti di curvatura: trasporto Fano di rango 7 e connessione BGTD di rango 2
+
+**Scopo.** Confrontare in modo tipizzato il difetto esatto del trasporto ciclico Fano su (B_7) con l'ostruzione numerica della connessione BGTD già costruita su (B_7). Il confronto non identifica i due modelli e non deduce una riduzione (7\to2) dalla sola dimensione delle fibre.
+
+## 1. I due oggetti da confrontare
+
+### 1.1 Trasporto ciclico Fano, fibra (\mathbb R^7)
+
+Sulla bipiramide (B_7), con vertici (A_+,A_-,e_0,\ldots,e_6), si scelgono
+[
+T_{A_\pm\to e_i}=I_7,\qquad T_{e_i\to e_{i+1}}=P,
+qquad Pe_i=e_{i+1},quad P^7=I_7.
+]
+Le convenzioni dei cobordi covarianti sono quelle dello script
+`scripts/audits/q6_b7_curved_transport_audit.py`:
+[
+(D_0^\nabla x)_{uv}=x_v-T_{uv}x_u,qquad
+(D_1^\nabla y)_{abc}=T_{bc}y_{ab}+y_{bc}-y_{ac}.
+]
+Su ogni faccia ((A_\pm,e_i,e_{i+1})),
+[
+(D_1^\nabla D_0^\nabla x)_{(A_\pm,e_i,e_{i+1})}
+=(I_7-P)x_{A_\pm}.
+]
+Il difetto locale è quindi (I_7-P). Poiché (P) è il ciclo di lunghezza sette, il suo spazio fissato è
+[
+\ker(I_7-P)=\mathbb R(1,1,1,1,1,1,1),
+]
+e
+[
+\operatorname{rank}(I_7-P)=6.
+]
+Le sette facce superiori ripetono lo stesso blocco sull'apice (A_+); le sette inferiori ripetono lo stesso blocco, indipendentemente, sull'apice (A_-). Pertanto il rango del difetto globale è
+[
+\boxed{\operatorname{rank}(D_1^\nabla D_0^\nabla)=6+6=12.}
+]
+Lo script calcola su (\mathbb Q), con eliminazione esatta, anche
+[
+\operatorname{rank}D_0^\nabla=62,quad
+\operatorname{rank}D_1^\nabla=91,quad
+\|D_1^\nabla D_0^\nabla\|_F^2=196,quad
+\|D_1^\nabla D_0^\nabla\|_F=14.
+]
+Questi sono certificati del **modello ciclico scelto**; non sono invarianti già attribuiti a una connessione BBGN canonica.
+
+### 1.2 Connessione BGTD, fibra (\mathbb R^2)
+
+Nel modello BGTD su (B_7), il fibrato associato è
+[
+\mathcal E(\sigma)=\mathcal F(\sigma)\otimes\mathbb R^2\cong\mathbb R^2,
+]
+con spazi
+[
+C^0\cong\mathbb R^{18},\qquad
+C^1\cong\mathbb R^{42},\qquad
+C^2\cong\mathbb R^{28}.
+]
+I trasporti sono rotazioni (R_e=\exp(\alpha_eJ)\in SO(2)). Per la connessione BGTD Levi-Civita calcolata sulla bipiramide eptagonale, l'audit riporta
+[
+\|D_1^\alpha D_0^\alpha\|_F
+=187.16180230089878
+]
+e, nel regime con torsione antisimmetrica sugli apici,
+[
+\|D_1^\alpha D_0^\alpha\|_F
+=275.3666975302308.
+]
+Sono **valori numerici** prodotti dagli script BGTD; non sono ranghi. L'audit attuale non certifica il rango della matrice globale (D_1^\alpha D_0^\alpha\), quindi tale rango resta **OPEN**.
+
+## 2. La distinzione cruciale: rango della fibra, rango locale e rango globale
+
+Le tre nozioni seguenti non vanno confuse:
+
+1. **Rango della fibra:** BGTD ha fibra reale di dimensione 2; il trasporto Fano qui scelto ha fibra reale di dimensione 7.
+2. **Rango del difetto di olonomia locale:** per una rotazione (R(\theta)\in SO(2)),
+   [
+   \det(R(\theta)-I_2)=4\sin^2(\theta/2).
+   ]
+   Se (\theta\not\equiv0\pmod{2\pi}), allora
+   [
+   \operatorname{rank}(R(\theta)-I_2)=2.
+   ]
+   Nel modello Fano, invece, (\operatorname{rank}(P-I_7)=6).
+3. **Rango dell'ostruzione globale (D_1D_0):** dipende da come i difetti locali sono assemblati, dalle incidenze, dalle identificazioni delle fibre e dalle dipendenze tra facce. Non coincide automaticamente con il rango della fibra né con il rango di un singolo blocco locale.
+
+Quindi la locuzione “BGTD di rango 2” indica innanzitutto il **rango del fibrato associato**. Non autorizza a scrivere (\operatorname{rank}(D_1^\alpha D_0^\alpha)=2). Per il modello BGTD corrente il rango globale non è ancora stato calcolato.
+
+## 3. Un ponte rappresentazionale esatto: decomposizione reale di (P)
+
+La rappresentazione reale regolare di (C_7=\langle P\rangle) su (\mathbb R^7) si decompone come
+[
+\boxed{\mathbb R^7=\mathbb R\mathbf 1\oplus E_1\oplus E_2\oplus E_3,}
+]
+dove (\mathbf 1=(1,\ldots,1)) e ciascun (E_k) è un piano reale invariante di dimensione 2. Su (E_k), (P) agisce come una rotazione di angolo (2\pi k/7) (a seconda della convenzione di orientazione, il segno dell'angolo può invertirsi). Ne segue
+[
+(I-P)|_{\mathbb R\mathbf1}=0,qquad
+\operatorname{rank}((I-P)|_{E_k})=2
+quad(k=1,2,3),
+]
+e quindi
+[
+\operatorname{rank}(I-P)=2+2+2=6.
+]
+
+**Conseguenza.** Il difetto Fano di rango 6 non è un blocco irriducibile di dimensione 6: è la somma di tre difetti rotazionali reali di dimensione 2, uno per ciascuna frequenza non banale di (C_7). Questa è una compatibilità rappresentazionale esatta con il tipo di fibra (\mathbb R^2) usato da BGTD.
+
+**Limite.** Non è ancora una riduzione del trasporto Fano alla connessione BGTD. Per ottenere una riduzione effettiva occorre scegliere una frequenza (k\in\{1,2,3\}), costruire proiettori (C_7)-equivarianti sulle componenti (E_k) in tutte le fibre e verificare che le mappe di trasporto, le restrizioni e gli operatori (D_0,D_1) rispettino tali proiettori. Inoltre le rotazioni (2\pi k/7) del modello ciclico non coincidono, in generale, con gli angoli BGTD dipendenti dalla geometria e dalla connessione.
+
+La scelta di (k) non è canonica: le tre componenti (E_1,E_2,E_3) sono tre rappresentazioni reali non isomorfe di (C_7). Un ponte verso BGTD deve dichiarare quale componente seleziona e perché.
+
+## 4. Tabella comparativa
+
+| Quantità | Fano ciclico (\mathbb R^7) | BGTD (\mathbb R^2) |
+|---|---:|---:|
+| Complesso | (B_7=(9,21,14)) | (B_7=(9,21,14)) |
+| Dimensioni (C^0,C^1,C^2) | (63,147,98) | (18,42,28) |
+| Gruppo di trasporto | (C_7\subset SO(7)) | (SO(2)) |
+| Difetto locale | (I_7-P), rango 6 | (R(\theta)-I_2), rango 2 se non banale |
+| Rango globale (D_1D_0) | 12, esatto su (\mathbb Q) | non ancora certificato |
+| Norma di Frobenius | 14, esatta | 187.1618 (BGTD-LC, numerica); 275.3667 (torsione anti-apice, numerica) |
+| Natura epistemica | EXACT_CERTIFICATE per il modello ciclico | NUMERIC per gli osservabili BGTD citati |
+
+## 5. Proposizioni e stato epistemico
+
+**Proposizione A — rango del difetto ciclico.** Per il ciclo (P) di ordine 7 sulla base canonica di (\mathbb R^7), (\operatorname{rank}(I-P)=6).  
+**Stato:** PROVED / EXACT_CERTIFICATE; segue dal fatto che il sottospazio fissato è esattamente quello delle coordinate costanti e dall'audit razionale.
+
+**Proposizione B — decomposizione reale.** La rappresentazione regolare reale di (C_7) si decompone in una componente banale e tre piani rotazionali (E_1,E_2,E_3).  
+**Stato:** PROVED; conseguenza della decomposizione di Fourier discreta su (C_7).
+
+**Proposizione C — difetto locale SO(2).** Se (R(\theta)\ne I_2), allora (R(\theta)-I_2) è invertibile e ha rango 2.  
+**Stato:** PROVED; (\det(R(\theta)-I_2)=4\sin^2(\theta/2)>0).
+
+**Congettura/programma D — riduzione Fano–BGTD.** Esiste una scelta di frequenza (k), insieme a mappe di fibra compatibili con le incidenze di (B_7), che realizza un sottosistema di rango 2 del trasporto Fano e lo confronta con la connessione BGTD.  
+**Stato:** OPEN. Non è conseguenza automatica della decomposizione (7=1+2+2+2).
+
+## 6. Audit successivi necessari
+
+1. Aggiungere allo script BGTD il calcolo del rango numerico di (D_1^\alpha D_0^\alpha), riportando tutti i valori singolari e una soglia esplicita; non etichettarlo come esatto.
+2. Costruire le tre proiezioni di Fourier (\Pi_k\) su (E_k\subset\mathbb R^7) con coefficienti algebrici e verificare (P\Pi_k=\Pi_kP), (\Pi_k^2=\Pi_k), (\sum_k\Pi_k=I-\Pi_0).
+3. Verificare se il trasporto su ogni spigolo preserva ciascun (E_k). Se sì, restringere (D_0^\nabla,D_1^\nabla) a ogni componente; se no, documentare il mescolamento tra frequenze.
+4. Solo dopo, confrontare gli angoli (2\pi k/7) con le olonomie BGTD e cercare un intertwiner che preservi connessione e incidenze, non soltanto la dimensione 2.
+5. Calcolare separatamente il rango numerico globale BGTD e non confonderlo con il rango 2 del fibrato.
+
+## 7. Riferimenti interni riproducibili
+
+- `scripts/audits/q6_b7_curved_transport_audit.py` — difetto Fano esatto.
+- `scripts/audits/b7_bgtd_sheaf_torsion_bridge.py` — operatori BGTD e osservabili numerici.
+- `scripts/audits/q6_b7_bgtd_connection_spectrum.py` — connessione BGTD e angoli.
+- `audits/B7_BGTD_SHEAF_TORSION.json` — output numerico BGTD.
+- `bibliography/fano-q6-bbgn/10_fascio_B7_connessione_BGTD_torsione.md` — dati BGTD.
+- `bibliography/fano-q6-bbgn/21_q6_fibratura_fano_b7.md` — costruzione Fano su (B_7).
+
+**Conclusione.** Il confronto mette in luce un ponte matematico preciso ma limitato: il difetto Fano (I-P) si scompone in tre blocchi reali bidimensionali, mentre BGTD usa fibre bidimensionali. Questo rende sensata una ricerca di riduzione per frequenze, ma non dimostra ancora che una delle tre componenti sia la connessione BGTD, né che il rango globale dell'ostruzione BGTD sia 2.
