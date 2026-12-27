@@ -7,6 +7,7 @@ on:
       - "scripts/audits/q6_b7_curved_transport_audit.py"
       - ".github/workflows/q6-fano-b7-audit.yml"
       - "bibliography/fano-q6-bbgn/21_q6_fibratura_fano_b7.md"
+      - "bibliography/fano-q6-bbgn/25_confronto_difetti_curvatura_fano_BGTD.md"
   push:
     branches:
       - "docs/fano-q6-bbgn-dossier-completion"
