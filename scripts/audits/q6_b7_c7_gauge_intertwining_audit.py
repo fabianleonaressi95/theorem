@@ -95,7 +95,7 @@ def main():
         "audit": "B7_C7_EDGEWISE_GAUGE_INTERTWINING",
         "status": "NUMERIC_GAUGE_CERTIFICATE_FOR_SO2_DUAL_GRAPH_CONNECTIONS",
         "dual_graph": {"vertices": 14, "edges": 21, "connected": True},
-        "fit_parameters_radians": {"x_e": xe, "x_a": xa, "x_b": xb},
+        "fit_parameters_radians": {"x_e": xe, "x_a": xa, "x_b": xb},\n        "bgtd_edge_angles_radians": [float(x) for x in alpha],\n        "fit_edge_angles_radians": [float(x) for x in fitted],
         "vertex_gauge_phases_radians": {
             **{f"U{i}": phi[i] for i in range(N)},
             **{f"L{i}": phi[N+i] for i in range(N)}
