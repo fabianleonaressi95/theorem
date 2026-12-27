@@ -33,7 +33,7 @@ Qui
 \exp_{\kappa}(x)=
 \exp\!\left(\frac{\operatorname{arsinh}(\kappa x)}{\kappa}\right)
 \]
-per $\\kappa>0$, con limite $e^x$ per $\\kappa=0$. Per ogni $\\lambda>0$, (g_{\kappa_K,t}(\lambda)>0), quindi (h_{\kappa_K,t}(\lambda)>0). Il valore in zero è la continuazione continua.
+per $\kappa>0$, con limite $e^x$ per $\kappa=0$. Per ogni $\lambda>0$, $g_{\kappa_K,t}(\lambda)>0$, quindi $h_{\kappa_K,t}(\lambda)>0$. Il valore in zero è la continuazione continua.
 
 Definiamo, mediante calcolo funzionale,
 \[
@@ -54,7 +54,7 @@ Ogni $T_i$ è autoaggiunto definito positivo e invertibile. Inoltre
 
 ## 3. Teorema di stabilità esatta del difetto (PROVED)
 
-Per ogni coppia (D_0,D_1), per ogni (kappa_K\geq0) e (t>0),
+Per ogni coppia $D_0,D_1$, per ogni $\kappa_K\geq0$ e $t>0$,
 \[
 \boxed{\operatorname{rank}(\widetilde D_1\widetilde D_0)
 =\operatorname{rank}(D_1D_0).}
