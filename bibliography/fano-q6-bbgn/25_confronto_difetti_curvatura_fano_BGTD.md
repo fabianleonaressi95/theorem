@@ -348,3 +348,49 @@ Di conseguenza:
 Il complesso duale è dunque una decomposizione cellulare della sfera a livello di catene: connessione, assenza di (H_1) e una classe fondamentale in (H_2). Questo certificato è **EXACT_COMBINATORIAL**; non dipende dai dati metrici BGTD.
 
 L'esecuzione GitHub Actions **52082407925** è conclusa con `success`; anche lo step `Compare Fano and BGTD on the common dual cellulation` e il caricamento dell'artifact sono superati. L'audit include inoltre il controllo intero `c^T\partial_2=0` per il vettore dei coefficienti angolari Fano `c=(1,1,1,1,1,1,1,0,...,0)`: la piattezza del candidato Fano sulle nove facce duali è quindi verificata esattamente, per ogni k. Artifact aggiornato: `q6-b7-common-dual-holonomy`, ID `17964528219`. Il confronto delle olonomie BGTD resta invece **NUMERIC_DIAGNOSTIC**, perché gli angoli BGTD derivano dall'embedding e dalla geometria numerica.
+
+
+## 11. Problema inverso con simmetria C7: costruzione esplicita
+
+Il test negativo della §10 riguarda soltanto la scelta particolare (x_e=2\pi k/7), (x_a=x_b=0). Non esaurisce le connessioni Fano-like sullo scheletro duale. Consideriamo ora tutte le assegnazioni di angoli (SO(2)) costanti sulle tre orbite cicliche degli spigoli:
+\[
+\alpha(e_i)=x_e,\qquad \alpha(a_i)=x_a,\qquad
+\alpha(b_i)=x_b\quad (i\in\mathbb Z/7).
+\]
+Dalle nove frontiere duali già certificate in §10.4 seguono le olonomie
+\[
+h_A=7x_a,\qquad h_B=7x_b,\qquad
+h_{v_i}=x_a-x_e+x_b+x_e=x_a+x_b\pmod{2\pi}.
+\]
+Pertanto, se le olonomie target sono costanti sulle sette stelle equatoriali, una soluzione C7-invariante esiste se e solo se
+\[
+\boxed{7h_v\equiv h_A+h_B\pmod{2\pi}.}
+\]
+La condizione è necessaria moltiplicando la terza equazione per 7, ed è sufficiente perché si possono scegliere opportuni sollevamenti degli angoli (x_a,x_b) modulo (2\pi/7); (x_e) è libero e si può porre a zero.
+
+### 11.1 Applicazione ai dati BGTD Levi-Civita
+
+I dati BGTD hanno (h_A=h_B\simeq1.029843300773) rad e (h_v\simeq-1.500954858973) rad. Il residuo della congruenza, calcolato come angolo principale di (7h_v-h_A-h_B), è numericamente nullo entro la tolleranza dell'audit. Questo è il controllo decisivo: la condizione corretta **è soddisfatta**, non violata.
+
+Una scelta esplicita di ramo è
+\[
+x_e=0,\qquad
+x_a=\frac{h_A-2\pi}{7},\qquad
+x_b=\frac{h_B-2\pi}{7}.
+\]
+Con i valori numerici BGTD, (x_a=x_b\simeq-0.750477429486) rad. Ne segue
+\[
+7x_a\equiv h_A,\quad 7x_b\equiv h_B,\quad
+x_a+x_b\equiv h_v\pmod{2\pi}.
+\]
+L'assegnamento è costante su ciascuna delle tre famiglie di sette spigoli, quindi è C7-equivarante e riproduce le due olonomie apicali e tutte e sette quelle equatoriali.
+
+### 11.2 Portata e distinzione epistemica
+
+Questo risultato corregge e amplia la conclusione della §10:
+- **NO_MATCH** resta corretto per il candidato ristretto (x_e=2\pi k/7, x_a=x_b=0);
+- **MATCH_ON_ALL_NINE_DUAL_FACE_HOLONOMIES** è invece ottenuto per la famiglia più ampia di assegnamenti (C_7)-invarianti, con i parametri sopra costruiti.
+
+Il match riguarda le nove olonomie facciali (SO(2)) sulla stessa cellulazione duale. Non dimostra da solo equivalenza di gauge globale dei sistemi di trasporto su tutti gli spigoli, equivalenza dei cobordi (D_0,D_1), compatibilità dei pesi del fascio, isometria delle metriche o identificazione con la connessione BBGN completa. In particolare, la corrispondenza delle olonomie facciali è un criterio necessario per un'intertwining che le preservi, ma non è in generale sufficiente.
+
+**Stato epistemico:** NUMERIC_DIAGNOSTIC con costruzione esplicita e residui controllati; la cellulazione e le sue matrici di bordo restano EXACT_COMBINATORIAL. Audit riproducibile: `scripts/audits/q6_b7_c7_equivariant_inverse_audit.py`; output `audits/Q6_B7_C7_EQUIVARIANT_INVERSE.json`.
