@@ -46,4 +46,9 @@ jobs:
       - name: Install numerical dependency for BGTD geometry audit
         run: python3 -m pip install numpy
       - name: Compare BGTD dual holonomies with Fourier angles
-        run: python3 scripts/audits/q6_b7_bgtd_fourier_holonomy_comparison.py
+        run: python3 scripts/audits/q6_b7_bgtd_fourier_holonomy_comparison.py | tee audits/Q6_B7_BGTD_FOURIER_HOLONOMY_COMPARISON.json
+      - name: Upload BGTD-Fourier comparison result
+        uses: actions/upload-artifact@v4
+        with:
+          name: q6-b7-bgtd-fourier-holonomy
+          path: audits/Q6_B7_BGTD_FOURIER_HOLONOMY_COMPARISON.json
