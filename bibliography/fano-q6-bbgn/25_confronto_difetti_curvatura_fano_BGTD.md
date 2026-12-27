@@ -462,3 +462,22 @@ dove \(G_2\) è la somma diretta delle nove rotazioni di gauge nei frame base de
 Le due identità di intertwining sono compatibili con la curvatura: non si conclude \(D_1D_0=0\). In particolare, la composizione può essere non nulla e il diagramma gauge-commutativo non trasforma automaticamente il sistema curvo in un complesso di co-catene. Il risultato non identifica ancora il complesso duale con il fascio primale BGTD \((18,42,28)\), né dimostra l'isometria dei Laplaciani con pesi globali o l'equivalenza con il modello BBGN completo.
 
 **Stato epistemico:** NUMERIC_MATRIX_IDENTITY_VERIFIED dopo il superamento CI; la dualità combinatoria e le orientazioni sono esatte, mentre i coefficienti delle connessioni e i residui di intertwining sono numerici.
+
+
+## 15. Ponte primale-duale: ricerca vincolata dell'operatore di Hodge
+
+Il duale cellulare di una triangolazione orientata di \(S^2\) scambia le dimensioni dei gradi: il fascio primale BGTD ha dimensioni \((18,42,28)\), mentre il duale ha dimensioni \((28,42,18)\). La dualità cellulare suggerisce due identità di trasposizione pesata. Con \(S_0,S_1,S_2\) mappe di Hodge diagonali per blocchi, una per ogni stalk e della forma \(s_c I_2\), si cercano
+
+\[
+D_{0,\mathrm{dual}}S_2=S_1D_{1,\mathrm{primale}}^T,
+\qquad
+D_{1,\mathrm{dual}}S_1=S_0D_{0,\mathrm{primale}}^T.
+\]
+
+Gli stalk sono identificati mediante le corrispondenze cellulari: facce primali ↔ vertici duali, spigoli ↔ spigoli duali, vertici primali ↔ facce duali. Le basi delle nove facce duali sono scelte in modo coerente con le facce di riferimento usate nella costruzione primale. Le connessioni e gli angoli sono quelli BGTD dello script `q6_b7_bgtd_connection_spectrum.py`; gli operatori primali sono ricostruiti indipendentemente da `b7_bgtd_sheaf_torsion_bridge.py`.
+
+Lo script `scripts/audits/q6_b7_primal_dual_hodge_star_audit.py` non assume a priori i pesi: assembla un sistema lineare omogeneo per i 44 scalari (9 in grado 0, 21 in grado 1, 14 in grado 2), imponendo entrambe le identità blocco per blocco. La positività di tutti i coefficienti, la nullità numerica unidimensionale (scala globale) e i residui sono controllati separatamente. Il test è deliberatamente restrittivo: ogni blocco di Hodge è uno scalare positivo per \(I_2\), senza rotazioni aggiuntive né accoppiamenti tra celle.
+
+**Criterio epistemico.** Se il sistema ammette una soluzione positiva con residuo sotto soglia, otteniamo un'inter-identificazione primale-duale esplicita per questo modello di frame e metriche. Se non la ammette, il fallimento esclude soltanto l'ansatz scalare diagonale, non una dualità Hodge più generale. In entrambi i casi non si deduce automaticamente \(D_1D_0=0\): il modello BGTD considerato è curvo e la composizione primale resta l'ostruzione già misurata.
+
+**Stato:** da classificare in base all'output CI del nuovo audit; nessuna equivalenza globale è anticipata.
