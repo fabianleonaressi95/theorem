@@ -1,0 +1,306 @@
+{
+  "audit": "Q6_BBGN_SIGN_20SEED_HOLM",
+  "status": "NUMERIC 20-seed replication with global Holm-Bonferroni correction (12 tests)",
+  "seeds": [
+    202601,
+    202602,
+    202603,
+    202604,
+    202605,
+    202606,
+    202607,
+    202608,
+    202609,
+    202610,
+    202611,
+    202612,
+    202613,
+    202614,
+    202615,
+    202616,
+    202617,
+    202618,
+    202619,
+    202620
+  ],
+  "df": 19,
+  "t_crit_95": 2.093024054408263,
+  "conditions": {
+    "depth_4_regime_A": {
+      "means": {
+        "Fixed_Sign_BBGN": {
+          "acc_mean": 0.69,
+          "acc_ci95": 0.031036310410999,
+          "nll_mean": 0.5910245846292339,
+          "nll_ci95": 0.03072129029443954
+        },
+        "Val_Selected_Sign_BBGN": {
+          "acc_mean": 0.7016666666666667,
+          "acc_ci95": 0.032596379224306714,
+          "nll_mean": 0.5868193948777132,
+          "nll_ci95": 0.03402030358792771
+        },
+        "Learnable_Sign_BBGN": {
+          "acc_mean": 0.7,
+          "acc_ci95": 0.026055481385212045,
+          "nll_mean": 0.5864676254279807,
+          "nll_ci95": 0.015286680178534049
+        }
+      },
+      "paired_comparisons": {
+        "Learnable_minus_Fixed": {
+          "delta_acc_mean": 0.009999999999999998,
+          "delta_acc_ci95": 0.03322881083971546,
+          "wins_acc": 11,
+          "ties_acc": 1,
+          "t_stat_acc": 0.629882322453338,
+          "p_raw_acc": 0.536273652738074,
+          "delta_nll_mean": -0.00455695920125328,
+          "delta_nll_ci95": 0.02871873876252015,
+          "wins_nll_lower": 9,
+          "t_stat_nll": -0.33211156318701823,
+          "p_raw_nll": 0.7434408340584407,
+          "p_holm_global_acc": 1.0,
+          "p_holm_global_nll": 1.0
+        },
+        "ValSelected_minus_Fixed": {
+          "delta_acc_mean": 0.011666666666666669,
+          "delta_acc_ci95": 0.02807858352060199,
+          "wins_acc": 8,
+          "ties_acc": 9,
+          "t_stat_acc": 0.8696526286726619,
+          "p_raw_acc": 0.3953442287425618,
+          "delta_nll_mean": -0.0042051897515206545,
+          "delta_nll_ci95": 0.02511090326316227,
+          "wins_nll_lower": 8,
+          "t_stat_nll": -0.35050763451411726,
+          "p_raw_nll": 0.7298137860080252,
+          "p_holm_global_acc": 1.0,
+          "p_holm_global_nll": 1.0
+        },
+        "Learnable_minus_ValSelected": {
+          "delta_acc_mean": -0.0016666666666666718,
+          "delta_acc_ci95": 0.03249798968738627,
+          "wins_acc": 8,
+          "ties_acc": 2,
+          "t_stat_acc": -0.1073412065660097,
+          "p_raw_acc": 0.9156436584011634,
+          "delta_nll_mean": -0.00035176944973262515,
+          "delta_nll_ci95": 0.03522640394426028,
+          "wins_nll_lower": 8,
+          "t_stat_nll": -0.020900853832862148,
+          "p_raw_nll": 0.9835426829793702,
+          "p_holm_global_acc": 1.0,
+          "p_holm_global_nll": 1.0
+        }
+      }
+    },
+    "depth_4_regime_B": {
+      "means": {
+        "Fixed_Sign_BBGN": {
+          "acc_mean": 0.7224999999999999,
+          "acc_ci95": 0.035000582647629994,
+          "nll_mean": 0.5522912139474163,
+          "nll_ci95": 0.032814079098857814
+        },
+        "Val_Selected_Sign_BBGN": {
+          "acc_mean": 0.8158333333333333,
+          "acc_ci95": 0.01850638382812556,
+          "nll_mean": 0.41556721542993164,
+          "nll_ci95": 0.03172066605377236
+        },
+        "Learnable_Sign_BBGN": {
+          "acc_mean": 0.7908333333333333,
+          "acc_ci95": 0.02574328034772224,
+          "nll_mean": 0.4549738630378629,
+          "nll_ci95": 0.037010625734831035
+        }
+      },
+      "paired_comparisons": {
+        "Learnable_minus_Fixed": {
+          "delta_acc_mean": 0.06833333333333334,
+          "delta_acc_ci95": 0.035781007562514566,
+          "wins_acc": 17,
+          "ties_acc": 0,
+          "t_stat_acc": 3.997185102590595,
+          "p_raw_acc": 0.0007711348099918304,
+          "delta_nll_mean": -0.0973173509095535,
+          "delta_nll_ci95": 0.032814291799325726,
+          "wins_nll_lower": 18,
+          "t_stat_nll": -6.20728180302129,
+          "p_raw_nll": 5.798678123720851e-06,
+          "p_holm_global_acc": 0.006940213289926473,
+          "p_holm_global_nll": 5.218810311348766e-05
+        },
+        "ValSelected_minus_Fixed": {
+          "delta_acc_mean": 0.09333333333333335,
+          "delta_acc_ci95": 0.03591500256729421,
+          "wins_acc": 18,
+          "ties_acc": 1,
+          "t_stat_acc": 5.43920082920068,
+          "p_raw_acc": 3.009498038417515e-05,
+          "delta_nll_mean": -0.1367239985174847,
+          "delta_nll_ci95": 0.03803702953979094,
+          "wins_nll_lower": 18,
+          "t_stat_nll": -7.523369231885294,
+          "p_raw_nll": 4.1222806440381644e-07,
+          "p_holm_global_acc": 0.00030094980384175147,
+          "p_holm_global_nll": 4.122280644038165e-06
+        },
+        "Learnable_minus_ValSelected": {
+          "delta_acc_mean": -0.025,
+          "delta_acc_ci95": 0.024731351755918105,
+          "wins_acc": 6,
+          "ties_acc": 2,
+          "t_stat_acc": -2.115759861273466,
+          "p_raw_acc": 0.04779676184496369,
+          "delta_nll_mean": 0.03940664760793119,
+          "delta_nll_ci95": 0.028023550872341426,
+          "wins_nll_lower": 4,
+          "t_stat_nll": 2.943205224873721,
+          "p_raw_nll": 0.008346019843023427,
+          "p_holm_global_acc": 0.3823740947597095,
+          "p_holm_global_nll": 0.06676815874418741
+        }
+      }
+    },
+    "depth_16_regime_A": {
+      "means": {
+        "Fixed_Sign_BBGN": {
+          "acc_mean": 0.6258333333333335,
+          "acc_ci95": 0.03155560066542288,
+          "nll_mean": 0.6555388169627895,
+          "nll_ci95": 0.029322992040646343
+        },
+        "Val_Selected_Sign_BBGN": {
+          "acc_mean": 0.6325000000000001,
+          "acc_ci95": 0.03636469137551566,
+          "nll_mean": 0.646398554973324,
+          "nll_ci95": 0.035158224303899005
+        },
+        "Learnable_Sign_BBGN": {
+          "acc_mean": 0.6491666666666667,
+          "acc_ci95": 0.02227547435890679,
+          "nll_mean": 0.6332789337541618,
+          "nll_ci95": 0.023259427204404604
+        }
+      },
+      "paired_comparisons": {
+        "Learnable_minus_Fixed": {
+          "delta_acc_mean": 0.02333333333333332,
+          "delta_acc_ci95": 0.028452452414642174,
+          "wins_acc": 13,
+          "ties_acc": 1,
+          "t_stat_acc": 1.7164505619578931,
+          "p_raw_acc": 0.10233915181056334,
+          "delta_nll_mean": -0.0222598832086277,
+          "delta_nll_ci95": 0.029121776449643096,
+          "wins_nll_lower": 14,
+          "t_stat_nll": -1.5998498953022267,
+          "p_raw_nll": 0.12612850710536383,
+          "p_holm_global_acc": 0.7163740626739434,
+          "p_holm_global_nll": 0.8828995497375468
+        },
+        "ValSelected_minus_Fixed": {
+          "delta_acc_mean": 0.006666666666666665,
+          "delta_acc_ci95": 0.0251040457622605,
+          "wins_acc": 3,
+          "ties_acc": 13,
+          "t_stat_acc": 0.5558264921995839,
+          "p_raw_acc": 0.5848160183600094,
+          "delta_nll_mean": -0.00914026198946559,
+          "delta_nll_ci95": 0.023614487190569234,
+          "wins_nll_lower": 5,
+          "t_stat_nll": -0.8101293097393681,
+          "p_raw_nll": 0.4278965039096523,
+          "p_holm_global_acc": 1.0,
+          "p_holm_global_nll": 1.0
+        },
+        "Learnable_minus_ValSelected": {
+          "delta_acc_mean": 0.016666666666666656,
+          "delta_acc_ci95": 0.037876529384177564,
+          "wins_acc": 12,
+          "ties_acc": 2,
+          "t_stat_acc": 0.9209854970162585,
+          "p_raw_acc": 0.3686047735883756,
+          "delta_nll_mean": -0.013119621219162112,
+          "delta_nll_ci95": 0.03543883468376423,
+          "wins_nll_lower": 12,
+          "t_stat_nll": -0.7748472273839073,
+          "p_raw_nll": 0.447966296666661,
+          "p_holm_global_acc": 1.0,
+          "p_holm_global_nll": 1.0
+        }
+      }
+    },
+    "depth_16_regime_B": {
+      "means": {
+        "Fixed_Sign_BBGN": {
+          "acc_mean": 0.4841666666666666,
+          "acc_ci95": 0.018849282533311654,
+          "nll_mean": 0.7073082215914441,
+          "nll_ci95": 0.014477573127370367
+        },
+        "Val_Selected_Sign_BBGN": {
+          "acc_mean": 0.9200000000000002,
+          "acc_ci95": 0.013295378627495653,
+          "nll_mean": 0.20650591886276728,
+          "nll_ci95": 0.02939265396175983
+        },
+        "Learnable_Sign_BBGN": {
+          "acc_mean": 0.9058333333333334,
+          "acc_ci95": 0.016060680522869603,
+          "nll_mean": 0.2274826688556188,
+          "nll_ci95": 0.03367852068686272
+        }
+      },
+      "paired_comparisons": {
+        "Learnable_minus_Fixed": {
+          "delta_acc_mean": 0.4216666666666667,
+          "delta_acc_ci95": 0.02133933931098162,
+          "wins_acc": 20,
+          "ties_acc": 0,
+          "t_stat_acc": 41.35828496908071,
+          "p_raw_acc": 4.435230059767279e-20,
+          "delta_nll_mean": -0.4798255527358252,
+          "delta_nll_ci95": 0.03906241928720134,
+          "wins_nll_lower": 20,
+          "t_stat_nll": -25.70978557195697,
+          "p_raw_nll": 3.175259272113522e-16,
+          "p_holm_global_acc": 5.322276071720735e-19,
+          "p_holm_global_nll": 3.492785199324874e-15
+        },
+        "ValSelected_minus_Fixed": {
+          "delta_acc_mean": 0.43583333333333335,
+          "delta_acc_ci95": 0.024178095548213638,
+          "wins_acc": 20,
+          "ties_acc": 0,
+          "t_stat_acc": 37.72876356454793,
+          "p_raw_acc": 2.489599858727287e-19,
+          "delta_nll_mean": -0.5008023027286768,
+          "delta_nll_ci95": 0.02893451334521635,
+          "wins_nll_lower": 20,
+          "t_stat_nll": -36.22633128845982,
+          "p_raw_nll": 5.334156897065666e-19,
+          "p_holm_global_acc": 2.7385598446000155e-18,
+          "p_holm_global_nll": 6.400988276478799e-18
+        },
+        "Learnable_minus_ValSelected": {
+          "delta_acc_mean": -0.01416666666666666,
+          "delta_acc_ci95": 0.018297560400716995,
+          "wins_acc": 4,
+          "ties_acc": 7,
+          "t_stat_acc": -1.6204987689481904,
+          "p_raw_acc": 0.12160358970317275,
+          "delta_nll_mean": 0.020976749992851502,
+          "delta_nll_ci95": 0.031410763821356026,
+          "wins_nll_lower": 6,
+          "t_stat_nll": 1.3977642367453624,
+          "p_raw_nll": 0.17829134685539716,
+          "p_holm_global_acc": 0.7296215382190365,
+          "p_holm_global_nll": 1.0
+        }
+      }
+    }
+  }
+}

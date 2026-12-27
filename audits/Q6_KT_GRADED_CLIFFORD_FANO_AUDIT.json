@@ -1,0 +1,72 @@
+{
+  "audit": "Q6_KT_GRADED_CLIFFORD_FANO_AUDIT",
+  "status": "EXACT_CERTIFICATE (Q6 K_T) / NUMERIC (B7 Cartan comparison)",
+  "graded_sectors": {
+    "sector_0_3_6": {
+      "dim": 22,
+      "rank": 4,
+      "nullity": 18,
+      "trace_squared": 8.0,
+      "spectrum": {
+        "-1.414214": 2,
+        "0.0": 18,
+        "1.414214": 2
+      }
+    },
+    "sector_1_4": {
+      "dim": 21,
+      "rank": 12,
+      "nullity": 9,
+      "trace_squared": 12.0,
+      "spectrum": {
+        "-1.0": 6,
+        "0.0": 9,
+        "1.0": 6
+      }
+    },
+    "sector_2_5": {
+      "dim": 21,
+      "rank": 12,
+      "nullity": 9,
+      "trace_squared": 12.0,
+      "spectrum": {
+        "-1.0": 6,
+        "0.0": 9,
+        "1.0": 6
+      }
+    }
+  },
+  "algebraic_identities": {
+    "eps_H_squared_frobenius": 0.0,
+    "H_tau_wedge_H_tau_zero": true,
+    "KT_squared_on_Lambda0_and_Lambda6": [
+      2.0,
+      2.0
+    ],
+    "minimal_polynomial": "K_T * (K_T^2 - I) * (K_T^2 - 2*I) = 0",
+    "minimal_polynomial_error": 0.0
+  },
+  "fano_bigraded_ker_theorem": {
+    "ker_K_T_exact_dim": 36,
+    "ker_K_T_characterization": "Lambda^{1,2}(V_L) tensor Lambda^{1,2}(V_R), dim = 6 x 6 = 36",
+    "active_complement_dim": 28,
+    "active_complement_characterization": "(p in {0,3} or q in {0,3}), dim = 64 - 36 = 28",
+    "active_block_spectrum": {
+      "dim": 28,
+      "rank": 28,
+      "nullity": 0,
+      "trace_squared": 32.0,
+      "spectrum": {
+        "-1.414214": 2,
+        "-1.0": 12,
+        "1.0": 12,
+        "1.414214": 2
+      }
+    }
+  },
+  "b7_clifford_analogue": {
+    "space": "Lambda*(R^2), dim = 4 per face",
+    "clifford_identity": "K(T_t)^2 = ||T_t||^2 * I_4 on Lambda^0 + Lambda^1 + Lambda^2? Wait: on R^2, eps(v)+eps(v)^* squares to ||v||^2 I_4",
+    "bgtd_lc_mean_face_norm": 0.17922309573719145
+  }
+}

@@ -1,0 +1,526 @@
+{
+  "audit": "B7_GAUGE_CURVATURE_SYMMETRY_AUDIT",
+  "status": "EXACT_CERTIFICATE over Q (no BGTD, no BBGN torsion)",
+  "gauge_classification": {
+    "q_star": {
+      "D1_D0_zero": true,
+      "ranks": [
+        8,
+        13
+      ],
+      "betti": [
+        1,
+        0,
+        1
+      ],
+      "trace_L0": "1646",
+      "trace_L1": "3292",
+      "trace_L2": "1646",
+      "eigs_L0_min_max": [
+        0.0,
+        53.924867,
+        398.0
+      ],
+      "eigs_L1_min_max": [
+        18.0,
+        398.0
+      ]
+    },
+    "q_unif": {
+      "D1_D0_zero": true,
+      "ranks": [
+        8,
+        13
+      ],
+      "betti": [
+        1,
+        0,
+        1
+      ],
+      "trace_L0": "42",
+      "trace_L1": "84",
+      "trace_L2": "42",
+      "eigs_L0_min_max": [
+        0.0,
+        2.75302,
+        9.0
+      ],
+      "eigs_L1_min_max": [
+        0.75302,
+        9.0
+      ]
+    },
+    "q_asym": {
+      "D1_D0_zero": true,
+      "ranks": [
+        8,
+        13
+      ],
+      "betti": [
+        1,
+        0,
+        1
+      ],
+      "trace_L0": "763",
+      "trace_L1": "1526",
+      "trace_L2": "763",
+      "eigs_L0_min_max": [
+        0.0,
+        35.317477,
+        169.0
+      ],
+      "eigs_L1_min_max": [
+        6.317477,
+        169.0
+      ]
+    },
+    "2_q_star": {
+      "D1_D0_zero": true,
+      "ranks": [
+        8,
+        13
+      ],
+      "betti": [
+        1,
+        0,
+        1
+      ],
+      "trace_L0": "6584",
+      "trace_L1": "13168",
+      "trace_L2": "6584",
+      "eigs_L0_min_max": [
+        0.0,
+        215.699466,
+        1592.0
+      ],
+      "eigs_L1_min_max": [
+        72.0,
+        1592.0
+      ]
+    }
+  },
+  "edge_curvature_by_type": {
+    "equatorial_e": [
+      {
+        "edge": "e0",
+        "endpoints": [
+          "v0",
+          "v1"
+        ],
+        "parallel_count": 2,
+        "parallel_edges": [
+          "e1",
+          "e6"
+        ],
+        "L1_diag": 55,
+        "bochner_forman_F1": 38,
+        "ricci_abbr_formula": -12
+      },
+      {
+        "edge": "e1",
+        "endpoints": [
+          "v1",
+          "v2"
+        ],
+        "parallel_count": 2,
+        "parallel_edges": [
+          "e0",
+          "e2"
+        ],
+        "L1_diag": 175,
+        "bochner_forman_F1": 116,
+        "ricci_abbr_formula": 81
+      },
+      {
+        "edge": "e2",
+        "endpoints": [
+          "v2",
+          "v3"
+        ],
+        "parallel_count": 2,
+        "parallel_edges": [
+          "e1",
+          "e3"
+        ],
+        "L1_diag": 203,
+        "bochner_forman_F1": 34,
+        "ricci_abbr_formula": 49
+      },
+      {
+        "edge": "e3",
+        "endpoints": [
+          "v3",
+          "v4"
+        ],
+        "parallel_count": 2,
+        "parallel_edges": [
+          "e2",
+          "e4"
+        ],
+        "L1_diag": 203,
+        "bochner_forman_F1": 34,
+        "ricci_abbr_formula": 49
+      },
+      {
+        "edge": "e4",
+        "endpoints": [
+          "v4",
+          "v5"
+        ],
+        "parallel_count": 2,
+        "parallel_edges": [
+          "e3",
+          "e5"
+        ],
+        "L1_diag": 175,
+        "bochner_forman_F1": 116,
+        "ricci_abbr_formula": 81
+      },
+      {
+        "edge": "e5",
+        "endpoints": [
+          "v5",
+          "v6"
+        ],
+        "parallel_count": 2,
+        "parallel_edges": [
+          "e4",
+          "e6"
+        ],
+        "L1_diag": 55,
+        "bochner_forman_F1": 38,
+        "ricci_abbr_formula": -12
+      },
+      {
+        "edge": "e6",
+        "endpoints": [
+          "v6",
+          "v0"
+        ],
+        "parallel_count": 2,
+        "parallel_edges": [
+          "e0",
+          "e5"
+        ],
+        "L1_diag": 20,
+        "bochner_forman_F1": 8,
+        "ricci_abbr_formula": 8
+      }
+    ],
+    "upper_spoke_a": [
+      {
+        "edge": "a0",
+        "endpoints": [
+          "A",
+          "v0"
+        ],
+        "parallel_count": 5,
+        "parallel_edges": [
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "b0"
+        ],
+        "L1_diag": 47,
+        "bochner_forman_F1": 2,
+        "ricci_abbr_formula": -64
+      },
+      {
+        "edge": "a1",
+        "endpoints": [
+          "A",
+          "v1"
+        ],
+        "parallel_count": 5,
+        "parallel_edges": [
+          "a3",
+          "a4",
+          "a5",
+          "a6",
+          "b1"
+        ],
+        "L1_diag": 167,
+        "bochner_forman_F1": 2,
+        "ricci_abbr_formula": 71
+      },
+      {
+        "edge": "a2",
+        "endpoints": [
+          "A",
+          "v2"
+        ],
+        "parallel_count": 5,
+        "parallel_edges": [
+          "a0",
+          "a4",
+          "a5",
+          "a6",
+          "b2"
+        ],
+        "L1_diag": 230,
+        "bochner_forman_F1": 12,
+        "ricci_abbr_formula": 140
+      },
+      {
+        "edge": "a3",
+        "endpoints": [
+          "A",
+          "v3"
+        ],
+        "parallel_count": 5,
+        "parallel_edges": [
+          "a0",
+          "a1",
+          "a5",
+          "a6",
+          "b3"
+        ],
+        "L1_diag": 315,
+        "bochner_forman_F1": 194,
+        "ricci_abbr_formula": 249
+      },
+      {
+        "edge": "a4",
+        "endpoints": [
+          "A",
+          "v4"
+        ],
+        "parallel_count": 5,
+        "parallel_edges": [
+          "a0",
+          "a1",
+          "a2",
+          "a6",
+          "b4"
+        ],
+        "L1_diag": 230,
+        "bochner_forman_F1": 12,
+        "ricci_abbr_formula": 140
+      },
+      {
+        "edge": "a5",
+        "endpoints": [
+          "A",
+          "v5"
+        ],
+        "parallel_count": 5,
+        "parallel_edges": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "b5"
+        ],
+        "L1_diag": 167,
+        "bochner_forman_F1": 2,
+        "ricci_abbr_formula": 71
+      },
+      {
+        "edge": "a6",
+        "endpoints": [
+          "A",
+          "v6"
+        ],
+        "parallel_count": 5,
+        "parallel_edges": [
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "b6"
+        ],
+        "L1_diag": 47,
+        "bochner_forman_F1": 2,
+        "ricci_abbr_formula": -64
+      }
+    ],
+    "lower_spoke_b": [
+      {
+        "edge": "b0",
+        "endpoints": [
+          "B",
+          "v0"
+        ],
+        "parallel_count": 5,
+        "parallel_edges": [
+          "a0",
+          "b2",
+          "b3",
+          "b4",
+          "b5"
+        ],
+        "L1_diag": 47,
+        "bochner_forman_F1": 2,
+        "ricci_abbr_formula": -64
+      },
+      {
+        "edge": "b1",
+        "endpoints": [
+          "B",
+          "v1"
+        ],
+        "parallel_count": 5,
+        "parallel_edges": [
+          "a1",
+          "b3",
+          "b4",
+          "b5",
+          "b6"
+        ],
+        "L1_diag": 167,
+        "bochner_forman_F1": 2,
+        "ricci_abbr_formula": 71
+      },
+      {
+        "edge": "b2",
+        "endpoints": [
+          "B",
+          "v2"
+        ],
+        "parallel_count": 5,
+        "parallel_edges": [
+          "a2",
+          "b0",
+          "b4",
+          "b5",
+          "b6"
+        ],
+        "L1_diag": 230,
+        "bochner_forman_F1": 12,
+        "ricci_abbr_formula": 140
+      },
+      {
+        "edge": "b3",
+        "endpoints": [
+          "B",
+          "v3"
+        ],
+        "parallel_count": 5,
+        "parallel_edges": [
+          "a3",
+          "b0",
+          "b1",
+          "b5",
+          "b6"
+        ],
+        "L1_diag": 315,
+        "bochner_forman_F1": 194,
+        "ricci_abbr_formula": 249
+      },
+      {
+        "edge": "b4",
+        "endpoints": [
+          "B",
+          "v4"
+        ],
+        "parallel_count": 5,
+        "parallel_edges": [
+          "a4",
+          "b0",
+          "b1",
+          "b2",
+          "b6"
+        ],
+        "L1_diag": 230,
+        "bochner_forman_F1": 12,
+        "ricci_abbr_formula": 140
+      },
+      {
+        "edge": "b5",
+        "endpoints": [
+          "B",
+          "v5"
+        ],
+        "parallel_count": 5,
+        "parallel_edges": [
+          "a5",
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "L1_diag": 167,
+        "bochner_forman_F1": 2,
+        "ricci_abbr_formula": 71
+      },
+      {
+        "edge": "b6",
+        "endpoints": [
+          "B",
+          "v6"
+        ],
+        "parallel_count": 5,
+        "parallel_edges": [
+          "a6",
+          "b1",
+          "b2",
+          "b3",
+          "b4"
+        ],
+        "L1_diag": 47,
+        "bochner_forman_F1": 2,
+        "ricci_abbr_formula": -64
+      }
+    ]
+  },
+  "symmetry_audit": {
+    "aut_B7_order": 28,
+    "stab_q_star_order": 4,
+    "index_aut_over_stab": 7,
+    "stabilizer_elements": [
+      {
+        "A": "A",
+        "B": "B",
+        "eq_image": [
+          "v0",
+          "v1",
+          "v2",
+          "v3",
+          "v4",
+          "v5",
+          "v6"
+        ]
+      },
+      {
+        "A": "A",
+        "B": "B",
+        "eq_image": [
+          "v6",
+          "v5",
+          "v4",
+          "v3",
+          "v2",
+          "v1",
+          "v0"
+        ]
+      },
+      {
+        "A": "B",
+        "B": "A",
+        "eq_image": [
+          "v0",
+          "v1",
+          "v2",
+          "v3",
+          "v4",
+          "v5",
+          "v6"
+        ]
+      },
+      {
+        "A": "B",
+        "B": "A",
+        "eq_image": [
+          "v6",
+          "v5",
+          "v4",
+          "v3",
+          "v2",
+          "v1",
+          "v0"
+        ]
+      }
+    ]
+  }
+}

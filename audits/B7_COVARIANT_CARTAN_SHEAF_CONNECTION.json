@@ -1,0 +1,112 @@
+{
+  "audit": "B7_COVARIANT_CARTAN_SHEAF_CONNECTION",
+  "status": "EXACT_CERTIFICATE (flat & pure hinge invariance) / NUMERIC (curved coupled spectra)",
+  "pure_hinge_kappa_invariance_error": 9.737817349994296e-15,
+  "regimes": [
+    {
+      "regime": "0_flat_alpha0_kappa0",
+      "kappa": 0.0,
+      "cartan_torsion_norm_F": 3.246888594940618,
+      "covariant_obstruction_D1D0_F": 0.0,
+      "dim_ker_Delta1": 0,
+      "Delta1_min_max": [
+        17.99999999999994,
+        398.0000000000001
+      ],
+      "dim_ker_Dirac_88": 4,
+      "Dirac_min_abs_nonzero": 4.242640687119275,
+      "Dirac_max_abs": 19.949937343260004,
+      "F1_min_eig": 2.0
+    },
+    {
+      "regime": "1_pure_hinge_eta_kappa0",
+      "kappa": 0.0,
+      "cartan_torsion_norm_F": 6.125121657294927e-16,
+      "covariant_obstruction_D1D0_F": 270.7778086565605,
+      "dim_ker_Delta1": 0,
+      "Delta1_min_max": [
+        17.022348189924543,
+        480.9958783333771
+      ],
+      "dim_ker_Dirac_88": 4,
+      "Dirac_min_abs_nonzero": 4.1258148516292525,
+      "Dirac_max_abs": 21.931618233349255,
+      "F1_min_eig": -132.05380939079672
+    },
+    {
+      "regime": "2_pure_hinge_eta_kappa1",
+      "kappa": 1.0,
+      "cartan_torsion_norm_F": 6.125121657294927e-16,
+      "covariant_obstruction_D1D0_F": 270.7778086565605,
+      "dim_ker_Delta1": 0,
+      "Delta1_min_max": [
+        17.02234818992452,
+        480.9958783333768
+      ],
+      "dim_ker_Dirac_88": 4,
+      "Dirac_min_abs_nonzero": 4.125814851629248,
+      "Dirac_max_abs": 21.93161823334927,
+      "F1_min_eig": -132.05380939079672
+    },
+    {
+      "regime": "3_bgtd_LC_kappa0",
+      "kappa": 0.0,
+      "cartan_torsion_norm_F": 0.6705914200455556,
+      "covariant_obstruction_D1D0_F": 187.16180230089878,
+      "dim_ker_Delta1": 0,
+      "Delta1_min_max": [
+        16.74879270286786,
+        434.42093935463015
+      ],
+      "dim_ker_Dirac_88": 4,
+      "Dirac_min_abs_nonzero": 4.092528888458546,
+      "Dirac_max_abs": 20.842767075286098,
+      "F1_min_eig": -77.55716761417808
+    },
+    {
+      "regime": "4_bgtd_LC_kappa1",
+      "kappa": 1.0,
+      "cartan_torsion_norm_F": 0.6705914200455556,
+      "covariant_obstruction_D1D0_F": 210.0447684770799,
+      "dim_ker_Delta1": 0,
+      "Delta1_min_max": [
+        21.032582578047705,
+        475.69332657390964
+      ],
+      "dim_ker_Dirac_88": 4,
+      "Dirac_min_abs_nonzero": 4.586129367783647,
+      "Dirac_max_abs": 21.810394920173035,
+      "F1_min_eig": -93.99650456554502
+    },
+    {
+      "regime": "5_bgtd_apex_anti_kappa0",
+      "kappa": 0.0,
+      "cartan_torsion_norm_F": 1.4753363599803389,
+      "covariant_obstruction_D1D0_F": 275.3666975302308,
+      "dim_ker_Delta1": 0,
+      "Delta1_min_max": [
+        10.16563206650255,
+        506.23605040905284
+      ],
+      "dim_ker_Dirac_88": 4,
+      "Dirac_min_abs_nonzero": 3.1883588359063872,
+      "Dirac_max_abs": 22.4996900069546,
+      "F1_min_eig": -161.12886333858495
+    },
+    {
+      "regime": "6_bgtd_apex_anti_kappa1",
+      "kappa": 1.0,
+      "cartan_torsion_norm_F": 1.4753363599803389,
+      "covariant_obstruction_D1D0_F": 288.4191011496745,
+      "dim_ker_Delta1": 0,
+      "Delta1_min_max": [
+        10.490066661398394,
+        682.7052872278316
+      ],
+      "dim_ker_Dirac_88": 4,
+      "Dirac_min_abs_nonzero": 3.2388372391027023,
+      "Dirac_max_abs": 26.12862964695685,
+      "F1_min_eig": -180.00168335212172
+    }
+  ]
+}

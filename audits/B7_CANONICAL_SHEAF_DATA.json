@@ -1,0 +1,978 @@
+{
+  "audit": "B7_CANONICAL_SHEAF_DATA",
+  "status": "EXACT_CERTIFICATE over Q (no BGTD, no BBGN torsion, no old matrices)",
+  "geometry": {
+    "vertices": {
+      "A": [
+        "0",
+        "0",
+        "1"
+      ],
+      "B": [
+        "0",
+        "0",
+        "-1"
+      ],
+      "v0": [
+        "-4/5",
+        "-3/5",
+        "0"
+      ],
+      "v1": [
+        "-3/5",
+        "-4/5",
+        "0"
+      ],
+      "v2": [
+        "0",
+        "-1",
+        "0"
+      ],
+      "v3": [
+        "1",
+        "0",
+        "0"
+      ],
+      "v4": [
+        "0",
+        "1",
+        "0"
+      ],
+      "v5": [
+        "-3/5",
+        "4/5",
+        "0"
+      ],
+      "v6": [
+        "-4/5",
+        "3/5",
+        "0"
+      ]
+    },
+    "edges": [
+      {
+        "name": "e0",
+        "u": "v0",
+        "v": "v1"
+      },
+      {
+        "name": "e1",
+        "u": "v1",
+        "v": "v2"
+      },
+      {
+        "name": "e2",
+        "u": "v2",
+        "v": "v3"
+      },
+      {
+        "name": "e3",
+        "u": "v3",
+        "v": "v4"
+      },
+      {
+        "name": "e4",
+        "u": "v4",
+        "v": "v5"
+      },
+      {
+        "name": "e5",
+        "u": "v5",
+        "v": "v6"
+      },
+      {
+        "name": "e6",
+        "u": "v6",
+        "v": "v0"
+      },
+      {
+        "name": "a0",
+        "u": "A",
+        "v": "v0"
+      },
+      {
+        "name": "a1",
+        "u": "A",
+        "v": "v1"
+      },
+      {
+        "name": "a2",
+        "u": "A",
+        "v": "v2"
+      },
+      {
+        "name": "a3",
+        "u": "A",
+        "v": "v3"
+      },
+      {
+        "name": "a4",
+        "u": "A",
+        "v": "v4"
+      },
+      {
+        "name": "a5",
+        "u": "A",
+        "v": "v5"
+      },
+      {
+        "name": "a6",
+        "u": "A",
+        "v": "v6"
+      },
+      {
+        "name": "b0",
+        "u": "B",
+        "v": "v0"
+      },
+      {
+        "name": "b1",
+        "u": "B",
+        "v": "v1"
+      },
+      {
+        "name": "b2",
+        "u": "B",
+        "v": "v2"
+      },
+      {
+        "name": "b3",
+        "u": "B",
+        "v": "v3"
+      },
+      {
+        "name": "b4",
+        "u": "B",
+        "v": "v4"
+      },
+      {
+        "name": "b5",
+        "u": "B",
+        "v": "v5"
+      },
+      {
+        "name": "b6",
+        "u": "B",
+        "v": "v6"
+      }
+    ],
+    "faces": [
+      {
+        "name": "U0",
+        "vertices": [
+          "A",
+          "v0",
+          "v1"
+        ],
+        "boundary": [
+          [
+            "e0",
+            1
+          ],
+          [
+            "a0",
+            1
+          ],
+          [
+            "a1",
+            -1
+          ]
+        ]
+      },
+      {
+        "name": "U1",
+        "vertices": [
+          "A",
+          "v1",
+          "v2"
+        ],
+        "boundary": [
+          [
+            "e1",
+            1
+          ],
+          [
+            "a1",
+            1
+          ],
+          [
+            "a2",
+            -1
+          ]
+        ]
+      },
+      {
+        "name": "U2",
+        "vertices": [
+          "A",
+          "v2",
+          "v3"
+        ],
+        "boundary": [
+          [
+            "e2",
+            1
+          ],
+          [
+            "a2",
+            1
+          ],
+          [
+            "a3",
+            -1
+          ]
+        ]
+      },
+      {
+        "name": "U3",
+        "vertices": [
+          "A",
+          "v3",
+          "v4"
+        ],
+        "boundary": [
+          [
+            "e3",
+            1
+          ],
+          [
+            "a3",
+            1
+          ],
+          [
+            "a4",
+            -1
+          ]
+        ]
+      },
+      {
+        "name": "U4",
+        "vertices": [
+          "A",
+          "v4",
+          "v5"
+        ],
+        "boundary": [
+          [
+            "e4",
+            1
+          ],
+          [
+            "a4",
+            1
+          ],
+          [
+            "a5",
+            -1
+          ]
+        ]
+      },
+      {
+        "name": "U5",
+        "vertices": [
+          "A",
+          "v5",
+          "v6"
+        ],
+        "boundary": [
+          [
+            "e5",
+            1
+          ],
+          [
+            "a5",
+            1
+          ],
+          [
+            "a6",
+            -1
+          ]
+        ]
+      },
+      {
+        "name": "U6",
+        "vertices": [
+          "A",
+          "v6",
+          "v0"
+        ],
+        "boundary": [
+          [
+            "e6",
+            1
+          ],
+          [
+            "a6",
+            1
+          ],
+          [
+            "a0",
+            -1
+          ]
+        ]
+      },
+      {
+        "name": "L0",
+        "vertices": [
+          "B",
+          "v1",
+          "v0"
+        ],
+        "boundary": [
+          [
+            "e0",
+            -1
+          ],
+          [
+            "b0",
+            -1
+          ],
+          [
+            "b1",
+            1
+          ]
+        ]
+      },
+      {
+        "name": "L1",
+        "vertices": [
+          "B",
+          "v2",
+          "v1"
+        ],
+        "boundary": [
+          [
+            "e1",
+            -1
+          ],
+          [
+            "b1",
+            -1
+          ],
+          [
+            "b2",
+            1
+          ]
+        ]
+      },
+      {
+        "name": "L2",
+        "vertices": [
+          "B",
+          "v3",
+          "v2"
+        ],
+        "boundary": [
+          [
+            "e2",
+            -1
+          ],
+          [
+            "b2",
+            -1
+          ],
+          [
+            "b3",
+            1
+          ]
+        ]
+      },
+      {
+        "name": "L3",
+        "vertices": [
+          "B",
+          "v4",
+          "v3"
+        ],
+        "boundary": [
+          [
+            "e3",
+            -1
+          ],
+          [
+            "b3",
+            -1
+          ],
+          [
+            "b4",
+            1
+          ]
+        ]
+      },
+      {
+        "name": "L4",
+        "vertices": [
+          "B",
+          "v5",
+          "v4"
+        ],
+        "boundary": [
+          [
+            "e4",
+            -1
+          ],
+          [
+            "b4",
+            -1
+          ],
+          [
+            "b5",
+            1
+          ]
+        ]
+      },
+      {
+        "name": "L5",
+        "vertices": [
+          "B",
+          "v6",
+          "v5"
+        ],
+        "boundary": [
+          [
+            "e5",
+            -1
+          ],
+          [
+            "b5",
+            -1
+          ],
+          [
+            "b6",
+            1
+          ]
+        ]
+      },
+      {
+        "name": "L6",
+        "vertices": [
+          "B",
+          "v0",
+          "v6"
+        ],
+        "boundary": [
+          [
+            "e6",
+            -1
+          ],
+          [
+            "b6",
+            -1
+          ],
+          [
+            "b0",
+            1
+          ]
+        ]
+      }
+    ]
+  },
+  "example_5_3_weights": {
+    "A": 3,
+    "B": 3,
+    "v0": 1,
+    "v1": 6,
+    "v2": 11,
+    "v3": 8,
+    "v4": 11,
+    "v5": 6,
+    "v6": 1
+  },
+  "sheaf_verification": {
+    "commuting_squares_verified": 42,
+    "D1_D0_zero": true,
+    "gauge_equivalence_verified": true,
+    "rank_D0": 8,
+    "rank_D1": 13,
+    "betti": [
+      1,
+      0,
+      1
+    ],
+    "ker_D0_basis": [
+      [
+        "3",
+        "3",
+        "1",
+        "6",
+        "11",
+        "8",
+        "11",
+        "6",
+        "1"
+      ]
+    ],
+    "dim_ker_D1": 8,
+    "trace_L0": "1646",
+    "trace_L1": "3292",
+    "trace_L2": "1646",
+    "eigs_L0_numeric": [
+      0.0,
+      53.924867,
+      53.994338,
+      63.94551,
+      161.916799,
+      196.060152,
+      338.158334,
+      380.0,
+      398.0
+    ],
+    "eigs_L1_numeric": [
+      18.0,
+      35.924867,
+      35.994338,
+      45.94551,
+      53.924867,
+      53.924867,
+      53.994338,
+      53.994338,
+      63.94551,
+      63.94551,
+      143.916799,
+      161.916799,
+      161.916799,
+      178.060152,
+      196.060152,
+      196.060152,
+      320.158334,
+      338.158334,
+      338.158334,
+      380.0,
+      398.0
+    ],
+    "eigs_L2_numeric": [
+      -0.0,
+      18.0,
+      35.924867,
+      35.994338,
+      45.94551,
+      53.924867,
+      53.994338,
+      63.94551,
+      143.916799,
+      161.916799,
+      178.060152,
+      196.060152,
+      320.158334,
+      338.158334
+    ]
+  },
+  "parallel_edges_and_ricci_candidate": [
+    {
+      "edge": "e0",
+      "endpoints": [
+        "v0",
+        "v1"
+      ],
+      "opposite_vertices": [
+        "A",
+        "B"
+      ],
+      "parallel_edges_common_vertex_no_common_face": [
+        "e1",
+        "e6"
+      ],
+      "parallel_count": 2,
+      "ricci_candidate_value": -12
+    },
+    {
+      "edge": "e1",
+      "endpoints": [
+        "v1",
+        "v2"
+      ],
+      "opposite_vertices": [
+        "A",
+        "B"
+      ],
+      "parallel_edges_common_vertex_no_common_face": [
+        "e0",
+        "e2"
+      ],
+      "parallel_count": 2,
+      "ricci_candidate_value": 81
+    },
+    {
+      "edge": "e2",
+      "endpoints": [
+        "v2",
+        "v3"
+      ],
+      "opposite_vertices": [
+        "A",
+        "B"
+      ],
+      "parallel_edges_common_vertex_no_common_face": [
+        "e1",
+        "e3"
+      ],
+      "parallel_count": 2,
+      "ricci_candidate_value": 49
+    },
+    {
+      "edge": "e3",
+      "endpoints": [
+        "v3",
+        "v4"
+      ],
+      "opposite_vertices": [
+        "A",
+        "B"
+      ],
+      "parallel_edges_common_vertex_no_common_face": [
+        "e2",
+        "e4"
+      ],
+      "parallel_count": 2,
+      "ricci_candidate_value": 49
+    },
+    {
+      "edge": "e4",
+      "endpoints": [
+        "v4",
+        "v5"
+      ],
+      "opposite_vertices": [
+        "A",
+        "B"
+      ],
+      "parallel_edges_common_vertex_no_common_face": [
+        "e3",
+        "e5"
+      ],
+      "parallel_count": 2,
+      "ricci_candidate_value": 81
+    },
+    {
+      "edge": "e5",
+      "endpoints": [
+        "v5",
+        "v6"
+      ],
+      "opposite_vertices": [
+        "A",
+        "B"
+      ],
+      "parallel_edges_common_vertex_no_common_face": [
+        "e4",
+        "e6"
+      ],
+      "parallel_count": 2,
+      "ricci_candidate_value": -12
+    },
+    {
+      "edge": "e6",
+      "endpoints": [
+        "v6",
+        "v0"
+      ],
+      "opposite_vertices": [
+        "A",
+        "B"
+      ],
+      "parallel_edges_common_vertex_no_common_face": [
+        "e0",
+        "e5"
+      ],
+      "parallel_count": 2,
+      "ricci_candidate_value": 8
+    },
+    {
+      "edge": "a0",
+      "endpoints": [
+        "A",
+        "v0"
+      ],
+      "opposite_vertices": [
+        "v1",
+        "v6"
+      ],
+      "parallel_edges_common_vertex_no_common_face": [
+        "a2",
+        "a3",
+        "a4",
+        "a5",
+        "b0"
+      ],
+      "parallel_count": 5,
+      "ricci_candidate_value": -64
+    },
+    {
+      "edge": "a1",
+      "endpoints": [
+        "A",
+        "v1"
+      ],
+      "opposite_vertices": [
+        "v0",
+        "v2"
+      ],
+      "parallel_edges_common_vertex_no_common_face": [
+        "a3",
+        "a4",
+        "a5",
+        "a6",
+        "b1"
+      ],
+      "parallel_count": 5,
+      "ricci_candidate_value": 71
+    },
+    {
+      "edge": "a2",
+      "endpoints": [
+        "A",
+        "v2"
+      ],
+      "opposite_vertices": [
+        "v1",
+        "v3"
+      ],
+      "parallel_edges_common_vertex_no_common_face": [
+        "a0",
+        "a4",
+        "a5",
+        "a6",
+        "b2"
+      ],
+      "parallel_count": 5,
+      "ricci_candidate_value": 140
+    },
+    {
+      "edge": "a3",
+      "endpoints": [
+        "A",
+        "v3"
+      ],
+      "opposite_vertices": [
+        "v2",
+        "v4"
+      ],
+      "parallel_edges_common_vertex_no_common_face": [
+        "a0",
+        "a1",
+        "a5",
+        "a6",
+        "b3"
+      ],
+      "parallel_count": 5,
+      "ricci_candidate_value": 249
+    },
+    {
+      "edge": "a4",
+      "endpoints": [
+        "A",
+        "v4"
+      ],
+      "opposite_vertices": [
+        "v3",
+        "v5"
+      ],
+      "parallel_edges_common_vertex_no_common_face": [
+        "a0",
+        "a1",
+        "a2",
+        "a6",
+        "b4"
+      ],
+      "parallel_count": 5,
+      "ricci_candidate_value": 140
+    },
+    {
+      "edge": "a5",
+      "endpoints": [
+        "A",
+        "v5"
+      ],
+      "opposite_vertices": [
+        "v4",
+        "v6"
+      ],
+      "parallel_edges_common_vertex_no_common_face": [
+        "a0",
+        "a1",
+        "a2",
+        "a3",
+        "b5"
+      ],
+      "parallel_count": 5,
+      "ricci_candidate_value": 71
+    },
+    {
+      "edge": "a6",
+      "endpoints": [
+        "A",
+        "v6"
+      ],
+      "opposite_vertices": [
+        "v5",
+        "v0"
+      ],
+      "parallel_edges_common_vertex_no_common_face": [
+        "a1",
+        "a2",
+        "a3",
+        "a4",
+        "b6"
+      ],
+      "parallel_count": 5,
+      "ricci_candidate_value": -64
+    },
+    {
+      "edge": "b0",
+      "endpoints": [
+        "B",
+        "v0"
+      ],
+      "opposite_vertices": [
+        "v1",
+        "v6"
+      ],
+      "parallel_edges_common_vertex_no_common_face": [
+        "a0",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ],
+      "parallel_count": 5,
+      "ricci_candidate_value": -64
+    },
+    {
+      "edge": "b1",
+      "endpoints": [
+        "B",
+        "v1"
+      ],
+      "opposite_vertices": [
+        "v0",
+        "v2"
+      ],
+      "parallel_edges_common_vertex_no_common_face": [
+        "a1",
+        "b3",
+        "b4",
+        "b5",
+        "b6"
+      ],
+      "parallel_count": 5,
+      "ricci_candidate_value": 71
+    },
+    {
+      "edge": "b2",
+      "endpoints": [
+        "B",
+        "v2"
+      ],
+      "opposite_vertices": [
+        "v1",
+        "v3"
+      ],
+      "parallel_edges_common_vertex_no_common_face": [
+        "a2",
+        "b0",
+        "b4",
+        "b5",
+        "b6"
+      ],
+      "parallel_count": 5,
+      "ricci_candidate_value": 140
+    },
+    {
+      "edge": "b3",
+      "endpoints": [
+        "B",
+        "v3"
+      ],
+      "opposite_vertices": [
+        "v2",
+        "v4"
+      ],
+      "parallel_edges_common_vertex_no_common_face": [
+        "a3",
+        "b0",
+        "b1",
+        "b5",
+        "b6"
+      ],
+      "parallel_count": 5,
+      "ricci_candidate_value": 249
+    },
+    {
+      "edge": "b4",
+      "endpoints": [
+        "B",
+        "v4"
+      ],
+      "opposite_vertices": [
+        "v3",
+        "v5"
+      ],
+      "parallel_edges_common_vertex_no_common_face": [
+        "a4",
+        "b0",
+        "b1",
+        "b2",
+        "b6"
+      ],
+      "parallel_count": 5,
+      "ricci_candidate_value": 140
+    },
+    {
+      "edge": "b5",
+      "endpoints": [
+        "B",
+        "v5"
+      ],
+      "opposite_vertices": [
+        "v4",
+        "v6"
+      ],
+      "parallel_edges_common_vertex_no_common_face": [
+        "a5",
+        "b0",
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "parallel_count": 5,
+      "ricci_candidate_value": 71
+    },
+    {
+      "edge": "b6",
+      "endpoints": [
+        "B",
+        "v6"
+      ],
+      "opposite_vertices": [
+        "v5",
+        "v0"
+      ],
+      "parallel_edges_common_vertex_no_common_face": [
+        "a6",
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "parallel_count": 5,
+      "ricci_candidate_value": -64
+    }
+  ],
+  "intrinsic_characterization_tests": {
+    "reflection_v_i_to_v_6_minus_i_invariant": true,
+    "apex_swap_A_B_invariant": true,
+    "equator_C7_rotation_invariant": false,
+    "uniform_q1_betti": [
+      1,
+      0,
+      1
+    ],
+    "asymmetric_q_betti": [
+      1,
+      0,
+      1
+    ],
+    "q_alt_v3_9_all_ricci_positive": false,
+    "q_alt_v3_9_min_ricci": -67
+  }
+}

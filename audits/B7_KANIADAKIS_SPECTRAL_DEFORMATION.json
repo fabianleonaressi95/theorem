@@ -1,0 +1,273 @@
+{
+  "audit": "B7_KANIADAKIS_SPECTRAL_DEFORMATION",
+  "operator": {
+    "A_shape": [
+      46,
+      42
+    ],
+    "H": "A A^T",
+    "H_shape": [
+      46,
+      46
+    ],
+    "conditional_rank_H": 42,
+    "conditional_kernel_dimension_H": 4
+  },
+  "definition": {
+    "exp_kappa": "exp(asinh(kappa_K*x)/kappa_K), with exp_0(x)=exp(x)",
+    "G": "I - exp_kappa_K(-t H)",
+    "gap": "1 - exp_kappa_K(-t*lambda_min_positive(H))",
+    "kappa_K_grid": [
+      0,
+      0.2,
+      0.5,
+      0.8
+    ],
+    "time_scale": 1
+  },
+  "theorem": {
+    "kernel_preserved": true,
+    "rank_preserved": true,
+    "zero_modes_if_rank_A_42": 4,
+    "gap_positive_if_rank_A_42": true,
+    "status": "PROVED_CONDITIONALLY_ON_RANK_42"
+  },
+  "source_dossier19": {
+    "file": "audits/B7_DIRAC_INDEX_RANK_GAUGE_AUDIT.json",
+    "flat_rank_certificate": {
+      "scalar_rank": 21,
+      "rank_2_flat_rank": 42
+    },
+    "finite_regimes_rank42": 7,
+    "scope": "FLAT_EXACT_CERTIFICATE / OTHER_REGIMES_NUMERIC"
+  },
+  "sweeps": {
+    "bgtd_LC": {
+      "label": "bgtd_LC",
+      "bbgn_kappa_samples": [
+        -2,
+        -1,
+        -0.5,
+        0,
+        0.25,
+        0.5,
+        0.75,
+        1,
+        1.5,
+        2
+      ],
+      "lambda_min_AstarA_samples": [
+        11.318506675326901,
+        13.503925489735972,
+        14.99488114316953,
+        16.748792702867775,
+        17.72349067003183,
+        18.762750390032146,
+        19.866008197952933,
+        21.03258257804758,
+        23.552172752820027,
+        26.312264673418618
+      ],
+      "sample_count": 10,
+      "kappa_K_grid": [
+        0,
+        0.2,
+        0.5,
+        0.8
+      ],
+      "time_scale": 1,
+      "transformed_gaps": {
+        "0": {
+          "kappa_K": 0,
+          "gap_samples": [
+            0.999987853952,
+            0.999998634412,
+            0.999999692528,
+            0.999999946778,
+            0.999999979919,
+            0.999999992897,
+            0.999999997643,
+            0.999999999266,
+            0.999999999941,
+            0.999999999996
+          ],
+          "sampled_min_gap": 0.999987853952,
+          "positive_at_all_samples": true,
+          "scope": "NUMERIC_TRANSFORM_OF_DOSSIER19_SAMPLES"
+        },
+        "0.2": {
+          "kappa_K": 0.2,
+          "gap_samples": [
+            0.99958137811,
+            0.99981527133,
+            0.999887281086,
+            0.999933481331,
+            0.999949302817,
+            0.999961482866,
+            0.999970788908,
+            0.999977859472,
+            0.999987250825,
+            0.999992594296
+          ],
+          "sampled_min_gap": 0.99958137811,
+          "positive_at_all_samples": true,
+          "scope": "NUMERIC_TRANSFORM_OF_DOSSIER19_SAMPLES"
+        },
+        "0.5": {
+          "kappa_K": 0.5,
+          "gap_samples": [
+            0.992313658506,
+            0.994575552708,
+            0.995591646299,
+            0.996460409006,
+            0.996836633887,
+            0.997175444265,
+            0.997478922282,
+            0.997749609285,
+            0.998203710203,
+            0.998559770598
+          ],
+          "sampled_min_gap": 0.992313658506,
+          "positive_at_all_samples": true,
+          "scope": "NUMERIC_TRANSFORM_OF_DOSSIER19_SAMPLES"
+        },
+        "0.8": {
+          "kappa_K": 0.8,
+          "gap_samples": [
+            0.973333511543,
+            0.978590041727,
+            0.981207672932,
+            0.983627452032,
+            0.984742280718,
+            0.985788889109,
+            0.986766484373,
+            0.987675890912,
+            0.989298875603,
+            0.990681495899
+          ],
+          "sampled_min_gap": 0.973333511543,
+          "positive_at_all_samples": true,
+          "scope": "NUMERIC_TRANSFORM_OF_DOSSIER19_SAMPLES"
+        }
+      },
+      "rank_status": "NUMERIC_AT_FINITE_BBGN_SAMPLES"
+    },
+    "bgtd_apex_anti": {
+      "label": "bgtd_apex_anti",
+      "bbgn_kappa_samples": [
+        -2,
+        -1,
+        -0.5,
+        0,
+        0.25,
+        0.5,
+        0.75,
+        1,
+        1.5,
+        2
+      ],
+      "lambda_min_AstarA_samples": [
+        9.933967745945495,
+        9.167336760036916,
+        9.706095156874714,
+        10.165632066502438,
+        10.307813026158442,
+        10.401330910072677,
+        10.458450780676687,
+        10.490066661398492,
+        10.509510404952787,
+        10.507144296901178
+      ],
+      "sample_count": 10,
+      "kappa_K_grid": [
+        0,
+        0.2,
+        0.5,
+        0.8
+      ],
+      "time_scale": 1,
+      "transformed_gaps": {
+        "0": {
+          "kappa_K": 0,
+          "gap_samples": [
+            0.999951501018,
+            0.999895605833,
+            0.999939088901,
+            0.999961530009,
+            0.999966628657,
+            0.999969607993,
+            0.999971295331,
+            0.999972188659,
+            0.999972724192,
+            0.999972659578
+          ],
+          "sampled_min_gap": 0.999895605833,
+          "positive_at_all_samples": true,
+          "scope": "NUMERIC_TRANSFORM_OF_DOSSIER19_SAMPLES"
+        },
+        "0.2": {
+          "kappa_K": 0.2,
+          "gap_samples": [
+            0.999244830714,
+            0.998922268492,
+            0.999162569647,
+            0.999318874036,
+            0.99936007825,
+            0.999385578765,
+            0.999400564341,
+            0.999408673275,
+            0.999413595959,
+            0.999412999511
+          ],
+          "sampled_min_gap": 0.998922268492,
+          "positive_at_all_samples": true,
+          "scope": "NUMERIC_TRANSFORM_OF_DOSSIER19_SAMPLES"
+        },
+        "0.5": {
+          "kappa_K": 0.5,
+          "gap_samples": [
+            0.990066927267,
+            0.988375936967,
+            0.98960476138,
+            0.990506081076,
+            0.990761422392,
+            0.990923828016,
+            0.99102093848,
+            0.991074024483,
+            0.991106440245,
+            0.991102504962
+          ],
+          "sampled_min_gap": 0.988375936967,
+          "positive_at_all_samples": true,
+          "scope": "NUMERIC_TRANSFORM_OF_DOSSIER19_SAMPLES"
+        },
+        "0.8": {
+          "kappa_K": 0.8,
+          "gap_samples": [
+            0.968644742342,
+            0.965363008869,
+            0.967729383215,
+            0.969528661092,
+            0.970049301598,
+            0.970383119091,
+            0.970583744481,
+            0.970693745223,
+            0.970761029681,
+            0.970752856658
+          ],
+          "sampled_min_gap": 0.965363008869,
+          "positive_at_all_samples": true,
+          "scope": "NUMERIC_TRANSFORM_OF_DOSSIER19_SAMPLES"
+        }
+      },
+      "rank_status": "NUMERIC_AT_FINITE_BBGN_SAMPLES"
+    }
+  },
+  "limitations": {
+    "continuous_BBGN_rank": "OPEN",
+    "monotonicity_in_kappa_K": "NOT_CLAIMED",
+    "semigroup_for_nonzero_kappa_K": "GENERALLY_FALSE",
+    "torsion_defect_identity": "OPEN",
+    "note": "The Kaniadakis parameter kappa_K is independent of the BBGN sweep parameter. Finite samples do not certify a continuous rank or gap bound."
+  }
+}

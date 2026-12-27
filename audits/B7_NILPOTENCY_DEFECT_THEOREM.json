@@ -1,0 +1,105 @@
+{
+  "audit": "B7_NILPOTENCY_DEFECT_THEOREM",
+  "exact_rational_det_check": {
+    "exact_det_identity_verified_over_Q": true,
+    "test_det_value": "30361/11025"
+  },
+  "regimes": [
+    {
+      "regime": "0_flat_alpha0_kappa0",
+      "kappa": 0.0,
+      "min_det_M_t": 1.0,
+      "max_det_M_t": 1.0,
+      "all_M_t_invertible": true,
+      "associativity_R_k_minus_M_R_F": 0.0,
+      "rank_R_alpha": 0,
+      "rank_R_alpha_kappa": 0,
+      "norm_R_alpha_F": 0.0,
+      "norm_R_alpha_kappa_F": 0.0
+    },
+    {
+      "regime": "0b_flat_alpha0_kappa1_deformed_complex",
+      "kappa": 1.0,
+      "min_det_M_t": 1.2205545676993723,
+      "max_det_M_t": 2.2854862248656937,
+      "all_M_t_invertible": true,
+      "associativity_R_k_minus_M_R_F": 3.6830299733111293e-14,
+      "rank_R_alpha": 0,
+      "rank_R_alpha_kappa": 0,
+      "norm_R_alpha_F": 0.0,
+      "norm_R_alpha_kappa_F": 3.6830299733111293e-14
+    },
+    {
+      "regime": "1_pure_hinge_eta_kappa0",
+      "kappa": 0.0,
+      "min_det_M_t": 1.0,
+      "max_det_M_t": 1.0,
+      "all_M_t_invertible": true,
+      "associativity_R_k_minus_M_R_F": 0.0,
+      "rank_R_alpha": 14,
+      "rank_R_alpha_kappa": 14,
+      "norm_R_alpha_F": 270.7778086565605,
+      "norm_R_alpha_kappa_F": 270.7778086565605
+    },
+    {
+      "regime": "2_pure_hinge_eta_kappa1",
+      "kappa": 1.0,
+      "min_det_M_t": 0.9999999999999996,
+      "max_det_M_t": 1.0,
+      "all_M_t_invertible": true,
+      "associativity_R_k_minus_M_R_F": 3.2659152700553926e-14,
+      "rank_R_alpha": 14,
+      "rank_R_alpha_kappa": 14,
+      "norm_R_alpha_F": 270.7778086565605,
+      "norm_R_alpha_kappa_F": 270.7778086565605
+    },
+    {
+      "regime": "3_bgtd_LC_kappa0",
+      "kappa": 0.0,
+      "min_det_M_t": 1.0,
+      "max_det_M_t": 1.0,
+      "all_M_t_invertible": true,
+      "associativity_R_k_minus_M_R_F": 0.0,
+      "rank_R_alpha": 14,
+      "rank_R_alpha_kappa": 14,
+      "norm_R_alpha_F": 187.16180230089878,
+      "norm_R_alpha_kappa_F": 187.16180230089878
+    },
+    {
+      "regime": "4_bgtd_LC_kappa1",
+      "kappa": 1.0,
+      "min_det_M_t": 1.2594742740458604,
+      "max_det_M_t": 1.2594742740458627,
+      "all_M_t_invertible": true,
+      "associativity_R_k_minus_M_R_F": 4.0040240221657734e-14,
+      "rank_R_alpha": 14,
+      "rank_R_alpha_kappa": 14,
+      "norm_R_alpha_F": 187.16180230089878,
+      "norm_R_alpha_kappa_F": 210.0447684770799
+    },
+    {
+      "regime": "5_bgtd_apex_anti_kappa0",
+      "kappa": 0.0,
+      "min_det_M_t": 1.0,
+      "max_det_M_t": 1.0,
+      "all_M_t_invertible": true,
+      "associativity_R_k_minus_M_R_F": 0.0,
+      "rank_R_alpha": 14,
+      "rank_R_alpha_kappa": 14,
+      "norm_R_alpha_F": 275.3666975302308,
+      "norm_R_alpha_kappa_F": 275.3666975302308
+    },
+    {
+      "regime": "6_bgtd_apex_anti_kappa1",
+      "kappa": 1.0,
+      "min_det_M_t": 0.8447414764983499,
+      "max_det_M_t": 2.049526597378862,
+      "all_M_t_invertible": true,
+      "associativity_R_k_minus_M_R_F": 5.1204355134038793e-14,
+      "rank_R_alpha": 14,
+      "rank_R_alpha_kappa": 14,
+      "norm_R_alpha_F": 275.3666975302308,
+      "norm_R_alpha_kappa_F": 288.4191011496745
+    }
+  ]
+}

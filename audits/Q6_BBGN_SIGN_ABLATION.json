@@ -1,0 +1,431 @@
+{
+  "audit": "Q6_BBGN_SIGN_ABLATION",
+  "status": "NUMERIC controlled sign ablation (5 seeds, identical splits/budget)",
+  "seeds": [
+    202601,
+    202602,
+    202603,
+    202604,
+    202605
+  ],
+  "depth_4": {
+    "regime_A_heterophilic_exchange_odd": {
+      "Fixed_Sign_BBGN": {
+        "accuracy": {
+          "mean": 0.7133333333333333,
+          "ci95_halfwidth": 0.08094480972997728
+        },
+        "macro_f1": {
+          "mean": 0.7094731843044972,
+          "ci95_halfwidth": 0.07931843563062176
+        },
+        "nll": {
+          "mean": 0.5887330974907237,
+          "ci95_halfwidth": 0.09865168754872829
+        },
+        "brier": {
+          "mean": 0.393822721729605,
+          "ci95_halfwidth": 0.06803609152412579
+        },
+        "ece": {
+          "mean": 0.13153457906208885,
+          "ci95_halfwidth": 0.06399913131847534
+        },
+        "latency_ms": {
+          "mean": 13.05700939997223,
+          "ci95_halfwidth": 5.018392269906058
+        },
+        "dirichlet_energy": {
+          "mean": 8.889158716518935,
+          "ci95_halfwidth": 0.08965295100184689
+        }
+      },
+      "Val_Selected_Sign_BBGN": {
+        "accuracy": {
+          "mean": 0.6966666666666667,
+          "ci95_halfwidth": 0.09546270941518938
+        },
+        "macro_f1": {
+          "mean": 0.6927833630578546,
+          "ci95_halfwidth": 0.09345467122724599
+        },
+        "nll": {
+          "mean": 0.5809235589436172,
+          "ci95_halfwidth": 0.09742996649125506
+        },
+        "brier": {
+          "mean": 0.3889811157696353,
+          "ci95_halfwidth": 0.06615173589467475
+        },
+        "ece": {
+          "mean": 0.14871665288554564,
+          "ci95_halfwidth": 0.05896282924193757
+        },
+        "selected_gamma_R": {
+          "mean": -0.6,
+          "ci95_halfwidth": 0.784
+        },
+        "latency_ms": {
+          "mean": 25.305460200024754,
+          "ci95_halfwidth": 2.8881838655713725
+        },
+        "dirichlet_energy": {
+          "mean": 8.910809324677782,
+          "ci95_halfwidth": 0.07791899028096977
+        }
+      },
+      "Learnable_Sign_BBGN": {
+        "accuracy": {
+          "mean": 0.7033333333333334,
+          "ci95_halfwidth": 0.0640133319447337
+        },
+        "macro_f1": {
+          "mean": 0.6979607070662595,
+          "ci95_halfwidth": 0.06432565336642547
+        },
+        "nll": {
+          "mean": 0.6021737610195778,
+          "ci95_halfwidth": 0.023995562756883637
+        },
+        "brier": {
+          "mean": 0.4134419218509868,
+          "ci95_halfwidth": 0.023063482030670338
+        },
+        "ece": {
+          "mean": 0.13049868119938052,
+          "ci95_halfwidth": 0.028423278661128662
+        },
+        "learned_gamma_L": {
+          "mean": 0.38705266098776037,
+          "ci95_halfwidth": 0.1274080042977056
+        },
+        "learned_gamma_R": {
+          "mean": -0.04975757634825295,
+          "ci95_halfwidth": 0.11952953649761332
+        },
+        "latency_ms": {
+          "mean": 728.2596747999605,
+          "ci95_halfwidth": 22.879463296528428
+        },
+        "dirichlet_energy": {
+          "mean": 19.982615629046848,
+          "ci95_halfwidth": 0.6963928016035819
+        }
+      }
+    },
+    "regime_B_homophilic_even": {
+      "Fixed_Sign_BBGN": {
+        "accuracy": {
+          "mean": 0.7133333333333333,
+          "ci95_halfwidth": 0.028100929205672604
+        },
+        "macro_f1": {
+          "mean": 0.7094470774429431,
+          "ci95_halfwidth": 0.02767266603555746
+        },
+        "nll": {
+          "mean": 0.5878283873948387,
+          "ci95_halfwidth": 0.03448149377216802
+        },
+        "brier": {
+          "mean": 0.3971199943309852,
+          "ci95_halfwidth": 0.0262021158940619
+        },
+        "ece": {
+          "mean": 0.11302391769506621,
+          "ci95_halfwidth": 0.012643269374739046
+        },
+        "latency_ms": {
+          "mean": 12.089748199991845,
+          "ci95_halfwidth": 3.137095685929089
+        },
+        "dirichlet_energy": {
+          "mean": 8.829541138330253,
+          "ci95_halfwidth": 0.08534892306704142
+        }
+      },
+      "Val_Selected_Sign_BBGN": {
+        "accuracy": {
+          "mean": 0.8133333333333332,
+          "ci95_halfwidth": 0.02993949454037816
+        },
+        "macro_f1": {
+          "mean": 0.8091895090408032,
+          "ci95_halfwidth": 0.0329088042033955
+        },
+        "nll": {
+          "mean": 0.4278197080903645,
+          "ci95_halfwidth": 0.06055391932060865
+        },
+        "brier": {
+          "mean": 0.26727038686062504,
+          "ci95_halfwidth": 0.04100277629791849
+        },
+        "ece": {
+          "mean": 0.06959273551089366,
+          "ci95_halfwidth": 0.008653948105343246
+        },
+        "selected_gamma_R": {
+          "mean": 1.0,
+          "ci95_halfwidth": 0.0
+        },
+        "latency_ms": {
+          "mean": 21.819441999991795,
+          "ci95_halfwidth": 1.7050513790301998
+        },
+        "dirichlet_energy": {
+          "mean": 8.860333138910601,
+          "ci95_halfwidth": 0.17862964091929226
+        }
+      },
+      "Learnable_Sign_BBGN": {
+        "accuracy": {
+          "mean": 0.7366666666666667,
+          "ci95_halfwidth": 0.05206209967166349
+        },
+        "macro_f1": {
+          "mean": 0.7303918043891159,
+          "ci95_halfwidth": 0.05438991454637551
+        },
+        "nll": {
+          "mean": 0.5194136935499409,
+          "ci95_halfwidth": 0.07470180540638824
+        },
+        "brier": {
+          "mean": 0.3468013612893535,
+          "ci95_halfwidth": 0.056120979175644445
+        },
+        "ece": {
+          "mean": 0.13121629923200823,
+          "ci95_halfwidth": 0.05052645269567324
+        },
+        "learned_gamma_L": {
+          "mean": 0.42588174107005355,
+          "ci95_halfwidth": 0.15435622430019044
+        },
+        "learned_gamma_R": {
+          "mean": 0.25907797005730904,
+          "ci95_halfwidth": 0.12137696617410865
+        },
+        "latency_ms": {
+          "mean": 762.623159199984,
+          "ci95_halfwidth": 87.55288509524641
+        },
+        "dirichlet_energy": {
+          "mean": 19.332914385999945,
+          "ci95_halfwidth": 0.8959630770163826
+        }
+      }
+    }
+  },
+  "depth_16": {
+    "regime_A_heterophilic_exchange_odd": {
+      "Fixed_Sign_BBGN": {
+        "accuracy": {
+          "mean": 0.62,
+          "ci95_halfwidth": 0.0664668338346276
+        },
+        "macro_f1": {
+          "mean": 0.6084249610039084,
+          "ci95_halfwidth": 0.07316381797844852
+        },
+        "nll": {
+          "mean": 0.6629557295849253,
+          "ci95_halfwidth": 0.06080429938326056
+        },
+        "brier": {
+          "mean": 0.4630522881779934,
+          "ci95_halfwidth": 0.04833577833717121
+        },
+        "ece": {
+          "mean": 0.11287016157459848,
+          "ci95_halfwidth": 0.03768768033000881
+        },
+        "latency_ms": {
+          "mean": 19.418196800006626,
+          "ci95_halfwidth": 1.9091055580671006
+        },
+        "dirichlet_energy": {
+          "mean": 0.22865802660353401,
+          "ci95_halfwidth": 0.01781466095016199
+        }
+      },
+      "Val_Selected_Sign_BBGN": {
+        "accuracy": {
+          "mean": 0.6266666666666667,
+          "ci95_halfwidth": 0.05327772100564694
+        },
+        "macro_f1": {
+          "mean": 0.6178234429559727,
+          "ci95_halfwidth": 0.058956945033670626
+        },
+        "nll": {
+          "mean": 0.6716060538772525,
+          "ci95_halfwidth": 0.058694281463536745
+        },
+        "brier": {
+          "mean": 0.47113202476646876,
+          "ci95_halfwidth": 0.0469595771347426
+        },
+        "ece": {
+          "mean": 0.11252411063129963,
+          "ci95_halfwidth": 0.03469512146445962
+        },
+        "selected_gamma_R": {
+          "mean": -0.2,
+          "ci95_halfwidth": 0.960199979171006
+        },
+        "latency_ms": {
+          "mean": 39.58746040000278,
+          "ci95_halfwidth": 2.627472488784719
+        },
+        "dirichlet_energy": {
+          "mean": 0.16700711172049165,
+          "ci95_halfwidth": 0.08981436247265145
+        }
+      },
+      "Learnable_Sign_BBGN": {
+        "accuracy": {
+          "mean": 0.6533333333333333,
+          "ci95_halfwidth": 0.028100929205672556
+        },
+        "macro_f1": {
+          "mean": 0.644110989729637,
+          "ci95_halfwidth": 0.03373887867743998
+        },
+        "nll": {
+          "mean": 0.6311078844771851,
+          "ci95_halfwidth": 0.02266543795509762
+        },
+        "brier": {
+          "mean": 0.44090403994702,
+          "ci95_halfwidth": 0.021486995344057
+        },
+        "ece": {
+          "mean": 0.08076218584382128,
+          "ci95_halfwidth": 0.010842205392139969
+        },
+        "learned_gamma_L": {
+          "mean": 0.57087579422914,
+          "ci95_halfwidth": 0.3708242985738816
+        },
+        "learned_gamma_R": {
+          "mean": -0.25453437684612534,
+          "ci95_halfwidth": 0.6365740825497634
+        },
+        "latency_ms": {
+          "mean": 984.5584505999796,
+          "ci95_halfwidth": 25.833521959675583
+        },
+        "dirichlet_energy": {
+          "mean": 0.2385850429285365,
+          "ci95_halfwidth": 0.026248894100182902
+        }
+      }
+    },
+    "regime_B_homophilic_even": {
+      "Fixed_Sign_BBGN": {
+        "accuracy": {
+          "mean": 0.47000000000000003,
+          "ci95_halfwidth": 0.04431122255641842
+        },
+        "macro_f1": {
+          "mean": 0.45761326193468027,
+          "ci95_halfwidth": 0.04945195693626241
+        },
+        "nll": {
+          "mean": 0.730581690050731,
+          "ci95_halfwidth": 0.049925165780340994
+        },
+        "brier": {
+          "mean": 0.533061637855772,
+          "ci95_halfwidth": 0.042506291236539505
+        },
+        "ece": {
+          "mean": 0.08762703343541631,
+          "ci95_halfwidth": 0.08272412594381612
+        },
+        "latency_ms": {
+          "mean": 19.944833199997447,
+          "ci95_halfwidth": 1.1458136895903595
+        },
+        "dirichlet_energy": {
+          "mean": 0.22328314443365863,
+          "ci95_halfwidth": 0.018644263287499956
+        }
+      },
+      "Val_Selected_Sign_BBGN": {
+        "accuracy": {
+          "mean": 0.9100000000000001,
+          "ci95_halfwidth": 0.022155611278209225
+        },
+        "macro_f1": {
+          "mean": 0.907899824153451,
+          "ci95_halfwidth": 0.023812878118280992
+        },
+        "nll": {
+          "mean": 0.2551474723446344,
+          "ci95_halfwidth": 0.053816359940822914
+        },
+        "brier": {
+          "mean": 0.14702530335505956,
+          "ci95_halfwidth": 0.03040415370250762
+        },
+        "ece": {
+          "mean": 0.05760433585934758,
+          "ci95_halfwidth": 0.021412882506039968
+        },
+        "selected_gamma_R": {
+          "mean": 1.0,
+          "ci95_halfwidth": 0.0
+        },
+        "latency_ms": {
+          "mean": 38.008339999987584,
+          "ci95_halfwidth": 1.6476460016482608
+        },
+        "dirichlet_energy": {
+          "mean": 0.12239082037415816,
+          "ci95_halfwidth": 0.05722197629805793
+        }
+      },
+      "Learnable_Sign_BBGN": {
+        "accuracy": {
+          "mean": 0.9066666666666666,
+          "ci95_halfwidth": 0.03029382041861928
+        },
+        "macro_f1": {
+          "mean": 0.9044618243265458,
+          "ci95_halfwidth": 0.03126646158122944
+        },
+        "nll": {
+          "mean": 0.2592760912535359,
+          "ci95_halfwidth": 0.07926095524569941
+        },
+        "brier": {
+          "mean": 0.1503902871763866,
+          "ci95_halfwidth": 0.05126919378606942
+        },
+        "ece": {
+          "mean": 0.052881078447248916,
+          "ci95_halfwidth": 0.018633830283246562
+        },
+        "learned_gamma_L": {
+          "mean": 0.9166058042516017,
+          "ci95_halfwidth": 0.10321008750755242
+        },
+        "learned_gamma_R": {
+          "mean": 0.7057620302474408,
+          "ci95_halfwidth": 0.3298091342403483
+        },
+        "latency_ms": {
+          "mean": 1028.7449254000194,
+          "ci95_halfwidth": 31.62405693424801
+        },
+        "dirichlet_energy": {
+          "mean": 0.18059543369045417,
+          "ci95_halfwidth": 0.09019433345543515
+        }
+      }
+    }
+  }
+}

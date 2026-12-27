@@ -1,0 +1,651 @@
+{
+  "audit": "Q6_BBGN_SIGN_STATISTICAL_AUDIT",
+  "anti_leakage_verification": {
+    "train_val_test_disjoint_sizes": [
+      120,
+      60,
+      60
+    ],
+    "learnable_params_independent_of_test": true,
+    "val_sign_selection_independent_of_test": true,
+    "temp_calibration_uses_val_only": true,
+    "val_nll_by_sign_seed0_L16_RegimeB": {
+      "1.0": 0.3128130698554835,
+      "-1.0": 0.7531572021875603
+    }
+  },
+  "parameter_cost_comparison": {
+    "Fixed_Sign_BBGN": {
+      "sheaf_params": 0,
+      "ridge_readout_params": 512,
+      "temp_params": 1,
+      "total_fitted": 513
+    },
+    "Val_Selected_Sign_BBGN": {
+      "sheaf_params": 0,
+      "val_discrete_bits": 1,
+      "ridge_readout_params": 512,
+      "temp_params": 1,
+      "total_fitted": 513
+    },
+    "Learnable_Sign_BBGN": {
+      "sheaf_params": 4,
+      "ridge_readout_params": 512,
+      "temp_params": 1,
+      "total_fitted": 517,
+      "overhead_pct": 0.7797
+    }
+  },
+  "depth_4_regime_A": {
+    "per_seed": {
+      "Fixed_Sign_BBGN": [
+        {
+          "seed": 202601,
+          "acc": 0.8,
+          "nll": 0.5089495274338887
+        },
+        {
+          "seed": 202602,
+          "acc": 0.6,
+          "nll": 0.7728970421461037
+        },
+        {
+          "seed": 202603,
+          "acc": 0.6666666666666666,
+          "nll": 0.620322049010542
+        },
+        {
+          "seed": 202604,
+          "acc": 0.8166666666666667,
+          "nll": 0.512271079524951
+        },
+        {
+          "seed": 202605,
+          "acc": 0.6833333333333333,
+          "nll": 0.5292257893381328
+        }
+      ],
+      "Val_Selected_Sign_BBGN": [
+        {
+          "seed": 202601,
+          "acc": 0.8,
+          "nll": 0.5089495274338887
+        },
+        {
+          "seed": 202602,
+          "acc": 0.6,
+          "nll": 0.7728970421461037
+        },
+        {
+          "seed": 202603,
+          "acc": 0.5833333333333334,
+          "nll": 0.58127435627501
+        },
+        {
+          "seed": 202604,
+          "acc": 0.8166666666666667,
+          "nll": 0.512271079524951
+        },
+        {
+          "seed": 202605,
+          "acc": 0.6833333333333333,
+          "nll": 0.5292257893381328
+        }
+      ],
+      "Learnable_Sign_BBGN": [
+        {
+          "seed": 202601,
+          "acc": 0.7166666666666667,
+          "nll": 0.6012863438526674
+        },
+        {
+          "seed": 202602,
+          "acc": 0.7166666666666667,
+          "nll": 0.6053120106775595
+        },
+        {
+          "seed": 202603,
+          "acc": 0.5833333333333334,
+          "nll": 0.6272809875606743
+        },
+        {
+          "seed": 202604,
+          "acc": 0.7833333333333333,
+          "nll": 0.55701139358779
+        },
+        {
+          "seed": 202605,
+          "acc": 0.7166666666666667,
+          "nll": 0.6199780694191972
+        }
+      ]
+    },
+    "paired_comparisons": {
+      "Learnable_minus_Fixed": {
+        "delta_acc_per_seed": [
+          -0.083333,
+          0.116667,
+          -0.083333,
+          -0.033333,
+          0.033333
+        ],
+        "delta_acc_mean": -0.0099998,
+        "delta_acc_t_ci95_halfwidth": 0.10612807418817947,
+        "wins_acc": 2,
+        "delta_nll_per_seed": [
+          0.092337,
+          -0.167585,
+          0.006959,
+          0.04474,
+          0.090752
+        ],
+        "delta_nll_mean": 0.013440599999999997,
+        "delta_nll_t_ci95_halfwidth": 0.13314440394123997,
+        "wins_nll_lower": 1
+      },
+      "ValSelected_minus_Fixed": {
+        "delta_acc_per_seed": [
+          0.0,
+          0.0,
+          -0.083333,
+          0.0,
+          0.0
+        ],
+        "delta_acc_mean": -0.0166666,
+        "delta_acc_t_ci95_halfwidth": 0.04627389999028963,
+        "wins_acc": 0,
+        "delta_nll_per_seed": [
+          0.0,
+          0.0,
+          -0.039048,
+          0.0,
+          0.0
+        ],
+        "delta_nll_mean": -0.0078096,
+        "delta_nll_t_ci95_halfwidth": 0.021682925693552724,
+        "wins_nll_lower": 1
+      },
+      "Learnable_minus_ValSelected": {
+        "delta_acc_per_seed": [
+          -0.083333,
+          0.116667,
+          0.0,
+          -0.033333,
+          0.033333
+        ],
+        "delta_acc_mean": 0.0066668000000000005,
+        "delta_acc_t_ci95_halfwidth": 0.09323963357050843,
+        "wins_acc": 2,
+        "delta_nll_per_seed": [
+          0.092337,
+          -0.167585,
+          0.046007,
+          0.04474,
+          0.090752
+        ],
+        "delta_nll_mean": 0.021250199999999997,
+        "delta_nll_t_ci95_halfwidth": 0.13417332335049023,
+        "wins_nll_lower": 1
+      }
+    }
+  },
+  "depth_4_regime_B": {
+    "per_seed": {
+      "Fixed_Sign_BBGN": [
+        {
+          "seed": 202601,
+          "acc": 0.7166666666666667,
+          "nll": 0.5944499748721691
+        },
+        {
+          "seed": 202602,
+          "acc": 0.6833333333333333,
+          "nll": 0.6295089457128904
+        },
+        {
+          "seed": 202603,
+          "acc": 0.7,
+          "nll": 0.6206856370787487
+        },
+        {
+          "seed": 202604,
+          "acc": 0.7,
+          "nll": 0.5514827030490258
+        },
+        {
+          "seed": 202605,
+          "acc": 0.7666666666666667,
+          "nll": 0.5430146762613599
+        }
+      ],
+      "Val_Selected_Sign_BBGN": [
+        {
+          "seed": 202601,
+          "acc": 0.7833333333333333,
+          "nll": 0.48564138436227094
+        },
+        {
+          "seed": 202602,
+          "acc": 0.8166666666666667,
+          "nll": 0.44141672582630626
+        },
+        {
+          "seed": 202603,
+          "acc": 0.7833333333333333,
+          "nll": 0.49173735249804296
+        },
+        {
+          "seed": 202604,
+          "acc": 0.8666666666666667,
+          "nll": 0.32610604816431527
+        },
+        {
+          "seed": 202605,
+          "acc": 0.8166666666666667,
+          "nll": 0.3941970296008874
+        }
+      ],
+      "Learnable_Sign_BBGN": [
+        {
+          "seed": 202601,
+          "acc": 0.75,
+          "nll": 0.515495666279232
+        },
+        {
+          "seed": 202602,
+          "acc": 0.7,
+          "nll": 0.6318578492328671
+        },
+        {
+          "seed": 202603,
+          "acc": 0.7166666666666667,
+          "nll": 0.5461272878223051
+        },
+        {
+          "seed": 202604,
+          "acc": 0.8333333333333334,
+          "nll": 0.39463299777023614
+        },
+        {
+          "seed": 202605,
+          "acc": 0.6833333333333333,
+          "nll": 0.5089546666450647
+        }
+      ]
+    },
+    "paired_comparisons": {
+      "Learnable_minus_Fixed": {
+        "delta_acc_per_seed": [
+          0.033333,
+          0.016667,
+          0.016667,
+          0.133333,
+          -0.083333
+        ],
+        "delta_acc_mean": 0.0233334,
+        "delta_acc_t_ci95_halfwidth": 0.09550831262566671,
+        "wins_acc": 4,
+        "delta_nll_per_seed": [
+          -0.078954,
+          0.002349,
+          -0.074558,
+          -0.15685,
+          -0.03406
+        ],
+        "delta_nll_mean": -0.06841459999999999,
+        "delta_nll_t_ci95_halfwidth": 0.0738695276372539,
+        "wins_nll_lower": 4
+      },
+      "ValSelected_minus_Fixed": {
+        "delta_acc_per_seed": [
+          0.066667,
+          0.133333,
+          0.083333,
+          0.166667,
+          0.05
+        ],
+        "delta_acc_mean": 0.1,
+        "delta_acc_t_ci95_halfwidth": 0.06033406085107438,
+        "wins_acc": 5,
+        "delta_nll_per_seed": [
+          -0.108809,
+          -0.188092,
+          -0.128948,
+          -0.225377,
+          -0.148818
+        ],
+        "delta_nll_mean": -0.1600088,
+        "delta_nll_t_ci95_halfwidth": 0.0581501042200384,
+        "wins_nll_lower": 5
+      },
+      "Learnable_minus_ValSelected": {
+        "delta_acc_per_seed": [
+          -0.033333,
+          -0.116667,
+          -0.066667,
+          -0.033333,
+          -0.133333
+        ],
+        "delta_acc_mean": -0.0766666,
+        "delta_acc_t_ci95_halfwidth": 0.057796447126477385,
+        "wins_acc": 0,
+        "delta_nll_per_seed": [
+          0.029854,
+          0.190441,
+          0.05439,
+          0.068527,
+          0.114758
+        ],
+        "delta_nll_mean": 0.091594,
+        "delta_nll_t_ci95_halfwidth": 0.07861643433010185,
+        "wins_nll_lower": 0
+      }
+    }
+  },
+  "depth_16_regime_A": {
+    "per_seed": {
+      "Fixed_Sign_BBGN": [
+        {
+          "seed": 202601,
+          "acc": 0.6,
+          "nll": 0.6262182706780366
+        },
+        {
+          "seed": 202602,
+          "acc": 0.7333333333333333,
+          "nll": 0.6105862810954331
+        },
+        {
+          "seed": 202603,
+          "acc": 0.5333333333333333,
+          "nll": 0.6761392057465414
+        },
+        {
+          "seed": 202604,
+          "acc": 0.65,
+          "nll": 0.6231361859356058
+        },
+        {
+          "seed": 202605,
+          "acc": 0.5833333333333334,
+          "nll": 0.7786987044690097
+        }
+      ],
+      "Val_Selected_Sign_BBGN": [
+        {
+          "seed": 202601,
+          "acc": 0.6,
+          "nll": 0.6262182706780366
+        },
+        {
+          "seed": 202602,
+          "acc": 0.7333333333333333,
+          "nll": 0.6105862810954331
+        },
+        {
+          "seed": 202603,
+          "acc": 0.6166666666666667,
+          "nll": 0.6527865137228808
+        },
+        {
+          "seed": 202604,
+          "acc": 0.6,
+          "nll": 0.6897404994209023
+        },
+        {
+          "seed": 202605,
+          "acc": 0.5833333333333334,
+          "nll": 0.7786987044690097
+        }
+      ],
+      "Learnable_Sign_BBGN": [
+        {
+          "seed": 202601,
+          "acc": 0.65,
+          "nll": 0.6467689760718998
+        },
+        {
+          "seed": 202602,
+          "acc": 0.7,
+          "nll": 0.5872136633257203
+        },
+        {
+          "seed": 202603,
+          "acc": 0.6166666666666667,
+          "nll": 0.6339101867594611
+        },
+        {
+          "seed": 202604,
+          "acc": 0.6333333333333333,
+          "nll": 0.6530789075205609
+        },
+        {
+          "seed": 202605,
+          "acc": 0.6666666666666666,
+          "nll": 0.6345676887082832
+        }
+      ]
+    },
+    "paired_comparisons": {
+      "Learnable_minus_Fixed": {
+        "delta_acc_per_seed": [
+          0.05,
+          -0.033333,
+          0.083333,
+          -0.016667,
+          0.083333
+        ],
+        "delta_acc_mean": 0.0333332,
+        "delta_acc_t_ci95_halfwidth": 0.06863534157701855,
+        "wins_acc": 3,
+        "delta_nll_per_seed": [
+          0.020551,
+          -0.023373,
+          -0.042229,
+          0.029943,
+          -0.144131
+        ],
+        "delta_nll_mean": -0.0318478,
+        "delta_nll_t_ci95_halfwidth": 0.08636227395688974,
+        "wins_nll_lower": 3
+      },
+      "ValSelected_minus_Fixed": {
+        "delta_acc_per_seed": [
+          0.0,
+          0.0,
+          0.083333,
+          -0.05,
+          0.0
+        ],
+        "delta_acc_mean": 0.0066666,
+        "delta_acc_t_ci95_halfwidth": 0.05961982286254521,
+        "wins_acc": 1,
+        "delta_nll_per_seed": [
+          0.0,
+          0.0,
+          -0.023353,
+          0.066604,
+          0.0
+        ],
+        "delta_nll_mean": 0.0086502,
+        "delta_nll_t_ci95_halfwidth": 0.04214038965217557,
+        "wins_nll_lower": 1
+      },
+      "Learnable_minus_ValSelected": {
+        "delta_acc_per_seed": [
+          0.05,
+          -0.033333,
+          0.0,
+          0.033333,
+          0.083333
+        ],
+        "delta_acc_mean": 0.026666600000000002,
+        "delta_acc_t_ci95_halfwidth": 0.05591290635351255,
+        "wins_acc": 3,
+        "delta_nll_per_seed": [
+          0.020551,
+          -0.023373,
+          -0.018876,
+          -0.036662,
+          -0.144131
+        ],
+        "delta_nll_mean": -0.0404982,
+        "delta_nll_t_ci95_halfwidth": 0.07664766439946549,
+        "wins_nll_lower": 4
+      }
+    }
+  },
+  "depth_16_regime_B": {
+    "per_seed": {
+      "Fixed_Sign_BBGN": [
+        {
+          "seed": 202601,
+          "acc": 0.5166666666666667,
+          "nll": 0.6958562819725667
+        },
+        {
+          "seed": 202602,
+          "acc": 0.48333333333333334,
+          "nll": 0.735612175985294
+        },
+        {
+          "seed": 202603,
+          "acc": 0.4166666666666667,
+          "nll": 0.699732831263519
+        },
+        {
+          "seed": 202604,
+          "acc": 0.5166666666666667,
+          "nll": 0.693917443302341
+        },
+        {
+          "seed": 202605,
+          "acc": 0.4166666666666667,
+          "nll": 0.8277897177299347
+        }
+      ],
+      "Val_Selected_Sign_BBGN": [
+        {
+          "seed": 202601,
+          "acc": 0.8833333333333333,
+          "nll": 0.28809625433646885
+        },
+        {
+          "seed": 202602,
+          "acc": 0.9166666666666666,
+          "nll": 0.22459350400293782
+        },
+        {
+          "seed": 202603,
+          "acc": 0.9333333333333333,
+          "nll": 0.32270595372748845
+        },
+        {
+          "seed": 202604,
+          "acc": 0.9333333333333333,
+          "nll": 0.16517969733879478
+        },
+        {
+          "seed": 202605,
+          "acc": 0.8833333333333333,
+          "nll": 0.27516195231748214
+        }
+      ],
+      "Learnable_Sign_BBGN": [
+        {
+          "seed": 202601,
+          "acc": 0.9,
+          "nll": 0.3072424601662459
+        },
+        {
+          "seed": 202602,
+          "acc": 0.8666666666666667,
+          "nll": 0.32081913602331796
+        },
+        {
+          "seed": 202603,
+          "acc": 0.8833333333333333,
+          "nll": 0.3411061149963496
+        },
+        {
+          "seed": 202604,
+          "acc": 0.9333333333333333,
+          "nll": 0.19203890493975592
+        },
+        {
+          "seed": 202605,
+          "acc": 0.95,
+          "nll": 0.13517384014201014
+        }
+      ]
+    },
+    "paired_comparisons": {
+      "Learnable_minus_Fixed": {
+        "delta_acc_per_seed": [
+          0.383333,
+          0.383333,
+          0.466667,
+          0.416667,
+          0.533333
+        ],
+        "delta_acc_mean": 0.43666659999999996,
+        "delta_acc_t_ci95_halfwidth": 0.07934356012986546,
+        "wins_acc": 5,
+        "delta_nll_per_seed": [
+          -0.388614,
+          -0.414793,
+          -0.358627,
+          -0.501879,
+          -0.692616
+        ],
+        "delta_nll_mean": -0.4713058,
+        "delta_nll_t_ci95_halfwidth": 0.1673266831305801,
+        "wins_nll_lower": 5
+      },
+      "ValSelected_minus_Fixed": {
+        "delta_acc_per_seed": [
+          0.366667,
+          0.433333,
+          0.516667,
+          0.416667,
+          0.466667
+        ],
+        "delta_acc_mean": 0.44000020000000006,
+        "delta_acc_t_ci95_halfwidth": 0.06956522820036687,
+        "wins_acc": 5,
+        "delta_nll_per_seed": [
+          -0.40776,
+          -0.511019,
+          -0.377027,
+          -0.528738,
+          -0.552628
+        ],
+        "delta_nll_mean": -0.4754344,
+        "delta_nll_t_ci95_halfwidth": 0.09683831016737356,
+        "wins_nll_lower": 5
+      },
+      "Learnable_minus_ValSelected": {
+        "delta_acc_per_seed": [
+          0.016667,
+          -0.05,
+          -0.05,
+          0.0,
+          0.066667
+        ],
+        "delta_acc_mean": -0.0033332,
+        "delta_acc_t_ci95_halfwidth": 0.06103989990199678,
+        "wins_acc": 2,
+        "delta_nll_per_seed": [
+          0.019146,
+          0.096226,
+          0.0184,
+          0.026859,
+          -0.139988
+        ],
+        "delta_nll_mean": 0.004128599999999999,
+        "delta_nll_t_ci95_halfwidth": 0.10788443953933853,
+        "wins_nll_lower": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "audit": "Q6_QUADRATIC_TORSION_KT_AUDIT",
+  "status": "EXACT_CERTIFICATE (Q6 cycle, torsion, K_T) / NUMERIC (B7 Cartan comparison)",
+  "q6_cycle_and_quadratic_torsion": {
+    "cycle_z": {
+      "d2_z_zero": true,
+      "Sz_equals_minus_z": true,
+      "supp_z_size": 12,
+      "supp_z_inter_C_supp_z_size": 0
+    },
+    "quadratic_observables": {
+      "E_T_global_Q6": 96,
+      "E_T_z": 12,
+      "O6_gauge_invariance_error": 1.7763568394002505e-15,
+      "G_T_z_S_even": true,
+      "M_T_z_S_odd": true,
+      "G_T_z_trace": 12,
+      "M_T_z_trace": 0,
+      "G_T_z_eigenvalues": [
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ],
+      "M_T_z_eigenvalues": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "kt_exterior_operator": {
+    "symmetric": true,
+    "S_anticommutation_error": 0.0,
+    "rank_K_T": 28,
+    "trace_K_T_squared": 32.0,
+    "spectrum_multiplicities": {
+      "-1.414214": 2,
+      "-1.0": 12,
+      "0.0": 36,
+      "1.0": 12,
+      "1.414214": 2
+    }
+  },
+  "b7_quadratic_comparison": {
+    "pure_hinge_eta": {
+      "E_T_B7_total": 0.0
+    },
+    "bgtd_levi_civita": {
+      "E_T_B7_total": 0.449693
+    },
+    "bgtd_plus_apex_antisym": {
+      "E_T_B7_total": 2.176617
+    }
+  }
+}

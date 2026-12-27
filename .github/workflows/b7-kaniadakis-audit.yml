@@ -1,0 +1,43 @@
+name: B7 Kaniadakis spectral and pair audits
+
+on:
+  pull_request:
+    paths:
+      - "audits/B7_DIRAC_INDEX_RANK_GAUGE_AUDIT.json"
+      - "scripts/audits/b7_kaniadakis_*.py"
+      - "bibliography/fano-q6-bbgn/22_*.md"
+      - "bibliography/fano-q6-bbgn/23_*.md"
+      - "bibliography/fano-q6-bbgn/24_*.md"
+      - ".github/workflows/b7-kaniadakis-audit.yml"
+  push:
+    branches:
+      - "docs/fano-q6-bbgn-dossier-completion"
+    paths:
+      - "audits/B7_DIRAC_INDEX_RANK_GAUGE_AUDIT.json"
+      - "scripts/audits/b7_kaniadakis_*.py"
+      - ".github/workflows/b7-kaniadakis-audit.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  spectral-audits:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run Laplacian Kaniadakis audit
+        run: python scripts/audits/b7_kaniadakis_spectral_deformation.py
+      - name: Run rectangular polar Kaniadakis audit
+        run: python scripts/audits/b7_kaniadakis_rectangular_operator.py
+      - name: Run pair-defect Kaniadakis audit
+        run: python scripts/audits/b7_kaniadakis_pair_deformation.py
+      - name: Validate generated JSON outputs
+        run: |
+          python -m json.tool audits/B7_KANIADAKIS_SPECTRAL_DEFORMATION.json > /dev/null
+          python -m json.tool audits/B7_KANIADAKIS_RECTANGULAR_OPERATOR.json > /dev/null
+          python -m json.tool audits/B7_KANIADAKIS_PAIR_DEFORMATION.json > /dev/null
