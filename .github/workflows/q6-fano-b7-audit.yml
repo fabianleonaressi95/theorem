@@ -7,6 +7,7 @@ on:
       - "scripts/audits/q6_b7_curved_transport_audit.py"
       - "scripts/audits/q6_b7_fourier_reduction_audit.py"
       - "scripts/audits/q6_b7_bgtd_fourier_holonomy_comparison.py"
+      - "scripts/audits/q6_b7_common_dual_holonomy_audit.py"
       - "scripts/audits/q6_b7_bgtd_connection_spectrum.py"
       - ".github/workflows/q6-fano-b7-audit.yml"
       - "bibliography/fano-q6-bbgn/21_q6_fibratura_fano_b7.md"
@@ -47,6 +48,13 @@ jobs:
         run: python3 -m pip install numpy
       - name: Compare BGTD dual holonomies with Fourier angles
         run: python3 scripts/audits/q6_b7_bgtd_fourier_holonomy_comparison.py | tee audits/Q6_B7_BGTD_FOURIER_HOLONOMY_COMPARISON.json
+      - name: Compare Fano and BGTD on the common dual cellulation
+        run: python3 scripts/audits/q6_b7_common_dual_holonomy_audit.py | tee audits/Q6_B7_COMMON_DUAL_HOLONOMY.json
+      - name: Upload common-dual holonomy result
+        uses: actions/upload-artifact@v4
+        with:
+          name: q6-b7-common-dual-holonomy
+          path: audits/Q6_B7_COMMON_DUAL_HOLONOMY.json
       - name: Upload BGTD-Fourier comparison result
         uses: actions/upload-artifact@v4
         with:
