@@ -316,3 +316,35 @@ Il massimo errore angolare è (1.500954858973) rad, identico per i tre settori. 
 **Conclusione precisa.** Abbiamo ora un test su una base cellulare comune, non più un confronto tra 14 facce primali e 9 stelle duali. Esso esclude un'intertwining ortogonale gauge-covariante che preservi le olonomie per la regola di dualizzazione edgewise dichiarata in §10.1. Non esclude una diversa dualizzazione, un diverso assegnamento dei trasporti Fano al duale, una mappa di base non identica o un intertwiner non ortogonale. La questione generale dell'equivalenza resta quindi **OPEN**.
 
 **Stato:** conteggi e caratteristica di Eulero **EXACT_COMBINATORIAL**; angoli, tracce e mismatch BGTD **NUMERIC_DIAGNOSTIC**. Artifact: `q6-b7-common-dual-holonomy`, ID `17965036434`, run `52082138516`.
+
+
+### 10.4 Certificato esatto del complesso cellulare duale
+
+Lo script ora costruisce esplicitamente le matrici di bordo intere del CW duale, invece di limitarsi a dichiararne i conteggi. Si orientano gli spigoli duali come
+- (e_i:L_i\to U_i);
+- (a_i:U_{i-1}\to U_i);
+- (b_i:L_i\to L_{i-1}).
+
+Le nove facce duali hanno bordi
+- (A: \sum_i a_i);
+- (B: \sum_i b_i);
+- (v_i: a_i-e_i+b_i+e_{i-1}).
+
+Le matrici risultano
+[
+\partial_1\in M_{14\times21}(\mathbb Z),\qquad
+\partial_2\in M_{21\times9}(\mathbb Z),
+\]
+e l'audit verifica con aritmetica razionale esatta:
+[
+\partial_1\partial_2=0,\qquad
+\operatorname{rank}_{\mathbb Q}\partial_1=13,\qquad
+\operatorname{rank}_{\mathbb Q}\partial_2=8.
+]
+Di conseguenza:
+[
+(b_0,b_1,b_2)=(14-13,\ 21-13-8,\ 9-8)=(1,0,1).
+]
+Il complesso duale è dunque una decomposizione cellulare della sfera a livello di catene: connessione, assenza di (H_1) e una classe fondamentale in (H_2). Questo certificato è **EXACT_COMBINATORIAL**; non dipende dai dati metrici BGTD.
+
+L'esecuzione GitHub Actions **52082278034** è conclusa con `success`; anche lo step `Compare Fano and BGTD on the common dual cellulation` e il caricamento dell'artifact sono superati. Artifact aggiornato: `q6-b7-common-dual-holonomy`, ID `17964608847`. Il confronto delle olonomie resta invece **NUMERIC_DIAGNOSTIC**, perché gli angoli BGTD derivano dall'embedding e dalla geometria numerica.
