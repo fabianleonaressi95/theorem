@@ -18,6 +18,7 @@ dualization or every possible fibre identification.
 """
 import json
 import math
+from fractions import Fraction
 import subprocess
 import sys
 from pathlib import Path
@@ -37,6 +38,29 @@ def circular_distance(a, b):
     return abs(principal(a - b))
 
 
+def rank_q(matrix):
+    a = [[Fraction(x) for x in row] for row in matrix]
+    if not a:
+        return 0
+    m, n = len(a), len(a[0])
+    rank = 0
+    for col in range(n):
+        pivot = next((r for r in range(rank, m) if a[r][col]), None)
+        if pivot is None:
+            continue
+        a[rank], a[pivot] = a[pivot], a[rank]
+        q = a[rank][col]
+        a[rank] = [x / q for x in a[rank]]
+        for r in range(m):
+            if r != rank and a[r][col]:
+                q = a[r][col]
+                a[r] = [a[r][j] - q * a[rank][j] for j in range(n)]
+        rank += 1
+        if rank == m:
+            break
+    return rank
+
+
 def main():
     raw = subprocess.check_output([sys.executable, str(BGTD)], text=True)
     data = json.loads(raw)
@@ -44,8 +68,55 @@ def main():
     assert len(alpha) == 21
     e, a, b = alpha[:7], alpha[7:14], alpha[14:21]
 
-    # The dual CW structure is the Poincare dual cellulation of B7.
-    counts = {"dual_vertices": 14, "dual_edges": 21, "dual_faces": 9}
+    # Build the actual dual CW incidence matrices. Dual vertices are
+    # U_0..U_6,L_0..L_6; dual edges are e_i,a_i,b_i, oriented right->left.
+    face_id = {f"U{i}": i for i in range(N)}
+    face_id.update({f"L{i}": N + i for i in range(N)})
+    edge_id = {f"e{i}": i for i in range(N)}
+    edge_id.update({f"a{i}": N + i for i in range(N)})
+    edge_id.update({f"b{i}": 2 * N + i for i in range(N)})
+    dual_d1 = [[0] * (3 * N) for _ in range(2 * N)]
+    for i in range(N):
+        im1 = (i - 1) % N
+        # e_i: L_i -> U_i; a_i: U_(i-1) -> U_i;
+        # b_i: L_i -> L_(i-1).
+        for tail, head, eid in (
+            (face_id[f"L{i}"], face_id[f"U{i}"], edge_id[f"e{i}"]),
+            (face_id[f"U{im1}"], face_id[f"U{i}"], edge_id[f"a{i}"]),
+            (face_id[f"L{i}"], face_id[f"L{im1}"], edge_id[f"b{i}"]),
+        ):
+            dual_d1[tail][eid] -= 1
+            dual_d1[head][eid] += 1
+
+    dual_d2 = [[0] * (2 + N) for _ in range(3 * N)]
+    # Apex dual faces: sum of seven upper/lower spokes.
+    for i in range(N):
+        dual_d2[edge_id[f"a{i}"]][0] = 1
+        dual_d2[edge_id[f"b{i}"]][1] = 1
+    # Equatorial dual face at v_i: a_i - e_i + b_i + e_(i-1).
+    for i in range(N):
+        im1 = (i - 1) % N
+        dual_d2[edge_id[f"a{i}"]][2 + i] = 1
+        dual_d2[edge_id[f"e{i}"]][2 + i] = -1
+        dual_d2[edge_id[f"b{i}"]][2 + i] = 1
+        dual_d2[edge_id[f"e{im1}"]][2 + i] += 1
+
+    product = [
+        [sum(dual_d1[r][k] * dual_d2[k][j] for k in range(3 * N))
+         for j in range(2 + N)]
+        for r in range(2 * N)
+    ]
+    assert all(x == 0 for row in product for x in row), "dual boundary squared != 0"
+    rank_d1 = rank_q(dual_d1)
+    rank_d2 = rank_q(dual_d2)
+    betti = [
+        2 * N - rank_d1,
+        3 * N - rank_d1 - rank_d2,
+        2 + N - rank_d2,
+    ]
+    assert (rank_d1, rank_d2, betti) == (13, 8, [1, 0, 1])
+
+    counts = {"dual_vertices": 2 * N, "dual_edges": 3 * N, "dual_faces": 2 + N}
     euler = counts["dual_vertices"] - counts["dual_edges"] + counts["dual_faces"]
     assert euler == 2
 
@@ -102,9 +173,12 @@ def main():
 
     result = {
         "audit": "B7_COMMON_DUAL_CELL_FANO_BGTD_HOLONOMY",
-        "status": "NUMERIC_DIAGNOSTIC_WITH_EXACT_CELL_COUNTS",
+        "status": "EXACT_DUAL_CELLULAR_CHAIN_CERTIFICATE / NUMERIC_HOLONOMY_DIAGNOSTIC",
         "common_dual_cellulation": counts,
         "euler_characteristic": euler,
+        "dual_boundary_squared_zero": True,
+        "dual_boundary_ranks_over_Q": {"rank_d1": rank_d1, "rank_d2": rank_d2},
+        "dual_betti_numbers": betti,
         "bgtd_dual_face_holonomies_radians": bgtd,
         "bgtd_dual_face_holonomies_degrees": {
             name: angle * 180.0 / math.pi for name, angle in bgtd.items()
