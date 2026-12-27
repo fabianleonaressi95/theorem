@@ -212,3 +212,25 @@ e la somma dei tre contributi dà il rango globale 12 già calcolato. Il modo co
 ### Cosa è stato e non è stato ridotto
 
 Abbiamo ora tre sottosistemi reali invarianti bidimensionali (E_1,E_2,E_3) per il trasporto Fano ciclico. Non abbiamo ancora identificato nessuno di essi con BGTD: i trasporti BGTD dipendono dagli angoli geometrici della connessione e non sono, per definizione, le rotazioni costanti (2\pi k/7). La compatibilità d'intertwining tra una componente (E_k) e BGTD resta **OPEN** e richiede il confronto degli olonomi su tutti i cicli e delle mappe di restrizione, non soltanto la coincidenza della dimensione della fibra.
+
+
+## 9. Confronto delle olonomie BGTD con le frequenze di Fourier
+
+Il nuovo audit `scripts/audits/q6_b7_bgtd_fourier_holonomy_comparison.py` ricostruisce le olonomie BGTD sulle nove stelle duali dei vertici, usando gli stessi orientamenti e la stessa convenzione di trasporto dello script `b7_bgtd_sheaf_torsion_bridge.py`. Se `alpha=(e_0,\ldots,e_6,a_0,\ldots,a_6,b_0,\ldots,b_6)` è la lista degli angoli BGTD Levi-Civita, gli angoli di olonomia sono
+\\[
+h_A=\sum_i a_i,\qquad h_B=\sum_i b_i,\qquad
+h_{v_i}=e_{i-1}-e_i-a_i+b_i\pmod{2\pi}.
+\\]
+Queste formule sono le stesse usate per l'olonomia duale della torsione, sostituendo la 1-cocatena di torsione con la connessione totale BGTD.
+
+Per ogni settore di Fourier, il trasporto Fano ha olonomia reale
+\\[
+R(\theta_k),\qquad \theta_k=\frac{2\pi k}{7},\quad k=1,2,3,
+\\]
+a meno del segno dovuto all'orientazione del ciclo. L'audit calcola quindi la distanza angolare circolare tra ciascun (h_w) BGTD e i candidati (\pm\theta_k), nonché la dispersione ciclica degli angoli nei tre tipi di spigolo BGTD.
+
+**Avvertenza di base.** Questo è un test numerico necessario e diagnostico, non una prova di equivalenza di connessioni: il modello Fano è definito sul complesso primale e ha 14 olonomie facciali, mentre i valori (h_w) BGTD sono olonomie sulle 9 stelle duali. Una corrispondenza completa richiede una costruzione esplicita di dualizzazione o di un morfismo tra i due complessi, con compatibilità dei sistemi locali.
+
+L'audit dichiara `NO_MATCH_WITHIN_TOLERANCE` se nessuna frequenza (k) approssima tutte le nove olonomie BGTD entro (10^{-8}) radianti. Anche un eventuale `ANGLE_MATCH_ONLY_NOT_AN_INTERTWINER` non proverebbe l'isomorfismo: resterebbero da verificare mappe di trasporto e incidenze.
+
+**Stato:** NUMERIC_DIAGNOSTIC. I valori sono ricalcolati dal generatore BGTD; non sono certificati esatti. Il test di simmetria ciclica dei tre tipi di spigolo è separato dal test di corrispondenza delle olonomie.
