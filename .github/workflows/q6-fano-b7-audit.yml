@@ -11,6 +11,7 @@ on:
       - "scripts/audits/q6_b7_c7_equivariant_inverse_audit.py"
       - "scripts/audits/q6_b7_c7_gauge_intertwining_audit.py"
       - "scripts/audits/q6_b7_dual_graph_d0_gauge_audit.py"
+      - "scripts/audits/q6_b7_dual_graph_d1_gauge_audit.py"
       - "scripts/audits/q6_b7_bgtd_connection_spectrum.py"
       - ".github/workflows/q6-fano-b7-audit.yml"
       - "bibliography/fano-q6-bbgn/21_q6_fibratura_fano_b7.md"
@@ -63,6 +64,13 @@ jobs:
         run: python3 scripts/audits/q6_b7_c7_gauge_intertwining_audit.py | tee audits/Q6_B7_C7_GAUGE_INTERTWINING.json
       - name: Verify matrix-level dual graph D0 gauge intertwining
         run: python3 scripts/audits/q6_b7_dual_graph_d0_gauge_audit.py | tee audits/Q6_B7_DUAL_GRAPH_D0_GAUGE.json
+      - name: Verify matrix-level dual cellular D1 gauge intertwining
+        run: python3 scripts/audits/q6_b7_dual_graph_d1_gauge_audit.py | tee audits/Q6_B7_DUAL_GRAPH_D1_GAUGE.json
+      - name: Upload dual graph D1 gauge result
+        uses: actions/upload-artifact@v4
+        with:
+          name: q6-b7-dual-graph-d1-gauge
+          path: audits/Q6_B7_DUAL_GRAPH_D1_GAUGE.json
       - name: Upload dual graph D0 gauge result
         uses: actions/upload-artifact@v4
         with:
