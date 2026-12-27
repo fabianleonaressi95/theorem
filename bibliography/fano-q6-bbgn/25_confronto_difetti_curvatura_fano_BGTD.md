@@ -216,12 +216,12 @@ Abbiamo ora tre sottosistemi reali invarianti bidimensionali (E_1,E_2,E_3) per i
 
 ## 9. Confronto delle olonomie BGTD con le frequenze di Fourier
 
-Il nuovo audit `scripts/audits/q6_b7_bgtd_fourier_holonomy_comparison.py` ricostruisce le olonomie BGTD sulle nove stelle duali dei vertici, usando gli stessi orientamenti e la stessa convenzione di trasporto dello script `b7_bgtd_sheaf_torsion_bridge.py`. Se `alpha=(e_0,\ldots,e_6,a_0,\ldots,a_6,b_0,\ldots,b_6)` è la lista degli angoli BGTD Levi-Civita, gli angoli di olonomia sono
+Il nuovo audit `scripts/audits/q6_b7_bgtd_fourier_holonomy_comparison.py` ricostruisce le olonomie BGTD sulle nove stelle duali dei vertici, derivando i segni direttamente dalle mappe di adiacenza tra facce `face_adj` definite in `q6_b7_bgtd_connection_spectrum.py`. Se `alpha=(e_0,\ldots,e_6,a_0,\ldots,a_6,b_0,\ldots,b_6)` è la lista degli angoli BGTD Levi-Civita, gli angoli di olonomia sono
 \\[
 h_A=\sum_i a_i,\qquad h_B=\sum_i b_i,\qquad
-h_{v_i}=e_{i-1}-e_i-a_i+b_i\pmod{2\pi}.
+h_{v_i}=e_{i-1}-e_i+a_i+b_i\pmod{2\pi}.
 \\]
-Queste formule sono le stesse usate per l'olonomia duale della torsione, sostituendo la 1-cocatena di torsione con la connessione totale BGTD.
+Per il ciclo duale orientato come $U_{i-1}\to U_i\to L_i\to L_{i-1}\to U_{i-1}$, i quattro contributi sono rispettivamente $+a_i,-e_i,+b_i,+e_{i-1}$. Questa convenzione per le rotazioni di trasporto non va confusa con la formula della torsione come 1-cocatena primale usata in un altro audit.
 
 Per ogni settore di Fourier, il trasporto Fano ha olonomia reale
 \\[
