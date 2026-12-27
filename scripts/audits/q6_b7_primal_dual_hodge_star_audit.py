@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Test the primal/dual B7 Hodge-star transpose identities.
 
-The primal BGTD operators are assembled by the existing sheaf constructor.
+The primal BGTD operators are assembled by the existing sheaf constructor. The induced dual orientation reverses the two apex dual faces A and B relative to the cyclic edge orientation.
 The dual operators use the same SO(2) edge transports on the common dual CW
 complex. We search for positive scalar block-diagonal Hodge stars S0,S1,S2
 (one positive scalar per cell, tensored with I_2) satisfying
@@ -102,7 +102,8 @@ def build_dual(alpha):
                 current = nxt
                 steps += 1
                 assert steps <= len(cycle), name
-            D1[2*fid:2*fid+2, 2*eid:2*eid+2] += sign * rot(angle)
+            orientation = -1 if name in ("A", "B") else 1
+            D1[2*fid:2*fid+2, 2*eid:2*eid+2] += orientation * sign * rot(angle)
     return D0, D1, edges, faces
 
 
