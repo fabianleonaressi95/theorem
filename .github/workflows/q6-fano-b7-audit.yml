@@ -8,6 +8,7 @@ on:
       - "scripts/audits/q6_b7_fourier_reduction_audit.py"
       - "scripts/audits/q6_b7_bgtd_fourier_holonomy_comparison.py"
       - "scripts/audits/q6_b7_common_dual_holonomy_audit.py"
+      - "scripts/audits/q6_b7_c7_equivariant_inverse_audit.py"
       - "scripts/audits/q6_b7_bgtd_connection_spectrum.py"
       - ".github/workflows/q6-fano-b7-audit.yml"
       - "bibliography/fano-q6-bbgn/21_q6_fibratura_fano_b7.md"
@@ -51,6 +52,13 @@ jobs:
         run: python3 scripts/audits/q6_b7_bgtd_fourier_holonomy_comparison.py | tee audits/Q6_B7_BGTD_FOURIER_HOLONOMY_COMPARISON.json
       - name: Compare Fano and BGTD on the common dual cellulation
         run: python3 scripts/audits/q6_b7_common_dual_holonomy_audit.py | tee audits/Q6_B7_COMMON_DUAL_HOLONOMY.json
+      - name: Fit C7-equivariant dual transport to BGTD holonomies
+        run: python3 scripts/audits/q6_b7_c7_equivariant_inverse_audit.py | tee audits/Q6_B7_C7_EQUIVARIANT_INVERSE.json
+      - name: Upload C7-equivariant inverse-fit result
+        uses: actions/upload-artifact@v4
+        with:
+          name: q6-b7-c7-equivariant-inverse
+          path: audits/Q6_B7_C7_EQUIVARIANT_INVERSE.json
       - name: Upload common-dual holonomy result
         uses: actions/upload-artifact@v4
         with:
