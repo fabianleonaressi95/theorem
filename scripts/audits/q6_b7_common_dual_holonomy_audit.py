@@ -116,6 +116,17 @@ def main():
     ]
     assert (rank_d1, rank_d2, betti) == (13, 8, [1, 0, 1])
 
+    # Exact flatness of the edgewise Fano candidate on the dual 2-cells:
+    # each equatorial crossing has coefficient 1 (angle theta), spokes 0.
+    # The integer cellular coboundary gives zero on every dual face.
+    fano_edge_angle_coefficients = [1] * N + [0] * (2 * N)
+    fano_face_angle_coefficients = [
+        sum(dual_d2[edge][face] * fano_edge_angle_coefficients[edge]
+            for edge in range(3 * N))
+        for face in range(2 + N)
+    ]
+    assert fano_face_angle_coefficients == [0] * (2 + N)
+
     counts = {"dual_vertices": 2 * N, "dual_edges": 3 * N, "dual_faces": 2 + N}
     euler = counts["dual_vertices"] - counts["dual_edges"] + counts["dual_faces"]
     assert euler == 2
@@ -179,6 +190,8 @@ def main():
         "dual_boundary_squared_zero": True,
         "dual_boundary_ranks_over_Q": {"rank_d1": rank_d1, "rank_d2": rank_d2},
         "dual_betti_numbers": betti,
+        "fano_dual_face_angle_coefficients_over_Z": fano_face_angle_coefficients,
+        "fano_candidate_flat_on_dual_2_cells_exactly": True,
         "bgtd_dual_face_holonomies_radians": bgtd,
         "bgtd_dual_face_holonomies_degrees": {
             name: angle * 180.0 / math.pi for name, angle in bgtd.items()
