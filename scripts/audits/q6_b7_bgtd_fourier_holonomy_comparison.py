@@ -34,15 +34,16 @@ def main():
     # Edge order e_0..e_6, a_0..a_6, b_0..b_6.
     e, a, b = alpha[:7], alpha[7:14], alpha[14:21]
 
-    # Dual-star holonomy angles, using the orientation already fixed in
-    # b7_bgtd_sheaf_torsion_bridge.py.
+    # Dual-star holonomy angles from the actual face-adjacency transports:
+    # U_{i-1}->U_i across a_i, U_i->L_i across e_i,
+    # L_i->L_{i-1} across b_i, and L_{i-1}->U_{i-1} across e_{i-1}.
     stars = {
         "A": principal(sum(a)),
         "B": principal(sum(b)),
     }
     for i in range(7):
         im1 = (i - 1) % 7
-        stars[f"v{i}"] = principal(e[im1] - e[i] - a[i] + b[i])
+        stars[f"v{i}"] = principal(e[im1] - e[i] + a[i] + b[i])
 
     # The Fano cyclic model has one face holonomy P; on Fourier sector E_k
     # its real 2D holonomy is rotation by +/-2*pi*k/7.
@@ -76,7 +77,7 @@ def main():
         "audit": "Q6_B7_BGTD_FOURIER_HOLONOMY_COMPARISON",
         "status": "NUMERIC_DIAGNOSTIC",
         "input": "BGTD Levi-Civita alpha from q6_b7_bgtd_connection_spectrum.py",
-        "orientation": "same dual-star orientation as b7_bgtd_sheaf_torsion_bridge.py",
+        "orientation": "derived from face_adj: U_(i-1)->U_i->L_i->L_(i-1)->U_(i-1)",
         "bgtd_dual_star_holonomies_radians": stars,
         "bgtd_dual_star_holonomies_degrees": {
             name: angle * 180.0 / math.pi for name, angle in stars.items()
