@@ -1,0 +1,24 @@
+name: Q6 Fano-B7 exact audit
+
+on:
+  pull_request:
+    paths:
+      - "scripts/audits/q6_fano_b7_audit.py"
+      - ".github/workflows/q6-fano-b7-audit.yml"
+      - "bibliography/fano-q6-bbgn/21_q6_fibratura_fano_b7.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact combinatorial and cellular audit
+        run: python3 scripts/audits/q6_fano_b7_audit.py
