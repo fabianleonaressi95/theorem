@@ -6,6 +6,8 @@ on:
       - "scripts/audits/q6_fano_b7_audit.py"
       - "scripts/audits/q6_b7_curved_transport_audit.py"
       - "scripts/audits/q6_b7_fourier_reduction_audit.py"
+      - "scripts/audits/q6_b7_bgtd_fourier_holonomy_comparison.py"
+      - "scripts/audits/q6_b7_bgtd_connection_spectrum.py"
       - ".github/workflows/q6-fano-b7-audit.yml"
       - "bibliography/fano-q6-bbgn/21_q6_fibratura_fano_b7.md"
       - "bibliography/fano-q6-bbgn/25_confronto_difetti_curvatura_fano_BGTD.md"
@@ -39,3 +41,7 @@ jobs:
         run: python3 scripts/audits/q6_b7_curved_transport_audit.py
       - name: Run exact Fourier-sector reduction audit
         run: python3 scripts/audits/q6_b7_fourier_reduction_audit.py
+      - name: Install numerical dependency for BGTD geometry audit
+        run: python3 -m pip install numpy
+      - name: Compare BGTD dual holonomies with Fourier angles
+        run: python3 scripts/audits/q6_b7_bgtd_fourier_holonomy_comparison.py
