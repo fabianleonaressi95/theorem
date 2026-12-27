@@ -18,7 +18,7 @@ La questione è se la deformazione polare del Dossier 23, applicata separatament
 
 ## 2. Filtro spettrale
 
-Per (kappa_K\geq0), (t>0), poniamo
+Per $\kappa_K\geq0$, $t>0$, poniamo
 \[
 g_{\kappa_K,t}(\lambda)=1-\exp_{\kappa_K}(-t\lambda),
 \qquad
@@ -73,11 +73,11 @@ Poiché $T_0$ è invertibile,
 \operatorname{rank}(D_1T_1D_0T_0)
 =\operatorname{rank}(D_1T_1D_0).
 \]
-Sia (K=\ker D_1=\ker(D_1^*D_1)) e sia (H=K^\perp). Il calcolo funzionale (T_1=h(D_1^*D_1)) lascia invariati (K) e (H), e la restrizione (T_{1,H}:H\to H) è invertibile. Indicando con $P_H$ la proiezione ortogonale su $H$, si ha
+Sia (K=\ker D_1=\ker(D_1^*D_1)) e sia (H=K^\perp). Il calcolo funzionale (T_1=h(D_1^*D_1)) lascia invariati $K$ e $H$, e la restrizione $T_{1,H}:H\to H$ è invertibile. Indicando con $P_H$ la proiezione ortogonale su $H$, si ha
 \[
 P_HT_1=T_{1,H}P_H.
 \]
-La restrizione (D_1|_H) è iniettiva e (D_1) si annulla su (K). Pertanto, per (W=\operatorname{im}D_0),
+La restrizione (D_1|_H) è iniettiva e (D_1) si annulla su $K$. Pertanto, per $W=\operatorname{im}D_0$,
 \[
 \begin{aligned}
 \operatorname{rank}(D_1T_1D_0)
@@ -95,14 +95,14 @@ La dimostrazione non richiede che (D_1D_0=0), né che i singoli operatori siano 
 
 | Quantità | Esito |
 |---|---|
-| Rango di ciascun (D_i) | Invariato |
-| Nucleo e immagine di ciascun (D_i) | Invariati |
+| Rango di ciascun $D_i$ | Invariato |
+| Nucleo e immagine di ciascun $D_i$ | Invariati |
 | Rango di (D_1D_0) | Invariato |
 | Condizione (D_1D_0=0) | Invariata |
 | Valori singolari di (D_1D_0) | Non necessariamente invariati |
 | Torsione di Cartan | Non identificata con il difetto |
 
-La deformazione non è in generale un semplice cambio di frame: i fattori (T_1) agiscono nel fattore intermedio e possono modificare i valori singolari della composizione, pur conservandone il rango.
+La deformazione non è in generale un semplice cambio di frame: i fattori $T_1$ agiscono nel fattore intermedio e possono modificare i valori singolari della composizione, pur conservandone il rango.
 
 ## 5. Controllo numerico elementare (NUMERIC)
 
