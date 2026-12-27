@@ -514,3 +514,71 @@ L'orientazione duale indotta è \(\partial A=-\sum_i a_i\), \(\partial B=-\sum_i
 L'equivalenza Hodge primale-duale è verificata solo per il primo operatore e per i pesi esplicitati; non si afferma che la connessione sia piatta o che \(D_1D_0=0\).
 
 **Stato:** la dualità Hodge è da etichettare NUMERIC_MATRIX_IDENTITY_VERIFIED dopo il superamento CI con residui sotto soglia; le formule dei pesi sono algebriche in \(q_i\), mentre gli operatori di trasporto BGTD sono numerici.
+
+
+## 17. Curvatura e Laplaciani pesati nella dualità Hodge
+
+Si considerino gli operatori primali
+\[
+D_{0,p}:C^0_p\to C^1_p,\qquad D_{1,p}:C^1_p\to C^2_p,
+\]
+e le mappe Hodge positive \(S_0,S_1,S_2\) della §16. Gli operatori duali sono
+\[
+D_{0,d}=S_1D_{1,p}^{T}S_2^{-1},\qquad
+D_{1,d}=S_0D_{0,p}^{T}S_1^{-1}.
+\]
+
+### 17.1 Curvatura: trasposizione, non annullamento
+
+Definiamo
+\[
+F_p=D_{1,p}D_{0,p}:C^0_p\to C^2_p,\qquad
+F_d=D_{1,d}D_{0,d}:C^0_d\to C^2_d.
+\]
+Per sostituzione algebrica,
+\[
+\boxed{F_d=S_0F_p^TS_2^{-1}.}
+\]
+La dualità Hodge scambia sorgente e bersaglio e trasporta la curvatura nel suo trasposto pesato. Non ne implica l'annullamento. In particolare, \(F_p\ne0\) è compatibile con le identità Hodge.
+
+### 17.2 Metriche duali indotte e aggiunti
+
+Si parte dalle metriche euclidee primali e si definiscono le metriche duali
+\[
+W_{d,0}=S_2^{-2},\qquad W_{d,1}=S_1^{-2},\qquad
+W_{d,2}=S_0^{-2}.
+\]
+Esse rendono \(S_2,S_1,S_0\) isometrie nei gradi invertiti. Gli aggiunti duali sono
+\[
+D_{0,d}^{*}=W_{d,0}^{-1}D_{0,d}^{T}W_{d,1},\qquad
+D_{1,d}^{*}=W_{d,1}^{-1}D_{1,d}^{T}W_{d,2}.
+\]
+I Laplaciani normali sono
+\[
+\begin{aligned}
+L_{p,0}&=D_{0,p}^{T}D_{0,p},\\
+L_{p,1}&=D_{0,p}D_{0,p}^{T}+D_{1,p}^{T}D_{1,p},\\
+L_{p,2}&=D_{1,p}D_{1,p}^{T}.
+\end{aligned}
+\]
+Definendo analogamente quelli duali con gli aggiunti pesati, le identità attese sono
+\[
+\boxed{
+L_{d,0}=S_2L_{p,2}S_2^{-1},\quad
+L_{d,1}=S_1L_{p,1}S_1^{-1},\quad
+L_{d,2}=S_0L_{p,0}S_0^{-1}.}
+\]
+Sono similitudini: gli spettri coincidono con inversione dei gradi, \(0\leftrightarrow2\), mentre il grado \(1\) resta invariato. La positività dei Laplaciani normali non richiede \(D_{1,p}D_{0,p}=0\).
+
+### 17.3 Audit numerico
+
+Lo script di audit ricostruisce gli operatori BGTD, riusa i pesi positivi della §16, assembla le metriche duali indotte e controlla:
+- l'identità di curvatura \(F_d=S_0F_p^TS_2^{-1}\);
+- l'invarianza della norma di Frobenius pesata della curvatura;
+- le tre similitudini dei Laplaciani;
+- la coincidenza degli spettri ordinati nei gradi invertiti;
+- la consistenza dei pesi vertexali.
+
+L'audit non impone né usa \(D_1D_0=0\), e non identifica il cobordo Hodge con quello ottenuto seguendo il bordo duale.
+
+**Stato epistemico:** le formule di trasporto e le similitudini sono IDENTITÀ ALGEBRICHE conseguenti alle definizioni Hodge; i residui, i ranghi e gli spettri della connessione BGTD sono NUMERIC. L'etichetta complessiva sarà NUMERIC_MATRIX_IDENTITY_VERIFIED solo dopo il superamento CI del nuovo audit.
