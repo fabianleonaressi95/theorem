@@ -196,3 +196,28 @@ Non è dimostrata una riduzione naturale del rango 7 Fano al rango 2 BGTD. Un ev
 5. Solo dopo questi controlli valutare un confronto con BGTD, complemento \(J(v)=63-v\) e sollevamenti Spin.
 
 **Conclusione provvisoria.** La relazione \(63=9\cdot7\) realizza una fibratura di insiemi naturale rispetto alla decomposizione \(1+7+7+49\), e la scelta ciclica del piano di Fano mette in corrispondenza i 21 spigoli della bipiramide con i 21 flag Fano. Il passaggio da questa struttura combinatoria a uno sheaf non costante o a una connessione BBGN è un problema matematico ulteriore, ancora aperto.
+
+
+## 9. Audit riproducibile nel repository
+
+È stato aggiunto lo script indipendente, senza dipendenze esterne:
+
+- `scripts/audits/q6_fano_b7_audit.py`
+
+Esegue controlli esatti con aritmetica intera e razionale su:
+- matrice d'incidenza Fano e identità (NN^T=2I+J);
+- determinante intero di (N);
+- (P^7=I) e (PN=NP);
+- biiezione ciclica edge–flag;
+- matrici cellulari simpliciali di B7, (d_1d_0=0), ranghi e coomologia del modello costante di rango 7.
+
+Comando:
+```bash
+python3 scripts/audits/q6_fano_b7_audit.py
+```
+
+È stato aggiunto anche `.github/workflows/q6-fano-b7-audit.yml`, che esegue lo script su pull request con modifiche pertinenti e su richiesta manuale.
+
+**Stato CI:** i file sono stati committati sul branch della PR, ma al momento della stesura non è stato restituito alcun workflow run associato ai commit. Pertanto lo script è predisposto, non dichiarato eseguito né superato. Il workflow aggiunto nella stessa PR potrà essere attivato automaticamente solo quando GitHub lo riconoscerà nella configurazione del repository; in assenza di un run, il risultato resta NON VERIFICATO.
+
+Lo script non copre ancora il trasporto curvo: olonomie, definizione del cobordo covariante e difetto (D_1^\nabla D_0^\nabla) restano OPEN.
