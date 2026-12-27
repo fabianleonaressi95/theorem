@@ -127,11 +127,10 @@ def main():
     # P commutes with every polynomial in P; all edge transports are I or P.
     # Therefore each Pi_k is preserved by every edge transport and every
     # face incidence block appearing in D0^nabla and D1^nabla.
+    p_group = [ZERO, ONE] + [ZERO for _ in range(5)]
     for pk in pis:
-        shifted_left = pk[1:] + pk[:1]
-        shifted_right = [pk[-1]] + pk[:-1]
-        assert group_is_equal(shifted_left, shifted_right), (
-            "cyclic shift invariance failed"
+        assert group_is_equal(group_mul(p_group, pk), group_mul(pk, p_group)), (
+            "P Pi_k != Pi_k P"
         )
 
     # The local curvature I-P has rank 2 on each real Fourier plane:
