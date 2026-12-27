@@ -481,3 +481,34 @@ Lo script `scripts/audits/q6_b7_primal_dual_hodge_star_audit.py` usa l’orienta
 **Criterio epistemico.** Se il sistema ammette una soluzione positiva con residuo sotto soglia, otteniamo un'inter-identificazione primale-duale esplicita per questo modello di frame e metriche. Se non la ammette, il fallimento esclude soltanto l'ansatz scalare diagonale, non una dualità Hodge più generale. In entrambi i casi non si deduce automaticamente \(D_1D_0=0\): il modello BGTD considerato è curvo e la composizione primale resta l'ostruzione già misurata.
 
 **Stato:** da classificare in base all'output CI del nuovo audit; nessuna equivalenza globale è anticipata.
+
+
+## 16. Hodge dualità primale-duale con orientazione indotta e trasporto coerente
+
+Il primo tentativo numerico della §15 ha mostrato che il cobordo duale ottenuto trasportando ogni coefficiente lungo il resto del bordo della faccia non coincide, in presenza di curvatura, con il trasposto del cobordo primale: i cammini possono differire per olonomia. L'audit ha anche isolato il segno d'orientazione necessario sulle due facce duali apicali. Non si deve confondere quel cobordo di bordo-percorso con il cobordo duale Hodge.
+
+La costruzione corretta del duale Hodge usa, per ogni incidenza vertice-spigolo primale, lo stesso trasporto nello star del vertice che compare in \(D_{0,\mathrm{primale}}\), invertito per passare dal frame dello spigolo al frame del vertice. Il cobordo duale di grado 1 è quindi definito dalla trasposizione pesata:
+\[
+D_{1,\mathrm{dual}}^{H}=S_0D_{0,\mathrm{primale}}^TS_1^{-1}.
+\]
+Questa scelta non è una scorciatoia: esplicita il dato di cammino necessario quando la connessione è curva. La differenza rispetto al cobordo ottenuto seguendo il bordo della faccia è misurata separatamente dallo script.
+
+Per i pesi scalari del fascio BGTD, indicando con \(q_i=q(v_i)\), \(q_A=q_B=3\), e con \(c>0\) una scala globale, la soluzione attesa è:
+\[
+\begin{aligned}
+s_0(A)=s_0(B)&=c, &
+s_0(v_i)&=c\,q_i/3,\\
+s_1(e_i)&=c\,q_iq_{i+1}/3, &
+s_1(a_i)=s_1(b_i)&=c\,q_i,\\
+s_2(U_i)=s_2(L_i)&=c\,q_iq_{i+1}.
+\end{aligned}
+\]
+La relazione \(q_iq_{i+1}/(q_{i-1}q_i)=q_{i+1}/q_{i-1}\) assicura la compatibilità ciclica. L'audit `q6_b7_primal_dual_hodge_star_audit.py` ricava i pesi dal sistema di intertwining, verifica positività e consistenza delle nove scale vertexali, quindi controlla entrambe le identità matriciali e l'ortogonalità di ogni blocco di trasporto.
+
+L'orientazione duale indotta è \(\partial A=-\sum_i a_i\), \(\partial B=-\sum_i b_i\), mentre \(\partial v_i=a_i-e_i+b_i+e_{i-1}\). Con questa convenzione, il segno delle due facce apicali è coerente con il cobordo primale trasposto.
+
+**Distinzione essenziale.** Il cobordo \(D_{1,\mathrm{dual}}^{H}\) è il duale Hodge costruito con i cammini di trasporto primali; il cobordo \(D_{1,\mathrm{dual}}^{\partial}\) costruito lungo il bordo duale è un'altra scelta in presenza di curvatura. La loro differenza non è un errore numerico, ma una diagnostica della dipendenza dal cammino. Il nuovo audit misura
+\(\|D_{1,\mathrm{dual}}^{H}-D_{1,\mathrm{dual}}^{\partial}\|_F\).
+L'equivalenza Hodge primale-duale è verificata solo per il primo operatore e per i pesi esplicitati; non si afferma che la connessione sia piatta o che \(D_1D_0=0\).
+
+**Stato:** la dualità Hodge è da etichettare NUMERIC_MATRIX_IDENTITY_VERIFIED dopo il superamento CI con residui sotto soglia; le formule dei pesi sono algebriche in \(q_i\), mentre gli operatori di trasporto BGTD sono numerici.
