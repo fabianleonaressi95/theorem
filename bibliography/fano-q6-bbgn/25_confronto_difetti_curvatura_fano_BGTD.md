@@ -152,3 +152,63 @@ La scelta di (k) non è canonica: le tre componenti (E_1,E_2,E_3) sono tre rappr
 - `bibliography/fano-q6-bbgn/21_q6_fibratura_fano_b7.md` — costruzione Fano su (B_7).
 
 **Conclusione.** Il confronto mette in luce un ponte matematico preciso ma limitato: il difetto Fano (I-P) si scompone in tre blocchi reali bidimensionali, mentre BGTD usa fibre bidimensionali. Questo rende sensata una ricerca di riduzione per frequenze, ma non dimostra ancora che una delle tre componenti sia la connessione BGTD, né che il rango globale dell'ostruzione BGTD sia 2.
+
+
+## 8. Proiettori di Fourier esatti e riduzione in tre settori reali
+
+Sia \\(\zeta=\exp(2\pi i/7)\\) e sia \\(P e_j=e_{j+1}\\). Per \\(k=1,2,3\\), definiamo
+\\[
+Q_k=\\frac17\\sum_{j=0}^6\zeta^{-kj}P^j,\qquad
+\\Pi_k=Q_k+Q_{7-k}
+=\\frac17\\sum_{j=0}^6(\zeta^{kj}+\zeta^{-kj})P^j.
+\\]
+Inoltre
+\\[
+\\Pi_0=\\frac17\\sum_{j=0}^6P^j.
+\\]
+Questi sono proiettori reali: \\(\\Pi_k\\) è il proiettore sul piano reale \\(E_k\\), mentre \\(\\Pi_0\\) proietta sulle coordinate costanti.
+
+La verifica è esatta nel campo reale ciclotomico
+\\[
+K=\\mathbb Q(t),\qquad t=\zeta+\zeta^{-1},\qquad
+t^3+t^2-2t-1=0.
+\\]
+I coefficienti necessari sono
+\\[
+c_0=2,\quad c_1=t,\quad c_2=t^2-2,\quad
+c_3=1-t-t^2,\quad c_{7-j}=c_j,
+\\]
+con \\(\Pi_k=\\frac17\\sum_j c_{kj}P^j\\). Nel group algebra \\(K[C_7]\\), l'audit verifica
+\\[
+\\Pi_k^2=\\Pi_k,\qquad
+\\Pi_k\\Pi_\ell=0\ (k\ne\ell),\qquad
+\\Pi_0+\\Pi_1+\\Pi_2+\\Pi_3=I_7.
+\\]
+Poiché \\(\operatorname{tr}(\Pi_k)=2\\), ogni \\(\Pi_k\\) ha rango 2 e
+\\[
+\\mathbb R^7=\operatorname{im}\Pi_0\oplus
+\operatorname{im}\Pi_1\oplus\operatorname{im}\Pi_2\oplus\operatorname{im}\Pi_3
+=\mathbb R\mathbf1\oplus E_1\oplus E_2\oplus E_3.
+\\]
+
+### Compatibilità con i trasporti e con i cobordi
+
+Ogni trasporto di spigolo del modello è (I_7), (P) o (P^{-1}). Ogni blocco di incidenza usato in (D_0^\nabla,D_1^\nabla) è una combinazione di (I_7) e (P). Poiché (\Pi_k) è un polinomio in (P), commuta con tutti questi blocchi. Quindi i proiettori agiscono coerentemente su ogni copia di fibra in (C^0,C^1,C^2), e
+\\[
+D_0^\nabla\Pi_k^{(0)}=\Pi_k^{(1)}D_0^\nabla,\qquad
+D_1^\nabla\Pi_k^{(1)}=\Pi_k^{(2)}D_1^\nabla.
+\\]
+La stessa identità vale per la composizione (D_1^\nabla D_0^\nabla). La riduzione per frequenze è pertanto un'invarianza effettiva del **modello ciclico scelto**, non soltanto una decomposizione astratta della fibra.
+
+Su ciascun piano (E_k), (P) è una rotazione di angolo (2\pi k/7) (a segno vicino secondo convenzione), perciò (I-P) è invertibile su (E_k). Ogni faccia ha difetto locale di rango 2 su ciascun settore. I due apici sono indipendenti; pertanto
+\\[
+\boxed{\operatorname{rank}\big((D_1^\nabla D_0^\nabla)|_{E_k}\big)=4
+\quad(k=1,2,3),}
+\\]
+e la somma dei tre contributi dà il rango globale 12 già calcolato. Il modo costante (E_0=\mathbb R\mathbf1) non contribuisce al difetto.
+
+**Stato:** PROVED / EXACT_CERTIFICATE per le identità nel campo ciclotomico; la compatibilità con tutti i trasporti segue dalla loro forma (I,P,P^{-1}). Il calcolo è implementato in `scripts/audits/q6_b7_fourier_reduction_audit.py`.
+
+### Cosa è stato e non è stato ridotto
+
+Abbiamo ora tre sottosistemi reali invarianti bidimensionali (E_1,E_2,E_3) per il trasporto Fano ciclico. Non abbiamo ancora identificato nessuno di essi con BGTD: i trasporti BGTD dipendono dagli angoli geometrici della connessione e non sono, per definizione, le rotazioni costanti (2\pi k/7). La compatibilità d'intertwining tra una componente (E_k) e BGTD resta **OPEN** e richiede il confronto degli olonomi su tutti i cicli e delle mappe di restrizione, non soltanto la coincidenza della dimensione della fibra.
