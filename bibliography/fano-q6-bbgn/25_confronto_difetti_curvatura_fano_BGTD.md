@@ -255,7 +255,7 @@ Il risultato più significativo è che le due famiglie di stelle preferiscono fr
 - apici A e B: il candidato più vicino è E₁, con errore 0.132245399747 rad;
 - vertici equatoriali vᵢ: il candidato più vicino è E₂, con errore 0.294240943078 rad.
 
-Il miglior compromesso globale è E₁, ma conserva un errore massimo di 0.603356957948 rad. L'esito è quindi `NO_MATCH_WITHIN_TOLERANCE` alla soglia (10^{-8}).
+Il miglior compromesso globale è E₁, ma conserva un errore massimo di 0.603356957948 rad. L'esito è quindi `NO_MATCH_WITHIN_TOLERANCE` alla soglia 1e-8.
 
 ### Interpretazione e limite
 
