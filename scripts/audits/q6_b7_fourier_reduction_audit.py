@@ -108,7 +108,12 @@ def main():
     ident = group_identity()
 
     # Exact orthogonal idempotents in Q(t)[C_7].
+    assert group_is_equal(group_mul(pi0, pi0), pi0), "Pi_0^2 != Pi_0"
+    assert 7 * pi0[0][0] == 1 and pi0[0][1:] == (0, 0), "trace(Pi_0) != 1"
     for k, pk in enumerate(pis, start=1):
+        assert group_is_equal(group_mul(pi0, pk), [ZERO] * 7), (
+            f"Pi_0 Pi_{k} != 0"
+        )
         assert group_is_equal(group_mul(pk, pk), pk), f"Pi_{k}^2 != Pi_{k}"
         assert pk[0] == scale(ONE, Fraction(2, 7)), "wrong identity coefficient"
         # Trace of a circulant polynomial in P is 7 times its P^0 coefficient.
@@ -139,6 +144,7 @@ def main():
     print("PASS: exact cyclotomic field Q(t), t^3+t^2-2t-1=0")
     print("PASS: Pi_k = (1/7) sum_j (zeta^(kj)+zeta^(-kj)) P^j")
     print("PASS: Pi_k^2 = Pi_k for k=1,2,3")
+    print("PASS: Pi_0^2 = Pi_0 and Pi_0 Pi_k = 0")
     print("PASS: Pi_k Pi_l = 0 for k != l")
     print("PASS: Pi_0 + Pi_1 + Pi_2 + Pi_3 = I_7")
     print("PASS: trace(Pi_k) = rank(Pi_k) = 2")
