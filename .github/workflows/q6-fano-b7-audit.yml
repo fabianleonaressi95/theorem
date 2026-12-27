@@ -13,6 +13,7 @@ on:
       - "scripts/audits/q6_b7_dual_graph_d0_gauge_audit.py"
       - "scripts/audits/q6_b7_dual_graph_d1_gauge_audit.py"
       - "scripts/audits/q6_b7_primal_dual_hodge_star_audit.py"
+      - "scripts/audits/q6_b7_primal_dual_curvature_laplacian_audit.py"
       - "scripts/audits/q6_b7_bgtd_connection_spectrum.py"
       - ".github/workflows/q6-fano-b7-audit.yml"
       - "bibliography/fano-q6-bbgn/21_q6_fibratura_fano_b7.md"
@@ -72,6 +73,13 @@ jobs:
         run: set -o pipefail; python3 scripts/audits/q6_b7_dual_graph_d1_gauge_audit.py | tee audits/Q6_B7_DUAL_GRAPH_D1_GAUGE.json
       - name: Verify primal-dual weighted Hodge-star transpose identities
         run: set -o pipefail; python3 scripts/audits/q6_b7_primal_dual_hodge_star_audit.py | tee audits/Q6_B7_PRIMAL_DUAL_HODGE_STAR.json
+      - name: Verify primal-dual curvature and weighted Laplacian intertwining
+        run: set -o pipefail; python3 scripts/audits/q6_b7_primal_dual_curvature_laplacian_audit.py | tee audits/Q6_B7_PRIMAL_DUAL_CURVATURE_LAPLACIANS.json
+      - name: Upload primal-dual curvature and Laplacian result
+        uses: actions/upload-artifact@v4
+        with:
+          name: q6-b7-primal-dual-curvature-laplacians
+          path: audits/Q6_B7_PRIMAL_DUAL_CURVATURE_LAPLACIANS.json
       - name: Upload primal-dual Hodge-star result
         uses: actions/upload-artifact@v4
         with:
