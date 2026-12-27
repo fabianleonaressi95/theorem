@@ -62,6 +62,16 @@ def main():
         sector: max(distances[name][sector] for name in stars)
         for sector in targets
     }
+    classwise_best = {
+        "apices_A_B": min(
+            targets,
+            key=lambda sector: max(distances[name][sector] for name in ("A", "B")),
+        ),
+        "equatorial_vertices": min(
+            targets,
+            key=lambda sector: max(distances[f"v{i}"][sector] for i in range(7)),
+        ),
+    }
 
     # Rotational symmetry diagnostic: each edge family should be constant
     # modulo 2*pi on the regular heptagonal geometry.
@@ -83,7 +93,9 @@ def main():
             name: angle * 180.0 / math.pi for name, angle in stars.items()
         },
         "fourier_candidate_angles_radians": targets,
+        "circular_distance_by_star_and_sector_radians": distances,
         "max_circular_distance_by_sector_radians": sector_max,
+        "best_sector_by_star_family": classwise_best,
         "best_candidate_sector": best_sector,
         "best_candidate_max_distance_radians": best_error,
         "edge_family_cyclic_spread_radians": family_spread,
