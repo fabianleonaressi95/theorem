@@ -112,8 +112,9 @@ def main():
 
             rr = slice(2 * fid, 2 * fid + 2)
             cc = slice(2 * edge_idx, 2 * edge_idx + 2)
-            D1_fit[rr, cc] += sign * rot(angle_fit)
-            D1_bgtd[rr, cc] += sign * rot(angle_bgtd)
+            orientation = -1 if name in ("A", "B") else 1
+            D1_fit[rr, cc] += orientation * sign * rot(angle_fit)
+            D1_bgtd[rr, cc] += orientation * sign * rot(angle_bgtd)
 
         face_records[name] = {
             "base_dual_vertex": base,
