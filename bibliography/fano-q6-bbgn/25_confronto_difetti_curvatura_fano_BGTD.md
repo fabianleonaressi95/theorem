@@ -440,7 +440,7 @@ Il duale cellulare di \(B_7\) ha 14 vertici duali, 21 spigoli duali e 9 facce du
 \partial v_i=a_i-e_i+b_i+e_{i-1}.
 \]
 
-Per ogni faccia duale si sceglie un vertice duale base: \(U_0\) per \(A\), \(L_0\) per \(B\), e \(U_{i-1}\) per \(v_i\). Ogni stalk di spigolo resta nel frame del suo vertice di arrivo canonico; prima di sommare al cobordo di faccia, il valore viene trasportato lungo il tratto restante del bordo fino al frame base. Questa convenzione determina una matrice
+L’orientazione duale indotta dalla superficie inverte i due bordi apicali rispetto alla percorrenza ciclica positiva: \(\partial A=-\sum_i a_i\) e \(\partial B=-\sum_i b_i\); i bordi equatoriali mantengono \(\partial v_i=a_i-e_i+b_i+e_{i-1}\). Per ogni faccia duale si sceglie un vertice duale base: \(U_0\) per \(A\), \(L_0\) per \(B\), e \(U_{i-1}\) per \(v_i\). Ogni stalk di spigolo resta nel frame del suo vertice di arrivo canonico; prima di sommare al cobordo di faccia, il valore viene trasportato lungo il tratto restante del bordo fino al frame base. Questa convenzione determina una matrice
 
 \[
 D_{1,\mathrm{dual}}\in M_{18\times42}(\mathbb R).
@@ -476,7 +476,7 @@ D_{1,\mathrm{dual}}S_1=S_0D_{0,\mathrm{primale}}^T.
 
 Gli stalk sono identificati mediante le corrispondenze cellulari: facce primali ↔ vertici duali, spigoli ↔ spigoli duali, vertici primali ↔ facce duali. Le basi delle nove facce duali sono scelte in modo coerente con le facce di riferimento usate nella costruzione primale. Le connessioni e gli angoli sono quelli BGTD dello script `q6_b7_bgtd_connection_spectrum.py`; gli operatori primali sono ricostruiti indipendentemente da `b7_bgtd_sheaf_torsion_bridge.py`.
 
-Lo script `scripts/audits/q6_b7_primal_dual_hodge_star_audit.py` non assume a priori i pesi: assembla un sistema lineare omogeneo per i 44 scalari (9 in grado 0, 21 in grado 1, 14 in grado 2), imponendo entrambe le identità blocco per blocco. La positività di tutti i coefficienti, la nullità numerica unidimensionale (scala globale) e i residui sono controllati separatamente. Il test è deliberatamente restrittivo: ogni blocco di Hodge è uno scalare positivo per \(I_2\), senza rotazioni aggiuntive né accoppiamenti tra celle.
+Lo script `scripts/audits/q6_b7_primal_dual_hodge_star_audit.py` usa l’orientazione duale indotta (segno meno sulle due facce apicali) e non assume a priori i pesi: assembla un sistema lineare omogeneo per i 44 scalari (9 in grado 0, 21 in grado 1, 14 in grado 2), imponendo entrambe le identità blocco per blocco. La positività di tutti i coefficienti, la nullità numerica unidimensionale (scala globale) e i residui sono controllati separatamente. Il test è deliberatamente restrittivo: ogni blocco di Hodge è uno scalare positivo per \(I_2\), senza rotazioni aggiuntive né accoppiamenti tra celle.
 
 **Criterio epistemico.** Se il sistema ammette una soluzione positiva con residuo sotto soglia, otteniamo un'inter-identificazione primale-duale esplicita per questo modello di frame e metriche. Se non la ammette, il fallimento esclude soltanto l'ansatz scalare diagonale, non una dualità Hodge più generale. In entrambi i casi non si deduce automaticamente \(D_1D_0=0\): il modello BGTD considerato è curvo e la composizione primale resta l'ostruzione già misurata.
 
