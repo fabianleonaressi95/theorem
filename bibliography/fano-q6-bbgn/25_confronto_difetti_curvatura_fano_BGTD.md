@@ -234,3 +234,34 @@ a meno del segno dovuto all'orientazione del ciclo. L'audit calcola quindi la di
 L'audit dichiara `NO_MATCH_WITHIN_TOLERANCE` se nessuna frequenza (k) approssima tutte le nove olonomie BGTD entro (10^{-8}) radianti. Anche un eventuale `ANGLE_MATCH_ONLY_NOT_AN_INTERTWINER` non proverebbe l'isomorfismo: resterebbero da verificare mappe di trasporto e incidenze.
 
 **Stato:** NUMERIC_DIAGNOSTIC. I valori sono ricalcolati dal generatore BGTD; non sono certificati esatti. Il test di simmetria ciclica dei tre tipi di spigolo è separato dal test di corrispondenza delle olonomie.
+
+
+### Esito numerico dell'audit (run GitHub Actions 52081644807)
+
+L'audit riproducibile ha restituito, per la connessione BGTD Levi-Civita:
+
+| Ciclo duale | Olonomia BGTD (rad) | Olonomia BGTD (gradi) |
+|---|---:|---:|
+| stella di (A) | (+1.029843300773) | (+59.0056746941^\circ) |
+| stella di (B) | (+1.029843300773) | (+59.0056746941^\circ) |
+| ciascuna stella (v_i) | (-1.500954858973) | (-85.9983786588^\circ) |
+
+Le tre famiglie di angoli BGTD sui sette spigoli equatoriali, sui sette raggi superiori e sui sette raggi inferiori sono ciclicamente costanti modulo (2\pi), con dispersione massima numerica (4.45\times10^{-16}) radianti.
+
+Le distanze circolari massime dai candidati di Fourier sono:
+
+| Settore | angolo Fano (pm2\pi k/7) | distanza massima sulle 9 stelle |
+|---|---:|---:|
+| (E_1) | (pm0.897597901026) rad | (0.603356957948) rad |
+| (E_2) | (pm1.795195802051) rad | (0.765352501278) rad |
+| (E_3) | (pm2.692793703077) rad | (1.662950402304) rad |
+
+Il dato più informativo è che **le due famiglie di stelle preferiscono frequenze diverse**:
+- apici (A,B): il candidato più vicino è (E_1), con errore (0.132245399747) rad;
+- vertici equatoriali (v_i): il candidato più vicino è (E_2), con errore (0.294240943078) rad.
+
+Il miglior compromesso globale è (E_1), ma conserva un errore massimo (0.603356957948) rad. L'esito del test è quindi `NO_MATCH_WITHIN_TOLERANCE` alla soglia (10^{-8}).
+
+**Interpretazione corretta:** per la connessione BGTD Levi-Civita e il trasporto Fano ciclico scelto, non esiste un unico settore (E_k) il cui angolo di olonomia riproduca simultaneamente le due classi di stelle BGTD. È un'ostruzione numerica alla semplice identificazione per frequenza; non è ancora un teorema di non-equivalenza tra connessioni su complessi diversi, perché le 14 facce primali Fano e le 9 stelle duali BGTD non sono state identificate da una mappa cellulare.
+
+**Riproducibilità:** il run (52081644807) ha esito `success`; ha eseguito i tre audit esatti precedenti e il confronto BGTD, poi ha caricato l'output JSON come artifact `q6-b7-bgtd-fourier-holonomy` (artifact ID `17964089755`). Il confronto resta classificato **NUMERIC_DIAGNOSTIC**, non EXACT_CERTIFICATE.
