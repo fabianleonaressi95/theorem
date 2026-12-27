@@ -581,4 +581,11 @@ Lo script di audit ricostruisce gli operatori BGTD, riusa i pesi positivi della 
 
 L'audit non impone né usa \(D_1D_0=0\), e non identifica il cobordo Hodge con quello ottenuto seguendo il bordo duale.
 
-**Stato epistemico:** le formule di trasporto e le similitudini sono IDENTITÀ ALGEBRICHE conseguenti alle definizioni Hodge; i residui, i ranghi e gli spettri della connessione BGTD sono NUMERIC. L'etichetta complessiva sarà NUMERIC_MATRIX_IDENTITY_VERIFIED solo dopo il superamento CI del nuovo audit.
+**Esito CI — NUMERIC_MATRIX_IDENTITY_VERIFIED.** Run 52121108429, commit f99ebb029a6e207dedc465f3989e5ae67a82735d, conclusione `success`. L'artifact `q6-b7-primal-dual-curvature-laplacians` (ID 17980472611) registra:
+- residuo relativo dell'identità di curvatura: \(4.9600\cdot10^{-14}\);
+- differenza tra le norme di curvatura, con la metrica duale indotta: \(6.2528\cdot10^{-13}\);
+- ranghi numerici di \(F_p\) e \(F_d\): entrambi 14;
+- residui delle tre similitudini dei Laplaciani: \(1.4050\cdot10^{-14}\), \(8.7647\cdot10^{-15}\), \(1.7989\cdot10^{-16}\);
+- massimi scarti spettrali nei gradi invertiti: \(5.1159\cdot10^{-12}\), \(3.7517\cdot10^{-12}\), \(1.1937\cdot10^{-12}\).
+
+La curvatura primale ha norma di Frobenius euclidea \(187.1618\), mentre quella duale ha norma euclidea \(5.4705\): non sono confrontabili senza le metriche. La norma duale pesata coincide con quella primale entro il residuo riportato. Nessuna piattezza o condizione \(D_1D_0=0\) è stata dedotta.
