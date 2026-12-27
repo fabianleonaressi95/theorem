@@ -221,3 +221,66 @@ python3 scripts/audits/q6_fano_b7_audit.py
 **Stato CI:** i file sono stati committati sul branch della PR, ma al momento della stesura non è stato restituito alcun workflow run associato ai commit. Pertanto lo script è predisposto, non dichiarato eseguito né superato. Il workflow aggiunto nella stessa PR potrà essere attivato automaticamente solo quando GitHub lo riconoscerà nella configurazione del repository; in assenza di un run, il risultato resta NON VERIFICATO.
 
 Lo script non copre ancora il trasporto curvo: olonomie, definizione del cobordo covariante e difetto (D_1^\nabla D_0^\nabla) restano OPEN.
+
+
+## 10. Audit esatto del trasporto curvo ciclico
+
+È stato aggiunto lo script:
+
+- `scripts/audits/q6_b7_curved_transport_audit.py`
+
+e il workflow GitHub Actions è stato aggiornato per eseguirlo dopo l'audit combinatorio.
+
+### Convenzione matriciale
+
+Le facce sono orientate come
+[
+(A_+,e_i,e_{i+1}),qquad (A_-,e_i,e_{i+1}).
+]
+Le co-catene sugli spigoli orientati (u\to v) hanno valori nella fibra al vertice terminale. Si definiscono
+[
+(D_0^\nabla x)_{uv}=x_v-T_{uv}x_u,
+]
+e, per una faccia orientata ((a,b,c)),
+[
+(D_1^\nabla y)_{abc}
+=T_{bc}y_{ab}+y_{bc}-y_{ac}.
+]
+Questa convenzione rende il difetto di composizione
+[
+(D_1^\nabla D_0^\nabla x)_{abc}
+=(T_{ac}-T_{bc}T_{ab})x_a.
+]
+Nel modello scelto (T_{A_\pm e_i}=I), (T_{e_i e_{i+1}}=P), quindi ogni faccia ha olonomia (H=P) e
+[
+(D_1^\nabla D_0^\nabla x)_{	au_i^\pm}
+=(I-P)x_{A_\pm}.
+]
+
+### Certificati algebrici attesi e controllati dallo script
+
+Per (P) ciclica di ordine 7:
+[
+\operatorname{rank}(I-P)=6.
+]
+Le matrici hanno dimensioni (D_0^\nabla:147\times63), (D_1^\nabla:98\times147), e il loro prodotto (98\times63). L'audit calcola i ranghi su (mathbb Q) con eliminazione esatta e verifica:
+[
+\boxed{
+\operatorname{rank}D_0^\nabla=62,\quad
+\operatorname{rank}D_1^\nabla=91,\quad
+\operatorname{rank}(D_1^\nabla D_0^\nabla)=12.
+}
+]
+Inoltre,
+[
+\boxed{
+\|D_1^\nabla D_0^\nabla\|_F^2=196,
+\qquad
+\|D_1^\nabla D_0^\nabla\|_F=14.
+}
+]
+Il rango 12 è la somma dei due difetti indipendenti sugli apici, ciascuno di rango 6. Il nucleo di (D_0^\nabla) è unidimensionale: sono le sezioni parallele nel sottospazio fissato da (P).
+
+**Interpretazione:** il trasporto ciclico scelto non produce un complesso di co-catene, perché (D_1^\nabla D_0^\nabla\ne0). Il prodotto è precisamente il certificato discreto della curvatura triangolare, non un errore numerico né una violazione accidentale di una relazione di bordo.
+
+**Stato epistemico:** la formula del difetto e i valori sopra sono risultati esatti del modello matriciale specificato; il loro stato operativo resta NON VERIFICATO fino all'esecuzione riuscita dello script in GitHub Actions. Non sono trasferiti automaticamente a una connessione BBGN canonica, che richiede ancora una costruzione geometrica indipendente.
