@@ -417,3 +417,48 @@ Questo controllo distingue tre livelli:
 
 **Stato epistemico:** il codice fornisce un test numerico esplicito di gauge-intertwining delle 21 matrici di trasporto \(SO(2)\); il risultato è da considerare **NUMERIC_DIAGNOSTIC** fino al completamento CI. L'equivalenza dei complessi di co-catene pesati e l'equivalenza metrica globale restano **OPEN**.
 
+
+
+## 13. Intertwining matriciale del cobordo duale D0
+
+L'audit `scripts/audits/q6_b7_dual_graph_d0_gauge_audit.py` costruisce i cobordi di grafo di rango due sullo scheletro duale comune, con stalk \(\mathbb R^2\) ai 14 vertici e ai 21 spigoli. Gli stalk degli spigoli sono espressi nel frame del vertice di arrivo. Le fasi di gauge \(\phi_w\) ottenute nell'audit spigolo-per-spigolo definiscono matrici ortogonali a blocchi \(G_0\) e \(G_1\), e il controllo CI verifica
+
+\[
+D_{0,\mathrm{BGTD}}G_0=G_1D_{0,C_7},
+\qquad D_0\in M_{42\times28}.
+\]
+
+Il residuo massimo e quello di Frobenius sono inferiori a \(10^{-8}\); sono inoltre controllate le identità ortogonali \(G_0^TG_0=I_{28}\) e \(G_1^TG_1=I_{42}\). L'esito è **NUMERIC_MATRIX_IDENTITY_VERIFIED**: è una verifica numerica di matrici costruite dagli angoli BGTD, non un certificato simbolico degli angoli.
+
+## 14. Intertwining matriciale del cobordo cellulare duale D1
+
+Il duale cellulare di \(B_7\) ha 14 vertici duali, 21 spigoli duali e 9 facce duali. Le nove facce corrispondono ai nove vertici primali. Per fissare senza ambiguità orientazioni e frame, i bordi orientati sono:
+
+\[
+\partial A=\sum_i a_i,\qquad
+\partial B=\sum_i b_i,\qquad
+\partial v_i=a_i-e_i+b_i+e_{i-1}.
+\]
+
+Per ogni faccia duale si sceglie un vertice duale base: \(U_0\) per \(A\), \(L_0\) per \(B\), e \(U_{i-1}\) per \(v_i\). Ogni stalk di spigolo resta nel frame del suo vertice di arrivo canonico; prima di sommare al cobordo di faccia, il valore viene trasportato lungo il tratto restante del bordo fino al frame base. Questa convenzione determina una matrice
+
+\[
+D_{1,\mathrm{dual}}\in M_{18\times42}(\mathbb R).
+\]
+
+Lo script `scripts/audits/q6_b7_dual_graph_d1_gauge_audit.py` costruisce separatamente la matrice per il fit \(C_7\) e quella per BGTD, quindi verifica
+
+\[
+\boxed{D_{1,\mathrm{BGTD}}G_1=G_2D_{1,C_7}},
+\]
+
+dove \(G_2\) è la somma diretta delle nove rotazioni di gauge nei frame base delle facce. L'audit controlla anche \(G_2^TG_2=I_{18}\), oltre all'ortogonalità di \(G_1\). L'output JSON registra i nove bordi, le lunghezze 7,7,4,...,4 e i residui delle identità.
+
+**Interpretazione corretta.** Insieme alla §13, questo completa l'intertwining gauge-covariante delle due mappe cellulari del complesso duale:
+\[
+\mathbb R^{28}\xrightarrow{D_0}\mathbb R^{42}
+\xrightarrow{D_1}\mathbb R^{18}.
+\]
+Le due identità di intertwining sono compatibili con la curvatura: non si conclude \(D_1D_0=0\). In particolare, la composizione può essere non nulla e il diagramma gauge-commutativo non trasforma automaticamente il sistema curvo in un complesso di co-catene. Il risultato non identifica ancora il complesso duale con il fascio primale BGTD \((18,42,28)\), né dimostra l'isometria dei Laplaciani con pesi globali o l'equivalenza con il modello BBGN completo.
+
+**Stato epistemico:** NUMERIC_MATRIX_IDENTITY_VERIFIED dopo il superamento CI; la dualità combinatoria e le orientazioni sono esatte, mentre i coefficienti delle connessioni e i residui di intertwining sono numerici.
