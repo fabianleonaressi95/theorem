@@ -20,6 +20,7 @@ on:
       - "scripts/audits/q6_b7_curved_transport_audit.py"
       - "scripts/audits/q6_b7_fourier_reduction_audit.py"
       - "scripts/audits/q6_b7_bgtd_fourier_holonomy_comparison.py"
+      - "scripts/audits/q6_b7_common_dual_holonomy_audit.py"
       - "scripts/audits/q6_b7_bgtd_connection_spectrum.py"
       - ".github/workflows/q6-fano-b7-audit.yml"
       - "bibliography/fano-q6-bbgn/21_q6_fibratura_fano_b7.md"
