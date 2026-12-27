@@ -478,9 +478,11 @@ Gli stalk sono identificati mediante le corrispondenze cellulari: facce primali 
 
 Lo script `scripts/audits/q6_b7_primal_dual_hodge_star_audit.py` usa l’orientazione duale indotta (segno meno sulle due facce apicali) e non assume a priori i pesi: assembla un sistema lineare omogeneo per i 44 scalari (9 in grado 0, 21 in grado 1, 14 in grado 2), imponendo entrambe le identità blocco per blocco. La positività di tutti i coefficienti, la nullità numerica unidimensionale (scala globale) e i residui sono controllati separatamente. Il test è deliberatamente restrittivo: ogni blocco di Hodge è uno scalare positivo per \(I_2\), senza rotazioni aggiuntive né accoppiamenti tra celle.
 
-**Criterio epistemico.** Se il sistema ammette una soluzione positiva con residuo sotto soglia, otteniamo un'inter-identificazione primale-duale esplicita per questo modello di frame e metriche. Se non la ammette, il fallimento esclude soltanto l'ansatz scalare diagonale, non una dualità Hodge più generale. In entrambi i casi non si deduce automaticamente \(D_1D_0=0\): il modello BGTD considerato è curvo e la composizione primale resta l'ostruzione già misurata.
+**Esito del primo test (cobordo duale ottenuto seguendo il bordo):** il sistema non ammette una soluzione scalare positiva esatta con quel particolare \(D_{1,\mathrm{dual}}^{\partial}\) (nullità numerica 0, residuo relativo circa \(4.86\cdot10^{-3}\)). Questo non esclude la dualità Hodge: in presenza di curvatura, il cammino lungo il bordo può differire dal cammino nello star primale per olonomia. La costruzione corretta con trasporto coerente è sviluppata nella §16.
 
-**Stato:** da classificare in base all'output CI del nuovo audit; nessuna equivalenza globale è anticipata.
+In entrambi i casi non si deduce automaticamente \(D_1D_0=0\): il modello BGTD considerato è curvo e la composizione primale resta l’ostruzione già misurata.
+
+**Stato del test iniziale:** NO_POSITIVE_SCALAR_HODGE_STAR per la scelta di trasporto lungo il bordo; non è un no-go per una dualità Hodge generale.
 
 
 ## 16. Hodge dualità primale-duale con orientazione indotta e trasporto coerente
