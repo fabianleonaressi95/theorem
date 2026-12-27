@@ -260,3 +260,36 @@ Per la connessione BGTD Levi-Civita e il trasporto Fano ciclico scelto, **nessun
 Non è ancora un teorema di non-equivalenza tra connessioni su complessi diversi: il modello Fano ha 14 olonomie facciali primali, mentre BGTD ha 9 olonomie sulle stelle duali. Non è stata costruita una mappa cellulare che identifichi questi cicli. La corrispondenza completa richiede una dualizzazione esplicita e un intertwiner che preservi trasporti e incidenze.
 
 **Stato epistemico:** NUMERIC_DIAGNOSTIC, non EXACT_CERTIFICATE. I tre audit precedenti (combinatorio, trasporto curvo e proiettori di Fourier) restano esatti e superati. L'output JSON del confronto è conservato nell'artifact GitHub Actions `q6-b7-bgtd-fourier-holonomy`, ID `17964089755`.
+
+
+## 10. Cellulazione duale comune e test di equivalenza per olonomia
+
+Per evitare il confronto tra cicli primali e duali non corrispondenti, si passa alla **cellulazione duale di Poincaré** della triangolazione (B_7). Essa ha:
+- 14 vertici duali, uno per ciascuna faccia triangolare primale;
+- 21 spigoli duali, uno per ciascuno spigolo primale;
+- 9 facce duali, una per ciascun vertice primale.
+
+La caratteristica di Eulero è (14-21+9=2), come richiesto per la sfera. In questa base comune le nove olonomie BGTD sono precisamente olonomie di facce duali.
+
+### 10.1 Candidato Fano dualizzato, definito esplicitamente
+
+Per ciascun settore reale (E_k), (k=1,2,3), si definisce una connessione (SO(2)) sullo stesso 1-scheletro duale:
+- sullo spigolo duale che attraversa un lato equatoriale (e_i), si assegna (R(2pi k/7));
+- sugli spigoli duali che attraversano i raggi (a_i,b_i), si assegna l'identità.
+
+Questa è una **regola esplicita di dualizzazione edgewise del candidato Fano**, non un'identificazione tacita con la connessione primale originaria a fibra (mathbb R^7). È quindi un candidato ben definito da testare, non l'unica dualizzazione matematicamente possibile.
+
+Sulle stelle degli apici A e B, tutti i sette trasporti sono identità. Sulla stella equatoriale (v_i), i contributi sono
+`+a_i - e_i + b_i + e_(i-1)`.
+I due lati equatoriali portano la stessa rotazione (R(2pi k/7)) con orientazioni opposte; i raggi sono identità. Ne segue che **tutte le nove olonomie duali Fano di questo candidato sono identità**, per ogni k.
+
+### 10.2 Invariante di gauge e criterio
+
+Per connessioni (SO(2)), il gruppo è abeliano: l'angolo di olonomia modulo (2pi), equivalentemente la traccia (2cos h), è invariante per coniugio di gauge. Un intertwiner ortogonale che preservi i trasporti deve quindi preservare la traccia dell'olonomia su ogni faccia duale corrispondente.
+
+Il nuovo script `scripts/audits/q6_b7_common_dual_holonomy_audit.py` calcola per tutte le nove facce:
+- l'olonomia BGTD dalla lista `alpha_LC` e dall'orientazione di `face_adj`;
+- l'olonomia del candidato Fano dualizzato per ciascun (E_k);
+- distanza angolare e differenza delle tracce, che forniscono un test gauge-invariante.
+
+**Portata logica:** un mismatch esclude un'equivalenza di gauge per questa precisa dualizzazione edgewise, ma non esclude altre dualizzazioni, mappe di base o intertwiners non ortogonali. La conclusione non va estesa oltre il candidato effettivamente costruito.
