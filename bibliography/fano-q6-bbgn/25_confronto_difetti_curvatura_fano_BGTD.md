@@ -220,18 +220,14 @@ L'audit `scripts/audits/q6_b7_bgtd_fourier_holonomy_comparison.py` ricostruisce 
 
 Sia `alpha=(e_0,...,e_6,a_0,...,a_6,b_0,...,b_6)` la lista degli angoli BGTD Levi-Civita. Per il ciclo duale orientato
 `U_(i-1) -> U_i -> L_i -> L_(i-1) -> U_(i-1)`,
-i quattro contributi sono rispettivamente (+a_i,-e_i,+b_i,+e_{i-1}). Pertanto:
-[
-h_A=\sum_i a_i,\qquad h_B=\sum_i b_i,\qquad
-h_{v_i}=e_{i-1}-e_i+a_i+b_i\pmod{2\pi}.
-]
+i quattro contributi sono rispettivamente `+a_i, -e_i, +b_i, +e_(i-1)`. Le olonomie sono:
+- `h_A = Σ_i a_i`;
+- `h_B = Σ_i b_i`;
+- `h_(v_i) = e_(i-1) − e_i + a_i + b_i (mod 2π)`.
+
 Questa convenzione per le rotazioni di trasporto non va confusa con la formula della torsione come 1-cocatena primale usata in un altro audit.
 
-Per ogni settore di Fourier Fano, l'olonomia reale è una rotazione di angolo
-[
-\theta_k=\frac{2\pi k}{7},\qquad k=1,2,3,
-]
-a meno del segno dovuto all'orientazione del ciclo. Il test confronta quindi le classi di coniugio angolari, ammettendo entrambi i segni.
+Per ogni settore di Fourier Fano, l'olonomia reale è una rotazione con angolo `θ_k = 2πk/7`, per `k = 1, 2, 3`, a meno del segno dovuto all'orientazione del ciclo. Il test confronta le classi di coniugio angolari, ammettendo entrambi i segni.
 
 ### Esito numerico dell'audit
 
@@ -243,7 +239,7 @@ Run GitHub Actions **52081644807**, conclusione `success`.
 | Stella dell'apice B | +1.029843300773 | +59.0056746941° |
 | Ciascuna stella equatoriale vᵢ | −1.500954858973 | −85.9983786588° |
 
-Le tre famiglie di angoli BGTD sui sette spigoli equatoriali, sui sette raggi superiori e sui sette raggi inferiori sono ciclicamente costanti modulo (2\pi), con dispersione massima numerica (4.45\times10^{-16}) radianti.
+Le tre famiglie di angoli BGTD sui sette spigoli equatoriali, sui sette raggi superiori e sui sette raggi inferiori sono ciclicamente costanti modulo 2π, con dispersione massima numerica 4.45×10⁻¹⁶ radianti.
 
 | Settore Fano | Angolo candidato ±θₖ (rad) | Distanza massima sulle 9 stelle |
 |---|---:|---:|
@@ -251,7 +247,7 @@ Le tre famiglie di angoli BGTD sui sette spigoli equatoriali, sui sette raggi su
 | E₂ | ±1.795195802051 | 0.765352501278 rad |
 | E₃ | ±2.692793703077 | 1.662950402304 rad |
 
-Il risultato più significativo è che le due famiglie di stelle preferiscono frequenze diverse:
+Le due famiglie di stelle preferiscono frequenze diverse:
 - apici A e B: il candidato più vicino è E₁, con errore 0.132245399747 rad;
 - vertici equatoriali vᵢ: il candidato più vicino è E₂, con errore 0.294240943078 rad.
 
