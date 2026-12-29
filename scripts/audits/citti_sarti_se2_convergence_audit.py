@@ -148,7 +148,7 @@ def audit():
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument("--json",action="store_true")
     args=ap.parse_args(); result=audit()
-    print(json.dumps(result,indent=2) if args.json else result)
+    print(json.dumps(result,indent=2,default=lambda obj: obj.tolist() if isinstance(obj,np.ndarray) else obj.item() if isinstance(obj,np.generic) else str(obj)) if args.json else result)
 
 
 if __name__=="__main__": main()
