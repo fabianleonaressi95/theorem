@@ -52,7 +52,7 @@ def endpoint(vectors, eps, mu):
       "first_positive_eigenvalue":float(positive[0]),
       "first_positive_below_mu":bool(positive[0] < float(mu)),
       "positive_eigenvalues_computed":[float(x) for x in positive],
-      "relative_generalized_residuals":residuals,
+      "positive_mode_relative_residuals":residuals[HARMONIC_NULLITY_DEGREE_1:],
       "min_ambient_metric_eigenvalue":float(np.min(np.linalg.eigvalsh(H))),
       "solver":"scipy eigsh generalized symmetric shift-invert near zero"
     }
@@ -76,6 +76,9 @@ def main():
       "right_endpoint_B_below_A":bool(bR and not aR)
     }
     out["crossing_existence_status"]="NUMERIC_ENDPOINT_ORDERING_ONLY"
+    assert out["observed_ordering"]["left_endpoint_A_below_B"]
+    assert out["observed_ordering"]["right_endpoint_B_below_A"]
+    assert all(max(x["positive_mode_relative_residuals"]) < 1e-8 for group in out["configurations"].values() for x in group)
     Path("audits/Q6_FREUDENTHAL_AB_FAST_ENDPOINT_RECHECK.json").write_text(json.dumps(out,indent=2)+"\n")
     print(json.dumps(out,indent=2))
 
