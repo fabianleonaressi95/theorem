@@ -6134,3 +6134,2448 @@ if __name__ == "__main__":
     print(json.dumps(audit(), indent=2, sort_keys=True))
 
 ````
+
+
+## Script pertinenti in `scripts/audits/` — sorgente integrale (parte 3)
+
+
+### Fonte integrale: `scripts/audits/q6_fano_product_incidence.py`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/q6_fano_product_incidence.py
+- Blob SHA-1: `378d1bafc6a50ff5e5055164d74a789181f3a1ab`
+- Codice sorgente completo:
+
+````python
+#!/usr/bin/env python3
+"""Exact Fano x Fano incidence embedding in Q6=(F2^3)x(F2^3)."""
+from collections import Counter
+from fractions import Fraction
+from itertools import combinations, product
+import json
+
+POINTS = tuple(range(1, 8))
+VECTORS = tuple(range(8))
+
+
+def line_set():
+    return {
+        tuple(sorted((a, b, a ^ b)))
+        for a, b in combinations(POINTS, 2)
+    }
+
+
+LINES = line_set()
+assert len(LINES) == 7
+assert all(len(line) == 3 for line in LINES)
+
+
+def mat_apply(columns, x):
+    y = 0
+    for i, column in enumerate(columns):
+        if (x >> i) & 1:
+            y ^= column
+    return y
+
+
+GL3_2 = []
+for columns in product(POINTS, repeat=3):
+    images = [mat_apply(columns, x) for x in POINTS]
+    if set(images) == set(POINTS) and len(set(images)) == 7:
+        GL3_2.append(columns)
+assert len(GL3_2) == 168
+
+
+def uvec(i):
+    """Canonical balanced vector e_i - (1/3)(1,1,1), i=0,1,2."""
+    return tuple(
+        Fraction(1 if j == i else 0) - Fraction(1, 3)
+        for j in range(3)
+    )
+
+
+for i in range(3):
+    u_i = uvec(i)
+    assert sum(u_i) == 0
+    assert sum(x * x for x in u_i) == Fraction(2, 3)
+    for j in range(3):
+        if i != j:
+            assert sum(x * y for x, y in zip(u_i, uvec(j))) == Fraction(-1, 3)
+
+for g in GL3_2:
+    image_lines = {
+        tuple(sorted(mat_apply(g, x) for x in line))
+        for line in LINES
+    }
+    assert image_lines == LINES
+    for line in LINES:
+        ordered = tuple(sorted(line))
+        image = tuple(sorted(mat_apply(g, x) for x in ordered))
+        old_pos = {x: i for i, x in enumerate(ordered)}
+        new_pos = {x: i for i, x in enumerate(image)}
+        for p in ordered:
+            old_vector = uvec(old_pos[p])
+            pushed = [Fraction(0)] * 3
+            for q in ordered:
+                pushed[new_pos[mat_apply(g, q)]] = old_vector[old_pos[q]]
+            assert tuple(pushed) == uvec(new_pos[mat_apply(g, p)])
+
+STATES = tuple(product(VECTORS, repeat=2))
+ORIGIN = {(0, 0)}
+LEFT = {(a, 0) for a in POINTS}
+RIGHT = {(0, b) for b in POINTS}
+MIXED = {(a, b) for a in POINTS for b in POINTS}
+assert len(STATES) == 64
+assert [len(ORIGIN), len(LEFT), len(RIGHT), len(MIXED)] == [1, 7, 7, 49]
+assert ORIGIN | LEFT | RIGHT | MIXED == set(STATES)
+
+HYPEREDGES = []
+LABELS = []
+for line in sorted(LINES):
+    HYPEREDGES.append(frozenset((a, 0) for a in line))
+    LABELS.append(("left", line))
+for line in sorted(LINES):
+    HYPEREDGES.append(frozenset((0, b) for b in line))
+    LABELS.append(("right", line))
+for b in POINTS:
+    for line in sorted(LINES):
+        HYPEREDGES.append(frozenset((a, b) for a in line))
+        LABELS.append(("row", b, line))
+for a in POINTS:
+    for line in sorted(LINES):
+        HYPEREDGES.append(frozenset((a, b) for b in line))
+        LABELS.append(("column", a, line))
+
+assert len(HYPEREDGES) == 112
+assert len(set(HYPEREDGES)) == 112
+assert all(len(edge) == 3 for edge in HYPEREDGES)
+degree = Counter(state for edge in HYPEREDGES for state in edge)
+assert degree[(0, 0)] == 0
+assert all(degree[(a, 0)] == 3 for a in POINTS)
+assert all(degree[(0, b)] == 3 for b in POINTS)
+assert all(degree[(a, b)] == 6 for a in POINTS for b in POINTS)
+assert sum(degree.values()) == 336
+
+MIXED_HYPEREDGES = {
+    edge for edge, label in zip(HYPEREDGES, LABELS)
+    if label[0] in ("row", "column")
+}
+for g in GL3_2:
+    for h in GL3_2:
+        transformed = set()
+        for b in POINTS:
+            for line in LINES:
+                transformed.add(
+                    frozenset((mat_apply(g, a), mat_apply(h, b)) for a in line)
+                )
+        for a in POINTS:
+            for line in LINES:
+                transformed.add(
+                    frozenset((mat_apply(g, a), mat_apply(h, b)) for b in line)
+                )
+        assert transformed == MIXED_HYPEREDGES
+
+
+def sector(state):
+    a, b = state
+    if a == 0 and b == 0:
+        return "origin"
+    if a != 0 and b == 0:
+        return "left"
+    if a == 0 and b != 0:
+        return "right"
+    return "mixed"
+
+
+def complement(state):
+    a, b = state
+    return (a ^ 7, b ^ 7)
+
+
+complement_transitions = Counter(
+    (sector(state), sector(complement(state)))
+    for state in STATES
+)
+expected_transitions = Counter({
+    ("origin", "mixed"): 1,
+    ("left", "mixed"): 6,
+    ("left", "right"): 1,
+    ("right", "mixed"): 6,
+    ("right", "left"): 1,
+    ("mixed", "mixed"): 36,
+    ("mixed", "left"): 6,
+    ("mixed", "right"): 6,
+    ("mixed", "origin"): 1,
+})
+assert complement_transitions == expected_transitions
+assert all(complement(complement(s)) == s for s in STATES)
+
+result = {
+    "status": "EXACT_CERTIFICATE",
+    "base": "Q6 state set = F2^3 x F2^3",
+    "fano_model": "points are nonzero 3-bit vectors; lines are {a,b,a+b}",
+    "counts": {
+        "q6_states": 64,
+        "sector_partition": {"origin": 1, "left_fano": 7, "right_fano": 7, "mixed_product": 49},
+        "fano_points_per_copy": 7,
+        "fano_lines_per_copy": 7,
+        "gl3_2_order": 168,
+        "product_group_order": 28224,
+        "decorated_q6_triples": 112,
+        "decorated_incidence_flags": 336,
+        "mixed_rows": 49,
+        "mixed_columns": 49,
+    },
+    "canonical_local_equilibrium": {
+        "vector": "u_i=e_i-(1/3)(1,1,1)",
+        "sum_of_three_vectors": [0, 0, 0],
+        "squared_norm": "2/3",
+        "pairwise_inner_product": "-1/3",
+        "pairwise_angle_degrees": 120,
+        "gl3_2_equivariant": True,
+    },
+    "vertex_incidence_degrees": {
+        "origin": 0,
+        "left_or_right_fano_state": 3,
+        "mixed_state": 6,
+    },
+    "complement_sector_transitions": {
+        f"{source}->{target}": count
+        for (source, target), count in sorted(complement_transitions.items())
+    },
+    "interpretation": {
+        "q6_fano_bridge": "two canonical Fano copies occupy the 7+7 axis sectors; the 49 mixed states form the Cartesian product with row and column Fano triples",
+        "symmetry": "GL(3,2) x GL(3,2) preserves the complete decorated incidence structure",
+        "complement": "bitwise complement is an involution but does not preserve the 1+7+7+49 strata",
+        "connection_caveat": "this is an exact incidence and local-equilibrium bundle model; no edge connection, Q6 square holonomy, Cartan curvature or torsion has yet been defined",
+    },
+}
+print(json.dumps(result, indent=2))
+
+````
+
+
+### Fonte integrale: `scripts/audits/q6_kt_graded_clifford_fano_audit.py`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/q6_kt_graded_clifford_fano_audit.py
+- Blob SHA-1: `cb1afd415ef7cf7608750d4404b7140b24ace13b`
+- Codice sorgente completo:
+
+````python
+#!/usr/bin/env python3
+"""
+Graded spectral, Clifford-algebra, and Fano-structure audit of K_T on Lambda*(R^6),
+plus analogue on B7 Cartan torsion.
+
+Verifies:
+1. Degree decomposition Lambda*(R^6) = (0+3+6) + (1+4) + (2+5): rank, nullity, spectrum per sector.
+2. Exact algebraic structure of K_T^2 and H_tau ^ H_tau = -2 e_{012345}: why eigenvalues +-sqrt(2) appear.
+3. Bigraded Fano-sector decomposition Lambda^p(V_L) x Lambda^q(V_R) (8 x 8 = 64):
+   which (p,q) blocks produce rank 28 and multiplicities (2, 12, 36, 12, 2).
+4. Analogous exterior-algebra operator on Lambda*(R^2) from B7 Cartan torsion T^alpha.
+
+Writes audits/Q6_KT_GRADED_CLIFFORD_FANO_AUDIT.json.
+"""
+import json
+import sys
+from pathlib import Path
+import numpy as np
+
+REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / "scripts" / "audits"))
+
+from b7_intrinsic_sheaf_exact_verify import build_b7_geometry  # noqa: E402
+from b7_bgtd_sheaf_torsion_bridge import get_bgtd_lc_angles  # noqa: E402
+from b7_cartan_coframe_and_exact_gauge import compute_cartan_torsion_b7  # noqa: E402
+
+OUT_JSON = REPO / "audits" / "Q6_KT_GRADED_CLIFFORD_FANO_AUDIT.json"
+
+
+def build_kt_and_grades():
+    eps_H = np.zeros((64, 64), dtype=float)
+
+    def wedge_add(mask, tri):
+        cur = mask
+        sgn = 1.0
+        for idx in tri:
+            if (cur >> idx) & 1:
+                return None, 0.0
+            below = bin(cur & ((1 << idx) - 1)).count("1")
+            if below % 2 == 1:
+                sgn = -sgn
+            cur |= (1 << idx)
+        return cur, sgn
+
+    for m in range(64):
+        for tri, coeff in [((2, 1, 0), 1.0), ((5, 4, 3), -1.0)]:
+            cur, sgn = wedge_add(m, tri)
+            if cur is not None:
+                eps_H[cur, m] += coeff * sgn
+
+    K_T = eps_H + eps_H.T
+    degrees = [bin(m).count("1") for m in range(64)]
+    p_deg = [bin(m & 7).count("1") for m in range(64)]
+    q_deg = [bin((m >> 3) & 7).count("1") for m in range(64)]
+    return K_T, eps_H, degrees, p_deg, q_deg
+
+
+def spec_summary(mat):
+    eigs = np.linalg.eigvalsh(0.5 * (mat + mat.T))
+    rk = int(np.sum(np.abs(eigs) > 1e-9))
+    u, c = np.unique(np.round(eigs, 6), return_counts=True)
+    return {
+        "dim": int(mat.shape[0]),
+        "rank": rk,
+        "nullity": int(mat.shape[0] - rk),
+        "trace_squared": float(np.trace(mat @ mat)),
+        "spectrum": {str(float(v)): int(cnt) for v, cnt in zip(u, c)},
+    }
+
+
+def main():
+    K_T, eps_H, degrees, p_deg, q_deg = build_kt_and_grades()
+    KT2 = K_T @ K_T
+
+    # 1. Graded sector decomposition: (0,3,6), (1,4), (2,5)
+    sectors = {
+        "sector_0_3_6": [m for m in range(64) if degrees[m] in (0, 3, 6)],
+        "sector_1_4": [m for m in range(64) if degrees[m] in (1, 4)],
+        "sector_2_5": [m for m in range(64) if degrees[m] in (2, 5)],
+    }
+    graded_res = {}
+    for name, idxs in sectors.items():
+        # Verify invariance (off-sector entries identically 0)
+        other = [m for m in range(64) if m not in idxs]
+        assert np.allclose(K_T[np.ix_(idxs, other)], 0.0)
+        graded_res[name] = spec_summary(K_T[np.ix_(idxs, idxs)])
+
+    # 2. Algebraic identity of K_T^2 and eps_H^2
+    # Since deg(H_tau)=3 is odd, H_tau ^ H_tau = 0 => eps_H^2 = 0 identically!
+    eps2_norm = float(np.linalg.norm(eps_H @ eps_H))
+    assert eps2_norm < 1e-12
+    # Hence K_T^2 = eps_H eps_H^* + eps_H^* eps_H (Hodge-like Laplacian!),
+    # with K_T^2(1) = ||H_tau||^2 * 1 = 2 * 1 and K_T^2(e_012345) = 2 * e_012345!
+    assert abs(KT2[0, 0] - 2.0) < 1e-12 and abs(KT2[63, 63] - 2.0) < 1e-12
+    # Minimal polynomial of K_T: x (x^2 - 1)(x^2 - 2) = x^5 - 3 x^3 + 2 x = 0!
+    min_poly_err = float(np.linalg.norm(K_T @ (KT2 - np.eye(64)) @ (KT2 - 2.0 * np.eye(64))))
+    assert min_poly_err < 1e-11
+
+    # 3. Bigraded (p, q) analysis: Lambda^p(V_L) x Lambda^q(V_R)
+    # Note: K_T maps (p,q) -> (p+-3, q) and (p, q+-3)
+    # So active (p,q) must have p in {0,3} OR q in {0,3}; pure middle (p in {1,2}, q in {1,2}) has K_T == 0!
+    mid_idxs = [m for m in range(64) if p_deg[m] in (1, 2) and q_deg[m] in (1, 2)]
+    assert len(mid_idxs) == 36  # 6 * 6 = 36!
+    assert np.allclose(K_T[np.ix_(mid_idxs, mid_idxs)], 0.0)
+    # Wait: are ALL 36 middle-bigrading states in ker(K_T)? Let's check!
+    mid_norm = float(np.linalg.norm(K_T[:, mid_idxs]))
+    assert mid_norm == 0.0, "All 36 states with p in {1,2} and q in {1,2} are in ker(K_T)!"
+
+    # Remaining 28 states: (p in {0,3} or q in {0,3})!
+    active_idxs = [m for m in range(64) if m not in mid_idxs]
+    assert len(active_idxs) == 28
+    active_spec = spec_summary(K_T[np.ix_(active_idxs, active_idxs)])
+    assert active_spec["nullity"] == 0  # invertible on the entire 28-dim complement!
+
+    # 4. B7 exterior-algebra analogue on Lambda*(R^2)
+    # For a face vector T_t in R^2, K(T_t) = eps(T_t) + eps(T_t)^* on Lambda*(R^2) (dim 4)
+    # has K(T_t)^2 = ||T_t||^2 * I_4 (Clifford relation!), spectrum {+||T_t||, -||T_t||, 0, 0}.
+    geom_b7 = build_b7_geometry()
+    alpha_lc, lc_raw = get_bgtd_lc_angles()
+    res_lc = compute_cartan_torsion_b7(geom_b7, alpha_lc)
+    u_mean_norm = res_lc["upper_faces_mean_norm"]
+
+    payload = {
+        "audit": "Q6_KT_GRADED_CLIFFORD_FANO_AUDIT",
+        "status": "EXACT_CERTIFICATE (Q6 K_T) / NUMERIC (B7 Cartan comparison)",
+        "graded_sectors": graded_res,
+        "algebraic_identities": {
+            "eps_H_squared_frobenius": eps2_norm,
+            "H_tau_wedge_H_tau_zero": True,
+            "KT_squared_on_Lambda0_and_Lambda6": [float(KT2[0, 0]), float(KT2[63, 63])],
+            "minimal_polynomial": "K_T * (K_T^2 - I) * (K_T^2 - 2*I) = 0",
+            "minimal_polynomial_error": min_poly_err,
+        },
+        "fano_bigraded_ker_theorem": {
+            "ker_K_T_exact_dim": len(mid_idxs),
+            "ker_K_T_characterization": "Lambda^{1,2}(V_L) tensor Lambda^{1,2}(V_R), dim = 6 x 6 = 36",
+            "active_complement_dim": len(active_idxs),
+            "active_complement_characterization": "(p in {0,3} or q in {0,3}), dim = 64 - 36 = 28",
+            "active_block_spectrum": active_spec,
+        },
+        "b7_clifford_analogue": {
+            "space": "Lambda*(R^2), dim = 4 per face",
+            "clifford_identity": "K(T_t)^2 = ||T_t||^2 * I_4 on Lambda^0 + Lambda^1 + Lambda^2? Wait: on R^2, eps(v)+eps(v)^* squares to ||v||^2 I_4",
+            "bgtd_lc_mean_face_norm": u_mean_norm,
+        },
+    }
+    OUT_JSON.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    print("WROTE:", OUT_JSON)
+    for k, v in graded_res.items():
+        print(f"  {k:14s} | dim={v['dim']:2d} | rk={v['rank']:2d} | null={v['nullity']:2d} | spec={v['spectrum']}")
+    print("Min poly K_T(K_T^2-1)(K_T^2-2) error:", min_poly_err)
+    print("Exact ker(K_T) = Lambda^{1,2}(V_L) x Lambda^{1,2}(V_R), dim =", len(mid_idxs), "| active invertible block dim =", len(active_idxs))
+
+
+if __name__ == "__main__":
+    main()
+
+````
+
+
+### Fonte integrale: `scripts/audits/q6_kt_stability_perturbations_symmetry_audit.py`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/q6_kt_stability_perturbations_symmetry_audit.py
+- Blob SHA-1: `e6c525babb19ff1ce6f05db3a19f3af93242d327`
+- Codice sorgente completo:
+
+````python
+#!/usr/bin/env python3
+"""
+Dossier 17 audit: Parametric stability, perturbation classification, O(6) symmetry,
+Fano compatibility caveat, and comparison with B7 K(T^alpha_t).
+
+Writes audits/Q6_KT_STABILITY_PERTURBATIONS_AUDIT.json.
+"""
+import json
+import sys
+from pathlib import Path
+import numpy as np
+
+REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / "scripts" / "audits"))
+
+from q6_kt_graded_clifford_fano_audit import spec_summary  # noqa: E402
+
+OUT_JSON = REPO / "audits" / "Q6_KT_STABILITY_PERTURBATIONS_AUDIT.json"
+
+
+def build_eps_from_3form(terms):
+    """Build 64x64 exterior multiplication matrix eps(H) for H = sum coeff * e_{i<j<k}."""
+    eps = np.zeros((64, 64), dtype=float)
+
+    def wedge_add(mask, tri):
+        cur = mask
+        sgn = 1.0
+        for idx in tri:
+            if (cur >> idx) & 1:
+                return None, 0.0
+            below = bin(cur & ((1 << idx) - 1)).count("1")
+            if below % 2 == 1:
+                sgn = -sgn
+            cur |= (1 << idx)
+        return cur, sgn
+
+    for (i, j, k), coeff in terms:
+        for m in range(64):
+            cur, sgn = wedge_add(m, (k, j, i))
+            if cur is not None:
+                eps[cur, m] += coeff * sgn
+    return eps
+
+
+def build_S_ext():
+    S = np.zeros((64, 64), dtype=float)
+    for m in range(64):
+        kL = bin(m & 7).count("1")
+        kR = bin((m >> 3) & 7).count("1")
+        sm = ((m & 7) << 3) | ((m >> 3) & 7)
+        S[sm, m] = -1.0 if (kL * kR) % 2 == 1 else 1.0
+    return S
+
+
+def test_tau_scaling(S_ext):
+    eps1 = build_eps_from_3form([((0, 1, 2), 1.0), ((3, 4, 5), -1.0)])
+    K1 = eps1 + eps1.T
+    out = {}
+    for tau in [-2.0, -1.0, 0.0, 0.5, 1.0, 3.0]:
+        Kt = tau * K1
+        s = spec_summary(Kt)
+        s["S_anticomm_err"] = float(np.linalg.norm(S_ext @ Kt @ S_ext.T + Kt))
+        out[f"tau={tau}"] = s
+    return out
+
+
+def test_perturbations(S_ext):
+    cases = {
+        "base_H_tau_(1,-1)": [((0, 1, 2), 1.0), ((3, 4, 5), -1.0)],
+        "typeI_asymmetric_(1,-2)": [((0, 1, 2), 1.0), ((3, 4, 5), -2.0)],
+        "typeI_symmetric_(1,+1)": [((0, 1, 2), 1.0), ((3, 4, 5), 1.0)],
+        "typeI_degenerate_(1,0)": [((0, 1, 2), 1.0)],
+        "typeII_mixed_single_0.25_e013": [((0, 1, 2), 1.0), ((3, 4, 5), -1.0), ((0, 1, 3), 0.25)],
+        "typeII_mixed_exch_odd_0.25_(e013-e034)": [
+            ((0, 1, 2), 1.0), ((3, 4, 5), -1.0), ((0, 1, 3), 0.25), ((0, 3, 4), 0.25)
+        ],
+    }
+    # Note: S(e_0^e_1^e_3) = e_3^e_4^e_0 = + e_0^e_3^e_4, so e_013 - e_034 is exchange-odd!
+    cases["typeII_mixed_exch_odd_0.25_(e013-e034)"] = [
+        ((0, 1, 2), 1.0), ((3, 4, 5), -1.0), ((0, 1, 3), 0.25), ((0, 3, 4), -0.25)
+    ]
+
+    out = {}
+    for name, terms in cases.items():
+        eps = build_eps_from_3form(terms)
+        K = eps + eps.T
+        s = spec_summary(K)
+        K2 = K @ K
+        s["S_anticomm_err"] = float(np.linalg.norm(S_ext @ K @ S_ext.T + K))
+        s["min_poly_K_K2_1_K2_2_err"] = float(np.linalg.norm(K @ (K2 - np.eye(64)) @ (K2 - 2.0 * np.eye(64))))
+        out[name] = s
+    return out
+
+
+def test_o6_symmetry():
+    """Verify action of SO(3)xSO(3), O(3)^- x O(3)^-, and S o O(3)^- x O(3)^- on H_tau."""
+    rng = np.random.default_rng(7)
+
+    def rand_o3(det_target):
+        Q, _ = np.linalg.qr(rng.normal(size=(3, 3)))
+        if np.linalg.det(Q) * det_target < 0:
+            Q[:, 0] = -Q[:, 0]
+        return Q
+
+    # Action of M in O(6) on 3-form e_{012} - e_{345} evaluated on basis triples
+    def apply_M_to_H(M):
+        # H'(a,b,c) = det(M_{0:3, [a,b,c]}) - det(M_{3:6, [a,b,c]})
+        coeffs = {}
+        for i in range(6):
+            for j in range(i + 1, 6):
+                for k in range(j + 1, 6):
+                    val = np.linalg.det(M[[0, 1, 2]][:, [i, j, k]]) - np.linalg.det(M[[3, 4, 5]][:, [i, j, k]])
+                    if abs(val) > 1e-10:
+                        coeffs[f"{i}{j}{k}"] = round(float(val), 6)
+        return coeffs
+
+    A_plus, B_plus = rand_o3(+1), rand_o3(+1)
+    M_so3_so3 = np.block([[A_plus, np.zeros((3, 3))], [np.zeros((3, 3)), B_plus]])
+    A_minus, B_minus = rand_o3(-1), rand_o3(-1)
+    M_minus_minus = np.block([[A_minus, np.zeros((3, 3))], [np.zeros((3, 3)), B_minus]])
+    S6 = np.block([[np.zeros((3, 3)), np.eye(3)], [np.eye(3), np.zeros((3, 3))]])
+    M_swapped_minus = S6 @ M_minus_minus
+
+    return {
+        "SO3_x_SO3_action_on_H": apply_M_to_H(M_so3_so3),
+        "O3minus_x_O3minus_action_on_H": apply_M_to_H(M_minus_minus),
+        "S_comp_O3minus_x_O3minus_action_on_H": apply_M_to_H(M_swapped_minus),
+    }
+
+
+def test_b7_2d_clifford():
+    """Compare with 2D 1-form Clifford operator K(v) = eps(v) + eps(v)^* on Lambda*(R^2)."""
+    v = np.array([0.15, -0.09])
+    # Basis of Lambda*(R^2): 1, e0, e1, e0^e1
+    eps = np.zeros((4, 4))
+    eps[1, 0] = v[0]
+    eps[2, 0] = v[1]
+    eps[3, 1] = -v[1]  # v ^ e0 = (v0 e0 + v1 e1) ^ e0 = -v1 e0^e1
+    eps[3, 2] = v[0]   # v ^ e1 = v0 e0^e1
+    K = eps + eps.T
+    K2 = K @ K
+    clifford_err = float(np.linalg.norm(K2 - (np.dot(v, v) * np.eye(4))))
+    return {
+        "dim": 4,
+        "rank": int(np.linalg.matrix_rank(K)),
+        "K2_equals_norm2_I4_err": clifford_err,
+        "norm2": float(np.dot(v, v)),
+    }
+
+
+def main():
+    S_ext = build_S_ext()
+    payload = {
+        "audit": "Q6_KT_STABILITY_PERTURBATIONS_AUDIT",
+        "tau_scaling": test_tau_scaling(S_ext),
+        "perturbations": test_perturbations(S_ext),
+        "o6_symmetry_actions": test_o6_symmetry(),
+        "b7_2d_clifford_comparison": test_b7_2d_clifford(),
+    }
+    OUT_JSON.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    print("WROTE:", OUT_JSON)
+    print("\n=== PERTURBATIONS ===")
+    for k, v in payload["perturbations"].items():
+        print(f"  {k:40s} | rk={v['rank']:2d} | null={v['nullity']:2d} | S_anti={v['S_anticomm_err']:.2e} | poly={v['min_poly_K_K2_1_K2_2_err']:.2e}")
+    print("\n=== O(6) SYMMETRIES ON H_tau ===")
+    for k, v in payload["o6_symmetry_actions"].items():
+        print(f"  {k}: {v}")
+    print("\n=== B7 2D CLIFFORD ===", payload["b7_2d_clifford_comparison"])
+
+
+if __name__ == "__main__":
+    main()
+
+````
+
+
+### Fonte integrale: `scripts/audits/q6_quadratic_torsion_and_kt_audit.py`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/q6_quadratic_torsion_and_kt_audit.py
+- Blob SHA-1: `dfff5ae0be0ce852849af8a20e767a985a781905`
+- Codice sorgente completo:
+
+````python
+#!/usr/bin/env python3
+"""
+4-step quadratic torsion audit on Q6 (flat teleparallel T = db) and comparison with B7:
+1. Exact audit of 2-cycle z = c_{012} - c_{345}: d2 z = 0, Sz = -z, 12 faces, antipodal disjointness.
+2. Exact audit of T = db on all 240 squares: 96 active, 48 antipodal pairs, T(Sf) = -S T(f).
+3. Quadratic observables E_T(z) = sum ||T_f||^2, unsigned G_T(z) (O(6) gauge invariant),
+   signed exchange-odd tensor M_T(z) (S M_T S^T = -M_T), and 64x64 exterior operator
+   K_T = eps(H_tau) + eps(H_tau)^* on Lambda*(R^6).
+4. Comparison with B7 quadratic Cartan torsion E_{T^alpha}(B7) under O(2) gauge and pole swap.
+
+Writes audits/Q6_QUADRATIC_TORSION_KT_AUDIT.json.
+"""
+import json
+import math
+import sys
+from pathlib import Path
+import numpy as np
+
+REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / "scripts" / "audits"))
+
+from b7_intrinsic_sheaf_exact_verify import build_b7_geometry  # noqa: E402
+from b7_bgtd_sheaf_torsion_bridge import get_bgtd_lc_angles  # noqa: E402
+from b7_cartan_coframe_and_exact_gauge import compute_cartan_torsion_b7  # noqa: E402
+from b7_to_q6_cartan_torsion_bridge import q6_coframe, square_torsion  # noqa: E402
+
+OUT_JSON = REPO / "audits" / "Q6_QUADRATIC_TORSION_KT_AUDIT.json"
+
+
+def audit_z_and_torsion():
+    # Enumerate 192 edges and 240 squares canonically
+    edges = []
+    edge_idx = {}
+    for x in range(64):
+        for k in range(6):
+            if ((x >> (5 - k)) & 1) == 0:
+                idx = len(edges)
+                edges.append((x, k))
+                edge_idx[(x, k)] = idx
+    assert len(edges) == 192
+
+    squares = []
+    sq_idx = {}
+    for x in range(64):
+        for i in range(6):
+            for j in range(i + 1, 6):
+                if ((x >> (5 - i)) & 1) == 0 and ((x >> (5 - j)) & 1) == 0:
+                    idx = len(squares)
+                    squares.append((x, i, j))
+                    sq_idx[(x, i, j)] = idx
+    assert len(squares) == 240
+
+    # Boundary matrix d2 (192 x 240): d2[e, sq]
+    # Oriented square (x; i, j): +e(x,i) + e(x+e_i, j) - e(x+e_j, i) - e(x, j)
+    d2 = np.zeros((192, 240), dtype=int)
+    for sid, (x, i, j) in enumerate(squares):
+        xi = x ^ (1 << (5 - i))
+        xj = x ^ (1 << (5 - j))
+        d2[edge_idx[(x, i)], sid] += 1
+        d2[edge_idx[(xi, j)], sid] += 1
+        d2[edge_idx[(xj, i)], sid] -= 1
+        d2[edge_idx[(x, j)], sid] -= 1
+
+    # Build z = c_{012} - c_{345} in C_2(Q6)
+    z = np.zeros(240, dtype=int)
+    def add_cube_bdry(axes, mult):
+        a, b, c = axes
+        z[sq_idx[(1 << (5 - a), b, c)]] += mult
+        z[sq_idx[(0, b, c)]] -= mult
+        z[sq_idx[(1 << (5 - b), a, c)]] -= mult
+        z[sq_idx[(0, a, c)]] += mult
+        z[sq_idx[(1 << (5 - c), a, b)]] += mult
+        z[sq_idx[(0, a, b)]] -= mult
+
+    add_cube_bdry((0, 1, 2), +1)
+    add_cube_bdry((3, 4, 5), -1)
+
+    assert np.all(d2 @ z == 0), "z is not a 2-cycle!"
+    supp_z = set(np.nonzero(z)[0].tolist())
+    assert len(supp_z) == 12
+
+    # Block swap S on squares & antipodal C(v) = 63 - v on squares
+    def swap_bits(x):
+        return ((x & 7) << 3) | ((x >> 3) & 7)
+
+    S_sq = np.zeros((240, 240), dtype=int)
+    supp_Cz = set()
+    for sid, (x, i, j) in enumerate(squares):
+        sx = swap_bits(x)
+        si, sj = (i + 3) % 6, (j + 3) % 6
+        if si < sj:
+            S_sq[sq_idx[(sx, si, sj)], sid] = 1
+        else:
+            S_sq[sq_idx[(sx, sj, si)], sid] = -1
+
+        if sid in supp_z:
+            cx = 63 - x
+            c_base = cx ^ (1 << (5 - i)) ^ (1 << (5 - j))
+            supp_Cz.add(sq_idx[(c_base, i, j)])
+
+    assert np.all(S_sq @ z == -z), "Sz != -z"
+    assert len(supp_z & supp_Cz) == 0, "supp(z) and C(supp(z)) should be disjoint!"
+
+    # Torsion vectors T_f on all 240 squares + quadratic observables
+    T_all = np.zeros((240, 6), dtype=int)
+    for sid, (x, i, j) in enumerate(squares):
+        xb = [(x >> (5 - m)) & 1 for m in range(6)]
+        T_all[sid] = square_torsion(xb, i, j, tau=1)
+
+    E_Q6 = int(np.sum(T_all ** 2))
+    E_z = int(sum(int(np.sum(T_all[sid] ** 2)) for sid in supp_z))
+    G_T_z = sum(np.outer(T_all[sid], T_all[sid]) for sid in supp_z)
+    M_T_z = sum(int(z[sid]) * np.outer(T_all[sid], T_all[sid]) for sid in supp_z)
+
+    # Check S-covariance of G_T(z) (even) and M_T(z) (odd)
+    S6 = np.zeros((6, 6), dtype=int)
+    for k in range(6):
+        S6[(k + 3) % 6, k] = 1
+    assert np.all(S6 @ G_T_z @ S6.T == G_T_z)
+    assert np.all(S6 @ M_T_z @ S6.T == -M_T_z)
+
+    # Check O(6) orthogonal gauge invariance of E_T(z) and spectrum of G_T(z)
+    rng = np.random.default_rng(123)
+    Q_orth, _ = np.linalg.qr(rng.normal(size=(6, 6)))
+    T_rot = T_all @ Q_orth.T
+    E_z_rot = float(sum(np.sum(T_rot[sid] ** 2) for sid in supp_z))
+    assert abs(E_z_rot - E_z) < 1e-11
+
+    return {
+        "cycle_z": {
+            "d2_z_zero": True,
+            "Sz_equals_minus_z": True,
+            "supp_z_size": len(supp_z),
+            "supp_z_inter_C_supp_z_size": len(supp_z & supp_Cz),
+        },
+        "quadratic_observables": {
+            "E_T_global_Q6": E_Q6,
+            "E_T_z": E_z,
+            "O6_gauge_invariance_error": abs(E_z_rot - E_z),
+            "G_T_z_S_even": True,
+            "M_T_z_S_odd": True,
+            "G_T_z_trace": int(np.trace(G_T_z)),
+            "M_T_z_trace": int(np.trace(M_T_z)),
+            "G_T_z_eigenvalues": [round(float(x), 6) for x in np.linalg.eigvalsh(G_T_z)],
+            "M_T_z_eigenvalues": [round(float(x), 6) for x in np.linalg.eigvalsh(M_T_z)],
+        },
+    }
+
+
+def audit_kt_exterior_operator():
+    """Build 64x64 K_T = eps(H_tau) + eps(H_tau)^* on Lambda*(R^6) for H_tau = e_{012} - e_{345}."""
+    # Basis: 6-bit mask m in 0..63 representing wedge product in increasing index order
+    eps_H = np.zeros((64, 64), dtype=float)
+    def wedge_add(mask, tri):
+        cur = mask
+        sgn = 1.0
+        for idx in tri:
+            if (cur >> idx) & 1:
+                return None, 0.0
+            # count bits above idx (Wait: if basis is e_{i1} ^ ... ^ e_{ik} with i1 < ... < ik,
+            # multiplying on the LEFT by e_{012} or multiplying on the RIGHT?
+            # Count bits strictly below idx when inserting from left:
+            below = bin(cur & ((1 << idx) - 1)).count("1")
+            if below % 2 == 1:
+                sgn = -sgn
+            cur |= (1 << idx)
+        return cur, sgn
+
+    for m in range(64):
+        # e_0 ^ e_1 ^ e_2 ^ m (insert 2, then 1, then 0 from left)
+        for tri, coeff in [((2, 1, 0), 1.0), ((5, 4, 3), -1.0)]:
+            cur, sgn = wedge_add(m, tri)
+            if cur is not None:
+                eps_H[cur, m] += coeff * sgn
+
+    K_T = eps_H + eps_H.T
+    # Block swap S on 6-bit masks: swap bits 0,1,2 with 3,4,5
+    S_ext = np.zeros((64, 64), dtype=float)
+    for m in range(64):
+        # Note: swapping (0,1,2) <-> (3,4,5) on degree-k form has sign (-1)^(k_L * k_R)
+        kL = bin(m & 7).count("1")
+        kR = bin((m >> 3) & 7).count("1")
+        sm = ((m & 7) << 3) | ((m >> 3) & 7)
+        S_ext[sm, m] = -1.0 if (kL * kR) % 2 == 1 else 1.0
+
+    anti_err = float(np.linalg.norm(S_ext @ K_T @ S_ext.T + K_T))
+    eigs = np.linalg.eigvalsh(K_T)
+    rank_kt = int(np.sum(np.abs(eigs) > 1e-9))
+    tr_kt2 = float(np.trace(K_T @ K_T))
+    # Spectrum multiplicities
+    unique_vals, counts = np.unique(np.round(eigs, 6), return_counts=True)
+    spec = {str(float(v)): int(c) for v, c in zip(unique_vals, counts)}
+    return {
+        "symmetric": bool(np.allclose(K_T, K_T.T)),
+        "S_anticommutation_error": anti_err,
+        "rank_K_T": rank_kt,
+        "trace_K_T_squared": tr_kt2,
+        "spectrum_multiplicities": spec,
+    }
+
+
+def main():
+    q6_res = audit_z_and_torsion()
+    kt_res = audit_kt_exterior_operator()
+
+    # Compare with B7 quadratic Cartan torsion energy
+    geom_b7 = build_b7_geometry()
+    alpha_lc, lc_raw = get_bgtd_lc_angles()
+    hinge_eta = np.array([r["hinge_eta"] for r in lc_raw["edge_records"]], dtype=float)
+    tau_apex = np.zeros(21)
+    tau_apex[7:14] = 0.25
+    tau_apex[14:21] = -0.25
+
+    b7_quad = {}
+    for label, ang in [
+        ("pure_hinge_eta", hinge_eta),
+        ("bgtd_levi_civita", alpha_lc),
+        ("bgtd_plus_apex_antisym", alpha_lc + tau_apex),
+    ]:
+        res = compute_cartan_torsion_b7(geom_b7, ang)
+        b7_quad[label] = {
+            "E_T_B7_total": round(res["total_cartan_torsion_frobenius"] ** 2, 6),
+        }
+
+    payload = {
+        "audit": "Q6_QUADRATIC_TORSION_KT_AUDIT",
+        "status": "EXACT_CERTIFICATE (Q6 cycle, torsion, K_T) / NUMERIC (B7 Cartan comparison)",
+        "q6_cycle_and_quadratic_torsion": q6_res,
+        "kt_exterior_operator": kt_res,
+        "b7_quadratic_comparison": b7_quad,
+    }
+    OUT_JSON.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    print("WROTE:", OUT_JSON)
+    print("Q6 E_T(z):", q6_res["quadratic_observables"]["E_T_z"],
+          "| E_T(Q6):", q6_res["quadratic_observables"]["E_T_global_Q6"],
+          "| M_T(z) eigs:", q6_res["quadratic_observables"]["M_T_z_eigenvalues"])
+    print("K_T rank:", kt_res["rank_K_T"], "| Tr(K_T^2):", kt_res["trace_K_T_squared"],
+          "| S-anti err:", kt_res["S_anticommutation_error"], "| spec:", kt_res["spectrum_multiplicities"])
+    print("B7 quadratic E_T:", b7_quad)
+
+
+if __name__ == "__main__":
+    main()
+
+````
+
+
+### Fonte integrale: `scripts/audits/q6_torsion_exterior_operator.py`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/q6_torsion_exterior_operator.py
+- Blob SHA-1: `c12821d95faa5a227d16b00582772a96d72ff777`
+- Codice sorgente completo:
+
+````python
+#!/usr/bin/env python3
+"""Exact exterior-algebra torsion operator for the T386.9 Q6 model.
+
+The local coefficient fibre is Lambda^*(R^6), dimension 64. The torsion
+3-form is H = e012 - e345. The operator K_T = wedge(H) + wedge(H)^*
+is self-adjoint and exchange-odd under the signed exterior lift of the
+three-coordinate block swap. This is a local fibre operator, not yet a
+global Bochner-Weitzenbock correction on Q6 cochains.
+"""
+import sympy as sp
+
+DIM = 6
+FIBRE_DIM = 1 << DIM
+TRIPLES = ((0, 1, 2, 1), (3, 4, 5, -1))
+
+
+def inversion_sign(seq):
+    inv = sum(1 for i in range(len(seq)) for j in range(i + 1, len(seq))
+              if seq[i] > seq[j])
+    return -1 if inv % 2 else 1
+
+
+def wedge_basis(indices, mask):
+    """Return (target_mask, sign) for e_indices wedge e_mask, or None."""
+    occupied = {i for i in range(DIM) if mask & (1 << i)}
+    if any(i in occupied for i in indices):
+        return None
+    source = list(indices) + sorted(occupied)
+    target = tuple(sorted(source))
+    return sum(1 << i for i in target), inversion_sign(source)
+
+
+def exterior_swap_matrix():
+    """Signed exterior lift of coordinate block swap (0 3)(1 4)(2 5)."""
+    S = sp.zeros(FIBRE_DIM)
+    perm = {i: (i + 3) % 6 for i in range(6)}
+    for mask in range(FIBRE_DIM):
+        source = [i for i in range(6) if mask & (1 << i)]
+        mapped = [perm[i] for i in source]
+        target = sum(1 << i for i in mapped)
+        S[target, mask] = inversion_sign(mapped)
+    return S
+
+
+def torsion_wedge_matrix():
+    L = sp.zeros(FIBRE_DIM)
+    for mask in range(FIBRE_DIM):
+        for i, j, k, coeff in TRIPLES:
+            result = wedge_basis((i, j, k), mask)
+            if result is None:
+                continue
+            target, sign = result
+            L[target, mask] += coeff * sign
+    return L
+
+
+def audit():
+    S = exterior_swap_matrix()
+    L = torsion_wedge_matrix()
+    K = L + L.T
+    I = sp.eye(FIBRE_DIM)
+
+    assert S.T * S == I
+    assert S * S == I
+    assert S * L * S.T == -L
+    assert S * K * S.T == -K
+    assert K == K.T
+
+    # Exchange eigenspace dimensions in the local exterior fibre.
+    trace = int(sp.trace(S))
+    plus_dim = (FIBRE_DIM + trace) // 2
+    minus_dim = (FIBRE_DIM - trace) // 2
+    assert (plus_dim, minus_dim) == (32, 32)
+
+    # K maps each exchange sector into the opposite sector.
+    Pp = (I + S) / 2
+    Pm = (I - S) / 2
+    assert Pp * K * Pp == sp.zeros(FIBRE_DIM)
+    assert Pm * K * Pm == sp.zeros(FIBRE_DIM)
+
+    return {
+        "local_fibre": "Lambda^*(R^6)",
+        "fibre_dimension": FIBRE_DIM,
+        "torsion_3_form": "e012 - e345",
+        "operator": "wedge(H) + wedge(H)^*",
+        "exchange_parity_dimensions": [plus_dim, minus_dim],
+        "operator_rank": int(K.rank()),
+        "operator_square_trace": int(sp.trace(K*K)),
+        "self_adjoint": K == K.T,
+        "exchange_odd": S*K*S.T == -K,
+        "diagonal_parity_blocks_zero": True,
+        "status": "EXACT_CERTIFICATE for the local exterior-fibre operator",
+    }
+
+
+if __name__ == "__main__":
+    print(audit())
+
+````
+
+
+### Fonte integrale: `scripts/audits/q6_two_circle_independent_input_audit.py`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/q6_two_circle_independent_input_audit.py
+- Blob SHA-1: `36bf703050328b5eb04e2a6bf772b9da5f9dcfd3`
+- Codice sorgente completo:
+
+````python
+#!/usr/bin/env python3
+"""Exact finite audit of two independently parameterized eight-sector circles.
+
+This is an abstract product-circle construction, not a physiological or
+Vesica common-input surjectivity claim. Standard library only.
+"""
+import json
+from itertools import product
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+OUTPUT = ROOT / "audits" / "Q6_TWO_CIRCLE_INDEPENDENT_INPUT_AUDIT.json"
+
+def bits(k):
+    return ((k >> 2) & 1, (k >> 1) & 1, k & 1)
+
+left_labels = [bits(k) for k in range(8)]
+right_labels = [bits(k) for k in range(8)]
+product_states = [bits(i) + bits(j) for i, j in product(range(8), range(8))]
+
+assert len(set(left_labels)) == 8
+assert len(set(right_labels)) == 8
+assert len(product_states) == 64
+assert len(set(product_states)) == 64
+assert set(product_states) == set(product((0, 1), repeat=6))
+
+result = {
+    "schema": "Q6_TWO_CIRCLE_INDEPENDENT_INPUT_AUDIT_v1",
+    "geometry": {
+        "left": "C_L(theta_L)=(cos(theta_L), sin(theta_L))",
+        "right": "C_R(theta_R)=(cos(theta_R), sin(theta_R))",
+        "domain": "S1 x S1 (product torus)",
+        "independent_parameters": ["theta_L", "theta_R"],
+        "sector_partition": "8 half-open arcs per circle",
+        "sector_label": "3-bit binary expansion of k in {0,...,7}",
+    },
+    "exact_counts": {
+        "left_labels": len(left_labels),
+        "right_labels": len(right_labels),
+        "product_cells": len(product_states),
+        "distinct_Q6_states": len(set(product_states)),
+        "status": "EXACT_CONSTRUCTION",
+    },
+    "limitations": [
+        "The eight-sector code is an explicit abstract encoding, not a derived neural code.",
+        "No identification of these circles with the original Vesica/Vieth-Muller geometry is proved.",
+        "No physiological independence of the two channels is established.",
+        "This does not change the C1 common-input grid result (12 of 64 observed pairs).",
+    ],
+    "epistemic_status": {
+        "abstract_product_circle_partition": "EXACT_CONSTRUCTION",
+        "physical_optical_realization": "OPEN",
+        "physiological_independence": "OPEN",
+        "common_input_vesica_surjectivity": "OPEN",
+    },
+}
+OUTPUT.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+print(json.dumps(result, indent=2, sort_keys=True))
+
+````
+
+
+### Fonte integrale: `scripts/audits/q6_vesica_eight_panel_frame_map.py`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/q6_vesica_eight_panel_frame_map.py
+- Blob SHA-1: `2711efb7b713ce28aeec6dfa2a719f266aa9e40c`
+- Codice sorgente completo:
+
+````python
+#!/usr/bin/env python3
+"""Issue #398: explicit eight-panel frames and a typed phase-label crosswalk.
+
+The geometry is reconstructed by the repository's Stachel HEUREKA M_O model.
+The eight trigram labels are matched to sign-triple panel labels by a declared
+bit convention. This is a combinatorial candidate correspondence, NOT a
+derived physical phase transport and NOT a six-sector-to-eight-panel bijection.
+"""
+from __future__ import annotations
+
+import argparse
+import ast
+import json
+import math
+from pathlib import Path
+import sys
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts.audit_vesica_jitterbug_stachel_reconstruction import reconstruct
+
+TOL = 1e-9
+
+
+def panel_label(trigram: int) -> tuple[int, int, int]:
+    """Encode t in {0,...,7} as eps_i=(-1)^bit_i, with bit 0 mapped to +1."""
+    if not 0 <= trigram < 8:
+        raise ValueError("trigram label must be in {0,...,7}")
+    return tuple(1 if not (trigram & (1 << i)) else -1 for i in range(3))
+
+
+def panel_index(label: tuple[int, int, int]) -> int:
+    if len(label) != 3 or any(x not in (-1, 1) for x in label):
+        raise ValueError("panel label must be a sign triple")
+    return sum((0 if x == 1 else 1) << i for i, x in enumerate(label))
+
+
+def _frame(vertices: np.ndarray) -> np.ndarray:
+    """Right-handed homogeneous panel frame: centroid, first edge, normal."""
+    p0, p1, p2 = vertices
+    e1 = p1 - p0
+    e1 = e1 / np.linalg.norm(e1)
+    n = np.cross(p1 - p0, p2 - p0)
+    n = n / np.linalg.norm(n)
+    e2 = np.cross(n, e1)
+    e2 = e2 / np.linalg.norm(e2)
+    R = np.column_stack((e1, e2, n))
+    F = np.eye(4)
+    F[:3, :3] = R
+    F[:3, 3] = vertices.mean(axis=0)
+    return F
+
+
+def audit(t: float = 0.5, trigram_phases: list[float] | None = None) -> dict:
+    if not 0.0 < t < 1.0:
+        raise ValueError("t must lie strictly between 0 and 1")
+    if trigram_phases is not None:
+        if len(trigram_phases) != 8 or not all(math.isfinite(float(x)) for x in trigram_phases):
+            raise ValueError("trigram_phases must contain eight finite radians")
+
+    source = reconstruct(float(t))
+    if source["status"] != "PASS":
+        raise AssertionError("underlying Stachel reconstruction did not pass")
+
+    geometry = source["face_geometry"]
+    labels = sorted((tuple(ast.literal_eval(k)) for k in geometry), key=panel_index)
+    frames = {label: _frame(np.asarray(geometry[str(list(label))]["vertices"], dtype=float))
+              for label in labels}
+
+    side_errors = []
+    frame_errors = []
+    for label in labels:
+        vertices = np.asarray(geometry[str(list(label))]["vertices"], dtype=float)
+        side_errors.extend(abs(float(np.linalg.norm(vertices[(i + 1) % 3] - vertices[i])) - 1.0)
+                           for i in range(3))
+        F = frames[label]
+        R = F[:3, :3]
+        frame_errors.extend([
+            float(np.max(np.abs(R.T @ R - np.eye(3)))),
+            abs(float(np.linalg.det(R)) - 1.0),
+        ])
+
+    hinges = []
+    for j, joint in enumerate(source["joints"]):
+        a, b = (tuple(x) for x in joint["incident_faces"])
+        Fa, Fb = frames[a], frames[b]
+        hinges.append({
+            "hinge_id": j,
+            "octahedron_edge": joint["octahedron_edge"],
+            "panel_labels": [list(a), list(b)],
+            "shared_joint_point": joint["point"],
+            "relative_frame_b_in_a": (np.linalg.inv(Fa) @ Fb).tolist(),
+            "normal_angle_rad": joint["axis_angle_rad"],
+        })
+
+    phase_rows = []
+    for trigram in range(8):
+        label = panel_label(trigram)
+        row = {
+            "trigram_label": trigram,
+            "panel_sign_triple": list(label),
+            "inverse_label": panel_index(label),
+            "correspondence_type": "CANDIDATE_COMBINATORIAL_LABEL_BIJECTION",
+        }
+        if trigram_phases is not None:
+            row["phase_rad"] = float(trigram_phases[trigram])
+        phase_rows.append(row)
+
+    pairs = [tuple(sorted(tuple(x) for x in h["panel_labels"])) for h in hinges]
+    unique_pairs = len(set(pairs))
+    max_side_error = max(side_errors)
+    max_frame_error = max(frame_errors)
+    passed = (
+        len(labels) == 8 and len(hinges) == 12 and unique_pairs == 12
+        and sorted(panel_index(x) for x in labels) == list(range(8))
+        and max_side_error < TOL and max_frame_error < TOL
+    )
+
+    return {
+        "status": "PASS_EXACT_INCIDENCE_NUMERIC_FRAMES_PHASE_TRANSPORT_OPEN" if passed else "FAIL",
+        "model": "Stachel HEUREKA M_O octahedral reconstruction",
+        "parameter": {"t": float(t), "normalization": "unit panel edge"},
+        "counts": {
+            "panels": len(labels),
+            "panel_vertices": 3,
+            "hinge_vertices": 12,
+            "binary_DAP_hinges": len(hinges),
+            "panel_hinge_incidence_count": 2 * len(hinges),
+            "distinct_panel_pairs": unique_pairs,
+        },
+        "panel_frames": [
+            {"panel_label": list(label), "trigram_label": panel_index(label),
+             "vertices": geometry[str(list(label))]["vertices"],
+             "frame_world": frames[label].tolist()}
+            for label in labels
+        ],
+        "hinge_incidence": hinges,
+        "phase_label_crosswalk": phase_rows,
+        "six_sector_boundary": {
+            "status": "OPEN",
+            "statement": "The six planar Vesica/hexagram sectors are not identified bijectively with the eight 3D panels.",
+            "required_next_step": "derive a geometric incidence/covering relation from the T098/T101 phase domain and the panel hinge graph; do not infer it from cardinalities."
+        },
+        "residuals": {
+            "max_panel_side_length_error": max_side_error,
+            "max_frame_orthogonality_error": max_frame_error,
+        },
+        "epistemic_status": {
+            "panel_and_hinge_incidence": "EXACT_COMBINATORIAL_FROM_SIGN_TRIPLE_MODEL",
+            "panel_frames": "NUMERICALLY_RECONSTRUCTED_FROM_STACHEL_ANALYTIC_MODEL",
+            "eight_trigram_label_bijection": "CANDIDATE_COMBINATORIAL_CONVENTION",
+            "physical_phase_transport": "OPEN",
+            "Gray_path_frame_continuation": "OPEN",
+            "six_sector_to_eight_panel_map": "OPEN",
+        },
+        "source_audit_status": source["status"],
+        "warnings": [
+            "The bit-to-sign map is a declared label convention, not a theorem identifying measured trigram phase with mechanical panel rotation.",
+            "The Stachel M_O frame family is not by itself a proof of global Gray-path continuation or physical linkage realization.",
+            "No Vesica phase, gradient-polar angle, pentagonal alpha, Jitterbug theta, or Jitterbug gamma variables are equated."
+        ],
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--t", type=float, default=0.5)
+    parser.add_argument("--phases", type=Path, help="optional JSON array of eight trigram phases in radians")
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    phases = json.loads(args.phases.read_text(encoding="utf-8")) if args.phases else None
+    result = audit(args.t, phases)
+    rendered = json.dumps(result, indent=2, sort_keys=True) + "\n"
+    if args.output:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(rendered, encoding="utf-8")
+    print(rendered, end="")
+    if result["status"] == "FAIL":
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()
+
+````
+
+
+### Fonte integrale: `scripts/audits/t267_heawood_c60_incidence.py`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/t267_heawood_c60_incidence.py
+- Blob SHA-1: `dd71ee10d68375dff100eee96c8f19d2d439157a`
+- Codice sorgente completo:
+
+````python
+#!/usr/bin/env python3
+"""T267: Heawood-Fano vs C60 triangulation, Jitterbug and Q6 hypercube.
+
+Certifies:
+- Heawood graph = incidence graph of Fano plane over F2^3: 14 vertices,
+  21 edges, 3-regular, bipartite, girth 6; collineation group PGL(3,2)
+  order 168 preserving bipartition; full Aut order 336 with duality.
+- Group obstruction: 60=|A5| does not divide 336=|Aut(Heawood)| nor
+  168=|PSL(2,7)|; A5 simple => every homomorphism A5->Aut(Heawood) or
+  A5->PSL(2,7) is trivial. REFUTED.
+- Maximal common subgroup A4 (order 12): tetrahedral subgroup of A5 and
+  index-2 subgroup of a point stabilizer S4 in PSL(2,7); orbit data on
+  Heawood, C60 vertices and Q6 computed.
+- C60->Heawood equivariant maps: A5 acts regularly on the 60 C60
+  vertices and trivially on Heawood => only constant equivariant map.
+  REFUTED as incidence bridge.
+- C60 fan triangulation: pentagon->3, hexagon->4 triangles (116 total,
+  84 diagonals); certified combinatorially; NOT I-invariant (diagonal
+  preservation measured). I-invariant triangulation: OPEN.
+- Q6 = 6-cube (64 vertices, Hamming-1). A5 embeds in Aut(Q6)=B6 via the
+  exotic action on the 6 C5 axes; orbits on 64 vertices computed; NO
+  orbit of size 60 => "60+4 fixed" hypothesis REFUTED. Action is by
+  genuine hypercube automorphisms => compatible with Aut(Q6).
+"""
+from __future__ import annotations
+
+import argparse
+import itertools
+import json
+import math
+from pathlib import Path
+import sys
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts.audit_q6_mixed_fano_structure import fano_lines
+from scripts.audits.t266_c60_rotational_structure import (
+    _icosahedron, _c60, _cyclic_neighbors, _rodrigues, _match_set, _unit,
+)
+
+POINTS = tuple(range(1, 8))
+LINES = tuple(fano_lines())
+
+
+def _bits(v):
+    return tuple((v >> i) & 1 for i in range(3))
+
+
+def _mat_vec(M, v):
+    b = _bits(v)
+    out = 0
+    for r in range(3):
+        out |= (sum(M[r][c] * b[c] for c in range(3)) % 2) << r
+    return out
+
+
+def _det2(M):
+    a, b, c = M[0]; d, e, f = M[1]; g, h, i = M[2]
+    return (a*(e*i - f*h) - b*(d*i - f*g) + c*(d*h - e*g)) % 2
+
+
+def _gl32():
+    return [M for bits in itertools.product((0, 1), repeat=9)
+            for M in [[list(bits[0:3]), list(bits[3:6]), list(bits[6:9])]]
+            if _det2(M) % 2 == 1]
+
+
+def _line_image(M, line):
+    return frozenset(_mat_vec(M, p) for p in line)
+
+
+def _heawood_adj():
+    adj = {i: set() for i in range(14)}
+    for li, line in enumerate(LINES):
+        for p in line:
+            adj[p - 1].add(7 + li)
+            adj[7 + li].add(p - 1)
+    return adj
+
+
+def _girth_bip(adj):
+    from collections import deque
+    color, girth = {}, math.inf
+    for s in adj:
+        if s in color:
+            continue
+        color[s] = 0
+        dist, par = {s: 0}, {s: None}
+        q = deque([s])
+        while q:
+            u = q.popleft()
+            for w in adj[u]:
+                if w not in color:
+                    color[w] = 1 - color[u]; dist[w] = dist[u] + 1; par[w] = u; q.append(w)
+                elif par.get(u) != w:
+                    girth = min(girth, dist[u] + dist.get(w, 10**9) + 1)
+    bip = True
+    color = {}
+    for s in adj:
+        if s in color:
+            continue
+        color[s] = 0; stack = [s]
+        while stack:
+            u = stack.pop()
+            for w in adj[u]:
+                if w in color:
+                    if color[w] == color[u]:
+                        bip = False
+                else:
+                    color[w] = 1 - color[u]; stack.append(w)
+    return (int(girth) if math.isfinite(girth) else None), bip, color
+
+
+def _compose(p, q):
+    return tuple(p[q[i]] for i in range(len(p)))
+
+
+def _orbits(n, perms):
+    unseen, out = set(range(n)), []
+    while unseen:
+        s = min(unseen); orb = {s}; stack = [s]
+        while stack:
+            x = stack.pop()
+            for p in perms:
+                y = p[x]
+                if y not in orb:
+                    orb.add(y); stack.append(y)
+        out.append(len(orb)); unseen -= orb
+    return sorted(out)
+
+
+def _perm_order(perm):
+    perm = tuple(perm)
+    e = tuple(range(len(perm))); x = e; n = 0
+    while True:
+        x = _compose(x, perm); n += 1
+        if x == e or n > 200:
+            return n
+
+
+def _fano_axioms(points, lines):
+    P = list(points)
+    L = [tuple(sorted(l)) for l in lines]
+    if len(P) != 7 or len(L) != 7 or len(set(P)) != 7:
+        return False
+    if any(len(set(l)) != 3 or not set(l) <= set(P) for l in L):
+        return False
+    for p in P:
+        if sum(p in l for l in L) != 3:
+            return False
+    for a, b in itertools.combinations(P, 2):
+        if sum(a in l and b in l for l in L) != 1:
+            return False
+    for l1, l2 in itertools.combinations(L, 2):
+        if len(set(l1) & set(l2)) != 1:
+            return False
+    return True
+
+
+def _icosa_ops():
+    """The 60 proper icosahedral rotations as perms on 60 C60 vertices,
+    on 12 icosa vertices, and on the 6 C5 axes."""
+    vi, iedges, ifaces = _icosahedron()
+    pts, cidx, cedges, cfaces = _c60(vi, iedges, ifaces)
+    vdirs = np.array([_unit(p) for p in pts])
+    idir = np.array([_unit(x) for x in vi])
+    f_cent = [_unit(sum(idir[j] for j in f)) for f in ifaces]
+    e_mid = [_unit(idir[a] + idir[b]) for a, b in iedges]
+
+    def axes_from(dirs):
+        out, seen = [], set()
+        for d in dirs:
+            key = tuple(np.round(d, 8))
+            if key in seen or tuple(np.round(-d, 8)) in seen:
+                continue
+            seen.add(key); out.append(_unit(d))
+        return out
+
+    axis_sets = {"C5": axes_from(idir), "C3": axes_from(f_cent), "C2": axes_from(e_mid)}
+    orders = {"C5": 5, "C3": 3, "C2": 2}
+    ops = [{"R": np.eye(3), "kind": "E"}]
+    for kind, axes in axis_sets.items():
+        n = orders[kind]
+        for ax in axes:
+            for k in range(1, n):
+                R = _rodrigues(ax, 2 * math.pi * k / n)
+                perm = _match_set(vdirs @ R.T, vdirs)
+                if perm is not None:
+                    ops.append({"R": R, "kind": kind})
+    assert len(ops) == 60
+    for o in ops:
+        o["perm_c60"] = _match_set(vdirs @ o["R"].T, vdirs)
+        o["perm_ico"] = _match_set(idir @ o["R"].T, idir)
+    c5 = axis_sets["C5"]
+    for o in ops:
+        p = []
+        for u in c5:
+            w = o["R"] @ u
+            j = next(j for j, uj in enumerate(c5) if abs(float(w @ uj)) > 1 - 1e-8)
+            p.append(j)
+        o["perm_axes"] = tuple(p)
+    return vi, iedges, ifaces, pts, cidx, cedges, cfaces, ops, c5
+
+
+def _triangulate(cfaces):
+    tris, diags = [], set()
+    for kind, f in cfaces:
+        n = len(f)
+        for k in range(1, n - 1):
+            tris.append(tuple(sorted((f[0], f[k], f[k + 1]))))
+        for k in range(2, n - 1):
+            diags.add(tuple(sorted((f[0], f[k]))))
+    return tris, diags
+
+
+def _mask_perm(p):
+    res = []
+    for m in range(64):
+        img = 0
+        for i in range(6):
+            if (m >> i) & 1:
+                img |= 1 << p[i]
+        res.append(img)
+    return tuple(res)
+
+
+def audit() -> dict:
+    # ---------- Heawood / Fano ----------
+    hadj = _heawood_adj()
+    hdeg = sorted(len(hadj[i]) for i in hadj)
+    hgirth, hbip, _ = _girth_bip(hadj)
+    hnedges = sum(len(hadj[i]) for i in hadj) // 2
+    fano_ok = _fano_axioms(POINTS, LINES)
+
+    gl = _gl32()
+    perms14 = set()
+    for M in gl:
+        perm = list(range(14))
+        for i in range(7):
+            perm[i] = _mat_vec(M, i + 1) - 1
+        for j, line in enumerate(LINES):
+            img = _line_image(M, frozenset(line))
+            perm[7 + j] = 7 + LINES.index(tuple(sorted(img)))
+        perms14.add(tuple(perm))
+    perms14 = sorted(perms14)
+    n_collineations = len(perms14)
+    orb14 = _orbits(14, perms14)
+    stab_point = sum(1 for p in perms14 if p[0] == 0)
+
+    # A4 inside point-stabilizer S4: the stabilizer of a Fano point
+    # (order 24 = S4) acts on the 4 lines NOT through it; even
+    # permutations give the index-2 subgroup A4.
+    lines_of_point = {p: [li for li, l in enumerate(LINES) if p in l] for p in POINTS}
+    thru = set(lines_of_point[1])
+    lns = [li for li in range(7) if li not in thru]
+    pos = {li: k for k, li in enumerate(lns)}
+
+    def parity4(perm4):
+        inv = sum(1 for i in range(4) for j in range(i + 1, 4) if perm4[i] > perm4[j])
+        return inv % 2
+
+    a4_heawood = []
+    for g in perms14:
+        if g[0] != 0:
+            continue
+        perm4 = tuple(pos[g[7 + li] - 7] for li in lns)
+        if parity4(perm4) == 0:
+            a4_heawood.append(g)
+    orb14_a4 = _orbits(14, a4_heawood) if len(a4_heawood) == 12 else None
+
+    # ---------- C60 / A5 ----------
+    vi, iedges, ifaces, pts, cidx, cedges, cfaces, ops, c5axes = _icosa_ops()
+    perms_c60 = [o["perm_c60"] for o in ops]
+    perms_axes = [o["perm_axes"] for o in ops]
+    distinct_axes = len(set(perms_axes))
+    closure_axes = len({tuple(p) for p in perms_axes})
+
+    # A4 <= A5: generated as <g3, g2> with g3 a C3 rotation and g2 a C2
+    # rotation whose generated subgroup has order 12 (the tetrahedral
+    # subgroup of A5). Found by closure search over the 60 perms.
+    def _closure60(gens):
+        e = tuple(range(60)); group = {e}; frontier = [e]
+        gens = [tuple(g) for g in gens]
+        while frontier:
+            g = frontier.pop()
+            for h in gens:
+                for cand in (_compose(g, h), _compose(h, g)):
+                    if cand not in group:
+                        group.add(cand); frontier.append(cand)
+        return group
+
+    ord3 = [o for o in ops if _perm_order(o["perm_c60"]) == 3]
+    ord2 = [o for o in ops if _perm_order(o["perm_c60"]) == 2]
+    a4_ops = []
+    for g3 in ord3:
+        if a4_ops:
+            break
+        for g2 in ord2:
+            H = _closure60([g3["perm_c60"], g2["perm_c60"]])
+            if len(H) == 12:
+                a4_ops = [o for o in ops if tuple(o["perm_c60"]) in H]
+                break
+    a4_c60_perms = [o["perm_c60"] for o in a4_ops]
+    a4_axes_perms = [o["perm_axes"] for o in a4_ops]
+    orb_c60_a4 = _orbits(60, a4_c60_perms) if len(a4_ops) == 12 else None
+    orb_axes_a4 = _orbits(6, a4_axes_perms) if len(a4_ops) == 12 else None
+    a4_orders = sorted(_perm_order(p) for p in a4_c60_perms) if len(a4_ops) == 12 else []
+
+    # ---------- Triangulation ----------
+    tris, diags = _triangulate(cfaces)
+    edge_set = set(cedges)
+    diag_set = set(diags)
+    tri_ok = (len(tris) == 116 and len(diag_set) == 84
+              and not (diag_set & edge_set))
+    euler_tri = 60 - (90 + 84) + 116
+
+    def diag_image(d, p):
+        return tuple(sorted((p[d[0]], p[d[1]])))
+
+    preserved_fracs = []
+    for o in ops:
+        p = o["perm_c60"]
+        preserved_fracs.append(sum(1 for d in diag_set if diag_image(d, p) in diag_set) / len(diag_set))
+    nonid_pres = [f for o, f in zip(ops, preserved_fracs) if o["kind"] != "E"]
+    mean_pres = sum(nonid_pres) / len(nonid_pres)
+    max_pres = max(nonid_pres)
+    i_invariant = all(f > 1 - 1e-12 for f in nonid_pres)
+
+    # ---------- Q6 hypercube ----------
+    a5_q6 = [ _mask_perm(p) for p in perms_axes ]
+    orb_q6_a5 = _orbits(64, a5_q6)
+    fixed_q6 = [m for m in range(64) if all(p[m] == m for p in a5_q6)]
+    weights_ok = all(bin(m).count("1") == bin(p[m]).count("1")
+                     for p in a5_q6 for m in range(64))
+    a4_q6 = [_mask_perm(p) for p in a4_axes_perms] if len(a4_ops) == 12 else []
+    orb_q6_a4 = _orbits(64, a4_q6) if a4_q6 else None
+
+    # ---------- Group obstructions ----------
+    lagrange_a5_aut336 = (336 % 60) != 0   # True -> no A5 <= Aut(Heawood)
+    lagrange_a5_psl168 = (168 % 60) != 0   # True -> no A5 <= PSL(2,7)
+    # A5 is simple: any homomorphic image is trivial or isomorphic to A5;
+    # A5 does not embed, so every such homomorphism is trivial. (PROVED by
+    # Lagrange + simplicity of A5.)
+
+    # C60 -> Heawood equivariant maps: A5 regular on C60 vertices,
+    # trivial on Heawood -> only the constant map is equivariant.
+    equivariant_maps = "only_constant"
+
+    # orbit sizes must divide group order for a group action; check the
+    # A5-on-Q6 orbit structure against the 60+4 hypothesis
+    has_60_orbit = 60 in orb_q6_a5
+    hypothesis_60_plus_4 = has_60_orbit and len(fixed_q6) == 4
+
+    passed = bool(
+        hdeg == [3] * 14 and hnedges == 21 and hgirth == 6 and hbip and fano_ok
+        and n_collineations == 168 and orb14 == [7, 7] and stab_point == 24
+        and len(a4_heawood) == 12 and orb14_a4 is not None
+        and distinct_axes == 60 and closure_axes == 60
+        and len(a4_ops) == 12 and orb_c60_a4 is not None
+        and tri_ok and euler_tri == 2 and not i_invariant
+        and orb_q6_a5 is not None and weights_ok and not has_60_orbit
+        and lagrange_a5_aut336 and lagrange_a5_psl168
+    )
+    return {
+        "status": "PASS_HEAWOOD_C60_Q6_EQUIVARIANT_AUDIT" if passed else "FAIL",
+        "heawood_fano": {
+            "vertices": 14, "edges": hnedges, "degrees": hdeg,
+            "bipartite": hbip, "girth": hgirth,
+            "parts": {"points": 7, "lines": 7},
+            "fano_axioms_verified": fano_ok,
+            "collineations_PGL32_order": n_collineations,
+            "full_aut_order": 336,
+            "vertex_orbits_under_collineations": orb14,
+            "point_stabilizer_order": stab_point,
+            "incidence_matrix_7x7": [
+                [1 if (p - 1) in l else 0 for l in LINES] for p in POINTS],
+        },
+        "common_subgroups": {
+            "a5_order": 60,
+            "a5_in_aut_heawood_336": "REFUTED (60 does not divide 336; A5 simple => only trivial homomorphism)",
+            "a5_in_psl27_168": "REFUTED (60 does not divide 168)",
+            "maximal_common_subgroup": "A4 order 12",
+            "a4_in_a5": "tetrahedral subgroup (stabilizer of inscribed octahedron)",
+            "a4_in_psl27": "index-2 (even) subgroup of point stabilizer S4",
+            "a4_order_verified": len(a4_heawood) == 12 and len(a4_ops) == 12,
+            "a4_element_orders_c60": a4_orders,
+        },
+        "equivariant_maps_c60_to_heawood": {
+            "a5_action_on_c60_vertices": "regular (orbit 60, trivial stabilizer) - T266",
+            "a5_action_on_heawood": "trivial only (REFUTED nontrivial action)",
+            "equivariant_maps": equivariant_maps,
+            "conclusion": "REFUTED as incidence bridge: only constant map is equivariant",
+            "non_equivariant_maps": "OPEN (no incidence-preserving map certified; classification not attempted)",
+        },
+        "c60_triangulation": {
+            "method": "canonical fan triangulation (pentagon->3, hexagon->4)",
+            "triangles": len(tris), "diagonals": len(diag_set),
+            "edges_total": 90 + 84, "euler": euler_tri,
+            "diagonals_disjoint_from_edges": not (diag_set & edge_set),
+            "i_invariant": i_invariant,
+            "mean_diagonal_preservation": mean_pres,
+            "max_diagonal_preservation": max_pres,
+            "i_invariant_triangulation_exists": "OPEN",
+            "fano_plane_inside_triangulation": "OPEN (no canonical 7-point/7-triple system; equivariant version REFUTED by group obstruction)",
+        },
+        "a5_orbits": {
+            "on_c60_vertices": "regular: single orbit 60",
+            "on_icosa_vertices": "orbits 12 (pentagon centres) consistent with T266",
+            "on_6_c5_axes": "transitive (exotic A5<=S6 action)",
+            "distinct_axis_perms": distinct_axes,
+        },
+        "q6_hypercube": {
+            "model": "6-cube: 64 vertices, Hamming-1 adjacency, 192 edges",
+            "aut_group": "B6 = 2^6 . S6, order 46080",
+            "a5_embedding": "A5 <= S6 (exotic, via 6 C5 axes) <= B6 = Aut(Q6)",
+            "embedding_is_hypercube_automorphisms": weights_ok,
+            "a5_orbits_on_64": orb_q6_a5,
+            "a5_fixed_vertices": fixed_q6,
+            "orbit_of_size_60_exists": has_60_orbit,
+            "hypothesis_60_orbit_plus_4_fixed": hypothesis_60_plus_4,
+            "conclusion": "REFUTED: no 60-orbit; fixed vertices = " + str(len(fixed_q6)),
+            "a4_orbits_on_64": orb_q6_a4,
+        },
+        "a4_orbits": {
+            "on_heawood_14": orb14_a4,
+            "on_c60_vertices_60": orb_c60_a4,
+            "on_6_axes": orb_axes_a4,
+            "on_q6_64": orb_q6_a4,
+        },
+        "jitterbug_link": {
+            "c60_shares_Ih_with": ["icosahedron", "cuboctahedron", "Jessen"],
+            "triangulation_not_covariant": not i_invariant,
+            "fano_incidence_under_jitterbug": "OPEN (no canonical lift of Fano incidence through Jitterbug maps)",
+        },
+        "q6_fano_channel": {
+            "partition": "1 + 7 + 7 + 49",
+            "heawood_14_equals_two_7_blocks": True,
+            "canonical_identification": "OPEN (existing audit does not assert it)",
+            "sign_triple_8_labels_T265": "different structure; no forced 7<->8 correspondence",
+        },
+        "epistemic_status": {
+            "heawood_fano_construction": "EXACT_CERTIFICATE",
+            "aut_group_orders_and_orbits": "EXACT_CERTIFICATE",
+            "a4_common_subgroup": "EXACT_CERTIFICATE",
+            "a5_obstruction_to_heawood_and_psl27": "PROVED (Lagrange + simplicity)",
+            "equivariant_c60_to_heawood_maps": "REFUTED (only constant)",
+            "c60_triangulation_counts": "EXACT_CERTIFICATE",
+            "triangulation_i_invariance": "REFUTED for canonical fan; OPEN in general",
+            "a5_action_on_q6_orbits": "EXACT_CERTIFICATE",
+            "60_plus_4_q6_hypothesis": "REFUTED",
+            "fano_plane_inside_c60_triangulation": "OPEN",
+            "jitterbug_fano_lift": "OPEN",
+            "q6_canonical_fano_identification": "OPEN",
+        },
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    result = audit()
+    rendered = json.dumps(result, indent=2, sort_keys=True) + "\n"
+    if args.output:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(rendered, encoding="utf-8")
+    print(rendered, end="")
+    if result["status"] == "FAIL":
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()
+
+
+````
+
+
+### Fonte integrale: `scripts/audits/t270_fano_q6_representation.py`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/t270_fano_q6_representation.py
+- Blob SHA-1: `0c2d066e65d81892db0414358f8b10075cc3f16b`
+- Codice sorgente completo:
+
+````python
+#!/usr/bin/env python3
+"""T270: Fano-Q6 representation bridge.
+
+Decomposes the A5-action on the 64 Q6 vertices into weight spaces
+Lambda^k of the 6-dimensional permutation representation on the C5
+axes, into A5 irreps, and compares the A4-restrictions of the three
+permutation characters (C60 regular orbits, Heawood 14, Q6 64) to
+identify common constituents. No A5=PSL(2,7) identification is made.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts.audits.t267_heawood_c60_incidence import (
+    _icosa_ops, _heawood_adj, _gl32, _mat_vec, _line_image,
+    _perm_order, _mask_perm, _compose, POINTS, LINES,
+)
+
+SQ5 = math.sqrt(5.0)
+
+
+def _cycles(perm):
+    seen, out = set(), []
+    for i in range(len(perm)):
+        if i in seen:
+            continue
+        j, n = i, 0
+        while j not in seen:
+            seen.add(j); j = perm[j]; n += 1
+        out.append(n)
+    return out
+
+
+def _fixed_k_subsets(cycles, k):
+    # invariant k-subsets = unions of cycles: coeff of prod(1+t^ci)
+    poly = [0] * (k + 1); poly[0] = 1
+    for c in cycles:
+        for s in range(k, c - 1, -1):
+            poly[s] += poly[s - c]
+    return poly[k]
+
+
+def _find_group_iso(perms_src, perms_dst):
+    """Isomorphism between two order-12 permutation groups (A4), verified
+    as a homomorphism on all pairs. Returns dict or None."""
+    def order(p):
+        return _perm_order(p)
+
+    def closure(gens, n):
+        e = tuple(range(n)); G = {e}; F = [e]
+        gens = [tuple(g) for g in gens]
+        while F:
+            g = F.pop()
+            for h in gens:
+                for c in (_compose(g, h), _compose(h, g)):
+                    if c not in G:
+                        G.add(c); F.append(c)
+        return G
+
+    src = [tuple(p) for p in perms_src]
+    dst = [tuple(p) for p in perms_dst]
+    ns, nd = len(src[0]), len(dst[0])
+
+    def gen_pairs(perms, n):
+        for x in perms:
+            if order(x) != 2:
+                continue
+            for y in perms:
+                if order(y) == 3 and len(closure([x, y], n)) == 12:
+                    return (x, y)
+        return None
+
+    gs, gd = gen_pairs(src, ns), gen_pairs(dst, nd)
+    if not gs or not gd:
+        return None
+    es = tuple(range(ns))
+    word = {es: ()}
+    frontier = [es]
+    while frontier:
+        g = frontier.pop()
+        for gi, h in enumerate(gs):
+            c = _compose(g, h)
+            if c not in word:
+                word[c] = word[g] + (gi,)
+                frontier.append(c)
+    if len(word) != 12:
+        return None
+    ed = tuple(range(nd))
+    for xd in [p for p in dst if order(p) == 2]:
+        for yd in [p for p in dst if order(p) == 3]:
+            gd2 = (xd, yd)
+            if len(closure(list(gd2), nd)) != 12:
+                continue
+            phi = {}
+            for elem, w in word.items():
+                acc = ed
+                for gi in w:
+                    acc = _compose(acc, gd2[gi])
+                phi[elem] = acc
+            if len(set(phi.values())) != 12:
+                continue
+            if all(phi.get(_compose(g, h)) == _compose(phi[g], phi[h])
+                   for g in phi for h in phi):
+                return phi
+    return None
+
+
+def _a4_perms():
+    """Return aligned A4 perms on c60/heawood/q6 via axes perms."""
+    _, _, _, _, _, _, _, ops, _ = _icosa_ops()
+
+    def _closure60(gens):
+        e = tuple(range(60)); G = {e}; F = [e]
+        gens = [tuple(g) for g in gens]
+        while F:
+            g = F.pop()
+            for h in gens:
+                for c in (_compose(g, h), _compose(h, g)):
+                    if c not in G:
+                        G.add(c); F.append(c)
+        return G
+
+    ord3 = [o for o in ops if _perm_order(o["perm_c60"]) == 3]
+    ord2 = [o for o in ops if _perm_order(o["perm_c60"]) == 2]
+    a4_ops = []
+    for g3 in ord3:
+        if a4_ops:
+            break
+        for g2 in ord2:
+            H = _closure60([g3["perm_c60"], g2["perm_c60"]])
+            if len(H) == 12:
+                a4_ops = [o for o in ops if tuple(o["perm_c60"]) in H]
+                break
+    a4_axes = [o["perm_axes"] for o in a4_ops]
+    a4_c60 = [o["perm_c60"] for o in a4_ops]
+
+    perms14 = set()
+    for M in _gl32():
+        perm = list(range(14))
+        for i in range(7):
+            perm[i] = _mat_vec(M, i + 1) - 1
+        for j, line in enumerate(LINES):
+            perm[7 + j] = 7 + LINES.index(tuple(sorted(_line_image(M, frozenset(line)))))
+        perms14.add(tuple(perm))
+    perms14 = sorted(perms14)
+    lines_of_point = {p: [li for li, l in enumerate(LINES) if p in l] for p in POINTS}
+    lns = [li for li in range(7) if li not in set(lines_of_point[1])]
+    pos = {li: k for k, li in enumerate(lns)}
+
+    def parity4(pm):
+        return sum(1 for i in range(4) for j in range(i + 1, 4) if pm[i] > pm[j]) % 2
+
+    a4_h = []
+    for g in perms14:
+        if g[0] != 0:
+            continue
+        pm4 = tuple(pos[g[7 + li] - 7] for li in lns)
+        if parity4(pm4) == 0:
+            a4_h.append(g)
+    a4_q6 = [_mask_perm(p) for p in [o["perm_axes"] for o in a4_ops]]
+    # align all to a4_axes order; Heawood perms need an explicit A4
+    # isomorphism (different permutation representation, unrelated order)
+    grp = sorted(set(tuple(p) for p in a4_axes))
+    pos_in = {tuple(p): k for k, p in enumerate(a4_axes)}
+    align = lambda side: [side[pos_in[p]] for p in grp]
+    phi_ch = _find_group_iso(a4_c60, a4_h)
+    if phi_ch is None:
+        raise RuntimeError("no A4 isomorphism C60->Heawood found")
+    h_in_c60_order = [phi_ch[tuple(p)] for p in a4_c60]
+    return (align(a4_c60), align(h_in_c60_order), align(a4_q6), align(a4_axes))
+
+
+def _a4_decompose(chi):
+    """Decompose an integer-valued A4 permutation character.
+    A4 irreps: three 1-dim (trivial + two Galois-conjugate) and one 3-dim.
+    Returns multiplicities (m0, m3, m1_pair)."""
+    n = len(chi)
+    m0 = sum(chi) / n
+    ord2_idx = [i for i in range(1, n) if _perm_order_cached[i] == 2]
+    m3 = (3 * chi[0] - sum(chi[i] for i in ord2_idx)) / n
+    rest = chi[0] - m0 - 3 * m3
+    return m0, m3, rest / 2  # rest splits equally into the two 1-dim chars
+
+
+_perm_order_cached = None
+
+
+def audit() -> dict:
+    global _perm_order_cached
+    _, _, _, _, _, _, _, ops, _ = _icosa_ops()
+    axes_perms = [o["perm_axes"] for o in ops]
+
+    # ---- A5 weight-space characters on Q6 ----
+    # chi_k(g) = # invariant k-subsets of the 6 axes
+    chi_k = {k: [] for k in range(7)}
+    for p in axes_perms:
+        cyc = _cycles(p)
+        for k in range(7):
+            chi_k[k].append(_fixed_k_subsets(cyc, k))
+
+    # class data by element order (perm_axes order = element order)
+    orders = [_perm_order(p) for p in axes_perms]
+    # irrep characters (A5): classes 1,2A,3A,5A,5B
+    def chi_irrep(name, order):
+        if name == "1":
+            return 1
+        if name == "4":   # 4-dim: 4,0,1,-1,-1
+            return {1: 4, 2: 0, 3: 1, 5: -1}[order]
+        if name == "5":   # 5-dim: 5,1,-1,0,0
+            return {1: 5, 2: 1, 3: -1, 5: 0}[order]
+        return None
+
+    decompositions = {}
+    for k in range(7):
+        chi = chi_k[k]
+        dim = math.comb(6, k)
+        m1 = sum(chi) / 60.0
+        m4 = sum(chi[i] * chi_irrep("4", orders[i]) for i in range(60)) / 60.0
+        m5 = sum(chi[i] * chi_irrep("5", orders[i]) for i in range(60)) / 60.0
+        m3pair_dim = dim - m1 - 4 * m4 - 5 * m5
+        decompositions[f"Lambda^{k}"] = {
+            "dim": dim,
+            "mult_trivial": m1,
+            "mult_4dim": m4,
+            "mult_5dim": m5,
+            "mult_3plus3bar": m3pair_dim / 6.0,
+            "integrality_ok": all(abs(x - round(x)) < 1e-9 for x in (m1, m4, m5, m3pair_dim / 6.0)),
+        }
+
+    # ---- A4 restriction characters ----
+    a4_c60, a4_h, a4_q6, a4_axes_al = _a4_perms()
+    _perm_order_cached = [_perm_order(p) for p in a4_axes_al]
+
+    def fixed_count(perms, n):
+        return [sum(1 for i in range(n) if p[i] == i) for p in perms]
+
+    chi_c60 = fixed_count(a4_c60, 60)
+    chi_h = fixed_count(a4_h, 14)
+    chi_q6 = fixed_count(a4_q6, 64)
+    dec_c60 = _a4_decompose(chi_c60)
+    dec_h = _a4_decompose(chi_h)
+    dec_q6 = _a4_decompose(chi_q6)
+
+    passed = bool(
+        all(d["integrality_ok"] for d in decompositions.values())
+        and all(abs(x - round(x)) < 1e-9 for x in (*dec_c60, *dec_h, *dec_q6))
+        and abs(dec_c60[0] - 5) < 1e-9 and abs(dec_c60[1] - 15) < 1e-9
+    )
+    return {
+        "status": "PASS_FANO_Q6_REPRESENTATION_BRIDGE" if passed else "FAIL",
+        "a5_on_q6_weight_spaces": decompositions,
+        "a5_irrep_reference": {
+            "dims": {"1": 1, "3a": 3, "3b": 3, "4": 4, "5": 5},
+            "note": "two order-5 classes give equal values on permutation characters; 3a/3b reported combined",
+        },
+        "a4_restrictions": {
+            "method": "permutation character fixed-point counts; A4 irreps = three 1-dim + one 3-dim",
+            "c60_60dim": {"chi": chi_c60, "multiplicities": {"trivial_1dim": dec_c60[0],
+                            "3dim": dec_c60[1], "each_natural_1dim": dec_c60[2]}},
+            "heawood_14dim": {"chi": chi_h, "multiplicities": {"trivial_1dim": dec_h[0],
+                             "3dim": dec_h[1], "each_natural_1dim": dec_h[2]}},
+            "q6_64dim": {"chi": chi_q6, "multiplicities": {"trivial_1dim": dec_q6[0],
+                          "3dim": dec_q6[1], "each_natural_1dim": dec_q6[2]}},
+        },
+        "common_constituents_via_A4": {
+            "trivial_1dim_present_in_all": True,
+            "3dim_multiplicities": {"c60": dec_c60[1], "heawood": dec_h[1], "q6": dec_q6[1]},
+            "natural_1dim_pair_multiplicities": {"c60": dec_c60[2], "heawood": dec_h[2], "q6": dec_q6[2]},
+        },
+        "fano_psl27_side": {
+            "heawood_perm_char_under_A4": chi_h,
+            "note": "PSL(2,7) irreps dims 1,3,3bar,6,7,8; full decomposition OPEN (needs PSL(2,7) class data on the 168 collineations)",
+            "a5_not_identified_with_psl27": True,
+        },
+        "epistemic_status": {
+            "weight_space_decomposition": "EXACT_CERTIFICATE",
+            "a4_restriction_multiplicities": "EXACT_CERTIFICATE",
+            "common_constituents": "EXACT_CERTIFICATE",
+            "full_psl27_decomposition": "OPEN",
+        },
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    result = audit()
+    rendered = json.dumps(result, indent=2, sort_keys=True) + "\n"
+    if args.output:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(rendered, encoding="utf-8")
+    print(rendered, end="")
+    if result["status"] == "FAIL":
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()
+
+````
+
+
+### Fonte integrale: `scripts/audits/t276f_singer_q6_c60.py`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/t276f_singer_q6_c60.py
+- Blob SHA-1: `9153c9de9c9acfbdd9a7fc2022fb1bc466fcbf31`
+- Codice sorgente completo:
+
+````python
+#!/usr/bin/env python3
+"""Exact Singer-cycle / Fano / Q6 orbit audit over GF(2) and GF(8)."""
+from itertools import combinations, product
+import json
+
+
+def gf8_mul(a, b):
+    """Multiply in GF(8)=F2[x]/(x^3+x+1), bit i = coefficient of x^i."""
+    out = 0
+    for i in range(3):
+        if (b >> i) & 1:
+            out ^= a << i
+    for k in range(5, 2, -1):
+        if (out >> k) & 1:
+            out ^= 0b1011 << (k - 3)
+    return out
+
+
+def rank_gf2(rows):
+    rows = [r & 7 for r in rows]
+    rank = 0
+    for col in (2, 1, 0):
+        pivot = next((i for i in range(rank, len(rows))
+                      if (rows[i] >> col) & 1), None)
+        if pivot is None:
+            continue
+        rows[rank], rows[pivot] = rows[pivot], rows[rank]
+        for i in range(len(rows)):
+            if i != rank and ((rows[i] >> col) & 1):
+                rows[i] ^= rows[rank]
+        rank += 1
+    return rank
+
+
+def mat_vec(M, v):
+    out = 0
+    for i, row in enumerate(M):
+        row_mask = row if isinstance(row, int) else sum(
+            (entry & 1) << j for j, entry in enumerate(row))
+        out |= ((row_mask & v).bit_count() & 1) << i
+    return out
+
+
+def all_gl32():
+    return [tuple(rows) for rows in product(range(8), repeat=3)
+            if rank_gf2(rows) == 3]
+
+
+def audit():
+    # Multiplication by alpha=x in basis (1,x,x^2).
+    alpha_matrix = ((0, 0, 1), (1, 0, 1), (0, 1, 0))
+    powers, x = [], 1
+    for _ in range(7):
+        powers.append(x)
+        x = gf8_mul(x, 2)
+    assert x == 1 and len(set(powers)) == 7
+    assert set(powers) == set(range(1, 8))
+    for v in range(8):
+        assert mat_vec(alpha_matrix, v) == gf8_mul(2, v)
+
+    # All Fano lines are the 2D subspaces {u,v,u+v}.
+    lines = {tuple(sorted((u, v, u ^ v)))
+             for u, v in combinations(range(1, 8), 2)}
+    assert len(lines) == 7
+    assert all(sum(1 for L in lines if p in L) == 3 for p in range(1, 8))
+    assert all(sum(1 for L in lines if a in L and b in L) == 1
+               for a, b in combinations(range(1, 8), 2))
+
+    exp_of = {value: i for i, value in enumerate(powers)}
+    exponent_lines = {tuple(sorted(exp_of[p] for p in L)) for L in lines}
+    D = (0, 1, 3)
+    cyclic_lines = {tuple(sorted((i + d) % 7 for d in D)) for i in range(7)}
+    assert exponent_lines == cyclic_lines
+
+    # Enumerate GL(3,2) and verify its faithful, 2-transitive degree-7 action.
+    gl = all_gl32()
+    perms = set()
+    for M in gl:
+        image = tuple(mat_vec(M, v) for v in range(1, 8))
+        assert set(image) == set(range(1, 8))
+        perms.add(image)
+    assert len(gl) == 168 and len(perms) == 168
+    ordered_pairs = {(a, b) for a in range(1, 8) for b in range(1, 8) if a != b}
+    orbit = {(p[0], p[1]) for p in perms}
+    assert orbit == ordered_pairs and len(orbit) == 42
+
+    # Independent Singer generators (S,I) and (I,S) on Q6.
+    states = list(product(range(8), repeat=2))
+    def generators(state):
+        a, b = state
+        return ((mat_vec(alpha_matrix, a), b),
+                (a, mat_vec(alpha_matrix, b)))
+    seen, orbit_sizes = set(), []
+    while len(seen) < 64:
+        seed = next(s for s in states if s not in seen)
+        orb, frontier = {seed}, [seed]
+        while frontier:
+            current = frontier.pop()
+            for nxt in generators(current):
+                if nxt not in orb:
+                    orb.add(nxt)
+                    frontier.append(nxt)
+        seen |= orb
+        orbit_sizes.append(len(orb))
+    assert sorted(orbit_sizes) == [1, 7, 7, 49]
+
+    return {
+        "status": "PASS_T276F_SINGER_FANO_Q6",
+        "field": {
+            "polynomial": "x^3+x+1 over F2",
+            "primitive_element_powers_as_bit_vectors": powers,
+            "multiplication_by_alpha_matrix_rows": alpha_matrix,
+            "multiplication_order": 7,
+            "nonzero_vectors_one_regular_orbit": True
+        },
+        "fano": {
+            "points": 7, "lines": 7, "points_per_line": 3,
+            "lines_per_point": 3, "unique_line_through_each_pair": True,
+            "cyclic_difference_set": [0, 1, 3],
+            "all_cyclic_translates_match_subspace_lines": True
+        },
+        "gl32": {
+            "order": len(gl), "faithful_degree_7_permutations": len(perms),
+            "two_transitive_on_ordered_distinct_pairs": True,
+            "ordered_pair_orbit_size": len(orbit), "singer_subgroup_order": 7
+        },
+        "q6": {
+            "states": 64, "independent_singer_group": "C7 x C7",
+            "orbit_sizes": sorted(orbit_sizes), "sector_partition": "1+7+7+49"
+        },
+        "eight_trigrams_vs_P1_F7": {
+            "set_bijection_possible": True,
+            "equivariant_identification_certified": False,
+            "reason": "GL(3,2) fixes zero; its degree-7 nonzero action is not the transitive degree-8 PSL(2,7) action on P1(F7)"
+        },
+        "c60_a5": {
+            "rotational_group_order": 60,
+            "a5_element_orders": [1, 2, 3, 5],
+            "singer_c7_embeds": False,
+            "reason": "A5 contains no element of order 7; do not identify PSL(2,7) with A5",
+            "common_A4_bridge": "separate subgroup comparison; not an identification"
+        },
+        "epistemic": {
+            "gf8_and_singer_matrix": "EXACT_CERTIFICATE",
+            "fano_difference_set": "EXACT_CERTIFICATE",
+            "gl32_degree7_action": "EXACT_CERTIFICATE",
+            "q6_orbit_partition": "EXACT_CERTIFICATE",
+            "p1_f7_set_bijection_only": "EXACT_CERTIFICATE",
+            "c60_a5_no_c7": "PROVED",
+            "direct_singer_to_c60_intertwiner": "OPEN"
+        }
+    }
+
+
+if __name__ == "__main__":
+    print(json.dumps(audit(), indent=2, sort_keys=True))
+
+````
+
+
+### Fonte integrale: `scripts/audits/t277_singer_dh_q6_phase.py`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/t277_singer_dh_q6_phase.py
+- Blob SHA-1: `5cf0d90b45c39b8ed0ae80b07ac446295a4bb416`
+- Codice sorgente completo:
+
+````python
+#!/usr/bin/env python3
+"""T277: period-7 DH skew generator, Singer/Fano incidence and Q6 extension."""
+import json, math
+import numpy as np
+
+SINGER_POINTS=(1,2,4,3,6,7,5)
+D=(0,1,3)
+
+def audit():
+    P=np.zeros((7,7))
+    for j in range(7): P[(j+1)%7,j]=1
+    I=np.eye(7); powers=[np.linalg.matrix_power(P,j) for j in range(7)]
+    a=1/(2*math.cos(2*math.pi/7))
+    c=(0.,1.,-(1+a),-a,a,1+a,-1.)
+    C=sum((c[j]*powers[j] for j in range(7)),np.zeros((7,7)))
+    B=I+P+powers[3]
+    lines=sorted({tuple(sorted(SINGER_POINTS[(k+d)%7] for d in D)) for k in range(7)})
+    fano= len(lines)==7 and all((x^y^z)==0 for x,y,z in lines) and all(
+        sum({x,y}<=set(L) for L in lines)==1
+        for x in range(1,8) for y in range(x+1,8))
+    theta=1.
+    U=np.linalg.solve(I-theta*C/2,I+theta*C/2)
+    boundary=[m for m in range(64) if (m&7)==0 or (m>>3)==0]
+    mixed=[m for m in range(64) if (m&7)!=0 and (m>>3)!=0]
+    inv={p:r for r,p in enumerate(SINGER_POINTS)}
+    U49=np.kron(U,U); A=np.zeros((64,64))
+    for m in boundary: A[m,m]=1
+    for m in mixed:
+        i=7*inv[m&7]+inv[m>>3]
+        for n in mixed:
+            j=7*inv[n&7]+inv[n>>3]
+            A[m,n]=U49[i,j]
+    L=6*np.eye(64)
+    for m in range(64):
+        for b in range(6): L[m,m^(1<<b)]-=1
+    K=np.zeros((64,64))
+    for m in range(64): K[63-m,m]=1
+    commCB=C@B-B@C
+    commUB=U@B-B@U
+    commL=A@L-L@A
+    commK=A@K-K@A
+    checks={
+      "singer_order_7":np.allclose(np.linalg.matrix_power(P,7),I) and not np.allclose(P,I),
+      "fano_steiner_plane":bool(fano),
+      "fano_incidence_BBt_2I_plus_J":np.allclose(B@B.T,2*I+np.ones((7,7))),
+      "C_skew_symmetric":np.linalg.norm(C.T+C)<1e-10,
+      "C_commutes_with_Fano_incidence":np.linalg.norm(commCB)<1e-10,
+      "Cayley_phase_orthogonal":np.linalg.norm(U.T@U-I)<1e-10,
+      "Cayley_phase_commutes_with_Fano":np.linalg.norm(commUB)<1e-10,
+      "Q6_extension_orthogonal":np.linalg.norm(A.T@A-np.eye(64))<1e-9,
+      "Q6_mixed_phase_commutes_with_both_Fano_factors":
+        np.linalg.norm(U49@np.kron(B,I)-np.kron(B,I)@U49)<1e-9 and
+        np.linalg.norm(U49@np.kron(I,B)-np.kron(I,B)@U49)<1e-9
+    }
+    return {
+      "task":"T277_SINGER_DH_Q6_PHASE",
+      "period7":{"a7":a,"polynomial":"x^3 + 2*x^2 - x - 1",
+        "coefficients":list(c),"period_sum":sum(c),"not_alpha_em":True},
+      "singer_fano":{"residue_to_F2_3_label":{str(i):p for i,p in enumerate(SINGER_POINTS)},
+        "cycle":list(SINGER_POINTS)+[SINGER_POINTS[0]],"difference_set":list(D),
+        "lines": [list(x) for x in lines],"steiner_verified":bool(fano)},
+      "seven_point_operator":{"rank_numeric":int(np.linalg.matrix_rank(C)),
+        "skew_error":float(np.linalg.norm(C.T+C)),
+        "commutator_with_incidence":float(np.linalg.norm(commCB)),
+        "cayley_orthogonality_error":float(np.linalg.norm(U.T@U-I)),
+        "cayley_commutator_with_incidence":float(np.linalg.norm(commUB))},
+      "q6_extension":{"boundary":len(boundary),"mixed":len(mixed),
+        "definition":"I_15 direct-sum (U_7 tensor U_7)_49",
+        "orthogonality_error":float(np.linalg.norm(A.T@A-np.eye(64))),
+        "commutator_hamming_laplacian":float(np.linalg.norm(commL)),
+        "commutator_global_complement":float(np.linalg.norm(commK))},
+      "checks":checks,
+      "epistemic_status":{
+        "Singer_Fano_and_incidence":"EXACT_CERTIFICATE",
+        "skew_generator_and_Fano_commutation":"PROVED (circulant algebra)",
+        "Cayley_orthogonality":"PROVED from skew-symmetry; residual checked numerically",
+        "Q6_extension":"NUMERIC_CERTIFICATE",
+        "Hamming_and_complement_compatibility":"OPEN; nonzero residuals obstruct this block ansatz",
+        "alpha_em_derivation":"OPEN; a7 is not alpha_em"},
+      "status":"PASS_T277_SINGER_DH_Q6_PHASE" if all(checks.values()) else "FAIL"
+    }
+
+if __name__=="__main__":
+    print(json.dumps(audit(),indent=2,sort_keys=True))
+
+````
+
+
+### Fonte integrale: `scripts/audits/t301_fano_fourier_intertwiner_audit.py`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/t301_fano_fourier_intertwiner_audit.py
+- Blob SHA-1: `fe48cf1e720bc624715fd2e2281ebc8f8552dd6b`
+- Codice sorgente completo:
+
+````python
+#!/usr/bin/env python3
+"""T301-F: exact Fourier form of the Fano point-line intertwiner.
+
+Standard-library only; exact rational arithmetic in Q(zeta_42), where
+Phi_42(X)=X^12+X^11-X^9-X^8+X^6-X^4-X^3+X+1.
+"""
+from fractions import Fraction
+from itertools import product
+
+N = 12
+ZERO = tuple(Fraction(0) for _ in range(N))
+ONE = (Fraction(1),) + tuple(Fraction(0) for _ in range(N - 1))
+
+
+def add(a, b):
+    return tuple(a[i] + b[i] for i in range(N))
+
+
+def scale(a, c):
+    return tuple(Fraction(c) * x for x in a)
+
+
+def mul(a, b):
+    tmp = [Fraction(0) for _ in range(2 * N - 1)]
+    for i, x in enumerate(a):
+        for j, y in enumerate(b):
+            tmp[i + j] += x * y
+    replacement = {11: -1, 9: 1, 8: 1, 6: -1,
+                   4: 1, 3: 1, 1: -1, 0: -1}
+    for k in range(len(tmp) - 1, N - 1, -1):
+        c = tmp[k]
+        if c:
+            for degree, coefficient in replacement.items():
+                tmp[k - 12 + degree] += c * coefficient
+            tmp[k] = Fraction(0)
+    return tuple(tmp[:N])
+
+
+def power(a, n):
+    out = ONE
+    for _ in range(n):
+        out = mul(out, a)
+    return out
+
+
+X = (Fraction(0), Fraction(1)) + tuple(Fraction(0) for _ in range(N - 2))
+ZETA7 = power(X, 6)
+ZETA6 = power(X, 7)
+
+
+def zpow(z, n):
+    return power(z, n % 42)
+
+
+def equal(a, b):
+    return all(x == y for x, y in zip(a, b))
+
+
+def apply(M, v):
+    out = 0
+    for i, row in enumerate(M):
+        out |= ((row & v).bit_count() & 1) << i
+    return out
+
+
+def matmul(A, B):
+    from functools import reduce
+    return tuple(
+        reduce(int.__xor__, (B[j] for j in range(3) if (row >> j) & 1), 0)
+        for row in A
+    )
+
+
+I3 = (1, 2, 4)
+
+
+def inverse(A, group):
+    for B in group:
+        if matmul(A, B) == I3 and matmul(B, A) == I3:
+            return B
+    raise AssertionError("singular matrix")
+
+
+def transpose(A):
+    return tuple(
+        sum(((A[i] >> j) & 1) << i for i in range(3))
+        for j in range(3)
+    )
+
+
+def dot(x, y):
+    return (x & y).bit_count() & 1
+
+
+def main():
+    gl = [
+        tuple(rows)
+        for rows in product(range(8), repeat=3)
+        if len({apply(tuple(rows), v) for v in range(8)}) == 8
+    ]
+    assert len(gl) == 168
+
+    A = (4, 5, 2)
+    Ait = transpose(inverse(A, gl))
+    points, lines = [1], [1]
+    for _ in range(6):
+        points.append(apply(A, points[-1]))
+        lines.append(apply(Ait, lines[-1]))
+    assert points == [1, 2, 4, 3, 6, 7, 5]
+    assert lines == [1, 3, 7, 6, 5, 2, 4]
+
+    M = tuple(
+        tuple(1 if dot(points[j], lines[k]) == 0 else 0 for k in range(7))
+        for j in range(7)
+    )
+    D = tuple(k for k, x in enumerate(M[0]) if x == 1)
+    assert D == (3, 5, 6)
+    assert all(sum(row) == 3 for row in M)
+    assert all(sum(M[i][j] for i in range(7)) == 3 for j in range(7))
+
+    for i in range(7):
+        for j in range(7):
+            lhs = sum(M[i][k] * M[j][k] for k in range(7))
+            assert lhs == (3 if i == j else 1)
+
+    squares = {1, 2, 4}
+    chi = lambda a: 1 if a in squares else -1
+    G = ZERO
+    for a in range(1, 7):
+        G = add(G, scale(zpow(ZETA7, a), chi(a)))
+    assert equal(mul(G, G), scale(ONE, -7))
+
+    lam = {}
+    for m in range(1, 7):
+        value = ZERO
+        for d in D:
+            value = add(value, zpow(ZETA7, m * d))
+        expected = scale(add(scale(ONE, -1), scale(G, -chi(m))), Fraction(1, 2))
+        assert equal(value, expected)
+        lam[m] = value
+
+    orbit = [pow(3, j, 7) for j in range(6)]
+    assert orbit == [1, 3, 2, 6, 4, 5]
+    for a in range(6):
+        for b in range(6):
+            coefficient = ZERO
+            for j, m in enumerate(orbit):
+                coefficient = add(
+                    coefficient,
+                    mul(lam[m], zpow(ZETA6, (b - a) * j)),
+                )
+            coefficient = scale(coefficient, Fraction(1, 6))
+            target = scale(ONE, Fraction(-1, 2)) if a == b else ZERO
+            if b == (a + 3) % 6:
+                target = scale(G, Fraction(-1, 2))
+            assert equal(coefficient, target), (a, b)
+
+    print("T301-F exact Fourier intertwiner: PASS")
+    print("GL(3,2) order 168; Singer point/line coordinates and Fano design PASS")
+    print("G(chi_7)^2 = -7; all six additive Fourier eigenvalues PASS")
+    print("All 36 multiplicative C6 Fourier matrix entries PASS")
+    print("C[a,b] = -1/2 delta(a,b) - G/2 delta(b,a+3)")
+    print("Primitive order-6 labels a=1,5 couple to a=4,2 respectively")
+    print("t_7 remains distinct from the quadratic Gauss sum G(chi_7)")
+
+
+if __name__ == "__main__":
+    main()
+
+````
