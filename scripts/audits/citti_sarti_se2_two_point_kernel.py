@@ -87,7 +87,8 @@ def audit():
     return dict(operator="FP=X1+X2^2",
       group_law="(x,theta)*(u,phi)=(x+R_theta u,theta+phi)",
       kernel_convention="Gamma_t(g,h)=k_t(g^{-1}h)",epistemic_status="NUMERIC",
-      solver={k:v for k,v in sol.items() if k!="density"},
+      solver={k:(v.tolist() if isinstance(v,np.ndarray) else v)
+              for k,v in sol.items() if k!="density"},
       mass_error=abs(sol["mass"]-1),minimum_density=sol["minimum_density"],
       left_translation_invariance_max_error=max(inv_err),
       symmetric_kernel_reciprocity_max_error=max(rec_err),pairs=values,
