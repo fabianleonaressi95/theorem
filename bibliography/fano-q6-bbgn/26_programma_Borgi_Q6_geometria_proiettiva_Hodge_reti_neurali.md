@@ -8579,3 +8579,1004 @@ if __name__ == "__main__":
     main()
 
 ````
+
+
+## Script pertinenti in `scripts/audits/` — sorgente integrale (parte 4)
+
+
+### Fonte integrale: `scripts/audits/t301_mod7_fano_q6_audit.py`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/t301_mod7_fano_q6_audit.py
+- Blob SHA-1: `c5c547eaa740f5bbdde08686dda84d57f1761ddb`
+- Codice sorgente completo:
+
+````python
+#!/usr/bin/env python3
+"""Exact finite checks for T301-A/B/C. Standard library only."""
+from collections import Counter
+from itertools import product
+
+def chi_m3(n):
+    n %= 3
+    return 0 if n == 0 else (1 if n == 1 else -1)
+
+def theta_coeff_formula(n):
+    return 6 * sum(chi_m3(d) for d in range(1, n + 1) if n % d == 0)
+
+def theta_coeff_bruteforce(n):
+    bound = int((2*n)**0.5) + 2
+    return sum(
+        1 for a in range(-bound, bound+1) for b in range(-bound, bound+1)
+        if a*a - a*b + b*b == n
+    )
+
+def poly_mul_mod_phi(a, b):
+    # Z[X]/(Phi_7), Phi_7=1+X+...+X^6.
+    c = [0] * 11
+    for i, ai in enumerate(a):
+        for j, bj in enumerate(b):
+            c[i+j] += ai*bj
+    for k in range(10, 5, -1):
+        v = c[k]
+        if v:
+            for j in range(6):
+                c[k-6+j] -= v
+            c[k] = 0
+    return c[:6]
+
+def chi7(a):
+    a %= 7
+    return 0 if a == 0 else (1 if a in (1, 2, 4) else -1)
+
+def fano_lines():
+    D = (0, 1, 3)
+    return [tuple(sorted(((d+k) % 7 for d in D))) for k in range(7)]
+
+def gf8_mul(a, b):
+    # Bits encode coefficients 1,u,u^2; u^3=u+1.
+    out = 0
+    for i in range(3):
+        if (b >> i) & 1:
+            out ^= a << i
+    for k in range(4, 2, -1):
+        if (out >> k) & 1:
+            out ^= 1 << k
+            out ^= 1 << (k-2)
+            out ^= 1 << (k-3)
+    return out & 7
+
+def gf8_pow(a, n):
+    out = 1
+    for _ in range(n):
+        out = gf8_mul(out, a)
+    return out
+
+def apply_gl3(matrix, v):
+    out = 0
+    for i, row in enumerate(matrix):
+        out |= ((row & v).bit_count() & 1) << i
+    return out
+
+def main():
+    for n in range(1, 41):
+        assert theta_coeff_formula(n) == theta_coeff_bruteforce(n), (
+            n, theta_coeff_formula(n), theta_coeff_bruteforce(n)
+        )
+
+    assert [chi7(a) for a in range(7)] == [0, 1, 1, -1, 1, -1, -1]
+    jacobi = sum(chi7(a) * chi7(1-a) for a in range(7))
+    assert jacobi == 1
+
+    # G=sum chi(a)X^a; reduce X^6=-1-X-...-X^5.
+    G = [0] * 6
+    for a in range(1, 7):
+        if a < 6:
+            G[a] += chi7(a)
+        else:
+            for j in range(6):
+                G[j] -= chi7(a)
+    assert poly_mul_mod_phi(G, G) == [-7, 0, 0, 0, 0, 0]
+
+    lines = fano_lines()
+    assert len(set(lines)) == 7
+    pair_counts = Counter(
+        tuple(sorted(pair))
+        for line in lines
+        for pair in ((line[0], line[1]), (line[0], line[2]), (line[1], line[2]))
+    )
+    assert len(pair_counts) == 21 and set(pair_counts.values()) == {1}
+
+    powers = [gf8_pow(2, k) for k in range(7)]
+    assert powers == [1, 2, 4, 3, 6, 7, 5]
+    assert 1 ^ 2 ^ powers[3] == 0
+
+    fibres = Counter(L ^ R for L, R in product(range(8), repeat=2))
+    assert fibres == {s: 8 for s in range(8)}
+    for L, R in product(range(8), repeat=2):
+        assert (L ^ R) == (R ^ L)
+
+    generators = [
+        (0b010, 0b001, 0b100),
+        (0b001, 0b100, 0b010),
+        (0b011, 0b010, 0b100),
+        (0b001, 0b110, 0b100),
+    ]
+    for M in generators:
+        assert len({apply_gl3(M, v) for v in range(8)}) == 8
+        for L, R in product(range(8), repeat=2):
+            assert apply_gl3(M, L ^ R) == (
+                apply_gl3(M, L) ^ apply_gl3(M, R)
+            )
+
+    print("T301-A/B/C exact audit: PASS")
+    print("theta coefficients checked: n=1..40")
+    print("quadratic Jacobi sum: 1")
+    print("quadratic Gauss sum square in Z[zeta_7]: -7")
+    print("Fano: 7 lines; 21 pairs each lie on exactly one line")
+    print("Q6 syndrome: 8 states per each of 8 fibres")
+    print("channel-swap and diagonal GL(3,2) equivariance: PASS")
+
+if __name__ == "__main__":
+    main()
+
+````
+
+
+### Fonte integrale: `scripts/audits/t301_mod7_gauss_phase_exact.py`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/t301_mod7_gauss_phase_exact.py
+- Blob SHA-1: `41ecc892207ca4d031650979cf00187baf97f339`
+- Codice sorgente completo:
+
+````python
+#!/usr/bin/env python3
+"""Exact period-7 Davenport--Heilbronn character/Gauss-phase certificate.
+
+All arithmetic is exact in Q(zeta_42)=Q(zeta_7,zeta_6), represented as
+Q[X]/Phi_42(X), with zeta_42 represented by X. No floating point or
+third-party dependency is used.
+"""
+from __future__ import annotations
+from fractions import Fraction
+
+DEGREE = 12
+# Phi_42(X)=X^12+X^11-X^9-X^8+X^6-X^4-X^3+X+1.
+# Hence X^12 = -X^11+X^9+X^8-X^6+X^4+X^3-X-1.
+REDUCTION = {
+    11: Fraction(-1), 9: Fraction(1), 8: Fraction(1),
+    6: Fraction(-1), 4: Fraction(1), 3: Fraction(1),
+    1: Fraction(-1), 0: Fraction(-1),
+}
+
+
+def zero():
+    return [Fraction(0) for _ in range(DEGREE)]
+
+
+def one():
+    out = zero()
+    out[0] = Fraction(1)
+    return out
+
+
+def add(a, b):
+    return [x + y for x, y in zip(a, b)]
+
+
+def neg(a):
+    return [-x for x in a]
+
+
+def sub(a, b):
+    return add(a, neg(b))
+
+
+def scale(a, scalar):
+    c = Fraction(scalar)
+    return [x * c for x in a]
+
+
+def mul(a, b):
+    coeff = [Fraction(0) for _ in range(2 * DEGREE - 1)]
+    for i, x in enumerate(a):
+        for j, y in enumerate(b):
+            coeff[i + j] += x * y
+    for k in range(len(coeff) - 1, DEGREE - 1, -1):
+        top = coeff[k]
+        if top:
+            for j, value in REDUCTION.items():
+                coeff[k - DEGREE + j] += top * value
+    return coeff[:DEGREE]
+
+
+def inverse(a):
+    """Solve a*b=1 by exact rational Gaussian elimination."""
+    columns = []
+    for j in range(DEGREE):
+        basis = zero()
+        basis[j] = Fraction(1)
+        columns.append(mul(a, basis))
+    target = one()
+    matrix = [
+        [columns[j][i] for j in range(DEGREE)] + [target[i]]
+        for i in range(DEGREE)
+    ]
+    for col in range(DEGREE):
+        pivot = next((r for r in range(col, DEGREE) if matrix[r][col]), None)
+        if pivot is None:
+            raise ZeroDivisionError("element is not invertible in Q(zeta_42)")
+        matrix[col], matrix[pivot] = matrix[pivot], matrix[col]
+        divisor = matrix[col][col]
+        matrix[col] = [entry / divisor for entry in matrix[col]]
+        for row in range(DEGREE):
+            if row != col and matrix[row][col]:
+                factor = matrix[row][col]
+                matrix[row] = [
+                    matrix[row][j] - factor * matrix[col][j]
+                    for j in range(DEGREE + 1)
+                ]
+    return [matrix[i][-1] for i in range(DEGREE)]
+
+
+def power(a, exponent):
+    if exponent < 0:
+        return power(inverse(a), -exponent)
+    result = one()
+    while exponent:
+        if exponent & 1:
+            result = mul(result, a)
+        a = mul(a, a)
+        exponent //= 2
+    return result
+
+
+def assert_zero(name, value):
+    if value != zero():
+        raise AssertionError(f"{name} failed: {value}")
+    print(f"PASS {name}")
+
+
+def main():
+    zeta42 = zero()
+    zeta42[1] = Fraction(1)
+    zeta7 = power(zeta42, 6)
+    zeta6 = power(zeta42, 7)
+    zeta7_inv = inverse(zeta7)
+    zeta6_inv = inverse(zeta6)
+
+    # alpha = 1/(2 cos(2*pi/7)) = 1/(zeta_7+zeta_7^-1).
+    alpha = inverse(add(zeta7, zeta7_inv))
+    alpha_poly = add(
+        add(power(alpha, 3), scale(power(alpha, 2), 2)),
+        sub(neg(alpha), one()),
+    )
+    assert_zero("alpha^3 + 2 alpha^2 - alpha - 1 = 0", alpha_poly)
+
+    # chi is the primitive order-6 character with chi(3)=zeta_6.
+    powers_of_3 = [1, 3, 2, 6, 4, 5]
+    chi_values = [power(zeta6, j) for j in range(6)]
+    coeff_by_residue = {
+        1: one(),
+        2: neg(add(one(), alpha)),
+        3: neg(alpha),
+        4: alpha,
+        5: add(one(), alpha),
+        6: neg(one()),
+    }
+
+    # Exact C6 Fourier transform of the six periodic coefficients.
+    fourier = []
+    for j in range(6):
+        total = zero()
+        for m, residue in enumerate(powers_of_3):
+            total = add(
+                total,
+                mul(coeff_by_residue[residue], power(zeta6, -j * m)),
+            )
+        fourier.append(scale(total, Fraction(1, 6)))
+
+    sqrt_minus_3 = sub(zeta6, zeta6_inv)
+    i_times_t7 = scale(
+        mul(sqrt_minus_3, add(scale(alpha, 2), one())), Fraction(1, 3)
+    )
+    c1 = scale(add(one(), i_times_t7), Fraction(1, 2))
+    c5 = scale(sub(one(), i_times_t7), Fraction(1, 2))
+    assert_zero("Fourier coefficient c0", fourier[0])
+    assert_zero("Fourier coefficient c2", fourier[2])
+    assert_zero("Fourier coefficient c3", fourier[3])
+    assert_zero("Fourier coefficient c4", fourier[4])
+    assert_zero("Fourier coefficient c1-(1+i*t7)/2", sub(fourier[1], c1))
+    assert_zero("Fourier coefficient c5-(1-i*t7)/2", sub(fourier[5], c5))
+
+    # Primitive order-6 Gauss sum tau(chi), and quadratic Gauss sum g(chi_7).
+    tau = zero()
+    for m, residue in enumerate(powers_of_3):
+        tau = add(tau, mul(chi_values[m], power(zeta7, residue)))
+    legendre = {1: 1, 2: 1, 3: -1, 4: 1, 5: -1, 6: -1}
+    gauss_quadratic = zero()
+    for residue, sign in legendre.items():
+        gauss_quadratic = add(
+            gauss_quadratic, scale(power(zeta7, residue), sign)
+        )
+    assert_zero("quadratic Gauss sum squared plus 7", add(
+        mul(gauss_quadratic, gauss_quadratic), scale(one(), 7)
+    ))
+
+    # Exact root-number relation:
+    # tau(chi) = -i*sqrt(7)*(1-i*t7)/(1+i*t7).
+    # Here i*sqrt(7) is the quadratic Gauss sum and i*t7 is above.
+    phase = mul(
+        neg(gauss_quadratic),
+        mul(sub(one(), i_times_t7), inverse(add(one(), i_times_t7))),
+    )
+    assert_zero("exact order-6 Gauss/root-number phase", sub(tau, phase))
+
+    print("T301-B exact cyclotomic audit: PASS")
+    print("Field: Q(zeta_42), basis 1,zeta_42,...,zeta_42^11")
+    print("f3 Fourier support: characters chi and conjugate chi only")
+    print("Gauss phase: exact, not a floating-point comparison")
+
+
+if __name__ == "__main__":
+    main()
+
+````
+
+
+### Fonte integrale: `scripts/audits/t301_q6_fano_c6_intertwiner_audit.py`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/t301_q6_fano_c6_intertwiner_audit.py
+- Blob SHA-1: `40d5de8e39cc5a1805086ff2f42f37ae71f1a397`
+- Codice sorgente completo:
+
+````python
+#!/usr/bin/env python3
+"""T301-E: exact Q6 / Fano point-line / C6-normalizer audit.
+
+Python standard library only. Matrices are 3x3 over F_2, encoded by
+three 3-bit rows. The two Q6 channels are interpreted as points and
+covectors (lines), with the standard perfect pairing.
+"""
+from itertools import product
+from collections import Counter
+
+
+def apply(M, v):
+    out = 0
+    for i, row in enumerate(M):
+        out |= ((row & v).bit_count() & 1) << i
+    return out
+
+
+def matmul(A, B):
+    rows = []
+    for row in A:
+        rr = 0
+        for j in range(3):
+            if (row >> j) & 1:
+                rr ^= B[j]
+        rows.append(rr)
+    return tuple(rows)
+
+
+I3 = (1, 2, 4)
+
+
+def inverse(A, group):
+    for B in group:
+        if matmul(A, B) == I3 and matmul(B, A) == I3:
+            return B
+    raise AssertionError("matrix is not invertible")
+
+
+def transpose(A):
+    return tuple(
+        sum(((A[i] >> j) & 1) << i for i in range(3))
+        for j in range(3)
+    )
+
+
+def power(A, n):
+    out = I3
+    for _ in range(n):
+        out = matmul(out, A)
+    return out
+
+
+def dot(x, y):
+    return (x & y).bit_count() & 1
+
+
+def main():
+    vectors = range(8)
+    points = tuple(range(1, 8))
+    covectors = tuple(range(1, 8))
+
+    # Enumerate GL(3,2) by its faithful action on all eight vectors.
+    gl = []
+    for M in product(range(8), repeat=3):
+        if len({apply(M, v) for v in vectors}) == 8:
+            gl.append(tuple(M))
+    assert len(gl) == 168
+    orders = Counter()
+    for M in gl:
+        for n in range(1, 8):
+            if power(M, n) == I3:
+                orders[n] += 1
+                break
+    assert orders == Counter({1: 1, 2: 21, 3: 56, 4: 42, 7: 48})
+    assert not any(n == 6 for n in orders)
+
+    # Q6 = F_2^3 x F_2^3: exact 1+7+7+49 split.
+    states = tuple(product(vectors, repeat=2))
+    origin = [(L, R) for L, R in states if L == 0 and R == 0]
+    left = [(L, R) for L, R in states if L != 0 and R == 0]
+    right = [(L, R) for L, R in states if L == 0 and R != 0]
+    mixed = [(L, R) for L, R in states if L != 0 and R != 0]
+    assert (len(origin), len(left), len(right), len(mixed)) == (1, 7, 7, 49)
+
+    # Interpret left as projective points, right as projective lines
+    # (nonzero covectors), and mixed states as ordered point-line pairs.
+    incidence = {(v, r): dot(v, r) == 0 for v in points for r in covectors}
+    assert sum(incidence.values()) == 21
+    assert sum(not flag for flag in incidence.values()) == 28
+    assert all(sum(incidence[v, r] for r in covectors) == 3 for v in points)
+    assert all(sum(incidence[v, r] for v in points) == 3 for r in covectors)
+
+    # Every pair of points lies on exactly one line; equivalently the
+    # Fano 2-(7,3,1) incidence matrix M has M M^T = 2I + J.
+    line_points = {
+        r: {v for v in points if dot(v, r) == 0}
+        for r in covectors
+    }
+    assert all(len(line_points[r]) == 3 for r in covectors)
+    pair_count = Counter()
+    for r in covectors:
+        line = sorted(line_points[r])
+        for i in range(3):
+            for j in range(i + 1, 3):
+                pair_count[tuple((line[i], line[j]))] += 1
+    assert len(pair_count) == 21 and set(pair_count.values()) == {1}
+
+    # Contragradient GL action on points/covectors preserves incidence:
+    # v -> g v, r -> g^{-T} r.
+    for g in gl:
+        git = transpose(inverse(g, gl))
+        for v in points:
+            for r in covectors:
+                assert dot(apply(g, v), apply(git, r)) == dot(v, r)
+
+    # Polarity delta swaps point and line labels and preserves incidence.
+    for v in points:
+        for r in covectors:
+            assert dot(v, r) == dot(r, v)
+
+    # Permutation characters of the two GL(3,2)-orbits on point-line pairs.
+    # A covector is fixed by g precisely when it is fixed by g^{-T}.
+    def element_order(g):
+        for n in range(1, 8):
+            if power(g, n) == I3:
+                return n
+        raise AssertionError("unexpected element order")
+
+    orbit_representatives = {}
+    for n in (1, 2, 4, 3, 7):
+        orbit_representatives[n] = next(g for g in gl if element_order(g) == n)
+
+    fixed_pair_counts = {}
+    for n, g in orbit_representatives.items():
+        g_cov = transpose(inverse(g, gl))
+        fixed_points = [v for v in points if apply(g, v) == v]
+        fixed_covectors = [r for r in covectors if apply(g_cov, r) == r]
+        fixed_flags = sum(dot(v, r) == 0
+                          for v in fixed_points for r in fixed_covectors)
+        fixed_nonflags = sum(dot(v, r) == 1
+                             for v in fixed_points for r in fixed_covectors)
+        fixed_pair_counts[n] = (fixed_flags, fixed_nonflags)
+
+    assert fixed_pair_counts == {
+        1: (21, 28), 2: (5, 4), 4: (1, 0), 3: (0, 1), 7: (0, 0)
+    }
+
+    # Character inner products, using the ordinary irreducible character
+    # table of PSL(3,2) ~= PSL(2,7). Class order is 1,2,4,3,7a,7b.
+    # The two degree-3 characters are conjugate; their order-7 values do
+    # not contribute because both orbit characters vanish on order 7.
+    class_sizes = (1, 21, 42, 56, 24, 24)
+    flag_character = (21, 5, 1, 0, 0, 0)
+    nonflag_character = (28, 4, 0, 1, 0, 0)
+    irreducibles = {
+        "1":  (1, 1, 1, 1, 1, 1),
+        "3a": (3, -1, 1, 0, 0, 0),
+        "3b": (3, -1, 1, 0, 0, 0),
+        "6":  (6, 2, 0, 0, -1, -1),
+        "7":  (7, -1, -1, 1, 0, 0),
+        "8":  (8, 0, 0, -1, 1, 1),
+    }
+
+    def multiplicity(perm_character, irreducible):
+        numerator = sum(class_sizes[i] * perm_character[i] * irreducible[i]
+                        for i in range(6))
+        assert numerator % 168 == 0
+        return numerator // 168
+
+    flag_decomposition = {
+        name: multiplicity(flag_character, chi)
+        for name, chi in irreducibles.items()
+    }
+    nonflag_decomposition = {
+        name: multiplicity(nonflag_character, chi)
+        for name, chi in irreducibles.items()
+    }
+    assert flag_decomposition == {
+        "1": 1, "3a": 0, "3b": 0, "6": 2, "7": 0, "8": 1
+    }
+    assert nonflag_decomposition == {
+        "1": 1, "3a": 0, "3b": 0, "6": 2, "7": 1, "8": 1
+    }
+
+    # The point permutation character is 1 + chi_6; hence the full
+    # 49-state point-line module has decomposition 2*1 + 4*6 + 7 + 2*8.
+    point_character = (7, 3, 1, 1, 0, 0)
+    point_decomposition = {
+        name: multiplicity(point_character, chi)
+        for name, chi in irreducibles.items()
+    }
+    assert point_decomposition == {
+        "1": 1, "3a": 0, "3b": 0, "6": 1, "7": 0, "8": 0
+    }
+
+    # Singer cycle: multiplication by u in F_8, u^3=u+1.
+    A = (4, 5, 2)
+    assert power(A, 7) == I3
+    assert power(A, 1) != I3
+    singer_orbit = [1]
+    for _ in range(6):
+        singer_orbit.append(apply(A, singer_orbit[-1]))
+    assert singer_orbit == [1, 2, 4, 3, 6, 7, 5]
+    powers = {k: power(A, k) for k in range(7)}
+
+    # Full incidence group used here is GL(3,2) plus its polarity coset.
+    # A collineation g conjugates A to gAg^-1.
+    # A duality g*delta conjugates A to g A^{-T} g^-1.
+    A_dual = transpose(inverse(A, gl))
+    normalizer_counts = {}
+    for kind in ("collineation", "duality"):
+        for k in range(1, 7):
+            count = 0
+            target = powers[k]
+            for g in gl:
+                source = A if kind == "collineation" else A_dual
+                conjugate = matmul(matmul(g, source), inverse(g, gl))
+                if conjugate == target:
+                    count += 1
+            normalizer_counts[(kind, k)] = count
+
+    expected = {
+        ("collineation", 1): 7,
+        ("collineation", 2): 7,
+        ("collineation", 3): 0,
+        ("collineation", 4): 7,
+        ("collineation", 5): 0,
+        ("collineation", 6): 0,
+        ("duality", 1): 0,
+        ("duality", 2): 0,
+        ("duality", 3): 7,
+        ("duality", 4): 0,
+        ("duality", 5): 7,
+        ("duality", 6): 7,
+    }
+    assert normalizer_counts == expected
+    assert sum(normalizer_counts.values()) == 42
+    assert all(
+        normalizer_counts[("collineation", k)] +
+        normalizer_counts[("duality", k)] == 7
+        for k in range(1, 7)
+    )
+
+    print("T301-E exact Q6/Fano/C6 audit: PASS")
+    print("GL(3,2) order: 168; element-order counts: {1:1,2:21,3:56,4:42,7:48}")
+    print("Q6 split: 1 + 7 points + 7 lines + 49 ordered point-line pairs")
+    print("Fano mixed sector: 21 incident + 28 nonincident pairs")
+    print("Fixed pair characters by element order (flags, nonflags):")
+    print("  order 1:(21,28), 2:(5,4), 4:(1,0), 3:(0,1), 7:(0,0)")
+    print("Complex permutation modules:")
+    print("  points/lines: 1 + 6")
+    print("  incident flags: 1 + 2*6 + 8")
+    print("  nonincident pairs: 1 + 2*6 + 7 + 8")
+    print("  all 49 pairs: 2*1 + 4*6 + 7 + 2*8")
+    print("Incidence degrees: 3 on each 7-state channel")
+    print("Singer orbit: 1,2,4,3,6,7,5 (all seven nonzero F_8 vectors)")
+    print("Singer normalizer in collineations: 21 = 7*3")
+    print("Singer normalizer with dualities: 42 = 7*6")
+    print("C6 multipliers 1,2,4 are collineations; 3,5,6 are dualities")
+
+
+if __name__ == "__main__":
+    main()
+
+````
+
+
+### Fonte integrale: `scripts/audits/t380_discrete_cartan_coframe_torsion.py`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/t380_discrete_cartan_coframe_torsion.py
+- Blob SHA-1: `9c037460fa6bcb1db5664740188465a7a23810eb`
+- Codice sorgente completo:
+
+````python
+#!/usr/bin/env python3
+"""T380 exact coframe-torsion audit for the heptagonal bipyramid."""
+from fractions import Fraction
+
+
+ZERO = (Fraction(0), Fraction(0), Fraction(0))
+EZ = (Fraction(0), Fraction(0), Fraction(1))
+
+
+def vadd(a, b):
+    return tuple(x + y for x, y in zip(a, b))
+
+
+def vsub(a, b):
+    return tuple(x - y for x, y in zip(a, b))
+
+
+def vscale(s, a):
+    return tuple(s * x for x in a)
+
+
+def edge_coframe(xu, xv):
+    """Geometric edge vector x(v)-x(u)."""
+    return vsub(xv, xu)
+
+
+def audit(epsilon=Fraction(3, 5)):
+    # Exact rational test embedding. The cochain proof is independent of the
+    # chosen coordinates; these coordinates test telescoping/coboundary signs.
+    vertices = {
+        "ap": (Fraction(0), Fraction(0), Fraction(3)),
+        "am": (Fraction(0), Fraction(0), Fraction(-3)),
+        "v0": (Fraction(1), Fraction(0), Fraction(0)),
+        "v1": (Fraction(2), Fraction(1), Fraction(0)),
+        "v2": (Fraction(1), Fraction(2), Fraction(0)),
+        "v3": (Fraction(-1), Fraction(2), Fraction(0)),
+        "v4": (Fraction(-2), Fraction(1), Fraction(0)),
+        "v5": (Fraction(-2), Fraction(-1), Fraction(0)),
+        "v6": (Fraction(1), Fraction(-2), Fraction(0)),
+    }
+
+    theta0 = {}
+    kappa = {}
+    theta_eps = {}
+    for i in range(7):
+        j = (i + 1) % 7
+        vi, vj = f"v{i}", f"v{j}"
+        theta0[f"e{i}"] = edge_coframe(vertices[vi], vertices[vj])
+        kappa[f"e{i}"] = vscale(epsilon / 7, EZ)
+        theta0[f"n{i}"] = edge_coframe(vertices["ap"], vertices[vi])
+        theta0[f"s{i}"] = edge_coframe(vertices["am"], vertices[vi])
+        kappa[f"n{i}"] = ZERO
+        kappa[f"s{i}"] = ZERO
+        theta_eps[f"e{i}"] = vadd(theta0[f"e{i}"], kappa[f"e{i}"])
+        theta_eps[f"n{i}"] = theta0[f"n{i}"]
+        theta_eps[f"s{i}"] = theta0[f"s{i}"]
+
+    # Geometric coframe has zero sum on every oriented triangular boundary.
+    north_torsion = []
+    south_torsion = []
+    for i in range(7):
+        j = (i + 1) % 7
+        n0 = vadd(vadd(theta0[f"n{i}"], theta0[f"e{i}"]),
+                  vscale(Fraction(-1), theta0[f"n{j}"]))
+        s0 = vadd(vadd(theta0[f"s{j}"], vscale(Fraction(-1), theta0[f"e{i}"])),
+                  vscale(Fraction(-1), theta0[f"s{i}"]))
+        assert n0 == ZERO
+        assert s0 == ZERO
+
+        # Cartan torsion d(theta0+kappa) on the oriented faces.
+        tn = vadd(vadd(theta_eps[f"n{i}"], theta_eps[f"e{i}"]),
+                  vscale(Fraction(-1), theta_eps[f"n{j}"]))
+        ts = vadd(vadd(theta_eps[f"s{j}"], vscale(Fraction(-1), theta_eps[f"e{i}"])),
+                  vscale(Fraction(-1), theta_eps[f"s{i}"]))
+        north_torsion.append(tn)
+        south_torsion.append(ts)
+        assert tn == vscale(epsilon / 7, EZ)
+        assert ts == vscale(-epsilon / 7, EZ)
+
+    north_cap = ZERO
+    south_cap = ZERO
+    for t in north_torsion:
+        north_cap = vadd(north_cap, t)
+    for t in south_torsion:
+        south_cap = vadd(south_cap, t)
+
+    equator_geometric_sum = ZERO
+    equator_full_sum = ZERO
+    for i in range(7):
+        equator_geometric_sum = vadd(equator_geometric_sum, theta0[f"e{i}"])
+        equator_full_sum = vadd(equator_full_sum, theta_eps[f"e{i}"])
+
+    assert equator_geometric_sum == ZERO
+    assert north_cap == vscale(epsilon, EZ)
+    assert south_cap == vscale(-epsilon, EZ)
+    assert vadd(north_cap, south_cap) == ZERO
+    assert equator_full_sum == vscale(epsilon, EZ)
+
+    # Discrete Bianchi: d(d kappa)=0. On this 2-complex it is represented by
+    # the cancellation of the oriented total sphere 2-cochain.
+    assert vadd(north_cap, south_cap) == ZERO
+
+    return {
+        "certificate": "T380_DISCRETE_CARTAN_COFRAME_TORSION",
+        "epsilon": str(epsilon),
+        "rotational_connection": "zero",
+        "rotational_curvature": "zero",
+        "north_face_torsion_each": str(epsilon / 7),
+        "south_face_torsion_each": str(-epsilon / 7),
+        "north_cap_burgers": str(north_cap[2]),
+        "south_cap_burgers": str(south_cap[2]),
+        "equatorial_burgers": str(equator_full_sum[2]),
+        "closed_sphere_total": str(vadd(north_cap, south_cap)[2]),
+        "burgers_vector_nonzero": equator_full_sum != ZERO,
+        "burgers_nonzero_iff_epsilon_nonzero": (equator_full_sum != ZERO) == (epsilon != 0),
+        "singer_equivariance": "EXACT_C7_BY_CYCLIC_EDGE_LABEL_SHIFT_AND_AXIAL_INVARIANCE",
+        "epistemic": {
+            "EXACT_CERTIFICATE": [
+                "geometric_edge_coframe_is_closed",
+                "face_cartan_torsion",
+                "cap_and_equatorial_burgers",
+                "zero_rotational_curvature",
+                "closed_sphere_cancellation",
+            ],
+            "OPEN": [
+                "Jitterbug_hinge_induction",
+                "Jessen_linkage_induction",
+                "full_Fano_GL_3_2_equivariance",
+                "Bochner_Weitzenbock_identity",
+            ],
+        },
+    }
+
+
+if __name__ == "__main__":
+    import json
+    print(json.dumps(audit(), indent=2, sort_keys=True))
+    print("T380 discrete Cartan coframe audit: PASS (exact rational core)")
+
+````
+
+
+### Fonte integrale: `scripts/audits/t381_fano_singer_torsion_reduction.py`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/t381_fano_singer_torsion_reduction.py
+- Blob SHA-1: `9b3eaf255daf29cec187b94f0d2f402a78596ee9`
+- Codice sorgente completo:
+
+````python
+#!/usr/bin/env python3
+"""T381 exact Fano-Singer reduction of the T380 axial torsion mode."""
+from fractions import Fraction
+
+
+N = 7
+D = (0, 1, 3)
+
+
+def zero_matrix(n, m):
+    return [[0 for _ in range(m)] for _ in range(n)]
+
+
+def identity(n):
+    a = zero_matrix(n, n)
+    for i in range(n):
+        a[i][i] = 1
+    return a
+
+
+def transpose(a):
+    return [list(row) for row in zip(*a)]
+
+
+def matmul(a, b):
+    bt = transpose(b)
+    return [[sum(x * y for x, y in zip(row, col)) for col in bt] for row in a]
+
+
+def matvec(a, x):
+    return [sum(v * w for v, w in zip(row, x)) for row in a]
+
+
+def matrix_add(a, b):
+    return [[x + y for x, y in zip(ra, rb)] for ra, rb in zip(a, b)]
+
+
+def matrix_scale(c, a):
+    return [[c * x for x in row] for row in a]
+
+
+def fano_incidence():
+    return [[int((j - k) % N in D) for j in range(N)] for k in range(N)]
+
+
+def singer_shift():
+    # (R x)_i = x_(i-1), indices modulo 7.
+    r = zero_matrix(N, N)
+    for i in range(N):
+        r[i][(i - 1) % N] = 1
+    return r
+
+
+def audit(epsilon=Fraction(3, 5)):
+    m = fano_incidence()
+    mt = transpose(m)
+    r = singer_shift()
+    one = [1] * N
+    eye = identity(N)
+    all_ones = [[1] * N for _ in range(N)]
+    expected_gram = matrix_add(matrix_scale(2, eye), all_ones)
+
+    assert all(sum(row) == 3 for row in m)
+    assert all(sum(row) == 3 for row in mt)
+    assert matmul(m, mt) == expected_gram
+    assert matmul(mt, m) == expected_gram
+    assert matmul(m, r) == matmul(r, m)
+    r7 = identity(N)
+    for _ in range(7):
+        r7 = matmul(r7, r)
+    assert r7 == eye
+
+    t_plus = [epsilon / 7] * N
+    t_minus = [-epsilon / 7] * N
+    mt_plus = matvec(m, t_plus)
+    mt_minus = matvec(m, t_minus)
+    assert mt_plus == [3 * epsilon / 7] * N
+    assert mt_minus == [-3 * epsilon / 7] * N
+    assert matvec(m, [t_plus[i] + t_minus[i] for i in range(N)]) == [0] * N
+
+    # Exact spectral checks on the trivial and sum-zero subspaces.
+    assert matvec(expected_gram, one) == [9] * N
+    sum_zero = [1, -1, 0, 0, 0, 0, 0]
+    assert sum(sum_zero) == 0
+    assert matvec(expected_gram, sum_zero) == [2 * x for x in sum_zero]
+
+    return {
+        "certificate": "T381_FANO_SINGER_TORSION_REDUCTION",
+        "epsilon": str(epsilon),
+        "fano_row_degree": 3,
+        "fano_column_degree": 3,
+        "MMt_equals_MtM_equals_2I_plus_J": True,
+        "singer_order": 7,
+        "fano_incidence_commutes_with_singer": True,
+        "north_cap_after_fano": str(mt_plus[0]),
+        "south_cap_after_fano": str(mt_minus[0]),
+        "uniform_mode_eigenvalue_of_MtM": 9,
+        "sum_zero_mode_eigenvalue_of_MtM": 2,
+        "singular_values_multiplicities": {"3": 1, "sqrt(2)": 6},
+        "north_south_total_after_fano": "0",
+        "ordinary_hodge_laplacian_change_from_T380_only": "0",
+        "bochner_with_nontrivial_metric_contorsion": "OPEN",
+        "exact_arithmetic": True,
+    }
+
+
+if __name__ == "__main__":
+    import json
+    print(json.dumps(audit(), indent=2, sort_keys=True))
+    print("T381 Fano-Singer torsion reduction: PASS (exact integer/rational core)")
+
+````
+
+
+### Fonte integrale: `scripts/audits/vesica_tetraktys_fano_q6_commutative_audit.py`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/vesica_tetraktys_fano_q6_commutative_audit.py
+- Blob SHA-1: `5b652ecba1699aeb89288b586c71d3444fd6c396`
+- Codice sorgente completo:
+
+````python
+#!/usr/bin/env python3
+"""Deterministic finite audit for the Vesica–Tetraktys–Fano–Q6 diagram.
+
+This script checks finite combinatorics only. It does not claim that a
+Euclidean Vesica physically generates F_2^3, nor that the classical
+Tetraktys is a Fano plane.
+"""
+from itertools import combinations, product
+import json
+from pathlib import Path
+
+# Classical triangular Tetraktys: barycentric lattice points i+j+k=3.
+T4 = [(i, j, 3-i-j) for i in range(4) for j in range(4-i)]
+assert len(T4) == 10
+
+def collinear(p, q, r):
+    # Work in the affine chart (i,j); barycentric k is dependent.
+    return ((q[0]-p[0])*(r[1]-p[1])
+            - (q[1]-p[1])*(r[0]-p[0])) == 0
+
+tetraktys_triples = [
+    triple for triple in combinations(range(10), 3)
+    if collinear(*(T4[i] for i in triple))
+]
+assert len(tetraktys_triples) == 15
+
+# A Fano 7-subset must carry exactly seven collinear triples, with every
+# unordered pair occurring in exactly one of those triples.
+fano_subsets = []
+for subset in combinations(range(10), 7):
+    subset_set = set(subset)
+    lines = [t for t in tetraktys_triples if set(t) <= subset_set]
+    pair_multiplicity = {
+        pair: sum(set(pair) <= set(line) for line in lines)
+        for pair in combinations(subset, 2)
+    }
+    if len(lines) == 7 and all(n == 1 for n in pair_multiplicity.values()):
+        fano_subsets.append({"points": subset, "lines": lines})
+assert len(list(combinations(range(10), 7))) == 120
+assert fano_subsets == []
+
+# Fano plane from the seven nonzero vectors of F_2^3.
+V = [v for v in product((0, 1), repeat=3) if v != (0, 0, 0)]
+def xor(a, b):
+    return tuple(x ^ y for x, y in zip(a, b))
+FANO_LINES = {
+    frozenset((a, b, xor(a, b)))
+    for a, b in combinations(V, 2)
+}
+assert len(V) == 7 and len(FANO_LINES) == 7
+assert all(sum(set(pair) <= line for line in FANO_LINES) == 1
+           for pair in combinations(V, 2))
+assert all(sum(v in line for line in FANO_LINES) == 3 for v in V)
+
+# Q6 = F_2^3 x F_2^3, partitioned by zero/nonzero status.
+Q6 = list(product(V + [(0, 0, 0)], repeat=2))
+orbit_profile = {
+    "zero_zero": sum(u == (0,0,0) and v == (0,0,0) for u,v in Q6),
+    "left_only": sum(u != (0,0,0) and v == (0,0,0) for u,v in Q6),
+    "right_only": sum(u == (0,0,0) and v != (0,0,0) for u,v in Q6),
+    "mixed": sum(u != (0,0,0) and v != (0,0,0) for u,v in Q6),
+}
+assert orbit_profile == {"zero_zero": 1, "left_only": 7,
+                         "right_only": 7, "mixed": 49}
+assert len(Q6) == 64
+
+# Vesica graph-level control: four canonical circle-intersection endpoints
+# in the established abstract incidence model, with one missing edge.
+vesica_graph = {"vertices": 4, "edges": 5, "graph": "K4-e"}
+assert vesica_graph["edges"] == 5
+
+result = {
+    "schema": "VESICA_TETRAKTYS_FANO_Q6_COMMUTATIVE_AUDIT_v1",
+    "status": {
+        "vesica_to_binary_completion": "CONDITIONAL",
+        "classical_tetraktys_to_fano": "OBSTRUCTED",
+        "fano_incidence": "EXACT",
+        "fano_to_q6_product": "EXACT",
+        "global_geometric_commutativity": "OPEN",
+    },
+    "vesica_control": vesica_graph,
+    "tetraktys": {
+        "points": len(T4),
+        "collinear_triples": len(tetraktys_triples),
+        "seven_subsets_checked": 120,
+        "fano_subsets_found": len(fano_subsets),
+    },
+    "fano": {"points": len(V), "lines": len(FANO_LINES),
+             "pairs_on_exactly_one_line": True,
+             "three_lines_through_each_point": True},
+    "q6": {"states": len(Q6), "partition": list(orbit_profile.values()),
+           "orbit_profile": orbit_profile},
+    "claims_not_made": [
+        "The Vesica canonically generates F_2^3.",
+        "The classical Euclidean Tetraktys is a Fano plane.",
+        "A geometric Vesica-to-Tetraktys map is established.",
+        "The PSU/Anti-Twin physical interpretation is proved.",
+    ],
+}
+out = Path("audits/VESICA_TETRAKTYS_FANO_Q6_COMMUTATIVE.json")
+out.parent.mkdir(parents=True, exist_ok=True)
+out.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+print(json.dumps(result, indent=2, sort_keys=True))
+
+````
