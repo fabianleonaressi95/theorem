@@ -44,3 +44,5 @@ jobs:
           compare(expected, actual)
           print("PASS: numerical spectra match the stored reference within tolerance.")
           PY
+
+# Reproducibility check includes aligned simplex and stalk-metric indexing.
