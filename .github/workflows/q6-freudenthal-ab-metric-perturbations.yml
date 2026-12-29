@@ -45,3 +45,10 @@ jobs:
           print("PASS: all sampled ambient metrics are SPD and all numerical spectral outputs are finite and positive.")
           print("Sampled sign-change brackets:", len(result["sampled_gap_sign_change_brackets"]))
           PY
+
+      - name: Upload perturbation spectra
+        uses: actions/upload-artifact@v4
+        with:
+          name: q6-ab-metric-perturbation-results
+          path: audits/Q6_FREUDENTHAL_AB_METRIC_PERTURBATIONS.json
+          if-no-files-found: error
