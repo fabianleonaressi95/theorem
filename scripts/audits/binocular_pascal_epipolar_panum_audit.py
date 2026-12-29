@@ -145,6 +145,18 @@ def panum_position_gate(X, C_left, C_right, covariance):
     return math.exp(-0.5 * mahalanobis2), delta, mahalanobis2
 
 
+def apply_homography_affine(H, points):
+    """Apply a homography and return affine image coordinates with last entry 1."""
+    H = np.asarray(H, dtype=float)
+    out = []
+    for p in points:
+        q = H @ np.asarray(p, dtype=float)
+        if abs(float(q[2])) < 1e-14:
+            raise ValueError("homography maps a point to infinity")
+        out.append(q / q[2])
+    return np.asarray(out)
+
+
 def projective_transform_points(H, points):
     H = np.asarray(H, dtype=float)
     if H.shape != (3, 3) or abs(float(np.linalg.det(H))) < 1e-12:
@@ -164,7 +176,7 @@ def audit():
     image_right = np.array([project_point(X, C_right) for X in scene])
     F = fundamental_parallel_cameras(C_left, C_right)
     H_plane = planar_homography_parallel(C_left, C_right, z0)
-    predicted_right = projective_transform_points(H_plane, image_left)
+    predicted_right = apply_homography_affine(H_plane, image_left)
     planar_homography_max_error = float(np.max(np.abs(predicted_right-image_right)))
     pascal_left, _ = pascal_hexagon_residual(image_left)
     pascal_right, _ = pascal_hexagon_residual(image_right)
