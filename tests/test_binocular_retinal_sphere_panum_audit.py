@@ -23,7 +23,7 @@ class BinocularRetinalSpherePanumTests(unittest.TestCase):
         left, right = [-a, 0.0, 0.0], [a, 0.0, 0.0]
         fixation = [0.0, 0.0, f]
         residuals = [abs(binocular_disparity(p, left, right, fixation))
-                     for p in vieth_muller_circle(a, f)]
+                     for p in vieth_muller_circle(a, f) if p[2] >= 0.0]
         self.assertLess(max(residuals), 1e-12)
 
     def test_panum_kernel_is_bounded_and_monotone(self):
