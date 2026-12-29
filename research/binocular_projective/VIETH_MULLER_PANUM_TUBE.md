@@ -10,8 +10,7 @@ and let the symmetric fixation point be \(F=(0,0,f)\), with \(f>0\).
 The horizontal Vieth–Müller horopter is the circle through \(C_L,C_R,F\)
 in the plane \(y=0\).
 
-Its centre is \(M=(0,0,c)\), where equidistance from an eye and the fixation
-point gives
+Its centre is \(M=(0,0,c)\), where equidistance gives
 \[
 a^2+c^2=(f-c)^2
 \quad\Longrightarrow\quad
@@ -21,51 +20,65 @@ The radius is
 \[
 \boxed{R=\sqrt{a^2+c^2}=\frac{f^2+a^2}{2f}}.
 \]
-Thus the circle equation and a parameterization are
+Thus
 \[
 x^2+(z-c)^2=R^2,\qquad y=0,
 \]
+with parameterization
 \[
 H(\phi)=(R\sin\phi,0,c+R\cos\phi).
 \]
-Only the visible front arc \(z>0\) is used for the retinal calculation.
+Only the visible front arc \(z>0\) is used for retinal calculations.
 
-## Retinal disparity convention
+## Retinal disparity
 
 For each eye, compute azimuth/elevation of the ray to a scene point and
-subtract the corresponding fixation-ray angles. Write these fovea-relative
-eccentricities as \(e_L(X),e_R(X)\in\mathbb R^2\). In this symmetric
-geometry, corresponding horizontal and vertical retinal eccentricities
-are equal, so define the signed disparity residual
+subtract the corresponding fixation-ray angles. Call these fovea-relative
+eccentricities \(e_L(X),e_R(X)\in\mathbb R^2\). Define
 \[
 \boxed{\delta(X)=e_L(X)-e_R(X)}.
 \]
-On the visible Vieth–Müller arc, \(\delta(H(\phi))=0\) (up to numerical
-roundoff). This is a more precise statement than saying that the two
-absolute azimuths are equal: the comparison is made after each eye's own
-fixation direction has been subtracted.
+On the visible Vieth–Müller arc, \(\delta(H(\phi))=0\), up to numerical
+roundoff. The subtraction is performed after referencing each eye to its
+own fixation direction; it is not a subtraction of unreferenced world angles.
 
-## Panum as a tube in disparity space
+## Panum tube and its physical thickness
 
-Given a positive-definite covariance \(\Sigma\), a convenient model gate is
+For a positive-definite covariance \(\Sigma\), use the model gate
 \[
 W_\Sigma(X)=\exp\!\left(-\frac12\delta(X)^T
 \Sigma^{-1}\delta(X)\right).
 \]
-A fixed confidence contour
+The confidence region
 \[
 \delta(X)^T\Sigma^{-1}\delta(X)\leq k^2
 \]
-pulls back from the two-dimensional retinal-disparity plane to a
-three-dimensional region around the horopter. It is therefore a
-**disparity tube**, not generally a Euclidean tube of constant radius around
-the circle. Its physical thickness can vary with horopter position and
-with the local Jacobian of the disparity map.
+pulls back to a three-dimensional disparity tube around the horopter. It
+need not have constant Euclidean thickness.
 
-The implementation uses an illustrative isotropic angular covariance
-with standard deviation 0.25 degrees. This is solely a numerical example,
-not a physiological estimate of Panum's area. Real tolerance depends on
-eccentricity, stimulus, observer, and direction; calibration is OPEN.
+For a unit scene-space direction \(\nu\) transverse to the horopter, set
+\[
+J_\nu=\left.\frac{d}{ds}\delta(H+s\nu)\right|_{s=0}.
+\]
+The first-order k-sigma half-width along that direction is
+\[
+\boxed{w_k(H,\nu)=\frac{k}{\sqrt{J_\nu^T\Sigma^{-1}J_\nu}}}.
+\]
+The script estimates this derivative by centred finite differences in two
+directions: the horizontal radial normal to the circle and the vertical
+scene direction. These are directional widths, not a claim that the full
+cross-section is circular or isotropic.
+
+At the exact fixation point, the first derivative of vertical disparity
+along the vertical scene direction vanishes by symmetry. The code reports
+that directional first-order width as null (degenerate at first order);
+a higher-order expansion is needed there. This is a geometric degeneracy,
+not evidence of an infinite physiological Panum region.
+
+The implementation uses an illustrative isotropic angular covariance with
+standard deviation 0.25 degrees. It is not a physiological estimate.
+Real Panum tolerance depends on eccentricity, stimulus, observer and
+direction; calibration is OPEN.
 
 ## Reproducibility and epistemic status
 
@@ -77,9 +90,8 @@ pytest -q tests/test_binocular_vieth_muller_panum_tube.py
 
 - **PROVED (geometry):** centre/radius formula for the circle through the
   symmetric eye centres and fixation point.
-- **NUMERIC:** zero retinal-disparity residual on the visible arc, nonzero
-  residual off the horopter, and finite-difference estimates of local
-  physical tube thickness in the chosen pinhole model.
+- **NUMERIC:** zero disparity on the visible arc, nonzero disparity off it,
+  and local directional-width estimates in the pinhole model.
 - **MODEL CHOICE:** Gaussian Panum gate and covariance.
 - **OPEN:** empirical Panum calibration, non-symmetric eye geometry,
   vertical misalignment, eye rotations, optical aberrations and cortical
