@@ -16,7 +16,7 @@ Le carte sono coordinate di rappresentazione; non sono una descrizione anatomica
 
 ## Disparità e Vieth–Müller
 
-Nel modello simmetrico orizzontale, la disparità firmata è definita come somma degli angoli retinici orizzontali locali dei due occhi. Con questa convenzione, il cerchio ideale di Vieth–Müller ha disparità nulla. Il test numerico controlla il residuo su 361 campioni.
+Nel modello simmetrico orizzontale, la disparità firmata è definita come differenza degli angoli retinici orizzontali, espressi con un asse tangente comune orientato verso +x. Con questa convenzione, il cerchio ideale di Vieth–Müller ha disparità nulla. Il test numerico controlla il residuo sull'arco visibile (354 campioni nel set predefinito).
 
 ## Panum
 
