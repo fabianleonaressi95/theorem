@@ -129,3 +129,25 @@ Ogni nuovo risultato va etichettato **PROVED**, **EXACT_CERTIFICATE**, **NUMERIC
 ## F. Materiale precedente incluso in questo fascicolo
 
 La ricostruzione B1–B6 incorpora i contenuti matematici pertinenti dei dossier precedenti 1–21 e del dossier comparativo 25: fascio e pesi B7 sono citati solo quando servono a delimitare il ponte; i dossier Q6 su torsione, algebra esterna, Fano, simmetrie, coomologia, Hodge e Cartan sono riassunti qui in forma autonoma. Per il testo tecnico completo e i certificati sorgente, consultare i dossier numerati nella [cartella del progetto](https://github.com/fabianleonaressi95/theorem/tree/docs/fano-q6-bbgn-dossier-completion/bibliography/fano-q6-bbgn), gli script in `scripts/audits/` e i JSON in `audits/`. Questa sezione è una ricostruzione orientativa, non una trascrizione letterale dei file storici.
+
+
+
+## Appendici documentali integrali e riferimenti di verifica
+
+Le fonti precedenti non sono sostituite da riassunti: le trascrizioni integrali sono raccolte nei tre archivi seguenti, con percorso originale, URL GitHub e SHA del blob per ogni singolo file.
+
+- [Dossier numerati 01–25, copia integrale](29_materiali_integrali_dossier_01_25.md). Per la lettura Q6: dossier 01–06, 14–17, 21 (fibratura Fano) e 25.
+- [Script pertinenti di scripts/audits, copia integrale](30_materiali_integrali_scripts_audits.md): 91 sorgenti tra Python, GAP e shell. Partire da audit_desargues_projective_coordinates.py, audit_fano_theorem.py, q6_bbgn_*, q6_bgn_*, q6_fano_*, q6_kt_*, q6_torsion_exterior_operator.py, t270_fano_q6_representation.py, t276f_singer_q6_c60.py, t277_singer_dh_q6_phase.py e t301_*.
+- [Certificati JSON di audits, copia integrale](31_materiali_integrali_audits_json.md): 46 file JSON, ciascuno con link e SHA alla sorgente.
+
+### Orientamento nel repository dei teoremi
+- [T114 — Q6 gauge-covariant cubical Dirac–Kähler](../../theorems/T114-q6-gauge-covariant-cubical-dirac-kaehler.md)
+- [T190 — Q6 discrete Cartan](../../theorems/T190-q6-discrete-cartan-rt.md)
+- [T197 — Q6 cubical complex and Hodge](../../theorems/T197-q6-cubical-complex-hodge.md)
+- [T198 — bulk–boundary Hodge](../../theorems/T198-q6-bulk-boundary-hodge.md)
+- [T199 — symmetry representation](../../theorems/T199-q6-symmetry-representation.md)
+- [T200 — positivity and spectral gap](../../theorems/T200-q6-positivity-spectral.md)
+- [T201 — kernel/mixed-sector identification](../../theorems/T201-q6-kernel-mixed-identification.md)
+- [T202 — cup product](../../theorems/T202-q6-cup-product.md)
+
+Le etichette epistemiche e i limiti di ciascun risultato restano quelli dei rispettivi dossier e teoremi: gli script sono audit riproducibili, i JSON sono output/certificati, non dimostrazioni automatiche di ogni interpretazione geometrica o neuroscientifica.
