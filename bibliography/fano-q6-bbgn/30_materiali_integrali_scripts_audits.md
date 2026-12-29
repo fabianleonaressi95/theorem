@@ -4124,3 +4124,1084 @@ print("PASS: no incidence-preserving solution exists for the fixed Phi.")
 print("Classification: exact obstruction for this Phi; broader maps remain open.")
 
 ````
+
+
+## `scripts/audits/fano_singer_incidence_gf2.g`
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/fano_singer_incidence_gf2.g · Blob SHA: `4c152a205d59cef3eb08771a5eccc48efc04e06c`
+
+````gap
+# Fano-Singer incidence benchmark over GF(2)
+# GAP 4.11.1; standalone, no external packages.
+#
+# Convention: points/lines are indexed by Z/7Z, D={0,1,3},
+# line k is k+D, and B[k,j]=1 iff j-k is in D (mod 7).
+
+F := GF(2);
+z := Zero(F);
+o := One(F);
+
+B := List([0..6], k ->
+    List([0..6], j ->
+        if Position([0,1,3], (j-k) mod 7) <> fail then o else z fi
+    )
+);
+
+expectedB := [
+ [o,o,z,o,z,z,z],
+ [z,o,o,z,o,z,z],
+ [z,z,o,o,z,o,z],
+ [z,z,z,o,o,z,o],
+ [o,z,z,z,o,o,z],
+ [z,o,z,z,z,o,o],
+ [o,z,o,z,z,z,o]
+];
+if B <> expectedB then Error("incidence matrix does not match convention"); fi;
+
+# Matrix-vector product for a column vector represented as a list.
+MatVec := function(M, v)
+    local out, i, j, s;
+    out := [];
+    for i in [1..Length(M)] do
+        s := Zero(F);
+        for j in [1..Length(v)] do
+            s := s + M[i][j] * v[j];
+        od;
+        Add(out, s);
+    od;
+    return out;
+end;
+
+# Enumerate all 2^7 vectors and compute the right kernel exactly.
+kernelVectors := [];
+for mask in [0..127] do
+    v := List([0..6], j ->
+        if QuoInt(mask, 2^j) mod 2 = 1 then o else z fi
+    );
+    if ForAll(MatVec(B, v), x -> x = z) then
+        Add(kernelVectors, v);
+    fi;
+od;
+
+# Extract a linearly independent basis from the enumerated kernel.
+kernelBasis := [];
+for v in kernelVectors do
+    if RankMat(Concatenation(kernelBasis, [v])) > Length(kernelBasis) then
+        Add(kernelBasis, v);
+    fi;
+od;
+
+expectedKernelBasis := [
+ [o,z,o,o,o,z,z],
+ [o,o,o,z,z,o,z],
+ [z,o,o,o,z,z,o]
+];
+
+if Length(kernelVectors) <> 8 then Error("kernel cardinality is not 8"); fi;
+if RankMat(B) <> 4 then Error("incidence rank is not 4"); fi;
+if Length(kernelBasis) <> 3 then Error("kernel basis dimension is not 3"); fi;
+if RankMat(expectedKernelBasis) <> 3 then Error("listed kernel vectors are dependent"); fi;
+if not ForAll(expectedKernelBasis, v -> ForAll(MatVec(B, v), x -> x = z)) then
+    Error("a displayed kernel vector is not in the right kernel");
+fi;
+if RankMat(Concatenation(expectedKernelBasis, kernelBasis)) <> 3 then
+    Error("displayed and computed kernels do not agree");
+fi;
+
+# Polynomial arithmetic in GF(2), coefficients in ascending degree.
+PolyMul := function(a, b)
+    local c, i, j;
+    c := List([1..Length(a)+Length(b)-1], x -> z);
+    for i in [1..Length(a)] do
+        for j in [1..Length(b)] do
+            c[i+j-1] := c[i+j-1] + a[i] * b[j];
+        od;
+    od;
+    while Length(c) > 1 and c[Length(c)] = z do
+        Remove(c, Length(c));
+    od;
+    return c;
+end;
+
+p1 := [o,o];             # t+1
+p2 := [o,o,z,o];         # t^3+t+1
+p3 := [o,z,o,o];         # t^3+t^2+1
+factorProduct := PolyMul(PolyMul(p1,p2),p3);
+if factorProduct <> [o,z,z,z,z,z,z,o] then
+    Error("factorization of t^7-1 over GF(2) failed");
+fi;
+
+# Each cubic is irreducible iff it has no root in GF(2).
+EvalPolyAt := function(p, a)
+    local value, power, i;
+    value := z;
+    power := o;
+    for i in [1..Length(p)] do
+        value := value + p[i] * power;
+        power := power * a;
+    od;
+    return value;
+end;
+if EvalPolyAt(p2,z)=z or EvalPolyAt(p2,o)=z then
+    Error("t^3+t+1 is reducible");
+fi;
+if EvalPolyAt(p3,z)=z or EvalPolyAt(p3,o)=z then
+    Error("t^3+t^2+1 is reducible");
+fi;
+
+# Verify the row/column regularity of the Fano incidence structure.
+if not ForAll(B, row -> Number(row, x -> x=o) = 3) then
+    Error("some line does not contain exactly three points");
+fi;
+if not ForAll([1..7], j -> Number([1..7], i -> B[i][j]=o) = 3) then
+    Error("some point does not lie on exactly three lines");
+fi;
+
+Print("FANO_SINGER_GF2: PASS\n");
+Print("rank(B) = ", RankMat(B), "\n");
+Print("kernel dimension = ", Length(kernelBasis), "\n");
+Print("kernel cardinality = ", Length(kernelVectors), "\n");
+Print("kernel basis (rows) = ", expectedKernelBasis, "\n");
+Print("factorization (ascending coefficients) = (1+t)(1+t+t^3)(1+t^2+t^3)\n");
+
+````
+
+
+## `scripts/audits/fano_singer_incidence_rank_obstruction.py`
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/fano_singer_incidence_rank_obstruction.py · Blob SHA: `b6f327cac43d0c4148280269adecc30b0131e0f4`
+
+````python
+#!/usr/bin/env python3
+"""Exact rank and C7-Fourier audit for the two 14x21 incidence operators.
+
+Standard library only. Run:
+    python3 scripts/audits/fano_singer_incidence_rank_obstruction.py
+"""
+from itertools import combinations
+
+N = 7
+SHIFTS = (0, 1, 3)
+FLAGS = [(i, a) for i in range(N) for a in range(3)]
+
+# R_F: Heawood vertex (point/line) versus Fano flag incidence.
+RF = [[0] * 21 for _ in range(14)]
+for k, (i, a) in enumerate(FLAGS):
+    RF[(i + SHIFTS[a]) % N][k] = 1
+    RF[N + i][k] = 1
+
+# B: bipyramid face versus edge incidence.
+# Rows F_0+..F_6+, F_0-..F_6-; columns e,t,b families.
+B = [[0] * 21 for _ in range(14)]
+for i in range(N):
+    B[i][i] = 1
+    B[N + i][i] = 1
+    B[(i - 1) % N][N + i] = 1
+    B[i][N + i] = 1
+    B[N + (i - 1) % N][2 * N + i] = 1
+    B[N + i][2 * N + i] = 1
+
+
+def det_bareiss(matrix):
+    """Exact determinant over Z using fraction-free Bareiss elimination."""
+    a = [row[:] for row in matrix]
+    n = len(a)
+    sign = 1
+    previous = 1
+    for k in range(n - 1):
+        if a[k][k] == 0:
+            pivot = next((r for r in range(k + 1, n) if a[r][k]), None)
+            if pivot is None:
+                return 0
+            a[k], a[pivot] = a[pivot], a[k]
+            sign = -sign
+        pivot_value = a[k][k]
+        for i in range(k + 1, n):
+            for j in range(k + 1, n):
+                numerator = a[i][j] * pivot_value - a[i][k] * a[k][j]
+                assert numerator % previous == 0
+                a[i][j] = numerator // previous
+        for i in range(k + 1, n):
+            a[i][k] = 0
+        previous = pivot_value
+    return sign * a[n - 1][n - 1]
+
+
+def submatrix(matrix, rows, cols):
+    return [[matrix[i][j] for j in cols] for i in rows]
+
+
+# Upper bound rank(RF) <= 13: the signed all-ones row relation.
+left_relation = [1] * N + [-1] * N
+assert all(sum(left_relation[r] * RF[r][c] for r in range(14)) == 0
+           for c in range(21))
+
+# Lower bound rank(RF) >= 13: explicit 13x13 minor has determinant 1.
+rf_rows = tuple(range(13))
+rf_cols = (0, 1, 2, 3, 4, 5, 6, 8, 9, 11, 12, 15, 18)
+rf_minor_det = det_bareiss(submatrix(RF, rf_rows, rf_cols))
+assert rf_minor_det == 1
+assert len(left_relation) == 14
+
+# Lower bound rank(B) >= 14: explicit 14x14 minor has determinant -2.
+b_cols = tuple(range(14))
+b_minor_det = det_bareiss(submatrix(B, range(14), b_cols))
+assert b_minor_det == -2
+assert all(sum(row) == 3 for row in B)
+assert all(sum(B[r][c] for r in range(14)) == 2 for c in range(21))
+
+# C7 Fourier blocks, with z a seventh root of unity.
+# RF_k = [[1,z^-k,z^-3k],[1,1,1]]:
+# rank 1 for k=0 and rank 2 for k=1,...,6.
+# B_k = [[1,1+z^k,0],[1,0,1+z^k]]:
+# rank 2 for every k=0,...,6; 1+z^k cannot vanish for a 7th root.
+# These symbolic facts yield ranks 13 and 14, respectively.
+
+print("PASS: R_F has the signed all-ones left-kernel relation.")
+print(f"PASS: explicit 13x13 minor det={rf_minor_det}; rank(R_F)=13.")
+print(f"PASS: explicit 14x14 minor det={b_minor_det}; rank(B)=14.")
+print("PASS: row/column degrees of B are 3 and 2.")
+print("FOURIER: rank(R_F,k) = 1 (k=0), 2 (k=1,...,6).")
+print("FOURIER: rank(B,k) = 2 for every k=0,...,6.")
+print("THEOREM: no invertible U,V can satisfy U R_F = B V.")
+
+````
+
+
+## `scripts/audits/fano_singer_integer_factorization_lattice_audit.py`
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/fano_singer_integer_factorization_lattice_audit.py · Blob SHA: `5b29820148751eef2e7f100f7b287080f108930d`
+
+````python
+#!/usr/bin/env python3
+"""Standard-library audit for the integer parametrization of C7 intertwiners.
+
+The proof of completeness is algebraic and is recorded in the accompanying
+Markdown note. This executable checks the three cyclic difference vectors,
+the parametrized equations on a finite exhaustive box, and the support of
+the previously displayed b=0 solution.
+"""
+from itertools import product
+
+N = 7
+SHIFTS = (0, 1, 3)
+EXPECTED_X = (
+    (0, 0, 0, 0, 0, 0, 0),
+    (-1, 0, 1, -1, 1, -1, 1),
+    (-1, 0, 0, 0, 1, -1, 1),
+)
+
+def delta(d, target):
+    return int(d == target)
+
+def check_x(s, x):
+    return all(x[d] + x[(d + 1) % N] == delta(d, s) - delta(d, 0)
+               for d in range(N))
+
+for s, x in zip(SHIFTS, EXPECTED_X):
+    assert check_x(s, x)
+
+# Exhaustively check the parametrization on all b in {-1,0,1}^7.
+tested = 0
+for s, x in zip(SHIFTS, EXPECTED_X):
+    for b in product((-1, 0, 1), repeat=N):
+        t = tuple(b[d] + x[d] for d in range(N))
+        e = tuple(delta(d, 0) - b[d] - b[(d + 1) % N]
+                  for d in range(N))
+        for d in range(N):
+            assert e[d] + t[d] + t[(d + 1) % N] == delta(d, s)
+            assert e[d] + b[d] + b[(d + 1) % N] == delta(d, 0)
+        tested += 1
+
+# b=0 is the displayed solution; count nonzero cyclic coefficients.
+support = 0
+for x in EXPECTED_X:
+    b = (0,) * N
+    t = x
+    e = tuple(delta(d, 0) for d in range(N))
+    support += sum(v != 0 for v in e)
+    support += sum(v != 0 for v in t)
+    support += sum(v != 0 for v in b)
+
+assert support == 13
+assert 7 * support == 91
+print("PASS: integer C7 factorization parametrization")
+print("checked 3 * 3^7 =", tested, "finite parameter choices")
+print("b=0 solution: 13 nonzero cyclic coefficients; 91 matrix entries")
+print("minimum support remains OPEN")
+
+````
+
+
+## `scripts/audits/heptagonal_bipyramid_hodge_audit.py`
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/heptagonal_bipyramid_hodge_audit.py · Blob SHA: `90e296d488d816913ecf499d8904c755f2288e9f`
+
+````python
+#!/usr/bin/env python3
+"""Matrix audit for the vesica heptagonal bipyramid. Requires Python 3 + NumPy.
+
+Chain identities/ranks use exact integer/rational arithmetic. Spectral and
+weighted-Hodge checks are floating-point cross-checks at a=1, not proofs.
+"""
+from fractions import Fraction
+import math
+import numpy as np
+
+N, S = 0, 1
+V = lambda k: 2 + k % 7
+EDGES = ([(V(k), V(k+1)) for k in range(7)]
+         + [(N, V(k)) for k in range(7)]
+         + [(S, V(k)) for k in range(7)])
+FACES = ([(N, V(k), V(k+1)) for k in range(7)]
+         + [(S, V(k+1), V(k)) for k in range(7)])
+
+
+def zeros(m, n):
+    return [[0]*n for _ in range(m)]
+
+
+def transpose(A):
+    return [list(row) for row in zip(*A)]
+
+
+def mm(A, B):
+    BT = transpose(B)
+    return [[sum(x*y for x, y in zip(row, col)) for col in BT] for row in A]
+
+
+def rank_q(A):
+    M = [[Fraction(x) for x in row] for row in A]
+    if not M:
+        return 0
+    m, n, r = len(M), len(M[0]), 0
+    for c in range(n):
+        p = next((i for i in range(r, m) if M[i][c]), None)
+        if p is None:
+            continue
+        M[r], M[p] = M[p], M[r]
+        q = M[r][c]
+        M[r] = [x/q for x in M[r]]
+        for i in range(m):
+            if i != r and M[i][c]:
+                q = M[i][c]
+                M[i] = [x-q*y for x, y in zip(M[i], M[r])]
+        r += 1
+        if r == m:
+            break
+    return r
+
+
+def edge_index(e):
+    for j, (a, b) in enumerate(EDGES):
+        if e == (a, b):
+            return j, 1
+        if e == (b, a):
+            return j, -1
+    raise AssertionError(f"missing edge {e}")
+
+
+def face_index(f):
+    for j, (a, b, c) in enumerate(FACES):
+        if f in ((a,b,c), (b,c,a), (c,a,b)):
+            return j, 1
+        if f in ((a,c,b), (c,b,a), (b,a,c)):
+            return j, -1
+    raise AssertionError(f"missing face {f}")
+
+
+def boundaries():
+    d1 = zeros(9, 21)
+    for j, (u, v) in enumerate(EDGES):
+        d1[u][j], d1[v][j] = -1, 1
+    d2 = zeros(21, 14)
+    for j, (a, b, c) in enumerate(FACES):
+        for e, coeff in (((b,c),1), ((a,c),-1), ((a,b),1)):
+            i, sign = edge_index(e)
+            d2[i][j] += coeff*sign
+    return d1, d2
+
+
+def signed_perm(items, image, index):
+    P = zeros(len(items), len(items))
+    for old, item in enumerate(items):
+        new, sign = index(image(item))
+        P[new][old] = sign
+    return P
+
+
+def check_zero(M, label):
+    assert all(x == 0 for row in M for x in row), label
+
+
+def main():
+    d1, d2 = boundaries()
+    check_zero(mm(d1, d2), "d1*d2 != 0")
+    assert rank_q(d1) == 8
+    assert rank_q(d2) == 13
+    check_zero(mm(d2, [[1] for _ in range(14)]),
+               "sum of oriented faces is not a cycle")
+
+    # Exact sign regression: D_k=[S,V_(k+1),V_k].
+    for k in range(7):
+        got = {i:d2[i][7+k] for i in range(21) if d2[i][7+k]}
+        want = {k:-1, 14+k:-1, 14+(k+1)%7:1}
+        assert got == want, (k, got, want)
+
+    # V indices are 2,...,8, so rotate k -> k+1.
+    def singer_v(v):
+        return v if v < 2 else V((v-2)+1)
+    p0 = signed_perm(list(range(9)), singer_v, lambda v:(v,1))
+    p1 = signed_perm(EDGES, lambda e:(singer_v(e[0]),singer_v(e[1])),
+                     edge_index)
+    p2 = signed_perm(FACES, lambda f:tuple(singer_v(v) for v in f),
+                     face_index)
+    assert mm(d1,p1) == mm(p0,d1)
+    assert mm(d2,p2) == mm(p1,d2)
+
+    def ns_v(v):
+        return S if v == N else N if v == S else v
+    q0 = signed_perm(list(range(9)), ns_v, lambda v:(v,1))
+    q1 = signed_perm(EDGES, lambda e:(ns_v(e[0]),ns_v(e[1])), edge_index)
+    q2 = signed_perm(FACES, lambda f:tuple(ns_v(v) for v in f), face_index)
+    assert mm(d1,q1) == mm(q0,d1)
+    assert mm(d2,q2) == mm(q1,d2)
+
+    d1n, d2n = np.array(d1,float), np.array(d2,float)
+    ce = 1/(4*math.sin(math.pi/7)**2)
+    cn = 4/7
+    ginv = np.diag([ce]*7+[cn]*14)
+    g = np.diag([1/ce]*7+[1/cn]*14)
+    L0 = d1n @ ginv @ d1n.T
+    got = np.linalg.eigvalsh(L0)
+    want = sorted([0,7*cn,9*cn] + [
+        2*ce*(1-math.cos(2*math.pi*m/7))+2*cn
+        for m in (1,2,3) for _ in range(2)])
+    err_l0 = float(np.max(np.abs(got-want)))
+    assert err_l0 < 1e-10
+
+    A = np.zeros((9,21))
+    for j,(u,v) in enumerate(EDGES):
+        A[u,j] = A[v,j] = 1
+    got = np.linalg.eigvalsh(A @ A.T)
+    want = sorted([7,(13-math.sqrt(57))/2,(13+math.sqrt(57))/2] + [
+        4+2*math.cos(2*math.pi*m/7)
+        for m in (1,2,3) for _ in range(2)])
+    err_gram = float(np.max(np.abs(got-want)))
+    assert err_gram < 1e-10
+
+    delta1 = d1n.T @ d1n @ ginv + g @ d2n @ d2n.T
+    defect = float(np.max(np.abs(ginv @ delta1-delta1.T @ ginv)))
+    assert defect < 1e-10
+    hodge_eigs = np.linalg.eigvalsh(ginv @ delta1)
+    assert hodge_eigs[0] > 1e-9
+
+    print("PASS d1*d2=0; exact integer arithmetic")
+    print("PASS ranks 8 and 13; exact rational arithmetic")
+    print("PASS sum of all 14 oriented faces is a 2-cycle")
+    print("PASS lower-face sign: -e_k-s_k+s_(k+1)")
+    print("PASS Singer C7 equivariance in dimensions 0,1,2")
+    print("PASS north-south exchange is a signed chain map")
+    print(f"PASS L0 spectrum; max error {err_l0:.3e}")
+    print(f"PASS incidence Gram spectrum; max error {err_gram:.3e}")
+    print(f"PASS H1-self-adjoint Delta1; defect {defect:.3e}")
+    print(f"PASS Delta1 numerical positive definiteness; min {hodge_eigs[0]:.12g}")
+    print("NOTE spectral checks are floating-point at a=1")
+
+
+if __name__ == "__main__":
+    main()
+
+````
+
+
+## `scripts/audits/q6_b7_affine_reconstruction_stdlib.py`
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/q6_b7_affine_reconstruction_stdlib.py · Blob SHA: `9c456ba23145cc5cc04f41c31c6b60f7f84b5313`
+
+````python
+#!/usr/bin/env python3
+"""Exact, stdlib-only affine certificate for the heptagonal bipyramid B7.
+
+Certifies rational coordinates, cyclic order, all 14 supporting facets,
+incidence counts, Euler characteristic, and vertex degrees.
+It intentionally does not compute sheaf curvature: that requires the
+paper's parallel-neighbor lists and restriction-map convention to be audited.
+"""
+from fractions import Fraction as F
+
+N = 7
+ts = [F(k) for k in (-3, -2, -1, 0, 1, 2, 3)]
+def p(t):
+    d = 1 + t*t
+    return ((1-t*t)/d, 2*t/d, F(0))
+v = [p(t) for t in ts]
+A, B = (F(0), F(0), F(1)), (F(0), F(0), F(-1))
+names = ["A", "B"] + [f"v{i}" for i in range(N)]
+coords = {"A": A, "B": B, **{f"v{i}": v[i] for i in range(N)}}
+
+def sub(x, y):
+    return tuple(x[i]-y[i] for i in range(3))
+def det(a, b, c):
+    return (a[0]*(b[1]*c[2]-b[2]*c[1])
+          - a[1]*(b[0]*c[2]-b[2]*c[0])
+          + a[2]*(b[0]*c[1]-b[1]*c[0]))
+
+assert len(set(v)) == 7
+assert all(x*x+y*y == 1 and z == 0 for x,y,z in v)
+
+faces = []
+for i in range(N):
+    faces.append(("A", f"v{i}", f"v{(i+1)%N}"))
+for i in range(N):
+    faces.append(("B", f"v{(i+1)%N}", f"v{i}"))
+
+for f in faces:
+    p0,p1,p2 = (coords[x] for x in f)
+    ds = [det(sub(p1,p0), sub(p2,p0), sub(coords[x],p0))
+          for x in names if x not in f]
+    assert all(d < 0 for d in ds) or all(d > 0 for d in ds)
+
+edges = set()
+for i in range(N):
+    edges.add(frozenset((f"v{i}", f"v{(i+1)%N}")))
+    edges.add(frozenset(("A", f"v{i}")))
+    edges.add(frozenset(("B", f"v{i}")))
+assert len(names) == 9 and len(edges) == 21 and len(faces) == 14
+
+incidence = {e: sum(set(e).issubset(set(f)) for f in faces) for e in edges}
+assert all(k == 2 for k in incidence.values())
+degrees = {x: sum(x in e for e in edges) for x in names}
+assert degrees["A"] == degrees["B"] == 7
+assert all(degrees[f"v{i}"] == 4 for i in range(N))
+assert len(names)-len(edges)+len(faces) == 2
+
+print("AFFINE B7 CERTIFICATE: PASS")
+print("coordinates: rational; seven equatorial points on unit circle")
+print("strict supporting triangular facets:", len(faces))
+print("V,E,F:", len(names), len(edges), len(faces))
+print("each edge belongs to two facets: PASS")
+print("vertex degrees:", degrees)
+print("Euler characteristic:", len(names)-len(edges)+len(faces))
+print("No sheaf-curvature claim is made by this script.")
+
+````
+
+
+## `scripts/audits/q6_b7_bgtd_connection_spectrum.py`
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/q6_b7_bgtd_connection_spectrum.py · Blob SHA: `e88e8724d78896ec61ab562821d5b633a6791dd7`
+
+````python
+#!/usr/bin/env python3
+"""Compute BGTD discrete Levi-Civita connection on the embedded heptagonal bipyramid.
+
+Embedding: regular unit heptagon in z=0, apices (0,0,+1) and (0,0,-1).
+Dual points: barycentres of triangles.
+Implements the BGTD supplemental Algorithm 2 and Eq. (10) offset.
+Outputs 21 oriented connection angles and the spectrum of the associated
+SO(2)-twisted degree-one sheaf Laplacian.
+
+Dependencies: numpy only.
+"""
+import json
+import math
+import numpy as np
+
+N = 7
+Q = [1., 6., 11., 8., 11., 6., 1.]
+QA = QB = 3.
+TAU = 2.0 * math.pi
+J = np.array([[0., -1.], [1., 0.]])
+
+# Vertex indices A=0, B=1, v_i=2+i.
+verts = {0: np.array([0., 0., 1.]), 1: np.array([0., 0., -1.])}
+for i in range(N):
+    t = TAU * i / N
+    verts[2+i] = np.array([math.cos(t), math.sin(t), 0.])
+
+# Oriented outward faces; U_i=[A,v_i,v_{i+1}], L_i=[B,v_{i+1},v_i].
+faces = []
+for i in range(N):
+    j = (i+1) % N
+    faces.append((0, 2+i, 2+j))
+for i in range(N):
+    j = (i+1) % N
+    faces.append((1, 2+j, 2+i))
+
+def norm(x):
+    return float(np.linalg.norm(x))
+
+def corner_angle(a, b):
+    c = np.dot(a, b) / (norm(a)*norm(b))
+    return math.acos(max(-1., min(1., float(c))))
+
+def face_frame(face):
+    p0, p1, p2 = (verts[k] for k in face)
+    ex = (p1-p0) / norm(p1-p0)
+    normal = np.cross(p1-p0, p2-p0)
+    normal /= norm(normal)
+    ey = np.cross(normal, ex)
+    return ex, ey
+
+frames = {f: face_frame(f) for f in faces}
+# Vertex angle sums Phi and defects K on the closed triangulated sphere.
+Phi = {v: 0. for v in verts}
+for f in faces:
+    for s in range(3):
+        v, a, b = f[s], f[(s+1)%3], f[(s+2)%3]
+        Phi[v] += corner_angle(verts[a]-verts[v], verts[b]-verts[v])
+K = {v: TAU-Phi[v] for v in verts}
+
+# Enumerate primal edges in the same order as T386.3.
+edges = []
+for i in range(N):
+    edges.append((2+i, 2+(i+1)%N, "e", i))
+for i in range(N):
+    edges.append((0, 2+i, "a", i))
+for i in range(N):
+    edges.append((1, 2+i, "b", i))
+
+def oriented_boundary(face):
+    return [(face[s], face[(s+1)%3]) for s in range(3)]
+
+def planar_triangle_point(pu, pv, pw_len_u, pw_len_v, sign):
+    L = norm(pv-pu)
+    x = (pw_len_u**2 + L**2 - pw_len_v**2)/(2*L)
+    y2 = max(0., pw_len_u**2-x*x)
+    return np.array([x, sign*math.sqrt(y2)])
+
+# For each edge get left face (boundary u->v) and right face (v->u),
+# then unfold the two incident triangles into a common plane.
+records = []
+dual_area_at_vertex = {v: 0. for v in verts}
+for u, v, typ, idx in edges:
+    left = right = None
+    for f in faces:
+        bd = oriented_boundary(f)
+        if (u, v) in bd:
+            left = f
+        if (v, u) in bd:
+            right = f
+    if left is None or right is None:
+        raise RuntimeError(f"edge {(u,v)} does not have two oriented incident faces")
+    k = next(x for x in left if x not in (u,v))
+    ell = next(x for x in right if x not in (u,v))
+    pu3, pv3 = verts[u], verts[v]
+    L = norm(pv3-pu3)
+    pk = planar_triangle_point(np.zeros(2), np.array([L,0.]),
+        norm(verts[k]-pu3), norm(verts[k]-pv3), +1.)
+    pl = planar_triangle_point(np.zeros(2), np.array([L,0.]),
+        norm(verts[ell]-pu3), norm(verts[ell]-pv3), -1.)
+    pu = np.zeros(2); pv = np.array([L,0.])
+    cL = (pu+pv+pk)/3.
+    cR = (pu+pv+pl)/3.
+    viL, viR = cL-pu, cR-pu
+    vjL, vjR = cL-pv, cR-pv
+    cross_i = float(viR[0]*viL[1]-viR[1]*viL[0])
+    cross_j = float(vjL[0]*vjR[1]-vjL[1]*vjR[0])
+    Aui = 0.5*abs(cross_i)
+    Avj = 0.5*abs(cross_j)
+    phi_u = math.atan2(abs(cross_i), float(np.dot(viL,viR)))
+    phi_v = math.atan2(abs(cross_j), float(np.dot(vjL,vjR)))
+    dual_area_at_vertex[u] += Aui
+    dual_area_at_vertex[v] += Avj
+
+    # BGTD Algorithm 2: hinge connection in the chosen oriented face frames.
+    exL, eyL = frames[left]
+    exR, eyR = frames[right]
+    dL = verts[v]-verts[u]
+    dR = verts[u]-verts[v]
+    zL = complex(float(np.dot(dL,exL)), float(np.dot(dL,eyL)))
+    zR = complex(float(np.dot(dR,exR)), float(np.dot(dR,eyR)))
+    eta = math.atan2((-zL/zR).imag, (-zL/zR).real)
+
+    records.append(dict(u=u,v=v,typ=typ,idx=idx,left=left,right=right,
+        Aui=Aui,Avj=Avj,phi_u=phi_u,phi_v=phi_v,eta=eta))
+
+# BGTD Eq. (10): alpha^LC = eta + lambda, with barycentric dual.
+alpha = []
+for r in records:
+    u,v = r["u"],r["v"]
+    denom = r["Aui"]+r["Avj"]
+    lam = (
+        (r["Aui"]/dual_area_at_vertex[u])*K[u]
+        -(r["Avj"]/dual_area_at_vertex[v])*K[v]
+        -r["phi_u"]*K[u]/Phi[u]
+        +r["phi_v"]*K[v]/Phi[v]
+    )/denom
+    r["lambda"] = lam
+    r["alpha_lc"] = r["eta"]+lam
+    alpha.append(r["alpha_lc"])
+
+# Assemble the associated rank-two sheaf differentials.
+# Edge frame = left-face frame. BGTD alpha maps right-frame coordinates
+# to left-frame coordinates; hence edge->right-face restriction uses R(-alpha).
+def rot(a):
+    c,s = math.cos(a),math.sin(a)
+    return np.array([[c,-s],[s,c]])
+
+I = np.eye(2)
+# Face adjacency carries the same BGTD connection used on edge->face maps.
+# BGTD alpha maps right-face coordinates to left-face coordinates.
+face_adj = {f: [] for f in faces}
+for r, a in zip(records, alpha):
+    L, R = r["left"], r["right"]
+    face_adj[R].append((L, rot(a)))
+    face_adj[L].append((R, rot(-a)))
+
+def vertex_reference_face(v):
+    return next(f for f in faces if v in f)
+
+def transport_between_faces(v, source, target):
+    """Parallel transport in the dual star of v, source-frame -> target-frame."""
+    if source == target:
+        return I.copy()
+    queue = [source]
+    parent = {source: None}
+    step = {}
+    for cur in queue:
+        for nxt, T in face_adj[cur]:
+            if v not in nxt or nxt in parent:
+                continue
+            parent[nxt] = cur
+            step[nxt] = T
+            queue.append(nxt)
+    if target not in parent:
+        raise RuntimeError(f"no dual-star path at vertex {v}")
+    path = []
+    cur = target
+    while cur != source:
+        path.append((cur, step[cur]))
+        cur = parent[cur]
+    P = I.copy()
+    for _, T in reversed(path):
+        P = T @ P
+    return P
+
+# A vertex stalk is framed by its canonical first incident face.
+# An edge stalk is framed by its left face. D0 therefore includes the
+# BGTD parallel transport along the vertex dual star to that left face.
+D0 = np.zeros((42,18))
+D1 = np.zeros((28,42))
+qv = {0: QA, 1: QB}
+qv.update({2+i: Q[i] for i in range(N)})
+for edge_id, r in enumerate(records):
+    u,v = r["u"],r["v"]
+    left = r["left"]
+    fu = vertex_reference_face(u)
+    fv = vertex_reference_face(v)
+    Pu = transport_between_faces(u, fu, left)
+    Pv = transport_between_faces(v, fv, left)
+    rr = slice(2*edge_id,2*edge_id+2)
+    D0[rr,2*u:2*u+2] += -qv[v]*Pu
+    D0[rr,2*v:2*v+2] += qv[u]*Pv
+
+# Edge angle indexing: e_i= i, a_i=7+i, b_i=14+i.
+# U_i: e_i and a_i plus incidence; a_i's other incidence U_{i-1}.
+# L_i: -e_i and -b_i; b_i's plus incidence is L_{i-1}.
+for i in range(N):
+    j=(i+1)%N
+    U=i; L=7+i
+    Re=rot(-alpha[i])
+    D1[2*U:2*U+2,2*i:2*i+2] += 3*I
+    D1[2*L:2*L+2,2*i:2*i+2] += -3*Re
+
+    Ra=rot(-alpha[7+i])
+    D1[2*U:2*U+2,14+2*i:16+2*i] += Q[j]*I
+    prev=(i-1)%N
+    D1[2*prev:2*prev+2,14+2*i:16+2*i] += -Q[prev]*Ra
+
+    Rb=rot(-alpha[14+i])
+    # b_i has positive boundary incidence in L_{i-1}, negative in L_i.
+    D1[2*(7+prev):2*(7+prev)+2,28+2*i:30+2*i] += Q[prev]*I
+    D1[2*L:2*L+2,28+2*i:30+2*i] += -Q[j]*Rb
+
+Delta1 = D0@D0.T + D1.T@D1
+Delta1 = 0.5*(Delta1+Delta1.T)
+eigs = np.linalg.eigvalsh(Delta1)
+obstruction = np.linalg.norm(D1@D0)
+
+# Flat-limit sanity check, with the same incidence convention.
+def flat_chain_residual():
+    # In the zero-angle case the weighted incidence matrices must compose to 0.
+    D1flat = D1.copy()
+    # Rebuild D1 with all transports identity by replacing rotated blocks.
+    Z = np.zeros_like(D1)
+    for i in range(N):
+        j=(i+1)%N; U=i; L=7+i; prev=(i-1)%N
+        Z[2*U:2*U+2,2*i:2*i+2] += 3*I
+        Z[2*L:2*L+2,2*i:2*i+2] += -3*I
+        Z[2*U:2*U+2,14+2*i:16+2*i] += Q[j]*I
+        Z[2*prev:2*prev+2,14+2*i:16+2*i] += -Q[prev]*I
+        Z[2*(7+prev):2*(7+prev)+2,28+2*i:30+2*i] += Q[prev]*I
+        Z[2*L:2*L+2,28+2*i:30+2*i] += -Q[j]*I
+    D0flat = np.zeros((42,18))
+    for i in range(N):
+        j=(i+1)%N
+        D0flat[2*i:2*i+2,2*(2+i):2*(2+i)+2] += -Q[j]*I
+        D0flat[2*i:2*i+2,2*(2+j):2*(2+j)+2] += Q[i]*I
+        D0flat[14+2*i:16+2*i,0:2] += -Q[i]*I
+        D0flat[14+2*i:16+2*i,2*(2+i):2*(2+i)+2] += QA*I
+        D0flat[28+2*i:30+2*i,2:4] += -Q[i]*I
+        D0flat[28+2*i:30+2*i,2*(2+i):2*(2+i)+2] += QB*I
+    return np.linalg.norm(Z@D0flat)
+
+out = {
+    "embedding": "unit regular heptagon, apices z=+1 and z=-1",
+    "dual": "barycentric face centroids",
+    "edge_order": [f"e{i}" for i in range(7)] + [f"a{i}" for i in range(7)] + [f"b{i}" for i in range(7)],
+    "angles_radians": [float(x) for x in alpha],
+    "angles_degrees": [float(x*180/math.pi) for x in alpha],
+    "edge_records": [{
+        "edge": f'{r["typ"]}{r["idx"]}', "hinge_eta": r["eta"],
+        "BGTD_offset_lambda": r["lambda"], "alpha_LC": r["alpha_lc"]
+    } for r in records],
+    "flat_chain_residual": flat_chain_residual(),
+    "curved_covariant_obstruction_frobenius": float(obstruction),
+    "laplacian_min_eigenvalue": float(eigs[0]),
+    "laplacian_max_eigenvalue": float(eigs[-1]),
+    "laplacian_kernel_dimension_tol_1e-9": int(np.sum(eigs < 1e-9)),
+    "laplacian_eigenvalues": [float(x) for x in eigs],
+    "gauss_bonnet_total_defect": float(sum(K.values())),
+    "vertex_angle_defects": {str(v): float(K[v]) for v in K},
+}
+assert D0.shape == (42,18) and D1.shape == (28,42)
+assert out["flat_chain_residual"] < 1e-9
+assert np.min(eigs) > -1e-8
+assert abs(sum(K.values())-4*math.pi) < 1e-8
+print(json.dumps(out, indent=2, sort_keys=True))
+
+````
+
+
+## `scripts/audits/q6_b7_bgtd_fourier_holonomy_comparison.py`
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/q6_b7_bgtd_fourier_holonomy_comparison.py · Blob SHA: `9689272ac9c33abe66b11586dd48981d26c3bf18`
+
+````python
+#!/usr/bin/env python3
+"""Compare BGTD dual-star holonomies with the three C7 Fourier angles.
+
+This is a numerical obstruction/compatibility audit, not a claimed connection
+isomorphism: the Fano model is primal (vertex-edge-face), whereas BGTD angles
+are transports between adjacent primal faces along dual edges.
+"""
+import json
+import math
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+BGTD_SCRIPT = ROOT / "scripts" / "audits" / "q6_b7_bgtd_connection_spectrum.py"
+TOL = 1e-8
+TAU = 2.0 * math.pi
+
+
+def principal(x):
+    return (x + math.pi) % TAU - math.pi
+
+
+def circular_distance(a, b):
+    return abs(principal(a - b))
+
+
+def main():
+    raw = subprocess.check_output([sys.executable, str(BGTD_SCRIPT)], text=True)
+    data = json.loads(raw)
+    alpha = data["angles_radians"]
+    assert len(alpha) == 21
+
+    # Edge order e_0..e_6, a_0..a_6, b_0..b_6.
+    e, a, b = alpha[:7], alpha[7:14], alpha[14:21]
+
+    # Dual-star holonomy angles from the actual face-adjacency transports:
+    # U_{i-1}->U_i across a_i, U_i->L_i across e_i,
+    # L_i->L_{i-1} across b_i, and L_{i-1}->U_{i-1} across e_{i-1}.
+    stars = {
+        "A": principal(sum(a)),
+        "B": principal(sum(b)),
+    }
+    for i in range(7):
+        im1 = (i - 1) % 7
+        stars[f"v{i}"] = principal(e[im1] - e[i] + a[i] + b[i])
+
+    # The Fano cyclic model has one face holonomy P; on Fourier sector E_k
+    # its real 2D holonomy is rotation by +/-2*pi*k/7.
+    targets = {
+        f"E{k}": [principal(TAU * k / 7), principal(-TAU * k / 7)]
+        for k in (1, 2, 3)
+    }
+    distances = {
+        name: {
+            sector: min(circular_distance(angle, t) for t in pair)
+            for sector, pair in targets.items()
+        }
+        for name, angle in stars.items()
+    }
+    sector_max = {
+        sector: max(distances[name][sector] for name in stars)
+        for sector in targets
+    }
+    classwise_best = {
+        "apices_A_B": min(
+            targets,
+            key=lambda sector: max(distances[name][sector] for name in ("A", "B")),
+        ),
+        "equatorial_vertices": min(
+            targets,
+            key=lambda sector: max(distances[f"v{i}"][sector] for i in range(7)),
+        ),
+    }
+
+    # Rotational symmetry diagnostic: each edge family should be constant
+    # modulo 2*pi on the regular heptagonal geometry.
+    family_spread = {
+        "equator_e": max(circular_distance(x, e[0]) for x in e),
+        "upper_spokes_a": max(circular_distance(x, a[0]) for x in a),
+        "lower_spokes_b": max(circular_distance(x, b[0]) for x in b),
+    }
+
+    best_sector = min(sector_max, key=sector_max.get)
+    best_error = sector_max[best_sector]
+    result = {
+        "audit": "Q6_B7_BGTD_FOURIER_HOLONOMY_COMPARISON",
+        "status": "NUMERIC_DIAGNOSTIC",
+        "input": "BGTD Levi-Civita alpha from q6_b7_bgtd_connection_spectrum.py",
+        "orientation": "derived from face_adj: U_(i-1)->U_i->L_i->L_(i-1)->U_(i-1)",
+        "bgtd_dual_star_holonomies_radians": stars,
+        "bgtd_dual_star_holonomies_degrees": {
+            name: angle * 180.0 / math.pi for name, angle in stars.items()
+        },
+        "fourier_candidate_angles_radians": targets,
+        "circular_distance_by_star_and_sector_radians": distances,
+        "max_circular_distance_by_sector_radians": sector_max,
+        "best_sector_by_star_family": classwise_best,
+        "best_candidate_sector": best_sector,
+        "best_candidate_max_distance_radians": best_error,
+        "edge_family_cyclic_spread_radians": family_spread,
+        "base_cell_warning": (
+            "Fano holonomies are indexed by 14 primal triangular faces; "
+            "BGTD holonomies here are indexed by 9 dual vertex stars. "
+            "This comparison is a necessary-angle diagnostic, not a "
+            "base-complex-preserving equivalence test."
+        ),
+        "conclusion": (
+            "NO_MATCH_WITHIN_TOLERANCE"
+            if best_error > TOL
+            else "ANGLE_MATCH_ONLY_NOT_AN_INTERTWINER"
+        ),
+    }
+    print(json.dumps(result, indent=2, sort_keys=True))
+    assert max(family_spread.values()) < 1e-7, (
+        "Unexpected loss of cyclic symmetry in the regular-heptagon BGTD angles"
+    )
+
+
+if __name__ == "__main__":
+    main()
+
+````
+
+
+## `scripts/audits/q6_b7_bgtd_twisted_sheaf.py`
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/q6_b7_bgtd_twisted_sheaf.py · Blob SHA: `ecd1afd58f808b8643966555f9fce92961c6f04d`
+
+````python
+#!/usr/bin/env python3
+"""BGTD-inspired SO(2)-twisted sheaf operators on the heptagonal bipyramid.
+
+Input angles are the 21 oriented dual-edge connection angles alpha_e.
+This builder defines an associated R^2 coefficient system. It does not
+compute BGTD alpha^LC from geometry; supply those angles separately.
+"""
+import numpy as np
+
+Q = [1, 6, 11, 8, 11, 6, 1]
+QA = QB = 3
+I2 = np.eye(2)
+
+# Edge order: e_i=[v_i,v_{i+1}], a_i=[A,v_i], b_i=[B,v_i].
+# Face order: U_i=[A,v_i,v_{i+1}], L_i=[B,v_{i+1},v_i].
+# For each edge, choose t_plus as the upper face for ring/A-spoke edges
+# and lower face for B-spokes. Its transport is I; t_minus gets R(alpha_e).
+def build(alpha):
+    alpha = np.asarray(alpha, dtype=float)
+    if alpha.shape != (21,):
+        raise ValueError("alpha must contain 21 oriented dual-edge angles")
+    rotations = []
+    for a in alpha:
+        c, s = np.cos(a), np.sin(a)
+        rotations.append(np.array([[c, -s], [s, c]]))
+
+    D0 = np.zeros((42, 18))
+    D1 = np.zeros((28, 42))
+
+    # D0: vertex -> edge, scalar restrictions tensored with I_2.
+    for i in range(7):
+        j = (i + 1) % 7
+        # ring e_i, oriented v_i -> v_j
+        D0[2*i:2*i+2, 2*(2+i):2*(2+i)+2] += -Q[j] * I2
+        D0[2*i:2*i+2, 2*(2+j):2*(2+j)+2] += Q[i] * I2
+        # a_i: A -> v_i; b_i: B -> v_i
+        D0[14+2*i:16+2*i, 0:2] += -Q[i] * I2
+        D0[14+2*i:16+2*i, 2*(2+i):2*(2+i)+2] += QA * I2
+        D0[28+2*i:30+2*i, 2:4] += -Q[i] * I2
+        D0[28+2*i:30+2*i, 2*(2+i):2*(2+i)+2] += QB * I2
+
+    # Edge -> face transports. Each edge has one chosen plus-face gauge
+    # (identity) and the opposite face gauge (rotation).
+    # U_i: +e_i +a_i -a_{i+1}; L_i: -e_i -b_i +b_{i+1}.
+    # For a given edge, upper/lower incidence is related by R_e.
+    # Ring edge: U_i is plus, L_i is minus.
+    # A spoke a_i: U_{i-1} is plus, L absent (boundary edge of upper cap);
+    # B spoke b_i: L_{i-1} is plus, U absent. On a closed bipyramid every
+    # spoke also has the other adjacent face; these are U_i and L_i.
+    # Face rows use their own frame; edge-frame-to-face transport is I
+    # on the chosen plus incidence and R_e on the other incidence.
+    for i in range(7):
+        j = (i + 1) % 7
+        U, L = i, 7+i
+        # ring e_i: U_i plus, L_i minus
+        Re = rotations[i]
+        D1[2*U:2*U+2, 2*i:2*i+2] += 3 * I2
+        D1[2*L:2*L+2, 2*i:2*i+2] += -3 * Re
+        # upper spoke a_i is incident to U_i and U_{i-1};
+        # choose U_i as plus, U_{i-1} as minus.
+        Ra = rotations[7+i]
+        D1[2*U:2*U+2, 14+2*i:16+2*i] += Q[j] * I2
+        D1[2*((i-1)%7):2*((i-1)%7)+2, 14+2*i:16+2*i] += -Q[(i-1)%7] * Ra
+        # lower spoke b_i is incident to L_i and L_{i-1};
+        # choose L_i as plus, L_{i-1} as minus.
+        Rb = rotations[14+i]
+        D1[2*L:2*L+2, 28+2*i:30+2*i] += -Q[j] * I2
+        D1[2*(7+(i-1)%7):2*(7+(i-1)%7)+2, 28+2*i:30+2*i] += Q[(i-1)%7] * Rb
+
+    return D0, D1
+
+def audit(alpha):
+    D0, D1 = build(alpha)
+    Delta1 = D0 @ D0.T + D1.T @ D1
+    assert D0.shape == (42, 18)
+    assert D1.shape == (28, 42)
+    assert np.allclose(Delta1, Delta1.T, atol=1e-10)
+    eig = np.linalg.eigvalsh(Delta1)
+    assert eig.min() >= -1e-8
+    return {
+        "D0_shape": D0.shape,
+        "D1_shape": D1.shape,
+        "covariant_curvature_obstruction_norm": float(np.linalg.norm(D1 @ D0)),
+        "Delta1_min_eigenvalue": float(eig.min()),
+        "Delta1_max_eigenvalue": float(eig.max()),
+        "Delta1_kernel_dimension_numerical": int(np.sum(eig < 1e-8)),
+    }
+
+if __name__ == "__main__":
+    # Flat gauge smoke test: all transports are identity.
+    result = audit(np.zeros(21))
+    assert result["covariant_curvature_obstruction_norm"] < 1e-10
+    print(result)
+
+````
