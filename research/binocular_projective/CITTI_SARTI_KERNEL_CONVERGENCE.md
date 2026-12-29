@@ -39,6 +39,31 @@ Tests verify the common-grid comparator on identical data, finite/nonnegative in
 - The calculation remains a finite-time regularized transition density, not an exact Green function.
 - The orientation coordinate remains 2pi-periodic. The theta~theta+pi quotient is a separate source-convention question.
 
-## 5. Next decision gate
 
-Only if the refinement sequence is stable and the domain sensitivity is acceptably small should the next module evaluate monocular kernels at the two camera lifts. Binocular compatibility remains a separate factor and must be compared against a monocular baseline.
+## 6. Measured outcome (GitHub Actions run 52530266546)
+
+The workflow completed successfully on commit
+`309004bd65ccf95e067728d686b1e5154c9572fc`. The JSON output gives:
+
+| Grid | dx | dtheta | dt | Mass |
+|---|---:|---:|---:|---:|
+| 25 x 25 x 20 | 0.240000 | 0.314159 | 0.012000 | 1.0000000000000002 |
+| 33 x 33 x 28 | 0.181818 | 0.224399 | 0.007500 | 1.0000000000000002 |
+| 45 x 45 x 40 | 0.133333 | 0.157080 | 0.004286 | 1.0000000000000002 |
+
+Adjacent common-grid differences:
+
+| Pair | L1 | L2 | Moment L2 |
+|---|---:|---:|---:|
+| 25 -> 33 | 0.1257489091 | 0.0930837452 | 0.0035609776 |
+| 33 -> 45 | 0.0456081452 | 0.0394186575 | 0.0031806294 |
+
+The second adjacent difference is smaller by about 63.7% in L1 and 57.7% in L2. The moment discrepancy decreases by about 10.7%, a much weaker improvement. The mass error is at most 2.22e-16. Boundary-cell mass fractions are 1.81e-26, 1.95e-26, and 7.45e-29, respectively.
+
+Domain sensitivity (half-width 3 versus 4) gives interior common-lattice L1=0.0121119779, L2=0.0094827849, maximum pointwise difference=0.0240114243, and moment L2 difference=0.0002860100. Boundary-cell mass fractions are 1.95e-26 and 1.02e-53. Since the two spatial mesh widths differ slightly, this is not a pure domain-only limit.
+
+**Interpretation:** the observed L1/L2 discrepancies decrease across the two available refinement steps, consistently with numerical stabilization. This is encouraging but is not yet a convergence demonstration: only three coupled resolutions are available, and spatial spacing, angular spacing, and time step all change together. The moment discrepancy decreases much less. No observed order, asymptotic rate, or continuum limit is certified. Next validation should separate spatial, angular, and temporal refinement (with the other discretization parameters held fixed), add at least one finer level, and quantify interpolation error.
+
+## 7. Next decision gate
+
+Only after separated spatial, angular, and temporal refinement checks are stable should the next module evaluate monocular kernels at the two camera lifts. Binocular compatibility remains a separate factor and must be compared against a monocular baseline.
