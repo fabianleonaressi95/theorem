@@ -58,7 +58,7 @@ def build_exact_pencil(vectors, eps):
 def matrix_digest(M):
     h = hashlib.sha256()
     h.update(f"{M.rows}x{M.cols}|".encode())
-    for i, j, v in M.todok().items():
+    for (i, j), v in M.todok().items():
         h.update(f"{i},{j}:{sp.srepr(v)};".encode())
     return h.hexdigest()
 
