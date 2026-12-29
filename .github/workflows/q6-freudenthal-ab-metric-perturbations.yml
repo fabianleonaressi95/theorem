@@ -1,0 +1,45 @@
+name: Q6 A-B ambient metric perturbation audit
+
+on:
+  push:
+    branches:
+      - audit/q6-fano-subspace-sheaves-ab
+    paths:
+      - "scripts/audits/q6_freudenthal_ab_metric_perturbation_audit.py"
+      - "scripts/audits/q6_freudenthal_ab_spectral_audit.py"
+      - "scripts/audits/q6_freudenthal_ab_exact_audit.py"
+      - "audits/Q6_FREUDENTHAL_AB_EXACT.json"
+      - ".github/workflows/q6-freudenthal-ab-metric-perturbations.yml"
+  workflow_dispatch:
+
+jobs:
+  perturbation-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install sympy scipy
+      - name: Run controlled metric perturbations
+        run: |
+          python scripts/audits/q6_freudenthal_ab_metric_perturbation_audit.py > /tmp/q6-ab-metric-perturbations.json
+          python - <<'PY'
+          import json, math
+          expected = json.load(open("audits/Q6_FREUDENTHAL_AB_METRIC_PERTURBATIONS.json"))
+          actual = json.load(open("/tmp/q6-ab-metric-perturbations.json"))
+          assert expected["status"] == actual["status"] == "NUMERIC"
+          assert len(expected["samples"]) == len(actual["samples"])
+          for i, (a,b) in enumerate(zip(expected["samples"], actual["samples"])):
+              assert a["direction"] == b["direction"] and a["epsilon"] == b["epsilon"], i
+              for degree in ("1","2"):
+                  for label in ("A","B"):
+                      x=a["first_positive"][label][degree]
+                      y=b["first_positive"][label][degree]
+                      assert math.isclose(x,y,rel_tol=2e-6,abs_tol=2e-7), (i,label,degree,x,y)
+                  x=a["gaps_B_minus_A"][degree]
+                  y=b["gaps_B_minus_A"][degree]
+                  assert math.isclose(x,y,rel_tol=2e-6,abs_tol=2e-7), (i,degree,x,y)
+          print("PASS: perturbation spectra reproduce the committed numerical reference.")
+          PY
