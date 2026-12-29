@@ -1510,3 +1510,260 @@ $$\langle T_{Q_6}, z \rangle = \langle d b, z \rangle = \langle b, \partial_2 z 
 **Conseguenza per il programma BBGN (`PROVED` / `OPEN`):** la torsione teleparallela $T_{Q_6}$ non può accoppiarsi linearmente a $[z] = F_2([\Gamma_{B_7}]) \in H_2(Q_6)$ tramite integrazione su cicli; qualsiasi accoppiamento non banale richiede o un termine **quadratico / di Clifford / di Weitzenböck** (come $K_T = \varepsilon(H_\tau) + \varepsilon(H_\tau)^*$ o $\|T\|_F^2$), oppure una connessione con **curvatura rotazionale non nulla** ($d^\alpha \neq d$).
 
 ````
+
+
+## bibliography/fano-q6-bbgn/15_invariante_quadratico_torsione_Q6_KT.md
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/bibliography/fano-q6-bbgn/15_invariante_quadratico_torsione_Q6_KT.md · Blob SHA: `b66b1bd9ed361f98e9248bb801d1198628fb7bc4`
+
+````text
+# Audit Quadratico della Torsione su $Q_6$, Tensore $G_T(z)$ e Operatore $K_T$ su $\Lambda^*(\mathbb{R}^6)$
+
+**Script riproducibile:** `scripts/audits/q6_quadratic_torsion_and_kt_audit.py`  
+**Output certificato:** `audits/Q6_QUADRATIC_TORSION_KT_AUDIT.json`  
+**Perimetro:** modello piatto teleparallelo $T = db$ su $Q_6$ (nessuna connessione curva introdotta su $Q_6$).
+
+---
+
+## 1. Audit Esatto del Ciclo $z = c_{012} - c_{345}$ e di $T = db$ (`EXACT_CERTIFICATE`)
+
+- **Ciclo $z$:** $\partial_2 z = 0$ identicamente su $\mathbb{Z}^{192}$, $S z = -z$, supporto su $12$ facce quadrate disgiunte ($6$ in $[0;0,1,2]$, $6$ in $[0;3,4,5]$).
+- **Disgiunzione antipodale:** $\operatorname{supp}(z) \cap C(\operatorname{supp}(z)) = \emptyset$ sotto $C(v) = v + \mathbf{1}$.
+- **Torsione $T = db$:** $96$ facce attive ($48$ coppie antipodali), $\langle T, z \rangle = 0$ per Stokes discreto ($\partial_2 z = 0$).
+
+---
+
+## 2. Osservabili Quadratici $\mathcal{E}_T(z)$, $G_T(z)$, $M_T(z)$ (`EXACT_CERTIFICATE`)
+
+| Osservabile su $Q_6$ ($\tau = 1$) | Valore / Spettro | Invarianza $O(6)$ | Comportamento sotto $S$ | Stato |
+|---|---|---|---|---|
+| **$\mathcal{E}_T(z) = \sum_{f\in\operatorname{supp}(z)}\|T_f\|^2$** | **$12$** ($\mathcal{E}_T(Q_6) = 96$) | **Sì** (errore $0$) | Invariante ($+12$) | `EXACT_CERTIFICATE` |
+| **$G_T(z) = \sum_{f\in\operatorname{supp}(z)} T_f T_f^T$** | $\mathrm{Tr}=12$, autovalori $[2,2,2,2,2,2]$ ($2 I_6$) | **Covariante** ($Q G_T Q^T$) | **Pari** ($S G_T S^T = +G_T$) | `EXACT_CERTIFICATE` |
+| **$M_T(z) = \sum_{f\in\operatorname{supp}(z)} z_f T_f T_f^T$** | **$0$** (tutti gli autovalori $= 0$) | Covariante | **Dispari** ($S M_T S^T = -M_T$) | `EXACT_CERTIFICATE` (risultato negativo) |
+
+**Risultato strutturale:** non solo l'accoppiamento lineare $\langle T, z \rangle$ si annulla, ma anche la contrazione tensoriale *con segno* $M_T(z)$ si cancella identicamente perché le facce opposte di $c_{012}$ e $c_{345}$ hanno segni $z_f = \pm 1$ opposti e medesimo proiettore $T_f T_f^T$. L'osservabile non banale è invece l'**energia quadratica senza segno** $\mathcal{E}_T(z) = 12\,\tau^2 > 0$ (e $G_T(z) = 2\tau^2 I_6$).
+
+**Avvertenza epistemica (`PROVED`):** $\mathcal{E}_T(z)$ dipende dal rappresentante cellulare $z$ e dalla metrica euclidea su $\mathbb{R}^6$; **non** è un invariante della sola classe di omologia $[z] \in H_2(Q_6)$.
+
+---
+
+## 3. Operatore Esterno $K_T = \varepsilon(H_\tau) + \varepsilon(H_\tau)^*$ su $\Lambda^*(\mathbb{R}^6)$ (`EXACT_CERTIFICATE`)
+
+Costruito direttamente sull'algebra esterna reale $\Lambda^*(\mathbb{R}^6)$ ($\dim = 64$) per $H_\tau = e_{012} - e_{345}$:
+- **Simmetria:** $K_T^T = K_T$; **anticommutazione esatta:** $\|S_{\Lambda} K_T S_{\Lambda}^T + K_T\|_F = 0.0$.
+- **Rango e traccia quadratica:** $\operatorname{rank}(K_T) = \mathbf{28}$, $\operatorname{Tr}(K_T^2) = \mathbf{32}$.
+- **Spettro:** $\{-\sqrt{2}\ (\text{m.}2),\ -1\ (\text{m.}12),\ 0\ (\text{m.}36),\ +1\ (\text{m.}12),\ +\sqrt{2}\ (\text{m.}2)\}$.
+
+---
+
+## 4. Confronto con l'Energia Quadratica di Cartan su $B_7$ (`NUMERIC`)
+
+| Modello su $B_7$ | $\mathcal{E}_{T^\alpha}(B_7) = \sum_{t\in F} \|T^\alpha_t\|^2$ | Note |
+|---|---:|---|
+| Cerniera pura $\eta$ | **$0.000000$** | Torsione primale identicamente nulla |
+| BGTD Levi-Civita $\alpha^{LC}$ | $0.449693$ | Indotta dall'offset duale $\lambda$; simmetrica $U/L$ |
+| BGTD + $\tau_{\text{apex-anti}}$ | $2.176617$ | Rompe la simmetria $U/L$; invariante sotto gauge $O(2)$ |
+
+**Catena matematica raggiunta:**
+$$B_7 \xrightarrow{\text{Cartan } T^\alpha} Q_6 \xrightarrow{T = db,\ \langle T,z\rangle=0} \mathcal{E}_T(z)=12\tau^2\ \&\ K_T\ (\operatorname{rk}=28,\ \operatorname{Tr}K_T^2=32).$$
+
+````
+
+
+## bibliography/fano-q6-bbgn/16_decomposizione_graduata_KT_clifford_fano.md
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/bibliography/fano-q6-bbgn/16_decomposizione_graduata_KT_clifford_fano.md · Blob SHA: `0ac9cd8b47a2e59a9d0d35fc65991be33adb45e0`
+
+````text
+# Decomposizione Graduata, Algebra di Clifford e Struttura Fano dell'Operatore $K_T$
+
+**Script riproducibile:** `scripts/audits/q6_kt_graded_clifford_fano_audit.py`  
+**Output certificato:** `audits/Q6_KT_GRADED_CLIFFORD_FANO_AUDIT.json`  
+**Perimetro:** audit algebrico-spettrale di $K_T = \varepsilon(H_\tau) + \varepsilon(H_\tau)^*$ su $\Lambda^*(\mathbb{R}^6)$ ($H_\tau = e_{012} - e_{345}$) e analogo su $B_7$, senza introdurre connessioni curve su $Q_6$.
+
+---
+
+## 1. Decomposizione per Grado $\Lambda^*(\mathbb{R}^6) = \bigoplus_{k=0}^6 \Lambda^k(\mathbb{R}^6)$ (`EXACT_CERTIFICATE`)
+
+Poiché $H_\tau$ ha grado $3$, $K_T$ accoppia gradi distanti $\pm 3$ e si decompone in **tre settori invarianti ortogonali** ($22 + 21 + 21 = 64$):
+
+| Settore graduato | $\dim$ | $\operatorname{rank}(K_T)$ | $\dim\ker(K_T)$ | Spettro esatto |
+|---|---:|---:|---:|---|
+| **$\Lambda^0 \oplus \Lambda^3 \oplus \Lambda^6$** | $22$ | **$4$** | $18$ | $\{-\sqrt{2}\ (\text{m.}2),\ 0\ (\text{m.}18),\ +\sqrt{2}\ (\text{m.}2)\}$ |
+| **$\Lambda^1 \oplus \Lambda^4$** | $21$ | **$12$** | $9$ | $\{-1\ (\text{m.}6),\ 0\ (\text{m.}9),\ +1\ (\text{m.}6)\}$ |
+| **$\Lambda^2 \oplus \Lambda^5$** | $21$ | **$12$** | $9$ | $\{-1\ (\text{m.}6),\ 0\ (\text{m.}9),\ +1\ (\text{m.}6)\}$ |
+| **Totale $\Lambda^*(\mathbb{R}^6)$** | **$64$** | **$28$** | **$36$** | $\{-\sqrt{2}\ (2),\ -1\ (12),\ 0\ (36),\ +1\ (12),\ +\sqrt{2}\ (2)\}$ |
+
+Per dualità di Hodge $*$ su $\mathbb{R}^6$, i settori $\Lambda^1 \oplus \Lambda^4$ e $\Lambda^2 \oplus \Lambda^5$ sono esattamente isospettrali.
+
+---
+
+## 2. Identità Algebrica di $K_T^2$ e Polinomio Minimo (`PROVED` + `EXACT_CERTIFICATE`)
+
+Poiché $\deg(H_\tau) = 3$ è dispari, $H_\tau \wedge H_\tau = -(e_{012}\wedge e_{345} + e_{345}\wedge e_{012}) = 0$, quindi:
+$$\varepsilon(H_\tau)^2 = 0 \quad (\text{norma Frobenius } = 0.0).$$
+Ne segue che $K_T^2$ ha la forma di un **Laplaciano di Hodge algebrico**:
+$$K_T^2 = \varepsilon(H_\tau)\varepsilon(H_\tau)^* + \varepsilon(H_\tau)^*\varepsilon(H_\tau),$$
+con $K_T^2(\mathbf{1}) = \|H_\tau\|^2 \mathbf{1} = 2\,\mathbf{1}$ su $\Lambda^0$ e $K_T^2(e_{012345}) = 2\,e_{012345}$ su $\Lambda^6$. Il polinomio minimo certificato (errore `0.0`) è:
+$$K_T (K_T^2 - I)(K_T^2 - 2I) = K_T^5 - 3 K_T^3 + 2 K_T = 0.$$
+
+---
+
+## 3. Teorema del Nucleo Bigraduato rispetto a $V_L \oplus V_R$ (`PROVED` + `EXACT_CERTIFICATE`)
+
+Sotto la fattorizzazione $\Lambda^*(\mathbb{R}^6) \cong \Lambda^*(V_L) \otimes \Lambda^*(V_R)$ ($8 \times 8 = 64$), con bigrado $(p, q)$ ($0 \le p, q \le 3$):
+- Il nucleo esatto è:
+  $$\ker(K_T) = \bigl(\Lambda^1(V_L) \oplus \Lambda^2(V_L)\bigr) \otimes \bigl(\Lambda^1(V_R) \oplus \Lambda^2(V_R)\bigr), \qquad \dim = 6 \times 6 = \mathbf{36}.$$
+- Il complemento attivo invertibile ($\operatorname{rank} = \mathbf{28}$) è costituito esattamente dai sottospazi con **$p \in \{0,3\}$ oppure $q \in \{0,3\}$** ($64 - 36 = 28$).
+
+**Avvertenza critica:** $\operatorname{rank}(K_T) = 28$ e $\dim\ker(K_T) = 36$ sono proprietà **algebriche** della forma $H_\tau = e_{012} - e_{345}$ su $\Lambda^*(V_L)\otimes\Lambda^*(V_R)$ (comuni a ogni $a\,e_{012} + b\,e_{345}$ con $a,b\neq 0$), **non** un'invariante di coomologia topologica di $Q_6$.
+
+---
+
+## 4. Analogo su $B_7$ (`NUMERIC`)
+
+Per ciascuna faccia $t$ di $B_7$, la torsione di Cartan $T^\alpha_t \in \mathbb{R}^2$ induce su $\Lambda^*(\mathbb{R}^2)$ ($\dim=4$) l'operatore $K(T^\alpha_t) = \varepsilon(T^\alpha_t) + \varepsilon(T^\alpha_t)^*$, che soddisfa la relazione di Clifford $K(T^\alpha_t)^2 = \|T^\alpha_t\|^2 I_4$ (con norma media per faccia $\|T^{\alpha^{LC}}_t\| \simeq 0.1792$ nel caso BGTD Levi-Civita, contro $0$ nel caso di cerniera pura $\eta$).
+
+````
+
+
+## bibliography/fano-q6-bbgn/17_stabilita_parametrica_e_perturbazioni_KT.md
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/bibliography/fano-q6-bbgn/17_stabilita_parametrica_e_perturbazioni_KT.md · Blob SHA: `77a93b0703d70b5ce55528f001122c0bb4aee309`
+
+````text
+# Dossier 17: Stabilità Parametrica, Classificazione delle Perturbazioni, Simmetrie $O(6)$ e Confronto Clifford per $K_T$
+
+**Script riproducibile:** `scripts/audits/q6_kt_stability_perturbations_symmetry_audit.py`  
+**Output certificato:** `audits/Q6_KT_STABILITY_PERTURBATIONS_AUDIT.json`
+
+---
+
+## 1. Dipendenza da $\tau \in \mathbb{R}$ (`EXACT_CERTIFICATE`)
+
+Per $H_\tau = \tau(e_{012} - e_{345})$, vale esattamente $K_\tau = \tau K_1$ e $K_\tau^2 = \tau^2 K_1^2$:
+- Per **ogni $\tau \neq 0$** (verificato su $\tau \in \{-2, -1, 0.5, 1, 3\}$): $\operatorname{rank}(K_\tau) = \mathbf{28}$, $\dim\ker(K_\tau) = \mathbf{36}$, spettro $\{-\sqrt{2}|\tau|\,(2), -|\tau|\,(12), 0\,(36), +|\tau|\,(12), +\sqrt{2}|\tau|\,(2)\}$, polinomio minimo $K_\tau(K_\tau^2-\tau^2 I)(K_\tau^2-2\tau^2 I)=0$, $\|S_\Lambda K_\tau S_\Lambda^T + K_\tau\|_F = 0$.
+- Caso degenere $\tau = 0$: $K_0 = 0$ ($\operatorname{rank} = 0$, $\dim\ker = 64$).
+
+---
+
+## 2. Classificazione delle Perturbazioni $H = H_\tau + \Delta H \in \Lambda^3(\mathbb{R}^6)$ (`EXACT_CERTIFICATE` / `NUMERIC`)
+
+| Perturbazione $H$ | $\operatorname{rank}(K)$ | $\dim\ker(K)$ | $\|S_\Lambda K S_\Lambda^T + K\|_F$ | Err. pol. min. $(1,2)$ |
+|---|---:|---:|---:|---:|
+| Base $e_{012} - e_{345}$ | **28** | **36** | **`0.00`** | **`0.00`** |
+| Tipo I asimmetrica $e_{012} - 2e_{345}$ | **28** | **36** | $5.66$ (rotta) | $67.9$ (rotto) |
+| Tipo I simmetrica $e_{012} + e_{345}$ | **28** | **36** | $11.3$ (rotta) | **`0.00`** |
+| Tipo I degenere $e_{012}$ (decomponibile) | **16** | **48** | $5.66$ (rotta) | **`0.00`** (su fattori) |
+| Tipo II mista $e_{012} - e_{345} + 0.25\,e_{013}$ | **28** | **36** | $1.41$ (rotta) | $0.709$ (rotto) |
+| Tipo II mista *exchange-odd* $e_{012} - e_{345} + 0.25(e_{013}-e_{034})$ | **28** | **36** | **`0.00`** | $1.04$ (rotto) |
+
+**Teorema strutturale di rigidità (`PROVED` + `NUMERIC`):**
+1. Poiché $H_\tau = e_{012} - e_{345}$ appartiene all'**orbita aperta generica** di $GL(6,\mathbb{R})$ su $\Lambda^3(\mathbb{R}^6)$ (somma di due 3-forme decomponibili disgiunte), **$\operatorname{rank}(K) = 28$ e $\dim\ker(K) = 36$ sono stabili sotto piccole perturbazioni generiche** (salvo degenerazioni verso l'orbita decomponibile $\operatorname{rank}=16$, o verso $0$).
+2. Tuttavia, il **polinomio minimo a 5 autovalori** $K(K^2-I)(K^2-2I)=0$ e la **caratterizzazione bigraduata fissa** $\ker = \Lambda^{1,2}(V_L)\otimes\Lambda^{1,2}(V_R)$ **si rompono** appena si esce da $H = \pm(e_{012} \pm e_{345})$ o si aggiungono termini misti $(2,1)\oplus(1,2)$.
+3. L'**anticommutazione** $S_\Lambda K S_\Lambda^T = -K$ sopravvive esattamente sse $\Delta H$ è *exchange-odd*.
+
+---
+
+## 3. Simmetrie in $O(6)$ che Preservano $H_\tau$ e Compatibilità Fano (`PROVED` + `NUMERIC`)
+
+- **Sottogruppo che preserva separatamente $V_L, V_R$ e $H_\tau$:** $SO(3) \times SO(3)$ (verificato su matrici casuali con $\det A = \det B = +1$: $H_\tau \mapsto H_\tau$).
+- **Con $\det A = \det B = -1$:** $M = \mathrm{diag}(A, B)$ manda $H_\tau \mapsto -H_\tau$; componendo con lo scambio $S$, **$S \circ \mathrm{diag}(A,B)$ preserva esattamente $H_\tau$**. Il gruppo di invarianza esatta di $H_\tau$ in $(O(3)\times O(3))\rtimes \mathbb{Z}_2$ è quindi $(SO(3)\times SO(3))\rtimes \mathbb{Z}_2$.
+- **Compatibilità con $GL(3,2)$ / Fano (`PROVED`):** $GL(3,2)$ (ordine $168$) **non** ammette alcuna rappresentazione reale fedele tridimensionale (la più piccola rappresentazione reale fedele ha dimensione $6$, su $\mathbf{1}^\perp \subset \mathbb{R}^7$). Solo il suo sottogruppo $S_4$ (ordine $24$, stabilizzatore di un punto in $PG(2,2)$) si immerge in $O(3)$ (e $A_4 \subset SO(3)$ preserva $e_{012}$). Pertanto la simmetria $SO(3)\times SO(3)$ di $H_\tau$ su $\Lambda^*(\mathbb{R}^6)$ va tenuta **concettualmente distinta** dall'azione di $GL(3,2)\times GL(3,2)$ sui $1+7+7+49$ stati di $\mathbb{F}_2^6$.
+
+---
+
+## 4. Confronto con l'Operatore Locale $K(T^\alpha_t)$ su $B_7$ (`PROVED` + `NUMERIC`)
+
+Su $\Lambda^*(\mathbb{R}^2)$ ($\dim=4$), per una $1$-forma $v = T^\alpha_t \in \mathbb{R}^2$, $K(v) = \varepsilon(v)+\varepsilon(v)^*$ soddisfa la **vera identità di Clifford** $K(v)^2 = \|v\|^2 I_4$ (errore `1.69e-18`), ha **rango pieno $4$** per ogni $v \neq 0$ (autovalori $\pm \|v\|$ ciascuno di molteplicità $2$) ed è **stabile sotto qualsiasi perturbazione** $v + \delta v \neq 0$. Al contrario, $K_T$ su $\Lambda^*(\mathbb{R}^6)$ è generato da una **$3$-forma**, quindi $K_T^2 \not\propto I_{64}$ (3 autovalori distinti $\{0,1,2\}$) e solo il rango $28$ è stabile nell'orbita aperta.
+
+````
+
+
+## bibliography/fano-q6-bbgn/18_connessione_covariante_fascio_B7_torsione_Cartan.md
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/bibliography/fano-q6-bbgn/18_connessione_covariante_fascio_B7_torsione_Cartan.md · Blob SHA: `817cd66fa76bbddbeb26bb8b011fdd1cbeb27a3f`
+
+````text
+# Dossier 18: Connessione Covariante Accoppiata tra Fascio di Rango 2 e Torsione di Cartan su $B_7$
+
+**Script riproducibile:** `scripts/audits/b7_covariant_cartan_sheaf_connection.py`  
+**Output certificato:** `audits/B7_COVARIANT_CARTAN_SHEAF_CONNECTION.json`
+
+---
+
+## 1. Costruzione dell'Operatore Accoppiato $D_1^{\alpha,\kappa}$ e dell'Operatore di Dirac–Hodge–Cartan $\mathcal{D}^{\alpha,\kappa}$
+
+Sul fibrato associato $\mathcal{E} = \mathcal{F}_{q^*} \otimes \mathbb{R}^2$ ($C^0 \oplus C^1 \oplus C^2 \cong \mathbb{R}^{18} \oplus \mathbb{R}^{42} \oplus \mathbb{R}^{28} = \mathbb{R}^{88}$), per ciascuna delle $14$ facce $t$ con vettore di torsione di Cartan $T^\alpha_t = (T_{t,x}, T_{t,y})^T \in \mathbb{R}^2$, definiamo la matrice di accoppiamento conforme-rotazionale $CO(2)$:
+$$\mathbf{K}(T^\alpha_t) = \begin{pmatrix} T_{t,x} & -T_{t,y} \\ T_{t,y} & T_{t,x} \end{pmatrix}, \qquad \mathbf{K}(T^\alpha_t)^T \mathbf{K}(T^\alpha_t) = \|T^\alpha_t\|^2 I_2.$$
+L'operatore di cobordo di grado $1$ accoppiato alla torsione di Cartan (parametro $\kappa \in \mathbb{R}$) e l'operatore simmetrico di Dirac–Hodge–Cartan $88 \times 88$ sono:
+$$D_1^{\alpha,\kappa} = \Bigl(I_{28} + \kappa\,\mathrm{diag}_{t=1}^{14}\mathbf{K}(T^\alpha_t)\Bigr) D_1^\alpha, \qquad \mathcal{D}^{\alpha,\kappa} = \begin{pmatrix} 0 & (D_0^\alpha)^T & 0 \\ D_0^\alpha & 0 & (D_1^{\alpha,\kappa})^T \\ 0 & D_1^{\alpha,\kappa} & 0 \end{pmatrix}.$$
+
+---
+
+## 2. Risultati nei 7 Regimi Certificati
+
+| Regime | $\kappa$ | $\|T^\alpha\|_F$ | $\|D_1^{\alpha,\kappa} D_0^\alpha\|_F$ | $\dim\ker \mathcal{D}^{\alpha,\kappa}$ | $\Delta_1^{\alpha,\kappa}$ $[\lambda_{\min}, \lambda_{\max}]$ | $\lambda_{\min}(F_1^{\alpha,\kappa})$ |
+|---|---:|---:|---:|---:|---|---:|
+| **0. Piatto** ($\alpha=0$) | $0$ | $3.2469$ | **$0.0000$** | **4** | $[18.0000,\ 398.00]$ | **$+2.00$** |
+| **1. Cerniera pura** ($\eta$) | $0$ | **$0.0000$** | $270.7778$ | **4** | $[17.0223,\ 481.00]$ | $-132.05$ |
+| **2. Cerniera pura** ($\eta$) | $1$ | **$0.0000$** | $270.7778$ | **4** | $[17.0223,\ 481.00]$ | $-132.05$ |
+| **3. BGTD Levi-Civita** | $0$ | $0.6706$ | $187.1618$ | **4** | $[16.7488,\ 434.42]$ | $-77.56$ |
+| **4. BGTD Levi-Civita** | $1$ | $0.6706$ | $210.0448$ | **4** | **$[21.0326,\ 475.69]$** | $-94.00$ |
+| **5. BGTD + $\tau_{\text{apex-anti}}$** | $0$ | $1.4753$ | $275.3667$ | **4** | $[10.1656,\ 506.24]$ | $-161.13$ |
+| **6. BGTD + $\tau_{\text{apex-anti}}$** | $1$ | $1.4753$ | $288.4191$ | **4** | $[10.4901,\ 682.71]$ | $-180.00$ |
+
+---
+
+## 3. Teoremi e Osservazioni Principali
+
+1. **Invarianza della cerniera pura (`PROVED` + `EXACT_CERTIFICATE`):** poiché $T^\eta = 0$ identicamente su tutte le $14$ facce, $\|D_1^{\eta,1} - D_1^{\eta,0}\|_F = 9.74\times 10^{-15}$: la connessione $\eta$ è insensibile all'accoppiamento di torsione $\kappa$.
+2. **Invarianza dell'indice analitico di $\mathcal{D}^{\alpha,\kappa}$ (`PROVED`):** poiché $\mathcal{D}^{\alpha,\kappa}$ è un operatore dispari fra $C^0 \oplus C^2$ ($\dim = 46$) e $C^1$ ($\dim = 42$), il suo indice è $46 - 42 = 4$, garantendo $\dim\ker \mathcal{D}^{\alpha,\kappa} = 4$ in tutti e $7$ i regimi (anche quando $D_1^{\alpha,\kappa} D_0^\alpha \neq 0$).
+3. **Effetto spettrale di $\kappa = 1$ (`NUMERIC`):** in presenza dell'offset BGTD $\lambda$ ($T^{\alpha^{LC}} \neq 0$), l'accoppiamento di Cartan alza il gap spettrale di $\Delta_1$ (`16.7488 -> 21.0326` su $\alpha^{LC}$) e amplifica l'ostruzione covariante $\|D_1^{\alpha,\kappa} D_0^\alpha\|_F$.
+
+````
+
+
+## bibliography/fano-q6-bbgn/19_indice_rango_esatto_stabilita_dirac_B7.md
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/bibliography/fano-q6-bbgn/19_indice_rango_esatto_stabilita_dirac_B7.md · Blob SHA: `43600f90db8d0f974e7d337239d62dc1f7aa8030`
+
+````text
+# Dossier 19: Indice, Rango Esatto e Stabilità Spettrale dell'Operatore di Dirac–Hodge–Cartan su $B_7$
+
+**Script riproducibile:** `scripts/audits/b7_dirac_index_rank_gauge_audit.py`  
+**Output certificato:** `audits/B7_DIRAC_INDEX_RANK_GAUGE_AUDIT.json`
+
+---
+
+## 1. Blocco Rettangolare $A_{\alpha,\kappa}$ e Rango Esatto $42$ (`EXACT_CERTIFICATE` + `NUMERIC`)
+
+L'operatore simmetrico $\mathcal{D}^{\alpha,\kappa}$ ($88 \times 88$) ha struttura di chiralità tra $C^1(\mathcal{E})$ ($\dim=42$) e $C^0(\mathcal{E})\oplus C^2(\mathcal{E})$ ($\dim=46$):
+$$\mathcal{D}^{\alpha,\kappa} = \begin{pmatrix} 0 & A_{\alpha,\kappa}^T \\ A_{\alpha,\kappa} & 0 \end{pmatrix}, \qquad A_{\alpha,\kappa} = \begin{pmatrix} (D_0^\alpha)^T \\ D_1^{\alpha,\kappa} \end{pmatrix} \in M_{46 \times 42}(\mathbb{R}), \qquad \Delta_1^{\alpha,\kappa} = A_{\alpha,\kappa}^T A_{\alpha,\kappa}.$$
+
+- **Certificato razionale nel limite piatto (`EXACT_CERTIFICATE`):** tramite RREF su $\mathbb{Q}$, $\operatorname{rank}(A_{\text{scalare}}) = 21 \implies \operatorname{rank}(A_{0,0}) = \mathbf{42}$.
+- **Verifica su tutti e $7$ i regimi (`NUMERIC` con $\sigma_{\min}(A) \ge 3.1884$):** $\operatorname{rank}(A_{\alpha,\kappa}) = \mathbf{42}$ ovunque, **zero** modi accidentali in $C^1(\mathcal{E})$ e **esattamente $4$ modi zero protetti dall'indice** $\operatorname{ind}(A^T) = 46 - 42 = 4$ in $C^0(\mathcal{E})\oplus C^2(\mathcal{E})$.
+
+| Regime | $\operatorname{rank}(A)$ | $\sigma_{\min}(A)$ | Modi $C^1$ accidentali | Frazione $C^0$ nel nucleo | Frazione $C^2$ nel nucleo |
+|---|---:|---:|---:|---:|---:|
+| **0. Piatto** ($\alpha=0, \kappa=0$) | **42** | $4.2426$ | $0$ | $0.500$ | $0.500$ |
+| **1–2. Cerniera pura** ($\eta, \kappa=0,1$) | **42** | $4.1258$ | $0$ | $0.369$ | $0.631$ |
+| **3. BGTD Levi-Civita** ($\kappa=0$) | **42** | $4.0925$ | $0$ | $0.433$ | $0.567$ |
+| **4. BGTD Levi-Civita** ($\kappa=1$) | **42** | $4.5861$ | $0$ | $0.446$ | $0.554$ |
+| **5. BGTD + $\tau_{\text{apex-anti}}$** ($\kappa=0$) | **42** | $3.1884$ | $0$ | $0.236$ | $0.764$ |
+| **6. BGTD + $\tau_{\text{apex-anti}}$** ($\kappa=1$) | **42** | $3.2388$ | $0$ | $0.220$ | $0.780$ |
+
+---
+
+## 2. Sweep Continuo in $\kappa \in [-2.0, +2.0]$ su BGTD Levi-Civita (`NUMERIC`)
+
+Su tutto l'intervallo $\kappa \in [-2.0, +2.0]$, $\operatorname{rank}(A_{\alpha^{LC}, \kappa}) = 42$ rimane invariante e $\lambda_{\min}(\Delta_1^{\alpha^{LC},\kappa})$ cresce **monotonamente** (`11.3185` a $\kappa=-2$, `16.7488` a $\kappa=0$, `21.0326` a $\kappa=+1$, `26.3123` a $\kappa=+2$).
+
+---
+
+## 3. Covarianza di Gauge e Formulazione Intrinseca (`PROVED` + `NUMERIC`)
+
+- Sotto il gauge equatoriale ortogonale $(G_0, G_1, G_2)$ del Dossier 13, poiché $SO(2)$ è abeliano, $G_2$ commuta esattamente con $\mathbf{K}_{\text{blk}} = I_{28} + \kappa\,\mathrm{diag}_t \mathbf{K}(T^\alpha_t)$ (`err = 9.54e-16`), garantendo la covarianza $G_2 D_1^{\alpha,\kappa} G_1^T = \mathbf{K}_{\text{blk}} D_1^{\alpha+\tau_{\text{eq}}}$ (`err = 7.22e-15`).
+- **Indipendenza dai frame locali (`PROVED`):** per qualsiasi rotazione locale di frame $g_t \in SO(2)$ sulla faccia $t$, l'abelianità di $SO(2)$ assicura $g_t \mathbf{K}(v) g_t^{-1} = \mathbf{K}(v)$; tuttavia, $D_1^{\alpha,\kappa}$ resta una **deformazione torsionale** dell'operatore di cobordo ($D_1^{\alpha,\kappa} D_0^\alpha \neq 0$), non un differenziale di complesso di cocatene.
+
+````
