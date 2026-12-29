@@ -1,0 +1,13 @@
+{
+  "status": "EXACT_CERTIFICATE",
+  "carrier": "Q6 2-skeleton",
+  "cells": {"vertices": 64, "edges": 192, "squares": 240},
+  "stalk_dimensions": {"vertex": 1, "edge": 2, "square": 3},
+  "cochain_dimensions": [64, 384, 720],
+  "coboundary_shapes": {"delta0": [384, 64], "delta1": [720, 384]},
+  "delta1_delta0_zero_over_Z": true,
+  "ranks_over_Q": {"delta0": 63, "delta1": 315},
+  "sheaf_betti_numbers": [1, 6, 405],
+  "abstract_A_B_sheaf_matrices_identical": true,
+  "conclusion": "The ambient triple-rank distinction is forgotten by the abstract 2-skeleton cellular sheaf with these local stalk bases and inclusion maps."
+}

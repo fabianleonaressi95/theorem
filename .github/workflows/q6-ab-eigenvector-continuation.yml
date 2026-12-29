@@ -1,0 +1,45 @@
+name: Q6 A-B eigenvector continuation audit
+on:
+  pull_request:
+    branches:
+      - docs/fano-q6-bbgn-dossier-completion
+    paths:
+      - "scripts/audits/q6_freudenthal_ab_eigenvector_continuation.py"
+      - "scripts/audits/q6_freudenthal_ab_metric_perturbation_audit.py"
+      - "scripts/audits/q6_freudenthal_ab_spectral_audit.py"
+      - "scripts/audits/q6_freudenthal_ab_exact_audit.py"
+      - "audits/Q6_FREUDENTHAL_AB_EXACT.json"
+      - ".github/workflows/q6-ab-eigenvector-continuation.yml"
+  push:
+    branches:
+      - audit/q6-freudenthal-ab-dense-scan
+    paths:
+      - "scripts/audits/q6_freudenthal_ab_eigenvector_continuation.py"
+      - ".github/workflows/q6-ab-eigenvector-continuation.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  continuation-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install sympy scipy numpy
+      - name: Continue eigenvectors and eigenspaces
+        run: python scripts/audits/q6_freudenthal_ab_eigenvector_continuation.py
+      - name: Assemble exact rational endpoint pencils
+        run: python scripts/audits/q6_freudenthal_ab_exact_crossing_endpoints.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: q6-ab-eigenvector-continuation
+          path: audits/Q6_FREUDENTHAL_AB_EIGENVECTOR_CONTINUATION.json
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: q6-ab-exact-crossing-endpoints
+          path: audits/Q6_FREUDENTHAL_AB_EXACT_CROSSING_ENDPOINTS.json
+          if-no-files-found: error
