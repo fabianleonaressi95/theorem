@@ -77,8 +77,9 @@ pytest -q tests/test_binocular_vieth_muller_panum_tube.py
 
 - **PROVED (geometry):** centre/radius formula for the circle through the
   symmetric eye centres and fixation point.
-- **NUMERIC:** zero retinal-disparity residual on the visible arc and
-  off-horopter samples in the chosen pinhole model.
+- **NUMERIC:** zero retinal-disparity residual on the visible arc, nonzero
+  residual off the horopter, and finite-difference estimates of local
+  physical tube thickness in the chosen pinhole model.
 - **MODEL CHOICE:** Gaussian Panum gate and covariance.
 - **OPEN:** empirical Panum calibration, non-symmetric eye geometry,
   vertical misalignment, eye rotations, optical aberrations and cortical
