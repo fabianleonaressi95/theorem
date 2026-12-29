@@ -97,14 +97,14 @@ T114 fornisce un teorema finito di covarianza di gauge per il cobordo cubico con
 
 | Riferimento | Dove trovarlo | Perché leggerlo |
 |---|---|---|
-| T114 | [T114](../../../../theorems/T114-q6-gauge-covariant-cubical-dirac-kaehler.md) | Definizione e prova della covarianza di gauge del cobordo cubico; distinzione piatto/curvo. |
-| T190 | [T190](../../../../theorems/T190-q6-discrete-cartan-rt.md) | Costruzione Cartan discreta \((R,T)\) e limiti dichiarati. |
-| T197 | [T197](../../../../theorems/T197-q6-cubical-complex-hodge.md) | Quale complesso è Q6, ranghi e Betti del 2-scheletro. |
-| T198 | [T198](../../../../theorems/T198-q6-bulk-boundary-hodge.md) | Relazione bulk-boundary e Hodge. |
-| T199 | [T199](../../../../theorems/T199-q6-symmetry-representation.md) | Gruppo di isometrie e status della decomposizione 1+7+7+49. |
-| T200 | [T200](../../../../theorems/T200-q6-positivity-spectral.md) | Positività e spettro settoriale esatto. |
-| T201 | [T201](../../../../theorems/T201-q6-kernel-mixed-identification.md) | Correzione: i due spazi di dimensione 49 non coincidono; costituente comune di dimensione 6. |
-| T202 | [T202](../../../../theorems/T202-q6-cup-product.md) | Prodotto cup del 2-scheletro: struttura coomologica moltiplicativa banale. |
+| T114 | [T114](../../theorems/T114-q6-gauge-covariant-cubical-dirac-kaehler.md) | Definizione e prova della covarianza di gauge del cobordo cubico; distinzione piatto/curvo. |
+| T190 | [T190](../../theorems/T190-q6-discrete-cartan-rt.md) | Costruzione Cartan discreta \((R,T)\) e limiti dichiarati. |
+| T197 | [T197](../../theorems/T197-q6-cubical-complex-hodge.md) | Quale complesso è Q6, ranghi e Betti del 2-scheletro. |
+| T198 | [T198](../../theorems/T198-q6-bulk-boundary-hodge.md) | Relazione bulk-boundary e Hodge. |
+| T199 | [T199](../../theorems/T199-q6-symmetry-representation.md) | Gruppo di isometrie e status della decomposizione 1+7+7+49. |
+| T200 | [T200](../../theorems/T200-q6-positivity-spectral.md) | Positività e spettro settoriale esatto. |
+| T201 | [T201](../../theorems/T201-q6-kernel-mixed-identification.md) | Correzione: i due spazi di dimensione 49 non coincidono; costituente comune di dimensione 6. |
+| T202 | [T202](../../theorems/T202-q6-cup-product.md) | Prodotto cup del 2-scheletro: struttura coomologica moltiplicativa banale. |
 
 **Percorso di lettura consigliato:** T197 → T199 → T200 → T201 → T202 → T114 → T190. Prima fissare carrier, simmetrie e Hodge; solo dopo costruire operatori e interpretazioni geometriche.
 
