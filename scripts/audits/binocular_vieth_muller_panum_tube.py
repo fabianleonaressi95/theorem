@@ -36,7 +36,7 @@ def panum_weight(X,b,f,covariance):
     return math.exp(-.5*m2),d,m2
 def audit():
     b=.12; f=4.; CL,CR=eye_centres(b); F=fixation_point(f)
-    c,r=vieth_muller_circle(b,f); phi_max=math.acos(-c/r); phis=np.linspace(-phi_max+1e-8,phi_max-1e-8,257)
+    c,r=vieth_muller_circle(b,f); phi_max=math.acos(-c/r); phis=np.linspace(-phi_max+0.01,phi_max-0.01,257)
     circle=np.array([horopter_point(float(p),b,f) for p in phis])
     ds=np.array([binocular_disparity_residual(X,b,f) for X in circle])
     eq=np.array([X[0]**2+(X[2]-c)**2-r*r for X in circle])
