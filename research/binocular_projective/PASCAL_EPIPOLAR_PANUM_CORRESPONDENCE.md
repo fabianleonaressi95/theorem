@@ -79,7 +79,19 @@ F'=H_R^{-T}FH_L^{-1}.
 \]
 L'audit verifica anche questa covarianza.
 
-**Limite:** il vincolo epipolare non basta da solo a identificare la corrispondenza. Servono ulteriori dati: texture/feature, calibrazione, geometria del piano della scena, conica riconosciuta e/o vincoli temporali. In una scena planare calibrata la relazione può ridursi a un'omografia, ma questa ipotesi va dichiarata.
+**Limite:** il vincolo epipolare non basta da solo a identificare la corrispondenza. Servono ulteriori dati: texture/feature, calibrazione, geometria del piano della scena, conica riconosciuta e/o vincoli temporali.
+
+Nel caso sintetico presente conosciamo già il piano \(z=z_0\) e la posa delle due camere parallele. Quindi la corrispondenza è determinata dall'omografia indotta dal piano:
+\\[
+H_{R\\leftarrow L}=
+\\begin{pmatrix}
+1&0&-b/z_0\\\\
+0&1&0\\\\
+0&0&1
+\\end{pmatrix},
+\\qquad b=C_{R,x}-C_{L,x}.
+\\]
+Questa omografia porta ogni punto immagine sinistro nel suo omologo destro. Nel caso numerico l'errore massimo assoluto sulle sei coppie è circa \\(2.8\\times10^{-17}\\). Questa identificazione è possibile grazie all'ipotesi aggiuntiva di piano noto e camere calibrate; non è una conseguenza del solo teorema di Pascal. L'epipolarità resta un controllo indipendente di consistenza.
 
 ## 5. Panum solo dopo la corrispondenza
 
@@ -107,6 +119,7 @@ Per la configurazione fissata nello script (baseline 12 cm, piano conico a z=4, 
 - residuo Pascal sinistro circa \\(1.54\\times10^{-16}\\), destro circa \\(5.43\\times10^{-16}\\);
 - residui Pascal dopo projectività indipendenti circa \\(1.12\\times10^{-16}\\) e \\(1.90\\times10^{-16}\\);
 - residuo epipolare di Sampson massimo zero in aritmetica floating point per le coppie costruite dalla stessa scena, circa \\(1.25\\times10^{-34}\\) dopo le projectività;
+- omografia indotta dal piano: errore massimo circa \\(2.8\\times10^{-17}\\) sulle sei coppie;
 - Jacobiano della carta angolare +z confrontato con differenze finite: errore massimo circa \\(3.7\\times10^{-11}\\) nel punto campione;
 - per la coppia esemplificativa, disparità angolare circa \\( (0.02995,0.000129)\\) radianti e gate gaussiano illustrativo circa \\(0.0113\\) con deviazioni standard di 0.01 rad. Questo valore basso riflette solo la covarianza scelta, non una conclusione percettiva.
 
@@ -121,7 +134,7 @@ L'audit sintetico riporta inoltre:
 ## 8. Stato epistemico
 
 - **PROVED:** invarianza proiettiva dell'incidenza di Pascal; covarianza della relazione epipolare sotto projectività immagine; formula differenziale del trasporto orientazionale già derivata nel dossier precedente.
-- **NUMERIC:** audit sintetico con sei punti etichettati su una conica e due camere pinhole.
+- **NUMERIC:** audit sintetico con sei punti etichettati su una conica e due camere pinhole; verifica anche l'omografia indotta dal piano noto.
 - **CONDITIONAL:** la matrice fondamentale qui usata presuppone il modello di camere parallele calibrate adottato nello script.
 - **PROPOSAL:** applicare il gate di Panum e il gate orientazionale dopo la corrispondenza geometrica.
 - **OPEN:** matching robusto in immagini reali, ottica/Zernike e distorsione, calibrazione retinica, stima psicofisica di \(\Sigma\), validazione con dati binoculari e integrazione nei kernel Citti–Sarti.
