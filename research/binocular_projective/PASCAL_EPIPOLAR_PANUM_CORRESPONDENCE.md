@@ -83,7 +83,13 @@ python scripts/audits/binocular_pascal_epipolar_panum_audit.py
 python -m unittest tests.test_binocular_pascal_epipolar_panum_audit -v
 \`\`\`
 
-L'audit sintetico riporta:
+Per la configurazione fissata nello script (baseline 12 cm, piano conico a z=4, sei parametri angolari non equispaziati) il calcolo di riferimento dà:
+- residuo Pascal sinistro circa \\(1.54\\times10^{-16}\\), destro circa \\(5.43\\times10^{-16}\\);
+- residui Pascal dopo projectività indipendenti circa \\(1.12\\times10^{-16}\\) e \\(1.90\\times10^{-16}\\);
+- residuo epipolare di Sampson massimo zero in aritmetica floating point per le coppie costruite dalla stessa scena, circa \\(1.25\\times10^{-34}\\) dopo le projectività;
+- per la coppia esemplificativa, disparità angolare circa \\( (0.02995,0.000129)\\) radianti e gate gaussiano illustrativo circa \\(0.0113\\) con deviazioni standard di 0.01 rad. Questo valore basso riflette solo la covarianza scelta, non una conclusione percettiva.
+
+L'audit sintetico riporta inoltre:
 - residuo Pascal nei due occhi;
 - residuo epipolare di Sampson per le sei coppie note;
 - residui Pascal dopo due projectività immagine indipendenti;
