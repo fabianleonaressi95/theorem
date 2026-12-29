@@ -34,6 +34,19 @@ def panum_weight(X,b,f,covariance):
     np.linalg.cholesky(S)
     d=binocular_disparity_residual(X,b,f); m2=float(d@np.linalg.solve(S,d))
     return math.exp(-.5*m2),d,m2
+def local_normal_tube_halfwidth(phi,b,f,covariance,k=1.0,step=1e-5):
+    """First-order scene-space half-width for a k-sigma disparity tube."""
+    H=horopter_point(phi,b,f)
+    normal=np.array([math.sin(phi),0.,math.cos(phi)])
+    dp=binocular_disparity_residual(H+step*normal,b,f)
+    dm=binocular_disparity_residual(H-step*normal,b,f)
+    J=(dp-dm)/(2*step)
+    precision=np.linalg.inv(np.asarray(covariance,float))
+    rate=float(J@precision@J)
+    if rate<=0: raise ValueError("degenerate disparity derivative along horopter normal")
+    return k/math.sqrt(rate),J
+
+
 def audit():
     b=.12; f=4.; CL,CR=eye_centres(b); F=fixation_point(f)
     c,r=vieth_muller_circle(b,f); phi_max=math.acos(-c/r); phis=np.linspace(-phi_max+0.01,phi_max-0.01,257)
@@ -43,9 +56,12 @@ def audit():
     cov=np.diag([math.radians(.25)**2]*2); samples=[]
     for phi in (0.,.6,1.2):
         H=horopter_point(phi,b,f)
-        for off in (-.01,0.,.01):
-            w,d,m2=panum_weight(H+np.array([0.,off,0.]),b,f,cov)
-            samples.append({"phi":phi,"vertical_offset_m":off,"disparity_rad":d.tolist(),"mahalanobis2":m2,"weight":w})
+        normal=np.array([math.sin(phi),0.,math.cos(phi)])
+        halfwidth,Jn=local_normal_tube_halfwidth(phi,b,f,cov,k=1.0)
+        for off in (-.1,0.,.1):
+            w,d,m2=panum_weight(H+off*normal,b,f,cov)
+            samples.append({"phi":phi,"normal_offset_m":off,"disparity_rad":d.tolist(),"mahalanobis2":m2,"weight":w,
+                            "local_1sigma_halfwidth_m":halfwidth,"normal_disparity_derivative_rad_per_m":Jn.tolist()})
     return {"classification":"NUMERIC_SYMMETRIC_BINOCULAR_HOROPTER_AUDIT",
       "baseline_m":b,"fixation_distance_m":f,"eye_centres":[CL.tolist(),CR.tolist()],
       "fixation_point":F.tolist(),"circle_centre_xz":[0.,c],"circle_radius_m":r,
