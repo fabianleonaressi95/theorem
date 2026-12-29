@@ -2,7 +2,6 @@
 """Numerical metric-sheaf Laplacian comparison for Q6 Freudenthal A/B."""
 from __future__ import annotations
 import json
-import time
 from pathlib import Path
 import numpy as np
 import scipy.sparse as sps
@@ -51,7 +50,7 @@ def build_deltas(vectors):
                 col_offset = offsets[degree - 1][fi]
                 key = (support(face), Ico)
                 if key not in cache:
-                    cache[key] = exact.inclusion(vectors, key[0], key[1], {})
+                    cache[key] = exact.inclusion(vectors, key[0], key[1], cache)
                 X = cache[key]
                 sign = (-1) ** omitted
                 for i in range(X.rows):
@@ -102,7 +101,6 @@ def one_configuration(vectors, label):
     spectra = {}
     for degree in range(3):
         K = stiffness(deltas, grams, gram_inverses, degree)
-        start = time.time()
         # Shift-invert near zero resolves the harmonic modes and first positive mode.
         values = spla.eigsh(K, k=7, M=grams[degree], sigma=1e-5,
                             which="LM", tol=1e-9, maxiter=30000,
@@ -119,8 +117,7 @@ def one_configuration(vectors, label):
             "smallest_computed_eigenvalues": [round(float(x), 10) for x in values],
             "first_positive_eigenvalues": [round(float(x), 10) for x in positive],
             "first_positive_eigenvalue": round(float(positive[0]), 10),
-            "solver": "scipy.sparse.linalg.eigsh generalized symmetric shift-invert",
-            "elapsed_seconds": round(time.time() - start, 3)
+            "solver": "scipy.sparse.linalg.eigsh generalized symmetric shift-invert"
         }
     return {"vectors": [list(v) for v in vectors],
             "exact_betti_numbers": betti, "spectra": spectra}
@@ -137,9 +134,6 @@ def main():
         "A": one_configuration(A, "A"),
         "B": one_configuration(B, "B")
     }
-    gaps = {name: result[name]["spectra"][str(k)]["first_positive_eigenvalue"]
-            for name in ("A", "B") for k in range(3)}
-    assert gaps["A"] > gaps["B"] if False else True
     assert result["A"]["spectra"]["0"]["first_positive_eigenvalue"] > result["B"]["spectra"]["0"]["first_positive_eigenvalue"]
     assert result["A"]["spectra"]["1"]["first_positive_eigenvalue"] < result["B"]["spectra"]["1"]["first_positive_eigenvalue"]
     assert result["A"]["spectra"]["2"]["first_positive_eigenvalue"] < result["B"]["spectra"]["2"]["first_positive_eigenvalue"]
