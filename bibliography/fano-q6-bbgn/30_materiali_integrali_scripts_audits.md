@@ -14004,3 +14004,1413 @@ if __name__ == "__main__":
     main()
 
 ````
+
+
+## `scripts/audits/t301_weighted_eisenstein_theta_audit.py`
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/t301_weighted_eisenstein_theta_audit.py · Blob SHA: `bc868b55eddc470120e77581767466721e593746`
+
+````python
+#!/usr/bin/env python3
+"""Exact first-shell audit separating conjugate Eisenstein prime ideals.
+
+Uses only Python's standard library. Elements a+b*w of Z[w], w^2+w+1=0,
+are represented by integer pairs (a,b). The weighted theta series uses the
+harmonic polynomial P(z)=z^6, invariant under the six Eisenstein units.
+"""
+from __future__ import annotations
+
+
+def mul(x: tuple[int, int], y: tuple[int, int]) -> tuple[int, int]:
+    a, b = x
+    c, d = y
+    # (a+b*w)(c+d*w), with w^2=-1-w.
+    return (a*c - b*d, a*d + b*c - b*d)
+
+
+def power(x: tuple[int, int], n: int) -> tuple[int, int]:
+    out = (1, 0)
+    for _ in range(n):
+        out = mul(out, x)
+    return out
+
+
+def norm(x: tuple[int, int]) -> int:
+    a, b = x
+    return a*a - a*b + b*b
+
+
+def main() -> None:
+    w = (0, 1)
+    one = (1, 0)
+    pi = (2, -1)       # 2-w, norm 7
+    pibar = (3, 1)     # 2-wbar = 3+w, norm 7
+
+    assert norm(pi) == norm(pibar) == 7
+    assert mul(pi, pibar) == (7, 0)  # (7)=(pi)(pibar)
+
+    pi6 = power(pi, 6)
+    pibar6 = power(pibar, 6)
+    assert pi6 == (-323, -360)
+    assert pibar6 == (37, 360)
+
+    # Enumerate the norm-one shell of Z[w]; it consists exactly of the six units.
+    shell = {(a, b) for a in range(-2, 3) for b in range(-2, 3)
+             if norm((a, b)) == 1}
+    assert len(shell) == 6
+    units = {power((0, -1), j) for j in range(6)}  # -w has order 6
+    assert shell == units
+    assert all(power(u, 6) == one for u in units)
+
+    # In p=pi*O, norm(pi*beta)=7*N(beta), so the first nonzero shell
+    # is q^7 and its weighted coefficient is sum_{N(beta)=1}(pi*beta)^6.
+    coeff_p = (6*pi6[0], 6*pi6[1])
+    coeff_pbar = (6*pibar6[0], 6*pibar6[1])
+    assert coeff_p == (-1938, -2160)
+    assert coeff_pbar == (222, 2160)
+    difference = (coeff_p[0] - coeff_pbar[0],
+                 coeff_p[1] - coeff_pbar[1])
+    assert difference == (-2160, -4320)
+    # Since 1+2*w = i*sqrt(3), this is -2160*i*sqrt(3) != 0.
+    assert difference == (-2160, -2160*2)
+
+    # P(z)=z^6 is homogeneous of degree 6 and harmonic on R^2:
+    # its real and imaginary parts are real/imaginary parts of a holomorphic
+    # polynomial, hence satisfy the Cauchy-Riemann Laplace equation.
+    print("T301-D exact weighted-theta audit: PASS")
+    print(f"Norm(pi)=Norm(pibar)=7; pi*pibar={mul(pi, pibar)}")
+    print(f"pi^6={pi6}; pibar^6={pibar6}")
+    print(f"[q^7]Theta_(p,6)={coeff_p}")
+    print(f"[q^7]Theta_(pbar,6)={coeff_pbar}")
+    print(f"difference={difference} = -2160*(1+2*w) != 0")
+    print("Harmonic degree 6 => weight 7; level 21 and character chi_-3.")
+
+
+if __name__ == "__main__":
+    main()
+
+````
+
+
+## `scripts/audits/t312_t306_fano_jitterbug_s4_identification.py`
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/t312_t306_fano_jitterbug_s4_identification.py · Blob SHA: `c7bb65223b62e9ffe1a42f60693ff975a24bc4dd`
+
+````python
+#!/usr/bin/env python3
+"""Exact cross-audit: T306 local Fano S4 representation = T312 panel rotations.
+
+The four affine points of AGL(2,2) label the four unoriented tetrahedral
+axes. Their point stabilizers S3 preserve an axis line; the even C3 subgroup
+fixes its orientation. Odd elements reverse the oriented axis. All arithmetic
+is exact (integers/Fractions); no external dependencies.
+"""
+from fractions import Fraction as F
+from itertools import permutations, product
+
+AFFINE_POINTS = tuple(product((0, 1), repeat=2))
+TETRA = ((1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1))
+PHASE_INDEX = {(2, 0): 0, (1, 3): 1, (-1, 3): 2,
+               (-2, 0): 3, (-1, -3): 4, (1, -3): 5}
+
+
+def sign(p):
+    inv = sum(p[i] > p[j] for i in range(4) for j in range(i + 1, 4))
+    return -1 if inv % 2 else 1
+
+
+def matmul(a, b):
+    return tuple(tuple(sum(a[i][k] * b[k][j] for k in range(3))
+                       for j in range(3)) for i in range(3))
+
+
+def inverse3(a):
+    aug = [[F(a[i][j]) for j in range(3)] +
+           [F(int(i == j)) for j in range(3)] for i in range(3)]
+    for k in range(3):
+        pivot = next(i for i in range(k, 3) if aug[i][k])
+        aug[k], aug[pivot] = aug[pivot], aug[k]
+        scale = aug[k][k]
+        aug[k] = [x / scale for x in aug[k]]
+        for i in range(3):
+            if i != k:
+                scale = aug[i][k]
+                aug[i] = [aug[i][j] - scale * aug[k][j]
+                          for j in range(6)]
+    return tuple(tuple(aug[i][j + 3] for j in range(3))
+                 for i in range(3))
+
+
+def tetra_rotation(p, vertex_inverse):
+    # Q_p sends tetra vertex i to vertex p(i); rho(p)=sgn(p) Q_p.
+    w = tuple(tuple(TETRA[p[j]][i] for j in range(3)) for i in range(3))
+    q = matmul(w, vertex_inverse)
+    return tuple(tuple(F(sign(p)) * x for x in row) for row in q)
+
+
+def determinant(a):
+    return (a[0][0] * (a[1][1]*a[2][2] - a[1][2]*a[2][1])
+            - a[0][1] * (a[1][0]*a[2][2] - a[1][2]*a[2][0])
+            + a[0][2] * (a[1][0]*a[2][1] - a[1][1]*a[2][0]))
+
+
+def mat_vec(a, v):
+    return tuple(sum(a[i][j] * v[j] for j in range(3))
+                 for i in range(3))
+
+
+def phase_data(rotation, u):
+    up = mat_vec(rotation, u)
+    e1 = (-u[1], u[0], 0)
+    e1_target = (-up[1], up[0], 0)
+    e2_target = (-up[2]*up[0], -up[2]*up[1], 2)
+    moved_e1 = mat_vec(rotation, e1)
+    c2 = sum(x*y for x, y in zip(moved_e1, e1_target))
+    s = sum(x*y for x, y in zip(moved_e1, e2_target))
+    return up, PHASE_INDEX[(c2, s)]
+
+
+def cube_rotations():
+    out = set()
+    for p in permutations(range(3)):
+        inv = sum(p[i] > p[j] for i in range(3)
+                  for j in range(i + 1, 3))
+        for signs in product((-1, 1), repeat=3):
+            if (-1 if inv % 2 else 1) * signs[0]*signs[1]*signs[2] == 1:
+                out.add(tuple(tuple(signs[i] if p[i] == j else 0
+                                     for j in range(3)) for i in range(3)))
+    return out
+
+
+def audit():
+    perms = tuple(permutations(range(4)))
+    basis = tuple(tuple(TETRA[j][i] for j in range(3)) for i in range(3))
+    basis_inv = inverse3(basis)
+    rho = {p: tetra_rotation(p, basis_inv) for p in perms}
+    rotations = set(rho.values())
+
+    # This is exactly the same proper-rotation group used by T312.
+    assert len(rotations) == 24
+    assert rotations == cube_rotations()
+    assert all(determinant(r) == 1 for r in rotations)
+    assert all(all(sum(abs(x) for x in row) == 1 for row in r)
+               for r in rotations)
+
+    # Verify the full phase cocycle on the four affine-point / axis labels.
+    phase_checks = 0
+    for p in perms:
+        for q in perms:
+            pq = tuple(p[q[i]] for i in range(4))
+            for i, u in enumerate(TETRA):
+                qu, tq = phase_data(rho[q], u)
+                pqu, tp = phase_data(rho[p], qu)
+                direct, t_direct = phase_data(rho[pq], u)
+                assert direct == pqu
+                assert t_direct == (tp + tq) % 6
+                assert direct == tuple(sign(pq) * x for x in TETRA[pq[i]])
+                phase_checks += 1
+
+    axis_line_stabilizers = []
+    oriented_stabilizers = []
+    axis_phase_data = []
+    for i, u in enumerate(TETRA):
+        point_stab = tuple(p for p in perms if p[i] == i)
+        even = tuple(p for p in point_stab if sign(p) == 1)
+        odd = tuple(p for p in point_stab if sign(p) == -1)
+        assert len(point_stab) == 6 and len(even) == len(odd) == 3
+
+        even_phases, odd_phases = [], []
+        for p in even:
+            up, t = phase_data(rho[p], u)
+            assert up == u and t % 2 == 0
+            even_phases.append(t)
+        for p in odd:
+            up, t = phase_data(rho[p], u)
+            assert up == tuple(-x for x in u) and t % 2 == 1
+            odd_phases.append(t)
+
+        assert sorted(even_phases) == [0, 2, 4]
+        assert sorted(odd_phases) == [1, 3, 5]
+        axis_line_stabilizers.append(frozenset(rho[p] for p in point_stab))
+        oriented_stabilizers.append(frozenset(rho[p] for p in even))
+        axis_phase_data.append({
+            "axis_index": i,
+            "affine_point": AFFINE_POINTS[i],
+            "unoriented_axis_stabilizer_order": len(point_stab),
+            "oriented_axis_stabilizer_order": len(even),
+            "orientation_preserving_phases_pi_over_3": sorted(even_phases),
+            "orientation_reversing_phases_pi_over_3": sorted(odd_phases),
+        })
+
+    assert len(set(axis_line_stabilizers)) == 4
+    assert len(set(oriented_stabilizers)) == 4
+
+    # Each affine point's S3 stabilizer is the stabilizer of the matching
+    # unoriented tetrahedral axis; its A3 subgroup fixes each orientation.
+    all_axis_line = set().union(*axis_line_stabilizers)
+    all_oriented = set().union(*oriented_stabilizers)
+    assert len(all_axis_line) == 15
+    assert len(all_oriented) == 9  # identity plus two nontrivial rotations per axis line
+
+    return {
+        "status": "PASS",
+        "T306_local_S4_order": 24,
+        "T312_proper_cube_rotation_order": 24,
+        "same_SO3_matrix_group": True,
+        "affine_points_identified_with_unoriented_tetrahedral_axes": 4,
+        "S3_axis_line_stabilizer_order": 6,
+        "C3_oriented_axis_stabilizer_order": 3,
+        "even_phase_indices": [0, 2, 4],
+        "odd_phase_indices": [1, 3, 5],
+        "four_distinct_axis_line_stabilizers": len(set(axis_line_stabilizers)),
+        "union_of_four_S3_axis_stabilizers": len(all_axis_line),
+        "four_distinct_oriented_C3_subgroups": len(set(oriented_stabilizers)),
+        "S4_phase_cocycle_checks": phase_checks,
+        "axis_audits": axis_phase_data,
+        "interpretation": (
+            "For each local Fano S4 fibre, the four AGL(2,2) affine points "
+            "label the four unoriented tetrahedral axes. S3 preserves each "
+            "axis line; its even C3 subgroup fixes orientation, while odd "
+            "elements reverse it with the odd pi/3 phase shifts."
+        ),
+    }
+
+
+if __name__ == "__main__":
+    audit_result = audit()
+    print("T312 T306–Jitterbug local S4 identification: PASS")
+    for key, value in audit_result.items():
+        print(f"{key}: {value}")
+
+````
+
+
+## `scripts/audits/t314_s4_q6_orbits.py`
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/t314_s4_q6_orbits.py · Blob SHA: `44637fbf37b132426352d524294ae3fe4bad0f0f`
+
+````python
+#!/usr/bin/env python3
+"""Exact orbit audit for the natural/dual S4 action on Q6 = F_2^3 x F_2^3.
+
+Vectors are three-bit integers; matrices are encoded by their three columns.
+H <= GL(3,2) is the stabilizer of e1. It is AGL(2,2) ~= S4.
+The action is g.(x,y) = (g*x, (g^{-1})^T*y).
+"""
+from itertools import product
+
+STATES = [(x, y) for x in range(8) for y in range(8)]
+
+
+def apply_matrix(cols, v):
+    out = 0
+    for j in range(3):
+        if (v >> j) & 1:
+            out ^= cols[j]
+    return out
+
+
+def invertible(cols):
+    return len({apply_matrix(cols, v) for v in range(1, 8)}) == 7
+
+
+def rows_from_cols(cols):
+    return tuple(tuple((cols[j] >> i) & 1 for j in range(3))
+                 for i in range(3))
+
+
+def cols_from_rows(rows):
+    return tuple(sum((rows[i][j] & 1) << i for i in range(3))
+                 for j in range(3))
+
+
+def inverse_mod2(rows):
+    aug = [list(rows[i]) + [int(i == j) for j in range(3)]
+           for i in range(3)]
+    for col in range(3):
+        pivot = next(r for r in range(col, 3) if aug[r][col])
+        aug[col], aug[pivot] = aug[pivot], aug[col]
+        for r in range(3):
+            if r != col and aug[r][col]:
+                aug[r] = [a ^ b for a, b in zip(aug[r], aug[col])]
+    return tuple(tuple(row[3:]) for row in aug)
+
+
+def transpose(rows):
+    return tuple(tuple(rows[j][i] for j in range(3)) for i in range(3))
+
+
+def dual_matrix(cols):
+    return cols_from_rows(transpose(inverse_mod2(rows_from_cols(cols))))
+
+
+def compose(g, h):
+    return tuple(apply_matrix(g, col) for col in h)
+
+
+def build_groups():
+    gl = [g for g in product(range(1, 8), repeat=3) if invertible(g)]
+    h = [g for g in gl if apply_matrix(g, 1) == 1]
+    assert len(gl) == 168
+    assert len(h) == 24
+    identity = (1, 2, 4)
+    hset = set(h)
+    assert identity in hset
+    assert all(compose(g, k) in hset for g in h for k in h)
+
+    # Contragradient is a homomorphism and maps H into GL(3,2).
+    duals = {g: dual_matrix(g) for g in h}
+    assert len(set(duals.values())) == 24
+    assert all(duals[compose(g, k)] == compose(duals[g], duals[k])
+               for g in h for k in h)
+    return gl, h, duals
+
+
+def action(g, state, duals):
+    x, y = state
+    return (apply_matrix(g, x), apply_matrix(duals[g], y))
+
+
+def coarse_block(state):
+    x, y = state
+    if x == 0 and y == 0:
+        return "zero"
+    if x != 0 and y == 0:
+        return "left"
+    if x == 0 and y != 0:
+        return "right"
+    return "mixed"
+
+
+def orbit_decomposition(h, duals):
+    unseen = set(STATES)
+    orbits = []
+    while unseen:
+        seed = min(unseen)
+        orb = {action(g, seed, duals) for g in h}
+        assert orb <= unseen
+        orbits.append((seed, orb))
+        unseen -= orb
+    return orbits
+
+
+def main():
+    gl, h, duals = build_groups()
+    orbits = orbit_decomposition(h, duals)
+
+    for g in h:
+        for state in STATES:
+            assert coarse_block(action(g, state, duals)) == coarse_block(state)
+
+    expected = [
+        ((0, 0), 1), ((0, 1), 4), ((0, 2), 3),
+        ((1, 0), 1), ((1, 1), 4), ((1, 2), 3),
+        ((2, 0), 6), ((2, 1), 12), ((2, 2), 12),
+        ((2, 3), 12), ((2, 4), 6),
+    ]
+    observed = [(seed, len(orb)) for seed, orb in orbits]
+    assert observed == expected
+    assert sum(len(orb) for _, orb in orbits) == 64
+    flattened = [state for _, orb in orbits for state in orb]
+    assert len(flattened) == len(set(flattened)) == 64
+
+    by_block = {}
+    for seed, orb in orbits:
+        by_block.setdefault(coarse_block(seed), []).append(len(orb))
+    assert sorted(by_block["zero"]) == [1]
+    assert sorted(by_block["left"]) == [1, 6]
+    assert sorted(by_block["right"]) == [3, 4]
+    assert sorted(by_block["mixed"]) == [3, 4, 6, 12, 12, 12]
+
+    print("T314 S4-on-Q6 orbit audit: PASS")
+    print(f"|GL(3,2)|={len(gl)}, |H|=|S4|={len(h)}")
+    print("Q6 coarse blocks preserved: 1 + 7 + 7 + 49")
+    print("Orbit representatives (x,y) and sizes:")
+    for seed, orb in orbits:
+        print(f"  {seed}: {len(orb)}")
+    print("Orbit-size multiset: 1,1,3,3,4,4,6,6,12,12,12")
+    print("Total states covered exactly once: 64")
+
+
+if __name__ == "__main__":
+    main()
+
+````
+
+
+## `scripts/audits/t315_q6_polyhedral_sheaf_bridge.py`
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/t315_q6_polyhedral_sheaf_bridge.py · Blob SHA: `278a0fd4bc5c84aacd423e0a5b9443ad7cb08b2f`
+
+````python
+#!/usr/bin/env python3
+"""T315 exact finite audit: Q6 cubical 2-skeleton and natural/dual S4 labels.
+
+Python standard library only. The S4 action acts on the 64 state labels;
+it is deliberately NOT asserted to preserve standard Hamming cube cells.
+"""
+from itertools import permutations, combinations
+
+
+def parity(x):
+    return x.bit_count() & 1
+
+
+def decode3(x):
+    return tuple((x >> i) & 1 for i in range(3))
+
+
+def apply_perm_to_f2_3(x, p):
+    """S4 on the even-sum subspace of F2^4, encoded by first 3 entries."""
+    a, b, c = decode3(x)
+    v = (a, b, c, a ^ b ^ c)
+    w = tuple(v[p[i]] for i in range(4))
+    return w[0] | (w[1] << 1) | (w[2] << 2)
+
+
+def matrix_columns(p):
+    return tuple(apply_perm_to_f2_3(1 << i, p) for i in range(3))
+
+
+def apply_matrix(cols, x):
+    out = 0
+    for i in range(3):
+        if (x >> i) & 1:
+            out ^= cols[i]
+    return out
+
+
+def inverse_matrix(cols):
+    for c0 in range(1, 8):
+        for c1 in range(1, 8):
+            for c2 in range(1, 8):
+                candidate = (c0, c1, c2)
+                if all(
+                    apply_matrix(candidate, apply_matrix(cols, x)) == x
+                    for x in range(8)
+                ):
+                    return candidate
+    raise AssertionError("matrix inverse not found")
+
+
+def transpose_inverse_action(inv_cols, y):
+    """Return (M^{-1})^T y from the column encoding of M^{-1}."""
+    return sum(parity(col & y) << j for j, col in enumerate(inv_cols))
+
+
+def q6_state_action(p, state):
+    x, y = state
+    cols = matrix_columns(p)
+    inv = inverse_matrix(cols)
+    return apply_matrix(cols, x), transpose_inverse_action(inv, y)
+
+
+def q6_cells():
+    vertices = list(range(64))
+    edges = [
+        (v, i)
+        for v in vertices
+        for i in range(6)
+        if not ((v >> i) & 1)
+    ]
+    squares = [
+        (v, i, j)
+        for v in vertices
+        for i, j in combinations(range(6), 2)
+        if not ((v >> i) & 1) and not ((v >> j) & 1)
+    ]
+    return vertices, edges, squares
+
+
+def edge_boundary(edge):
+    v, i = edge
+    return ((v, -1), (v ^ (1 << i), 1))
+
+
+def square_boundary(square):
+    v, i, j = square
+    return (
+        ((v, i), 1),
+        ((v ^ (1 << i), j), 1),
+        ((v ^ (1 << j), i), -1),
+        ((v, j), -1),
+    )
+
+
+def audit_cubical_complex():
+    vertices, edges, squares = q6_cells()
+    assert (len(vertices), len(edges), len(squares)) == (64, 192, 240)
+    edge_index = {e: k for k, e in enumerate(edges)}
+    for sq in squares:
+        vertex_coefficients = {}
+        for edge, face_sign in square_boundary(sq):
+            assert edge in edge_index
+            for vertex, boundary_sign in edge_boundary(edge):
+                vertex_coefficients[vertex] = (
+                    vertex_coefficients.get(vertex, 0)
+                    + face_sign * boundary_sign
+                )
+        assert all(value == 0 for value in vertex_coefficients.values())
+    return len(vertices), len(edges), len(squares)
+
+
+def audit_s4_state_action():
+    perms = list(permutations(range(4)))
+    assert len(perms) == 24
+    state_set = {(x, y) for x in range(8) for y in range(8)}
+    seen_maps = set()
+    blocks = (
+        {(0, 0)},
+        {(0, y) for y in range(1, 8)},
+        {(x, 0) for x in range(1, 8)},
+        {(x, y) for x in range(1, 8) for y in range(1, 8)},
+    )
+    assert tuple(map(len, blocks)) == (1, 7, 7, 49)
+
+    for p in perms:
+        images = tuple(q6_state_action(p, s) for s in sorted(state_set))
+        assert set(images) == state_set
+        seen_maps.add(images)
+        for x, y in state_set:
+            xp, yp = q6_state_action(p, (x, y))
+            assert parity(xp & yp) == parity(x & y)
+        for block in blocks:
+            assert {q6_state_action(p, s) for s in block} == block
+
+    assert len(seen_maps) == 24
+    return len(perms), tuple(map(len, blocks))
+
+
+def main():
+    counts = audit_cubical_complex()
+    group_order, block_sizes = audit_s4_state_action()
+    print("T315 Q6 cubical cells (vertices, edges, squares):", counts)
+    print("T315 S4 state-label action order:", group_order)
+    print("T315 invariant block sizes:", block_sizes)
+    print("PASS: exact finite checks completed")
+
+
+if __name__ == "__main__":
+    main()
+
+````
+
+
+## `scripts/audits/t316_cube_tetra_q6_incidence.py`
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/t316_cube_tetra_q6_incidence.py · Blob SHA: `29a48dceaec2a06fddf811201640bb66d5da9ea9`
+
+````python
+#!/usr/bin/env python3
+"""Exact GF(2) audit of the tetrahedral parity incidence in Q6."""
+from __future__ import annotations
+
+import json
+from itertools import product
+
+N = set(range(1, 8))
+P = 0b111  # nonzero covector x -> x_1+x_2+x_3
+
+
+def rank_span(vectors: tuple[int, ...]) -> int:
+    span = {0}
+    for vector in vectors:
+        span |= {x ^ vector for x in tuple(span)}
+    return len(span)
+
+
+def gl3_2() -> list[tuple[int, int, int]]:
+    matrices = []
+    for rows in product(range(8), repeat=3):
+        columns = tuple(sum(((row >> j) & 1) << i for i, row in enumerate(rows))
+                        for j in range(3))
+        if rank_span(columns) == 8:
+            matrices.append(rows)
+    return matrices
+
+
+def act(matrix: tuple[int, int, int], vector: int) -> int:
+    return sum(((row & vector).bit_count() & 1) << i
+               for i, row in enumerate(matrix))
+
+
+def parity(vector: int) -> int:
+    return vector.bit_count() & 1
+
+
+def orbits(points: set[tuple[int, ...]], group) -> list[set[tuple[int, ...]]]:
+    unseen = set(points)
+    result = []
+    while unseen:
+        seed = min(unseen)
+        orbit = {g(seed) for g in group}
+        if not orbit <= unseen:
+            raise AssertionError("Computed orbits overlap without being equal")
+        result.append(orbit)
+        unseen -= orbit
+    return result
+
+
+def audit() -> dict:
+    G = gl3_2()
+    assert len(G) == 168
+
+    # Stabilizer of p=(1,1,1): p(Ax)=p(x), equivalently XOR of rows is p.
+    H = [A for A in G if A[0] ^ A[1] ^ A[2] == P]
+    assert len(H) == 24
+
+    even = {x for x in N if parity(x) == 0}
+    odd = {x for x in N if parity(x) == 1}
+    assert len(even) == 3 and len(odd) == 4
+    assert {act(A, x) for A in H for x in even} == even
+    assert {act(A, x) for A in H for x in odd} == odd
+
+    # The four-point action is faithful, hence H is isomorphic to S4.
+    odd_permutations = {tuple(act(A, x) for x in sorted(odd)) for A in H}
+    assert len(odd_permutations) == 24
+
+    point_orbits = orbits({(x,) for x in N},
+        [lambda item, A=A: (act(A, item[0]),) for A in H])
+    assert sorted(map(len, point_orbits)) == [3, 4]
+
+    mixed = {(a, b) for a in N for b in N}
+    product_group = [
+        lambda pair, A=A, B=B: (act(A, pair[0]), act(B, pair[1]))
+        for A in H for B in H
+    ]
+    mixed_orbits = orbits(mixed, product_group)
+    assert sorted(map(len, mixed_orbits)) == [9, 12, 12, 16]
+
+    expected_blocks = {
+        (0, 0): {(a, b) for a in even for b in even},
+        (0, 1): {(a, b) for a in even for b in odd},
+        (1, 0): {(a, b) for a in odd for b in even},
+        (1, 1): {(a, b) for a in odd for b in odd},
+    }
+    assert {frozenset(o) for o in mixed_orbits} == {
+        frozenset(block) for block in expected_blocks.values()
+    }
+
+    incidence_matrix = [[len(expected_blocks[(i, j)]) for j in (0, 1)]
+                        for i in (0, 1)]
+    assert incidence_matrix == [[9, 12], [12, 16]]
+    assert incidence_matrix[0][0] * incidence_matrix[1][1] == incidence_matrix[0][1] * incidence_matrix[1][0]
+
+    degrees_left = [sum(len(expected_blocks[(i, j)]) for j in (0, 1))
+                    for i in (0, 1)]
+    degrees_right = [sum(len(expected_blocks[(i, j)]) for i in (0, 1))
+                     for j in (0, 1)]
+    assert degrees_left == [21, 28]
+    assert degrees_right == [21, 28]
+    assert sum(map(len, expected_blocks.values())) == 49
+
+    # In {-1,+1}^3 the tetrahedron has |det(edge vectors)|=16:
+    # V_tet=16/6=8/3, V_cube=8, ratio=1/3.
+    vertices = [(1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1)]
+    v0 = vertices[0]
+    a, b, c = [tuple(v[k] - v0[k] for k in range(3)) for v in vertices[1:]]
+    determinant = (
+        a[0] * (b[1] * c[2] - b[2] * c[1])
+        - a[1] * (b[0] * c[2] - b[2] * c[0])
+        + a[2] * (b[0] * c[1] - b[1] * c[0])
+    )
+    assert abs(determinant) == 16
+
+    return {
+        "status": "PASS_EXACT_TETRAHEDRAL_PARITY_INCIDENCE",
+        "field": "GF(2)",
+        "GL3_2_order": len(G),
+        "covector_stabilizer_order": len(H),
+        "covector_stabilizer_is_S4_by_faithful_4_point_action": True,
+        "nonzero_Fano_points": 7,
+        "Fano_line_kernel_nonzero_points": sorted(even),
+        "complement_affine_plane_points": sorted(odd),
+        "point_orbit_sizes": sorted(map(len, point_orbits)),
+        "mixed_states": 49,
+        "mixed_orbit_sizes_under_S4xS4": sorted(map(len, mixed_orbits)),
+        "incidence_matrix_even_odd": incidence_matrix,
+        "left_tetrahedron_degrees": degrees_left,
+        "right_tetrahedron_degrees": degrees_right,
+        "incidence_matrix_rank_over_Q": 1,
+        "tetrahedron_to_cube_volume_ratio": "1/3",
+        "scope": "covector-dependent parity incidence; not a canonical GL(3,2)-invariant split",
+    }
+
+
+if __name__ == "__main__":
+    print(json.dumps(audit(), indent=2, sort_keys=True))
+
+````
+
+
+## `scripts/audits/t316_s4_ext_transport_face_q6.py`
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/t316_s4_ext_transport_face_q6.py · Blob SHA: `cfad4b179fbf1795591cd162eccf1f79f9a0346a`
+
+````python
+#!/usr/bin/env python3
+"""Compare the T/T extension classes transported by the T316 cross-Hom bridge.
+
+The cube-face module and the distinguished Q6 pair subquotient each fit
+0 -> T -> M -> T -> 0, T = 1 direct-sum S. The rank-three cross-Hom maps
+identify the quotient of either module with the distinguished submodule of
+the other. This script uses precisely those maps to transport the end
+identifications, extracts both extension cocycles in one common T basis,
+and compares their four H^1 coefficient components over GF(2).
+"""
+from itertools import combinations, permutations
+
+import t316_s4_sixdimensional_subquotients as audit
+import t316_s4_face_extension_class as face_ext
+
+
+def mat_mul(a, b):
+    return tuple(tuple(sum(a[i][k] * b[k][j] for k in range(len(b))) % 2
+                       for j in range(len(b[0]))) for i in range(len(a)))
+
+
+def mat_add(a, b):
+    return tuple(tuple(x ^ y for x, y in zip(ra, rb)) for ra, rb in zip(a, b))
+
+
+def block_diag(a, b):
+    n, m = len(a), len(b)
+    return tuple(tuple(
+        a[i][j] if i < n and j < n else
+        b[i - n][j - n] if i >= n and j >= n else 0
+        for j in range(n + m)) for i in range(n + m))
+
+
+def matrix_from_columns(columns):
+    return tuple(tuple(columns[j][i] for j in range(len(columns)))
+                 for i in range(len(columns[0])))
+
+
+def basis_vector_mask(basis, coords):
+    out = 0
+    for bit, vector in zip(coords, basis):
+        if bit:
+            out ^= vector
+    return out
+
+
+def map_mask(matrix, mask):
+    return audit.apply_mask(mask, matrix, 6)
+
+
+def coords_in_subspace(mask, basis):
+    return audit.coordinates(mask, basis)
+
+
+def unique_rank_three_map(source, target):
+    basis = audit.hom_basis(source, target)
+    assert len(basis) == 2
+    candidates = []
+    for mask in range(1, 1 << len(basis)):
+        candidate = tuple(tuple(
+            sum(basis[k][i][j] for k in range(len(basis)) if (mask >> k) & 1) % 2
+            for j in range(6)) for i in range(6))
+        if audit.matrix_rank(candidate) == 3:
+            candidates.append(candidate)
+    assert len(candidates) == 1
+    return candidates[0]
+
+
+def construct_actions(perms):
+    rotations = audit.rotations()
+    diagonals = ((1, 1, 1), (1, 1, -1), (1, -1, 1), (1, -1, -1))
+    by_s4 = {
+        audit.induced_permutation(
+            diagonals,
+            lambda v, a=a: audit.canonical_line(audit.act3(a, v))
+        ): a for a in rotations
+    }
+    assert len(by_s4) == 24
+    faces = tuple(
+        tuple(sign if i == axis else 0 for i in range(3))
+        for axis in range(3) for sign in (-1, 1)
+    )
+    pairs = tuple(combinations(range(4), 2))
+    face_actions, pair_actions = [], []
+    for p in perms:
+        rotation = by_s4[p]
+        face_perm = audit.induced_permutation(
+            faces, lambda f, a=rotation: audit.act3(a, f))
+        pair_perm = audit.induced_permutation(
+            pairs, lambda x, p=p: tuple(sorted(p[i] for i in x)))
+        face_actions.append(audit.permutation_matrix(face_perm))
+        pair_actions.append(audit.permutation_matrix(pair_perm))
+    return face_actions, pair_actions
+
+
+def extension_cocycle(module, subspace, t_module, sub_identification,
+                      quotient_identification):
+    """Return canonical 3x3 block cocycle; maps T->sub and quotient->T."""
+    sub_basis, sub_rep = audit.restrict_to_subspace(module, subspace, 6)
+    full_basis, quotient_rep = audit.quotient_by_subspace(module, subspace, 6)
+    assert len(sub_basis) == 3 and len(full_basis) == 6
+    assert len(sub_identification) == len(quotient_identification) == 3
+
+    f = matrix_from_columns(tuple(audit.decode(v, 6) for v in full_basis))
+    f_inv = audit.inverse_gf2(f)
+    p = block_diag(sub_identification, audit.inverse_gf2(quotient_identification))
+    p_inv = audit.inverse_gf2(p)
+    cocycles = []
+    canonical = []
+    for t, r in zip(t_module, module):
+        adapted = mat_mul(mat_mul(f_inv, r), f)
+        rho = mat_mul(mat_mul(p_inv, adapted), p)
+        assert tuple(tuple(rho[i][j] for j in range(3)) for i in range(3)) == t
+        assert tuple(tuple(rho[i + 3][j + 3] for j in range(3)) for i in range(3)) == t
+        assert all(rho[i + 3][j] == 0 for i in range(3) for j in range(3))
+        c = tuple(tuple(rho[i][j + 3] for j in range(3)) for i in range(3))
+        canonical.append(rho)
+        cocycles.append(mat_mul(c, audit.inverse_gf2(t)))
+    return cocycles, sub_basis, full_basis, sub_rep, quotient_rep
+
+
+def main():
+    perms = tuple(permutations(range(4)))
+    t_module = face_ext.make_t_module(perms)
+    face_actions, pair_actions = construct_actions(perms)
+
+    face_lattice = audit.invariant_subspaces(face_actions, 6)
+    pair_lattice = audit.invariant_subspaces(pair_actions, 6)
+    face_subs = [u for u in face_lattice if len(u) == 8]
+    pair_subs = [u for u in pair_lattice if len(u) == 8]
+    assert len(face_subs) == 1 and len(pair_subs) == 3
+    u_face = face_subs[0]
+
+    # The distinguished Q6 3D submodule has T restriction and T quotient.
+    t_pair_candidates = []
+    for u in pair_subs:
+        _, sr = audit.restrict_to_subspace(pair_actions, u, 6)
+        _, qr = audit.quotient_by_subspace(pair_actions, u, 6)
+        if (audit.module_dimensions(sr, 3) == [0, 1, 2, 3]
+                and audit.module_dimensions(qr, 3) == [0, 1, 2, 3]):
+            t_pair_candidates.append(u)
+    assert len(t_pair_candidates) == 1
+    u_pair = t_pair_candidates[0]
+
+    # Face extension identifications, in the same convention as its Ext audit.
+    face_sub_basis, face_sub_rep = audit.restrict_to_subspace(face_actions, u_face, 6)
+    face_full_basis, face_quotient_rep = audit.quotient_by_subspace(face_actions, u_face, 6)
+    a_face = audit.find_isomorphism(t_module, face_sub_rep)  # T -> U_face
+    b_face = audit.find_isomorphism(face_quotient_rep, t_module)  # M_F/U -> T
+    assert a_face is not None and b_face is not None
+
+    # Unique rank-three maps implementing the reciprocal bridge.
+    f_to_q = unique_rank_three_map(face_actions, pair_actions)
+    q_to_f = unique_rank_three_map(pair_actions, face_actions)
+
+    # Q6 submodule identification T -> U_pair is induced by
+    # T --b_face^-1--> M_face/U_face --f_to_q--> U_pair.
+    b_face_inv = audit.inverse_gf2(b_face)
+    pair_sub_basis, pair_sub_rep = audit.restrict_to_subspace(pair_actions, u_pair, 6)
+    pair_full_basis, pair_quotient_rep = audit.quotient_by_subspace(pair_actions, u_pair, 6)
+    a_pair_columns = []
+    for j in range(3):
+        e = tuple(int(i == j) for i in range(3))
+        quotient_coords = audit.mat_vec(b_face_inv, e)
+        face_lift = basis_vector_mask(face_full_basis[3:], quotient_coords)
+        pair_image = map_mask(f_to_q, face_lift)
+        a_pair_columns.append(coords_in_subspace(pair_image, pair_sub_basis))
+    a_pair = matrix_from_columns(a_pair_columns)
+
+    # Q6 quotient identification M_Q/U_pair -> T is induced by
+    # M_Q/U_pair --q_to_f--> U_face --a_face^-1--> T.
+    a_face_inv = audit.inverse_gf2(a_face)
+    b_pair_columns = []
+    for j in range(3):
+        e = tuple(int(i == j) for i in range(3))
+        pair_lift = basis_vector_mask(pair_full_basis[3:], e)
+        face_image = map_mask(q_to_f, pair_lift)
+        face_coords = coords_in_subspace(face_image, face_sub_basis)
+        b_pair_columns.append(audit.mat_vec(a_face_inv, face_coords))
+    b_pair = matrix_from_columns(b_pair_columns)
+
+    assert audit.matrix_rank(a_pair) == audit.matrix_rank(b_pair) == 3
+
+    face_cocycle, *_ = extension_cocycle(
+        face_actions, u_face, t_module, a_face, b_face)
+    pair_cocycle, *_ = extension_cocycle(
+        pair_actions, u_pair, t_module, a_pair, b_pair)
+
+    # Both cocycles satisfy the full identity for all 576 ordered pairs.
+    pindex = {p: i for i, p in enumerate(perms)}
+    for cocycle in (face_cocycle, pair_cocycle):
+        for g in perms:
+            tg = t_module[pindex[g]]
+            tg_inv = audit.inverse_gf2(tg)
+            for h in perms:
+                gh = tuple(g[h[i]] for i in range(4))
+                rhs = mat_add(cocycle[pindex[g]], mat_mul(
+                    mat_mul(tg, cocycle[pindex[h]]), tg_inv))
+                assert cocycle[pindex[gh]] == rhs
+
+    difference = [mat_add(x, y) for x, y in zip(face_cocycle, pair_cocycle)]
+    blocks = {
+        "Hom(1,1)": ("11", (1, 1)),
+        "Hom(S,1)": ("S1", (1, 2)),
+        "Hom(1,S)": ("1S", (2, 1)),
+        "End(S)": ("SS", (2, 2)),
+    }
+    results = {}
+    for label, (kind, shape) in blocks.items():
+        face_result = face_ext.cohomology_component(
+            perms, t_module, face_cocycle, kind, shape)
+        pair_result = face_ext.cohomology_component(
+            perms, t_module, pair_cocycle, kind, shape)
+        diff_result = face_ext.cohomology_component(
+            perms, t_module, difference, kind, shape)
+        results[label] = (face_result, pair_result, diff_result)
+        assert face_result[2] == pair_result[2] == diff_result[2] == 1
+
+    # With bridge-induced identifications, the extension classes agree iff
+    # the difference cocycle is a coboundary in every coefficient block.
+    assert all(result[0][2] == result[1][2] == result[2][2] == 1
+               for result in results.values())
+
+    print("T316 face/Q6 transported Ext-class comparison: PASS")
+    print("S4 order:", len(perms))
+    print("both filtrations: 0 -> T -> M -> T -> 0, T = 1 direct-sum S")
+    print("Q6 end identifications are induced by the two rank-three cross-Hom maps")
+    print("component                         face nonzero  Q6 nonzero  difference coboundary")
+    for label, (fr, qr, dr) in results.items():
+        print(f"{label:32s} {not fr[3]!s:12s} {not qr[3]!s:11s} {dr[3]}")
+    equal = all(result[2][3] for result in results.values())
+    print("transported extension classes equal:", equal)
+    print("The bridge-induced comparison is componentwise exact; a False") 
+    print("difference-coboundary entry certifies distinct Ext classes in that block.")
+    print("This does not identify the original E*/E extension with the T/T filtration.")
+
+
+if __name__ == "__main__":
+    main()
+
+````
+
+
+## `scripts/audits/t317_jessen_q6_fibre_quotient.py`
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/t317_jessen_q6_fibre_quotient.py · Blob SHA: `14d02b968adc4f410ac6b0228e2f670463f6e142`
+
+````python
+#!/usr/bin/env python3
+"""T317 exact S4-equivariant 2:1 quotient from Jessen labels to a Q6 orbit.
+
+The source is the 24-point signed-permutation orbit of (2,1,0), with its
+proper cube-rotation S4 action. The target is the T314 natural/contragredient
+S4 subgroup H <= GL(3,2) fixing e1, acting on F2^3 x F2^3.
+
+An explicit abstract isomorphism S4(source tetrahedral permutation labels)
+-> H is fixed by matching Coxeter generators. The resulting map is
+surjective onto one 12-point target orbit and every fibre has size two.
+
+This is a finite-set quotient only. It does NOT assert preservation of
+Jessen polyhedron edges/faces or define a cellular/sheaf map.
+"""
+from itertools import permutations, product
+from collections import defaultdict
+
+TETRA = ((1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1))
+BASE_VERTEX = (2, 1, 0)
+TARGET_SEED = (2, 1)
+IDENTITY3 = (1, 2, 4)
+IDENTITY4 = (0, 1, 2, 3)
+
+
+def parity(p):
+    return sum(p[i] > p[j] for i in range(len(p)) for j in range(i + 1, len(p))) % 2
+
+
+def compose_perm(p, q):
+    """p after q."""
+    return tuple(p[q[i]] for i in range(len(p)))
+
+
+def inverse_perm(p):
+    return tuple(p.index(i) for i in range(len(p)))
+
+
+def apply_matrix(cols, v):
+    out = 0
+    for j in range(3):
+        if (v >> j) & 1:
+            out ^= cols[j]
+    return out
+
+
+def compose_matrix(g, h):
+    return tuple(apply_matrix(g, col) for col in h)
+
+
+def inverse_matrix(cols):
+    for candidate in product(range(1, 8), repeat=3):
+        if all(apply_matrix(candidate, apply_matrix(cols, x)) == x
+               for x in range(8)):
+            return candidate
+    raise AssertionError("inverse not found")
+
+
+def matrix_order(g):
+    x = IDENTITY3
+    for n in range(1, 25):
+        x = compose_matrix(g, x)
+        if x == IDENTITY3:
+            return n
+    raise AssertionError("unexpected matrix order")
+
+
+def build_target_group():
+    gl = [g for g in product(range(1, 8), repeat=3)
+          if len({apply_matrix(g, x) for x in range(1, 8)}) == 7]
+    h = sorted(g for g in gl if apply_matrix(g, 1) == 1)
+    assert len(gl) == 168 and len(h) == 24
+    hset = set(h)
+    assert IDENTITY3 in hset
+    assert all(compose_matrix(g, k) in hset for g in h for k in h)
+    return h
+
+
+def find_coxeter_generators(h):
+    involutions = [g for g in h if g != IDENTITY3 and matrix_order(g) == 2]
+    triples = []
+    for a in involutions:
+        for b in involutions:
+            for c in involutions:
+                if matrix_order(compose_matrix(a, b)) != 3:
+                    continue
+                if matrix_order(compose_matrix(b, c)) != 3:
+                    continue
+                if compose_matrix(a, c) != compose_matrix(c, a):
+                    continue
+                generated = {IDENTITY3}
+                todo = [IDENTITY3]
+                while todo:
+                    x = todo.pop()
+                    for gen in (a, b, c):
+                        y = compose_matrix(x, gen)
+                        if y not in generated:
+                            generated.add(y)
+                            todo.append(y)
+                if len(generated) == 24:
+                    triples.append((a, b, c))
+    assert triples
+    return min(triples)
+
+
+def build_s4_isomorphism(h):
+    """Map S4 permutations to H by matching Coxeter generators."""
+    ha, hb, hc = find_coxeter_generators(h)
+    a, b, c = (1, 0, 2, 3), (0, 2, 1, 3), (0, 1, 3, 2)
+    mapping = {IDENTITY4: IDENTITY3}
+    todo = [IDENTITY4]
+    while todo:
+        p = todo.pop(0)
+        hp = mapping[p]
+        for pg, hg in ((a, ha), (b, hb), (c, hc)):
+            q = compose_perm(p, pg)
+            hq = compose_matrix(hp, hg)
+            if q in mapping:
+                assert mapping[q] == hq
+            else:
+                mapping[q] = hq
+                todo.append(q)
+    assert len(mapping) == 24 and len(set(mapping.values())) == 24
+    for p in mapping:
+        for q in mapping:
+            assert mapping[compose_perm(p, q)] == compose_matrix(mapping[p], mapping[q])
+    return mapping
+
+
+def signed_rotation_matrices():
+    out = []
+    for p in permutations(range(3)):
+        for signs in product((-1, 1), repeat=3):
+            if (-1 if parity(p) else 1) * signs[0] * signs[1] * signs[2] != 1:
+                continue
+            out.append(tuple(tuple(signs[i] if p[i] == j else 0
+                                   for j in range(3)) for i in range(3)))
+    assert len(out) == 24
+    return out
+
+
+def spatial_apply(m, v):
+    return tuple(sum(m[i][j] * v[j] for j in range(3)) for i in range(3))
+
+
+def normal_label(v):
+    for i, n in enumerate(TETRA):
+        if v == n:
+            return i, 1
+        if v == tuple(-x for x in n):
+            return i, -1
+    raise AssertionError(v)
+
+
+def source_data():
+    vertices = set()
+    for p in permutations((2, 1, 0)):
+        for signs in product((-1, 1), repeat=3):
+            vertices.add(tuple(signs[i] * p[i] for i in range(3)))
+    assert len(vertices) == 24
+
+    rotation_by_sigma = {}
+    vertex_to_sigma = {}
+    for m in signed_rotation_matrices():
+        labels = [normal_label(spatial_apply(m, n)) for n in TETRA]
+        sigma = tuple(i for i, _ in labels)
+        common_signs = {s for _, s in labels}
+        assert len(common_signs) == 1
+        vertex = spatial_apply(m, BASE_VERTEX)
+        assert vertex not in vertex_to_sigma
+        vertex_to_sigma[vertex] = sigma
+        rotation_by_sigma[sigma] = m
+    assert set(vertex_to_sigma) == vertices
+    assert len(rotation_by_sigma) == 24
+    return sorted(vertices), vertex_to_sigma, rotation_by_sigma
+
+
+def dual_apply(g, y):
+    """(g^{-1})^T y, with matrices stored by columns."""
+    inv = inverse_matrix(g)
+    return sum(((inv[j] & y).bit_count() & 1) << j for j in range(3))
+
+
+def target_apply(g, state):
+    x, y = state
+    return apply_matrix(g, x), dual_apply(g, y)
+
+
+def audit():
+    h = build_target_group()
+    s4_to_h = build_s4_isomorphism(h)
+    vertices, vertex_to_sigma, rotation_by_sigma = source_data()
+
+    seed_orbit = {target_apply(g, TARGET_SEED) for g in h}
+    assert len(seed_orbit) == 12
+
+    fibres = defaultdict(list)
+    vertex_map = {}
+    for v in vertices:
+        sigma = vertex_to_sigma[v]
+        image = target_apply(s4_to_h[sigma], TARGET_SEED)
+        vertex_map[v] = image
+        fibres[image].append(v)
+
+    assert set(fibres) == seed_orbit
+    assert len(fibres) == 12
+    assert sorted(len(f) for f in fibres.values()) == [2] * 12
+
+    # Stabilizer of the chosen target state has order 2.
+    stabilizer = [g for g in h if target_apply(g, TARGET_SEED) == TARGET_SEED]
+    assert len(stabilizer) == 2
+
+    # Equivariance: f(R_sigma v) = rho(sigma) f(v) for every sigma and v.
+    for sigma, m in rotation_by_sigma.items():
+        hs = s4_to_h[sigma]
+        for v in vertices:
+            lhs = vertex_map[spatial_apply(m, v)]
+            rhs = target_apply(hs, vertex_map[v])
+            assert lhs == rhs
+
+    # Exact Jessen oriented-circle intersection graph on the same 24 labels.
+    # Each label v defines |x|^2=5 and x.v=5/2. For distinct non-antipodal
+    # normals, the two circles meet iff v.w >= -2; antipodal planes are parallel.
+    def circles_intersect(v, w):
+        if v == w or v == tuple(-x for x in w):
+            return False
+        return sum(a * b for a, b in zip(v, w)) >= -2
+
+    quotient_patterns = defaultdict(int)
+    mixed_pairs = []
+    fibre_states = sorted(fibres)
+    for i, state_a in enumerate(fibre_states):
+        for state_b in fibre_states[i + 1:]:
+            pattern = tuple(circles_intersect(v, w)
+                            for v in fibres[state_a] for w in fibres[state_b])
+            quotient_patterns[pattern] += 1
+            if len(set(pattern)) > 1:
+                mixed_pairs.append((state_a, state_b, pattern))
+    # A graph quotient requires each pair of distinct fibres to be uniformly
+    # adjacent or uniformly non-adjacent across all four cross-pairs.
+    assert mixed_pairs
+    within_fibre_intersections = {
+        state: circles_intersect(points[0], points[1])
+        for state, points in fibres.items()
+    }
+
+    # Report the exact two-point fibres.
+    ordered_fibres = sorted((state, tuple(sorted(points)))
+                            for state, points in fibres.items())
+    print("T317 Jessen-to-Q6 equivariant fibre quotient: PASS")
+    print("source vertices:", len(vertices))
+    print("target orbit size:", len(seed_orbit))
+    print("target stabilizer order:", len(stabilizer))
+    print("fibre sizes:", sorted(len(f) for f in fibres.values()))
+    print("equivariance checks:", 24 * 24)
+    print("fibres (target state -> two source vertices):")
+    for state, points in ordered_fibres:
+        print(f"  {state}: {points}")
+    print("Jessen circle-intersection quotient patterns (4 cross-pairs):")
+    for pattern, count in sorted(quotient_patterns.items()):
+        print(f"  {pattern}: {count} fibre-pairs")
+    print("mixed fibre-pairs (quotient graph obstruction):", len(mixed_pairs))
+    print("within-fibre circle intersections:",
+          sum(within_fibre_intersections.values()), "of 12")
+    print("EXACT INCIDENCE RESULT: the 2:1 partition does not descend to a simple graph quotient.")
+    print("BOUNDARY: this is a circle-intersection graph test, not a polyhedral edge/face or sheaf map.")
+
+
+if __name__ == "__main__":
+    audit()
+
+````
+
+
+## `scripts/audits/t380_discrete_cartan_coframe_torsion.py`
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/t380_discrete_cartan_coframe_torsion.py · Blob SHA: `9c037460fa6bcb1db5664740188465a7a23810eb`
+
+````python
+#!/usr/bin/env python3
+"""T380 exact coframe-torsion audit for the heptagonal bipyramid."""
+from fractions import Fraction
+
+
+ZERO = (Fraction(0), Fraction(0), Fraction(0))
+EZ = (Fraction(0), Fraction(0), Fraction(1))
+
+
+def vadd(a, b):
+    return tuple(x + y for x, y in zip(a, b))
+
+
+def vsub(a, b):
+    return tuple(x - y for x, y in zip(a, b))
+
+
+def vscale(s, a):
+    return tuple(s * x for x in a)
+
+
+def edge_coframe(xu, xv):
+    """Geometric edge vector x(v)-x(u)."""
+    return vsub(xv, xu)
+
+
+def audit(epsilon=Fraction(3, 5)):
+    # Exact rational test embedding. The cochain proof is independent of the
+    # chosen coordinates; these coordinates test telescoping/coboundary signs.
+    vertices = {
+        "ap": (Fraction(0), Fraction(0), Fraction(3)),
+        "am": (Fraction(0), Fraction(0), Fraction(-3)),
+        "v0": (Fraction(1), Fraction(0), Fraction(0)),
+        "v1": (Fraction(2), Fraction(1), Fraction(0)),
+        "v2": (Fraction(1), Fraction(2), Fraction(0)),
+        "v3": (Fraction(-1), Fraction(2), Fraction(0)),
+        "v4": (Fraction(-2), Fraction(1), Fraction(0)),
+        "v5": (Fraction(-2), Fraction(-1), Fraction(0)),
+        "v6": (Fraction(1), Fraction(-2), Fraction(0)),
+    }
+
+    theta0 = {}
+    kappa = {}
+    theta_eps = {}
+    for i in range(7):
+        j = (i + 1) % 7
+        vi, vj = f"v{i}", f"v{j}"
+        theta0[f"e{i}"] = edge_coframe(vertices[vi], vertices[vj])
+        kappa[f"e{i}"] = vscale(epsilon / 7, EZ)
+        theta0[f"n{i}"] = edge_coframe(vertices["ap"], vertices[vi])
+        theta0[f"s{i}"] = edge_coframe(vertices["am"], vertices[vi])
+        kappa[f"n{i}"] = ZERO
+        kappa[f"s{i}"] = ZERO
+        theta_eps[f"e{i}"] = vadd(theta0[f"e{i}"], kappa[f"e{i}"])
+        theta_eps[f"n{i}"] = theta0[f"n{i}"]
+        theta_eps[f"s{i}"] = theta0[f"s{i}"]
+
+    # Geometric coframe has zero sum on every oriented triangular boundary.
+    north_torsion = []
+    south_torsion = []
+    for i in range(7):
+        j = (i + 1) % 7
+        n0 = vadd(vadd(theta0[f"n{i}"], theta0[f"e{i}"]),
+                  vscale(Fraction(-1), theta0[f"n{j}"]))
+        s0 = vadd(vadd(theta0[f"s{j}"], vscale(Fraction(-1), theta0[f"e{i}"])),
+                  vscale(Fraction(-1), theta0[f"s{i}"]))
+        assert n0 == ZERO
+        assert s0 == ZERO
+
+        # Cartan torsion d(theta0+kappa) on the oriented faces.
+        tn = vadd(vadd(theta_eps[f"n{i}"], theta_eps[f"e{i}"]),
+                  vscale(Fraction(-1), theta_eps[f"n{j}"]))
+        ts = vadd(vadd(theta_eps[f"s{j}"], vscale(Fraction(-1), theta_eps[f"e{i}"])),
+                  vscale(Fraction(-1), theta_eps[f"s{i}"]))
+        north_torsion.append(tn)
+        south_torsion.append(ts)
+        assert tn == vscale(epsilon / 7, EZ)
+        assert ts == vscale(-epsilon / 7, EZ)
+
+    north_cap = ZERO
+    south_cap = ZERO
+    for t in north_torsion:
+        north_cap = vadd(north_cap, t)
+    for t in south_torsion:
+        south_cap = vadd(south_cap, t)
+
+    equator_geometric_sum = ZERO
+    equator_full_sum = ZERO
+    for i in range(7):
+        equator_geometric_sum = vadd(equator_geometric_sum, theta0[f"e{i}"])
+        equator_full_sum = vadd(equator_full_sum, theta_eps[f"e{i}"])
+
+    assert equator_geometric_sum == ZERO
+    assert north_cap == vscale(epsilon, EZ)
+    assert south_cap == vscale(-epsilon, EZ)
+    assert vadd(north_cap, south_cap) == ZERO
+    assert equator_full_sum == vscale(epsilon, EZ)
+
+    # Discrete Bianchi: d(d kappa)=0. On this 2-complex it is represented by
+    # the cancellation of the oriented total sphere 2-cochain.
+    assert vadd(north_cap, south_cap) == ZERO
+
+    return {
+        "certificate": "T380_DISCRETE_CARTAN_COFRAME_TORSION",
+        "epsilon": str(epsilon),
+        "rotational_connection": "zero",
+        "rotational_curvature": "zero",
+        "north_face_torsion_each": str(epsilon / 7),
+        "south_face_torsion_each": str(-epsilon / 7),
+        "north_cap_burgers": str(north_cap[2]),
+        "south_cap_burgers": str(south_cap[2]),
+        "equatorial_burgers": str(equator_full_sum[2]),
+        "closed_sphere_total": str(vadd(north_cap, south_cap)[2]),
+        "burgers_vector_nonzero": equator_full_sum != ZERO,
+        "burgers_nonzero_iff_epsilon_nonzero": (equator_full_sum != ZERO) == (epsilon != 0),
+        "singer_equivariance": "EXACT_C7_BY_CYCLIC_EDGE_LABEL_SHIFT_AND_AXIAL_INVARIANCE",
+        "epistemic": {
+            "EXACT_CERTIFICATE": [
+                "geometric_edge_coframe_is_closed",
+                "face_cartan_torsion",
+                "cap_and_equatorial_burgers",
+                "zero_rotational_curvature",
+                "closed_sphere_cancellation",
+            ],
+            "OPEN": [
+                "Jitterbug_hinge_induction",
+                "Jessen_linkage_induction",
+                "full_Fano_GL_3_2_equivariance",
+                "Bochner_Weitzenbock_identity",
+            ],
+        },
+    }
+
+
+if __name__ == "__main__":
+    import json
+    print(json.dumps(audit(), indent=2, sort_keys=True))
+    print("T380 discrete Cartan coframe audit: PASS (exact rational core)")
+
+````
