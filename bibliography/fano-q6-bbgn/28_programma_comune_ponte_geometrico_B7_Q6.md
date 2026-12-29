@@ -8121,3 +8121,238 @@ if __name__ == "__main__":
 }
 
 `````
+
+
+## Certificati pertinenti in `audits/` — JSON integrale (parte 2)
+
+
+### Fonte integrale: `audits/Q6_KT_GRADED_CLIFFORD_FANO_AUDIT.json`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/audits/Q6_KT_GRADED_CLIFFORD_FANO_AUDIT.json
+- Blob SHA-1: `ee58d466a75584879a82a8f2e10d0309a3b6ccd5`
+- JSON completo:
+
+`````json
+{
+  "audit": "Q6_KT_GRADED_CLIFFORD_FANO_AUDIT",
+  "status": "EXACT_CERTIFICATE (Q6 K_T) / NUMERIC (B7 Cartan comparison)",
+  "graded_sectors": {
+    "sector_0_3_6": {
+      "dim": 22,
+      "rank": 4,
+      "nullity": 18,
+      "trace_squared": 8.0,
+      "spectrum": {
+        "-1.414214": 2,
+        "0.0": 18,
+        "1.414214": 2
+      }
+    },
+    "sector_1_4": {
+      "dim": 21,
+      "rank": 12,
+      "nullity": 9,
+      "trace_squared": 12.0,
+      "spectrum": {
+        "-1.0": 6,
+        "0.0": 9,
+        "1.0": 6
+      }
+    },
+    "sector_2_5": {
+      "dim": 21,
+      "rank": 12,
+      "nullity": 9,
+      "trace_squared": 12.0,
+      "spectrum": {
+        "-1.0": 6,
+        "0.0": 9,
+        "1.0": 6
+      }
+    }
+  },
+  "algebraic_identities": {
+    "eps_H_squared_frobenius": 0.0,
+    "H_tau_wedge_H_tau_zero": true,
+    "KT_squared_on_Lambda0_and_Lambda6": [
+      2.0,
+      2.0
+    ],
+    "minimal_polynomial": "K_T * (K_T^2 - I) * (K_T^2 - 2*I) = 0",
+    "minimal_polynomial_error": 0.0
+  },
+  "fano_bigraded_ker_theorem": {
+    "ker_K_T_exact_dim": 36,
+    "ker_K_T_characterization": "Lambda^{1,2}(V_L) tensor Lambda^{1,2}(V_R), dim = 6 x 6 = 36",
+    "active_complement_dim": 28,
+    "active_complement_characterization": "(p in {0,3} or q in {0,3}), dim = 64 - 36 = 28",
+    "active_block_spectrum": {
+      "dim": 28,
+      "rank": 28,
+      "nullity": 0,
+      "trace_squared": 32.0,
+      "spectrum": {
+        "-1.414214": 2,
+        "-1.0": 12,
+        "1.0": 12,
+        "1.414214": 2
+      }
+    }
+  },
+  "b7_clifford_analogue": {
+    "space": "Lambda*(R^2), dim = 4 per face",
+    "clifford_identity": "K(T_t)^2 = ||T_t||^2 * I_4 on Lambda^0 + Lambda^1 + Lambda^2? Wait: on R^2, eps(v)+eps(v)^* squares to ||v||^2 I_4",
+    "bgtd_lc_mean_face_norm": 0.17922309573719145
+  }
+}
+`````
+
+
+### Fonte integrale: `audits/Q6_QUADRATIC_TORSION_KT_AUDIT.json`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/audits/Q6_QUADRATIC_TORSION_KT_AUDIT.json
+- Blob SHA-1: `d48800a1cbb9373fc0cf0c0860d1ff9ccb2a8780`
+- JSON completo:
+
+`````json
+{
+  "audit": "Q6_QUADRATIC_TORSION_KT_AUDIT",
+  "status": "EXACT_CERTIFICATE (Q6 cycle, torsion, K_T) / NUMERIC (B7 Cartan comparison)",
+  "q6_cycle_and_quadratic_torsion": {
+    "cycle_z": {
+      "d2_z_zero": true,
+      "Sz_equals_minus_z": true,
+      "supp_z_size": 12,
+      "supp_z_inter_C_supp_z_size": 0
+    },
+    "quadratic_observables": {
+      "E_T_global_Q6": 96,
+      "E_T_z": 12,
+      "O6_gauge_invariance_error": 1.7763568394002505e-15,
+      "G_T_z_S_even": true,
+      "M_T_z_S_odd": true,
+      "G_T_z_trace": 12,
+      "M_T_z_trace": 0,
+      "G_T_z_eigenvalues": [
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ],
+      "M_T_z_eigenvalues": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "kt_exterior_operator": {
+    "symmetric": true,
+    "S_anticommutation_error": 0.0,
+    "rank_K_T": 28,
+    "trace_K_T_squared": 32.0,
+    "spectrum_multiplicities": {
+      "-1.414214": 2,
+      "-1.0": 12,
+      "0.0": 36,
+      "1.0": 12,
+      "1.414214": 2
+    }
+  },
+  "b7_quadratic_comparison": {
+    "pure_hinge_eta": {
+      "E_T_B7_total": 0.0
+    },
+    "bgtd_levi_civita": {
+      "E_T_B7_total": 0.449693
+    },
+    "bgtd_plus_apex_antisym": {
+      "E_T_B7_total": 2.176617
+    }
+  }
+}
+`````
+
+
+### Fonte integrale: `audits/Q6_T201_VERIFICATION.json`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/audits/Q6_T201_VERIFICATION.json
+- Blob SHA-1: `4d2fa9023456c908149e0530f1f617c51f5545f3`
+- JSON completo:
+
+`````json
+{
+  "group_order": 4608,
+  "G0_order": 2304,
+  "sign_character_homomorphism_violations": 0,
+  "sign_character_is_homomorphism": true,
+  "intertwiner": {
+    "rank": 6,
+    "ker_residual": 2.680147770384167e-16,
+    "nonzero_sv": [
+      0.14564513880294386,
+      0.14564513880294366,
+      0.14564513880294358,
+      0.14564513880294358,
+      0.14564513880294355,
+      0.1456451388029434
+    ]
+  },
+  "V11_isotypic_G0": {
+    "1x- (x) 1'x-": -0.0,
+    "1x- (x) 2x-": -0.0,
+    "1x- (x) 3x+": -0.0,
+    "1x- (x) 3'x+": -0.0,
+    "1x- (x) 3'x-": -0.0,
+    "1'x- (x) 1x-": 0.0,
+    "1'x- (x) 1'x-": 1.0,
+    "1'x- (x) 3x+": 1.0,
+    "1'x- (x) 3'x-": 1.0,
+    "2x- (x) 1x-": -0.0,
+    "2x- (x) 2x-": -0.0,
+    "2x- (x) 3'x+": 0.0,
+    "3x+ (x) 1x-": -0.0,
+    "3x+ (x) 1'x-": 1.0,
+    "3x+ (x) 3x+": 1.0,
+    "3x+ (x) 3'x-": 1.0,
+    "3'x+ (x) 1x-": -0.0,
+    "3'x+ (x) 2x-": 0.0,
+    "3'x+ (x) 3'x+": 0.0,
+    "3'x- (x) 1x-": -0.0,
+    "3'x- (x) 1'x-": 1.0,
+    "3'x- (x) 3x+": 1.0,
+    "3'x- (x) 3'x-": 1.0
+  },
+  "ker_isotypic_G0": {
+    "1x- (x) 1'x-": 1.0,
+    "1x- (x) 2x-": 1.0,
+    "1x- (x) 3x+": 1.0,
+    "1x- (x) 3'x+": 1.0,
+    "1x- (x) 3'x-": 1.0,
+    "1'x- (x) 1x-": 1.0,
+    "1'x- (x) 1'x-": -0.0,
+    "1'x- (x) 3x+": -0.0,
+    "1'x- (x) 3'x-": -0.0,
+    "2x- (x) 1x-": 1.0,
+    "2x- (x) 2x-": 1.0,
+    "2x- (x) 3'x+": 1.0,
+    "3x+ (x) 1x-": 1.0,
+    "3x+ (x) 1'x-": -0.0,
+    "3x+ (x) 3x+": -0.0,
+    "3x+ (x) 3'x-": 0.0,
+    "3'x+ (x) 1x-": 1.0,
+    "3'x+ (x) 2x-": 1.0,
+    "3'x+ (x) 3'x+": 1.0,
+    "3'x- (x) 1x-": 1.0,
+    "3'x- (x) 1'x-": -0.0,
+    "3'x- (x) 3x+": -0.0,
+    "3'x- (x) 3'x-": 0.0
+  },
+  "chi_arrays_saved": "audits/Q6_T201_characters.npz"
+}
+`````
