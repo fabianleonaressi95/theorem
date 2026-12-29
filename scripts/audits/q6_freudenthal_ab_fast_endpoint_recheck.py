@@ -1,11 +1,5 @@
 #!/usr/bin/env python3
-"""Fast targeted endpoint recomputation for the Q6 A/B degree-1 crossing.
-
-This is explicitly NUMERIC: it independently rebuilds the two rationally
-specified endpoint metrics, assembles the sparse generalized symmetric
-Laplacian, and computes eigenpairs near the proposed separating thresholds.
-It is a fast reproducibility check, not an exact inertia certificate.
-"""
+"""Fast numerical endpoint recheck for the Q6 A/B degree-1 crossing."""
 from __future__ import annotations
 import json
 from pathlib import Path
@@ -19,8 +13,9 @@ import q6_freudenthal_ab_spectral_audit as spectral
 EPS = [sp.Rational(27579,40000), sp.Rational(13791,20000)]
 MU = [sp.Rational(7047,100000), sp.Rational(704601,10000000)]
 S = np.diag([1.0,-1.0,0.0,0.0])
+HARMONIC_NULLITY_DEGREE_1 = 6
 
-def endpoint(label, vectors, eps, mu):
+def endpoint(vectors, eps, mu):
     bases, dimensions, deltas = spectral.build_deltas(vectors)
     H = np.eye(4) + float(eps)*S
     grams=[]; inverses=[]
@@ -38,9 +33,12 @@ def endpoint(label, vectors, eps, mu):
     G=grams[1]
     K=(G@D0@inverses[0]@D0.T@G + D1.T@grams[2]@D1).tocsr()
     K=((K+K.T)*0.5).tocsr()
-    vals, vecs=spla.eigsh(K,k=8,M=G,sigma=float(mu),which="LM",
+    vals, vecs=spla.eigsh(K,k=9,M=G,sigma=1e-5,which="LM",
                           tol=2e-10,maxiter=30000,return_eigenvectors=True)
     order=np.argsort(vals); vals=vals[order]; vecs=vecs[:,order]
+    positive=vals[HARMONIC_NULLITY_DEGREE_1:]
+    if len(positive)==0 or positive[0] <= 0:
+        raise AssertionError(f"failed to isolate first positive eigenvalue: {vals}")
     residuals=[]
     for i,lam in enumerate(vals):
         v=vecs[:,i]
@@ -49,32 +47,35 @@ def endpoint(label, vectors, eps, mu):
         residuals.append(float(np.linalg.norm(r)/denom))
     return {
       "dimension":int(G.shape[0]),"epsilon":str(eps),"mu":str(mu),
-      "eigenvalues_near_mu":[float(x) for x in vals],
-      "residuals_relative":residuals,
-      "count_computed_below_mu":int(np.sum(vals<float(mu))),
-      "nearest_below_mu":float(vals[vals<float(mu)][-1]) if np.any(vals<float(mu)) else None,
-      "nearest_above_mu":float(vals[vals>float(mu)][0]) if np.any(vals>float(mu)) else None,
+      "harmonic_nullity_from_exact_cohomology":HARMONIC_NULLITY_DEGREE_1,
+      "computed_eigenvalues_near_zero":[float(x) for x in vals],
+      "first_positive_eigenvalue":float(positive[0]),
+      "first_positive_below_mu":bool(positive[0] < float(mu)),
+      "positive_eigenvalues_computed":[float(x) for x in positive],
+      "relative_generalized_residuals":residuals,
       "min_ambient_metric_eigenvalue":float(np.min(np.linalg.eigvalsh(H))),
-      "solver":"scipy eigsh generalized symmetric shift-invert"
+      "solver":"scipy eigsh generalized symmetric shift-invert near zero"
     }
 
 def main():
-    out={"status":"NUMERIC","purpose":"fast independent endpoint recomputation; not an exact inertia proof",
+    out={"status":"NUMERIC","purpose":"bounded independent endpoint recheck; not an exact inertia proof",
          "degree":1,"configurations":{}}
     for label,vectors in (("A",exact.A),("B",exact.B)):
         out["configurations"][label]=[]
         for eps,mu in zip(EPS,MU):
-            print(f"START {label} eps={eps}",flush=True)
-            result=endpoint(label,vectors,eps,mu)
+            print(f"START {label} epsilon={eps}",flush=True)
+            result=endpoint(vectors,eps,mu)
             out["configurations"][label].append(result)
-            print(f"RESULT {label} eps={eps} eigenvalues={result['eigenvalues_near_mu']}",flush=True)
-    # Expected spectral ordering is inferred only from the computed eigenpairs.
-    aL=out["configurations"]["A"][0]["nearest_below_mu"]
-    bL=out["configurations"]["B"][0]["nearest_below_mu"]
-    aR=out["configurations"]["A"][1]["nearest_below_mu"]
-    bR=out["configurations"]["B"][1]["nearest_below_mu"]
-    out["observed_ordering"]={"left_endpoint":"A below B" if aL is not None and bL is not None and aL>bL else "see eigenvalue lists",
-                              "right_endpoint":"B below A" if aR is not None and bR is not None and bR>aR else "see eigenvalue lists"}
+            print(f"RESULT {label} epsilon={eps} first_positive={result['first_positive_eigenvalue']}",flush=True)
+    aL=out["configurations"]["A"][0]["first_positive_below_mu"]
+    bL=out["configurations"]["B"][0]["first_positive_below_mu"]
+    aR=out["configurations"]["A"][1]["first_positive_below_mu"]
+    bR=out["configurations"]["B"][1]["first_positive_below_mu"]
+    out["observed_ordering"]={
+      "left_endpoint_A_below_B":bool(aL and not bL),
+      "right_endpoint_B_below_A":bool(bR and not aR)
+    }
+    out["crossing_existence_status"]="NUMERIC_ENDPOINT_ORDERING_ONLY"
     Path("audits/Q6_FREUDENTHAL_AB_FAST_ENDPOINT_RECHECK.json").write_text(json.dumps(out,indent=2)+"\n")
     print(json.dumps(out,indent=2))
 
