@@ -92,6 +92,39 @@ def projective_angle_difference(a, b, unoriented=True):
     return abs(raw)
 
 
+def binocular_orientation_disagreement(JL, retinal_L, JR, retinal_R, unoriented=True):
+    """Compare two retinal measurements after pullback to the common scene frame."""
+    scene_L = pullback_orientation(JL, retinal_L)
+    scene_R = pullback_orientation(JR, retinal_R)
+    angle_L = math.atan2(float(scene_L[1]), float(scene_L[0]))
+    angle_R = math.atan2(float(scene_R[1]), float(scene_R[0]))
+    return projective_angle_difference(angle_L, angle_R, unoriented=unoriented)
+
+
+def binocular_compatibility_gate(disparity, covariance, JL, retinal_L, JR, retinal_R,
+                                 sigma_theta, unoriented=True):
+    """Gaussian position-and-orientation gate; parameters require empirical calibration."""
+    disparity = np.asarray(disparity, dtype=float)
+    covariance = np.asarray(covariance, dtype=float)
+    if disparity.shape != (2,) or covariance.shape != (2, 2):
+        raise ValueError("disparity must be 2D and covariance must be 2x2")
+    if not np.allclose(covariance, covariance.T, atol=1e-12):
+        raise ValueError("covariance must be symmetric")
+    try:
+        np.linalg.cholesky(covariance)
+    except np.linalg.LinAlgError as exc:
+        raise ValueError("covariance must be positive definite") from exc
+    if not math.isfinite(float(sigma_theta)) or sigma_theta <= 0:
+        raise ValueError("sigma_theta must be finite and positive")
+    delta_theta = binocular_orientation_disagreement(
+        JL, retinal_L, JR, retinal_R, unoriented=unoriented
+    )
+    mahalanobis2 = float(disparity @ np.linalg.solve(covariance, disparity))
+    gate = math.exp(-0.5 * (mahalanobis2 + (delta_theta / sigma_theta)**2))
+    return {"gate": gate, "disparity_mahalanobis2": mahalanobis2,
+            "scene_orientation_disagreement_rad": delta_theta}
+
+
 def finite_difference_jacobian(X, C, B, h=1e-6):
     """Central finite-difference check of the angular chart map."""
     X = np.asarray(X, dtype=float)
