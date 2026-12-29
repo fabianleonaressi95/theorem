@@ -1,0 +1,49 @@
+name: Q6 Freudenthal A-B metric spectral audit
+
+on:
+  push:
+    branches:
+      - audit/q6-fano-subspace-sheaves-ab
+    paths:
+      - "scripts/audits/q6_freudenthal_ab_spectral_audit.py"
+      - "scripts/audits/q6_freudenthal_ab_exact_audit.py"
+      - "audits/Q6_FREUDENTHAL_AB_SPECTRAL.json"
+      - "audits/Q6_FREUDENTHAL_AB_EXACT.json"
+      - "bibliography/fano-q6-bbgn/33_Q6_Freudenthal_AB_metric_spectrum.md"
+      - "bibliography/fano-q6-bbgn/34_Q6_AB_metric_coordinate_invariance_and_stability.md"
+      - ".github/workflows/q6-freudenthal-ab-spectral.yml"
+  workflow_dispatch:
+
+jobs:
+  metric-spectrum:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install sympy scipy
+      - name: Recompute numerical metric spectra
+        run: |
+          python scripts/audits/q6_freudenthal_ab_spectral_audit.py > /tmp/q6-ab-spectrum.json
+          python - <<'PY'
+          import json, math
+          expected = json.load(open("audits/Q6_FREUDENTHAL_AB_SPECTRAL.json"))
+          actual = json.load(open("/tmp/q6-ab-spectrum.json"))
+          def compare(a, b, path="root"):
+              if isinstance(a, dict) and isinstance(b, dict):
+                  assert set(a) == set(b), f"{path}: keys differ"
+                  for key in a: compare(a[key], b[key], f"{path}.{key}")
+              elif isinstance(a, list) and isinstance(b, list):
+                  assert len(a) == len(b), f"{path}: lengths differ"
+                  for i, (x, y) in enumerate(zip(a, b)): compare(x, y, f"{path}[{i}]")
+              elif isinstance(a, (int, float)) and isinstance(b, (int, float)):
+                  assert math.isclose(a, b, rel_tol=1e-8, abs_tol=1e-7), f"{path}: {a} != {b}"
+              else:
+                  assert a == b, f"{path}: {a!r} != {b!r}"
+          compare(expected, actual)
+          print("PASS: numerical spectra match the stored reference within tolerance.")
+          PY
+
+# Reproducibility check includes aligned simplex and stalk-metric indexing.

@@ -1,0 +1,54 @@
+name: Q6 A-B ambient metric perturbation audit
+
+on:
+  push:
+    branches:
+      - audit/q6-fano-subspace-sheaves-ab
+    paths:
+      - "scripts/audits/q6_freudenthal_ab_metric_perturbation_audit.py"
+      - "scripts/audits/q6_freudenthal_ab_spectral_audit.py"
+      - "scripts/audits/q6_freudenthal_ab_exact_audit.py"
+      - "audits/Q6_FREUDENTHAL_AB_EXACT.json"
+      - ".github/workflows/q6-freudenthal-ab-metric-perturbations.yml"
+  workflow_dispatch:
+
+jobs:
+  perturbation-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install sympy scipy
+      - name: Run controlled metric perturbations
+        run: |
+          python scripts/audits/q6_freudenthal_ab_metric_perturbation_audit.py > /tmp/q6-ab-metric-perturbations.json
+          python - <<'PY'
+          import json, math
+          result = json.load(open("/tmp/q6-ab-metric-perturbations.json"))
+          assert result["status"] == "NUMERIC"
+          assert len(result["samples"]) == 24
+          assert len(result["directions"]) == 3
+          for label in ("A", "B"):
+              assert result["baseline"]["first_positive"][label]["1"] > 0
+              assert result["baseline"]["first_positive"][label]["2"] > 0
+          for sample in result["samples"]:
+              assert sample["min_eigenvalue_H"] > 0
+              for degree in ("1", "2"):
+                  for label in ("A", "B"):
+                      value = sample["first_positive"][label][degree]
+                      assert math.isfinite(value) and value > 0
+                  gap = sample["gaps_B_minus_A"][degree]
+                  assert math.isfinite(gap)
+          print("PASS: all sampled ambient metrics are SPD and all numerical spectral outputs are finite and positive.")
+          print("Sampled sign-change brackets:", len(result["sampled_gap_sign_change_brackets"]))
+          PY
+
+      - name: Upload perturbation spectra
+        uses: actions/upload-artifact@v4
+        with:
+          name: q6-ab-metric-perturbation-results
+          path: audits/Q6_FREUDENTHAL_AB_METRIC_PERTURBATIONS.json
+          if-no-files-found: error
