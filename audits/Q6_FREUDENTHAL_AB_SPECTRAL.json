@@ -55,22 +55,22 @@
         "exact_betti_nullity": 1,
         "smallest_computed_eigenvalues": [
           0,
-          12.6090973817,
-          12.7690771063,
-          13.7448618829,
-          13.8603189696,
-          14.7026675598,
-          16.3228885157
+          8.9048097703,
+          8.9048097703,
+          8.9048097703,
+          12.7639320225,
+          12.7639320225,
+          14
         ],
         "first_positive_eigenvalues": [
-          12.6090973817,
-          12.7690771063,
-          13.7448618829,
-          13.8603189696,
-          14.7026675598,
-          16.3228885157
+          8.9048097703,
+          8.9048097703,
+          8.9048097703,
+          12.7639320225,
+          12.7639320225,
+          14
         ],
-        "first_positive_eigenvalue": 12.6090973817,
+        "first_positive_eigenvalue": 8.9048097703,
         "solver": "scipy.sparse.linalg.eigsh generalized symmetric shift-invert"
       },
       "1": {
@@ -83,12 +83,12 @@
           0,
           0,
           0,
-          0.3318094885
+          0.1086021039
         ],
         "first_positive_eigenvalues": [
-          0.3318094885
+          0.1086021039
         ],
-        "first_positive_eigenvalue": 0.3318094885,
+        "first_positive_eigenvalue": 0.1086021039,
         "solver": "scipy.sparse.linalg.eigsh generalized symmetric shift-invert"
       },
       "2": {
@@ -98,18 +98,18 @@
           0,
           0,
           0,
-          0.0598991104,
-          0.0609438354,
-          0.06426808,
-          0.0664792997
+          0.0519558416,
+          0.0522609811,
+          0.0630039267,
+          0.0631746597
         ],
         "first_positive_eigenvalues": [
-          0.0598991104,
-          0.0609438354,
-          0.06426808,
-          0.0664792997
+          0.0519558416,
+          0.0522609811,
+          0.0630039267,
+          0.0631746597
         ],
-        "first_positive_eigenvalue": 0.0598991104,
+        "first_positive_eigenvalue": 0.0519558416,
         "solver": "scipy.sparse.linalg.eigsh generalized symmetric shift-invert"
       }
     }
@@ -159,22 +159,22 @@
         "exact_betti_nullity": 1,
         "smallest_computed_eigenvalues": [
           0,
-          11.2128855924,
-          11.9405885994,
-          12.0618101511,
-          12.4970674641,
-          12.6938720828,
-          15.9955904459
+          8.9048097703,
+          8.9048097703,
+          8.9048097703,
+          12.7639320225,
+          12.7639320225,
+          14
         ],
         "first_positive_eigenvalues": [
-          11.2128855924,
-          11.9405885994,
-          12.0618101511,
-          12.4970674641,
-          12.6938720828,
-          15.9955904459
+          8.9048097703,
+          8.9048097703,
+          8.9048097703,
+          12.7639320225,
+          12.7639320225,
+          14
         ],
-        "first_positive_eigenvalue": 11.2128855924,
+        "first_positive_eigenvalue": 8.9048097703,
         "solver": "scipy.sparse.linalg.eigsh generalized symmetric shift-invert"
       },
       "1": {
@@ -187,12 +187,12 @@
           0,
           0,
           0,
-          0.4535973728
+          0.1611414899
         ],
         "first_positive_eigenvalues": [
-          0.4535973728
+          0.1611414899
         ],
-        "first_positive_eigenvalue": 0.4535973728,
+        "first_positive_eigenvalue": 0.1611414899,
         "solver": "scipy.sparse.linalg.eigsh generalized symmetric shift-invert"
       },
       "2": {
@@ -203,16 +203,16 @@
           0,
           0,
           0,
-          0.0848175274,
-          0.0867394879,
-          0.0905087349
+          0.0805804082,
+          0.0810646517,
+          0.0915766473
         ],
         "first_positive_eigenvalues": [
-          0.0848175274,
-          0.0867394879,
-          0.0905087349
+          0.0805804082,
+          0.0810646517,
+          0.0915766473
         ],
-        "first_positive_eigenvalue": 0.0848175274,
+        "first_positive_eigenvalue": 0.0805804082,
         "solver": "scipy.sparse.linalg.eigsh generalized symmetric shift-invert"
       }
     }
