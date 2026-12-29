@@ -95,9 +95,10 @@ def stiffness(deltas, grams, gram_inverses, degree):
 def one_configuration(vectors, label):
     bases, dimensions, deltas = build_deltas(vectors)
     grams, gram_inverses = gram_data(vectors, bases)
-    # Exact cohomology dimensions from the companion exact audit.
-    exact_result = exact.build_one(vectors)
-    betti = exact_result["betti_numbers"]
+    # Reuse the separately checked exact cohomology certificate; do not repeat
+    # the expensive rational rank computation in this numerical spectral run.
+    exact_reference = json.loads(Path("audits/Q6_FREUDENTHAL_AB_EXACT.json").read_text(encoding="utf-8"))
+    betti = exact_reference[label]["betti_numbers"]
     spectra = {}
     for degree in range(3):
         K = stiffness(deltas, grams, gram_inverses, degree)
