@@ -51,6 +51,21 @@ class BinocularPascalEpipolarPanumTests(unittest.TestCase):
         np.testing.assert_allclose(angular_coordinates([0.0, 1.0, 1.0]),
                                    [0.0, np.pi/4], atol=1e-14)
 
+    def test_forward_camera_jacobian_matches_finite_differences(self):
+        X = self.scene[2]
+        B = np.array([[1., 0.], [0., 1.], [0., 0.]])
+        h = 1e-6
+        for C in (self.CL, self.CR):
+            J = retinal_jacobian_forward_z(X, C, B)
+            Jfd = np.empty((2, 2))
+            for k in range(2):
+                dp = angular_coordinates(X + h*B[:, k] - C)
+                dm = angular_coordinates(X - h*B[:, k] - C)
+                da = (dp[0]-dm[0]+np.pi) % (2*np.pi) - np.pi
+                Jfd[:, k] = [da, dp[1]-dm[1]]
+            Jfd /= (2*h)
+            self.assertLess(float(np.max(np.abs(J-Jfd))), 2e-7)
+
     def test_forward_camera_orientation_pullback_recovers_scene_tangent(self):
         X = self.scene[2]
         B = np.array([[1., 0.], [0., 1.], [0., 0.]])
