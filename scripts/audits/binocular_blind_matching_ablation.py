@@ -45,7 +45,7 @@ def assignment(left,right,variant,baseline=.12,zmin=1.5,zmax=9.0):
                     cost=abs(math.log(depth/4.0))
                     if cost<.90: pairs.append((cost,i,j))
                 continue
-            if variant not in ("C_no_depth_prior","C_orientation_only") and not zmin<depth<zmax:
+            if variant != "C_orientation_only" and not zmin<depth<zmax:
                 continue
             epi=abs(yl-yr)
             if variant not in ("C_no_epipolar","C_orientation_only") and epi>.003:
