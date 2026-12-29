@@ -15414,3 +15414,393 @@ if __name__ == "__main__":
     print("T380 discrete Cartan coframe audit: PASS (exact rational core)")
 
 ````
+
+
+## `scripts/audits/t381_fano_singer_torsion_reduction.py`
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/t381_fano_singer_torsion_reduction.py · Blob SHA: `9b3eaf255daf29cec187b94f0d2f402a78596ee9`
+
+````python
+#!/usr/bin/env python3
+"""T381 exact Fano-Singer reduction of the T380 axial torsion mode."""
+from fractions import Fraction
+
+
+N = 7
+D = (0, 1, 3)
+
+
+def zero_matrix(n, m):
+    return [[0 for _ in range(m)] for _ in range(n)]
+
+
+def identity(n):
+    a = zero_matrix(n, n)
+    for i in range(n):
+        a[i][i] = 1
+    return a
+
+
+def transpose(a):
+    return [list(row) for row in zip(*a)]
+
+
+def matmul(a, b):
+    bt = transpose(b)
+    return [[sum(x * y for x, y in zip(row, col)) for col in bt] for row in a]
+
+
+def matvec(a, x):
+    return [sum(v * w for v, w in zip(row, x)) for row in a]
+
+
+def matrix_add(a, b):
+    return [[x + y for x, y in zip(ra, rb)] for ra, rb in zip(a, b)]
+
+
+def matrix_scale(c, a):
+    return [[c * x for x in row] for row in a]
+
+
+def fano_incidence():
+    return [[int((j - k) % N in D) for j in range(N)] for k in range(N)]
+
+
+def singer_shift():
+    # (R x)_i = x_(i-1), indices modulo 7.
+    r = zero_matrix(N, N)
+    for i in range(N):
+        r[i][(i - 1) % N] = 1
+    return r
+
+
+def audit(epsilon=Fraction(3, 5)):
+    m = fano_incidence()
+    mt = transpose(m)
+    r = singer_shift()
+    one = [1] * N
+    eye = identity(N)
+    all_ones = [[1] * N for _ in range(N)]
+    expected_gram = matrix_add(matrix_scale(2, eye), all_ones)
+
+    assert all(sum(row) == 3 for row in m)
+    assert all(sum(row) == 3 for row in mt)
+    assert matmul(m, mt) == expected_gram
+    assert matmul(mt, m) == expected_gram
+    assert matmul(m, r) == matmul(r, m)
+    r7 = identity(N)
+    for _ in range(7):
+        r7 = matmul(r7, r)
+    assert r7 == eye
+
+    t_plus = [epsilon / 7] * N
+    t_minus = [-epsilon / 7] * N
+    mt_plus = matvec(m, t_plus)
+    mt_minus = matvec(m, t_minus)
+    assert mt_plus == [3 * epsilon / 7] * N
+    assert mt_minus == [-3 * epsilon / 7] * N
+    assert matvec(m, [t_plus[i] + t_minus[i] for i in range(N)]) == [0] * N
+
+    # Exact spectral checks on the trivial and sum-zero subspaces.
+    assert matvec(expected_gram, one) == [9] * N
+    sum_zero = [1, -1, 0, 0, 0, 0, 0]
+    assert sum(sum_zero) == 0
+    assert matvec(expected_gram, sum_zero) == [2 * x for x in sum_zero]
+
+    return {
+        "certificate": "T381_FANO_SINGER_TORSION_REDUCTION",
+        "epsilon": str(epsilon),
+        "fano_row_degree": 3,
+        "fano_column_degree": 3,
+        "MMt_equals_MtM_equals_2I_plus_J": True,
+        "singer_order": 7,
+        "fano_incidence_commutes_with_singer": True,
+        "north_cap_after_fano": str(mt_plus[0]),
+        "south_cap_after_fano": str(mt_minus[0]),
+        "uniform_mode_eigenvalue_of_MtM": 9,
+        "sum_zero_mode_eigenvalue_of_MtM": 2,
+        "singular_values_multiplicities": {"3": 1, "sqrt(2)": 6},
+        "north_south_total_after_fano": "0",
+        "ordinary_hodge_laplacian_change_from_T380_only": "0",
+        "bochner_with_nontrivial_metric_contorsion": "OPEN",
+        "exact_arithmetic": True,
+    }
+
+
+if __name__ == "__main__":
+    import json
+    print(json.dumps(audit(), indent=2, sort_keys=True))
+    print("T381 Fano-Singer torsion reduction: PASS (exact integer/rational core)")
+
+````
+
+
+## `scripts/audits/vesica_icosahedral_q6_exact_audit.py`
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/vesica_icosahedral_q6_exact_audit.py · Blob SHA: `cfbf6aba98fd0322fb8a755ef0a297828809aa24`
+
+````python
+#!/usr/bin/env python3
+"""Exact, dependency-free audit for the icosahedron/Q6 note.
+
+All arithmetic in the unnormalised icosahedral coordinates is in Z[phi],
+phi^2 = phi + 1.  No floating-point arithmetic is used.
+Run: python3 scripts/audits/vesica_icosahedral_q6_exact_audit.py
+"""
+from itertools import product
+from fractions import Fraction
+
+
+def qadd(x, y):
+    return (x[0] + y[0], x[1] + y[1])
+
+
+def qmul(x, y):
+    a, b = x
+    c, d = y
+    # (a+b*phi)(c+d*phi), with phi^2=phi+1
+    return (a*c + b*d, a*d + b*c + b*d)
+
+
+def qneg(x):
+    return (-x[0], -x[1])
+
+
+def qdot(x, y):
+    out = (0, 0)
+    for a, b in zip(x, y):
+        out = qadd(out, qmul(a, b))
+    return out
+
+
+def matmul(a, b):
+    return [[sum(a[i][k] * b[k][j] for k in range(len(b)))
+             for j in range(len(b[0]))] for i in range(len(a))]
+
+
+def trace(a):
+    return sum(a[i][i] for i in range(len(a)))
+
+
+def char_from_power_sums(power_sums):
+    # Faddeev/Newton identities; coefficients are descending and monic.
+    coeffs = [Fraction(1)]
+    for k in range(1, len(power_sums) + 1):
+        coeffs.append(-sum(coeffs[k-i] * power_sums[i-1]
+                           for i in range(1, k+1)) / k)
+    return coeffs
+
+
+def poly_mul(a, b):
+    out = [0] * (len(a) + len(b) - 1)
+    for i, x in enumerate(a):
+        for j, y in enumerate(b):
+            out[i+j] += x*y
+    return out
+
+
+def build_vertices():
+    # Coordinates are (x,y,z), with entries a+b*phi.
+    out = []
+    for s, t in product((1, -1), repeat=2):
+        out.append(((0, 0), (s, 0), (0, t)))       # (0, +/-1, +/-phi)
+    for s, t in product((1, -1), repeat=2):
+        out.append(((s, 0), (0, t), (0, 0)))       # (+/-1, +/-phi, 0)
+    for s, t in product((1, -1), repeat=2):
+        out.append(((0, s), (0, 0), (t, 0)))       # (+/-phi, 0, +/-1)
+    return out
+
+
+def main():
+    vertices = build_vertices()
+    n = len(vertices)
+    assert n == 12
+
+    # Tight-frame certificate before normalisation by N^2=phi+2.
+    frame = [[(0, 0) for _ in range(3)] for _ in range(3)]
+    for v in vertices:
+        for i in range(3):
+            for j in range(3):
+                frame[i][j] = qadd(frame[i][j], qmul(v[i], v[j]))
+    expected_diag = (8, 4)  # 4*(phi+2)
+    assert frame == [[expected_diag if i == j else (0, 0)
+                      for j in range(3)] for i in range(3)]
+
+    # Adjacency: for distinct vertices, unnormalised dot product is phi.
+    adjacency = [[0] * n for _ in range(n)]
+    for i in range(n):
+        for j in range(n):
+            if i != j and qdot(vertices[i], vertices[j]) == (0, 1):
+                adjacency[i][j] = 1
+    assert [sum(row) for row in adjacency] == [5] * 12
+    assert sum(map(sum, adjacency)) == 60
+
+    # Antipodal permutation J and graph Laplacian L=5I-A.
+    identity = [[int(i == j) for j in range(n)] for i in range(n)]
+    antipodal = [[0] * n for _ in range(n)]
+    for i, v in enumerate(vertices):
+        opposite = tuple(qneg(c) for c in v)
+        antipodal[i][vertices.index(opposite)] = 1
+    laplacian = [[5*identity[i][j] - adjacency[i][j]
+                  for j in range(n)] for i in range(n)]
+    assert matmul(antipodal, antipodal) == identity
+    assert matmul(antipodal, laplacian) == matmul(laplacian, antipodal)
+
+    # Characteristic polynomials of L on the +/- antipodal subspaces.
+    powers = [identity]
+    for _ in range(12):
+        powers.append(matmul(powers[-1], laplacian))
+    p_even, p_odd = [], []
+    for k in range(1, 7):
+        tr = trace(powers[k])
+        trj = trace(matmul(antipodal, powers[k]))
+        p_even.append(Fraction(tr + trj, 2))
+        p_odd.append(Fraction(tr - trj, 2))
+    char_even = char_from_power_sums(p_even)
+    char_odd = char_from_power_sums(p_odd)
+
+    # x*(x-6)^5 and (x^2-10x+20)^3, coefficients descending.
+    x_minus_6_pow5 = [1]
+    for _ in range(5):
+        x_minus_6_pow5 = poly_mul(x_minus_6_pow5, [1, -6])
+    expected_even = [Fraction(c) for c in poly_mul([1, 0], x_minus_6_pow5)]
+    quad_pow3 = [1]
+    for _ in range(3):
+        quad_pow3 = poly_mul(quad_pow3, [1, -10, 20])
+    expected_odd = [Fraction(c) for c in quad_pow3]
+    assert char_even == expected_even
+    assert char_odd == expected_odd
+
+    # Q6 parity counts and the affine spectral matching at weights 1 and 5.
+    even_q6 = sum(1 for w in range(7) if w % 2 == 0 for _ in range(__import__('math').comb(6, w)))
+    odd_q6 = sum(1 for w in range(7) if w % 2 == 1 for _ in range(__import__('math').comb(6, w)))
+    assert (even_q6, odd_q6) == (32, 32)
+    # B_Q = (5-3sqrt(5)/2)I + (sqrt(5)/4)L_Q; L_Q=2w.
+    # Exact simplification gives 5-sqrt(5) at w=1 and 5+sqrt(5) at w=5.
+    assert (2*1 - 6) == -4 and (2*5 - 6) == 4
+
+    print("PASS: 12 vertices; 5-regular graph; 30 edges.")
+    print("PASS: exact tight-frame sum = 4*(phi+2) I before unit normalisation.")
+    print("PASS: antipodal involution commutes with the icosahedral Laplacian.")
+    print("PASS: even characteristic polynomial =", char_even)
+    print("PASS: odd characteristic polynomial  =", char_odd)
+    print("PASS: Q6 antipodal Fourier dimensions = 32 + 32.")
+    print("PASS: affine Q6 operator matches 5 +/- sqrt(5) at weights 1 and 5.")
+
+
+if __name__ == "__main__":
+    main()
+
+````
+
+
+## `scripts/audits/vesica_tetraktys_fano_q6_commutative_audit.py`
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/vesica_tetraktys_fano_q6_commutative_audit.py · Blob SHA: `5b652ecba1699aeb89288b586c71d3444fd6c396`
+
+````python
+#!/usr/bin/env python3
+"""Deterministic finite audit for the Vesica–Tetraktys–Fano–Q6 diagram.
+
+This script checks finite combinatorics only. It does not claim that a
+Euclidean Vesica physically generates F_2^3, nor that the classical
+Tetraktys is a Fano plane.
+"""
+from itertools import combinations, product
+import json
+from pathlib import Path
+
+# Classical triangular Tetraktys: barycentric lattice points i+j+k=3.
+T4 = [(i, j, 3-i-j) for i in range(4) for j in range(4-i)]
+assert len(T4) == 10
+
+def collinear(p, q, r):
+    # Work in the affine chart (i,j); barycentric k is dependent.
+    return ((q[0]-p[0])*(r[1]-p[1])
+            - (q[1]-p[1])*(r[0]-p[0])) == 0
+
+tetraktys_triples = [
+    triple for triple in combinations(range(10), 3)
+    if collinear(*(T4[i] for i in triple))
+]
+assert len(tetraktys_triples) == 15
+
+# A Fano 7-subset must carry exactly seven collinear triples, with every
+# unordered pair occurring in exactly one of those triples.
+fano_subsets = []
+for subset in combinations(range(10), 7):
+    subset_set = set(subset)
+    lines = [t for t in tetraktys_triples if set(t) <= subset_set]
+    pair_multiplicity = {
+        pair: sum(set(pair) <= set(line) for line in lines)
+        for pair in combinations(subset, 2)
+    }
+    if len(lines) == 7 and all(n == 1 for n in pair_multiplicity.values()):
+        fano_subsets.append({"points": subset, "lines": lines})
+assert len(list(combinations(range(10), 7))) == 120
+assert fano_subsets == []
+
+# Fano plane from the seven nonzero vectors of F_2^3.
+V = [v for v in product((0, 1), repeat=3) if v != (0, 0, 0)]
+def xor(a, b):
+    return tuple(x ^ y for x, y in zip(a, b))
+FANO_LINES = {
+    frozenset((a, b, xor(a, b)))
+    for a, b in combinations(V, 2)
+}
+assert len(V) == 7 and len(FANO_LINES) == 7
+assert all(sum(set(pair) <= line for line in FANO_LINES) == 1
+           for pair in combinations(V, 2))
+assert all(sum(v in line for line in FANO_LINES) == 3 for v in V)
+
+# Q6 = F_2^3 x F_2^3, partitioned by zero/nonzero status.
+Q6 = list(product(V + [(0, 0, 0)], repeat=2))
+orbit_profile = {
+    "zero_zero": sum(u == (0,0,0) and v == (0,0,0) for u,v in Q6),
+    "left_only": sum(u != (0,0,0) and v == (0,0,0) for u,v in Q6),
+    "right_only": sum(u == (0,0,0) and v != (0,0,0) for u,v in Q6),
+    "mixed": sum(u != (0,0,0) and v != (0,0,0) for u,v in Q6),
+}
+assert orbit_profile == {"zero_zero": 1, "left_only": 7,
+                         "right_only": 7, "mixed": 49}
+assert len(Q6) == 64
+
+# Vesica graph-level control: four canonical circle-intersection endpoints
+# in the established abstract incidence model, with one missing edge.
+vesica_graph = {"vertices": 4, "edges": 5, "graph": "K4-e"}
+assert vesica_graph["edges"] == 5
+
+result = {
+    "schema": "VESICA_TETRAKTYS_FANO_Q6_COMMUTATIVE_AUDIT_v1",
+    "status": {
+        "vesica_to_binary_completion": "CONDITIONAL",
+        "classical_tetraktys_to_fano": "OBSTRUCTED",
+        "fano_incidence": "EXACT",
+        "fano_to_q6_product": "EXACT",
+        "global_geometric_commutativity": "OPEN",
+    },
+    "vesica_control": vesica_graph,
+    "tetraktys": {
+        "points": len(T4),
+        "collinear_triples": len(tetraktys_triples),
+        "seven_subsets_checked": 120,
+        "fano_subsets_found": len(fano_subsets),
+    },
+    "fano": {"points": len(V), "lines": len(FANO_LINES),
+             "pairs_on_exactly_one_line": True,
+             "three_lines_through_each_point": True},
+    "q6": {"states": len(Q6), "partition": list(orbit_profile.values()),
+           "orbit_profile": orbit_profile},
+    "claims_not_made": [
+        "The Vesica canonically generates F_2^3.",
+        "The classical Euclidean Tetraktys is a Fano plane.",
+        "A geometric Vesica-to-Tetraktys map is established.",
+        "The PSU/Anti-Twin physical interpretation is proved.",
+    ],
+}
+out = Path("audits/VESICA_TETRAKTYS_FANO_Q6_COMMUTATIVE.json")
+out.parent.mkdir(parents=True, exist_ok=True)
+out.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+print(json.dumps(result, indent=2, sort_keys=True))
+
+````
