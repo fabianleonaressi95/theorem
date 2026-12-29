@@ -119,7 +119,7 @@ def main():
     assert result["B"]["betti_numbers"]==[1,6,4,207]
     out=Path("audits/Q6_FREUDENTHAL_AB_EXACT.json")
     out.parent.mkdir(parents=True,exist_ok=True)
-    out.write_text(json.dumps(result,indent=2)+"\\n",encoding="utf-8")
+    out.write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(result,indent=2))
 
 if __name__=="__main__": main()
