@@ -194,3 +194,25 @@ Per ciascuno dichiarare dominio, codominio, adjoint, kernel, rango e status di \
 ## G. Allegato di orientamento per la lettura dei dossier
 
 Il materiale precedente è stato ricomposto qui per aree: dossier 1–14 (fondazioni e fascio B7), 15–17 (torsione quadratica e algebra esterna Q6), 18–21 (connessione covariante, indice, nilpotenza e Fano), 22–24 (deformazioni di Kaniadakis, numerazione storica mantenuta), 25 (confronto dei difetti). I dossier 26 e 27 contengono le versioni individuali per Borgi e Guadagnuolo. Per i certificati completi consultare i corrispondenti script e JSON nel repository. Questa ricostruzione è autonoma e tecnica, ma non pretende di essere una copia letterale di ogni file storico.
+
+
+
+## Appendici documentali integrali e riferimenti di verifica
+
+Questa è la raccolta comune di riferimento: i dossier numerati, gli script e i certificati JSON pertinenti sono copiati integralmente nei tre archivi seguenti. Ogni singolo oggetto riporta percorso sorgente, URL GitHub e SHA del blob originale.
+
+- [Dossier numerati 01–25, copia integrale](29_materiali_integrali_dossier_01_25.md): tutti i 27 file numerati presenti nella cartella sorgente (incluse le due voci numerate 13 e le due voci numerate 21).
+- [Script pertinenti di scripts/audits, copia integrale](30_materiali_integrali_scripts_audits.md): 91 file sorgente selezionati per Fano, geometria proiettiva, B7/BGTD/Cartan, Q6/BBGN/KT, Hodge/Dirac e ponti correlati.
+- [Certificati JSON di audits, copia integrale](31_materiali_integrali_audits_json.md): 46 JSON selezionati per gli stessi filoni, inclusi i risultati B7, Q6, KT, Hodge/Dirac, Fano e i benchmark binoculari/neurogeometrici.
+
+### Teoremi del repository da usare come mappa
+- [T114 — Q6 gauge-covariant cubical Dirac–Kähler](../../theorems/T114-q6-gauge-covariant-cubical-dirac-kaehler.md)
+- [T190 — Q6 discrete Cartan](../../theorems/T190-q6-discrete-cartan-rt.md)
+- [T197 — Q6 cubical complex and Hodge](../../theorems/T197-q6-cubical-complex-hodge.md)
+- [T198 — bulk–boundary Hodge](../../theorems/T198-q6-bulk-boundary-hodge.md)
+- [T199 — symmetry representation](../../theorems/T199-q6-symmetry-representation.md)
+- [T200 — positivity and spectral gap](../../theorems/T200-q6-positivity-spectral.md)
+- [T201 — kernel/mixed-sector identification](../../theorems/T201-q6-kernel-mixed-identification.md)
+- [T202 — cup product](../../theorems/T202-q6-cup-product.md)
+
+La gerarchia di lettura è: definizioni e incidenza → certificati esatti → audit numerici/benchmark → interpretazioni. La commutatività completa Fano–Q6 e l'equivalenza globale dei trasporti restano questioni aperte finché non compare un certificato specifico.
