@@ -11,7 +11,7 @@ import math
 import numpy as np
 
 from scripts.audits.binocular_orientation_transport import (
-    projective_angle_difference, pullback_orientation, retinal_jacobian,
+    projective_angle_difference, pullback_orientation,
 )
 
 
@@ -81,13 +81,40 @@ def sampson_residual(x_left, x_right, F):
 
 
 def angular_coordinates(ray):
+    """Azimuth/elevation chart for cameras whose optical axis is +z."""
     d = np.asarray(ray, dtype=float)
     d = d / np.linalg.norm(d)
-    h = math.hypot(float(d[0]), float(d[1]))
+    h = math.hypot(float(d[0]), float(d[2]))
     if h < 1e-12:
-        raise ValueError("angular chart singular at vertical pole")
-    return np.array([math.atan2(float(d[1]), float(d[0])),
-                     math.asin(float(np.clip(d[2], -1., 1.)))])
+        raise ValueError("camera angular chart singular at its lateral pole")
+    return np.array([math.atan2(float(d[0]), float(d[2])),
+                     math.asin(float(np.clip(d[1], -1., 1.)))])
+
+
+def camera_chart_differential(d):
+    """Differential of (atan2(dx,dz), asin(dy)) on the unit sphere."""
+    d = np.asarray(d, dtype=float)
+    d = d / np.linalg.norm(d)
+    x, y, z = map(float, d)
+    h2 = x*x + z*z
+    h = math.sqrt(h2)
+    if h < 1e-12:
+        raise ValueError("camera angular chart singular at its lateral pole")
+    return np.array([
+        [z / h2, 0.0, -x / h2],
+        [-y*x / h, h, -y*z / h],
+    ])
+
+
+def retinal_jacobian_forward_z(X, C, B):
+    """Scene-plane to camera angular-chart Jacobian for +z optical axis."""
+    ray = np.asarray(X, dtype=float) - np.asarray(C, dtype=float)
+    r = float(np.linalg.norm(ray))
+    if r == 0:
+        raise ValueError("scene point coincides with camera center")
+    d = ray / r
+    Dd = (np.eye(3) - np.outer(d, d)) / r
+    return camera_chart_differential(d) @ Dd @ np.asarray(B, dtype=float)
 
 
 def panum_position_gate(X, C_left, C_right, covariance):
@@ -149,8 +176,8 @@ def audit():
     t = parameters[k]
     eta = np.array([-a * math.sin(t), b * math.cos(t)])
     B = np.array([[1., 0.], [0., 1.], [0., 0.]])
-    JL = retinal_jacobian(scene[k], C_left, B)
-    JR = retinal_jacobian(scene[k], C_right, B)
+    JL = retinal_jacobian_forward_z(scene[k], C_left, B)
+    JR = retinal_jacobian_forward_z(scene[k], C_right, B)
     retinal_L, retinal_R = JL @ eta, JR @ eta
     pulled_L = pullback_orientation(JL, retinal_L)
     pulled_R = pullback_orientation(JR, retinal_R)
