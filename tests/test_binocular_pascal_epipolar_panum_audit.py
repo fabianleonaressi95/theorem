@@ -45,10 +45,11 @@ class BinocularPascalEpipolarPanumTests(unittest.TestCase):
         for l, r in zip(l2, r2):
             self.assertLess(sampson_residual(l, r, F2), 1e-20)
 
-    def test_forward_camera_angular_chart_has_zero_disparity_at_zero_baseline(self):
-        X = np.array([0.3, 0.2, 4.0])
-        coords = angular_coordinates(X - np.array([0.0, 0.0, 0.0]))
-        self.assertEqual(coords.shape, (2,))
+    def test_forward_camera_chart_uses_positive_z_as_optical_axis(self):
+        np.testing.assert_allclose(angular_coordinates([0.0, 0.0, 1.0]),
+                                   [0.0, 0.0], atol=1e-14)
+        np.testing.assert_allclose(angular_coordinates([0.0, 1.0, 1.0]),
+                                   [0.0, np.pi/4], atol=1e-14)
 
     def test_forward_camera_orientation_pullback_recovers_scene_tangent(self):
         X = self.scene[2]
