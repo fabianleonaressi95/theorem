@@ -18,7 +18,8 @@ def eye_frame(center, fixation):
     c = np.asarray(center, dtype=float)
     f = unit(np.asarray(fixation, dtype=float) - c)
     world_up = np.array([0.0, 1.0, 0.0])
-    right = unit(np.cross(world_up, f))
+    world_right = np.array([1.0, 0.0, 0.0])
+    right = unit(world_right - np.dot(world_right, f) * f)
     up = unit(np.cross(f, right))
     return right, up, f
 
@@ -66,7 +67,7 @@ def binocular_disparity(point, left, right, fixation):
     frame_r = eye_frame(right, fixation)
     alpha_l = horizontal_retinal_angle(point, left, frame_l)
     alpha_r = horizontal_retinal_angle(point, right, frame_r)
-    return alpha_l + alpha_r
+    return alpha_l - alpha_r
 
 
 def panum_weight(disparity_rad, sigma_rad):
@@ -82,7 +83,8 @@ def run():
     right = np.array([a, 0.0, 0.0])
     fixation = np.array([0.0, 0.0, f])
     circle = vieth_muller_circle(a, f)
-    disparities = [abs(binocular_disparity(p, left, right, fixation)) for p in circle]
+    visible_circle = [p for p in circle if p[2] >= 0.0]
+    disparities = [abs(binocular_disparity(p, left, right, fixation)) for p in visible_circle]
     off = [np.array([x, 0.0, 1.25]) for x in (-0.12, 0.12)]
     off_disparities = [binocular_disparity(p, left, right, fixation) for p in off]
     d = visual_direction(np.array([0.1, 0.0, 1.0]), left)
