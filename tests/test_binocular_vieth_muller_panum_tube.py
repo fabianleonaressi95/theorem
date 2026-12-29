@@ -1,7 +1,7 @@
 import numpy as np
 from scripts.audits.binocular_vieth_muller_panum_tube import (
     audit, binocular_disparity_residual, horopter_point, vieth_muller_circle,
-    local_normal_tube_halfwidth,
+    local_normal_tube_halfwidth, local_vertical_tube_halfwidth,
 )
 
 def test_vieth_muller_circle_passes_through_eyes_and_fixation():
@@ -25,3 +25,6 @@ def test_local_panum_tube_halfwidth_is_positive_and_finite():
         width,J=local_normal_tube_halfwidth(phi,.12,4.,S)
         assert np.isfinite(width) and width>0
         assert np.all(np.isfinite(J))
+        vertical_width,Jv=local_vertical_tube_halfwidth(phi,.12,4.,S)
+        assert np.isfinite(vertical_width) and vertical_width>0
+        assert np.all(np.isfinite(Jv))
