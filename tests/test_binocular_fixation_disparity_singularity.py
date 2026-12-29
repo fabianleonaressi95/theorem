@@ -20,6 +20,12 @@ def test_vertical_disparity_has_mixed_xy_quadratic_leading_term():
     predicted = local_prediction(eps, eps, 0.0, a, f)[1]
     assert exact / predicted == pytest.approx(1.0, rel=2e-5)
 
+def test_horizontal_disparity_includes_z_squared_quadratic_term():
+    a, f, eps = 0.06, 4.0, 1e-4
+    exact = disparity(0.0, 0.0, f+eps, a, f)[0]
+    predicted = local_prediction(0.0, 0.0, eps, a, f)[0]
+    assert exact / predicted == pytest.approx(1.0, rel=1e-4)
+
 def test_horizontal_disparity_linear_z_coefficient():
     a, f, eps = 0.06, 4.0, 1e-5
     numerical = (disparity(0, 0, f+eps, a, f)[0] -
