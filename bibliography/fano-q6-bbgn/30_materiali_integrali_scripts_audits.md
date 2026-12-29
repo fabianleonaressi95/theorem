@@ -8097,3 +8097,1267 @@ print("rank(K), tr(K), tr(K^2), tr(K^4):", rank, tr1, tr2, tr4)
 print("Spectrum multiplicities: 0^36, (+/-1)^12 each, (+/-sqrt(2))^2 each")
 
 ````
+
+
+## `scripts/audits/q6_bgn_global_covariant_dirac.py`
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/q6_bgn_global_covariant_dirac.py · Blob SHA: `286692f1c8906d2c17bc35d51dacc2a6baa30778`
+
+````python
+#!/usr/bin/env python3
+"""T386.14: sparse global exterior-valued BGN covariant Dirac assembly.
+
+Exact local fibre blocks are built with SymPy rationals; global incidence
+assembly and operator identities are checked with SciPy sparse matrices.
+No global spectrum is claimed in this stage.
+"""
+from itertools import combinations
+import sympy as sp
+import numpy as np
+from scipy.sparse import bmat, csr_matrix, block_diag, eye, kron
+
+N=6
+verts=list(range(64))
+edges=[(x,k) for x in verts for k in range(6) if not (x>>k)&1]
+faces=[(x,i,j) for x in verts for i,j in combinations(range(6),2)
+       if not ((x>>i)&1 or (x>>j)&1)]
+assert (len(verts),len(edges),len(faces))==(64,192,240)
+
+def subsets():
+    from itertools import combinations
+    return [c for r in range(7) for c in combinations(range(6),r)]
+
+def edge_coframe(x,k):
+    block,r=divmod(k,3)
+    pred=3*block+(r-1)%3
+    out=3*block+(r+1)%3
+    sign=1 if block==0 else -1
+    b=[sp.Integer(int(a==k)) for a in range(6)]
+    b[out]+=sign*((x>>pred)&1)
+    return b
+
+def plaquette_torsion(x,i,j):
+    xi=x|(1<<i); xj=x|(1<<j)
+    bi=edge_coframe(x,i); bij=edge_coframe(xi,j)
+    bji=edge_coframe(xj,i); bj=edge_coframe(x,j)
+    return [bi[a]+bij[a]-bji[a]-bj[a] for a in range(6)]
+
+def fibre_data():
+    H=[[[sp.Integer(0) for _ in range(6)] for _ in range(6)] for _ in range(6)]
+    for i,j in combinations(range(6),2):
+        x=0
+        v=plaquette_torsion(x,i,j)
+        for a in range(6):
+            H[a][i][j]=v[a]; H[a][j][i]=-v[a]
+    Omega=[]
+    for k in range(6):
+        M=sp.zeros(6)
+        for a in range(6):
+            for b in range(6): M[a,b]=sp.Rational(1,2)*H[a][k][b]
+        Omega.append(M)
+    I=sp.eye(6)
+    U=[(I+M/2)*(I-M/2).inv() for M in Omega]
+    basis=subsets(); idx={s:n for n,s in enumerate(basis)}
+    def wedge_rep(M):
+        W=sp.zeros(64)
+        for col,s in enumerate(basis):
+            for row,t in enumerate(basis):
+                if len(s)==len(t):
+                    W[row,col]=1 if not s else M.extract(t,s).det()
+        return W
+    W=[wedge_rep(m) for m in U]
+    E=sp.zeros(64)
+    for col,s in enumerate(basis):
+        for triple,c in (((0,1,2),1),((3,4,5),-1)):
+            if set(triple)&set(s): continue
+            seq=list(triple)+list(s)
+            inv=sum(seq[a]>seq[b] for a in range(len(seq)) for b in range(a+1,len(seq)))
+            E[idx[tuple(sorted(seq))],col]+=c*(-1 if inv%2 else 1)
+    K=E+E.T
+    assert K.rank()==28 and (K*K).trace()==32
+    return W,K
+
+def sp_to_csr(M):
+    a=np.array(M.tolist(),dtype=float)
+    return csr_matrix(a)
+
+def sparse_zero(M, tol=1e-10):
+    M=M.tocsr(); M.eliminate_zeros()
+    return M.nnz==0 or float(np.max(np.abs(M.data)))<tol
+
+def audit():
+    W,Ks=fibre_data()
+    W=[sp_to_csr(m) for m in W]
+    K=sp_to_csr(Ks)
+    I=csr_matrix(np.eye(64))
+    ei={e:n for n,e in enumerate(edges)}
+    fi={f:n for n,f in enumerate(faces)}
+    # D0: edge fibre is based at its initial vertex.
+    rows=[]
+    for x,k in edges:
+        row=[None]*64
+        row[x]= -I
+        row[x|(1<<k)]=W[k]
+        rows.append(row)
+    D0=bmat(rows,format="csr")
+    # D1 uses the oriented boundary, transported to the square's base.
+    rows=[]
+    for x,i,j in faces:
+        row=[None]*192
+        row[ei[(x,i)]]=I
+        row[ei[(x|(1<<i),j)]]=W[i]
+        row[ei[(x|(1<<j),i)]]=-W[j]
+        row[ei[(x,j)]]=-I
+        rows.append(row)
+    D1=bmat(rows,format="csr")
+    assert D0.shape==(192*64,64*64)
+    assert D1.shape==(240*64,192*64)
+    # Curvature defect is supported on exactly the six same-block pairs,
+    # each repeated at 16 base vertices; mixed pairs vanish.
+    defect=D1@D0
+    nonzero=[]
+    for q,(x,i,j) in enumerate(faces):
+        block=defect[q*64:(q+1)*64,:]
+        if block.nnz: nonzero.append((x,i,j))
+        assert (block.nnz>0)==(i//3==j//3)
+        if block.nnz:
+            local=sp_to_csr(sp.Matrix(W[i].toarray())*sp.Matrix(W[j].toarray())
+                            -sp.Matrix(W[j].toarray())*sp.Matrix(W[i].toarray()))
+            assert local.nnz>0
+    assert len(nonzero)==96
+    # Covariant cellular Dirac on C0+C1+C2.
+    Z00=csr_matrix((4096,4096)); Z01=csr_matrix((4096,12288))
+    Z02=csr_matrix((4096,15360)); Z11=csr_matrix((12288,12288))
+    Z12=csr_matrix((12288,15360)); Z22=csr_matrix((15360,15360))
+    D=bmat([[Z00,D0.T,Z02],[D0,Z11,D1.T],[Z02.T,D1,Z22]],format="csr")
+    G=block_diag([
+        kron(eye(64,format="csr"),K),
+        -kron(eye(192,format="csr"),K),
+        kron(eye(240,format="csr"),K),
+    ],format="csr")
+    assert D.shape==(31744,31744) and G.shape==D.shape
+    cross=D@G+G@D
+    assert sparse_zero(cross)
+    D2=D@D
+    assert sparse_zero(D2-D2.T)
+    # The square has a genuine 0<->2 curvature block.
+    curvature_block=D1@D0
+    assert curvature_block.nnz>0
+    return {
+      "cells":[64,192,240],"global_dimension":31744,
+      "D0_shape":list(D0.shape),"D1_shape":list(D1.shape),
+      "covariant_curvature_faces":len(nonzero),
+      "flat_mixed_faces":144,
+      "global_Dirac_symmetric":True,
+      "torsion_K_rank_local":28,
+      "graded_torsion_cross_term_zero":True,
+      "curvature_block_nonzero":True,
+      "spectrum":"OPEN; sparse global assembly audited, no eigenvalue claim",
+      "status":"NUMERIC_SPARSE_ASSEMBLY with exact local rational fibre construction"
+    }
+
+if __name__=="__main__":
+    print(audit())
+
+````
+
+
+## `scripts/audits/q6_bgn_global_dirac.py`
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/q6_bgn_global_dirac.py · Blob SHA: `32e7cd64a1f8552ab78d6da219480f3012d24bbf`
+
+````python
+#!/usr/bin/env python3
+"""Exact audit for the global algebraic BGN Dirac deformation.
+
+Derives the torsion 3-form from the T386.9 affine edge coframe, constructs
+the cubical cochain Dirac operator on the Q6 2-skeleton, and checks the
+local exterior-algebra torsion operator and its parity rules.
+
+The resulting D_mu is an algebraic tensor-product deformation. This script
+does NOT claim that it is already the Dirac operator of a global
+Riemann-Cartan connection.
+"""
+from itertools import combinations, product
+from fractions import Fraction
+import sympy as sp
+
+N = 6
+FIBRE_DIM = 1 << N
+TAU = Fraction(1, 1)
+
+
+def add(a, b):
+    return tuple(x + y for x, y in zip(a, b))
+
+
+def unit(i):
+    return tuple(Fraction(int(k == i)) for k in range(N))
+
+
+def edge_coframe(x, direction, tau=TAU):
+    block, local = divmod(direction, 3)
+    pred = 3 * block + (local - 1) % 3
+    out = 3 * block + (local + 1) % 3
+    sign = Fraction(1 if block == 0 else -1)
+    correction = [Fraction(0)] * N
+    correction[out] = tau * sign * Fraction(x[pred])
+    return add(unit(direction), tuple(correction))
+
+
+def plaquette_torsion(base, i, j, tau=TAU):
+    xi, xj = list(base), list(base)
+    xi[i] = 1
+    xj[j] = 1
+    bi = edge_coframe(base, i, tau)
+    bij = edge_coframe(tuple(xi), j, tau)
+    bji = edge_coframe(tuple(xj), i, tau)
+    bj = edge_coframe(base, j, tau)
+    return tuple(bi[k] + bij[k] - bji[k] - bj[k] for k in range(N))
+
+
+def inversion_sign(seq):
+    inversions = sum(
+        1 for i in range(len(seq)) for j in range(i + 1, len(seq))
+        if seq[i] > seq[j]
+    )
+    return -1 if inversions % 2 else 1
+
+
+def wedge_basis(indices, mask):
+    occupied = {i for i in range(N) if mask & (1 << i)}
+    if any(i in occupied for i in indices):
+        return None
+    source = list(indices) + sorted(occupied)
+    target = tuple(sorted(source))
+    return sum(1 << i for i in target), inversion_sign(source)
+
+
+def exterior_swap_matrix():
+    S = sp.zeros(FIBRE_DIM)
+    permutation = {i: (i + 3) % 6 for i in range(6)}
+    for mask in range(FIBRE_DIM):
+        source = [i for i in range(6) if mask & (1 << i)]
+        mapped = [permutation[i] for i in source]
+        target = sum(1 << i for i in mapped)
+        S[target, mask] = inversion_sign(mapped)
+    return S
+
+
+def torsion_operator():
+    L = sp.zeros(FIBRE_DIM)
+    for mask in range(FIBRE_DIM):
+        for triple, coefficient in (((0, 1, 2), 1), ((3, 4, 5), -1)):
+            result = wedge_basis(triple, mask)
+            if result is not None:
+                target, sign = result
+                L[target, mask] += coefficient * sign
+    return L + L.T
+
+
+def build_cubical_complex():
+    vertices = list(product((0, 1), repeat=6))
+    edges = [(x, k) for x in vertices for k in range(6) if x[k] == 0]
+    faces = [
+        (x, i, j) for x in vertices
+        for i, j in combinations(range(6), 2) if x[i] == x[j] == 0
+    ]
+    vi, ei, fi = ({v: i for i, v in enumerate(items)}
+                  for items in (vertices, edges, faces))
+
+    d0 = sp.zeros(len(edges), len(vertices))
+    for row, (x, k) in enumerate(edges):
+        y = list(x)
+        y[k] = 1
+        d0[row, vi[x]] = -1
+        d0[row, vi[tuple(y)]] = 1
+
+    d1 = sp.zeros(len(faces), len(edges))
+    for row, (x, i, j) in enumerate(faces):
+        xi, xj = list(x), list(x)
+        xi[i], xj[j] = 1, 1
+        d1[row, ei[(x, i)]] += 1
+        d1[row, ei[(tuple(xi), j)]] += 1
+        d1[row, ei[(tuple(xj), i)]] -= 1
+        d1[row, ei[(x, j)]] -= 1
+
+    S0, S1, S2 = (sp.zeros(len(items)) for items in (vertices, edges, faces))
+    swap = lambda x: tuple(x[3:]) + tuple(x[:3])
+    for col, x in enumerate(vertices):
+        S0[vi[swap(x)], col] = 1
+    for col, (x, k) in enumerate(edges):
+        S1[ei[(swap(x), (k + 3) % 6)], col] = 1
+    for col, (x, i, j) in enumerate(faces):
+        si, sj = (i + 3) % 6, (j + 3) % 6
+        sign = 1
+        if si > sj:
+            si, sj = sj, si
+            sign = -1
+        S2[fi[(swap(x), si, sj)], col] = sign
+
+    return vertices, edges, faces, d0, d1, S0, S1, S2
+
+
+def audit():
+    vertices, edges, faces, d0, d1, S0, S1, S2 = build_cubical_complex()
+    assert (len(vertices), len(edges), len(faces)) == (64, 192, 240)
+    assert d1 * d0 == sp.zeros(240, 64)
+    assert d0.rank() == 63 and d1.rank() == 129
+    assert S1 * d0 == d0 * S0
+    assert S2 * d1 == d1 * S1
+
+    # Derive the lowered torsion tensor from all 240 affine plaquettes.
+    expected = {
+        (0, 1): (0, 0, 1, 0, 0, 0),
+        (0, 2): (0, -1, 0, 0, 0, 0),
+        (1, 2): (1, 0, 0, 0, 0, 0),
+        (3, 4): (0, 0, 0, 0, 0, -1),
+        (3, 5): (0, 0, 0, 0, 1, 0),
+        (4, 5): (0, 0, 0, -1, 0, 0),
+    }
+    observed = {}
+    total_plaquettes = nonzero_plaquettes = 0
+    for i, j in combinations(range(6), 2):
+        values = set()
+        free = [k for k in range(6) if k not in (i, j)]
+        for bits in product((0, 1), repeat=4):
+            x = [0] * 6
+            for k, bit in zip(free, bits):
+                x[k] = bit
+            vector = plaquette_torsion(tuple(x), i, j)
+            values.add(vector)
+            total_plaquettes += 1
+            if any(vector):
+                nonzero_plaquettes += 1
+        assert len(values) == 1
+        vector = tuple(int(v) for v in next(iter(values)))
+        observed[(i, j)] = vector
+        assert vector == expected.get((i, j), (0,) * 6)
+    assert (total_plaquettes, nonzero_plaquettes) == (240, 96)
+
+    # T^k_ij, with the output index lowered, is fully alternating:
+    # H = e012 - e345.
+    H = {}
+    for (i, j), vector in observed.items():
+        for k, value in enumerate(vector):
+            if value:
+                H[(k, i, j)] = value
+    assert H == {
+        (2, 0, 1): 1, (1, 0, 2): -1, (0, 1, 2): 1,
+        (5, 3, 4): -1, (4, 3, 5): 1, (3, 4, 5): -1,
+    }
+
+    S = exterior_swap_matrix()
+    K = torsion_operator()
+    I = sp.eye(FIBRE_DIM)
+    assert S.T * S == I and S * S == I
+    assert K == K.T and S * K * S.T == -K
+    assert K.rank() == 28 and sp.trace(K * K) == 32
+    lam = sp.Symbol("lambda")
+    expected_charpoly = lam**36 * (lam - 1)**12 * (lam + 1)**12 * (lam**2 - 2)**2
+    assert sp.factor(K.charpoly().as_expr()) == expected_charpoly
+
+    Pp, Pm = (I + S) / 2, (I - S) / 2
+    assert sp.trace(S) == 0
+    assert Pp * K * Pp == sp.zeros(64)
+    assert Pm * K * Pm == sp.zeros(64)
+    assert (Pp * K * Pm).rank() == 14
+    assert (Pm * K * Pp).rank() == 14
+    kernel_projector = I - K.pinv() * K
+    assert (Pp * kernel_projector * Pp).rank() == 18
+    assert (Pm * kernel_projector * Pm).rank() == 18
+
+    # Full cellular Dirac D_Q = d + d* on C^0 + C^1 + C^2.
+    n0, n1, n2 = 64, 192, 240
+    D = sp.zeros(n0 + n1 + n2)
+    D[n0:n0+n1, 0:n0] = d0
+    D[0:n0, n0:n0+n1] = d0.T
+    D[n0+n1:, n0:n0+n1] = d1
+    D[n0:n0+n1, n0+n1:] = d1.T
+    Gamma = sp.diag(*([1] * n0 + [-1] * n1 + [1] * n2))
+    assert D * Gamma + Gamma * D == sp.zeros(n0 + n1 + n2)
+
+    traces = (int(sp.trace(S0)), int(sp.trace(S1)), int(sp.trace(S2)))
+    assert traces == (8, 0, -12)
+    lefschetz = traces[0] - traces[1] + traces[2]
+    assert lefschetz == -4
+    h2_trace = lefschetz - 1
+    h2_parity = ((111 + h2_trace) // 2, (111 - h2_trace) // 2)
+    assert h2_parity == (53, 58)
+
+    ker_K = FIBRE_DIM - K.rank()
+    assert ker_K == 36
+    predicted_kernel = (1 + 111) * ker_K
+    predicted_h2_kernel = 111 * ker_K
+    assert predicted_kernel == 4032
+    assert predicted_h2_kernel == 3996
+    assert h2_parity[0] * 18 + h2_parity[1] * 18 == 1998
+
+    return {
+        "cells": {"C0": n0, "C1": n1, "C2": n2},
+        "incidence_ranks": [int(d0.rank()), int(d1.rank())],
+        "d1_d0_zero": True,
+        "exchange_chain_equivariant": True,
+        "cellular_exchange_traces": list(traces),
+        "H2_exchange_dimensions": list(h2_parity),
+        "plaquettes": {"total": total_plaquettes, "nonzero_torsion": nonzero_plaquettes},
+        "derived_torsion_3_form": "e012 - e345",
+        "torsion_fully_alternating": True,
+        "fibre_dimension": FIBRE_DIM,
+        "K_rank": int(K.rank()),
+        "K_square_trace": int(sp.trace(K * K)),
+        "K_characteristic_polynomial": "lambda^36*(lambda-1)^12*(lambda+1)^12*(lambda^2-2)^2",
+        "fibre_parity_dimensions": [32, 32],
+        "off_diagonal_parity_block_ranks": [14, 14],
+        "ker_K_dimension": ker_K,
+        "D_Q_anticommutes_with_cochain_grading": True,
+        "D_mu_square": "Delta_Q tensor I + mu^2 I tensor K_T^2",
+        "kernel_D_mu_for_mu_nonzero": predicted_kernel,
+        "degree_two_kernel_D_mu": predicted_h2_kernel,
+        "degree_two_kernel_parity": [1998, 1998],
+        "status": "EXACT_CERTIFICATE for the finite algebraic tensor-product model; global Cartan/Weitzenbock derivation remains OPEN",
+    }
+
+
+if __name__ == "__main__":
+    print(audit())
+
+````
+
+
+## `scripts/audits/q6_bgn_minimal_fano_extension.py`
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/q6_bgn_minimal_fano_extension.py · Blob SHA: `022cf36f9b1edc359db554852438b58e7c2cda61`
+
+````python
+#!/usr/bin/env python3
+"""Minimal K-stable quotient retaining the Q6 -> Fano observation.
+
+All arithmetic is integral except exact rational Gaussian elimination.
+"""
+from fractions import Fraction
+
+DIM = 64
+POINTS = range(1, 8)
+
+
+def wedge_sign(a, b):
+    if a & b:
+        return 0
+    aa = [i for i in range(6) if (a >> i) & 1]
+    bb = [i for i in range(6) if (b >> i) & 1]
+    inv = sum(aa[i] > bb[j] for i in range(len(aa)) for j in range(len(bb)))
+    return -1 if inv % 2 else 1
+
+
+def transpose(a):
+    return [list(row) for row in zip(*a)]
+
+
+def matmul(a, b):
+    out = [[0] * len(b[0]) for _ in range(len(a))]
+    for i, row in enumerate(a):
+        for k, x in enumerate(row):
+            if x:
+                for j, y in enumerate(b[k]):
+                    out[i][j] += x * y
+    return out
+
+
+def rank_q(matrix):
+    a = [[Fraction(x) for x in row] for row in matrix]
+    if not a:
+        return 0
+    m, n, r = len(a), len(a[0]), 0
+    for c in range(n):
+        pivot = next((i for i in range(r, m) if a[i][c]), None)
+        if pivot is None:
+            continue
+        a[r], a[pivot] = a[pivot], a[r]
+        z = a[r][c]
+        a[r] = [x / z for x in a[r]]
+        for i in range(m):
+            if i != r and a[i][c]:
+                z = a[i][c]
+                a[i] = [x - z*y for x, y in zip(a[i], a[r])]
+        r += 1
+        if r == m:
+            break
+    return r
+
+
+def bgn_K():
+    W = [[0] * DIM for _ in range(DIM)]
+    for col in range(DIM):
+        for term, coeff in ((7, 1), (56, -1)):
+            sign = wedge_sign(term, col)
+            if sign:
+                W[term | col][col] += coeff * sign
+    WT = transpose(W)
+    return [[W[i][j] + WT[i][j] for j in range(DIM)] for i in range(DIM)]
+
+
+def difference(mask):
+    return (mask & 7) ^ ((mask >> 3) & 7)
+
+
+def quotient_pi():
+    return [[int(difference(mask) == p) for mask in range(DIM)] for p in POINTS]
+
+
+def identity(n):
+    return [[int(i == j) for j in range(n)] for i in range(n)]
+
+
+def observability_matrix(pi, K):
+    powers = [identity(DIM)]
+    for _ in range(4):
+        powers.append(matmul(powers[-1], K))
+    return [row for power in powers for row in matmul(pi, power)]
+
+
+def companion_shift():
+    # O K = S O, with O=(pi, pi K, ..., pi K^4).
+    S = [[0] * 35 for _ in range(35)]
+    I7 = identity(7)
+    for block in range(4):
+        for i in range(7):
+            S[7 * block + i][7 * (block + 1) + i] = 1
+    for i in range(7):
+        S[28 + i][7 + i] = -2
+        S[28 + i][21 + i] = 3
+    return S
+
+
+def audit():
+    pi = quotient_pi()
+    K = bgn_K()
+    O = observability_matrix(pi, K)
+    S = companion_shift()
+
+    assert rank_q(pi) == 7
+    assert matmul(S, O) == matmul(O, K)
+    r = rank_q(O)
+    assert 7 <= r <= 35
+
+    # Exact spectral multiplicity totals for the induced operator on W.
+    # rank(O p(K)) equals rank(p(Kbar)) because O: V -> W is surjective.
+    K2 = matmul(K, K)
+    I64 = identity(DIM)
+    K2_minus_I = [[K2[i][j] - I64[i][j] for j in range(DIM)] for i in range(DIM)]
+    K2_minus_2I = [[K2[i][j] - 2 * I64[i][j] for j in range(DIM)] for i in range(DIM)]
+    rank_Kbar = rank_q(matmul(O, K))
+    rank_K2_minus_I = rank_q(matmul(O, K2_minus_I))
+    rank_K2_minus_2I = rank_q(matmul(O, K2_minus_2I))
+    mult_zero = rank_K2_minus_I + rank_K2_minus_2I - r
+    mult_pm_one_total = rank_K2_minus_2I - mult_zero
+    mult_pm_sqrt2_total = rank_K2_minus_I - mult_zero
+    assert min(mult_zero, mult_pm_one_total, mult_pm_sqrt2_total) >= 0
+    assert mult_zero + mult_pm_one_total + mult_pm_sqrt2_total == r
+    assert rank_Kbar == mult_pm_one_total + mult_pm_sqrt2_total
+    assert mult_pm_sqrt2_total % 2 == 0
+
+    # N=ker(O) is K-invariant. Since the first seven rows of O are pi,
+    # N is contained in ker(pi). It is the largest K-invariant subspace
+    # contained in ker(pi), hence gives the smallest quotient retaining pi.
+    assert 64 - r == 64 - rank_q(O)
+    assert rank_q(O[:7]) == 7
+
+    # The induced Kbar on W=Q^64/N is represented by S restricted to im(O).
+    # O is injective on the quotient and S(im(O)) subset im(O) by S O=O K.
+    return {
+        "rank_pi": 7,
+        "observability_matrix_shape": [35, 64],
+        "minimal_quotient_dimension": r,
+        "dimension_of_K_invariant_kernel": 64 - r,
+        "induced_K_rank": rank_Kbar,
+        "induced_spectrum_multiplicities": {
+            "zero": mult_zero,
+            "plus_minus_one_total": mult_pm_one_total,
+            "plus_minus_sqrt2_total": mult_pm_sqrt2_total,
+        },
+        "quotient_kernel_is_K_invariant": True,
+        "quotient_kernel_subset_kernel_pi": True,
+        "induced_operator_relation": "S O = O K (EXACT)",
+        "companion_relation": "K^5 = 3 K^3 - 2 K",
+        "minimality": "largest K-invariant subspace inside ker(pi)",
+        "status": "EXACT_MINIMAL_K_STABLE_FANO_EXTENSION",
+    }
+
+
+if __name__ == "__main__":
+    for key, value in audit().items():
+        print(f"{key}: {value}")
+
+````
+
+
+## `scripts/audits/q6_bgn_observation_commutator_curvature.py`
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/q6_bgn_observation_commutator_curvature.py · Blob SHA: `9421c72e45906fe07af22c431ac769d66fb0259d`
+
+````python
+#!/usr/bin/env python3
+"""Exact non-flat edge connection from the BGN operator and Fano observation.
+
+Let O=(pi,pi K,...,pi K^4), W=Q^64/ker(O), dim(W)=21.
+Both K and P=pi^T pi preserve ker(O): K by construction, P because
+ker(O) is contained in ker(pi).  Thus both induce operators on W.
+The audit checks that they do not commute on W.
+"""
+from scripts.audits.q6_bgn_minimal_fano_extension import (
+    DIM, bgn_K, identity, matmul, observability_matrix, quotient_pi,
+    rank_q, transpose,
+)
+
+
+def subtract(a, b):
+    return [[x-y for x, y in zip(ra, rb)] for ra, rb in zip(a, b)]
+
+
+def audit():
+    pi = quotient_pi()
+    K = bgn_K()
+    O = observability_matrix(pi, K)
+    I = identity(DIM)
+    P = matmul(transpose(pi), pi)
+
+    dim_w = rank_q(O)
+    rank_pi = rank_q(pi)
+    rank_p = rank_q(P)
+    assert dim_w == 21
+    assert rank_pi == 7
+    assert rank_p == 7
+
+    # N=ker(O) is K-stable by the minimal observability construction.
+    # Since N subset ker(pi), P=pi^T pi annihilates N.
+    # Therefore A and B below descend to W.
+    commutator = subtract(matmul(K, P), matmul(P, K))
+    quotient_commutator = matmul(O, commutator)
+    curvature_rank = rank_q(quotient_commutator)
+    assert curvature_rank == 14
+
+    # A global parallel section must be fixed by both A and B, hence
+    # satisfy Kbar*v=0 and Pbar*v=0.  O identifies W with im(O), so
+    # rank([O K; O P]) computes the joint constraint rank on W.
+    K_constraints = matmul(O, K)
+    P_constraints = matmul(O, P)
+    stacked_constraints = K_constraints + P_constraints
+    stacked_rank = rank_q(stacked_constraints)
+    parallel_dimension = dim_w - stacked_rank
+    assert 0 <= parallel_dimension <= dim_w
+
+    # Positive transports:
+    # spec(K) subset {0,+/-1,+/-sqrt(2)}, so I+K/2 > 0.
+    # pi*pi^T=8 I_7, hence P has spectrum {0,8}; I+P/16 > 0.
+    # A and B preserve N and are invertible on W.
+    assert matmul(pi, transpose(pi)) == [
+        [8 if i == j else 0 for j in range(7)] for i in range(7)
+    ]
+
+    # The commutator of A=I+K/2 and B=I+P/16 is
+    # AB-BA = (KP-PK)/32.  Thus its induced rank is exactly
+    # rank(O(KP-PK)), and the square holonomy is nonidentity.
+    return {
+        "quotient_dimension": dim_w,
+        "observation_rank": rank_pi,
+        "Fano_Gram_identity": "pi*pi^T = 8 I_7 (EXACT)",
+        "P_rank": rank_p,
+        "P_spectrum": [0, 8],
+        "K_spectrum_bound": "eigenvalues in {0,+/-1,+/-sqrt(2)}",
+        "transport_A": "I + K/2",
+        "transport_B": "I + (pi^T pi)/16",
+        "A_positive_invertible": True,
+        "B_positive_invertible": True,
+        "N_invariant_under_K": True,
+        "N_annihilated_by_P": True,
+        "commutator": "[K,P]",
+        "induced_commutator_rank": curvature_rank,
+        "stacked_parallel_constraint_rank": stacked_rank,
+        "global_parallel_section_dimension": parallel_dimension,
+        "square_holonomy": "B^(-1) A^(-1) B A",
+        "square_holonomy_nonidentity": True,
+        "square_holonomy_defect_rank": curvature_rank,
+        "rank_identity": "rank(C-I)=rank(BA-AB)=rank([Kbar,Pbar])=14",
+        "status": "EXACT_NONFLAT_OBSERVATION_BGNC_CONNECTION",
+        "scope": (
+            "Discrete connection on Q6^(1), with first 3 coordinate "
+            "directions carrying A and last 3 carrying B. It is not a "
+            "face-poset local system and is not a physical derivation."
+        ),
+    }
+
+
+if __name__ == "__main__":
+    for key, value in audit().items():
+        print(f"{key}: {value}")
+
+````
+
+
+## `scripts/audits/q6_bgn_parallel_torsion.py`
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/q6_bgn_parallel_torsion.py · Blob SHA: `aff8e3cecd81322c3d5c2d0de6d540c32358569e`
+
+````python
+#!/usr/bin/env python3
+"""Exact audit of parallel BGN torsion and the covariant Dirac deformation."""
+from itertools import combinations, product
+from fractions import Fraction
+import sympy as sp
+
+N = 6
+I6 = sp.eye(6)
+
+
+def edge_coframe(x, k):
+    block, r = divmod(k, 3)
+    pred, out = 3 * block + (r - 1) % 3, 3 * block + (r + 1) % 3
+    b = [Fraction(int(i == k)) for i in range(6)]
+    b[out] += (1 if block == 0 else -1) * x[pred]
+    return tuple(b)
+
+
+def plaquette_torsion(x, i, j):
+    xi, xj = list(x), list(x)
+    xi[i] = xj[j] = 1
+    bi, bij = edge_coframe(x, i), edge_coframe(tuple(xi), j)
+    bji, bj = edge_coframe(tuple(xj), i), edge_coframe(x, j)
+    return tuple(bi[a] + bij[a] - bji[a] - bj[a] for a in range(6))
+
+
+def derive_H():
+    H = sp.MutableDenseNDimArray.zeros(6, 6, 6)
+    count = 0
+    for i, j in combinations(range(6), 2):
+        free = [k for k in range(6) if k not in (i, j)]
+        vals = set()
+        for bits in product((0, 1), repeat=4):
+            x = [0] * 6
+            for k, bit in zip(free, bits):
+                x[k] = bit
+            v = plaquette_torsion(tuple(x), i, j)
+            vals.add(v)
+            count += int(any(v))
+        assert len(vals) == 1
+        v = tuple(int(a) for a in next(iter(vals)))
+        for a, c in enumerate(v):
+            H[a, i, j], H[a, j, i] = c, -c
+    assert count == 96
+    for a, i, j in product(range(6), repeat=3):
+        assert H[a, i, j] == -H[i, a, j] == -H[a, j, i]
+    return H
+
+
+def exterior_lie(A):
+    subsets = [tuple(c) for r in range(7) for c in combinations(range(6), r)]
+    idx = {s: i for i, s in enumerate(subsets)}
+    R = sp.zeros(64)
+    for source in subsets:
+        col = idx[source]
+        for pos, old in enumerate(source):
+            for new in range(6):
+                coeff = A[new, old]
+                if coeff == 0:
+                    continue
+                repl = list(source)
+                repl[pos] = new
+                if len(set(repl)) != len(repl):
+                    continue
+                inversions = sum(
+                    repl[i] > repl[j]
+                    for i in range(len(repl)) for j in range(i + 1, len(repl))
+                )
+                R[idx[tuple(sorted(repl))], col] += coeff * (-1 if inversions % 2 else 1)
+    return R
+
+
+def wedge_rep(M):
+    subsets = [tuple(c) for r in range(7) for c in combinations(range(6), r)]
+    W = sp.zeros(64)
+    for col, source in enumerate(subsets):
+        for row, target in enumerate(subsets):
+            if len(source) != len(target):
+                continue
+            W[row, col] = 1 if not source else M.extract(target, source).det()
+    return W
+
+
+def torsion_K():
+    subsets = [tuple(c) for r in range(7) for c in combinations(range(6), r)]
+    idx = {s: i for i, s in enumerate(subsets)}
+    E = sp.zeros(64)
+    for col, source in enumerate(subsets):
+        for triple, coeff in (((0, 1, 2), 1), ((3, 4, 5), -1)):
+            if set(triple) & set(source):
+                continue
+            seq = list(triple) + list(source)
+            inv = sum(seq[i] > seq[j]
+                      for i in range(len(seq)) for j in range(i + 1, len(seq)))
+            E[idx[tuple(sorted(seq))], col] += coeff * (-1 if inv % 2 else 1)
+    return E + E.T
+
+
+def audit():
+    H = derive_H()
+    Omega = []
+    for k in range(6):
+        M = sp.zeros(6)
+        for a in range(6):
+            for b in range(6):
+                M[a, b] = sp.Rational(1, 2) * H[a, k, b]
+        assert M.T == -M
+        Omega.append(M)
+
+    U = [(I6 + M / 2) * (I6 - M / 2).inv() for M in Omega]
+    W = [wedge_rep(M) for M in U]
+    rho = [exterior_lie(M) for M in Omega]
+    K = torsion_K()
+    assert K == K.T and K.rank() == 28 and sp.trace(K * K) == 32
+
+    for k in range(6):
+        assert rho[k] * K == K * rho[k]
+        assert W[k] * K == K * W[k]
+        assert W[k].T * W[k] == sp.eye(64)
+
+    P = sp.zeros(6)
+    for i in range(6):
+        P[(i + 3) % 6, i] = 1
+    WP = wedge_rep(P)
+    assert WP * K * WP.T == -K
+    for k in range(6):
+        kp = (k + 3) % 6
+        assert P * Omega[k] * P.T == -Omega[kp]
+        assert sp.simplify(WP * W[k] * WP.T - W[kp].inv()) == sp.zeros(64)
+
+    curved, flat = 0, 0
+    ranks = []
+    for i, j in combinations(range(6), 2):
+        defect = W[i] * W[j] - W[j] * W[i]
+        if i // 3 == j // 3:
+            assert defect.rank() == 32
+            curved += 16
+            ranks.append(32)
+        else:
+            assert defect == sp.zeros(64)
+            flat += 16
+            ranks.append(0)
+    assert (curved, flat) == (96, 144)
+
+    return {
+        "H": "e012-e345",
+        "connection_metric_compatible": True,
+        "torsion_K_rank": int(K.rank()),
+        "torsion_K_square_trace": int(sp.trace(K * K)),
+        "torsion_parallel_infinitesimal": True,
+        "torsion_parallel_edge_transports": True,
+        "commutator_ranks_rhoOmega_K": [int((rho[k]*K-K*rho[k]).rank()) for k in range(6)],
+        "commutator_ranks_U_K": [int((W[k]*K-K*W[k]).rank()) for k in range(6)],
+        "curved_squares": curved,
+        "flat_squares": flat,
+        "exterior_curvature_ranks_by_direction_pair": ranks,
+        "exchange_odd_K": True,
+        "exchange_covariant_transports": True,
+        "graded_cross_term": 0,
+        "covariant_dirac_square": "D_nabla^2 + mu^2 K_T^2",
+        "expanded_square": "Delta_nabla + R_curv + mu^2 K_T^2",
+        "R_curv": "d_nabla^2 + (d_nabla^*)^2; nonzero on 96 plaquettes",
+        "status": "EXACT_CERTIFICATE for parallel torsion and the algebraic cross-term cancellation; full global spectrum/kernel remains OPEN",
+    }
+
+
+if __name__ == "__main__":
+    print(audit())
+
+````
+
+
+## `scripts/audits/q6_bgn_s3_curved_edge_connection.py`
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/q6_bgn_s3_curved_edge_connection.py · Blob SHA: `c15f74ef75673c651b8f222a81f938c236ada893`
+
+````python
+#!/usr/bin/env python3
+"""Exact S3-equivariant curved edge-connection audit on the 21D BGN quotient.
+
+The quotient W=Q^64/ker(O) and BGN operator are imported from the
+minimal Fano extension audit.  All certificates use exact integer/rational
+arithmetic.  The connection is on the Q6 1-skeleton, not a face-poset
+local system: nontrivial square holonomy is therefore allowed.
+"""
+from scripts.audits.q6_bgn_minimal_fano_extension import (
+    DIM, bgn_K, identity, matmul, observability_matrix, quotient_pi, rank_q,
+)
+
+ID3 = (0, 1, 2)
+ROT = (1, 2, 0)       # (0 1 2), even
+REFLECT = (1, 0, 2)   # (0 1), odd
+ROT_INV = (2, 0, 1)
+
+
+def compose(p, q):
+    """Permutation p after q."""
+    return tuple(p[q[i]] for i in range(3))
+
+
+def parity_sign(p):
+    inversions = sum(p[i] > p[j] for i in range(3) for j in range(i + 1, 3))
+    return -1 if inversions % 2 else 1
+
+
+def permute3(value, p):
+    out = 0
+    for i in range(3):
+        if (value >> i) & 1:
+            out |= 1 << p[i]
+    return out
+
+
+def permute_mask(mask, p):
+    x = mask & 7
+    y = (mask >> 3) & 7
+    return permute3(x, p) | (permute3(y, p) << 3)
+
+
+def permutation_matrix64(p):
+    out = [[0] * DIM for _ in range(DIM)]
+    for col in range(DIM):
+        out[permute_mask(col, p)][col] = 1
+    return out
+
+
+def permutation_matrix7(p):
+    out = [[0] * 7 for _ in range(7)]
+    for col, point in enumerate(range(1, 8)):
+        out[permute3(point, p) - 1][col] = 1
+    return out
+
+
+def permute_columns(matrix, p):
+    """Return matrix*T_p without constructing the dense permutation T_p."""
+    return [[row[permute_mask(j, p)] for j in range(DIM)] for row in matrix]
+
+
+def block_action35(p):
+    """M_p with O*T_p=M_p*O, for O=(pi,piK,...,piK^4)."""
+    P = permutation_matrix7(p)
+    sign = parity_sign(p)
+    out = [[0] * 35 for _ in range(35)]
+    for power in range(5):
+        factor = sign ** power
+        for i in range(7):
+            for j in range(7):
+                out[7 * power + i][7 * power + j] = factor * P[i][j]
+    return out
+
+
+def subtract(a, b):
+    return [[x - y for x, y in zip(ra, rb)] for ra, rb in zip(a, b)]
+
+
+def audit():
+    pi = quotient_pi()
+    K = bgn_K()
+    O = observability_matrix(pi, K)
+    assert rank_q(O) == 21
+
+    # The even diagonal 3-cycle descends to the quotient. The odd
+    # transposition is checked separately below and gives an obstruction.
+    # The even generator R=(012) descends to the quotient.
+    assert permute_columns(O, ROT) == matmul(block_action35(ROT), O)
+
+    # The odd generator S=(01) does not descend: the intertwining identity
+    # fails exactly.  This blocks the proposed non-flat S3 edge connection;
+    # do not infer a quotient holonomy from an ambient-state permutation.
+    reflection_defect = subtract(
+        permute_columns(O, REFLECT),
+        matmul(block_action35(REFLECT), O),
+    )
+    reflection_obstruction_rank = rank_q(reflection_defect)
+    assert reflection_obstruction_rank > 0
+
+    # The ambient permutations satisfy the abstract S3 relations, but only
+    # the C3 subgroup generated by R is certified on W.
+    assert compose(ROT, compose(ROT, ROT)) == ID3
+    assert compose(REFLECT, REFLECT) == ID3
+    assert compose(REFLECT, compose(ROT, REFLECT)) == ROT_INV
+
+    # Only the even generator is known to preserve ker(O); no quotient
+    # transport is asserted for the odd reflection.
+    return {
+        "quotient_dimension": rank_q(O),
+        "quotient_symmetry_group": "C3 generated by the even coordinate cycle",
+        "generator_R": list(ROT),
+        "generator_S": list(REFLECT),
+        "R_order": 3,
+        "S_order": 2,
+        "SRS_equals_R_inverse": True,
+        "quotient_invariance_intertwining": "O T_R = M_R O (EXACT)",
+        "reflection_obstruction_rank": reflection_obstruction_rank,
+        "edge_connection_status": "NOT_CONSTRUCTED",
+        "status": "EXACT_C3_QUOTIENT_SYMMETRY_REFLECTION_OBSTRUCTION",
+        "scope": (
+            "The C3 quotient action is exact. The proposed odd reflection "
+            "does not preserve the quotient kernel, so the claimed S3-based "
+            "non-flat edge connection and its holonomy are not established."
+        ),
+    }
+
+
+if __name__ == "__main__":
+    for key, value in audit().items():
+        print(f"{key}: {value}")
+
+````
+
+
+## `scripts/audits/q6_bgn_sheaf_descent_audit.py`
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/q6_bgn_sheaf_descent_audit.py · Blob SHA: `71f9667f7055277c1e0cf4106b516a349978dac5`
+
+````python
+#!/usr/bin/env python3
+"""Exact audit: BGN operator as a flat cube local system and its Fano descent defect.
+
+Standard library only; all matrices are integral and ranks are over Q.
+The exterior basis uses masks with x in bits 0..2 and y in bits 3..5.
+"""
+from fractions import Fraction
+from itertools import product
+
+DIM = 64
+H_TERMS = {0b000111: 1, 0b111000: -1}
+
+
+def wedge_sign(a, b):
+    if a & b:
+        return 0
+    aa = [i for i in range(6) if (a >> i) & 1]
+    bb = [i for i in range(6) if (b >> i) & 1]
+    inversions = sum(aa[i] > bb[j] for i in range(len(aa)) for j in range(len(bb)))
+    return -1 if inversions % 2 else 1
+
+
+def transpose(a):
+    return [list(row) for row in zip(*a)]
+
+
+def matmul(a, b):
+    out = [[0] * len(b[0]) for _ in range(len(a))]
+    for i, row in enumerate(a):
+        for k, x in enumerate(row):
+            if x:
+                for j, y in enumerate(b[k]):
+                    out[i][j] += x * y
+    return out
+
+
+def add(a, b, scale=1):
+    return [[x + scale*y for x, y in zip(ra, rb)] for ra, rb in zip(a, b)]
+
+
+def rank_q(matrix):
+    a = [[Fraction(x) for x in row] for row in matrix]
+    if not a:
+        return 0
+    m, n, r = len(a), len(a[0]), 0
+    for c in range(n):
+        pivot = next((i for i in range(r, m) if a[i][c]), None)
+        if pivot is None:
+            continue
+        a[r], a[pivot] = a[pivot], a[r]
+        z = a[r][c]
+        a[r] = [x / z for x in a[r]]
+        for i in range(m):
+            if i != r and a[i][c]:
+                z = a[i][c]
+                a[i] = [x - z*y for x, y in zip(a[i], a[r])]
+        r += 1
+        if r == m:
+            break
+    return r
+
+
+def bgn_operator():
+    wedge = [[0] * DIM for _ in range(DIM)]
+    for col in range(DIM):
+        for term, coeff in H_TERMS.items():
+            sign = wedge_sign(term, col)
+            if sign:
+                wedge[term | col][col] += coeff * sign
+    return add(wedge, transpose(wedge))
+
+
+def delta(mask):
+    x = mask & 7
+    y = (mask >> 3) & 7
+    return x ^ y
+
+
+def fano_quotient():
+    # Rows indexed by nonzero p=1,...,7; columns by masks 0,...,63.
+    return [[int(delta(mask) == p) for mask in range(DIM)] for p in range(1, 8)]
+
+
+def kernel_basis_columns():
+    # A basis of ker(pi): all eight diagonal basis vectors, then
+    # seven differences in each nonzero fiber against its first element.
+    fibers = {p: [m for m in range(DIM) if delta(m) == p] for p in range(8)}
+    vectors = []
+    for m in fibers[0]:
+        v = [0] * DIM
+        v[m] = 1
+        vectors.append(v)
+    for p in range(1, 8):
+        rep = fibers[p][0]
+        for m in fibers[p][1:]:
+            v = [0] * DIM
+            v[m] = 1
+            v[rep] = -1
+            vectors.append(v)
+    assert len(vectors) == 8 + 7 * 7 == 57
+    return transpose(vectors)
+
+
+def audit():
+    K = bgn_operator()
+    pi = fano_quotient()
+    Z = kernel_basis_columns()
+    assert rank_q(pi) == 7
+    assert rank_q(Z) == 57
+    assert matmul(pi, Z) == [[0] * 57 for _ in range(7)]
+
+    # Exact obstruction to descent: ker(pi) is not K-invariant.
+    defect = matmul(matmul(pi, K), Z)
+    defect_rank = rank_q(defect)
+    assert defect_rank == 7
+
+    # A concrete kernel vector: e_(x=0,y=1) - e_(x=2,y=3).
+    # In masks these are 8 and 26; both have delta=1.
+    witness = [0] * DIM
+    witness[8], witness[26] = 1, -1
+    assert all(sum(pi[i][j] * witness[j] for j in range(DIM)) == 0
+               for i in range(7))
+    Kv = [sum(K[i][j] * witness[j] for j in range(DIM)) for i in range(DIM)]
+    assert Kv[15] == 1
+    assert sum(abs(x) for x in Kv) == 1
+    assert delta(15) == 6
+    assert any(sum(pi[i][j] * Kv[j] for j in range(DIM)) != 0
+               for i in range(7))
+
+    # The invertible BGN polynomial A=I+2K gives six commuting transports
+    # A_i=A^(i+1), one for each cube coordinate. The exact BGN annihilator
+    # implies Spec(K) subset {0, +/-1, +/-sqrt(2)}, hence A is invertible.
+    I = [[int(i == j) for j in range(DIM)] for i in range(DIM)]
+    A = add(I, K, 2)
+    assert rank_q(A) == 64
+    transports = []
+    power = I
+    for _ in range(6):
+        power = matmul(power, A)
+        transports.append(power)
+    # Since each transport is a power of the same A, square holonomy is trivial.
+    # Check representative commutators exactly.
+    for i in range(6):
+        for j in range(i + 1, 6):
+            assert matmul(transports[i], transports[j]) == matmul(transports[j], transports[i])
+
+    return {
+        "rank_pi": 7,
+        "dim_ker_pi": 57,
+        "rank_pi_K_restricted_to_ker_pi": defect_rank,
+        "explicit_kernel_witness_masks": [8, 26],
+        "witness_delta": 1,
+        "K_witness_output_mask": 15,
+        "K_witness_output_delta": 6,
+        "A_equals_I_plus_2K_rank": 64,
+        "cube_coordinate_transports": 6,
+        "all_square_holonomies": "IDENTITY (commuting powers of A)",
+        "BGN_operator_descends_to_Fano_quotient": False,
+        "status": "EXACT_OBSTRUCTION_AND_FLAT_LOCAL_SYSTEM",
+    }
+
+
+if __name__ == "__main__":
+    for key, value in audit().items():
+        print(f"{key}: {value}")
+
+````
+
+
+## `scripts/audits/q6_binocular_image_product_audit.py`
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/q6_binocular_image_product_audit.py · Blob SHA: `ade8f661c6097f7cacefde864e04c869ebf53888`
+
+````python
+#!/usr/bin/env python3
+"""Audit ambient Q6 product states versus the sampled common-input image.
+
+Uses only the Python standard library. The source grid counts are read from
+VESICA_BINARY_COMPLETION.json and remain NUMERIC, not continuous theorems.
+"""
+import json
+from itertools import product
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+SOURCE = ROOT / "audits" / "VESICA_BINARY_COMPLETION.json"
+OUTPUT = ROOT / "audits" / "Q6_BINOCULAR_IMAGE_PRODUCT_AUDIT.json"
+
+data = json.loads(SOURCE.read_text())
+c1 = data["results"]["C1_sphere"]
+left = c1["per_eye"]["L"]["patterns_realized"]
+right = c1["per_eye"]["R"]["patterns_realized"]
+joint = c1["joint_pairs"]["realized_on_grid"]
+
+# Every possible 3-bit label in each channel.
+F23 = list(product((0, 1), repeat=3))
+ambient_pairs = list(product(F23, F23))
+ambient_q6 = list(product((0, 1), repeat=6))
+
+assert len(F23) == 8
+assert left == 8 and right == 8
+assert len(ambient_pairs) == 8 * 8 == 64
+assert len(ambient_q6) == 64
+assert len(set(ambient_pairs)) == 64
+assert all(a + b in ambient_q6 for a, b in ambient_pairs)
+assert joint == 12
+assert 0 < joint < len(ambient_pairs)
+
+result = {
+    "schema": "Q6_BINOCULAR_IMAGE_PRODUCT_AUDIT_v1",
+    "execution_status": "REPRODUCIBLE_FINITE_AUDIT",
+    "source": "audits/VESICA_BINARY_COMPLETION.json",
+    "encoding": "C1_sphere",
+    "ambient_product": {
+        "left_labels": len(F23),
+        "right_labels": len(F23),
+        "cartesian_pairs": len(ambient_pairs),
+        "six_bit_states": len(ambient_q6),
+        "status": "EXACT",
+    },
+    "common_input_grid": {
+        "grid_points": data["grid"]["n_points"],
+        "left_marginal_patterns": left,
+        "right_marginal_patterns": right,
+        "joint_pairs_observed": joint,
+        "ambient_states": len(ambient_pairs),
+        "coverage_fraction": joint / len(ambient_pairs),
+        "status": "NUMERIC_GRID_ONLY",
+    },
+    "logical_distinction": {
+        "product_domain_surjectivity": "EXACT_IF_BOTH_COMPONENT_MAPS_SURJECTIVE",
+        "common_input_surjectivity": "OPEN",
+        "eye_specificity_implies_joint_surjectivity": False,
+        "marginal_8x8_implies_common_image_64": False,
+    },
+    "claims_not_made": [
+        "The common-input binocular map is surjective onto all 64 Q6 states.",
+        "The 12/64 grid coverage is a theorem about the continuous domain.",
+        "Independent left/right inputs are physiologically established.",
+    ],
+}
+OUTPUT.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+print(json.dumps(result, indent=2, sort_keys=True))
+
+````
