@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Controlled ambient-metric perturbation audit for Q6 Freudenthal A/B sheaves."""
+"""Controlled ambient-metric perturbation audit for Q6 Freudenthal A/B sheaves.
+Manual execution trigger marker: 2026-12-29 dense 41-point scan.
+"""
 from __future__ import annotations
 import json
 from pathlib import Path
