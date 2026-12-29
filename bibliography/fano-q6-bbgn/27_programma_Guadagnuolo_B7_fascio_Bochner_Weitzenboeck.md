@@ -11344,3 +11344,657 @@ if __name__ == "__main__":
   }
 }
 `````
+
+
+## Certificati pertinenti in `audits/` — JSON integrale (parte 2)
+
+
+### Fonte integrale: `audits/Q6_CARTAN_IDENTITIES.json`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/audits/Q6_CARTAN_IDENTITIES.json
+- Blob SHA-1: `bd9b51780f979aafd8b0bc25a6b964486b61663c`
+- JSON completo:
+
+`````json
+{
+  "A_cap_quantization": {
+    "cap0": [
+      {
+        "face": 0,
+        "angle": 2.0943951023931957,
+        "axis": [
+          -0.5773502691896258,
+          -0.5773502691896258,
+          -0.5773502691896258
+        ],
+        "su2_tr2": 0.4999999999999999,
+        "su2_angle_half": 1.0471975511965979
+      },
+      {
+        "face": 1,
+        "angle": 2.0943951023931957,
+        "axis": [
+          -0.5773502691896258,
+          0.5773502691896258,
+          0.5773502691896258
+        ],
+        "su2_tr2": 0.4999999999999999,
+        "su2_angle_half": 1.0471975511965979
+      },
+      {
+        "face": 16,
+        "angle": 2.0943951023931957,
+        "axis": [
+          0.5773502691896258,
+          0.5773502691896258,
+          0.5773502691896258
+        ],
+        "su2_tr2": 0.4999999999999999,
+        "su2_angle_half": 1.0471975511965979
+      },
+      {
+        "face": 17,
+        "angle": 2.0943951023931957,
+        "axis": [
+          -0.5773502691896258,
+          0.5773502691896258,
+          -0.5773502691896258
+        ],
+        "su2_tr2": 0.4999999999999999,
+        "su2_angle_half": 1.0471975511965979
+      },
+      {
+        "face": 80,
+        "angle": 2.0943951023931957,
+        "axis": [
+          -0.5773502691896258,
+          -0.5773502691896258,
+          -0.5773502691896258
+        ],
+        "su2_tr2": 0.4999999999999999,
+        "su2_angle_half": 1.0471975511965979
+      },
+      {
+        "face": 81,
+        "angle": 2.0943951023931957,
+        "axis": [
+          0.5773502691896258,
+          0.5773502691896258,
+          -0.5773502691896258
+        ],
+        "su2_tr2": 0.4999999999999999,
+        "su2_angle_half": 1.0471975511965979
+      }
+    ],
+    "cap7": [
+      {
+        "face": 14,
+        "angle": 2.0943951023931957,
+        "axis": [
+          -0.5773502691896258,
+          -0.5773502691896258,
+          -0.5773502691896258
+        ],
+        "su2_tr2": 0.4999999999999999,
+        "su2_angle_half": 1.0471975511965979
+      },
+      {
+        "face": 15,
+        "angle": 2.0943951023931957,
+        "axis": [
+          -0.5773502691896258,
+          0.5773502691896258,
+          0.5773502691896258
+        ],
+        "su2_tr2": 0.4999999999999999,
+        "su2_angle_half": 1.0471975511965979
+      },
+      {
+        "face": 30,
+        "angle": 2.0943951023931957,
+        "axis": [
+          0.5773502691896258,
+          0.5773502691896258,
+          0.5773502691896258
+        ],
+        "su2_tr2": 0.4999999999999999,
+        "su2_angle_half": 1.0471975511965979
+      },
+      {
+        "face": 31,
+        "angle": 2.0943951023931957,
+        "axis": [
+          -0.5773502691896258,
+          0.5773502691896258,
+          -0.5773502691896258
+        ],
+        "su2_tr2": 0.4999999999999999,
+        "su2_angle_half": 1.0471975511965979
+      },
+      {
+        "face": 94,
+        "angle": 2.0943951023931957,
+        "axis": [
+          -0.5773502691896258,
+          -0.5773502691896258,
+          -0.5773502691896258
+        ],
+        "su2_tr2": 0.4999999999999999,
+        "su2_angle_half": 1.0471975511965979
+      },
+      {
+        "face": 95,
+        "angle": 2.0943951023931957,
+        "axis": [
+          0.5773502691896258,
+          0.5773502691896258,
+          -0.5773502691896258
+        ],
+        "su2_tr2": 0.4999999999999999,
+        "su2_angle_half": 1.0471975511965979
+      }
+    ],
+    "coframe_perturbation": {
+      "dH_max": 0.0,
+      "dT_max": 0.961908684024721,
+      "dangle_max": 0.0,
+      "note": "H depends on X radial links only; T depends on E coframe"
+    }
+  },
+  "B_burgers": {
+    "base_vertex_norm_spread_max": 0.44142708741340186,
+    "orientation_reversal_residual_max": 9.074023399702204,
+    "t_only_faces": [
+      {
+        "face": 124,
+        "pair": [
+          1,
+          4
+        ],
+        "reps": [
+          5,
+          7
+        ],
+        "burgers": [
+          2.0134830953123326,
+          2.510207689358526,
+          2.0134830953123344
+        ],
+        "burgers_norm": 3.7959677282521436
+      },
+      {
+        "face": 125,
+        "pair": [
+          1,
+          4
+        ],
+        "reps": [
+          5,
+          7
+        ],
+        "burgers": [
+          2.013483095312334,
+          2.5102076893585274,
+          -2.0134830953123344
+        ],
+        "burgers_norm": 3.7959677282521453
+      },
+      {
+        "face": 126,
+        "pair": [
+          1,
+          4
+        ],
+        "reps": [
+          5,
+          7
+        ],
+        "burgers": [
+          -2.0134830953123335,
+          2.5102076893585252,
+          2.013483095312335
+        ],
+        "burgers_norm": 3.7959677282521436
+      },
+      {
+        "face": 127,
+        "pair": [
+          1,
+          4
+        ],
+        "reps": [
+          5,
+          7
+        ],
+        "burgers": [
+          -2.013483095312334,
+          2.5102076893585252,
+          -2.013483095312334
+        ],
+        "burgers_norm": 3.7959677282521436
+      },
+      {
+        "face": 176,
+        "pair": [
+          2,
+          5
+        ],
+        "reps": [
+          0,
+          4
+        ],
+        "burgers": [
+          -0.7522473439039563,
+          -3.168091707317278,
+          -3.1680917073172785
+        ],
+        "burgers_norm": 4.5430701291478615
+      },
+      {
+        "face": 177,
+        "pair": [
+          2,
+          5
+        ],
+        "reps": [
+          0,
+          4
+        ],
+        "burgers": [
+          -0.7522473439039563,
+          -3.1680917073172776,
+          3.1680917073172776
+        ],
+        "burgers_norm": 4.5430701291478615
+      },
+      {
+        "face": 178,
+        "pair": [
+          2,
+          5
+        ],
+        "reps": [
+          0,
+          4
+        ],
+        "burgers": [
+          -0.7522473439039588,
+          3.168091707317279,
+          -3.168091707317279
+        ],
+        "burgers_norm": 4.543070129147863
+      },
+      {
+        "face": 179,
+        "pair": [
+          2,
+          5
+        ],
+        "reps": [
+          0,
+          4
+        ],
+        "burgers": [
+          -0.7522473439039536,
+          3.1680917073172776,
+          3.168091707317277
+        ],
+        "burgers_norm": 4.543070129147861
+      }
+    ]
+  },
+  "C_polar_duality": {
+    "n_pairs": 6,
+    "pairs": [
+      {
+        "sign_pattern": [
+          0,
+          1,
+          3,
+          2
+        ],
+        "face0": 0,
+        "face7": 14,
+        "angle0": 2.0943951023931957,
+        "angle7": 2.0943951023931957,
+        "axis0": [
+          -0.5773502691896258,
+          -0.5773502691896258,
+          -0.5773502691896258
+        ],
+        "axis7": [
+          -0.5773502691896258,
+          -0.5773502691896258,
+          -0.5773502691896258
+        ],
+        "axis_diff": 0.0,
+        "t0": 1.3080081421866594,
+        "t7": 2.325897890417565
+      },
+      {
+        "sign_pattern": [
+          4,
+          5,
+          7,
+          6
+        ],
+        "face0": 1,
+        "face7": 15,
+        "angle0": 2.0943951023931957,
+        "angle7": 2.0943951023931957,
+        "axis0": [
+          -0.5773502691896258,
+          0.5773502691896258,
+          0.5773502691896258
+        ],
+        "axis7": [
+          -0.5773502691896258,
+          0.5773502691896258,
+          0.5773502691896258
+        ],
+        "axis_diff": 0.0,
+        "t0": 1.3080081421866598,
+        "t7": 2.325897890417567
+      },
+      {
+        "sign_pattern": [
+          0,
+          1,
+          5,
+          4
+        ],
+        "face0": 16,
+        "face7": 30,
+        "angle0": 2.0943951023931957,
+        "angle7": 2.0943951023931957,
+        "axis0": [
+          0.5773502691896258,
+          0.5773502691896258,
+          0.5773502691896258
+        ],
+        "axis7": [
+          0.5773502691896258,
+          0.5773502691896258,
+          0.5773502691896258
+        ],
+        "axis_diff": 0.0,
+        "t0": 1.3080081421866592,
+        "t7": 2.325897890417569
+      },
+      {
+        "sign_pattern": [
+          2,
+          3,
+          7,
+          6
+        ],
+        "face0": 17,
+        "face7": 31,
+        "angle0": 2.0943951023931957,
+        "angle7": 2.0943951023931957,
+        "axis0": [
+          -0.5773502691896258,
+          0.5773502691896258,
+          -0.5773502691896258
+        ],
+        "axis7": [
+          -0.5773502691896258,
+          0.5773502691896258,
+          -0.5773502691896258
+        ],
+        "axis_diff": 0.0,
+        "t0": 1.3080081421866598,
+        "t7": 2.3258978904175676
+      },
+      {
+        "sign_pattern": [
+          0,
+          2,
+          6,
+          4
+        ],
+        "face0": 80,
+        "face7": 94,
+        "angle0": 2.0943951023931957,
+        "angle7": 2.0943951023931957,
+        "axis0": [
+          -0.5773502691896258,
+          -0.5773502691896258,
+          -0.5773502691896258
+        ],
+        "axis7": [
+          -0.5773502691896258,
+          -0.5773502691896258,
+          -0.5773502691896258
+        ],
+        "axis_diff": 0.0,
+        "t0": 1.3080081421866594,
+        "t7": 2.3258978904175684
+      },
+      {
+        "sign_pattern": [
+          1,
+          3,
+          7,
+          5
+        ],
+        "face0": 81,
+        "face7": 95,
+        "angle0": 2.0943951023931957,
+        "angle7": 2.0943951023931957,
+        "axis0": [
+          0.5773502691896258,
+          0.5773502691896258,
+          -0.5773502691896258
+        ],
+        "axis7": [
+          0.5773502691896258,
+          0.5773502691896258,
+          -0.5773502691896258
+        ],
+        "axis_diff": 0.0,
+        "t0": 1.3080081421866598,
+        "t7": 2.3258978904175684
+      }
+    ],
+    "angle_diffs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "axis_diffs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+}
+`````
+
+
+### Fonte integrale: `audits/Q6_DISCRETE_CARTAN_AUDIT.json`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/audits/Q6_DISCRETE_CARTAN_AUDIT.json
+- Blob SHA-1: `40a6bd036826abfaf42051c84c787e831212d879`
+- JSON completo:
+
+`````json
+{
+  "status": "FINITE_SPATIAL_DISCRETE_CARTAN_CANDIDATE_GAUGE_COVARIANCE_AUDITED",
+  "origin": {
+    "carrier": "64 six-bit I Ching hexagrams",
+    "adjacency": "single-line flip / Hamming distance one",
+    "vertices": 64,
+    "edges": 192,
+    "degree": 6,
+    "square_faces": 240,
+    "seed_sha256": "6a158cb30a671a5c994d8ab223e9283b57ac703808041d46e67f286126e419cf",
+    "edge_sha256": "da7854ca655577b629dc508208918326fde1d50563485f953ea0fdc1b2fb78e8"
+  },
+  "discrete_geometry": {
+    "coframe": "theta_(g->h) = E_g (X_h-X_g), source orthonormal frame",
+    "connection": "U_(g->h) = shortest SO(3) radial rotation",
+    "face_torsion": "developed boundary closure defect sum_i P_i^{-1} theta_i",
+    "face_curvature": "ordered face holonomy U_3 U_2 U_1 U_0",
+    "link_orthogonality_max": 2.0890611678812595e-15,
+    "link_determinant_residual_max": 1.4432899320127035e-15,
+    "torsion_norm": {
+      "mean": 1.8525813160054148,
+      "rms": 2.364804814473499,
+      "max": 5.957710833788747,
+      "p95": 5.095047299270552
+    },
+    "curvature_angle_radians": {
+      "mean": 0.6692474408678497,
+      "rms": 1.0062929279515107,
+      "max": 3.020912654710447,
+      "p95": 2.1407209800090423
+    },
+    "faces_with_both_nonzero": 236
+  },
+  "gauge_covariance": {
+    "deterministic_seed": 20261127,
+    "torsion_covariance_max": 5.760335218184685e-15,
+    "curvature_conjugation_max": 2.1652469311575958e-15
+  },
+  "epistemic_limits": [
+    "finite spatial SO(3) construction only",
+    "no Lorentzian Spin(1,3) or physical time leg",
+    "no teleparallel flat representative",
+    "no discrete non-Abelian cube Bianchi audit",
+    "no common variational action",
+    "no continuum Cartan or Mosco convergence theorem"
+  ],
+  "ci": {
+    "workflow": "Q6 face-cochain Green-Kubo audit",
+    "run_number": 43,
+    "run_id": 46059768375,
+    "conclusion": "success",
+    "url": "https://github.com/fabianleonaressi95/theorem/actions/runs/46059768375"
+  }
+}
+
+`````
+
+
+### Fonte integrale: `audits/Q6_CURVATURE_HODGE_DIRAC.json`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/audits/Q6_CURVATURE_HODGE_DIRAC.json
+- Blob SHA-1: `b7d92330c5d2961f8d7655a44c0570e608a1a9e4`
+- JSON completo:
+
+`````json
+{
+  "operator": "covariant D_HD, structured phases, lumped masses",
+  "D_shape": [
+    656,
+    656
+  ],
+  "ker_dim_lambda<1e-8": 48,
+  "min_abs_eigenvalue": 4.121041374026124e-18,
+  "spectral_weights": {
+    "ker": 3.753036030543417e-31,
+    "low_<0.5": 0.0001344697674756152,
+    "mid_0.5-2": 0.8269581901031579,
+    "high_>=2": 0.17290734012936615
+  },
+  "n_eigs": 656,
+  "sector_axis_pair_energy_frac": {
+    "01": 0.20701204670692658,
+    "02": 0.31201799462490465,
+    "03": 0.0398626377184192,
+    "04": 0.029002842091225434,
+    "05": 0.022405271369971273,
+    "12": 0.1946186694216853,
+    "13": 0.03225139333509781,
+    "14": 0.03907860291330009,
+    "15": 0.02531713662344894,
+    "23": 0.028086041808816777,
+    "24": 0.028106989222542393,
+    "25": 0.008325426393958597,
+    "34": 0.011760914056225525,
+    "35": 0.011787769668996336,
+    "45": 0.010366264044481132
+  },
+  "sector_base_hamming_energy_frac": {
+    "0": 0.08352077695670973,
+    "1": 0.23052633307287046,
+    "2": 0.4014962534512504,
+    "3": 0.22713738387346,
+    "4": 0.05731925264570938
+  },
+  "note": "w_k normalized spectral measure of curvature field; sectors are face axis-pair and base Hamming weight, not the certified vertex V_k sectors"
+}
+`````
+
+
+### Fonte integrale: `audits/Q6_CELL_HODGE.json`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/audits/Q6_CELL_HODGE.json
+- Blob SHA-1: `41282c7cf2384ce234aacdca4f5a852e2a5bbdc9`
+- JSON completo:
+
+`````json
+{
+  "f_vector_cubical_6cube": {
+    "0": 64,
+    "1": 192,
+    "2": 240,
+    "3": 160,
+    "4": 60,
+    "5": 12,
+    "6": 1
+  },
+  "euler_full": 1,
+  "euler_boundary_S5": 0,
+  "boundary_squared_max": 0.0,
+  "ranks_dk": {
+    "1": 63,
+    "2": 129,
+    "3": 111,
+    "4": 49,
+    "5": 11,
+    "6": 1
+  },
+  "betti_full_complex": {
+    "0": 1,
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0
+  },
+  "two_skeleton": {
+    "b0": 1,
+    "b1": 0,
+    "b2": 111
+  },
+  "L0_spectrum": {
+    "0": 1,
+    "2": 6,
+    "4": 15,
+    "6": 20,
+    "8": 15,
+    "10": 6,
+    "12": 1
+  },
+  "L0_expected_hypercube": {
+    "0": 1,
+    "2": 6,
+    "4": 15,
+    "6": 20,
+    "8": 15,
+    "10": 6,
+    "12": 1
+  },
+  "L0_matches": true,
+  "flag_complex_note": "max clique in Q6 graph = 2, so the clique/flag complex IS the graph; the cubical complex is the correct cellular structure"
+}
+`````
