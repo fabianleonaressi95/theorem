@@ -1,0 +1,43 @@
+{
+  "scope": "synthetic ideal central projection plus monochromatic pupil Fraunhofer PSF",
+  "parameters": {
+    "half_baseline_m": 0.032,
+    "fixation_z_m": 1,
+    "conic_plane_z_m": 1.25,
+    "conic_radius_m": 0.12,
+    "pupil_grid": 128
+  },
+  "epipolar_max_abs_residual": 8.881784197001253e-19,
+  "conic_fit_max_residual": {
+    "L": 1.2143064331837653e-17,
+    "R": 2.081668171172169e-17
+  },
+  "pascal_collinearity_residual": {
+    "L": 2.2191341019897516e-15,
+    "R": 2.335930633673551e-16
+  },
+  "optical_psf": {
+    "L": {
+      "strehl_ratio": 0.7277756855047626,
+      "centroid_fx": 0.10243432282218982,
+      "centroid_fy": -0.0024717388256404182
+    },
+    "R": {
+      "strehl_ratio": 0.8532569868438676,
+      "centroid_fx": -0.07685159179673613,
+      "centroid_fy": -0.0022035384351439813
+    }
+  },
+  "horopter_circle_checks": {
+    "left_eye_radial_error": 1.1102230246251565e-16,
+    "right_eye_radial_error": 1.1102230246251565e-16,
+    "fixation_radial_error": 0,
+    "sample_count": 181
+  },
+  "limitations": [
+    "Synthetic Zernike coefficients in waves, not measured ocular data.",
+    "Monochromatic scalar Fraunhofer propagation through a circular pupil.",
+    "No retinal sampling, neural matching, or calibrated Panum threshold.",
+    "Pascal certified only for ideal central projections."
+  ]
+}
