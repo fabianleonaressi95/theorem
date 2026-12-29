@@ -13026,3 +13026,1129 @@ print(json.dumps(result, indent=2, sort_keys=True))
 }
 
 `````
+
+
+## Certificati pertinenti in `audits/` — JSON integrale (parte 2)
+
+
+### Fonte integrale: `audits/Q6_DISCRETE_CARTAN_AUDIT.json`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/audits/Q6_DISCRETE_CARTAN_AUDIT.json
+- Blob SHA-1: `40a6bd036826abfaf42051c84c787e831212d879`
+- JSON completo:
+
+`````json
+{
+  "status": "FINITE_SPATIAL_DISCRETE_CARTAN_CANDIDATE_GAUGE_COVARIANCE_AUDITED",
+  "origin": {
+    "carrier": "64 six-bit I Ching hexagrams",
+    "adjacency": "single-line flip / Hamming distance one",
+    "vertices": 64,
+    "edges": 192,
+    "degree": 6,
+    "square_faces": 240,
+    "seed_sha256": "6a158cb30a671a5c994d8ab223e9283b57ac703808041d46e67f286126e419cf",
+    "edge_sha256": "da7854ca655577b629dc508208918326fde1d50563485f953ea0fdc1b2fb78e8"
+  },
+  "discrete_geometry": {
+    "coframe": "theta_(g->h) = E_g (X_h-X_g), source orthonormal frame",
+    "connection": "U_(g->h) = shortest SO(3) radial rotation",
+    "face_torsion": "developed boundary closure defect sum_i P_i^{-1} theta_i",
+    "face_curvature": "ordered face holonomy U_3 U_2 U_1 U_0",
+    "link_orthogonality_max": 2.0890611678812595e-15,
+    "link_determinant_residual_max": 1.4432899320127035e-15,
+    "torsion_norm": {
+      "mean": 1.8525813160054148,
+      "rms": 2.364804814473499,
+      "max": 5.957710833788747,
+      "p95": 5.095047299270552
+    },
+    "curvature_angle_radians": {
+      "mean": 0.6692474408678497,
+      "rms": 1.0062929279515107,
+      "max": 3.020912654710447,
+      "p95": 2.1407209800090423
+    },
+    "faces_with_both_nonzero": 236
+  },
+  "gauge_covariance": {
+    "deterministic_seed": 20261127,
+    "torsion_covariance_max": 5.760335218184685e-15,
+    "curvature_conjugation_max": 2.1652469311575958e-15
+  },
+  "epistemic_limits": [
+    "finite spatial SO(3) construction only",
+    "no Lorentzian Spin(1,3) or physical time leg",
+    "no teleparallel flat representative",
+    "no discrete non-Abelian cube Bianchi audit",
+    "no common variational action",
+    "no continuum Cartan or Mosco convergence theorem"
+  ],
+  "ci": {
+    "workflow": "Q6 face-cochain Green-Kubo audit",
+    "run_number": 43,
+    "run_id": 46059768375,
+    "conclusion": "success",
+    "url": "https://github.com/fabianleonaressi95/theorem/actions/runs/46059768375"
+  }
+}
+
+`````
+
+
+### Fonte integrale: `audits/Q6_FULL_CUBICAL_HODGE_AUDIT.json`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/audits/Q6_FULL_CUBICAL_HODGE_AUDIT.json
+- Blob SHA-1: `7ab147d8f10ae3897307d6b9736d00d246519c55`
+- JSON completo:
+
+`````json
+{
+  "model": "standard cubical 6-cube",
+  "convention": "D_k: C^k -> C^(k+1); rows=(k+1)-cells, columns=k-cells",
+  "cell_dimensions": [
+    64,
+    192,
+    240,
+    160,
+    60,
+    12,
+    1
+  ],
+  "coboundary_shapes": {
+    "0": [
+      192,
+      64
+    ],
+    "1": [
+      240,
+      192
+    ],
+    "2": [
+      160,
+      240
+    ],
+    "3": [
+      60,
+      160
+    ],
+    "4": [
+      12,
+      60
+    ],
+    "5": [
+      1,
+      12
+    ]
+  },
+  "coboundary_ranks": {
+    "1": 63,
+    "2": 129,
+    "3": 111,
+    "4": 49,
+    "5": 11,
+    "6": 1
+  },
+  "D_squared_zero": {
+    "D2D1": true,
+    "D3D2": true,
+    "D4D3": true,
+    "D5D4": true,
+    "D6D5": true
+  },
+  "betti_numbers": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "hodge_decomposition": {
+    "1": {
+      "spectrum": {
+        "2": 6,
+        "4": 30,
+        "6": 60,
+        "8": 60,
+        "10": 30,
+        "12": 6
+      },
+      "exact_dimension": 63,
+      "coexact_dimension": 129,
+      "harmonic_dimension": 0
+    },
+    "2": {
+      "spectrum": {
+        "4": 15,
+        "6": 60,
+        "8": 90,
+        "10": 60,
+        "12": 15
+      },
+      "exact_dimension": 129,
+      "coexact_dimension": 111,
+      "harmonic_dimension": 0
+    },
+    "3": {
+      "spectrum": {
+        "6": 20,
+        "8": 60,
+        "10": 60,
+        "12": 20
+      },
+      "exact_dimension": 111,
+      "coexact_dimension": 49,
+      "harmonic_dimension": 0
+    },
+    "4": {
+      "spectrum": {
+        "8": 15,
+        "10": 30,
+        "12": 15
+      },
+      "exact_dimension": 49,
+      "coexact_dimension": 11,
+      "harmonic_dimension": 0
+    },
+    "5": {
+      "spectrum": {
+        "10": 6,
+        "12": 6
+      },
+      "exact_dimension": 11,
+      "coexact_dimension": 1,
+      "harmonic_dimension": 0
+    }
+  },
+  "metric": "unit weights; cubical cells orthonormal",
+  "status": {
+    "incidence_and_ranks": "EXACT",
+    "unit_weight_hodge_spectra": "EXACT (product formula)",
+    "PSU_geometric_identification": "OPEN",
+    "Lorentzian_or_physical_Hodge_star": "OPEN",
+    "gauge_covariant_C2_C3_extension": "OPEN",
+    "PSU_AntiTwin_throat_matching": "OPEN"
+  }
+}
+
+`````
+
+
+### Fonte integrale: `audits/Q6_H1_ORBIFOLD_V6.json`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/audits/Q6_H1_ORBIFOLD_V6.json
+- Blob SHA-1: `5d1e342b8cde1f15844063189b7c1e830ca3c88e`
+- JSON completo:
+
+`````json
+{
+  "status": "EXACT_CERTIFICATE",
+  "carrier": "X = V(Q6) = {0,1}^6 (64 vertices)",
+  "sector_module": "Ind_{C_G(g)}^G Q[X^g], one summand per conjugacy class",
+  "group": {
+    "description": "(B3 x B3) semidirect C2, with block swap",
+    "order": 4608,
+    "faithful_action_on_64_vertices": true,
+    "conjugacy_class_count": 65,
+    "class_sizes_sum": 4608,
+    "generating_set_size": 11,
+    "representative_invariance_checks": 4608
+  },
+  "v6": {
+    "construction": "Ind_{B3 x B3}^G(A tensor B)",
+    "factor_A": "1' of S4 times determinant character of B3 (T201: 1'x-)",
+    "factor_B": "standard 3-dimensional rational S4 representation (T201: 3x+)",
+    "dimension": 6,
+    "field": "Q",
+    "explicit_integral_6x6_matrices": true,
+    "representation_law_checked_on_all_elements_and_generators": true,
+    "character_values_integral": true,
+    "character_norm_numerator": 4608,
+    "character_norm_denominator": 4608,
+    "frobenius_schur_numerator": 4608,
+    "frobenius_schur_denominator": 4608,
+    "irreducible": true,
+    "frobenius_schur_indicator": 1,
+    "character_first_10": [
+      6,
+      0,
+      -4,
+      0,
+      -4,
+      0,
+      2,
+      0,
+      -4,
+      0
+    ],
+    "exact_multiplicity_in_T201_mixed_V11": 1,
+    "V11_exact_7d_factor_decomposition": "Q^8 / Q = A(1'x-) + B(3x+) + C(3'x-)",
+    "T201_sign6_twist_is_exact_character": true,
+    "T201_sign6_restriction_to_G0": "sign4(low) * sign4(high)",
+    "T201_twisted_G0_pair": "(1x- tensor 3'x+) + (3'x+ tensor 1x-)"
+  },
+  "fixed_vertex_sectors": {
+    "classes_with_nonempty_fixed_set": 9,
+    "classes_with_empty_fixed_set": 56,
+    "centralizer_invariant_dimension_each_nonempty_sector": 1,
+    "twisted_nonidentity_v6_multiplicity": 15,
+    "total_inertia_v6_multiplicity_in_this_permutation_model": 16,
+    "multiplicity_formula": "sum_{h in C_G(g)} chi_V6(h) * |X^g intersect X^h| / |C_G(g)|",
+    "invariant_dimension_formula": "sum_{h in C_G(g)} |X^g intersect X^h| / |C_G(g)|",
+    "sectors_sorted_by_class_size": [
+      {
+        "class_index": 0,
+        "class_size": 1,
+        "element_order": 1,
+        "centralizer_order": 4608,
+        "chi_v6_representative": 6,
+        "fixed_vertices": 64,
+        "centralizer_invariant_dimension": 1,
+        "induced_v6_multiplicity": 1
+      },
+      {
+        "class_index": 8,
+        "class_size": 12,
+        "element_order": 2,
+        "centralizer_order": 384,
+        "chi_v6_representative": 4,
+        "fixed_vertices": 32,
+        "centralizer_invariant_dimension": 1,
+        "induced_v6_multiplicity": 3
+      },
+      {
+        "class_index": 16,
+        "class_size": 16,
+        "element_order": 3,
+        "centralizer_order": 288,
+        "chi_v6_representative": 3,
+        "fixed_vertices": 16,
+        "centralizer_invariant_dimension": 1,
+        "induced_v6_multiplicity": 2
+      },
+      {
+        "class_index": 44,
+        "class_size": 36,
+        "element_order": 2,
+        "centralizer_order": 128,
+        "chi_v6_representative": 2,
+        "fixed_vertices": 16,
+        "centralizer_invariant_dimension": 1,
+        "induced_v6_multiplicity": 2
+      },
+      {
+        "class_index": 1,
+        "class_size": 48,
+        "element_order": 2,
+        "centralizer_order": 96,
+        "chi_v6_representative": 0,
+        "fixed_vertices": 8,
+        "centralizer_invariant_dimension": 1,
+        "induced_v6_multiplicity": 1
+      },
+      {
+        "class_index": 62,
+        "class_size": 64,
+        "element_order": 3,
+        "centralizer_order": 72,
+        "chi_v6_representative": 0,
+        "fixed_vertices": 4,
+        "centralizer_invariant_dimension": 1,
+        "induced_v6_multiplicity": 1
+      },
+      {
+        "class_index": 48,
+        "class_size": 96,
+        "element_order": 6,
+        "centralizer_order": 48,
+        "chi_v6_representative": 1,
+        "fixed_vertices": 8,
+        "centralizer_invariant_dimension": 1,
+        "induced_v6_multiplicity": 3
+      },
+      {
+        "class_index": 9,
+        "class_size": 288,
+        "element_order": 4,
+        "centralizer_order": 16,
+        "chi_v6_representative": 0,
+        "fixed_vertices": 4,
+        "centralizer_invariant_dimension": 1,
+        "induced_v6_multiplicity": 2
+      },
+      {
+        "class_index": 17,
+        "class_size": 384,
+        "element_order": 6,
+        "centralizer_order": 12,
+        "chi_v6_representative": 0,
+        "fixed_vertices": 2,
+        "centralizer_invariant_dimension": 1,
+        "induced_v6_multiplicity": 1
+      }
+    ]
+  },
+  "scope_warning": "Exact fixed-vertex permutation-sector certificate only. Not H*(T^6), age-graded orbifold cohomology, Borel equivariant cohomology, or a proof of Adiprasito 9.2."
+}
+
+`````
+
+
+### Fonte integrale: `audits/Q6_HODGE_DIRAC.json`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/audits/Q6_HODGE_DIRAC.json
+- Blob SHA-1: `f67d8e481d63b75981e101950d8403ba335968a6`
+- JSON completo:
+
+`````json
+{
+  "hot": {
+    "A_Mselfadj": 5.5460184095895265e-17,
+    "comm_JD": 1.3927025723184423,
+    "anti_JD": 1.4354022241370503,
+    "intertwine_conj": 1.4091413578807346
+  },
+  "hot_sym": {
+    "A_Mselfadj": 5.858825218223747e-17,
+    "comm_JD": 1.4692386216277644,
+    "anti_JD": 1.3569590534416804,
+    "intertwine_conj": 1.4692386216277644
+  },
+  "cold": {
+    "A_Mselfadj": 5.546668197108337e-17,
+    "comm_JD": 0.15111903374164184,
+    "anti_JD": 1.9942825872079886,
+    "intertwine_conj": 0.14139597567931814
+  },
+  "B_gauge_cov": 2.4652202419521425e-16
+}
+
+`````
+
+
+### Fonte integrale: `audits/Q6_KERNEL_MIXED.json`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/audits/Q6_KERNEL_MIXED.json
+- Blob SHA-1: `06060ac11b7b1de7d36be256f70714ccfa236f93`
+- JSON completo:
+
+`````json
+{
+  "group_order": 4608,
+  "ker_d3_dim": 49,
+  "V11_dim": 49,
+  "sample_invariance_errs": [
+    1.0477729794899915e-15,
+    1.0477729794899915e-15
+  ],
+  "dim_Hom_G(V11, ker_d3)": {
+    "trivial": -1.6190752442450199e-16,
+    "det6": -1.2335811384723961e-17,
+    "perm6_sign": 1.0,
+    "swap_parity": -1.249000902703301e-16,
+    "det6_x_swap": 1.0
+  },
+  "isomorphic_as_G_reps": false,
+  "isomorphic_up_to_twist": {
+    "det6": false,
+    "perm6_sign": true,
+    "swap_parity": false,
+    "det6_x_swap": true
+  },
+  "note": "Hom-dim 1 => unique intertwiner up to scale; 0 => different representations; >1 => multiplicity."
+}
+`````
+
+
+### Fonte integrale: `audits/Q6_KT_GRADED_CLIFFORD_FANO_AUDIT.json`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/audits/Q6_KT_GRADED_CLIFFORD_FANO_AUDIT.json
+- Blob SHA-1: `ee58d466a75584879a82a8f2e10d0309a3b6ccd5`
+- JSON completo:
+
+`````json
+{
+  "audit": "Q6_KT_GRADED_CLIFFORD_FANO_AUDIT",
+  "status": "EXACT_CERTIFICATE (Q6 K_T) / NUMERIC (B7 Cartan comparison)",
+  "graded_sectors": {
+    "sector_0_3_6": {
+      "dim": 22,
+      "rank": 4,
+      "nullity": 18,
+      "trace_squared": 8.0,
+      "spectrum": {
+        "-1.414214": 2,
+        "0.0": 18,
+        "1.414214": 2
+      }
+    },
+    "sector_1_4": {
+      "dim": 21,
+      "rank": 12,
+      "nullity": 9,
+      "trace_squared": 12.0,
+      "spectrum": {
+        "-1.0": 6,
+        "0.0": 9,
+        "1.0": 6
+      }
+    },
+    "sector_2_5": {
+      "dim": 21,
+      "rank": 12,
+      "nullity": 9,
+      "trace_squared": 12.0,
+      "spectrum": {
+        "-1.0": 6,
+        "0.0": 9,
+        "1.0": 6
+      }
+    }
+  },
+  "algebraic_identities": {
+    "eps_H_squared_frobenius": 0.0,
+    "H_tau_wedge_H_tau_zero": true,
+    "KT_squared_on_Lambda0_and_Lambda6": [
+      2.0,
+      2.0
+    ],
+    "minimal_polynomial": "K_T * (K_T^2 - I) * (K_T^2 - 2*I) = 0",
+    "minimal_polynomial_error": 0.0
+  },
+  "fano_bigraded_ker_theorem": {
+    "ker_K_T_exact_dim": 36,
+    "ker_K_T_characterization": "Lambda^{1,2}(V_L) tensor Lambda^{1,2}(V_R), dim = 6 x 6 = 36",
+    "active_complement_dim": 28,
+    "active_complement_characterization": "(p in {0,3} or q in {0,3}), dim = 64 - 36 = 28",
+    "active_block_spectrum": {
+      "dim": 28,
+      "rank": 28,
+      "nullity": 0,
+      "trace_squared": 32.0,
+      "spectrum": {
+        "-1.414214": 2,
+        "-1.0": 12,
+        "1.0": 12,
+        "1.414214": 2
+      }
+    }
+  },
+  "b7_clifford_analogue": {
+    "space": "Lambda*(R^2), dim = 4 per face",
+    "clifford_identity": "K(T_t)^2 = ||T_t||^2 * I_4 on Lambda^0 + Lambda^1 + Lambda^2? Wait: on R^2, eps(v)+eps(v)^* squares to ||v||^2 I_4",
+    "bgtd_lc_mean_face_norm": 0.17922309573719145
+  }
+}
+`````
+
+
+### Fonte integrale: `audits/Q6_KT_STABILITY_PERTURBATIONS_AUDIT.json`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/audits/Q6_KT_STABILITY_PERTURBATIONS_AUDIT.json
+- Blob SHA-1: `fc1e429d7b8159186eb6134447cefb44409f1bb3`
+- JSON completo:
+
+`````json
+{
+  "audit": "Q6_KT_STABILITY_PERTURBATIONS_AUDIT",
+  "tau_scaling": {
+    "tau=-2.0": {
+      "dim": 64,
+      "rank": 28,
+      "nullity": 36,
+      "trace_squared": 128.0,
+      "spectrum": {
+        "-2.828427": 2,
+        "-2.0": 12,
+        "-0.0": 36,
+        "2.0": 12,
+        "2.828427": 2
+      },
+      "S_anticomm_err": 0.0
+    },
+    "tau=-1.0": {
+      "dim": 64,
+      "rank": 28,
+      "nullity": 36,
+      "trace_squared": 32.0,
+      "spectrum": {
+        "-1.414214": 2,
+        "-1.0": 12,
+        "-0.0": 36,
+        "1.0": 12,
+        "1.414214": 2
+      },
+      "S_anticomm_err": 0.0
+    },
+    "tau=0.0": {
+      "dim": 64,
+      "rank": 0,
+      "nullity": 64,
+      "trace_squared": 0.0,
+      "spectrum": {
+        "0.0": 64
+      },
+      "S_anticomm_err": 0.0
+    },
+    "tau=0.5": {
+      "dim": 64,
+      "rank": 28,
+      "nullity": 36,
+      "trace_squared": 8.0,
+      "spectrum": {
+        "-0.707107": 2,
+        "-0.5": 12,
+        "0.0": 36,
+        "0.5": 12,
+        "0.707107": 2
+      },
+      "S_anticomm_err": 0.0
+    },
+    "tau=1.0": {
+      "dim": 64,
+      "rank": 28,
+      "nullity": 36,
+      "trace_squared": 32.0,
+      "spectrum": {
+        "-1.414214": 2,
+        "-1.0": 12,
+        "0.0": 36,
+        "1.0": 12,
+        "1.414214": 2
+      },
+      "S_anticomm_err": 0.0
+    },
+    "tau=3.0": {
+      "dim": 64,
+      "rank": 28,
+      "nullity": 36,
+      "trace_squared": 288.0,
+      "spectrum": {
+        "-4.242641": 2,
+        "-3.0": 12,
+        "0.0": 36,
+        "3.0": 12,
+        "4.242641": 2
+      },
+      "S_anticomm_err": 0.0
+    }
+  },
+  "perturbations": {
+    "base_H_tau_(1,-1)": {
+      "dim": 64,
+      "rank": 28,
+      "nullity": 36,
+      "trace_squared": 32.0,
+      "spectrum": {
+        "-1.414214": 2,
+        "-1.0": 12,
+        "0.0": 36,
+        "1.0": 12,
+        "1.414214": 2
+      },
+      "S_anticomm_err": 0.0,
+      "min_poly_K_K2_1_K2_2_err": 0.0
+    },
+    "typeI_asymmetric_(1,-2)": {
+      "dim": 64,
+      "rank": 28,
+      "nullity": 36,
+      "trace_squared": 80.0,
+      "spectrum": {
+        "-2.236068": 2,
+        "-2.0": 6,
+        "-1.0": 6,
+        "0.0": 36,
+        "1.0": 6,
+        "2.0": 6,
+        "2.236068": 2
+      },
+      "S_anticomm_err": 5.656854249492381,
+      "min_poly_K_K2_1_K2_2_err": 67.88225099390856
+    },
+    "typeI_symmetric_(1,+1)": {
+      "dim": 64,
+      "rank": 28,
+      "nullity": 36,
+      "trace_squared": 32.0,
+      "spectrum": {
+        "-1.414214": 2,
+        "-1.0": 12,
+        "0.0": 36,
+        "1.0": 12,
+        "1.414214": 2
+      },
+      "S_anticomm_err": 11.313708498984761,
+      "min_poly_K_K2_1_K2_2_err": 0.0
+    },
+    "typeI_degenerate_(1,0)": {
+      "dim": 64,
+      "rank": 16,
+      "nullity": 48,
+      "trace_squared": 16.0,
+      "spectrum": {
+        "-1.0": 8,
+        "0.0": 48,
+        "1.0": 8
+      },
+      "S_anticomm_err": 5.656854249492381,
+      "min_poly_K_K2_1_K2_2_err": 0.0
+    },
+    "typeII_mixed_single_0.25_e013": {
+      "dim": 64,
+      "rank": 28,
+      "nullity": 36,
+      "trace_squared": 33.0,
+      "spectrum": {
+        "-1.436141": 2,
+        "-1.132782": 2,
+        "-1.030776": 4,
+        "-1.0": 4,
+        "-0.882782": 2,
+        "0.0": 36,
+        "0.882782": 2,
+        "1.0": 4,
+        "1.030776": 4,
+        "1.132782": 2,
+        "1.436141": 2
+      },
+      "S_anticomm_err": 1.4142135623730951,
+      "min_poly_K_K2_1_K2_2_err": 0.7094442594218114
+    },
+    "typeII_mixed_exch_odd_0.25_(e013-e034)": {
+      "dim": 64,
+      "rank": 28,
+      "nullity": 36,
+      "trace_squared": 34.0,
+      "spectrum": {
+        "-1.457738": 2,
+        "-1.148997": 4,
+        "-1.06066": 2,
+        "-1.0": 2,
+        "-0.89711": 4,
+        "0.0": 36,
+        "0.89711": 4,
+        "1.0": 2,
+        "1.06066": 2,
+        "1.148997": 4,
+        "1.457738": 2
+      },
+      "S_anticomm_err": 0.0,
+      "min_poly_K_K2_1_K2_2_err": 1.0357383386985344
+    }
+  },
+  "o6_symmetry_actions": {
+    "SO3_x_SO3_action_on_H": {
+      "012": 1.0,
+      "345": -1.0
+    },
+    "O3minus_x_O3minus_action_on_H": {
+      "012": -1.0,
+      "345": 1.0
+    },
+    "S_comp_O3minus_x_O3minus_action_on_H": {
+      "012": 1.0,
+      "345": -1.0
+    }
+  },
+  "b7_2d_clifford_comparison": {
+    "dim": 4,
+    "rank": 4,
+    "K2_equals_norm2_I4_err": 1.6930901125533637e-18,
+    "norm2": 0.0306
+  }
+}
+`````
+
+
+### Fonte integrale: `audits/Q6_POSITIVITY.json`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/audits/Q6_POSITIVITY.json
+- Blob SHA-1: `013e66af65e05ba8c0bcf2714bebd57ee8748e3c`
+- JSON completo:
+
+`````json
+{
+  "n_vertices": 64,
+  "n_edges": 192,
+  "edge_length": 1.0,
+  "degree": {
+    "min": 6,
+    "max": 6,
+    "uniform": true
+  },
+  "laplacian_spectrum": {
+    "min": 8.36136715420821e-16,
+    "lambda2_gap": 1.999999999999994,
+    "max": 12.000000000000002,
+    "distinct": [
+      0.0,
+      2.0,
+      4.0,
+      6.0,
+      8.0,
+      10.0,
+      12.0
+    ]
+  },
+  "dirichlet_form": {
+    "definition": "E(f)=sum_edges (f_u-f_v)^2 = f^T L f",
+    "psd": true,
+    "poincare_constant": 1.999999999999994,
+    "kernel_dim": 1
+  },
+  "sector_dirichlet": {
+    "00": {
+      "dim": 1,
+      "min_eig": -7.320533068622124e-16,
+      "max_eig": -7.320533068622124e-16,
+      "psd": true
+    },
+    "10": {
+      "dim": 7,
+      "min_eig": 1.9999999999999991,
+      "max_eig": 6.0,
+      "psd": true
+    },
+    "01": {
+      "dim": 7,
+      "min_eig": 1.9999999999999984,
+      "max_eig": 6.0,
+      "psd": true
+    },
+    "11": {
+      "dim": 49,
+      "min_eig": 3.999999999999996,
+      "max_eig": 12.000000000000007,
+      "psd": true
+    }
+  },
+  "diameter": 6,
+  "ollivier_ricci": {
+    "edges": 192,
+    "min": 0.2857142857142858,
+    "max": 0.2857142857142858,
+    "mean": 0.28571428571428575,
+    "all_positive": true,
+    "nan_count": 0
+  },
+  "bonnet_myers": {
+    "bound_if_kappa_min_pos": 6.999999999999997,
+    "actual_diameter": 6,
+    "consistent": true
+  }
+}
+`````
+
+
+### Fonte integrale: `audits/Q6_QUADRATIC_TORSION_KT_AUDIT.json`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/audits/Q6_QUADRATIC_TORSION_KT_AUDIT.json
+- Blob SHA-1: `d48800a1cbb9373fc0cf0c0860d1ff9ccb2a8780`
+- JSON completo:
+
+`````json
+{
+  "audit": "Q6_QUADRATIC_TORSION_KT_AUDIT",
+  "status": "EXACT_CERTIFICATE (Q6 cycle, torsion, K_T) / NUMERIC (B7 Cartan comparison)",
+  "q6_cycle_and_quadratic_torsion": {
+    "cycle_z": {
+      "d2_z_zero": true,
+      "Sz_equals_minus_z": true,
+      "supp_z_size": 12,
+      "supp_z_inter_C_supp_z_size": 0
+    },
+    "quadratic_observables": {
+      "E_T_global_Q6": 96,
+      "E_T_z": 12,
+      "O6_gauge_invariance_error": 1.7763568394002505e-15,
+      "G_T_z_S_even": true,
+      "M_T_z_S_odd": true,
+      "G_T_z_trace": 12,
+      "M_T_z_trace": 0,
+      "G_T_z_eigenvalues": [
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ],
+      "M_T_z_eigenvalues": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "kt_exterior_operator": {
+    "symmetric": true,
+    "S_anticommutation_error": 0.0,
+    "rank_K_T": 28,
+    "trace_K_T_squared": 32.0,
+    "spectrum_multiplicities": {
+      "-1.414214": 2,
+      "-1.0": 12,
+      "0.0": 36,
+      "1.0": 12,
+      "1.414214": 2
+    }
+  },
+  "b7_quadratic_comparison": {
+    "pure_hinge_eta": {
+      "E_T_B7_total": 0.0
+    },
+    "bgtd_levi_civita": {
+      "E_T_B7_total": 0.449693
+    },
+    "bgtd_plus_apex_antisym": {
+      "E_T_B7_total": 2.176617
+    }
+  }
+}
+`````
+
+
+### Fonte integrale: `audits/Q6_SYMMETRY_REP.json`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/audits/Q6_SYMMETRY_REP.json
+- Blob SHA-1: `52062380c76d2e354dcee371e42b8ec8828a7d73`
+- JSON completo:
+
+`````json
+{
+  "B3_candidates_preserved": 48,
+  "exact_isometry_group_order": 48,
+  "extra_isometries_beyond_B3": 0,
+  "missing_B3_elements": 0,
+  "group_equals_B3_order48": true,
+  "orbits": [
+    {
+      "size": 8,
+      "shells": [
+        0
+      ]
+    },
+    {
+      "size": 24,
+      "shells": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "size": 24,
+      "shells": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "size": 8,
+      "shells": [
+        7
+      ]
+    }
+  ],
+  "num_orbits": 4,
+  "anova": {
+    "V10_rep_only": {
+      "own_sectors": [
+        0,
+        1
+      ],
+      "elements_adding_foreign_sector": 0,
+      "invariant": true
+    },
+    "V01_sign_only": {
+      "own_sectors": [
+        0,
+        2
+      ],
+      "elements_adding_foreign_sector": 0,
+      "invariant": true
+    },
+    "V11_mixed": {
+      "own_sectors": [
+        3
+      ],
+      "elements_adding_foreign_sector": 0,
+      "invariant": true
+    },
+    "V10b_rep_only": {
+      "own_sectors": [
+        0,
+        1
+      ],
+      "elements_adding_foreign_sector": 0,
+      "invariant": true
+    }
+  },
+  "class_sizes": {
+    "cls0_eps1": 1,
+    "cls2_eps-1": 3,
+    "cls2_eps1": 3,
+    "cls0_eps-1": 1,
+    "cls1_eps-1": 6,
+    "cls4_eps1": 6,
+    "cls1_eps1": 6,
+    "cls4_eps-1": 6,
+    "cls3_eps1": 8,
+    "cls3_eps-1": 8
+  },
+  "perm_character_by_class": {
+    "cls0_eps1": 64.0,
+    "cls2_eps-1": 0.0,
+    "cls2_eps1": 0.0,
+    "cls0_eps-1": 0.0,
+    "cls1_eps-1": 16.0,
+    "cls4_eps1": 0.0,
+    "cls1_eps1": 0.0,
+    "cls4_eps-1": 0.0,
+    "cls3_eps1": 4.0,
+    "cls3_eps-1": 0.0
+  },
+  "irrep_decomposition": {
+    "1x+": 4.0,
+    "1'x-": 4.0,
+    "2x+": 2.0,
+    "2x-": 2.0,
+    "3x+": 6.0,
+    "3x-": 2.0,
+    "3'x+": 2.0,
+    "3'x-": 6.0
+  },
+  "decomp_dim_check": 64.0,
+  "note_49": "B3=S4xZ2 has NO 7-dim irrep (dims 1,1,2,3,3 x +/-): the 1+7+7+49 sectors cannot be isotypic components of the isometry group"
+}
+`````
+
+
+### Fonte integrale: `audits/Q6_T201_VERIFICATION.json`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/audits/Q6_T201_VERIFICATION.json
+- Blob SHA-1: `4d2fa9023456c908149e0530f1f617c51f5545f3`
+- JSON completo:
+
+`````json
+{
+  "group_order": 4608,
+  "G0_order": 2304,
+  "sign_character_homomorphism_violations": 0,
+  "sign_character_is_homomorphism": true,
+  "intertwiner": {
+    "rank": 6,
+    "ker_residual": 2.680147770384167e-16,
+    "nonzero_sv": [
+      0.14564513880294386,
+      0.14564513880294366,
+      0.14564513880294358,
+      0.14564513880294358,
+      0.14564513880294355,
+      0.1456451388029434
+    ]
+  },
+  "V11_isotypic_G0": {
+    "1x- (x) 1'x-": -0.0,
+    "1x- (x) 2x-": -0.0,
+    "1x- (x) 3x+": -0.0,
+    "1x- (x) 3'x+": -0.0,
+    "1x- (x) 3'x-": -0.0,
+    "1'x- (x) 1x-": 0.0,
+    "1'x- (x) 1'x-": 1.0,
+    "1'x- (x) 3x+": 1.0,
+    "1'x- (x) 3'x-": 1.0,
+    "2x- (x) 1x-": -0.0,
+    "2x- (x) 2x-": -0.0,
+    "2x- (x) 3'x+": 0.0,
+    "3x+ (x) 1x-": -0.0,
+    "3x+ (x) 1'x-": 1.0,
+    "3x+ (x) 3x+": 1.0,
+    "3x+ (x) 3'x-": 1.0,
+    "3'x+ (x) 1x-": -0.0,
+    "3'x+ (x) 2x-": 0.0,
+    "3'x+ (x) 3'x+": 0.0,
+    "3'x- (x) 1x-": -0.0,
+    "3'x- (x) 1'x-": 1.0,
+    "3'x- (x) 3x+": 1.0,
+    "3'x- (x) 3'x-": 1.0
+  },
+  "ker_isotypic_G0": {
+    "1x- (x) 1'x-": 1.0,
+    "1x- (x) 2x-": 1.0,
+    "1x- (x) 3x+": 1.0,
+    "1x- (x) 3'x+": 1.0,
+    "1x- (x) 3'x-": 1.0,
+    "1'x- (x) 1x-": 1.0,
+    "1'x- (x) 1'x-": -0.0,
+    "1'x- (x) 3x+": -0.0,
+    "1'x- (x) 3'x-": -0.0,
+    "2x- (x) 1x-": 1.0,
+    "2x- (x) 2x-": 1.0,
+    "2x- (x) 3'x+": 1.0,
+    "3x+ (x) 1x-": 1.0,
+    "3x+ (x) 1'x-": -0.0,
+    "3x+ (x) 3x+": -0.0,
+    "3x+ (x) 3'x-": 0.0,
+    "3'x+ (x) 1x-": 1.0,
+    "3'x+ (x) 2x-": 1.0,
+    "3'x+ (x) 3'x+": 1.0,
+    "3'x- (x) 1x-": 1.0,
+    "3'x- (x) 1'x-": -0.0,
+    "3'x- (x) 3x+": -0.0,
+    "3'x- (x) 3'x-": 0.0
+  },
+  "chi_arrays_saved": "audits/Q6_T201_characters.npz"
+}
+`````
+
+
+### Fonte integrale: `audits/Q6_TWO_CIRCLE_INDEPENDENT_INPUT_AUDIT.json`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/audits/Q6_TWO_CIRCLE_INDEPENDENT_INPUT_AUDIT.json
+- Blob SHA-1: `b96ec28254bfd37d10a0e7b1e121467a42e4dc0f`
+- JSON completo:
+
+`````json
+{
+  "schema": "Q6_TWO_CIRCLE_INDEPENDENT_INPUT_AUDIT_v1",
+  "geometry": {
+    "left": "C_L(theta_L)=(cos(theta_L), sin(theta_L))",
+    "right": "C_R(theta_R)=(cos(theta_R), sin(theta_R))",
+    "domain": "S1 x S1 (product torus)",
+    "independent_parameters": [
+      "theta_L",
+      "theta_R"
+    ],
+    "sector_partition": "8 half-open arcs per circle",
+    "sector_label": "3-bit binary expansion of k in {0,...,7}"
+  },
+  "exact_counts": {
+    "left_labels": 8,
+    "right_labels": 8,
+    "product_cells": 64,
+    "distinct_Q6_states": 64,
+    "status": "EXACT_CONSTRUCTION"
+  },
+  "limitations": [
+    "The eight-sector code is an explicit abstract encoding, not a derived neural code.",
+    "No identification of these circles with the original Vesica/Vieth-Muller geometry is proved.",
+    "No physiological independence of the two channels is established.",
+    "This does not change the C1 common-input grid result (12 of 64 observed pairs)."
+  ],
+  "epistemic_status": {
+    "abstract_product_circle_partition": "EXACT_CONSTRUCTION",
+    "physical_optical_realization": "OPEN",
+    "physiological_independence": "OPEN",
+    "common_input_vesica_surjectivity": "OPEN"
+  }
+}
+
+`````
