@@ -8450,3 +8450,720 @@ Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-d
 }
 
 `````
+
+
+## `audits/Q6_HODGE_DIRAC.json`
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/audits/Q6_HODGE_DIRAC.json · Blob SHA: `f67d8e481d63b75981e101950d8403ba335968a6`
+
+`````json
+{
+  "hot": {
+    "A_Mselfadj": 5.5460184095895265e-17,
+    "comm_JD": 1.3927025723184423,
+    "anti_JD": 1.4354022241370503,
+    "intertwine_conj": 1.4091413578807346
+  },
+  "hot_sym": {
+    "A_Mselfadj": 5.858825218223747e-17,
+    "comm_JD": 1.4692386216277644,
+    "anti_JD": 1.3569590534416804,
+    "intertwine_conj": 1.4692386216277644
+  },
+  "cold": {
+    "A_Mselfadj": 5.546668197108337e-17,
+    "comm_JD": 0.15111903374164184,
+    "anti_JD": 1.9942825872079886,
+    "intertwine_conj": 0.14139597567931814
+  },
+  "B_gauge_cov": 2.4652202419521425e-16
+}
+
+`````
+
+
+## `audits/Q6_KERNEL_MIXED.json`
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/audits/Q6_KERNEL_MIXED.json · Blob SHA: `06060ac11b7b1de7d36be256f70714ccfa236f93`
+
+`````json
+{
+  "group_order": 4608,
+  "ker_d3_dim": 49,
+  "V11_dim": 49,
+  "sample_invariance_errs": [
+    1.0477729794899915e-15,
+    1.0477729794899915e-15
+  ],
+  "dim_Hom_G(V11, ker_d3)": {
+    "trivial": -1.6190752442450199e-16,
+    "det6": -1.2335811384723961e-17,
+    "perm6_sign": 1.0,
+    "swap_parity": -1.249000902703301e-16,
+    "det6_x_swap": 1.0
+  },
+  "isomorphic_as_G_reps": false,
+  "isomorphic_up_to_twist": {
+    "det6": false,
+    "perm6_sign": true,
+    "swap_parity": false,
+    "det6_x_swap": true
+  },
+  "note": "Hom-dim 1 => unique intertwiner up to scale; 0 => different representations; >1 => multiplicity."
+}
+`````
+
+
+## `audits/Q6_KT_GRADED_CLIFFORD_FANO_AUDIT.json`
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/audits/Q6_KT_GRADED_CLIFFORD_FANO_AUDIT.json · Blob SHA: `ee58d466a75584879a82a8f2e10d0309a3b6ccd5`
+
+`````json
+{
+  "audit": "Q6_KT_GRADED_CLIFFORD_FANO_AUDIT",
+  "status": "EXACT_CERTIFICATE (Q6 K_T) / NUMERIC (B7 Cartan comparison)",
+  "graded_sectors": {
+    "sector_0_3_6": {
+      "dim": 22,
+      "rank": 4,
+      "nullity": 18,
+      "trace_squared": 8.0,
+      "spectrum": {
+        "-1.414214": 2,
+        "0.0": 18,
+        "1.414214": 2
+      }
+    },
+    "sector_1_4": {
+      "dim": 21,
+      "rank": 12,
+      "nullity": 9,
+      "trace_squared": 12.0,
+      "spectrum": {
+        "-1.0": 6,
+        "0.0": 9,
+        "1.0": 6
+      }
+    },
+    "sector_2_5": {
+      "dim": 21,
+      "rank": 12,
+      "nullity": 9,
+      "trace_squared": 12.0,
+      "spectrum": {
+        "-1.0": 6,
+        "0.0": 9,
+        "1.0": 6
+      }
+    }
+  },
+  "algebraic_identities": {
+    "eps_H_squared_frobenius": 0.0,
+    "H_tau_wedge_H_tau_zero": true,
+    "KT_squared_on_Lambda0_and_Lambda6": [
+      2.0,
+      2.0
+    ],
+    "minimal_polynomial": "K_T * (K_T^2 - I) * (K_T^2 - 2*I) = 0",
+    "minimal_polynomial_error": 0.0
+  },
+  "fano_bigraded_ker_theorem": {
+    "ker_K_T_exact_dim": 36,
+    "ker_K_T_characterization": "Lambda^{1,2}(V_L) tensor Lambda^{1,2}(V_R), dim = 6 x 6 = 36",
+    "active_complement_dim": 28,
+    "active_complement_characterization": "(p in {0,3} or q in {0,3}), dim = 64 - 36 = 28",
+    "active_block_spectrum": {
+      "dim": 28,
+      "rank": 28,
+      "nullity": 0,
+      "trace_squared": 32.0,
+      "spectrum": {
+        "-1.414214": 2,
+        "-1.0": 12,
+        "1.0": 12,
+        "1.414214": 2
+      }
+    }
+  },
+  "b7_clifford_analogue": {
+    "space": "Lambda*(R^2), dim = 4 per face",
+    "clifford_identity": "K(T_t)^2 = ||T_t||^2 * I_4 on Lambda^0 + Lambda^1 + Lambda^2? Wait: on R^2, eps(v)+eps(v)^* squares to ||v||^2 I_4",
+    "bgtd_lc_mean_face_norm": 0.17922309573719145
+  }
+}
+`````
+
+
+## `audits/Q6_KT_STABILITY_PERTURBATIONS_AUDIT.json`
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/audits/Q6_KT_STABILITY_PERTURBATIONS_AUDIT.json · Blob SHA: `fc1e429d7b8159186eb6134447cefb44409f1bb3`
+
+`````json
+{
+  "audit": "Q6_KT_STABILITY_PERTURBATIONS_AUDIT",
+  "tau_scaling": {
+    "tau=-2.0": {
+      "dim": 64,
+      "rank": 28,
+      "nullity": 36,
+      "trace_squared": 128.0,
+      "spectrum": {
+        "-2.828427": 2,
+        "-2.0": 12,
+        "-0.0": 36,
+        "2.0": 12,
+        "2.828427": 2
+      },
+      "S_anticomm_err": 0.0
+    },
+    "tau=-1.0": {
+      "dim": 64,
+      "rank": 28,
+      "nullity": 36,
+      "trace_squared": 32.0,
+      "spectrum": {
+        "-1.414214": 2,
+        "-1.0": 12,
+        "-0.0": 36,
+        "1.0": 12,
+        "1.414214": 2
+      },
+      "S_anticomm_err": 0.0
+    },
+    "tau=0.0": {
+      "dim": 64,
+      "rank": 0,
+      "nullity": 64,
+      "trace_squared": 0.0,
+      "spectrum": {
+        "0.0": 64
+      },
+      "S_anticomm_err": 0.0
+    },
+    "tau=0.5": {
+      "dim": 64,
+      "rank": 28,
+      "nullity": 36,
+      "trace_squared": 8.0,
+      "spectrum": {
+        "-0.707107": 2,
+        "-0.5": 12,
+        "0.0": 36,
+        "0.5": 12,
+        "0.707107": 2
+      },
+      "S_anticomm_err": 0.0
+    },
+    "tau=1.0": {
+      "dim": 64,
+      "rank": 28,
+      "nullity": 36,
+      "trace_squared": 32.0,
+      "spectrum": {
+        "-1.414214": 2,
+        "-1.0": 12,
+        "0.0": 36,
+        "1.0": 12,
+        "1.414214": 2
+      },
+      "S_anticomm_err": 0.0
+    },
+    "tau=3.0": {
+      "dim": 64,
+      "rank": 28,
+      "nullity": 36,
+      "trace_squared": 288.0,
+      "spectrum": {
+        "-4.242641": 2,
+        "-3.0": 12,
+        "0.0": 36,
+        "3.0": 12,
+        "4.242641": 2
+      },
+      "S_anticomm_err": 0.0
+    }
+  },
+  "perturbations": {
+    "base_H_tau_(1,-1)": {
+      "dim": 64,
+      "rank": 28,
+      "nullity": 36,
+      "trace_squared": 32.0,
+      "spectrum": {
+        "-1.414214": 2,
+        "-1.0": 12,
+        "0.0": 36,
+        "1.0": 12,
+        "1.414214": 2
+      },
+      "S_anticomm_err": 0.0,
+      "min_poly_K_K2_1_K2_2_err": 0.0
+    },
+    "typeI_asymmetric_(1,-2)": {
+      "dim": 64,
+      "rank": 28,
+      "nullity": 36,
+      "trace_squared": 80.0,
+      "spectrum": {
+        "-2.236068": 2,
+        "-2.0": 6,
+        "-1.0": 6,
+        "0.0": 36,
+        "1.0": 6,
+        "2.0": 6,
+        "2.236068": 2
+      },
+      "S_anticomm_err": 5.656854249492381,
+      "min_poly_K_K2_1_K2_2_err": 67.88225099390856
+    },
+    "typeI_symmetric_(1,+1)": {
+      "dim": 64,
+      "rank": 28,
+      "nullity": 36,
+      "trace_squared": 32.0,
+      "spectrum": {
+        "-1.414214": 2,
+        "-1.0": 12,
+        "0.0": 36,
+        "1.0": 12,
+        "1.414214": 2
+      },
+      "S_anticomm_err": 11.313708498984761,
+      "min_poly_K_K2_1_K2_2_err": 0.0
+    },
+    "typeI_degenerate_(1,0)": {
+      "dim": 64,
+      "rank": 16,
+      "nullity": 48,
+      "trace_squared": 16.0,
+      "spectrum": {
+        "-1.0": 8,
+        "0.0": 48,
+        "1.0": 8
+      },
+      "S_anticomm_err": 5.656854249492381,
+      "min_poly_K_K2_1_K2_2_err": 0.0
+    },
+    "typeII_mixed_single_0.25_e013": {
+      "dim": 64,
+      "rank": 28,
+      "nullity": 36,
+      "trace_squared": 33.0,
+      "spectrum": {
+        "-1.436141": 2,
+        "-1.132782": 2,
+        "-1.030776": 4,
+        "-1.0": 4,
+        "-0.882782": 2,
+        "0.0": 36,
+        "0.882782": 2,
+        "1.0": 4,
+        "1.030776": 4,
+        "1.132782": 2,
+        "1.436141": 2
+      },
+      "S_anticomm_err": 1.4142135623730951,
+      "min_poly_K_K2_1_K2_2_err": 0.7094442594218114
+    },
+    "typeII_mixed_exch_odd_0.25_(e013-e034)": {
+      "dim": 64,
+      "rank": 28,
+      "nullity": 36,
+      "trace_squared": 34.0,
+      "spectrum": {
+        "-1.457738": 2,
+        "-1.148997": 4,
+        "-1.06066": 2,
+        "-1.0": 2,
+        "-0.89711": 4,
+        "0.0": 36,
+        "0.89711": 4,
+        "1.0": 2,
+        "1.06066": 2,
+        "1.148997": 4,
+        "1.457738": 2
+      },
+      "S_anticomm_err": 0.0,
+      "min_poly_K_K2_1_K2_2_err": 1.0357383386985344
+    }
+  },
+  "o6_symmetry_actions": {
+    "SO3_x_SO3_action_on_H": {
+      "012": 1.0,
+      "345": -1.0
+    },
+    "O3minus_x_O3minus_action_on_H": {
+      "012": -1.0,
+      "345": 1.0
+    },
+    "S_comp_O3minus_x_O3minus_action_on_H": {
+      "012": 1.0,
+      "345": -1.0
+    }
+  },
+  "b7_2d_clifford_comparison": {
+    "dim": 4,
+    "rank": 4,
+    "K2_equals_norm2_I4_err": 1.6930901125533637e-18,
+    "norm2": 0.0306
+  }
+}
+`````
+
+
+## `audits/Q6_POSITIVITY.json`
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/audits/Q6_POSITIVITY.json · Blob SHA: `013e66af65e05ba8c0bcf2714bebd57ee8748e3c`
+
+`````json
+{
+  "n_vertices": 64,
+  "n_edges": 192,
+  "edge_length": 1.0,
+  "degree": {
+    "min": 6,
+    "max": 6,
+    "uniform": true
+  },
+  "laplacian_spectrum": {
+    "min": 8.36136715420821e-16,
+    "lambda2_gap": 1.999999999999994,
+    "max": 12.000000000000002,
+    "distinct": [
+      0.0,
+      2.0,
+      4.0,
+      6.0,
+      8.0,
+      10.0,
+      12.0
+    ]
+  },
+  "dirichlet_form": {
+    "definition": "E(f)=sum_edges (f_u-f_v)^2 = f^T L f",
+    "psd": true,
+    "poincare_constant": 1.999999999999994,
+    "kernel_dim": 1
+  },
+  "sector_dirichlet": {
+    "00": {
+      "dim": 1,
+      "min_eig": -7.320533068622124e-16,
+      "max_eig": -7.320533068622124e-16,
+      "psd": true
+    },
+    "10": {
+      "dim": 7,
+      "min_eig": 1.9999999999999991,
+      "max_eig": 6.0,
+      "psd": true
+    },
+    "01": {
+      "dim": 7,
+      "min_eig": 1.9999999999999984,
+      "max_eig": 6.0,
+      "psd": true
+    },
+    "11": {
+      "dim": 49,
+      "min_eig": 3.999999999999996,
+      "max_eig": 12.000000000000007,
+      "psd": true
+    }
+  },
+  "diameter": 6,
+  "ollivier_ricci": {
+    "edges": 192,
+    "min": 0.2857142857142858,
+    "max": 0.2857142857142858,
+    "mean": 0.28571428571428575,
+    "all_positive": true,
+    "nan_count": 0
+  },
+  "bonnet_myers": {
+    "bound_if_kappa_min_pos": 6.999999999999997,
+    "actual_diameter": 6,
+    "consistent": true
+  }
+}
+`````
+
+
+## `audits/Q6_QUADRATIC_TORSION_KT_AUDIT.json`
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/audits/Q6_QUADRATIC_TORSION_KT_AUDIT.json · Blob SHA: `d48800a1cbb9373fc0cf0c0860d1ff9ccb2a8780`
+
+`````json
+{
+  "audit": "Q6_QUADRATIC_TORSION_KT_AUDIT",
+  "status": "EXACT_CERTIFICATE (Q6 cycle, torsion, K_T) / NUMERIC (B7 Cartan comparison)",
+  "q6_cycle_and_quadratic_torsion": {
+    "cycle_z": {
+      "d2_z_zero": true,
+      "Sz_equals_minus_z": true,
+      "supp_z_size": 12,
+      "supp_z_inter_C_supp_z_size": 0
+    },
+    "quadratic_observables": {
+      "E_T_global_Q6": 96,
+      "E_T_z": 12,
+      "O6_gauge_invariance_error": 1.7763568394002505e-15,
+      "G_T_z_S_even": true,
+      "M_T_z_S_odd": true,
+      "G_T_z_trace": 12,
+      "M_T_z_trace": 0,
+      "G_T_z_eigenvalues": [
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ],
+      "M_T_z_eigenvalues": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "kt_exterior_operator": {
+    "symmetric": true,
+    "S_anticommutation_error": 0.0,
+    "rank_K_T": 28,
+    "trace_K_T_squared": 32.0,
+    "spectrum_multiplicities": {
+      "-1.414214": 2,
+      "-1.0": 12,
+      "0.0": 36,
+      "1.0": 12,
+      "1.414214": 2
+    }
+  },
+  "b7_quadratic_comparison": {
+    "pure_hinge_eta": {
+      "E_T_B7_total": 0.0
+    },
+    "bgtd_levi_civita": {
+      "E_T_B7_total": 0.449693
+    },
+    "bgtd_plus_apex_antisym": {
+      "E_T_B7_total": 2.176617
+    }
+  }
+}
+`````
+
+
+## `audits/Q6_RETINAL_SPECTRAL_AUDIT.json`
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/audits/Q6_RETINAL_SPECTRAL_AUDIT.json · Blob SHA: `ef40da7cd7a07f8577e4f493b9f5c5514f998e77`
+
+`````json
+{
+  "metadata": {
+    "classification": "NUMERIC synthetic audit + EXACT algebraic parity",
+    "angular_samples": 2048,
+    "radial_samples": 96,
+    "maximum_angular_order_reported": 12,
+    "controlled_interocular_shift_rad": 0.037,
+    "synthetic_modes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      8
+    ],
+    "retinal_inversion_convention": "I_ret(r,theta)=I_obj(r,theta+pi)",
+    "warning": "not physiological; no retinal sampling, measured data, or neural processing"
+  },
+  "retinal_inversion": {
+    "left_max_coefficient_error": 0,
+    "right_max_coefficient_error": 0,
+    "law": "c_ret,m(r)=(-1)^m c_obj,m(r)",
+    "passed": true
+  },
+  "binocular_cross_spectrum": {
+    "both_eyes_inverted_max_error": 0,
+    "one_eye_only_inverted_max_error_vs_parity_law": 0,
+    "both_eye_inversion_invariant": true,
+    "one_eye_only_parity_law_passed": true,
+    "interpretation": "common inversion cancels in S_LR; one-channel inversion multiplies it by (-1)^m"
+  },
+  "controlled_phase": {
+    "expected_relation": "arg(S_LR,m)=m*DELTA modulo 2pi",
+    "modes": [
+      {
+        "m": 1,
+        "observed_phase_rad": 0.037,
+        "expected_phase_rad": 0.037,
+        "wrapped_error_rad": -6.94e-18
+      },
+      {
+        "m": 2,
+        "observed_phase_rad": 0.074,
+        "expected_phase_rad": 0.074,
+        "wrapped_error_rad": -2.08e-16
+      },
+      {
+        "m": 3,
+        "observed_phase_rad": 0.111,
+        "expected_phase_rad": 0.111,
+        "wrapped_error_rad": -2.36e-16
+      },
+      {
+        "m": 4,
+        "observed_phase_rad": 0.148,
+        "expected_phase_rad": 0.148,
+        "wrapped_error_rad": -3.61e-16
+      },
+      {
+        "m": 5,
+        "observed_phase_rad": 0.185,
+        "expected_phase_rad": 0.185,
+        "wrapped_error_rad": -5.83e-16
+      },
+      {
+        "m": 8,
+        "observed_phase_rad": 0.296,
+        "expected_phase_rad": 0.296,
+        "wrapped_error_rad": -6.66e-16
+      }
+    ],
+    "max_abs_wrapped_error_rad": 6.66e-16
+  },
+  "zernike_parity": {
+    "modes_tested": 28,
+    "max_abs_error": 7.93246387593538e-15,
+    "all_within_tolerance": true
+  },
+  "verdict": {
+    "ideal_inversion_parity": "EXACT identity; NUMERIC implementation check",
+    "common_binocular_inversion": "EXACT cancellation with matched coordinates",
+    "single_channel_inversion": "EXACT (-1)^m factor",
+    "controlled_phase_recovery": "NUMERIC synthetic check",
+    "physiological_calibration": "OPEN",
+    "Fibonacci_or_Zeckendorf_spectral_preference": "OPEN; not assumed"
+  }
+}
+
+`````
+
+
+## `audits/Q6_SYMMETRY_REP.json`
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/audits/Q6_SYMMETRY_REP.json · Blob SHA: `52062380c76d2e354dcee371e42b8ec8828a7d73`
+
+`````json
+{
+  "B3_candidates_preserved": 48,
+  "exact_isometry_group_order": 48,
+  "extra_isometries_beyond_B3": 0,
+  "missing_B3_elements": 0,
+  "group_equals_B3_order48": true,
+  "orbits": [
+    {
+      "size": 8,
+      "shells": [
+        0
+      ]
+    },
+    {
+      "size": 24,
+      "shells": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "size": 24,
+      "shells": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "size": 8,
+      "shells": [
+        7
+      ]
+    }
+  ],
+  "num_orbits": 4,
+  "anova": {
+    "V10_rep_only": {
+      "own_sectors": [
+        0,
+        1
+      ],
+      "elements_adding_foreign_sector": 0,
+      "invariant": true
+    },
+    "V01_sign_only": {
+      "own_sectors": [
+        0,
+        2
+      ],
+      "elements_adding_foreign_sector": 0,
+      "invariant": true
+    },
+    "V11_mixed": {
+      "own_sectors": [
+        3
+      ],
+      "elements_adding_foreign_sector": 0,
+      "invariant": true
+    },
+    "V10b_rep_only": {
+      "own_sectors": [
+        0,
+        1
+      ],
+      "elements_adding_foreign_sector": 0,
+      "invariant": true
+    }
+  },
+  "class_sizes": {
+    "cls0_eps1": 1,
+    "cls2_eps-1": 3,
+    "cls2_eps1": 3,
+    "cls0_eps-1": 1,
+    "cls1_eps-1": 6,
+    "cls4_eps1": 6,
+    "cls1_eps1": 6,
+    "cls4_eps-1": 6,
+    "cls3_eps1": 8,
+    "cls3_eps-1": 8
+  },
+  "perm_character_by_class": {
+    "cls0_eps1": 64.0,
+    "cls2_eps-1": 0.0,
+    "cls2_eps1": 0.0,
+    "cls0_eps-1": 0.0,
+    "cls1_eps-1": 16.0,
+    "cls4_eps1": 0.0,
+    "cls1_eps1": 0.0,
+    "cls4_eps-1": 0.0,
+    "cls3_eps1": 4.0,
+    "cls3_eps-1": 0.0
+  },
+  "irrep_decomposition": {
+    "1x+": 4.0,
+    "1'x-": 4.0,
+    "2x+": 2.0,
+    "2x-": 2.0,
+    "3x+": 6.0,
+    "3x-": 2.0,
+    "3'x+": 2.0,
+    "3'x-": 6.0
+  },
+  "decomp_dim_check": 64.0,
+  "note_49": "B3=S4xZ2 has NO 7-dim irrep (dims 1,1,2,3,3 x +/-): the 1+7+7+49 sectors cannot be isotypic components of the isometry group"
+}
+`````
