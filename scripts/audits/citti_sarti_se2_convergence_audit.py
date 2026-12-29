@@ -138,7 +138,8 @@ def run_domain_sensitivity():
        "interpretation":"Domain sensitivity is confounded slightly by the matched-but-not-identical dx; report it as a diagnostic, not a clean domain-only limit."}
 
 def audit():
-    return {"epistemic_status":"NUMERIC","disentangled_refinement":run_disentangled_refinement(),\n            "grid_refinement":run_grid_refinement(),
+    return {"epistemic_status":"NUMERIC","disentangled_refinement":run_disentangled_refinement(),
+            "grid_refinement":run_grid_refinement(),
             "domain_sensitivity":run_domain_sensitivity(),
             "claims_not_made":["continuum convergence theorem","certified convergence rate","exact Green function",
               "physiological calibration","theta modulo pi quotient validation"]}
