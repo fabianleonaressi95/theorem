@@ -1,0 +1,83 @@
+{
+  "audit": "Q6_HIGHER_ORDER_CELLULAR_SHEAF_FLAT_BASELINE",
+  "status": "EXACT_CERTIFICATE",
+  "carrier": "2-skeleton of the 6-cube",
+  "cell_counts": {
+    "vertices": 64,
+    "edges": 192,
+    "squares": 240
+  },
+  "coboundary_convention": {
+    "d0": "(d0 f)(u,k)=f(u+e_k)-f(u)",
+    "d1": "(d1 a)(u;i,j)=a_i(u)+a_j(u+e_i)-a_i(u+e_j)-a_j(u)"
+  },
+  "checks": {
+    "d1_d0_zero_over_Z": true,
+    "rank_certificates_mod_primes": {
+      "101": {
+        "rank_d0_mod_p": 63,
+        "rank_d1_mod_p": 129
+      },
+      "103": {
+        "rank_d0_mod_p": 63,
+        "rank_d1_mod_p": 129
+      },
+      "107": {
+        "rank_d0_mod_p": 63,
+        "rank_d1_mod_p": 129
+      }
+    },
+    "rational_ranks_justification": "rank d0=63 from connectedness; rank d1=129 from H1=0 for the 2-skeleton of the 6-cube (simply connected), together with dim C1=192."
+  },
+  "constant_cellular_sheaf_identity_restrictions": {
+    "fibre": "Q^d on every cell",
+    "restriction_maps": "identity for every cell inclusion",
+    "dimensions_by_stalk_rank": {
+      "1": {
+        "C0": 64,
+        "C1": 192,
+        "C2": 240,
+        "rank_d0": 63,
+        "rank_d1": 129,
+        "betti_0": 1,
+        "betti_1": 0,
+        "betti_2": 111,
+        "euler_characteristic": 112
+      },
+      "2": {
+        "C0": 128,
+        "C1": 384,
+        "C2": 480,
+        "rank_d0": 126,
+        "rank_d1": 258,
+        "betti_0": 2,
+        "betti_1": 0,
+        "betti_2": 222,
+        "euler_characteristic": 224
+      },
+      "3": {
+        "C0": 192,
+        "C1": 576,
+        "C2": 720,
+        "rank_d0": 189,
+        "rank_d1": 387,
+        "betti_0": 3,
+        "betti_1": 0,
+        "betti_2": 333,
+        "euler_characteristic": 336
+      },
+      "4": {
+        "C0": 256,
+        "C1": 768,
+        "C2": 960,
+        "rank_d0": 252,
+        "rank_d1": 516,
+        "betti_0": 4,
+        "betti_1": 0,
+        "betti_2": 444,
+        "euler_characteristic": 448
+      }
+    }
+  },
+  "scope_warning": "This certifies the flat cellular-sheaf baseline only. A non-flat edge connection with nontrivial face holonomy is a curved discrete connection/covariant coboundary, not a cellular sheaf differential unless face-poset composition compatibility is restored."
+}
