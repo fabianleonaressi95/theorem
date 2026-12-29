@@ -97,3 +97,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# Trigger exact rational endpoint assembly workflow on branch push.
