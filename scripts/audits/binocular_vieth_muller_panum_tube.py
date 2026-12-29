@@ -45,7 +45,7 @@ def local_directional_tube_halfwidth(phi,b,f,covariance,direction,k=1.0,step=1e-
     J=(dp-dm)/(2*step)
     precision=np.linalg.inv(np.asarray(covariance,float))
     rate=float(J@precision@J)
-    if rate<=0: raise ValueError("degenerate disparity derivative along chosen direction")
+    if rate<=1e-24: return None,J  # first-order insensitive direction; width is not finite at this order
     return k/math.sqrt(rate),J
 
 def local_normal_tube_halfwidth(phi,b,f,covariance,k=1.0,step=1e-5):
