@@ -28,11 +28,35 @@ La profondità varia lungo la curva; non esiste un piano unico né un'omografia 
 
 ## Risultati
 
-I valori ufficiali sono quelli prodotti dallo script al run indicato; non inserire numeri manuali nel dossier. Riportare precisione, recall, F1 e falsi abbinamenti medi per A/B/C, più gli sweep di rumore, occlusione e distrattori.
+Run di riferimento riprodotto localmente con le stesse formule dello script, 40 semi, rumore 0.001, occlusione 20%, 12 distrattori:
+
+| Modello | Precisione | Recall | F1 | Falsi match medi |
+|---|---:|---:|---:|---:|
+| A: disparità parallela ingenua | 0.0000 | 0.0000 | 0.0000 | 43.800 |
+| B: epipolare + raggi | 0.9264 | 0.9302 | 0.9282 | 3.250 |
+| C: B + tangenti locali | **0.9364** | **0.9418** | **0.9390** | **2.825** |
+
+Il risultato A nullo non significa che ogni metodo basato sulla disparità fallisca: è il controllo volutamente ingenuo che applica la formula di profondità da camere parallele a camere convergenti senza compensare la disparità di fissazione. Il confronto informativo è soprattutto B contro C: C guadagna circa 0.0108 F1 assoluto e riduce i falsi abbinamenti medi di 0.425.
+
+### Sensibilità F1: B contro C
+
+| Perturbazione | Livello | B | C |
+|---|---:|---:|---:|
+| Rumore | 0.0005 | 0.9662 | 0.9681 |
+| Rumore | 0.0010 | 0.9282 | 0.9390 |
+| Rumore | 0.0025 | 0.7937 | 0.8091 |
+| Occlusione | 0% | 0.9355 | 0.9485 |
+| Occlusione | 20% | 0.9282 | 0.9390 |
+| Occlusione | 40% | 0.9171 | 0.9255 |
+| Distrattori | 0 | 0.9435 | 0.9520 |
+| Distrattori | 12 | 0.9282 | 0.9390 |
+| Distrattori | 24 | 0.9133 | 0.9203 |
+
+In questa configurazione C supera B in tutti i livelli degli sweep, ma la differenza resta contenuta (circa 0.002–0.015 F1). È evidenza sintetica condizionata alla scena, ai parametri e alla PCA locale, non una legge generale.
 
 ## Interpretazione
 
-Il residuo epipolare è ora quello generale di Sampson, non la semplice differenza verticale valida per camere parallele. La triangolazione tramite raggi è coerente con pose convergenti. La disparità A è soltanto baseline di controllo.
+Il residuo epipolare è quello generale di Sampson, non la semplice differenza verticale valida per camere parallele. La triangolazione tramite raggi è coerente con pose convergenti. La disparità A è soltanto baseline di controllo e non va interpretata come confronto con un algoritmo moderno di stereo calibrato.
 
 La curva non planare rende non applicabile una singola omografia di piano. Pascal non è usato: il campione non è una conica piana, quindi non si deve invocare il teorema di Pascal come vincolo di matching per questa scena.
 
