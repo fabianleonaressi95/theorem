@@ -16,7 +16,7 @@ Il prior di profondità a 4 m è esplicito e deliberatamente identico dove prese
 | B: epipolarità + prior profondità | 0.9136 | 0.7808 | 0.8412 | 2.800 |
 | C: B + orientazione | **0.9247** | **0.7871** | **0.8495** | **2.425** |
 | C senza epipolarità | 0.5582 | 0.6404 | 0.5961 | 19.175 |
-| C senza prior morbido di profondità | 0.7805 | 0.7015 | 0.7381 | 7.450 |
+| C senza prior morbido di profondità (finestra 1.5–9 m mantenuta) | 0.9112 | 0.7753 | 0.8370 | 2.850 |
 | Solo orientazione (senza epipolarità/prior) | 0.2709 | 0.2820 | 0.2760 | 28.625 |
 
 La componente epipolare è decisiva in questa scena. L'orientazione non sostituisce la geometria. Il piccolo incremento C−B (F1 +0.0083) non è uniforme in tutti i regimi.
