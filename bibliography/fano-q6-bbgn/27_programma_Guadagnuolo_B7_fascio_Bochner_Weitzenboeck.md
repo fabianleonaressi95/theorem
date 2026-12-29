@@ -114,14 +114,14 @@ I teoremi attualmente individuati in `theorems/` sono prevalentemente riferiti a
 
 | Riferimento | Ruolo nel confronto B7 |
 |---|---|
-| [T114 — cobordo cubico covariante](../../../../theorems/T114-q6-gauge-covariant-cubical-dirac-kaehler.md) | Esempio rigoroso di covarianza di gauge e di ostruzione di curvatura per un differenziale cubico; non è il fascio SO(2) B7. |
-| [T190 — Cartan (R,T) su Q6](../../../../theorems/T190-q6-discrete-cartan-rt.md) | Confronto discreto tra curvatura e torsione su Q6; costruzione SO(3), numericamente verificata. |
-| [T197 — Hodge cubico](../../../../theorems/T197-q6-cubical-complex-hodge.md) | Fissa la distinzione tra cubo completo e 2-scheletro. |
-| [T198 — Hodge bulk-boundary](../../../../theorems/T198-q6-bulk-boundary-hodge.md) | Riferimento per confrontare coomologia assoluta e relativa. |
-| [T199 — simmetrie Q6](../../../../theorems/T199-q6-symmetry-representation.md) | Controllo delle simmetrie effettive del carrier Q6. |
-| [T200 — positività spettrale](../../../../theorems/T200-q6-positivity-spectral.md) | Modello di audit di positività e gap con distinzione esatto/numerico. |
-| [T201 — kernel e settore misto](../../../../theorems/T201-q6-kernel-mixed-identification.md) | Esempio di correzione di una falsa identificazione basata sulla sola dimensione. |
-| [T202 — cup product](../../../../theorems/T202-q6-cup-product.md) | Limiti dell'algebra coomologica sul 2-scheletro. |
+| [T114 — cobordo cubico covariante](../../theorems/T114-q6-gauge-covariant-cubical-dirac-kaehler.md) | Esempio rigoroso di covarianza di gauge e di ostruzione di curvatura per un differenziale cubico; non è il fascio SO(2) B7. |
+| [T190 — Cartan (R,T) su Q6](../../theorems/T190-q6-discrete-cartan-rt.md) | Confronto discreto tra curvatura e torsione su Q6; costruzione SO(3), numericamente verificata. |
+| [T197 — Hodge cubico](../../theorems/T197-q6-cubical-complex-hodge.md) | Fissa la distinzione tra cubo completo e 2-scheletro. |
+| [T198 — Hodge bulk-boundary](../../theorems/T198-q6-bulk-boundary-hodge.md) | Riferimento per confrontare coomologia assoluta e relativa. |
+| [T199 — simmetrie Q6](../../theorems/T199-q6-symmetry-representation.md) | Controllo delle simmetrie effettive del carrier Q6. |
+| [T200 — positività spettrale](../../theorems/T200-q6-positivity-spectral.md) | Modello di audit di positività e gap con distinzione esatto/numerico. |
+| [T201 — kernel e settore misto](../../theorems/T201-q6-kernel-mixed-identification.md) | Esempio di correzione di una falsa identificazione basata sulla sola dimensione. |
+| [T202 — cup product](../../theorems/T202-q6-cup-product.md) | Limiti dell'algebra coomologica sul 2-scheletro. |
 
 **Attenzione:** non risulta qui un teorema Q6 che provi l'Example 5.3 di B7. I dossier B7 sono audit specifici del modello. Il lavoro richiesto è precisamente trasformare le parti corrette e verificabili dell'Example 5.3 in enunciati con ipotesi e prove esplicite.
 
