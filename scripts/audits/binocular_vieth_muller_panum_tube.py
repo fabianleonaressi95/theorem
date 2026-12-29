@@ -36,7 +36,7 @@ def panum_weight(X,b,f,covariance):
     return math.exp(-.5*m2),d,m2
 def audit():
     b=.12; f=4.; CL,CR=eye_centres(b); F=fixation_point(f)
-    c,r=vieth_muller_circle(b,f); phis=np.linspace(0,2*math.pi,257)[:-1]
+    c,r=vieth_muller_circle(b,f); phi_max=math.acos(-c/r); phis=np.linspace(-phi_max+1e-8,phi_max-1e-8,257)
     circle=np.array([horopter_point(float(p),b,f) for p in phis])
     ds=np.array([binocular_disparity_residual(X,b,f) for X in circle])
     eq=np.array([X[0]**2+(X[2]-c)**2-r*r for X in circle])
@@ -49,7 +49,7 @@ def audit():
     return {"classification":"NUMERIC_SYMMETRIC_BINOCULAR_HOROPTER_AUDIT",
       "baseline_m":b,"fixation_distance_m":f,"eye_centres":[CL.tolist(),CR.tolist()],
       "fixation_point":F.tolist(),"circle_centre_xz":[0.,c],"circle_radius_m":r,
-      "circle_equation":"x^2 + (z-c)^2 = radius^2, y=0",
+      "circle_equation":"x^2 + (z-c)^2 = radius^2, y=0", "sampled_branch":"visible front arc z>0",
       "max_circle_equation_residual":float(np.max(np.abs(eq))),
       "max_horopter_disparity_residual_rad":float(np.max(np.abs(ds))),
       "panum_covariance_rad2":cov.tolist(),"panum_samples":samples,
