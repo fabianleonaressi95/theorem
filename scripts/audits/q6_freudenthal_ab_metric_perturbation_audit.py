@@ -10,6 +10,7 @@ import q6_freudenthal_ab_exact_audit as exact
 import q6_freudenthal_ab_spectral_audit as spectral
 
 EPS_GRID = (0.10, 0.25, 0.50, 0.75)
+BISECTION_STEPS = 8
 DIRECTIONS = {
     "diagonal_axis": np.diag([1.0, -1.0, 0.0, 0.0]),
     "off_diagonal_01": np.array([[0,1,0,0],[1,0,0,0],[0,0,0,0],[0,0,0,0]], dtype=float),
@@ -84,21 +85,44 @@ def main():
                 if y0*y1 < 0:
                     crossings.append({"direction":name,"degree":degree,
                                       "bracket":[x0,x1],"gap_values":[y0,y1]})
+    refined = []
+    for crossing in crossings:
+        name, degree = crossing["direction"], int(crossing["degree"])
+        S = DIRECTIONS[name]
+        lo, hi = map(float, crossing["bracket"])
+        flo, fhi = map(float, crossing["gap_values"])
+        history = []
+        for _ in range(BISECTION_STEPS):
+            mid = (lo+hi)/2.0
+            metric = np.eye(4)+mid*S
+            if float(np.linalg.eigvalsh(metric)[0]) <= 0:
+                raise RuntimeError("bisection left the positive-definite metric cone")
+            evaluated = evaluate(prepared, metric)
+            fmid = float(evaluated["gaps_B_minus_A"][str(degree)])
+            history.append({"epsilon":mid,"gap":fmid})
+            if flo*fmid <= 0:
+                hi, fhi = mid, fmid
+            else:
+                lo, flo = mid, fmid
+        refined.append({"direction":name,"degree":degree,
+                        "initial_bracket":crossing["bracket"],
+                        "final_bracket":[lo,hi],"final_gap_values":[flo,fhi],
+                        "midpoint_estimate":(lo+hi)/2.0,
+                        "bisection_steps":BISECTION_STEPS,"history":history})
     result = {
         "status":"NUMERIC",
         "carrier":"Freudenthal triangulation of Q6 3-skeleton",
         "perturbation":"H(epsilon)=I+epsilon*S; S symmetric; operator_norm(S)=1",
         "epsilon_grid_each_sign":list(EPS_GRID),
         "directions":{k:v.tolist() for k,v in DIRECTIONS.items()},
-        "degrees_tested":list(DEGREES),
-        "baseline":baseline,
-        "samples":records,
+        "degrees_tested":list(DEGREES),"baseline":baseline,"samples":records,
         "sampled_gap_sign_change_brackets":crossings,
-        "conclusion":("A sampled sign change was detected; refine its bracket by bisection."
-                      if crossings else
-                      "No sign change on this finite grid. This is not a uniform stability certificate."),
+        "refined_gap_sign_changes":refined,
+        "conclusion":("A sampled sign change was detected and its bracket refined numerically by bisection."
+                      if crossings else "No sign change on this finite grid. This is not a uniform stability certificate."),
         "limitations":["Eigenvalues are numerical approximations.",
-                       "A finite grid does not prove a direction-uniform perturbation radius.",
+                       "Bisection refines a numerical sign-change bracket; it is not an exact root certificate.",
+                       "A finite grid and one-dimensional bisection do not prove a direction-uniform perturbation radius.",
                        "Only the listed ambient metric directions and epsilon values were tested.",
                        "Exact cohomology is metric-independent and certified separately."]
     }
