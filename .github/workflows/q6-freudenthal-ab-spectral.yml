@@ -1,0 +1,28 @@
+name: Q6 Freudenthal A-B metric spectral audit
+
+on:
+  push:
+    branches:
+      - audit/q6-fano-subspace-sheaves-ab
+    paths:
+      - "scripts/audits/q6_freudenthal_ab_spectral_audit.py"
+      - "scripts/audits/q6_freudenthal_ab_exact_audit.py"
+      - "audits/Q6_FREUDENTHAL_AB_SPECTRAL.json"
+      - "audits/Q6_FREUDENTHAL_AB_EXACT.json"
+      - "bibliography/fano-q6-bbgn/33_Q6_Freudenthal_AB_metric_spectrum.md"
+      - ".github/workflows/q6-freudenthal-ab-spectral.yml"
+  workflow_dispatch:
+
+jobs:
+  metric-spectrum:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install sympy scipy
+      - name: Recompute numerical metric spectra
+        run: |
+          python scripts/audits/q6_freudenthal_ab_spectral_audit.py > /tmp/q6-ab-spectrum.json
+          diff -u audits/Q6_FREUDENTHAL_AB_SPECTRAL.json /tmp/q6-ab-spectrum.json
