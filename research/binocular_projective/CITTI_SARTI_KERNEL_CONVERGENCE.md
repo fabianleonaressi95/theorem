@@ -40,6 +40,34 @@ Tests verify the common-grid comparator on identical data, finite/nonnegative in
 - The orientation coordinate remains 2pi-periodic. The theta~theta+pi quotient is a separate source-convention question.
 
 
+## 7. Disentangled spatial, angular, and temporal refinement
+
+The audit now includes three independent three-level sweeps in
+`run_disentangled_refinement()`:
+
+| Sweep | Varied parameter | Held fixed |
+|---|---|---|
+| Spatial | (N_x=N_y=25,33,45) | (N_\theta=28), domain, source widths, final time, (Delta t=0.002) |
+| Angular | (N_\theta=20,28,40) | (N_x=N_y=33), domain, source widths, final time, (Delta t=0.002) |
+| Temporal | (Delta t=0.006,0.003,0.0015) | (N_x=N_y=33), (N_\theta=28), domain, source widths, final time |
+
+The solver accepts an optional `max_dt` and rejects values above its
+explicit stability bound. The actual step is `final_time / nsteps`, so the
+reported step is the one used by the integrator, not merely the requested cap.
+Each sweep reports adjacent common-grid L1/L2 and moment differences,
+mass errors, boundary-cell fractions, monotonicity flags, and a diagnostic
+empirical L2 order estimated from the two adjacent differences and geometric
+mean refinement ratio.
+
+The former coupled three-grid experiment is retained as a historical
+diagnostic. It is not substituted for the independent sweeps. The empirical
+order is not a certified rate: interpolation, finite-box effects, and the
+coarse reference lattice remain part of the measured discrepancy. A
+non-monotone sweep is reported as such, not hidden or averaged away.
+
+The focused test suite additionally checks that all three axes have three
+levels and that the time-step stability guard rejects an unsafe cap.
+
 ## 6. Measured outcome (GitHub Actions run 52530266546)
 
 The workflow completed successfully on commit
