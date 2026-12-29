@@ -1,0 +1,55 @@
+import unittest
+import numpy as np
+
+from scripts.audits.binocular_pascal_epipolar_panum_audit import (
+    fundamental_parallel_cameras, pascal_hexagon_residual, project_point,
+    projective_transform_points, sampson_residual,
+)
+
+
+class BinocularPascalEpipolarPanumTests(unittest.TestCase):
+    def setUp(self):
+        self.CL = np.array([-0.06, 0., 0.])
+        self.CR = np.array([0.06, 0., 0.])
+        ts = np.array([0.0, 0.7, 1.8, 2.7, 4.1, 5.5])
+        self.scene = np.array([[0.70*np.cos(t), 0.45*np.sin(t), 4.0] for t in ts])
+        self.left = np.array([project_point(X, self.CL) for X in self.scene])
+        self.right = np.array([project_point(X, self.CR) for X in self.scene])
+        self.F = fundamental_parallel_cameras(self.CL, self.CR)
+
+    def test_pascal_holds_in_each_eye_image(self):
+        rL, _ = pascal_hexagon_residual(self.left)
+        rR, _ = pascal_hexagon_residual(self.right)
+        self.assertLess(rL, 1e-12)
+        self.assertLess(rR, 1e-12)
+
+    def test_labelled_pairs_satisfy_epipolar_constraint(self):
+        for l, r in zip(self.left, self.right):
+            self.assertLess(sampson_residual(l, r, self.F), 1e-20)
+
+    def test_pascal_incidence_survives_independent_image_projectivities(self):
+        HL = np.array([[1.1, .08, .03], [-.04, .95, .02], [.05, -.03, 1.]])
+        HR = np.array([[.92, -.06, .01], [.07, 1.04, -.02], [-.02, .04, 1.]])
+        l2 = projective_transform_points(HL, self.left)
+        r2 = projective_transform_points(HR, self.right)
+        self.assertLess(pascal_hexagon_residual(l2)[0], 1e-12)
+        self.assertLess(pascal_hexagon_residual(r2)[0], 1e-12)
+
+    def test_epipolar_constraint_is_covariant_under_image_projectivities(self):
+        HL = np.array([[1.1, .08, .03], [-.04, .95, .02], [.05, -.03, 1.]])
+        HR = np.array([[.92, -.06, .01], [.07, 1.04, -.02], [-.02, .04, 1.]])
+        l2 = projective_transform_points(HL, self.left)
+        r2 = projective_transform_points(HR, self.right)
+        F2 = np.linalg.inv(HR).T @ self.F @ np.linalg.inv(HL)
+        for l, r in zip(l2, r2):
+            self.assertLess(sampson_residual(l, r, F2), 1e-20)
+
+    def test_pascal_does_not_accept_six_arbitrary_points(self):
+        perturbed = self.left.copy()
+        perturbed[2, 0] += 0.03
+        residual, _ = pascal_hexagon_residual(perturbed)
+        self.assertGreater(residual, 1e-6)
+
+
+if __name__ == "__main__":
+    unittest.main()
