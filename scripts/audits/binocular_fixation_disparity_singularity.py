@@ -23,9 +23,11 @@ def vieth_muller_upper_z(x: float, a: float, f: float) -> float:
     return c + math.sqrt(radicand)
 
 def local_prediction(dx: float, dy: float, dz: float, a: float, f: float) -> tuple[float, float]:
+    """Second-order Taylor jet of (horizontal, vertical) disparity at fixation."""
     r2 = a * a + f * f
-    return (-2.0 * a / r2 * (dz + f * dx * dx / r2),
-            -2.0 * a / (r2 ** 1.5) * dx * dy)
+    delta_h = -2.0 * a / r2 * dz + 2.0 * a * f / (r2 * r2) * (dz * dz - dx * dx)
+    delta_v = -2.0 * a / (r2 ** 1.5) * dx * dy
+    return delta_h, delta_v
 
 def audit(a: float = 0.06, f: float = 4.0, eps: float = 1e-3) -> dict:
     if a <= 0 or f <= 0 or eps <= 0:
@@ -36,6 +38,8 @@ def audit(a: float = 0.06, f: float = 4.0, eps: float = 1e-3) -> dict:
               for x in (-0.5*a, -0.2*a, 0.2*a, 0.5*a)]
     exact_mixed = disparity(eps, eps, f, a, f)[1]
     predicted_mixed = local_prediction(eps, eps, 0.0, a, f)[1]
+    exact_horizontal_quadratic = disparity(0.0, 0.0, f+eps, a, f)[0]
+    predicted_horizontal_quadratic = local_prediction(0.0, 0.0, eps, a, f)[0]
     h = eps
     dh_dz = (disparity(0, 0, f+h, a, f)[0] - disparity(0, 0, f-h, a, f)[0])/(2*h)
     dh_dx = (disparity(h, 0, f, a, f)[0] - disparity(-h, 0, f, a, f)[0])/(2*h)
@@ -48,11 +52,18 @@ def audit(a: float = 0.06, f: float = 4.0, eps: float = 1e-3) -> dict:
         "fixation_jacobian_fd": {"d_delta_h_dx": dh_dx, "d_delta_h_dz": dh_dz,
             "d_delta_v_dx": dv_dx, "d_delta_v_dy": dv_dy,
             "analytic_nonzero_entry": -2*a/r2, "rank": 1},
-        "mixed_second_order_vertical": {"exact": exact_mixed,
-            "leading_prediction": predicted_mixed,
-            "ratio": exact_mixed/predicted_mixed if predicted_mixed else None,
-            "coefficient_xy": -2*a/(r2**1.5)},
-        "local_panums_tube": "4a^2/(R^4 sigma_h^2)*(dz+f*dx^2/R^2)^2 + 4a^2/(R^6 sigma_v^2)*dx^2*dy^2 <= k^2; R^2=a^2+f^2",
+        "second_order_jet_checks": {
+            "vertical_exact": exact_mixed, "vertical_jet": predicted_mixed,
+            "vertical_ratio": exact_mixed/predicted_mixed if predicted_mixed else None,
+            "horizontal_exact_on_z_axis": exact_horizontal_quadratic,
+            "horizontal_jet_on_z_axis": predicted_horizontal_quadratic,
+            "horizontal_ratio": exact_horizontal_quadratic/predicted_horizontal_quadratic
+                if predicted_horizontal_quadratic else None,
+        },
+        "local_panums_tube": (
+            "((-2a/R^2)*dz + (2af/R^4)*(dz^2-dx^2))^2/sigma_h^2 "
+            "+ (4a^2/R^6)*dx^2*dy^2/sigma_v^2 <= k^2; R^2=a^2+f^2"
+        ),
         "status": {"zero_loci": "PROVED_ANALYTICALLY", "local_taylor_jet": "PROVED_ANALYTICALLY",
                    "physiological_calibration": "OPEN", "empirical_3d_horopter": "OPEN"}
     }
