@@ -26,6 +26,26 @@ x_e=\left(\frac{X_1-C_{e,1}}{X_3-C_{e,3}},
 \]
 La proiezione centrale manda una conica non passante per il centro di proiezione in una conica immagine. Pertanto i sei punti proiettati sono ancora su una conica in ciascun occhio.
 
+Per la carta angolare coerente con l'asse ottico +z usiamo
+\\[
+\\chi(d)=(\\alpha,\\beta)=
+(\\operatorname{atan2}(d_x,d_z),\\arcsin(d_y)),
+\\quad h=\\sqrt{d_x^2+d_z^2}.
+\\]
+Il differenziale sulla sfera è rappresentato da
+\\[
+D\\chi(d)=
+\\begin{pmatrix}
+d_z/h^2 & 0 & -d_x/h^2\\\\
+-d_y d_x/h & h & -d_y d_z/h
+\\end{pmatrix}.
+\\]
+Per una base tangente comune \(B_X\), il Jacobiano di trasporto è
+\\[
+J_e(X)=D\\chi(d_e)\\frac{I-d_ed_e^T}{r_e}B_X.
+\\]
+La carta è singolare quando \(h=0\), cioè ai poli laterali rispetto all'asse ottico scelto; in quel caso occorre un'altra carta.
+
 ## 3. Pascal in ciascuna immagine
 
 Indichiamo i sei vertici ciclici con \(p_0,\ldots,p_5\). In coordinate omogenee, la retta per \(p_i,p_j\) è \(p_i\times p_j\), e l'intersezione di due rette è il loro prodotto vettoriale.
@@ -87,6 +107,7 @@ Per la configurazione fissata nello script (baseline 12 cm, piano conico a z=4, 
 - residuo Pascal sinistro circa \\(1.54\\times10^{-16}\\), destro circa \\(5.43\\times10^{-16}\\);
 - residui Pascal dopo projectività indipendenti circa \\(1.12\\times10^{-16}\\) e \\(1.90\\times10^{-16}\\);
 - residuo epipolare di Sampson massimo zero in aritmetica floating point per le coppie costruite dalla stessa scena, circa \\(1.25\\times10^{-34}\\) dopo le projectività;
+- Jacobiano della carta angolare +z confrontato con differenze finite: errore massimo circa \\(3.7\\times10^{-11}\\) nel punto campione;
 - per la coppia esemplificativa, disparità angolare circa \\( (0.02995,0.000129)\\) radianti e gate gaussiano illustrativo circa \\(0.0113\\) con deviazioni standard di 0.01 rad. Questo valore basso riflette solo la covarianza scelta, non una conclusione percettiva.
 
 L'audit sintetico riporta inoltre:
