@@ -636,3 +636,406 @@ GCN/GraphSAGE, Hodge-GNN o equivalente higher-order, Neural Sheaf Diffusion, gat
 **Regola:** non dichiarare “migliore”, “più efficiente” o “più accurata” senza confronto controllato. Il primo obiettivo è individuare vantaggi strutturali misurabili, non confermare una conclusione già desiderata.
 
 ````
+
+
+## bibliography/fano-q6-bbgn/06_esperimenti_quantitativi_BBGN_Q6_NN.md
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/bibliography/fano-q6-bbgn/06_esperimenti_quantitativi_BBGN_Q6_NN.md · Blob SHA: `e67a9852c5762c49d505896d7017bb3e657e05bf`
+
+````text
+# Dossier Quantitativo: Efficienza Parametrica, Ablation, Oversmoothing e Limiti della Rete BBGN–Q6
+
+**Script riproducibile:** `scripts/audits/q6_bbgn_fano_sheaf_ablation_bench.py` (5 seed: `202601..202605`, IC 95%)  
+**Output JSON certificato:** `audits/Q6_BBGN_FANO_SHEAF_BENCHMARK.json`  
+**Audit dati reali preesistente:** `audits/Q6_SHEAF_GAZEBASEVR.json` (24 soggetti, split *participant-held-out* 17 train / 7 test, nessun leakage tra finestre adiacenti)
+
+**Regola epistemica:** tutti i risultati riportati sono **NUMERIC** sui benchmark dichiarati; vengono documentati esplicitamente sia i vantaggi strutturali sia i regimi in cui la rete BBGN–Q6 **non supera o peggiora** rispetto alle baseline.
+
+---
+
+## 1. Conteggio Esatto di Parametri e Operazioni (Stalk $d = 4$, $N = 64$ nodi, $E = 192$ spigoli)
+
+| Layer / Modulo | Formula parametrica | Parametri ($d=4$) | MACs / sample ($d=4$) | Riduzione vs Non Vincolato |
+|---|---|---:|---:|---:|
+| **Lineare $64\times 64$ non vincolato** | $64^2 d^2$ | $65{,}536$ | $65{,}536$ | — |
+| **Partizione $1 \oplus 7 \oplus 7 \oplus 49$** | $(1^2+7^2+7^2+49^2)d^2$ | $40{,}000$ | $40{,}000$ | **$-39.0\%$** |
+| **Equivarianza $GL(3,2)_{\text{diag}}$** | $11\,d^2$ | **$176$** | $2{,}032$ (fattorizzato) | **$-99.73\%$** |
+| **Circolante di Singer $C_7$** | $29\,d^2$ | **$464$** | $12{,}560$ | **$-99.29\%$** |
+| **Sheaf NSD libero ($192$ spigoli)** | $192\,d^2$ | $3{,}072$ | $6{,}144$ | — (baseline sheaf) |
+| **Riduzione antipodale $C$ ($96$ coppie)** | $96\,d^2$ | **$1{,}536$** | $6{,}144$ | **$-50.0\%$** vs NSD |
+| **Dualità punto–retta $M_{\text{Fano}}$** | $0$ (fissa su $\mathbb{F}_2$) | **$0$** | $84$ addizioni ($21d$) | $-100\%$ parametri |
+
+**Teorico vs Empirico:** la riduzione parametrica ($-99.73\%$ con $GL(3,2)$, $-50.0\%$ sugli spigoli con $C$) è **esatta per costruzione** (Teorema di Schur / decomposizione isotypic); l'utilità predittiva dipende invece dal regime del task.
+
+---
+
+## 2. Regime A (Favorevole: Segnale Eterofilo + Exchange-Odd + Fano-Duale, $L = 4$) vs Regime B (Controllo Negativo: Segnale Omofilo Pari, $L = 4$)
+
+Valori `media ± IC95%` su 5 seed (`240` campioni: `120` train, `60` val calibrazione temperatura, `60` test).
+
+| Modello | Regime A: Acc | Regime A: NLL | Regime A: ECE | Regime B (Neg. Ctrl): Acc | Regime B: NLL | Latenza (ms) |
+|---|---:|---:|---:|---:|---:|---:|
+| **MLP** | **$0.780 \pm 0.056$** | $0.433$ | $0.081$ | $0.777 \pm 0.042$ | $0.488$ | $3.06$ |
+| **Gated Markov M3** | **$0.780 \pm 0.057$** | $0.430$ | $0.089$ | $0.780 \pm 0.036$ | $0.483$ | — |
+| **GCN** (fascio banale) | $0.703 \pm 0.063$ | $0.580$ | $0.055$ | $0.860 \pm 0.022$ | $0.319$ | $5.78$ |
+| **Hodge-GNN** | $0.703 \pm 0.053$ | $0.614$ | $0.106$ | **$0.913 \pm 0.022$** | $0.308$ | — |
+| **NSD ($O(d)$ libero)** | $0.690 \pm 0.053$ | $0.561$ | $0.105$ | $0.583 \pm 0.045$ | $0.656$ | — |
+| *Abl: Partizione $1+7+7+49$* | $0.703 \pm 0.071$ | $0.544$ | $0.070$ | $0.630 \pm 0.038$ | $0.656$ | — |
+| *Abl: Equiv. $GL(3,2)$* | $0.703 \pm 0.053$ | $0.584$ | $0.101$ | $0.603 \pm 0.072$ | $0.666$ | — |
+| *Abl: Dualità $M_{\text{Fano}}$* | $0.653 \pm 0.060$ | $0.613$ | $0.075$ | $0.597 \pm 0.088$ | $0.647$ | — |
+| *Abl: Antipodale ($96$ coppie)* | $0.680 \pm 0.100$ | $0.588$ | $0.117$ | $0.690 \pm 0.099$ | $0.581$ | — |
+| **BBGN–Q6 Full** (pesi fissi non appresi) | $0.680 \pm 0.041$ | $0.628$ | $0.106$ | $0.650 \pm 0.073$ | $0.637$ | $5.62$ |
+| *Shuffled-Label Control* | $0.453 \pm 0.073$ | $0.711$ | $0.092$ | $0.507 \pm 0.071$ | $0.703$ | $6.43$ |
+
+---
+
+## 3. Sweep di Profondità e Oversmoothing (Regime A, $L \in \{1, 2, 4, 8, 16\}$)
+
+| Profondità $L$ | GCN Acc | GCN $E_{\text{Dir}}$ | Hodge-GNN Acc | Hodge-GNN $E_{\text{Dir}}$ | NSD Acc | NSD $E_{\text{Dir}}$ | BBGN–Q6 Acc | BBGN–Q6 $E_{\text{Dir}}$ |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **4** | $0.703$ | $2.0375$ | $0.703$ | $0.5042$ | $0.690$ | $12.696$ | $0.680$ | $9.4865$ |
+| **8** | $0.660$ | $0.3299$ | $0.647$ | $0.0335$ | $0.723$ | $1.550$ | $0.660$ | $1.3124$ |
+| **16** | $0.620$ | $0.0073$ | **$0.473$** | **$7.98\times 10^{-5}$** | $0.650$ | $0.0669$ | $0.630$ | **$0.2016$** |
+
+---
+
+## 4. Audit GazeBaseVR (`audits/Q6_SHEAF_GAZEBASEVR.json` — Split 17/7 per Soggetto)
+
+- **Provenienza e leakage**: il preprocessing riusa lo split *participant-held-out* 17 train / 7 test su 24 soggetti (nessun leakage tra finestre adiacenti). Lo zip grezzo esterno non è presente nella sandbox, ma il JSON certificato nel repository documenta:
+  - `marginal_M1`: acc `0.2873` (`[0.2374, 0.3379]`), log-loss `1.6080`
+  - `gated_markov_M3`: acc `0.5168` (`[0.4302, 0.6152]`), log-loss `0.9048`
+  - `dynamic_sheaf_M4` (ridge): acc `0.5759`, log-loss `3.7084` (non calibrata)
+  - `M4_state_only_ablation` (solo etichette discrete $Q_6$, senza $(h,v)$ continue): **acc `0.5168`** — **identica a `gated_markov_M3`**!
+  - `M4_softmax_ce` (con feature $(h,v)$ continue + CE calibrata): acc `0.6432`, log-loss `0.8886`.
+
+---
+
+## 5. Risultati Positivi, Risultati Negativi e Raccomandazione Sui Vincoli
+
+### Risultati positivi documentati
+1. **Resistenza all'oversmoothing ($L = 16$)**: in Regime A, `Hodge_GNN` collassa al livello casuale (`0.473`, $E_{\text{Dir}} = 7.98\times 10^{-5}$) e `GCN` scende a `0.620` ($E_{\text{Dir}} = 7.33\times 10^{-3}$), mentre `BBGN_Q6_Full` conserva un'energia di Dirichlet pari a **$0.2016$** (**27×** rispetto a GCN, **2500×** rispetto a Hodge-GNN) e accuratezza `0.630`.
+2. **Compressione parametrica esatta**: $GL(3,2)$ riduce il layer lineare da $65{,}536$ a $176$ parametri ($-99.73\%$); l'involuzione antipodale $C$ dimezza i parametri di trasporto sugli spigoli ($1{,}536$ vs $3{,}072$, $-50.0\%$).
+
+### Risultati negativi e limiti documentati
+1. **Pesi non appresi vs MLP/M3 (Regime A, $L=4$)**: con mappe di restrizione $SO(2)\times SO(2)$ campionate e **non ottimizzate via gradiente**, `BBGN_Q6_Full` (`0.680 ± 0.041`) **non batte** `MLP` (`0.780 ± 0.056`) né `Gated_Markov_M3` (`0.780 ± 0.057`). La sola struttura fissa di Fano/antipodale non sostituisce l'apprendimento end-to-end delle mappe di restrizione.
+2. **Danno su segnali omofili pari (Regime B)**: quando il segnale è omofilo e simmetrico rispetto a $C$ e $S$, i vincoli *signed/exchange-odd* **danneggiano** l'accuratezza di **21–26 punti percentuali** (`BBGN_Q6_Full` `0.650`, `NSD_Od_free` `0.583` vs `Hodge_GNN` `0.913` e `GCN` `0.860`).
+3. **GazeBaseVR**: l'ablation `M4_state_only_ablation` (`0.5168` = `M3`) dimostra che senza le feature continue $(h,v)$, la sola codifica discreta $Q_6$ non produce guadagno predittivo.
+
+### Raccomandazione motivata
+- **Mantenere**: (1) la partizione $1+7+7+49$ e la riduzione antipodale $C$ ($192 \to 96$ coppie) come parametrizzazione compatta; (2) la coppia di operatori $H_0 = B_0 + F_0$ e $L_1 = D_0 D_0^T + D_1^T D_1$ quando il segno dell'accoppiamento (omofilo vs eterofilo) è **appreso dai dati** (es. angoli $\theta_e$ apprendibili invece che segno forzato $-1$).
+- **Rimuovere / rendere condizionale**: il segno eterofilo forzato (*exchange-odd* hard-coded) sui compiti omofili o privi di simmetria antipodale, perché degrada severamente le prestazioni in Regime B.
+
+---
+
+## 6. Ablation Controllata sul Segno: Fisso vs Selezionato su Validazione vs Apprendibile
+
+**Script riproducibile:** `scripts/audits/q6_bbgn_sign_ablation_controlled.py`  
+**Output JSON:** `audits/Q6_BBGN_SIGN_ABLATION.json`  
+**Condizioni identiche:** 5 seed (`202601..202605`), split `120 / 60 / 60`, stalk $d=4$, riduzione antipodale a $96$ coppie, stessa testa ridge + calibrazione temperatura.
+
+| Profondità & Regime | Variante | Acc (`media ± IC95%`) | NLL | $E_{\text{Dir}}$ | Segno / $\gamma$ appreso o selezionato |
+|---|---|---:|---:|---:|---|
+| **$L=4$, Regime A** (eterofilo) | `Fixed_Sign_BBGN` | **$0.713 \pm 0.081$** | $0.589$ | $8.889$ | $\gamma_L=+1, \gamma_R=-1$ (fisso) |
+| **$L=4$, Regime A** | `Val_Selected_Sign_BBGN` | $0.697 \pm 0.095$ | **$0.581$** | $8.911$ | $\bar\gamma_R = -0.60$ |
+| **$L=4$, Regime A** | `Learnable_Sign_BBGN` | $0.703 \pm 0.064$ | $0.602$ | $19.983$ | $\bar\gamma_L = +0.39,\ \bar\gamma_R = -0.05$ |
+| **$L=4$, Regime B** (omofilo) | `Fixed_Sign_BBGN` | $0.713 \pm 0.028$ | $0.588$ | $8.830$ | $\gamma_L=+1, \gamma_R=-1$ (fisso) |
+| **$L=4$, Regime B** | `Val_Selected_Sign_BBGN` | **$0.813 \pm 0.030$** | **$0.428$** | $8.860$ | $\bar\gamma_R = +1.00$ (5/5 seed) |
+| **$L=4$, Regime B** | `Learnable_Sign_BBGN` | $0.737 \pm 0.052$ | $0.519$ | $19.333$ | $\bar\gamma_L = +0.43,\ \bar\gamma_R = +0.26$ |
+| **$L=16$, Regime A** (eterofilo) | `Fixed_Sign_BBGN` | $0.620 \pm 0.066$ | $0.663$ | $0.229$ | $\gamma_L=+1, \gamma_R=-1$ (fisso) |
+| **$L=16$, Regime A** | `Val_Selected_Sign_BBGN` | $0.627 \pm 0.053$ | $0.672$ | $0.167$ | $\bar\gamma_R = -0.20$ |
+| **$L=16$, Regime A** | `Learnable_Sign_BBGN` | **$0.653 \pm 0.028$** | **$0.631$** | $0.239$ | $\bar\gamma_L = +0.57,\ \bar\gamma_R = -0.25$ |
+| **$L=16$, Regime B** (omofilo) | `Fixed_Sign_BBGN` | $0.470 \pm 0.044$ | $0.731$ | $0.223$ | collasso per segno forzato |
+| **$L=16$, Regime B** | `Val_Selected_Sign_BBGN` | **$0.910 \pm 0.022$** | **$0.255$** | $0.122$ | $\bar\gamma_R = +1.00$ (5/5 seed) |
+| **$L=16$, Regime B** | `Learnable_Sign_BBGN` | $0.907 \pm 0.030$ | $0.259$ | $0.181$ | $\bar\gamma_L = +0.92,\ \bar\gamma_R = +0.71$ |
+
+### Conclusioni dell'ablation controllata
+1. **Il segno fisso collassa in profondità su segnali omofili ($L=16$, Regime B)**: `Fixed_Sign_BBGN` scende a **`0.470 ± 0.044`** (casuale), mentre `Val_Selected_Sign_BBGN` (`0.910 ± 0.022`) e `Learnable_Sign_BBGN` (`0.907 ± 0.030`) recuperano **+44 punti percentuali**.
+2. **In profondità su segnali eterofili ($L=16$, Regime A)**, `Learnable_Sign_BBGN` apprende autonomamente il segno opposto tra i settori ($\bar\gamma_L=+0.57, \bar\gamma_R=-0.25$) e ottiene la migliore accuratezza (`0.653 ± 0.028`) e la migliore NLL (`0.631`).
+3. **A bassa profondità ($L=4$, Regime B)**, la selezione discreta su validazione (`0.813`) batte l'ottimizzazione a gradiente a pochi passi (`0.737`), indicando che la scelta discreta $\gamma_R \in \{+1,-1\}$ o un miglior scheduling di ottimizzazione su $\gamma$ è preferibile a $L$ piccolo.
+
+---
+
+## 7. Robustezza Statistica Appaiata, Verifica Anti-Leakage e Costo Parametrico
+
+**Script di audit:** `scripts/audits/q6_bbgn_sign_statistical_audit.py`  
+**Output JSON:** `audits/Q6_BBGN_SIGN_STATISTICAL_AUDIT.json`  
+*(I risultati delle Sezioni 1–6 restano invariati).*
+
+### 7.1 Verifica Anti-Leakage (separazione `120 / 60 / 60`)
+- **`train` (`0..119`)**: usato esclusivamente per `optimize_learnable_params` ($\theta_L,\theta_R,\gamma_L,\gamma_R$) e per il fit dei pesi ridge $W$.
+- **`val` (`120..179`)**: usato esclusivamente per la selezione discreta $s_R \in \{+1,-1\}$ in `Val_Selected_Sign_BBGN` e per la calibrazione della temperatura $T$.
+- **`test` (`180..239`)**: completamente isolato (verificato programmaticamente in `verify_anti_leakage`: l'output di ottimizzazione, selezione del segno e calibrazione $T$ è invariante rispetto a qualsiasi perturbazione di `test`).
+
+### 7.2 Costo parametrico esatto
+
+| Variante | Parametri sheaf appresi | Bit selezione su `val` | Pesi ridge ($256\times 2$) | Temperatura $T$ | Totale fittati |
+|---|---:|---:|---:|---:|---:|
+| `Fixed_Sign_BBGN` | $0$ | $0$ | $512$ | $1$ | **$513$** |
+| `Val_Selected_Sign_BBGN` | $0$ | $1$ bit ($\gamma_R \in \{\pm 1\}$) | $512$ | $1$ | **$513$** ($+1$ bit `val`) |
+| `Learnable_Sign_BBGN` | $4$ ($\theta_L,\theta_R,\gamma_L,\gamma_R$) | $0$ | $512$ | $1$ | **$517$** ($+0.78\%$) |
+
+### 7.3 Confronto statistico appaiato per seed (IC 95% $t$-Student, $df=4$, $t_{0.975,4}=2.776$)
+
+| Regime & Profondità | Confronto appaiato | $\Delta\text{Acc}$ (`media ± IC95%`) | Vittorie | $\Delta\text{NLL}$ (`media ± IC95%`) | $\Delta\text{Acc}$ per seed (`202601..202605`) |
+|---|---|---:|---:|---:|---|
+| **$L=4$, Regime A** | `Learnable − Fixed` | $-0.010 \pm 0.106$ | 2/5 | $+0.013 \pm 0.133$ | `[-0.083, +0.117, -0.083, -0.033, +0.033]` |
+| **$L=4$, Regime A** | `ValSelected − Fixed` | $-0.017 \pm 0.046$ | 0/5 | $-0.008 \pm 0.022$ | `[0.000, 0.000, -0.083, 0.000, 0.000]` |
+| **$L=4$, Regime B** | `ValSelected − Fixed` | **$+0.100 \pm 0.060$** | **5/5** | **$-0.160 \pm 0.058$** | `[+0.067, +0.133, +0.083, +0.167, +0.050]` |
+| **$L=4$, Regime B** | `Learnable − ValSel` | $-0.077 \pm 0.058$ | 0/5 | $+0.092 \pm 0.079$ | `[-0.033, -0.117, -0.067, -0.033, -0.133]` |
+| **$L=16$, Regime A** | `Learnable − Fixed` | $+0.033 \pm 0.069$ | 3/5 | $-0.032 \pm 0.086$ | `[+0.050, -0.033, +0.083, -0.017, +0.083]` |
+| **$L=16$, Regime A** | `ValSelected − Fixed` | $+0.007 \pm 0.060$ | 1/5 | $+0.009 \pm 0.042$ | `[0.000, 0.000, +0.083, -0.050, 0.000]` |
+| **$L=16$, Regime B** | `Learnable − Fixed` | **$+0.437 \pm 0.079$** | **5/5** | **$-0.471 \pm 0.167$** | `[+0.383, +0.383, +0.467, +0.417, +0.533]` |
+| **$L=16$, Regime B** | `ValSelected − Fixed` | **$+0.440 \pm 0.070$** | **5/5** | **$-0.475 \pm 0.097$** | `[+0.367, +0.433, +0.517, +0.417, +0.467]` |
+| **$L=16$, Regime B** | `Learnable − ValSel` | $-0.003 \pm 0.061$ | 2/5 | $+0.004 \pm 0.108$ | `[+0.017, -0.050, -0.050, 0.000, +0.067]` |
+
+**Lettura statistica rigorosa:** il guadagno di `Val_Selected` e `Learnable` su `Fixed_Sign` in **Regime B** ($+10.0\%$ a $L=4$ per `Val_Selected`; $+43.7\%$ / $+44.0\%$ a $L=16$, **5/5 seed**) è statisticamente significativo ($p < 0.05$, IC 95% $t$-appaiato interamente positivo). In **Regime A**, le differenze tra le tre varianti hanno IC 95% che attraversa lo zero e non risultano statisticamente significative su $n=5$ seed.
+
+---
+
+## 8. Replica a 20 Seed con Correzione Holm–Bonferroni (12 Test Globali)
+
+**Script:** `scripts/audits/q6_bbgn_sign_20seed_holm.py` (`202601..202620`, $df=19$, $t_{0.975,19}=2.093$)  
+**Output JSON:** `audits/Q6_BBGN_SIGN_20SEED_HOLM.json`
+
+| Condizione | Confronto appaiato | $\Delta\text{Acc}$ (`media ± IC95%`) | Vittorie | $p_{\text{raw}}$ (Acc) | $p_{\text{Holm}}$ (Acc) | $\Delta\text{NLL}$ | $p_{\text{Holm}}$ (NLL) |
+|---|---|---:|---:|---:|---:|---:|---:|
+| **$L=4$, Regime A** | `Learnable − Fixed` | $+0.010 \pm 0.033$ | 11/20 | $0.5363$ | $1.000$ | $-0.005$ | $1.000$ |
+| **$L=4$, Regime A** | `ValSelected − Fixed` | $+0.012 \pm 0.028$ | 8/20 | $0.3953$ | $1.000$ | $-0.004$ | $1.000$ |
+| **$L=4$, Regime B** | `Learnable − Fixed` | **$+0.068 \pm 0.036$** | **17/20** | $7.71\times 10^{-4}$ | **$0.00694$** | $-0.097$ | **$5.22\times 10^{-5}$** |
+| **$L=4$, Regime B** | `ValSelected − Fixed` | **$+0.093 \pm 0.036$** | **18/20** | $3.01\times 10^{-5}$ | **$3.01\times 10^{-4}$** | $-0.137$ | **$4.12\times 10^{-6}$** |
+| **$L=4$, Regime B** | `Learnable − ValSel` | $-0.025 \pm 0.025$ | 6/20 | $0.0478$ | $0.3824$ (NS) | $+0.039$ | $0.0668$ (NS) |
+| **$L=16$, Regime A** | `Learnable − Fixed` | $+0.023 \pm 0.028$ | 13/20 | $0.1023$ | $0.7164$ (NS) | $-0.022$ | $0.8829$ (NS) |
+| **$L=16$, Regime A** | `ValSelected − Fixed` | $+0.007 \pm 0.025$ | 3/20 | $0.5848$ | $1.000$ | $-0.009$ | $1.000$ |
+| **$L=16$, Regime B** | `Learnable − Fixed` | **$+0.422 \pm 0.021$** | **20/20** | $4.44\times 10^{-20}$ | **$5.32\times 10^{-19}$** | $-0.480$ | **$3.49\times 10^{-15}$** |
+| **$L=16$, Regime B** | `ValSelected − Fixed` | **$+0.436 \pm 0.024$** | **20/20** | $2.49\times 10^{-19}$ | **$2.74\times 10^{-18}$** | $-0.501$ | **$6.40\times 10^{-18}$** |
+| **$L=16$, Regime B** | `Learnable − ValSel` | $-0.014 \pm 0.018$ | 4/20 | $0.1216$ | $0.7296$ (NS) | $+0.021$ | $1.000$ |
+
+**Esito della replica a 20 seed:** tutti i guadagni su **Regime B** rispetto al segno fisso sopravvivono alla correzione globale di Holm–Bonferroni ($p_{\text{Holm}} \le 0.00694$ a $L=4$; $p_{\text{Holm}} < 10^{-17}$ a $L=16$); la differenza tra `Learnable` e `ValSelected` a $L=4$ non è significativa dopo correzione Holm ($p_{\text{Holm}} = 0.3824$); in **Regime A** nessuna differenza raggiunge la significatività dopo correzione.
+
+````
+
+
+## bibliography/fano-q6-bbgn/07_fascio_intrinseco_B7_definizione.md
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/bibliography/fano-q6-bbgn/07_fascio_intrinseco_B7_definizione.md · Blob SHA: `b640c34b123658e08a96efba4efcec93a480449e`
+
+````text
+# Nota Matematica Autonoma: Definizione del Fascio Cellulare sulla Bipiramide Eptagonale $B_7$
+
+**Script di verifica esatta:** `scripts/audits/b7_intrinsic_sheaf_exact_verify.py`  
+**Dati canonici certificati:** `audits/B7_CANONICAL_SHEAF_DATA.json`  
+**Perimetro rigoroso:** questa nota riguarda **esclusivamente** la geometria affine razionale di $B_7$ e il fascio cellulare scalare su $B_7$; non introduce la connessione BGTD né la torsione BBGN su $Q_6$.
+
+---
+
+## 1. Complesso Geometrico $B_7$ in Coordinate Razionali
+
+Nel piano affine $\Pi = \{z = 0\} \subset \mathbb{Q}^3$, per $t_i \in \{-3, -2, -1, 0, 1, 2, 3\}$ ($i = 0,\dots,6$) definiamo i vertici equatoriali razionali:
+$$v_i = \left(\frac{1 - t_i^2}{1 + t_i^2},\ \frac{2 t_i}{1 + t_i^2},\ 0\right) \in \mathbb{Q}^3, \qquad A = (0,0,1), \qquad B = (0,0,-1).$$
+Tutti i $v_i$ soddisfano $x_i^2 + y_i^2 = 1$, $z_i = 0$, e $x_i y_{i+1} - y_i x_{i+1} > 0$ (ordine ciclico antiorario certificato esattamente su $\mathbb{Q}$).
+
+- **Vertici ($V = 9$):** $A, B, v_0, \dots, v_6$.
+- **Spigoli orientati ($E = 21$):** equatoriali $e_i = [v_i, v_{i+1}]$, raggi superiori $a_i = [A, v_i]$, raggi inferiori $b_i = [B, v_i]$ ($i \in \mathbb{Z}_7$).
+- **Facce triangolari orientate ($F = 14$):** $U_i = [A, v_i, v_{i+1}]$ con bordo $\partial U_i = e_i + a_i - a_{i+1}$ e $L_i = [B, v_{i+1}, v_i]$ con bordo $\partial L_i = -e_i - b_i + b_{i+1}$.
+- **Piani di supporto stretti:** per ciascuna delle $14$ facce, la normale esterna ha prodotto scalare strettamente negativo con tutti gli altri $6$ vertici di $B_7$ (certificato esatto su $\mathbb{Q}$). Caratteristica di Eulero $\chi = 9 - 21 + 14 = 2$.
+
+---
+
+## 2. Definizione Autonoma del Fascio Cellulare $\mathcal{F}$
+
+1. **Spazi vettoriali (stalks):** $\mathcal{F}(\sigma) = \mathbb{Q}$ (risp. $\mathbb{R}$) per ogni cella $\sigma \in B_7$ ($9$ vertici, $21$ spigoli, $14$ triangoli).
+2. **Dati di peso ai vertici:** fissato un vettore di pesi positivi $q = (q_v)_{v \in V} \in \mathbb{Q}_{>0}^9$, definiamo le mappe lineari di restrizione:
+   - per ogni incidenza vertice–spigolo $v \prec e = [u, v]$: $F_{u \le e} = q_v \cdot \mathrm{id}_{\mathbb{Q}}$, $F_{v \le e} = q_u \cdot \mathrm{id}_{\mathbb{Q}}$ (moltiplicazione per il peso dell'altro estremo);
+   - per ogni incidenza spigolo–faccia $e \prec t$ con vertice opposto $z \in t \setminus e$: $F_{e \le t} = q_z \cdot \mathrm{id}_{\mathbb{Q}}$.
+3. **Condizione di compatibilità di fascio (42 quadrati commutativi):** per ogni coppia $(v, t)$ con $v \prec e_1 \prec t$ e $v \prec e_2 \prec t$, le due composizioni coincidono:
+   $$F_{e_1 \le t} \circ F_{v \le e_1} = \prod_{w \in t \setminus \{v\}} q_w = F_{e_2 \le t} \circ F_{v \le e_2}.$$
+   Questa identità è verificata esattamente su tutte le $14 \times 3 = 42$ incidenze vertice–faccia.
+
+---
+
+## 3. Rappresentazioni Matriciali Ricostruite dalle Definizioni
+
+Dalle matrici di cobordo simpliciali orientate $\partial_0 \in M_{21\times 9}(\mathbb{Z})$ e $\partial_1 \in M_{14\times 21}(\mathbb{Z})$ e dalle restrizioni $F_{v\le e}, F_{e\le t}$, gli operatori di cobordo del fascio $D_0 : C^0(\mathcal{F}) \to C^1(\mathcal{F})$ e $D_1 : C^1(\mathcal{F}) \to C^2(\mathcal{F})$ sono definiti componente per componente da:
+$$(D_0)_{e, v} = (\partial_0)_{e,v}\, F_{v \le e}, \qquad (D_1)_{t, e} = (\partial_1)_{t,e}\, F_{e \le t}.$$
+Per i pesi $q^* = (3,3,1,6,11,8,11,6,1)$:
+- **$D_1 D_0 = 0$** identicamente su $\mathbb{Q}$ (`EXACT_CERTIFICATE`).
+- **Equivalenza di gauge diagonale** (`PROVED` + `EXACT_CERTIFICATE`): per $S_0 = \mathrm{diag}(q_v^{-1})$, $S_1 = \mathrm{diag}((q_u q_v)^{-1})$, $S_2 = \mathrm{diag}((q_u q_v q_w)^{-1})$, vale $S_1 D_0 S_0^{-1} = \partial_0$ e $S_2 D_1 S_1^{-1} = \partial_1$.
+- **Ranghi, kernel, immagini e coomologia** (`EXACT_CERTIFICATE`):
+  $$\operatorname{rank}(D_0) = 8,\quad \operatorname{rank}(D_1) = 13,\quad \dim \ker D_0 = 1,\quad \dim \ker D_1 = 8,\quad (\dim H^0_{\mathcal{F}}, \dim H^1_{\mathcal{F}}, \dim H^2_{\mathcal{F}}) = (1, 0, 1).$$
+  Il nucleo $\ker D_0$ è generato esattamente dal vettore $(q_A, q_B, q_0, \dots, q_6)^T$.
+- **Tracce esatte dei Laplaciani di Hodge** $L_0 = D_0^T D_0$, $L_1 = D_0 D_0^T + D_1^T D_1$, $L_2 = D_1 D_1^T$:
+  $$\operatorname{Tr}(L_0) = 1646,\qquad \operatorname{Tr}(L_1) = 3292,\qquad \operatorname{Tr}(L_2) = 1646.$$
+
+````
+
+
+## bibliography/fano-q6-bbgn/08_caratterizzazione_intrinseca_pesi_B7.md
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/bibliography/fano-q6-bbgn/08_caratterizzazione_intrinseca_pesi_B7.md · Blob SHA: `97842eda40f8ca24ca34944449a9d57cd2142274`
+
+````text
+# Dossier sulla Caratterizzazione Intrinseca dei Pesi su $B_7$
+
+**Script di verifica:** `scripts/audits/b7_intrinsic_sheaf_exact_verify.py`  
+**Dati canonici:** `audits/B7_CANONICAL_SHEAF_DATA.json`  
+**Perimetro:** nessuna connessione BGTD né torsione BBGN su $Q_6$.
+
+---
+
+## 1. Domanda Centrale e Risposta Sintetica
+
+*La scelta di pesi*
+$$(q_0,\dots,q_6) = (1, 6, 11, 8, 11, 6, 1), \qquad q_A = q_B = 3$$
+*è determinata intrinsecamente dalla geometria combinatoria di $B_7$ e dalla definizione di fascio?*
+
+**Risposta: NO.** I pesi $q^*$ **non** sono determinati intrinsecamente dalla geometria o dalla coomologia di $B_7$, ma richiedono **dati aggiuntivi** (una scelta esterna di $q \in \mathbb{Q}_{>0}^9$ che rompe la simmetria ciclica dell'equatore).
+
+---
+
+## 2. Analisi delle Simmetrie, Positività, Invarianti e Controesempi
+
+1. **Gruppo di automorfismi di $B_7$ ($D_7 \times C_2$, ordine $28$)**:
+   - **Riflessione equatoriale** $v_i \mapsto v_{6-i}$ (fissa $v_3$): $q^*$ è **invariante** ($1=1, 6=6, 11=11$, $q_3=8$).
+   - **Scambio degli apici** $A \leftrightarrow B$: $q^*$ è **invariante** ($q_A = q_B = 3$).
+   - **Rotazione ciclica equatoriale** $C_7: v_i \mapsto v_{(i+1)\bmod 7}$: $q^*$ **NON è invariante** ($1 \neq 6 \neq 11 \neq 8$). Pertanto $q^*$ **rompe esplicitamente** la simmetria $C_7$ del complesso $B_7$.
+
+2. **Controesempio di equivalenza di gauge (debolezza della caratterizzazione coomologica)**:
+   - Poiché per **qualsiasi** $q \in \mathbb{Q}_{>0}^9$ le matrici diagonali $(S_0, S_1, S_2)$ realizzano un isomorfismo di complessi di cocatene con il fascio costante su $B_7 \cong S^2$, **ogni** scelta positiva (es. il fascio uniforme $q \equiv 1$ oppure il vettore asimmetrico $(2,5; 1,2,3,4,5,6,7)$) soddisfa $D_1 D_0 = 0$, $\operatorname{rank}(D_0)=8$, $\operatorname{rank}(D_1)=13$ e $\dim H^\bullet_{\mathcal{F}} = (1,0,1)$.
+   - Quindi né la condizione di fascio né la coomologia $(1,0,1)$ determinano $q^*$.
+
+3. **Non-unicità anche rispetto alla positività e alla curvatura candidata**:
+   - Ogni riscalamento $q \mapsto c\,q$ ($c > 0$) preserva tutte le proprietà di fascio, scala $L_k \mapsto c^2 L_k$ e lascia invariato il segno di qualsiasi espressione quadratica omogenea nei pesi.
+   - Inoltre, perturbando $q_3 = 8 \mapsto 9$ si ottiene un altro vettore con la medesima simmetria $C_2 \times C_2$ e le stesse proprietà coomologiche.
+
+4. **Verifica delle celle parallele e riproduzione esatta di Forman (`EXACT_CERTIFICATE` — correzione della formula abbreviata)**:
+   - Su $B_7$ ricostruito da zero, gli spigoli che condividono esattamente un vertice con $e=[u,v]$ senza appartenere a una faccia triangolare comune sono: **2** per ogni spigolo equatoriale $e_i$ (`e_{i-1}, e_{i+1}`) e **5** per ogni raggio $a_i, b_i$.
+   - Derivando la curvatura direttamente dal Laplaciano di Hodge $L_1 = D_0 D_0^T + D_1^T D_1$ tramite il residuo diagonale di Bochner–Forman $F_1(e) = (L_1)_{e,e} - \sum_{e'\neq e}|(L_1)_{e,e'}|$ (`09_audit_metriche_curvatura_simmetrie_B7.md`), gli spigoli trasversali si cancellano identicamente e i paralleli contribuiscono con il prodotto $q_a q_b$ degli **estremi non condivisi** (non $q_x q_y$ della vecchia formula abbreviata, che produceva valori errati `-12, -64`). Con la formula esatta da $L_1$ si ottengono tutti i $21$ valori positivi dell'Esempio 5.3: `[38, 116, 34, 34, 116, 38, 8]` sugli spigoli equatoriali e `[2, 2, 12, 194, 12, 2, 2]` sui raggi.
+
+---
+
+## 3. Tabella Epistemica dei Risultati su $B_7$
+
+| Affermazione | Stato Epistemico | Evidenza / Riferimento |
+|---|---|---|
+| Realizzazione affine razionale di $B_7$ ($V=9, E=21, F=14, \chi=2$, ordine ciclico, 14 facce di supporto stretto) | `EXACT_CERTIFICATE` | `b7_intrinsic_sheaf_exact_verify.py` su $\mathbb{Q}$ |
+| Compatibilità di fascio sulle $42$ incidenze vertice–faccia e $D_1 D_0 = 0$ | `PROVED` + `EXACT_CERTIFICATE` | `b7_intrinsic_sheaf_exact_verify.py` |
+| Equivalenza di gauge diagonale con $(\partial_0, \partial_1)$ e Betti $(1,0,1)$ per ogni $q \in \mathbb{Q}_{>0}^9$ | `PROVED` + `EXACT_CERTIFICATE` | Dimostrazione diagonale $(S_0, S_1, S_2)$ + RREF su $\mathbb{Q}$ |
+| Invarianza di $q^*$ sotto riflessione $v_i \mapsto v_{6-i}$ e scambio $A \leftrightarrow B$; **rottura** della simmetria $C_7$ ($|\mathrm{Stab}(q^*)|=4$ su $|\mathrm{Aut}(B_7)|=28$) | `PROVED` + `EXACT_CERTIFICATE` | `b7_gauge_curvature_symmetry_audit.py` |
+| Non-intrinsecità topologica di $q^*$: $q^*$ richiede una scelta metrica esterna rispetto alla sola coomologia $(1,0,1)$ | `PROVED` | Controesempi $q \equiv 1$, $q_{\text{asym}}$, riscalamenti $c\,q^*$ |
+| Tracce razionali $\operatorname{Tr}(L_0)=1646, \operatorname{Tr}(L_1)=3292, \operatorname{Tr}(L_2)=1646$ e spettri numerici di $L_0, L_1, L_2$ | `EXACT_CERTIFICATE` (tracce) / `NUMERIC` (autovalori) | `B7_CANONICAL_SHEAF_DATA.json` |
+| Riproduzione esatta di tutti i $21$ valori di curvatura dell'Esempio 5.3 via $F_1(e) = (L_1)_{e,e} - \sum_{e'\neq e}\|(L_1)_{e,e'}\|$ | `EXACT_CERTIFICATE` | `b7_gauge_curvature_symmetry_audit.py` (`09_audit_metriche_curvatura_simmetrie_B7.md`) |
+
+````
+
+
+## bibliography/fano-q6-bbgn/09_audit_metriche_curvatura_simmetrie_B7.md
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/bibliography/fano-q6-bbgn/09_audit_metriche_curvatura_simmetrie_B7.md · Blob SHA: `ac709c8be270e89057b97edbd49690a2b6820f79`
+
+````text
+# Audit Autonomo su $B_7$: Classificazione delle Metriche, Curvatura sulle Celle Parallele e Simmetrie
+
+**Script riproducibile:** `scripts/audits/b7_gauge_curvature_symmetry_audit.py`  
+**Output certificato:** `audits/B7_GAUGE_CURVATURE_SYMMETRY_AUDIT.json`  
+**Perimetro:** esclusivamente fascio scalare su $B_7$ (nessuna connessione BGTD, nessuna torsione BBGN).
+
+---
+
+## 1. Classificazione delle Metriche: Invarianti di Gauge vs Quantità Dipendenti da $q$
+
+Sotto il cambio di coordinate diagonale $(S_0, S_1, S_2)$ ($S_0 = \mathrm{diag}(q_v^{-1})$, $S_1 = \mathrm{diag}((q_u q_v)^{-1})$, $S_2 = \mathrm{diag}((q_u q_v q_w)^{-1})$) verificato su `q_star`, `q_unif` ($q\equiv 1$), `q_asym` ($(2,5;1,\dots,7)$) e `2*q_star`:
+
+| Quantità | Stato | Valori certificati |
+|---|---|---|
+| Identità $D_1 D_0 = 0$ e $42/42$ quadrati commutativi | **Invariante di gauge** (`PROVED` + `EXACT_CERTIFICATE`) | `True` per ogni $q \in \mathbb{Q}_{>0}^9$ |
+| Ranghi $(\operatorname{rk} D_0, \operatorname{rk} D_1)$ e Betti $(H^0, H^1, H^2)$ | **Invariante di gauge** (`PROVED` + `EXACT_CERTIFICATE`) | `(8, 13)` e `[1, 0, 1]` per tutte e 4 le scelte |
+| Tracce $\operatorname{Tr}(L_0, L_1, L_2)$ nella metrica euclidea standard | **Dipendente da $q$** (`EXACT_CERTIFICATE`) | `q_star`: `(1646, 3292, 1646)`; `q_unif`: `(42, 84, 42)`; `q_asym`: `(763, 1526, 763)`; `2*q_star`: `(6584, 13168, 6584)` |
+| Autovalori non nulli di $L_0, L_1, L_2$ (es. $\lambda_1(L_0)$) | **Dipendente da $q$** (`NUMERIC`) | `q_star`: `53.9249`; `q_unif`: `2.7530`; `q_asym`: `35.3175`; `2*q_star`: `215.6995` |
+| Curvatura di Forman/sheaf-Ricci $F_1(e)$ | **Dipendente da $q$** (`EXACT_CERTIFICATE`) | Vedi Sezione 2 |
+
+*(Nota: $F_1$ e gli spettri sono invarianti solo se si trasforma anche il prodotto interno sugli stalks tramite $M_k = S_k^T S_k$; nella metrica euclidea standard sugli stalks cambiano con $q$).*
+
+---
+
+## 2. Ricostruzione Esatta della Curvatura sulle Celle Parallele (Esempio 5.3 Riprodotto!)
+
+Sia $L_1 = D_0 D_0^T + D_1^T D_1$ il Laplaciano di Hodge di grado $1$. Il residuo diagonale di **Bochner–Forman** su ciascuno dei $21$ spigoli è:
+$$F_1(e) = (L_1)_{e,e} - \sum_{e' \neq e} |(L_1)_{e,e'}|.$$
+
+**Verifica combinatoria per tipo di spigolo:**
+1. Ogni spigolo $e = [u,v]$ ha termine diagonale $(L_1)_{e,e} = q_u^2 + q_v^2 + q_{z_1}^2 + q_{z_2}^2$ (dove $z_1, z_2$ sono i vertici opposti nelle due facce incidenti).
+2. Per gli spigoli **trasversali** (che condividono sia un vertice sia una faccia triangolare con $e$), i contributi di $D_0 D_0^T$ e $D_1^T D_1$ hanno segno opposto e **si cancellano identicamente** in $(L_1)_{e,e'}$.
+3. Sopravvivono **esattamente** gli spigoli **paralleli** $e' \parallel e$ (vertice comune $w$, nessuna faccia triangolare comune): se $e=[w,a]$ e $e'=[w,b]$, il blocco fuori diagonale è $(L_1)_{e,e'} = \pm q_a q_b$ (prodotto dei **due estremi non condivisi** $a, b$, **non** $q_w q_b$ come nella vecchia formula abbreviata!).
+
+Con questa legge esatta derivata direttamente da $L_1$:
+- **Spigoli equatoriali $e_0,\dots,e_6$** ($2$ vicini paralleli ciascuno):
+  $$F_1(e_i) = [38,\ 116,\ 34,\ 34,\ 116,\ 38,\ 8].$$
+- **Raggi superiori $a_0,\dots,a_6$** ($5$ vicini paralleli ciascuno):
+  $$F_1(a_i) = [2,\ 2,\ 12,\ 194,\ 12,\ 2,\ 2].$$
+- **Raggi inferiori $b_0,\dots,b_6$** ($5$ vicini paralleli ciascuno):
+  $$F_1(b_i) = [2,\ 2,\ 12,\ 194,\ 12,\ 2,\ 2].$$
+
+**Risultato (`EXACT_CERTIFICATE`):** tutti e $21$ i valori della tabella dell'Esempio 5.3 sono **riprodotti esattamente** da $F_1(e) = (L_1)_{e,e} - \sum_{e'\neq e}|(L_1)_{e,e'}|$ (spiegando al contempo perché la vecchia formula abbreviata $-\sum q_x q_y$ falliva producendo `-12` e `-64`).
+
+---
+
+## 3. Audit Esaustivo delle Simmetrie ($|\mathrm{Aut}(B_7)| = 28$ vs $|\mathrm{Stab}(q^*)| = 4$)
+
+Enumerando tutte le permutazioni dei vertici che preservano gli apici $\{A,B\}$ (grado $7$) e l'equatore $\{v_0,\dots,v_6\}$ (grado $4$) insieme ai $21$ spigoli e alle $14$ facce:
+- **Ordine di $\mathrm{Aut}(B_7)$:** **$28$** ($D_7 \times C_2$).
+- **Ordine di $\mathrm{Stab}_{\mathrm{Aut}(B_7)}(q^*)$:** **$4$** ($\mathbb{Z}_2 \times \mathbb{Z}_2$, indice $[28:4] = 7$), costituito esattamente dai $4$ elementi:
+  1. $(A, B;\ v_0, v_1, v_2, v_3, v_4, v_5, v_6)$ (identità);
+  2. $(A, B;\ v_6, v_5, v_4, v_3, v_2, v_1, v_0)$ (riflessione equatoriale);
+  3. $(B, A;\ v_0, v_1, v_2, v_3, v_4, v_5, v_6)$ (scambio apici);
+  4. $(B, A;\ v_6, v_5, v_4, v_3, v_2, v_1, v_0)$ (composizione).
+
+Questo certifica in modo esaustivo che $q^*$ non è determinato da $\mathrm{Aut}(B_7)$: fissa solo un sottogruppo di ordine $4$ su $28$.
+
+````
+
+
+## bibliography/fano-q6-bbgn/10_fascio_B7_connessione_BGTD_torsione.md
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/bibliography/fano-q6-bbgn/10_fascio_B7_connessione_BGTD_torsione.md · Blob SHA: `40764b1bae2e538d8e174d1ade13b027caa4a95d`
+
+````text
+# Collegamento del Fascio $B_7$ alla Connessione BGTD: Spazio delle Sezioni e Calcolo della Torsione
+
+**Script riproducibile:** `scripts/audits/b7_bgtd_sheaf_torsion_bridge.py`  
+**Output certificato:** `audits/B7_BGTD_SHEAF_TORSION.json`  
+**Perimetro:** fascio di rango $2$ su $B_7$ accoppiato alla connessione metrica discreta BGTD (`Braune et al. 2025`, `DOI:10.1145/3731197`); nessuna estensione su $Q_6$ in questa nota.
+
+---
+
+## 1. Definizione Formale dello Spazio delle Sezioni su $B_7$
+
+Poiché il fascio scalare dell'Esempio 5.3 ha fibre $\mathcal{F}(\sigma) = \mathbb{R}$ (gruppo di struttura $O(1)$, componente connessa banale), una connessione $SO(2)$ agisce fedelmente sul fibrato associato:
+$$\mathcal{E}(\sigma) = \mathcal{F}(\sigma) \otimes \mathbb{R}^2 \cong \mathbb{R}^2 \qquad (\forall \sigma \in B_7).$$
+Gli spazi delle cocatene / sezioni discrete sono:
+$$C^0(B_7; \mathcal{E}) \cong \mathbb{R}^{18}\ (9\times 2), \qquad C^1(B_7; \mathcal{E}) \cong \mathbb{R}^{42}\ (21\times 2), \qquad C^2(B_7; \mathcal{E}) \cong \mathbb{R}^{28}\ (14\times 2).$$
+Fissata una 1-cocatena di connessione duale $\alpha \in C^1(B_7^*; \mathbb{R})$, i trasporti $R_e = \exp(\alpha_e J) \in SO(2)$ definiscono gli operatori di cobordo twistati $D_0^\alpha : C^0(\mathcal{E}) \to C^1(\mathcal{E})$ e $D_1^\alpha : C^1(\mathcal{E}) \to C^2(\mathcal{E})$, e i Laplaciani:
+$$\Delta_0^\alpha = (D_0^\alpha)^T D_0^\alpha, \qquad \Delta_1^\alpha = D_0^\alpha (D_0^\alpha)^T + (D_1^\alpha)^T D_1^\alpha.$$
+Lo spazio delle **sezioni globali parallele** (a energia covariante nulla) è $\ker D_0^\alpha = \ker \Delta_0^\alpha$.
+
+---
+
+## 2. Calcolo della Torsione BGTD su $B_7$ e Confronto tra i 4 Regimi
+
+Scriviamo $\alpha = \alpha^{LC} + \tau_{BGTD}$, dove $\alpha^{LC}$ è la connessione di riferimento Levi-Civita BGTD sul duale baricentrico ($\sum_v K_v = 4\pi$). L'olonomia di torsione su ciascuna faccia duale (stella del vertice $w \in \{A, B, v_0,\dots,v_6\}$) è la somma orientata di $\tau_{BGTD}$ lungo il bordo duale di $w$.
+
+| Regime su $B_7$ | Olonomia torsione $(A, B, v_i)$ | $\dim \ker \Delta_0^\alpha$ | $\dim \ker \Delta_1^\alpha$ | $\|D_1^\alpha D_0^\alpha\|_F$ | Spettro $\Delta_1^\alpha$ $[\lambda_{\min}, \lambda_{\max}]$ | $\lambda_{\min}(F_1^\alpha)$ (Bochner–Forman) |
+|---|---|---:|---:|---:|---|---:|
+| **0. Limite piatto** ($\alpha = 0$) | $(0,\ 0,\ 0)$ | **2** ($q^*\otimes\mathbb{R}^2$) | 0 | $0.0000$ | $[18.0000,\ 398.0000]$ | **$+2.0000$** (`EXACT_CERTIFICATE`) |
+| **1. BGTD Levi-Civita** ($\alpha=\alpha^{LC},\ \tau=0$) | $(0,\ 0,\ 0)$ | **0** | 0 | $187.1618$ | $[16.7488,\ 434.4209]$ | **$-77.5572$** (`NUMERIC`) |
+| **2. BGTD + $\tau_{\text{eq}}$** ($\tau(e_i)=0.25$) | $(0,\ 0,\ 0)$ (gauge puro) | **0** | 0 | $187.1618$ | $[16.7488,\ 434.4209]$ | **$-77.5572$** (`NUMERIC`) |
+| **3. BGTD + $\tau_{\text{apex-anti}}$** ($\tau(a_i)=+0.25,\ \tau(b_i)=-0.25$) | $(+1.75,\ -1.75,\ -0.50)$ | **0** | 0 | **$275.3667$** | $[10.1656,\ 506.2361]$ | **$-161.1289$** (`NUMERIC`) |
+
+---
+
+## 3. Risultati Principali e Distinzioni Critiche
+
+1. **Sezioni globali e curvatura (`PROVED` + `NUMERIC`)**: nel limite piatto ($\alpha=0$), $\dim\ker \Delta_0^0 = 2$ (due copie del nucleo $q^*$ dell'Esempio 5.3) e $F_1^0$ raddoppia esattamente i 21 valori positivi di Forman (`F1_traces(e) = [76, 232, 68, 68, 232, 76, 16]`). Introducendo la curvatura BGTD $\alpha^{LC}$, le olonomie non banali distruggono le sezioni globali parallele ($\dim\ker\Delta_0^{\alpha^{LC}} = 0$, $\lambda_{\min}(\Delta_0) = 10.5640$).
+2. **Torsione equatoriale uniforme vs torsione antisimmetrica sui raggi (`EXACT` + `NUMERIC`)**: una torsione uniforme sugli spigoli equatoriali ($\tau(e_i)=0.25$) ha **olonomia nulla** su tutte le 9 stelle duali ed è spettro-equivalente a $\tau=0$ (puro cambio di gauge locale). Al contrario, la torsione antisimmetrica tra gli apici ($\tau(a_i)=+0.25, \tau(b_i)=-0.25$) produce torsione duale non nulla ($+1.75$ su $A$, $-1.75$ su $B$, $-0.50$ su $v_i$, somma $0$), aumenta $\|D_1^\alpha D_0^\alpha\|_F$ a $275.3667$ e abbassa il gap di $\Delta_1^\alpha$ da $16.7488$ a $10.1656$.
+3. **Risultato negativo sulla positività di Forman (`NUMERIC`)**: mentre nel fascio scalare piatto dell'Esempio 5.3 il residuo di Bochner–Forman $F_1$ è strettamente positivo su tutti i 21 spigoli ($\lambda_{\min} = +2$), sotto connessione curva BGTD ($D_1^\alpha D_0^\alpha \neq 0$) i blocchi trasversali non si cancellano più esattamente e $F_1^\alpha$ diventa **indefinito** ($\lambda_{\min} = -77.56$ per $\tau=0$; $-161.13$ per $\tau_{\text{apex-anti}}$), pur restando $\Delta_1^\alpha \succ 0$.
+
+````
