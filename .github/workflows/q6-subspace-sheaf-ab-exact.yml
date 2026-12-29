@@ -1,0 +1,25 @@
+name: Q6 subspace sheaf A-B exact audit
+
+on:
+  push:
+    branches:
+      - audit/q6-fano-subspace-sheaves-ab
+    paths:
+      - "scripts/audits/q6_subspace_sheaf_ab_exact_audit.py"
+      - "audits/Q6_SUBSPACE_SHEAF_AB_EXACT.json"
+      - ".github/workflows/q6-subspace-sheaf-ab-exact.yml"
+  workflow_dispatch:
+
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install sympy
+      - name: Recompute exact cochain certificate
+        run: |
+          python scripts/audits/q6_subspace_sheaf_ab_exact_audit.py > /tmp/q6-ab-result.json
+          diff -u audits/Q6_SUBSPACE_SHEAF_AB_EXACT.json /tmp/q6-ab-result.json
