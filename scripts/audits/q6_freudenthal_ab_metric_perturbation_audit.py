@@ -11,6 +11,10 @@ import q6_freudenthal_ab_spectral_audit as spectral
 
 EPS_GRID = (0.10, 0.25, 0.50, 0.75)
 BISECTION_STEPS = 8
+DENSE_SCAN_POINTS = 41
+DENSE_SCAN_LO = 0.6885
+DENSE_SCAN_HI = 0.6915
+TRACKED_POSITIVE_MODES = 4
 DIRECTIONS = {
     "diagonal_axis": np.diag([1.0, -1.0, 0.0, 0.0]),
     "off_diagonal_01": np.array([[0,1,0,0],[1,0,0,0],[0,0,0,0],[0,0,0,0]], dtype=float),
@@ -46,7 +50,7 @@ def evaluate(prepared, H):
         for degree in DEGREES:
             K = spectral.stiffness(deltas, grams, inverses, degree)
             nullity = int(ref[label]["betti_numbers"][degree])
-            eig = spla.eigsh(K, k=nullity+1, M=grams[degree], sigma=1e-6,
+            eig = spla.eigsh(K, k=nullity+TRACKED_POSITIVE_MODES, M=grams[degree], sigma=1e-6,
                              which="LM", tol=2e-8, maxiter=30000,
                              return_eigenvectors=False)
             eig = np.sort(np.real(eig))
@@ -55,8 +59,47 @@ def evaluate(prepared, H):
                 raise RuntimeError(f"harmonic/null-gap check failed: {label}, {degree}, {eig}")
             vals[label][str(degree)] = float(eig[nullity])
             residuals[label][str(degree)] = residual
+            vals[label][f"{degree}_tracked"] = [float(x) for x in eig[nullity:nullity+TRACKED_POSITIVE_MODES]]
     gaps = {str(k): vals["B"][str(k)]-vals["A"][str(k)] for k in DEGREES}
     return {"first_positive": vals, "max_harmonic_residual": residuals, "gaps_B_minus_A": gaps}
+
+def dense_scan(prepared):
+    epsilons = np.linspace(DENSE_SCAN_LO, DENSE_SCAN_HI, DENSE_SCAN_POINTS)
+    records = []
+    for eps in epsilons:
+        H = np.eye(4) + float(eps) * DIRECTIONS["diagonal_axis"]
+        min_h = float(np.linalg.eigvalsh(H)[0])
+        if min_h <= 0:
+            raise RuntimeError("dense scan left SPD cone")
+        ev = evaluate(prepared, H)
+        row = {"epsilon": float(eps), "min_eigenvalue_H": min_h,
+               "first_positive": {}, "tracked_gaps_B_minus_A": {}}
+        for degree in DEGREES:
+            key = f"{degree}_tracked"
+            row["first_positive"][str(degree)] = {
+                label: ev["first_positive"][label][key] for label in ("A", "B")}
+            row["tracked_gaps_B_minus_A"][str(degree)] = [
+                row["first_positive"][str(degree)]["B"][i] -
+                row["first_positive"][str(degree)]["A"][i]
+                for i in range(TRACKED_POSITIVE_MODES)]
+        records.append(row)
+    crossings = {}
+    for degree in DEGREES:
+        crossings[str(degree)] = []
+        for mode in range(TRACKED_POSITIVE_MODES):
+            for left, right in zip(records, records[1:]):
+                gl = left["tracked_gaps_B_minus_A"][str(degree)][mode]
+                gr = right["tracked_gaps_B_minus_A"][str(degree)][mode]
+                if gl * gr < 0:
+                    crossings[str(degree)].append({
+                        "ordered_mode_index": mode + 1,
+                        "bracket": [left["epsilon"], right["epsilon"]],
+                        "gap_values": [gl, gr]})
+    return {"epsilon_interval": [DENSE_SCAN_LO, DENSE_SCAN_HI],
+            "point_count": DENSE_SCAN_POINTS,
+            "tracked_positive_modes_per_configuration": TRACKED_POSITIVE_MODES,
+            "records": records, "ordered_mode_crossings": crossings,
+            "interpretation_note": "Modes are sorted by eigenvalue at each epsilon; ordered-index tracking is not eigenvector continuation and cannot by itself rule out branch exchanges."}
 
 def main():
     prepared = prepare()
@@ -116,12 +159,14 @@ def main():
         "epsilon_grid_each_sign":list(EPS_GRID),
         "directions":{k:v.tolist() for k,v in DIRECTIONS.items()},
         "degrees_tested":list(DEGREES),"baseline":baseline,"samples":records,
+        "dense_diagonal_scan":dense_scan(prepared),
         "sampled_gap_sign_change_brackets":crossings,
         "refined_gap_sign_changes":refined,
         "conclusion":("A sampled sign change was detected and its bracket refined numerically by bisection."
                       if crossings else "No sign change on this finite grid. This is not a uniform stability certificate."),
         "limitations":["Eigenvalues are numerical approximations.",
                        "Bisection refines a numerical sign-change bracket; it is not an exact root certificate.",
+                       "Dense scan follows sorted eigenvalue indices, not eigenvectors; branch continuation remains unresolved.",
                        "A finite grid and one-dimensional bisection do not prove a direction-uniform perturbation radius.",
                        "Only the listed ambient metric directions and epsilon values were tested.",
                        "Exact cohomology is metric-independent and certified separately."]
