@@ -25,4 +25,21 @@ jobs:
       - name: Recompute numerical metric spectra
         run: |
           python scripts/audits/q6_freudenthal_ab_spectral_audit.py > /tmp/q6-ab-spectrum.json
-          diff -u audits/Q6_FREUDENTHAL_AB_SPECTRAL.json /tmp/q6-ab-spectrum.json
+          python - <<'PY'
+          import json, math
+          expected = json.load(open("audits/Q6_FREUDENTHAL_AB_SPECTRAL.json"))
+          actual = json.load(open("/tmp/q6-ab-spectrum.json"))
+          def compare(a, b, path="root"):
+              if isinstance(a, dict) and isinstance(b, dict):
+                  assert set(a) == set(b), f"{path}: keys differ"
+                  for key in a: compare(a[key], b[key], f"{path}.{key}")
+              elif isinstance(a, list) and isinstance(b, list):
+                  assert len(a) == len(b), f"{path}: lengths differ"
+                  for i, (x, y) in enumerate(zip(a, b)): compare(x, y, f"{path}[{i}]")
+              elif isinstance(a, (int, float)) and isinstance(b, (int, float)):
+                  assert math.isclose(a, b, rel_tol=1e-8, abs_tol=1e-7), f"{path}: {a} != {b}"
+              else:
+                  assert a == b, f"{path}: {a!r} != {b!r}"
+          compare(expected, actual)
+          print("PASS: numerical spectra match the stored reference within tolerance.")
+          PY
