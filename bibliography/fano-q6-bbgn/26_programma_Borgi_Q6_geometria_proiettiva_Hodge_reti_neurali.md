@@ -14152,3 +14152,620 @@ print(json.dumps(result, indent=2, sort_keys=True))
 }
 
 `````
+
+
+## Certificati pertinenti in `audits/` — JSON integrale (parte 3)
+
+
+### Fonte integrale: `audits/T007_Q6_REAL_MATRIX_CERTIFICATE.json`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/audits/T007_Q6_REAL_MATRIX_CERTIFICATE.json
+- Blob SHA-1: `b1a08ded2a95043daa17f7923e3cbaa567f5fe00`
+- JSON completo:
+
+`````json
+{
+  "audit": "T006_T007_Q6_REAL_MATRIX_EXACT_AUDIT",
+  "status": "EXACT_CERTIFICATE",
+  "base_field": "Q (integer input matrices; exact rational nullspace/rank)",
+  "q6": {
+    "vertices": 64,
+    "edges": 192,
+    "square_faces": 240,
+    "D1_shape": [
+      240,
+      192
+    ],
+    "rank_D0": 63,
+    "rank_D1": 129,
+    "D1_D0_zero_exact": true,
+    "D0_cochain_shape": [
+      192,
+      64
+    ],
+    "D0_boundary_shape": [
+      64,
+      192
+    ],
+    "boundary_annihilates_cycle_basis_exact": true
+  },
+  "cycle_lattice": {
+    "basis_shape": [
+      129,
+      192
+    ],
+    "rank": 129,
+    "integer_gauss_law_exact": true,
+    "fundamental_chord_block_identity": true,
+    "rank_Z1": 129,
+    "basis_sha256": "756aeb270c45f8c24932fe8b056b11ecde4b03a3d3d3579495fb11eb875d44a0",
+    "Z1_saturated_in_Z192": true
+  },
+  "d5_mode_map": {
+    "operator": "D1^T D1",
+    "eigenvalue": 12,
+    "eigenspace_dimension_exact": 5,
+    "eigen_equation_exact": true,
+    "contained_in_cycle_space_exact": true,
+    "cycle_to_mode_matrix_shape": [
+      129,
+      5
+    ],
+    "cycle_to_mode_rank_Q": 5,
+    "integer_kernel_rank": 124,
+    "integer_kernel_witnesses_annihilated_exact": true,
+    "kernel_saturated": true,
+    "quotient_rank": 5,
+    "quotient_torsion_free": true,
+    "mode_map_sha256": "9173b9624074541976cb7fe3761de7e2196e62b6d0105b5c0d5bded20af486b0",
+    "interpretation": "Z^129/K_Z embeds as a rank-five subgroup of Q^5; the annihilator quotient H_L/G is therefore a connected 5-torus.",
+    "L_saturated_in_Z192": true
+  },
+  "scope": {
+    "certified": [
+      "exact Q6 real/integer incidence matrices and ranks",
+      "exact 12-eigenspace dimension five over Q",
+      "exact cycle-to-mode rank five",
+      "exact rational kernel dimension 124",
+      "full integral fundamental cycle basis",
+      "saturation and torsion-freeness by kernel argument"
+    ],
+    "not_certified": [
+      "numerical evaluation of the complete rank-124 Wilson fibre sum",
+      "a Wilson-to-Hua/Bergman density limit",
+      "a physical 3+1-dimensional reduction"
+    ]
+  },
+  "provenance": {
+    "reconstructed_from_main_sources": [
+      "src/rgs_q6_equivariant_cochains.py",
+      "src/rgs_q6_u1_character_electric_flux.py",
+      "src/rgs_q6_d5_integer_fiber_quotient.py"
+    ],
+    "method": "Independent exact SymPy reconstruction in this session; the local commit 0797ff0d was not available from the remote repository.",
+    "matrix_convention": "Repository cochain convention: D0_cochain is 192x64; the vertex-edge boundary matrix used in T006/T007 is D0_boundary = D0_cochain^T, 64x192.",
+    "saturation_argument": "Z1 is the kernel of the integer boundary map Z^192 -> Z^64, hence saturated; the fundamental-cycle matrix identifies Z^129 with Z1. K_Z is the kernel of the rational mode map Z^129 -> Q^5, hence saturated. Therefore L=K_Z*C is saturated in Z^192."
+  }
+}
+
+`````
+
+
+### Fonte integrale: `audits/T148_ORIGINAL_Q6_PLAQUETTE_CURVATURE_2026-12-23.json`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/audits/T148_ORIGINAL_Q6_PLAQUETTE_CURVATURE_2026-12-23.json
+- Blob SHA-1: `d77f7908becd85ec11227b41e4e3b79c3bf6f192`
+- JSON completo:
+
+`````json
+{
+  "status": "ORIGINAL_ARCHIVE_Q6_PLAQUETTE_CURVATURE_MEASURED",
+  "workflow_run_id": 51362442420,
+  "source": "data/psu_fibre_connection_matrices.npz",
+  "flat_tolerance": 1e-10,
+  "face_count": 240,
+  "SO3_rotation_angle_radians": {
+    "flat_count": 24,
+    "min": 1.6730591099963093e-16,
+    "median": 0.4737621441612968,
+    "mean": 0.6692474379429243,
+    "max": 3.0209126547104455,
+    "rms": 1.0062929279515103
+  },
+  "SU2_lift_angle_radians": {
+    "flat_count": 24,
+    "min": 0.0,
+    "median": 0.23688107208064818,
+    "mean": 0.36987954241038196,
+    "max": 2.275912795573293,
+    "rms": 0.6032543411557643
+  },
+  "SU2_projective_rotation_angle_radians": {
+    "flat_count": 24,
+    "min": 0.0,
+    "median": 0.23688107208064818,
+    "mean": 0.33462371897146215,
+    "max": 1.5104563273552227,
+    "rms": 0.5031464639757551
+  },
+  "central_SU2_minus_identity_count": 0,
+  "antitwin_face_holonomy": {
+    "SO3_matrix_max_frobenius_residual": 0.0,
+    "SU2_matrix_direct_max_frobenius_residual": 0.0,
+    "SO3_angle_max_difference": 0.0,
+    "SU2_lift_angle_max_difference": 0.0
+  },
+  "SO3_SU2_double_cover_angle_relation_max_residual": 8.881784197001252e-16,
+  "checks": {
+    "all_240_faces": true,
+    "antitwin_SO3_equivariant": true,
+    "antitwin_SU2_direct_equivariant": true,
+    "double_cover_angle_relation": true
+  },
+  "checks_pass": true,
+  "epistemic_status": "NUMERIC archive measurements; combinatorial face enumeration exact"
+}
+
+`````
+
+
+### Fonte integrale: `audits/TETRAKTYS_FANO.json`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/audits/TETRAKTYS_FANO.json
+- Blob SHA-1: `9d05ba78eed1e65905914d5bee3d53818197c8c8`
+- JSON completo:
+
+`````json
+{
+  "tetraktys_model": "T_4 triangular lattice, 10 points",
+  "line_spectrum": {
+    "2": 18,
+    "3": 3,
+    "4": 3
+  },
+  "num_distinct_lines": 24,
+  "num_collinear_triples": 15,
+  "exhaustive_7subsets": 120,
+  "fano_7subsets_found": 0,
+  "fano_examples": [],
+  "best_7subset_score": 8,
+  "best_7subset": {
+    "S": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "triples": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ]
+    ]
+  },
+  "fano_any_subset_size": [],
+  "verdict": "NO 7-subset of the Tetraktys lattice realizes the Fano plane under lattice collinearity",
+  "downstream_status": {
+    "zeckendorf": "coding layer, independent of the geometry; needs an explicit state->integer map",
+    "zernike": "optical mode basis; PR #1346 showed 7 modes is not a natural truncation",
+    "leibniz": "d(ab)=a db + b da IS the product rule underlying the tensor decomposition C[T]^2 = (2*1+V6) (x) (2*1+V6): the 49 mixed sector is literally the Leibniz cross-term structure -- this link survives independent of the Tetraktys"
+  },
+  "fano_q6_hilbert_extension": {
+    "audit_name": "Vesica-Tetraktys-Fano-Q6 Hilbert representation audit",
+    "epistemic_status": {
+      "T1_fano_incidence": "EXACT",
+      "T2_three_qubit_operator_representation": "EXACT",
+      "T3_two_fano_sectors_in_Q6": "EXACT",
+      "vesica_to_tetraktys_geometric_derivation": "OPEN",
+      "classical_T4_tetraktys_lattice_contains_fano": "REFUTED by existing exhaustive audit",
+      "physical_interpretation_PSU_AntiTwin": "CONDITIONAL / OPEN"
+    },
+    "T1": {
+      "status": "EXACT",
+      "field": "F_2",
+      "points_nonzero_vectors": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "lines_as_xor_triples": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          4,
+          5
+        ],
+        [
+          1,
+          6,
+          7
+        ],
+        [
+          2,
+          4,
+          6
+        ],
+        [
+          2,
+          5,
+          7
+        ],
+        [
+          3,
+          4,
+          7
+        ],
+        [
+          3,
+          5,
+          6
+        ]
+      ],
+      "point_count": 7,
+      "line_count": 7,
+      "points_per_line": 3,
+      "lines_per_point": 3,
+      "each_pair_on_exactly_one_line": true
+    },
+    "T2": {
+      "status": "EXACT",
+      "hilbert_space": "C^8 = (C^2) tensor 3",
+      "operator_family": "P_x = tensor_j Z^(x_j), x in F_2^3",
+      "operator_properties": [
+        "Hermitian",
+        "unitary",
+        "pairwise commuting"
+      ],
+      "multiplication_law": "P_x P_y = P_(x+y)",
+      "fano_line_identity": "P_a P_b P_(a+b) = I",
+      "multiplication_checks": 64,
+      "fano_line_product_checks": 7,
+      "hilbert_schmidt_orthogonality_checks": 64,
+      "hilbert_schmidt_rule": "Tr(P_x^* P_y) = 8 delta_(x,y)",
+      "warning": "This is a commuting diagonal operator representation of the F_2^3 group law and Fano line triples; it is not ordinary complex projective collinearity."
+    },
+    "T3": {
+      "status": "EXACT",
+      "binary_label_space": "F_2^3 direct_sum F_2^3",
+      "hilbert_space": "C^64 = (C^2) tensor 6",
+      "partition": {
+        "zero": 1,
+        "left_fano_nonzero": 7,
+        "right_fano_nonzero": 7,
+        "mixed": 49
+      },
+      "partition_total": 64,
+      "left_family": "P_(x,0) = Z^x tensor I^tensor3",
+      "right_family": "P_(0,y) = I^tensor3 tensor Z^y",
+      "cross_commutation_checks": 64,
+      "left_fano_line_product_checks": 7,
+      "right_fano_line_product_checks": 7,
+      "full_diagonal_character_hs_checks": 4096,
+      "full_family_hilbert_schmidt_rule": "Tr(P_(x,y)^* P_(x',y')) = 64 delta_(x,x') delta_(y,y')",
+      "scope_warning": "The 64 operators span the diagonal algebra on C^64, not the full 4096-dimensional matrix algebra M_64(C). The 49 mixed labels are tensor-product/cross-sector labels, not a third Fano plane."
+    },
+    "interpretation_boundary": "T1-T3 prove finite algebraic/operator representations. They do not prove that Vesica geometry generates the Tetraktys, that the classical Tetraktys lattice contains Fano incidence, or that the construction is a physical model."
+  },
+  "fano_q6_gap_representation_bridge": {
+    "status": "EXACT_FINITE_CHECKS_PASS",
+    "GL3_2_order": 168,
+    "direct_product_order": 28224,
+    "fano_line_preservation_checks": 1176,
+    "pauli_conjugation_identity": "U_A P_x U_A^-1 = P_(A^-T x)",
+    "pauli_conjugation_exponent_checks": 10752,
+    "q6_label_orbits": [
+      1,
+      7,
+      7,
+      49
+    ],
+    "mixed_sector_tensor_expansion": "(1 + A6_L) tensor (1 + A6_R) = 1 + A6_L + A6_R + (A6_L tensor A6_R)",
+    "mixed_sector_dimensions": [
+      1,
+      6,
+      6,
+      36
+    ],
+    "full_permutation_module_profile": [
+      1,
+      1,
+      1,
+      1,
+      6,
+      6,
+      6,
+      6,
+      36
+    ],
+    "orbit_constant_submodule_dimension": 4,
+    "quotient_profile": [
+      6,
+      6,
+      6,
+      6,
+      36
+    ],
+    "quotient_dimension": 60,
+    "prior_gap_composition_factor_profile": {
+      "dimension_3_absolute_simple_factors": 8,
+      "dimension_9_absolute_simple_factors": 4,
+      "total": 60
+    },
+    "interpretation": "The Pauli-character permutation module over C, reduced modulo 2 at the level of its permutation matrices, is the GAP permutation module R64. The 36D tensor block is the tensor product of the two 6D augmentation modules.",
+    "limitations": [
+      "This finite audit script does not rerun MeatAxe or verify the archived 36x36 intertwiner matrix equations.",
+      "A fully self-contained, pinned GAP/MeatAxe replay bundle with all module constructors and source checksums remains open.",
+      "No derivation from classical Vesica/Tetraktys geometry and no physical PSU/Anti-Twin claim is established."
+    ],
+    "replay": "python3 scripts/audits/q6_fano_pauli_gap_bridge.py",
+    "nine_dimensional_tensor_identification": {
+      "status": "RECORDED_GAP_HOM_ISOMORPHISM_CHECKS",
+      "candidate_order": [
+        "natL tensor natR",
+        "natL tensor dualR",
+        "dualL tensor natR",
+        "dualL tensor dualR"
+      ],
+      "hom_dimension_matrix": [
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "isomorphism_checks": [
+        [
+          1,
+          4,
+          9,
+          true
+        ],
+        [
+          2,
+          2,
+          9,
+          true
+        ],
+        [
+          3,
+          3,
+          9,
+          true
+        ],
+        [
+          4,
+          1,
+          9,
+          true
+        ]
+      ],
+      "factor_identifications": [
+        "dualL tensor dualR",
+        "natL tensor dualR",
+        "dualL tensor natR",
+        "natL tensor natR"
+      ],
+      "interpretation": "All four 9D composition factors are absolutely irreducible and are matched to the four natural/dual tensor products. These are composition factors, not a semisimple direct-sum decomposition."
+    }
+  }
+}
+
+`````
+
+
+### Fonte integrale: `audits/VESICA_TETRAKTYS_FANO_Q6_COMMUTATIVE.json`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/audits/VESICA_TETRAKTYS_FANO_Q6_COMMUTATIVE.json
+- Blob SHA-1: `de786b22fe2207d8a055233880aa271b9ae15da0`
+- JSON completo:
+
+`````json
+{
+  "claims_not_made": [
+    "The Vesica canonically generates F_2^3.",
+    "The classical Euclidean Tetraktys is a Fano plane.",
+    "A geometric Vesica-to-Tetraktys map is established.",
+    "The PSU/Anti-Twin physical interpretation is proved."
+  ],
+  "fano": {
+    "lines": 7,
+    "pairs_on_exactly_one_line": true,
+    "points": 7,
+    "three_lines_through_each_point": true
+  },
+  "q6": {
+    "orbit_profile": {
+      "left_only": 7,
+      "mixed": 49,
+      "right_only": 7,
+      "zero_zero": 1
+    },
+    "partition": [
+      1,
+      7,
+      7,
+      49
+    ],
+    "states": 64
+  },
+  "schema": "VESICA_TETRAKTYS_FANO_Q6_COMMUTATIVE_AUDIT_v1",
+  "status": {
+    "classical_tetraktys_to_fano": "OBSTRUCTED",
+    "fano_incidence": "EXACT",
+    "fano_to_q6_product": "EXACT",
+    "global_geometric_commutativity": "OPEN",
+    "vesica_to_binary_completion": "CONDITIONAL"
+  },
+  "tetraktys": {
+    "collinear_triples": 15,
+    "fano_subsets_found": 0,
+    "points": 10,
+    "seven_subsets_checked": 120
+  },
+  "vesica_control": {
+    "edges": 5,
+    "graph": "K4-e",
+    "vertices": 4
+  }
+}
+
+`````
