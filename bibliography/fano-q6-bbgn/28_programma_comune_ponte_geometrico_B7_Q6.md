@@ -100,14 +100,14 @@ Questa tabella è il punto d'ingresso operativo: ogni collaboratore può partire
 
 | Teorema | Contenuto e ruolo nel progetto |
 |---|---|
-| [T114 — Gauge-covariant cubical Dirac–Kähler](../../../../theorems/T114-q6-gauge-covariant-cubical-dirac-kaehler.md) | Teorema finito di covarianza del cobordo cubico con link SU(2); il quadrato del differenziale covariante registra la curvatura. |
-| [T190 — Discrete Cartan (R,T) on Q6](../../../../theorems/T190-q6-discrete-cartan-rt.md) | Audit SO(3) della separazione tra curvatura e torsione per settori del carrier Q6; numericamente verificato, con caveat sul limite continuo. |
-| [T197 — Q6 cubical complex and Hodge](../../../../theorems/T197-q6-cubical-complex-hodge.md) | Identifica esattamente il carrier come 2-scheletro cubico e fissa i Betti (1,0,111). |
-| [T198 — Q6 bulk-boundary Hodge](../../../../theorems/T198-q6-bulk-boundary-hodge.md) | Riferimento per il rapporto tra topologia del 2-scheletro e complesso bulk/relativo. |
-| [T199 — Q6 symmetry representation](../../../../theorems/T199-q6-symmetry-representation.md) | Verifica il gruppo B3 del point set e l'invarianza della graduazione 1+7+7+49, precisando che non è una decomposizione in irriducibili. |
-| [T200 — Q6 positivity and spectrum](../../../../theorems/T200-q6-positivity-spectral.md) | Spettro esatto del Laplaciano e positività settoriale; il settore misto ha costo energetico doppio. |
-| [T201 — kernel/mixed identification](../../../../theorems/T201-q6-kernel-mixed-identification.md) | Esclude l'identificazione ingenua dei due spazi di dimensione 49 e isola il costituente comune di dimensione 6 twistato. |
-| [T202 — Q6 cup product](../../../../theorems/T202-q6-cup-product.md) | Mostra che l'algebra cup del 2-scheletro è banale nei gradi positivi. |
+| [T114 — Gauge-covariant cubical Dirac–Kähler](../../theorems/T114-q6-gauge-covariant-cubical-dirac-kaehler.md) | Teorema finito di covarianza del cobordo cubico con link SU(2); il quadrato del differenziale covariante registra la curvatura. |
+| [T190 — Discrete Cartan (R,T) on Q6](../../theorems/T190-q6-discrete-cartan-rt.md) | Audit SO(3) della separazione tra curvatura e torsione per settori del carrier Q6; numericamente verificato, con caveat sul limite continuo. |
+| [T197 — Q6 cubical complex and Hodge](../../theorems/T197-q6-cubical-complex-hodge.md) | Identifica esattamente il carrier come 2-scheletro cubico e fissa i Betti (1,0,111). |
+| [T198 — Q6 bulk-boundary Hodge](../../theorems/T198-q6-bulk-boundary-hodge.md) | Riferimento per il rapporto tra topologia del 2-scheletro e complesso bulk/relativo. |
+| [T199 — Q6 symmetry representation](../../theorems/T199-q6-symmetry-representation.md) | Verifica il gruppo B3 del point set e l'invarianza della graduazione 1+7+7+49, precisando che non è una decomposizione in irriducibili. |
+| [T200 — Q6 positivity and spectrum](../../theorems/T200-q6-positivity-spectral.md) | Spettro esatto del Laplaciano e positività settoriale; il settore misto ha costo energetico doppio. |
+| [T201 — kernel/mixed identification](../../theorems/T201-q6-kernel-mixed-identification.md) | Esclude l'identificazione ingenua dei due spazi di dimensione 49 e isola il costituente comune di dimensione 6 twistato. |
+| [T202 — Q6 cup product](../../theorems/T202-q6-cup-product.md) | Mostra che l'algebra cup del 2-scheletro è banale nei gradi positivi. |
 
 **Uso corretto dei teoremi.** T114 e T190 sono precedenti Q6 e non prove dirette dei risultati B7. T197–T202 riguardano il carrier Q6 e vincolano la sua topologia, simmetrie e algebra. Le prove specifiche B7 si trovano nei dossier e negli audit B7; non si deve attribuire loro lo status di teoremi del repository se non esiste un file di prova corrispondente.
 
