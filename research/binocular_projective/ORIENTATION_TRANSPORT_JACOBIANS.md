@@ -69,14 +69,30 @@ W(P)=\exp\left[
 \]
 Qui \(\Delta\theta_{\mathrm{scene}}\) deve essere calcolato dopo il pullback nei riferimenti comuni; per bordi non orientati è una distanza angolare modulo \(\pi\). \(\Sigma_\delta\) e \(\sigma_\theta\) richiedono calibrazione sperimentale. Questa formula è una proposta di gate, non un risultato di Citti–Sarti e non una misura fisiologica già determinata.
 
-## 6. Relazione con epipolarità, Vieth–Müller, Panum e Pascal
+## 6. Gate congiunto posizionale e orientazionale
+
+Una volta riportate le due orientazioni nel piano tangente comune, definiamo
+\\[
+\\Delta\\theta_{\\mathrm{scene}}=
+d_{\\mathbb{RP}^1}([\\eta_L^{\\mathrm{scene}}],[\\eta_R^{\\mathrm{scene}}])
+\\]
+per contorni non orientati, dove la distanza è la minima differenza angolare modulo \\(\\pi\\). Per vettori orientati si usa invece la distanza su \\(S^1\\), modulo \\(2\\pi\\).
+
+Una proposta di gate congiunto è
+\\[
+W=\\exp\\left[-\\frac12\\delta^T\\Sigma_\\delta^{-1}\\delta
+-\\frac12\\left(\\frac{\\Delta\\theta_{\\mathrm{scene}}}{\\sigma_\\theta}\\right)^2\\right].
+\\]
+Lo script implementa questo calcolo in \`binocular_compatibility_gate\`: prima esegue il pullback con i due Jacobiani, poi valuta la disparità Mahalanobis e la discrepanza angolare comune. \\(\\Sigma_\\delta\\) deve essere simmetrica definita positiva e \\(\\sigma_\\theta>0\\). I parametri non sono calibrati; il gate è una proposta computazionale, non un dato sperimentale né una formula degli autori Citti–Sarti.
+
+## 7. Relazione con epipolarità, Vieth–Müller, Panum e Pascal
 
 - **Epipolarità:** il punto corrispondente deve rispettare la geometria delle due proiezioni; il Jacobiano qui calcolato trasporta tangenti locali, ma non sostituisce la stima della corrispondenza epipolare.
 - **Vieth–Müller:** il luogo geometrico ideale di disparità nulla nel modello simmetrico fornisce un riferimento per la disparità posizionale, non impone uguaglianza degli angoli retinici.
 - **Panum:** una tolleranza di fusione può motivare un gate sulla disparità, ma la larghezza e l'anisotropia del gate vanno misurate.
 - **Pascal:** la collinearità delle tre intersezioni dei lati opposti di un esagono inscritto è un vincolo d'incidenza proiettivo sui punti. Il trasporto differenziale locale non sostituisce né dimostra il teorema di Pascal. Distorsioni ottiche e PSF vanno trattate separatamente.
 
-## 7. Audit numerico e limiti
+## 8. Audit numerico e limiti
 
 Lo script `scripts/audits/binocular_orientation_transport.py`:
 1. costruisce i Jacobiani analitici per i due centri oculari;
@@ -87,7 +103,7 @@ Lo script `scripts/audits/binocular_orientation_transport.py`:
 
 I test verificano il differenziale, l'invarianza di scala/sign per le rette, il comportamento del lift orientato e il rifiuto della carta ai poli. Sono test geometrici sintetici, non dati umani.
 
-## 8. Stato epistemico
+## 9. Stato epistemico
 
 - **PROVED (calcolo differenziale):** formula di (Dd_e), differenziale della carta azimut-elevazione e composizione per (J_e).
 - **PROVED (locale, condizionale):** il pullback ricostruisce la coordinata tangente comune quando (J_e) è invertibile.
@@ -95,7 +111,7 @@ I test verificano il differenziale, l'invarianza di scala/sign per le rette, il 
 - **PROPOSAL:** gate congiunto di disparità e orientazione.
 - **OPEN:** scelta/calibrazione della carta retinica fisiologica, corrispondenza epipolare robusta, trattamento delle singolarità con atlas di carte, stima dei parametri di Panum, integrazione con i kernel corticali originali e validazione psicofisica.
 
-## 9. Riproducibilità
+## 10. Riproducibilità
 
 Eseguire:
 ```bash
