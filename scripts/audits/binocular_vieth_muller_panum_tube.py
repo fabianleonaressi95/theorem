@@ -34,17 +34,26 @@ def panum_weight(X,b,f,covariance):
     np.linalg.cholesky(S)
     d=binocular_disparity_residual(X,b,f); m2=float(d@np.linalg.solve(S,d))
     return math.exp(-.5*m2),d,m2
-def local_normal_tube_halfwidth(phi,b,f,covariance,k=1.0,step=1e-5):
-    """First-order scene-space half-width for a k-sigma disparity tube."""
+def local_directional_tube_halfwidth(phi,b,f,covariance,direction,k=1.0,step=1e-5):
+    """First-order scene-space half-width along a chosen unit direction."""
     H=horopter_point(phi,b,f)
-    normal=np.array([math.sin(phi),0.,math.cos(phi)])
-    dp=binocular_disparity_residual(H+step*normal,b,f)
-    dm=binocular_disparity_residual(H-step*normal,b,f)
+    v=np.asarray(direction,float)
+    if v.shape!=(3,) or np.linalg.norm(v)<1e-14: raise ValueError("direction must be a nonzero 3-vector")
+    v=v/np.linalg.norm(v)
+    dp=binocular_disparity_residual(H+step*v,b,f)
+    dm=binocular_disparity_residual(H-step*v,b,f)
     J=(dp-dm)/(2*step)
     precision=np.linalg.inv(np.asarray(covariance,float))
     rate=float(J@precision@J)
-    if rate<=0: raise ValueError("degenerate disparity derivative along horopter normal")
+    if rate<=0: raise ValueError("degenerate disparity derivative along chosen direction")
     return k/math.sqrt(rate),J
+
+def local_normal_tube_halfwidth(phi,b,f,covariance,k=1.0,step=1e-5):
+    normal=np.array([math.sin(phi),0.,math.cos(phi)])
+    return local_directional_tube_halfwidth(phi,b,f,covariance,normal,k,step)
+
+def local_vertical_tube_halfwidth(phi,b,f,covariance,k=1.0,step=1e-5):
+    return local_directional_tube_halfwidth(phi,b,f,covariance,[0.,1.,0.],k,step)
 
 
 def audit():
@@ -58,10 +67,11 @@ def audit():
         H=horopter_point(phi,b,f)
         normal=np.array([math.sin(phi),0.,math.cos(phi)])
         halfwidth,Jn=local_normal_tube_halfwidth(phi,b,f,cov,k=1.0)
+        vertical_halfwidth,Jy=local_vertical_tube_halfwidth(phi,b,f,cov,k=1.0)
         for off in (-.1,0.,.1):
             w,d,m2=panum_weight(H+off*normal,b,f,cov)
             samples.append({"phi":phi,"normal_offset_m":off,"disparity_rad":d.tolist(),"mahalanobis2":m2,"weight":w,
-                            "local_1sigma_halfwidth_m":halfwidth,"normal_disparity_derivative_rad_per_m":Jn.tolist()})
+                            "local_1sigma_horizontal_halfwidth_m":halfwidth,"horizontal_normal_derivative_rad_per_m":Jn.tolist(),"local_1sigma_vertical_halfwidth_m":vertical_halfwidth,"vertical_derivative_rad_per_m":Jy.tolist()})
     return {"classification":"NUMERIC_SYMMETRIC_BINOCULAR_HOROPTER_AUDIT",
       "baseline_m":b,"fixation_distance_m":f,"eye_centres":[CL.tolist(),CR.tolist()],
       "fixation_point":F.tolist(),"circle_centre_xz":[0.,c],"circle_radius_m":r,
