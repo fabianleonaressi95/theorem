@@ -25,7 +25,7 @@ def tangent_frame(eye,fixation):
     f=unit(np.asarray(fixation)-np.asarray(eye))
     up=np.array([0.,1.,0.])
     # horizontal tangent direction chosen so alpha is positive toward +x
-    h=unit(np.array([-f[2],0.,f[0]]))
+    h=unit(np.array([f[2],0.,-f[0]]))
     v=unit(np.cross(f,h))
     return f,h,v
 
