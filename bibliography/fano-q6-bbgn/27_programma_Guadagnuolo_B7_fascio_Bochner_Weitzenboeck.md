@@ -5979,3 +5979,1230 @@ if __name__ == "__main__":
     main()
 
 ````
+
+
+## Script pertinenti in `scripts/audits/` — sorgente integrale (parte 3)
+
+
+### Fonte integrale: `scripts/audits/q6_b7_q6_equivariant_chain_map.py`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/q6_b7_q6_equivariant_chain_map.py
+- Blob SHA-1: `b446803116ca93234e59a7c94ab0ed5bee1a1956`
+- Codice sorgente completo:
+
+````python
+#!/usr/bin/env python3
+"""Exact exchange-equivariant chain map B7 -> Q6."""
+from itertools import combinations
+import sympy as sp
+
+Q = (1, 6, 11, 8, 11, 6, 1)
+
+
+def bipyramid_data():
+    b1, b2 = sp.zeros(9, 21), sp.zeros(21, 14)
+    d0, d1 = sp.zeros(21, 9), sp.zeros(14, 21)
+    for i in range(7):
+        j = (i + 1) % 7
+        b1[2+i, i], b1[2+j, i] = -1, 1
+        b1[0, 7+i], b1[2+i, 7+i] = -1, 1
+        b1[1, 14+i], b1[2+i, 14+i] = -1, 1
+        b2[i, i], b2[7+i, i], b2[7+j, i] = 1, 1, -1
+        b2[i, 7+i], b2[14+i, 7+i], b2[14+j, 7+i] = -1, -1, 1
+        d0[i, 2+i], d0[i, 2+j] = -Q[j], Q[i]
+        d0[7+i, 0], d0[7+i, 2+i] = -Q[i], 3
+        d0[14+i, 1], d0[14+i, 2+i] = -Q[i], 3
+        d1[i, i], d1[i, 7+i], d1[i, 7+j] = 3, Q[j], -Q[i]
+        d1[7+i, i], d1[7+i, 14+i], d1[7+i, 14+j] = -3, -Q[j], Q[i]
+    qv = [3, 3, *Q]
+    qe = [Q[i]*Q[(i+1)%7] for i in range(7)] + [3*Q[i] for i in range(7)]*2
+    qf = [3*Q[i]*Q[(i+1)%7] for i in range(7)]*2
+    a0 = sp.diag(*[sp.Rational(1, x) for x in qv])
+    a1 = sp.diag(*[sp.Rational(1, x) for x in qe])
+    a2 = sp.diag(*[sp.Rational(1, x) for x in qf])
+    j0, j1, j2 = sp.zeros(9), sp.zeros(21), sp.zeros(14)
+    j0[0, 1] = j0[1, 0] = 1
+    for i in range(7):
+        j0[2+i, 2+i] = 1
+        j1[i, i] = 1
+        j1[7+i, 14+i] = j1[14+i, 7+i] = 1
+        j2[i, 7+i] = j2[7+i, i] = -1
+    return b1, b2, d0, d1, (a0, a1, a2), (j0, j1, j2)
+
+
+def cube_cells(k):
+    return [(base, free) for free in combinations(range(6), k)
+            for base in range(64)
+            if not any((base >> i) & 1 for i in free)]
+
+
+def boundary_of_cell(base, free, cell_indices):
+    result = {}
+    for r, axis in enumerate(free):
+        rest = free[:r] + free[r+1:]
+        lower, upper = (base, rest), (base | (1 << axis), rest)
+        result[cell_indices[upper]] = result.get(cell_indices[upper], 0) - (-1)**r
+        result[cell_indices[lower]] = result.get(cell_indices[lower], 0) + (-1)**r
+    return result
+
+
+def swap_base(base):
+    left, right = base & 7, (base >> 3) & 7
+    return right | (left << 3)
+
+
+def map_cell_under_swap(cell):
+    base, free = cell
+    moved = [(axis + 3) % 6 for axis in free]
+    inversions = sum(moved[a] > moved[b]
+                     for a in range(len(moved))
+                     for b in range(a+1, len(moved)))
+    return (swap_base(base), tuple(sorted(moved))), (-1)**inversions
+
+
+def q6_data():
+    cells = [cube_cells(k) for k in range(3)]
+    indices = [{cell: i for i, cell in enumerate(level)} for level in cells]
+    boundaries = [None]
+    for k in (1, 2):
+        matrix = sp.zeros(len(cells[k-1]), len(cells[k]))
+        for col, (base, free) in enumerate(cells[k]):
+            for row, coeff in boundary_of_cell(base, free, indices[k-1]).items():
+                matrix[row, col] = coeff
+        boundaries.append(matrix)
+    swaps = []
+    for k, level in enumerate(cells):
+        matrix = sp.zeros(len(level))
+        for col, cell in enumerate(level):
+            image, sign = map_cell_under_swap(cell)
+            matrix[indices[k][image], col] = sign
+        swaps.append(matrix)
+    return cells, indices, boundaries, swaps
+
+
+def audit_equivariant_chain_map():
+    b1, b2, d0, d1, gauges, js = bipyramid_data()
+    a0, a1, a2 = gauges
+    j0, j1, j2 = js
+    assert b1*b2 == sp.zeros(9, 14)
+    assert d1*d0 == sp.zeros(14, 9)
+    assert b1*j1 == j0*b1 and b2*j2 == j1*b2
+    t0, t1, t2 = a0.inv(), a1.inv(), a2.inv()
+    assert b1*t1 == t0*d0.T
+    assert b2*t2 == t1*d1.T
+    assert t0*j0 == j0*t0 and t1*j1 == j1*t1 and t2*j2 == j2*t2
+
+    cells, indices, qb, swaps = q6_data()
+    q0, q1, q2 = cells
+    qbd1, qbd2 = qb[1], qb[2]
+    s0, s1, s2 = swaps
+    assert qbd1*qbd2 == sp.zeros(64, 240)
+    assert qbd1*s1 == s0*qbd1 and qbd2*s2 == s1*qbd2
+
+    c = sp.zeros(240, 1)
+    for row, coeff in boundary_of_cell(0, (0, 1, 2), indices[2]).items():
+        c[row] = coeff
+    z = c - s2*c
+    assert z != sp.zeros(240, 1)
+    assert qbd2*z == sp.zeros(192, 1)
+    assert s2*z == -z
+    assert sum(1 for value in z if value != 0) == 12
+
+    f0 = sp.zeros(64, 9)
+    f0[0, :] = sp.ones(1, 9)
+    f1 = sp.zeros(192, 21)
+    f2 = sp.zeros(240, 14)
+    f2[:, 0] = z / 2
+    f2[:, 7] = z / 2
+    assert qbd1*f1 == f0*b1
+    assert qbd2*f2 == f1*b2
+    assert s0*f0 == f0*j0
+    assert s1*f1 == f1*j1
+    assert s2*f2 == f2*j2
+
+    fw0, fw1, fw2 = f0*t0, f1*t1, f2*t2
+    assert qbd1*fw1 == fw0*d0.T
+    assert qbd2*fw2 == fw1*d1.T
+    assert s0*fw0 == fw0*j0
+    assert s1*fw1 == fw1*j1
+    assert s2*fw2 == fw2*j2
+
+    fundamental = sp.zeros(14, 1)
+    for i in range(7):
+        fundamental[i] = 1
+        fundamental[7+i] = 1
+    assert b2*fundamental == sp.zeros(21, 1)
+    weighted_fundamental = t2.inv()*fundamental
+    image = fw2*weighted_fundamental
+    assert image == z
+    return {
+        "Q6_cells_C0_C1_C2": (len(q0), len(q1), len(q2)),
+        "anti_invariant_cycle_support": 12,
+        "cycle_is_nonzero": True,
+        "chain_map": True,
+        "exchange_equivariant": True,
+        "weighted_sheaf_gauge_compatible": True,
+        "fundamental_class_image": "boundary(cube_012)-boundary(cube_345)",
+        "target_class_parity": "odd",
+    }
+
+
+if __name__ == "__main__":
+    print(audit_equivariant_chain_map())
+    print("STATUS: all exact chain-map assertions passed")
+
+````
+
+
+### Fonte integrale: `scripts/audits/q6_b7_torsion_parity.py`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/q6_b7_torsion_parity.py
+- Blob SHA-1: `73fca275abab9c3190698e45ca400d10fbf472dd`
+- Codice sorgente completo:
+
+````python
+#!/usr/bin/env python3
+"""Exact parity diagnostic for candidate operators on the B7/Q6 complexes.
+
+This script does NOT define a Cartan torsion operator. It verifies the
+representation-theoretic block rules that any geometrically derived operator
+must satisfy once its exchange covariance has been established.
+"""
+import sympy as sp
+from q6_b7_hodge_lefschetz import bipyramid_swap
+
+
+def projectors(j):
+    eye = sp.eye(j.rows)
+    p_plus = (eye + j) / 2
+    p_minus = (eye - j) / 2
+    assert p_plus*p_plus == p_plus
+    assert p_minus*p_minus == p_minus
+    assert p_plus*p_minus == sp.zeros(j.rows)
+    assert p_plus + p_minus == eye
+    return p_plus, p_minus
+
+
+def parity_components(k, j):
+    """Split K into J-even and J-odd conjugation components."""
+    k_even = (k + j*k*j) / 2
+    k_odd = (k - j*k*j) / 2
+    assert k == k_even + k_odd
+    assert j*k_even*j == k_even
+    assert j*k_odd*j == -k_odd
+    return k_even, k_odd
+
+
+def block(k, p_left, p_right):
+    return p_left*k*p_right
+
+
+def audit_bipyramid_parity():
+    _, j1, j2 = bipyramid_swap()
+    results = []
+    for degree, j, expected_dims in (
+        (1, j1, (14, 7)),
+        (2, j2, (7, 7)),
+    ):
+        pp, pm = projectors(j)
+        dims = (pp.rank(), pm.rank())
+        assert dims == expected_dims
+
+        # A rational generic matrix is decomposed by conjugation parity.
+        k = sp.Matrix(j.rows, j.cols,
+                     lambda r, c: sp.Rational((r + 2)*(c + 1) + (r == c), 7))
+        ke, ko = parity_components(k, j)
+
+        # J-even operators preserve the two parity spaces.
+        assert block(ke, pp, pm) == sp.zeros(j.rows)
+        assert block(ke, pm, pp) == sp.zeros(j.rows)
+
+        # J-odd operators exchange the two parity spaces.
+        assert block(ko, pp, pp) == sp.zeros(j.rows)
+        assert block(ko, pm, pm) == sp.zeros(j.rows)
+
+        # The decomposition is unique under the involution.
+        assert parity_components(ke, j) == (ke, sp.zeros(j.rows))
+        assert parity_components(ko, j) == (sp.zeros(j.rows), ko)
+        results.append({
+            "degree": degree,
+            "cochain_parity_dimensions": dims,
+            "even_operator_off_diagonal_blocks_zero": True,
+            "odd_operator_diagonal_blocks_zero": True,
+            "generic_operator_decomposition_exact": True,
+        })
+    return results
+
+
+def audit_general_selection_rule():
+    # Verify the algebraic selection rule on a minimal 1+1 representation.
+    j = sp.diag(1, -1)
+    pp, pm = projectors(j)
+    k = sp.Matrix([[2, 3], [5, 7]])
+    ke, ko = parity_components(k, j)
+    assert ke == sp.diag(2, 7)
+    assert ko == sp.Matrix([[0, 3], [5, 0]])
+    assert pp*ke*pm == sp.zeros(2)
+    assert pm*ke*pp == sp.zeros(2)
+    assert pp*ko*pp == sp.zeros(2)
+    assert pm*ko*pm == sp.zeros(2)
+    return {
+        "even_part": "preserves + and - sectors",
+        "odd_part": "exchanges + and - sectors",
+        "selection_rule": "exact",
+    }
+
+
+def main():
+    print("B7 parity audit:", audit_bipyramid_parity())
+    print("General selection rule:", audit_general_selection_rule())
+    print("STATUS: all exact parity assertions passed")
+    print("LIMIT: no geometric Cartan torsion operator has been instantiated")
+
+
+if __name__ == "__main__":
+    main()
+
+````
+
+
+### Fonte integrale: `scripts/audits/fano_heawood_bipyramid_dual_audit.py`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/fano_heawood_bipyramid_dual_audit.py
+- Blob SHA-1: `172057509e0a478e87936825b3fc1564589c602d`
+- Codice sorgente completo:
+
+````python
+#!/usr/bin/env python3
+"""Exact standard-library audit: Fano/Heawood versus bipyramid dual."""
+N = 7
+S = (0, 1, 3)
+
+def zeros(m, n):
+    return [[0 for _ in range(n)] for _ in range(m)]
+
+def matmul(a, b):
+    return [[sum(a[i][k] * b[k][j] for k in range(len(b)))
+             for j in range(len(b[0]))] for i in range(len(a))]
+
+def trace_power(a, power):
+    result = [[int(i == j) for j in range(len(a))] for i in range(len(a))]
+    for _ in range(power):
+        result = matmul(result, a)
+    return sum(result[i][i] for i in range(len(a)))
+
+def girth(adj):
+    n = len(adj)
+    best = None
+    for root in range(n):
+        dist = [-1] * n
+        parent = [-1] * n
+        dist[root] = 0
+        queue = [root]
+        for v in queue:
+            for w, edge in enumerate(adj[v]):
+                if not edge:
+                    continue
+                if dist[w] == -1:
+                    dist[w] = dist[v] + 1
+                    parent[w] = v
+                    queue.append(w)
+                elif parent[v] != w and parent[w] != v:
+                    length = dist[v] + dist[w] + 1
+                    if best is None or length < best:
+                        best = length
+    return best
+
+# Fano point-line incidence matrix, rows points, columns lines.
+H = [[int((p - i) % N in S) for i in range(N)] for p in range(N)]
+assert all(sum(row) == 3 for row in H)
+assert all(sum(H[p][i] for p in range(N)) == 3 for i in range(N))
+for p in range(N):
+    for q in range(N):
+        assert sum(H[p][i] * H[q][i] for i in range(N)) == (3 if p == q else 1)
+
+# Heawood graph adjacency: seven point nodes followed by seven line nodes.
+Q = zeros(14, 14)
+for p in range(N):
+    for i in range(N):
+        Q[p][7 + i] = H[p][i]
+        Q[7 + i][p] = H[p][i]
+assert all(sum(row) == 3 for row in Q)
+assert sum(map(sum, Q)) == 42
+assert girth(Q) == 6
+assert trace_power(Q, 4) == 210
+
+# Bipyramid face-edge incidence. Edges: e_i=0..6, t_i=7..13, b_i=14..20.
+# Faces: F_i^+=0..6, F_i^-=7..13.
+B = zeros(14, 21)
+for i in range(N):
+    B[i][i] = 1
+    B[i][7 + i] = 1
+    B[i][7 + (i + 1) % N] = 1
+    B[7 + i][i] = 1
+    B[7 + i][14 + i] = 1
+    B[7 + i][14 + (i + 1) % N] = 1
+assert all(sum(row) == 3 for row in B)
+assert all(sum(B[f][e] for f in range(14)) == 2 for e in range(21))
+
+# Face adjacency: two triangular faces are adjacent when they share an edge.
+BBt = matmul(B, [[B[f][e] for f in range(14)] for e in range(21)])
+D = [[BBt[i][j] - (3 if i == j else 0) for j in range(14)]
+     for i in range(14)]
+assert all(D[i][i] == 0 for i in range(14))
+assert all(D[i][j] == D[j][i] for i in range(14) for j in range(14))
+assert all(sum(row) == 3 for row in D)
+assert sum(map(sum, D)) == 42
+assert girth(D) == 4
+assert trace_power(D, 4) == 266
+
+# Explicit prism description: top and bottom 7-cycles, plus seven rungs.
+D_prism = zeros(14, 14)
+for i in range(N):
+    j = (i + 1) % N
+    D_prism[i][j] = D_prism[j][i] = 1
+    D_prism[7 + i][7 + j] = D_prism[7 + j][7 + i] = 1
+    D_prism[i][7 + i] = D_prism[7 + i][i] = 1
+assert D == D_prism
+
+# Singer shift on points, lines, faces, and the three edge families.
+perm14 = [((i + 1) % N) for i in range(N)] + [7 + ((i + 1) % N) for i in range(N)]
+assert all(Q[i][j] == Q[perm14[i]][perm14[j]]
+           for i in range(14) for j in range(14))
+assert all(D[i][j] == D[perm14[i]][perm14[j]]
+           for i in range(14) for j in range(14))
+# Face-edge incidence is equivariant under the corresponding shifts.
+perm21 = [((i + 1) % N) for i in range(N)]
+perm21 += [7 + ((i + 1) % N) for i in range(N)]
+perm21 += [14 + ((i + 1) % N) for i in range(N)]
+assert all(B[i][e] == B[perm14[i]][perm21[e]]
+           for i in range(14) for e in range(21))
+
+print("PASS: Fano incidence H and Heawood graph Q are exact and 3-regular.")
+print("PASS: Heawood girth=6; trace(Q^4)=210.")
+print("PASS: bipyramid face-edge incidence B has row degree 3, column degree 2.")
+print("PASS: face adjacency D = B B^T - 3I is the 7-prism.")
+print("PASS: prism girth=4; trace(D^4)=266.")
+print("PASS: Singer shift preserves Q, D, and the face-edge incidence B.")
+print("CONCLUSION: Heawood and bipyramid dual graphs are not isomorphic.")
+
+````
+
+
+### Fonte integrale: `scripts/audits/fano_singer_bipyramid_nonisomorphism.py`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/fano_singer_bipyramid_nonisomorphism.py
+- Blob SHA-1: `4652e91a09c501e4a533a6abd052f27d2f7db771`
+- Codice sorgente completo:
+
+````python
+#!/usr/bin/env python3
+"""Exact finite audit: Fano flag graph vs. heptagonal-bipyramid edge graph.
+
+Uses only the Python standard library. Exit status is zero iff all exact
+integer assertions pass. This is a combinatorial graph obstruction; it does
+not model Euclidean rays.
+"""
+
+N = 7
+SHIFTS = (0, 1, 3)
+FLAGS = [(i, a) for i in range(N) for a in range(3)]
+
+
+def flag_point(flag):
+    i, a = flag
+    return (i + SHIFTS[a]) % N
+
+
+def zero_matrix(rows, cols):
+    return [[0 for _ in range(cols)] for _ in range(rows)]
+
+
+def matmul(left, right):
+    rows, inner, cols = len(left), len(right), len(right[0])
+    assert len(left[0]) == inner
+    return [
+        [sum(left[i][k] * right[k][j] for k in range(inner))
+         for j in range(cols)]
+        for i in range(rows)
+    ]
+
+
+def trace_four(matrix):
+    square = matmul(matrix, matrix)
+    fourth = matmul(square, square)
+    return sum(fourth[i][i] for i in range(len(fourth)))
+
+
+# Fano point-line incidence matrix: L_i = {i, i+1, i+3}.
+H = [
+    [int((p - i) % N in SHIFTS) for i in range(N)]
+    for p in range(N)
+]
+assert all(sum(row) == 3 for row in H)
+assert all(sum(H[p][i] for p in range(N)) == 3 for i in range(N))
+for p in range(N):
+    for q in range(N):
+        dot = sum(H[p][i] * H[q][i] for i in range(N))
+        assert dot == (3 if p == q else 1)
+
+# Flag graph: two distinct flags are adjacent iff they share point or line.
+A = zero_matrix(21, 21)
+for r, x in enumerate(FLAGS):
+    for c, y in enumerate(FLAGS):
+        if r != c and (x[0] == y[0] or flag_point(x) == flag_point(y)):
+            A[r][c] = 1
+
+assert all(A[i][j] == A[j][i] for i in range(21) for j in range(21))
+assert all(A[i][i] == 0 for i in range(21))
+assert all(sum(row) == 4 for row in A)
+assert sum(map(sum, A)) == 84
+
+# Singer shift on flags: (i,a) -> (i+1,a).
+shift = [FLAGS.index(((i + 1) % N, a)) for i, a in FLAGS]
+assert sorted(shift) == list(range(21))
+for i in range(21):
+    j = i
+    for _ in range(7):
+        j = shift[j]
+    assert j == i
+for i in range(21):
+    for j in range(21):
+        assert A[i][j] == A[shift[i]][shift[j]]
+
+# Heptagonal bipyramid face-edge incidence matrix.
+# Edge labels: e_i=i, t_i=7+i, b_i=14+i.
+B = zero_matrix(14, 21)
+for i in range(N):
+    B[i][i] = 1
+    B[i][7 + i] = 1
+    B[i][7 + (i + 1) % N] = 1
+    B[7 + i][i] = 1
+    B[7 + i][14 + i] = 1
+    B[7 + i][14 + (i + 1) % N] = 1
+
+assert all(sum(row) == 3 for row in B)
+assert all(sum(B[f][e] for f in range(14)) == 2 for e in range(21))
+
+# Natural edge adjacency: two distinct edges are adjacent iff they lie
+# in a common triangular face.
+C = [
+    [sum(B[f][e] * B[f][g] for f in range(14))
+     - (2 if e == g else 0)
+     for g in range(21)]
+    for e in range(21)
+]
+assert all(C[i][j] == C[j][i] for i in range(21) for j in range(21))
+assert all(C[i][i] == 0 for i in range(21))
+assert all(sum(row) == 4 for row in C)
+assert sum(map(sum, C)) == 84
+
+# The proposed set bijection flag -> bipyramid edge.
+phi = []
+for i, a in FLAGS:
+    if a == 0:
+        phi.append(i)                  # e_i
+    elif a == 1:
+        phi.append(7 + (i + 1) % N)   # t_(i+1)
+    else:
+        phi.append(14 + (i + 3) % N)  # b_(i+3)
+assert sorted(phi) == list(range(21))
+
+# Transport A along phi and check its overlap with C.
+inverse_phi = [phi.index(e) for e in range(21)]
+A_B = [
+    [A[inverse_phi[e]][inverse_phi[g]] for g in range(21)]
+    for e in range(21)
+]
+assert A_B != C
+assert sum(A_B[e][g] != C[e][g]
+           for e in range(21) for g in range(21)) == 84
+assert sum(A_B[e][g] * C[e][g]
+           for e in range(21) for g in range(21)) == 42
+
+# Graph-isomorphism obstruction: trace(A^4) is invariant under permutation
+# conjugacy. The unequal exact integer values rule out every graph isomorphism.
+tr_A4 = trace_four(A)
+tr_C4 = trace_four(C)
+assert tr_A4 == 588
+assert tr_C4 == 644
+assert tr_A4 != tr_C4
+
+print("PASS: Fano incidence matrix and its 21 flags.")
+print("PASS: 4-regular Fano flag graph and order-7 Singer action.")
+print("PASS: bipyramid face-edge incidence and 4-regular edge graph.")
+print("PASS: candidate bijection; overlap = 42, differing entries = 84.")
+print(f"PASS: tr(A^4)={tr_A4}, tr(C^4)={tr_C4}.")
+print("THEOREM: the two adjacency graphs are not isomorphic.")
+
+````
+
+
+### Fonte integrale: `scripts/audits/q6_fano_heawood_cellular_sheaf_bridge.py`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/q6_fano_heawood_cellular_sheaf_bridge.py
+- Blob SHA-1: `aaf7483bfe260c68c27dc3c11926ca90a73b0c01`
+- Codice sorgente completo:
+
+````python
+#!/usr/bin/env python3
+"""Exact finite audit for the Q6–Fano–Heawood coefficient/graph bridge.
+
+Only the Python standard library is used. All matrix ranks and determinants
+are computed over Q with Fraction arithmetic.
+"""
+from fractions import Fraction as F
+from itertools import combinations, product
+
+
+def rank(matrix):
+    a = [[F(x) for x in row] for row in matrix]
+    if not a:
+        return 0
+    m, n = len(a), len(a[0])
+    r = 0
+    for c in range(n):
+        pivot = next((i for i in range(r, m) if a[i][c]), None)
+        if pivot is None:
+            continue
+        a[r], a[pivot] = a[pivot], a[r]
+        z = a[r][c]
+        a[r] = [x / z for x in a[r]]
+        for i in range(m):
+            if i != r and a[i][c]:
+                z = a[i][c]
+                a[i] = [x - z * y for x, y in zip(a[i], a[r])]
+        r += 1
+        if r == m:
+            break
+    return r
+
+
+def determinant(matrix):
+    a = [[F(x) for x in row] for row in matrix]
+    n = len(a)
+    det = F(1)
+    for c in range(n):
+        pivot = next((i for i in range(c, n) if a[i][c]), None)
+        if pivot is None:
+            return F(0)
+        if pivot != c:
+            a[c], a[pivot] = a[pivot], a[c]
+            det = -det
+        z = a[c][c]
+        det *= z
+        for i in range(c + 1, n):
+            if a[i][c]:
+                factor = a[i][c] / z
+                for j in range(c + 1, n):
+                    a[i][j] -= factor * a[c][j]
+                a[i][c] = F(0)
+    return det
+
+
+def matmul(a, b):
+    if not a:
+        return []
+    return [[sum(a[i][k] * b[k][j] for k in range(len(b)))
+             for j in range(len(b[0]))] for i in range(len(a))]
+
+
+def transpose(a):
+    return [list(row) for row in zip(*a)]
+
+
+def fano_data():
+    points = tuple(range(1, 8))
+    lines = sorted({tuple(sorted((a, b, a ^ b)))
+                    for a, b in combinations(points, 2)})
+    assert len(lines) == 7
+    incidence = [[int(p in line) for line in lines] for p in points]
+    return points, lines, incidence
+
+
+def build_audit():
+    points, lines, B = fano_data()
+    Bt = transpose(B)
+    BBt = matmul(B, Bt)
+    expected = [[1 + 2 * int(i == j) for j in range(7)] for i in range(7)]
+    assert BBt == expected
+    assert rank(B) == 7
+    det_b = determinant(B)
+    assert abs(det_b) == 24
+
+    states = tuple(product(range(8), repeat=2))
+    delta = {s: s[0] ^ s[1] for s in states}
+    fibers = {p: [s for s in states if delta[s] == p] for p in range(8)}
+    assert [len(fibers[p]) for p in range(8)] == [8] * 8
+
+    # pi: Q^64 -> Q^7, columns indexed by states and rows by nonzero points.
+    pi = [[int(delta[s] == p) for s in states] for p in points]
+    assert rank(pi) == 7
+    assert sum(delta[s] == 0 for s in states) == 8
+    assert all(len(fibers[p]) == 8 for p in points)
+    assert 8 + 7 * 7 == 57
+
+    # Expanded graph E: seven line vertices, followed by 56 non-diagonal states.
+    nonzero_states = tuple(s for s in states if delta[s] != 0)
+    e_vertices = [("L", i) for i in range(7)] + [("S", s) for s in nonzero_states]
+    e_index = {v: i for i, v in enumerate(e_vertices)}
+    h_vertices = [("P", p) for p in points] + [("L", i) for i in range(7)]
+    h_index = {v: i for i, v in enumerate(h_vertices)}
+
+    e_edges = []
+    for li, line in enumerate(lines):
+        for s in nonzero_states:
+            if delta[s] in line:
+                e_edges.append((li, s))
+    h_edges = [(li, p) for li, line in enumerate(lines) for p in line]
+    assert len(e_vertices) == 63 and len(e_edges) == 168
+    assert len(h_vertices) == 14 and len(h_edges) == 21
+
+    # Oriented boundary: edge column has +1 at point/state and -1 at line.
+    DE = [[0] * len(e_edges) for _ in e_vertices]
+    for j, (li, s) in enumerate(e_edges):
+        DE[e_index[("S", s)]][j] = 1
+        DE[e_index[("L", li)]][j] = -1
+    DH = [[0] * len(h_edges) for _ in h_vertices]
+    for j, (li, p) in enumerate(h_edges):
+        DH[h_index[("P", p)]][j] = 1
+        DH[h_index[("L", li)]][j] = -1
+
+    # q0: expanded vertices -> Heawood vertices; q1: expanded edges -> Heawood edges.
+    q0 = [[0] * len(e_vertices) for _ in h_vertices]
+    for li in range(7):
+        q0[h_index[("L", li)]][e_index[("L", li)]] = 1
+    for s in nonzero_states:
+        q0[h_index[("P", delta[s])]][e_index[("S", s)]] = 1
+    h_edge_index = {edge: i for i, edge in enumerate(h_edges)}
+    e_edge_index = {edge: i for i, edge in enumerate(e_edges)}
+    q1 = [[0] * len(e_edges) for _ in h_edges]
+    for (li, s), j in e_edge_index.items():
+        q1[h_edge_index[(li, delta[s])]][j] = 1
+    assert matmul(q0, DE) == matmul(DH, q1)
+    assert rank(DE) == 62 and rank(DH) == 13
+
+    # Chain section: p -> (p,0), each line fixed; each incidence edge lifted likewise.
+    s0 = [[0] * len(h_vertices) for _ in e_vertices]
+    for p in points:
+        s0[e_index[("S", (p, 0))]][h_index[("P", p)]] = 1
+    for li in range(7):
+        s0[e_index[("L", li)]][h_index[("L", li)]] = 1
+    s1 = [[0] * len(h_edges) for _ in e_edges]
+    for (li, p), jh in h_edge_index.items():
+        je = e_edge_index[(li, (p, 0))]
+        s1[je][jh] = 1
+    assert matmul(q0, s0) == [[int(i == j) for j in range(14)] for i in range(14)]
+    assert matmul(q1, s1) == [[int(i == j) for j in range(21)] for i in range(21)]
+    assert matmul(DE, s1) == matmul(s0, DH)
+
+    return {
+        "Fano_points": 7,
+        "Fano_lines": 7,
+        "Fano_incidence_edges": 21,
+        "BBt": BBt,
+        "rank_B_over_Q": rank(B),
+        "det_B": str(det_b),
+        "abs_det_B": 24,
+        "state_count": 64,
+        "fiber_sizes_delta_0_to_7": [len(fibers[p]) for p in range(8)],
+        "rank_pi_over_Q": rank(pi),
+        "kernel_pi_dimension": 57,
+        "expanded_graph": {"vertices": 63, "edges": 168, "cycle_rank": 106},
+        "Heawood_graph": {"vertices": 14, "edges": 21, "cycle_rank": 8},
+        "boundary_rank_expanded": 62,
+        "boundary_rank_Heawood": 13,
+        "q_chain_map": "PASS exact",
+        "section_chain_map": "PASS exact",
+        "q_after_section": "IDENTITY",
+        "H1_kernel_dimension_over_Q": 98,
+        "coefficient_H2_dimensions_if_b2_Q6_111": {
+            "source": 64 * 111,
+            "target": 7 * 111,
+            "kernel": 57 * 111,
+        },
+        "status": "EXACT_FINITE_BRIDGE_AUDIT",
+    }
+
+
+if __name__ == "__main__":
+    for key, value in build_audit().items():
+        print(f"{key}: {value}")
+
+````
+
+
+### Fonte integrale: `scripts/audits/t380_discrete_cartan_coframe_torsion.py`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/t380_discrete_cartan_coframe_torsion.py
+- Blob SHA-1: `9c037460fa6bcb1db5664740188465a7a23810eb`
+- Codice sorgente completo:
+
+````python
+#!/usr/bin/env python3
+"""T380 exact coframe-torsion audit for the heptagonal bipyramid."""
+from fractions import Fraction
+
+
+ZERO = (Fraction(0), Fraction(0), Fraction(0))
+EZ = (Fraction(0), Fraction(0), Fraction(1))
+
+
+def vadd(a, b):
+    return tuple(x + y for x, y in zip(a, b))
+
+
+def vsub(a, b):
+    return tuple(x - y for x, y in zip(a, b))
+
+
+def vscale(s, a):
+    return tuple(s * x for x in a)
+
+
+def edge_coframe(xu, xv):
+    """Geometric edge vector x(v)-x(u)."""
+    return vsub(xv, xu)
+
+
+def audit(epsilon=Fraction(3, 5)):
+    # Exact rational test embedding. The cochain proof is independent of the
+    # chosen coordinates; these coordinates test telescoping/coboundary signs.
+    vertices = {
+        "ap": (Fraction(0), Fraction(0), Fraction(3)),
+        "am": (Fraction(0), Fraction(0), Fraction(-3)),
+        "v0": (Fraction(1), Fraction(0), Fraction(0)),
+        "v1": (Fraction(2), Fraction(1), Fraction(0)),
+        "v2": (Fraction(1), Fraction(2), Fraction(0)),
+        "v3": (Fraction(-1), Fraction(2), Fraction(0)),
+        "v4": (Fraction(-2), Fraction(1), Fraction(0)),
+        "v5": (Fraction(-2), Fraction(-1), Fraction(0)),
+        "v6": (Fraction(1), Fraction(-2), Fraction(0)),
+    }
+
+    theta0 = {}
+    kappa = {}
+    theta_eps = {}
+    for i in range(7):
+        j = (i + 1) % 7
+        vi, vj = f"v{i}", f"v{j}"
+        theta0[f"e{i}"] = edge_coframe(vertices[vi], vertices[vj])
+        kappa[f"e{i}"] = vscale(epsilon / 7, EZ)
+        theta0[f"n{i}"] = edge_coframe(vertices["ap"], vertices[vi])
+        theta0[f"s{i}"] = edge_coframe(vertices["am"], vertices[vi])
+        kappa[f"n{i}"] = ZERO
+        kappa[f"s{i}"] = ZERO
+        theta_eps[f"e{i}"] = vadd(theta0[f"e{i}"], kappa[f"e{i}"])
+        theta_eps[f"n{i}"] = theta0[f"n{i}"]
+        theta_eps[f"s{i}"] = theta0[f"s{i}"]
+
+    # Geometric coframe has zero sum on every oriented triangular boundary.
+    north_torsion = []
+    south_torsion = []
+    for i in range(7):
+        j = (i + 1) % 7
+        n0 = vadd(vadd(theta0[f"n{i}"], theta0[f"e{i}"]),
+                  vscale(Fraction(-1), theta0[f"n{j}"]))
+        s0 = vadd(vadd(theta0[f"s{j}"], vscale(Fraction(-1), theta0[f"e{i}"])),
+                  vscale(Fraction(-1), theta0[f"s{i}"]))
+        assert n0 == ZERO
+        assert s0 == ZERO
+
+        # Cartan torsion d(theta0+kappa) on the oriented faces.
+        tn = vadd(vadd(theta_eps[f"n{i}"], theta_eps[f"e{i}"]),
+                  vscale(Fraction(-1), theta_eps[f"n{j}"]))
+        ts = vadd(vadd(theta_eps[f"s{j}"], vscale(Fraction(-1), theta_eps[f"e{i}"])),
+                  vscale(Fraction(-1), theta_eps[f"s{i}"]))
+        north_torsion.append(tn)
+        south_torsion.append(ts)
+        assert tn == vscale(epsilon / 7, EZ)
+        assert ts == vscale(-epsilon / 7, EZ)
+
+    north_cap = ZERO
+    south_cap = ZERO
+    for t in north_torsion:
+        north_cap = vadd(north_cap, t)
+    for t in south_torsion:
+        south_cap = vadd(south_cap, t)
+
+    equator_geometric_sum = ZERO
+    equator_full_sum = ZERO
+    for i in range(7):
+        equator_geometric_sum = vadd(equator_geometric_sum, theta0[f"e{i}"])
+        equator_full_sum = vadd(equator_full_sum, theta_eps[f"e{i}"])
+
+    assert equator_geometric_sum == ZERO
+    assert north_cap == vscale(epsilon, EZ)
+    assert south_cap == vscale(-epsilon, EZ)
+    assert vadd(north_cap, south_cap) == ZERO
+    assert equator_full_sum == vscale(epsilon, EZ)
+
+    # Discrete Bianchi: d(d kappa)=0. On this 2-complex it is represented by
+    # the cancellation of the oriented total sphere 2-cochain.
+    assert vadd(north_cap, south_cap) == ZERO
+
+    return {
+        "certificate": "T380_DISCRETE_CARTAN_COFRAME_TORSION",
+        "epsilon": str(epsilon),
+        "rotational_connection": "zero",
+        "rotational_curvature": "zero",
+        "north_face_torsion_each": str(epsilon / 7),
+        "south_face_torsion_each": str(-epsilon / 7),
+        "north_cap_burgers": str(north_cap[2]),
+        "south_cap_burgers": str(south_cap[2]),
+        "equatorial_burgers": str(equator_full_sum[2]),
+        "closed_sphere_total": str(vadd(north_cap, south_cap)[2]),
+        "burgers_vector_nonzero": equator_full_sum != ZERO,
+        "burgers_nonzero_iff_epsilon_nonzero": (equator_full_sum != ZERO) == (epsilon != 0),
+        "singer_equivariance": "EXACT_C7_BY_CYCLIC_EDGE_LABEL_SHIFT_AND_AXIAL_INVARIANCE",
+        "epistemic": {
+            "EXACT_CERTIFICATE": [
+                "geometric_edge_coframe_is_closed",
+                "face_cartan_torsion",
+                "cap_and_equatorial_burgers",
+                "zero_rotational_curvature",
+                "closed_sphere_cancellation",
+            ],
+            "OPEN": [
+                "Jitterbug_hinge_induction",
+                "Jessen_linkage_induction",
+                "full_Fano_GL_3_2_equivariance",
+                "Bochner_Weitzenbock_identity",
+            ],
+        },
+    }
+
+
+if __name__ == "__main__":
+    import json
+    print(json.dumps(audit(), indent=2, sort_keys=True))
+    print("T380 discrete Cartan coframe audit: PASS (exact rational core)")
+
+````
+
+
+### Fonte integrale: `scripts/audits/t381_fano_singer_torsion_reduction.py`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/t381_fano_singer_torsion_reduction.py
+- Blob SHA-1: `9b3eaf255daf29cec187b94f0d2f402a78596ee9`
+- Codice sorgente completo:
+
+````python
+#!/usr/bin/env python3
+"""T381 exact Fano-Singer reduction of the T380 axial torsion mode."""
+from fractions import Fraction
+
+
+N = 7
+D = (0, 1, 3)
+
+
+def zero_matrix(n, m):
+    return [[0 for _ in range(m)] for _ in range(n)]
+
+
+def identity(n):
+    a = zero_matrix(n, n)
+    for i in range(n):
+        a[i][i] = 1
+    return a
+
+
+def transpose(a):
+    return [list(row) for row in zip(*a)]
+
+
+def matmul(a, b):
+    bt = transpose(b)
+    return [[sum(x * y for x, y in zip(row, col)) for col in bt] for row in a]
+
+
+def matvec(a, x):
+    return [sum(v * w for v, w in zip(row, x)) for row in a]
+
+
+def matrix_add(a, b):
+    return [[x + y for x, y in zip(ra, rb)] for ra, rb in zip(a, b)]
+
+
+def matrix_scale(c, a):
+    return [[c * x for x in row] for row in a]
+
+
+def fano_incidence():
+    return [[int((j - k) % N in D) for j in range(N)] for k in range(N)]
+
+
+def singer_shift():
+    # (R x)_i = x_(i-1), indices modulo 7.
+    r = zero_matrix(N, N)
+    for i in range(N):
+        r[i][(i - 1) % N] = 1
+    return r
+
+
+def audit(epsilon=Fraction(3, 5)):
+    m = fano_incidence()
+    mt = transpose(m)
+    r = singer_shift()
+    one = [1] * N
+    eye = identity(N)
+    all_ones = [[1] * N for _ in range(N)]
+    expected_gram = matrix_add(matrix_scale(2, eye), all_ones)
+
+    assert all(sum(row) == 3 for row in m)
+    assert all(sum(row) == 3 for row in mt)
+    assert matmul(m, mt) == expected_gram
+    assert matmul(mt, m) == expected_gram
+    assert matmul(m, r) == matmul(r, m)
+    r7 = identity(N)
+    for _ in range(7):
+        r7 = matmul(r7, r)
+    assert r7 == eye
+
+    t_plus = [epsilon / 7] * N
+    t_minus = [-epsilon / 7] * N
+    mt_plus = matvec(m, t_plus)
+    mt_minus = matvec(m, t_minus)
+    assert mt_plus == [3 * epsilon / 7] * N
+    assert mt_minus == [-3 * epsilon / 7] * N
+    assert matvec(m, [t_plus[i] + t_minus[i] for i in range(N)]) == [0] * N
+
+    # Exact spectral checks on the trivial and sum-zero subspaces.
+    assert matvec(expected_gram, one) == [9] * N
+    sum_zero = [1, -1, 0, 0, 0, 0, 0]
+    assert sum(sum_zero) == 0
+    assert matvec(expected_gram, sum_zero) == [2 * x for x in sum_zero]
+
+    return {
+        "certificate": "T381_FANO_SINGER_TORSION_REDUCTION",
+        "epsilon": str(epsilon),
+        "fano_row_degree": 3,
+        "fano_column_degree": 3,
+        "MMt_equals_MtM_equals_2I_plus_J": True,
+        "singer_order": 7,
+        "fano_incidence_commutes_with_singer": True,
+        "north_cap_after_fano": str(mt_plus[0]),
+        "south_cap_after_fano": str(mt_minus[0]),
+        "uniform_mode_eigenvalue_of_MtM": 9,
+        "sum_zero_mode_eigenvalue_of_MtM": 2,
+        "singular_values_multiplicities": {"3": 1, "sqrt(2)": 6},
+        "north_south_total_after_fano": "0",
+        "ordinary_hodge_laplacian_change_from_T380_only": "0",
+        "bochner_with_nontrivial_metric_contorsion": "OPEN",
+        "exact_arithmetic": True,
+    }
+
+
+if __name__ == "__main__":
+    import json
+    print(json.dumps(audit(), indent=2, sort_keys=True))
+    print("T381 Fano-Singer torsion reduction: PASS (exact integer/rational core)")
+
+````
+
+
+### Fonte integrale: `scripts/audits/q6_fano_b7_audit.py`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/q6_fano_b7_audit.py
+- Blob SHA-1: `3538c1432e215805448dec5ecced148859776bbf`
+- Codice sorgente completo:
+
+````python
+#!/usr/bin/env python3
+"""Exact, dependency-free audit for the combinatorial core of Q6/B7 Dossier 21.
+
+Run:
+    python3 scripts/audits/q6_fano_b7_audit.py
+
+This script checks integer incidence identities, the cyclic flag bijection,
+and the constant rank-7 cellular cochain complex on the 7-gonal bipyramid.
+It deliberately does NOT claim to audit the curved transport model.
+"""
+from fractions import Fraction
+from itertools import combinations
+
+N_VERTICES = 9
+APEX_PLUS, APEX_MINUS = 7, 8
+EQUATOR = tuple(range(7))
+DIFF = {0, 1, 3}
+
+
+def matmul(a, b):
+    return [[sum(a[i][k] * b[k][j] for k in range(len(b)))
+             for j in range(len(b[0]))] for i in range(len(a))]
+
+
+def transpose(a):
+    return [list(col) for col in zip(*a)]
+
+
+def identity(n):
+    return [[int(i == j) for j in range(n)] for i in range(n)]
+
+
+def determinant_bareiss(matrix):
+    a = [row[:] for row in matrix]
+    n = len(a)
+    sign, previous = 1, 1
+    for k in range(n - 1):
+        if a[k][k] == 0:
+            pivot = next((i for i in range(k + 1, n) if a[i][k]), None)
+            if pivot is None:
+                return 0
+            a[k], a[pivot] = a[pivot], a[k]
+            sign *= -1
+        pivot = a[k][k]
+        for i in range(k + 1, n):
+            for j in range(k + 1, n):
+                numerator = a[i][j] * pivot - a[i][k] * a[k][j]
+                assert numerator % previous == 0
+                a[i][j] = numerator // previous
+        for i in range(k + 1, n):
+            a[i][k] = 0
+        previous = pivot
+    return sign * a[n - 1][n - 1]
+
+
+def rank_over_q(matrix):
+    if not matrix:
+        return 0
+    a = [[Fraction(x) for x in row] for row in matrix]
+    m, n = len(a), len(a[0])
+    rank = 0
+    for col in range(n):
+        pivot = next((r for r in range(rank, m) if a[r][col]), None)
+        if pivot is None:
+            continue
+        a[rank], a[pivot] = a[pivot], a[rank]
+        scale = a[rank][col]
+        a[rank] = [x / scale for x in a[rank]]
+        for r in range(m):
+            if r != rank and a[r][col]:
+                factor = a[r][col]
+                a[r] = [a[r][c] - factor * a[rank][c] for c in range(n)]
+        rank += 1
+        if rank == m:
+            break
+    return rank
+
+
+def incidence_matrix():
+    return [[int((i - j) % 7 in DIFF) for j in range(7)]
+            for i in range(7)]
+
+
+def cyclic_permutation():
+    p = [[0] * 7 for _ in range(7)]
+    for i in range(7):
+        p[(i + 1) % 7][i] = 1
+    return p
+
+
+def check_fano():
+    n = incidence_matrix()
+    nt = transpose(n)
+    gram = matmul(n, nt)
+    target = [[2 * int(i == j) + 1 for j in range(7)] for i in range(7)]
+    assert gram == target, "NN^T != 2I + J"
+    assert all(sum(row) == 3 for row in n), "point degree is not 3"
+    assert all(sum(nt_row) == 3 for nt_row in nt), "line size is not 3"
+    det = determinant_bareiss(n)
+    assert abs(det) == 24, f"|det N| != 24: got {det}"
+
+    p = cyclic_permutation()
+    p7 = identity(7)
+    for _ in range(7):
+        p7 = matmul(p, p7)
+    assert p7 == identity(7), "P^7 != I"
+    assert matmul(p, n) == matmul(n, p), "PN != NP"
+    return det
+
+
+def b7_cells():
+    edges = set()
+    for i in EQUATOR:
+        j = (i + 1) % 7
+        edges.add(tuple(sorted((i, j))))
+        edges.add(tuple(sorted((APEX_PLUS, i))))
+        edges.add(tuple(sorted((APEX_MINUS, i))))
+    triangles = set()
+    for i in EQUATOR:
+        j = (i + 1) % 7
+        triangles.add(tuple(sorted((APEX_PLUS, i, j))))
+        triangles.add(tuple(sorted((APEX_MINUS, i, j))))
+    return sorted(edges), sorted(triangles)
+
+
+def check_flag_bijection():
+    # Each edge is sent to one incident point-line pair on the corresponding line.
+    flags = set()
+    edge_images = set()
+    for i in EQUATOR:
+        line = frozenset((i, (i + 1) % 7, (i + 3) % 7))
+        assignments = (
+            (("equator", i), i),
+            (("plus", i), (i + 1) % 7),
+            (("minus", i), (i + 3) % 7),
+        )
+        for edge_label, point in assignments:
+            assert point in line
+            edge_images.add(edge_label)
+            flags.add((point, i))
+    assert len(edge_images) == 21
+    assert len(flags) == 21
+    assert len({(point, line) for point, line in flags}) == 21
+    return len(flags)
+
+
+def cellular_boundary_matrices():
+    edges, triangles = b7_cells()
+    edge_index = {e: k for k, e in enumerate(edges)}
+    d0 = [[0] * N_VERTICES for _ in edges]
+    for k, (u, v) in enumerate(edges):
+        d0[k][u], d0[k][v] = -1, 1
+
+    d1 = [[0] * len(edges) for _ in triangles]
+    for t_idx, (a, b, c) in enumerate(triangles):
+        for coefficient, edge in (
+            (1, (b, c)), (-1, (a, c)), (1, (a, b))
+        ):
+            d1[t_idx][edge_index[edge]] = coefficient
+    return d0, d1
+
+
+def check_constant_rank7():
+    d0, d1 = cellular_boundary_matrices()
+    assert len(d0) == 21 and len(d0[0]) == 9
+    assert len(d1) == 14 and len(d1[0]) == 21
+    assert all(x == 0 for row in matmul(d1, d0) for x in row), "d1*d0 != 0"
+
+    r0, r1 = rank_over_q(d0), rank_over_q(d1)
+    assert (r0, r1) == (8, 13), f"unexpected scalar ranks {(r0, r1)}"
+    # Tensoring with the 7-dimensional constant fibre gives seven copies.
+    R0, R1 = 7 * r0, 7 * r1
+    h0 = 7 * (9 - r0)
+    h1 = 7 * (21 - r0 - r1)
+    h2 = 7 * (14 - r1)
+    assert (R0, R1, h0, h1, h2) == (56, 91, 7, 0, 7)
+    return R0, R1, (h0, h1, h2)
+
+
+def main():
+    det = check_fano()
+    flags = check_flag_bijection()
+    ranks = check_constant_rank7()
+    print("PASS: Fano incidence NN^T = 2I + J")
+    print(f"PASS: det(N) = {det}; |det(N)| = 24")
+    print("PASS: P^7 = I and PN = NP")
+    print(f"PASS: cyclic edge-to-flag bijection ({flags} flags)")
+    print("PASS: B7 cellular boundary d1*d0 = 0")
+    print("PASS: scalar ranks (8, 13); rank-7 ranks (56, 91)")
+    print(f"PASS: rank-7 cohomology dimensions {ranks[2]}")
+    print("NOT AUDITED: curved transport and covariant defect D1^nabla D0^nabla")
+
+
+if __name__ == "__main__":
+    main()
+
+````
