@@ -7044,3 +7044,1409 @@ Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-d
   "flag_complex_note": "max clique in Q6 graph = 2, so the clique/flag complex IS the graph; the cubical complex is the correct cellular structure"
 }
 `````
+
+
+## `audits/Q6_CUP_PRODUCT.json`
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/audits/Q6_CUP_PRODUCT.json · Blob SHA: `ddbb7eeb72d6fa1aa04cdba187c3ed1ea8683a76`
+
+`````json
+{
+  "construction": "tensor product DGA (x)^6 C*(I), interval rules v0^e=e, e^v1=e, Koszul signs",
+  "leibniz_max_err": 3.552713678800501e-15,
+  "leibniz_holds": true,
+  "betti_skeleton": {
+    "0": 1,
+    "1": 0,
+    "2": 111
+  },
+  "cup_algebra_skeleton": {
+    "b1": 0,
+    "nontrivial_products": "none -- H^1 = 0, so the only nonzero cup products are unital; H^2 cup H^2 = 0 (no 4-cells in skeleton)",
+    "cup_of_ker_d1_lands_in_im_d1_max_residual": 2.7755575615628914e-15,
+    "zero_in_cohomology": true
+  },
+  "structural_reason": "For skeleton cocycles a,b in ker d1: d2(a^b) = da^b - a^db = 0 in the FULL complex, so a^b in ker d2 = im d1 (H^2 of ambient cube = 0, contractible).  Hence every cup product of skeleton 1-classes is already exact -- the cup algebra of K^(2) is trivial.  The T201 six-dim channel therefore CANNOT appear as a cup-product constituent on the skeleton; multiplicative structure must live in the bulk (relative cohomology or ker d3 with intersection pairing)."
+}
+`````
+
+
+## `audits/Q6_D6_CONSTRAINED_MULTISEED.json`
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/audits/Q6_D6_CONSTRAINED_MULTISEED.json · Blob SHA: `6b16457e318bffd448820bf25e6ab04e4bbdd8d5`
+
+`````json
+{
+  "epistemic_limits": {
+    "49_sector_mechanism": "NOT_ESTABLISHED",
+    "bootstrap_unit": "synthetic stimuli nested within five independently seeded datasets; this does not replace independent human participants",
+    "human_eye_tracking": "NOT_USED",
+    "neural_data": "NOT_USED",
+    "physiological_claim": "NOT_MADE",
+    "synthetic_only": true
+  },
+  "mean_shared_forman_frobenius_norm": 6.9277383745811605,
+  "mean_test_metrics_across_seeds": {
+    "direction_shared_12_parameter": {
+      "test_log_rmse": 0.16936756991622084,
+      "test_mean_absolute_relative_error": 0.11978840256911441,
+      "test_median_absolute_relative_error": 0.08385966788959795
+    },
+    "edgewise_learned_384_parameter": {
+      "test_log_rmse": 0.17056372622860727,
+      "test_mean_absolute_relative_error": 0.12180281947679894,
+      "test_median_absolute_relative_error": 0.08714168202068115
+    },
+    "ordinary_graph": {
+      "test_log_rmse": 0.16905737649004396,
+      "test_mean_absolute_relative_error": 0.11924040652358499,
+      "test_median_absolute_relative_error": 0.08336306151525429
+    },
+    "orthogonal_spherical_sheaf": {
+      "test_log_rmse": 0.16905343015479818,
+      "test_mean_absolute_relative_error": 0.11924573071939948,
+      "test_median_absolute_relative_error": 0.08338133659339719
+    }
+  },
+  "per_seed": [
+    {
+      "candidate_validation_log_rmse": [
+        {
+          "regularization": 2,
+          "validation_log_rmse": 0.15787880338949767
+        },
+        {
+          "regularization": 1,
+          "validation_log_rmse": 0.15792008796189574
+        },
+        {
+          "regularization": 0.5,
+          "validation_log_rmse": 0.157986911272279
+        },
+        {
+          "regularization": 0.2,
+          "validation_log_rmse": 0.15808754864712612
+        },
+        {
+          "regularization": 0.05,
+          "validation_log_rmse": 0.1581116340462536
+        }
+      ],
+      "metrics": {
+        "direction_shared_12_parameter": {
+          "selected_ridge_alpha": 0.01,
+          "test_log_rmse": 0.1751094209572695,
+          "test_mean_absolute_relative_error": 0.1216440205477592,
+          "test_median_absolute_relative_error": 0.08135599438728226,
+          "validation_log_rmse": 0.15787880338949767
+        },
+        "edgewise_learned_384_parameter": {
+          "selected_ridge_alpha": 0.01,
+          "test_log_rmse": 0.17662986520145274,
+          "test_mean_absolute_relative_error": 0.12340622978744521,
+          "test_median_absolute_relative_error": 0.08604360381736983,
+          "validation_log_rmse": 0.159883994483623
+        },
+        "ordinary_graph": {
+          "selected_ridge_alpha": 0.01,
+          "test_log_rmse": 0.17495153751087772,
+          "test_mean_absolute_relative_error": 0.12139138850070738,
+          "test_median_absolute_relative_error": 0.08190534861501458,
+          "validation_log_rmse": 0.15760481583826985
+        },
+        "orthogonal_spherical_sheaf": {
+          "selected_ridge_alpha": 0.01,
+          "test_log_rmse": 0.17494771193870295,
+          "test_mean_absolute_relative_error": 0.12139312891486145,
+          "test_median_absolute_relative_error": 0.08190027681155498,
+          "validation_log_rmse": 0.15760219671549272
+        }
+      },
+      "operator": {
+        "bochner_min_eigenvalue": -7.859665769012557e-15,
+        "decomposition_reconstruction_error": 0,
+        "direction_t_values": [
+          [
+            0.006558000874804348,
+            0.002362065508227762
+          ],
+          [
+            -0.046596022200732,
+            -0.07466139553887158
+          ],
+          [
+            -0.051484104888273874,
+            -0.05628631805413242
+          ],
+          [
+            0.006846501958994333,
+            0.003373124767141189
+          ],
+          [
+            -0.04493436272102769,
+            -0.07422196603118913
+          ],
+          [
+            -0.050548390936451304,
+            -0.05589207157282833
+          ]
+        ],
+        "edgewise_reference_filter_tau": 0.06394025335796329,
+        "forman_frobenius_norm": 2.6422123639437554,
+        "forman_nonzero_vertex_blocks": 64,
+        "gain_max": 1.0746613955388715,
+        "gain_min": 0.9253386044611284,
+        "laplacian_max_eigenvalue": 12.034784509628606,
+        "laplacian_min_eigenvalue": 6.977305959295603e-15,
+        "parameter_count": 12,
+        "shared_filter_tau": 0.07478322518196664
+      },
+      "sector_49_training_mass_fraction": 0.7841637261820749,
+      "seed": 20261215,
+      "selected_shared_regularization": 2,
+      "selected_validation_log_rmse": 0.15787880338949767,
+      "split_sizes": {
+        "test": 305,
+        "train": 1417,
+        "validation": 303
+      },
+      "stimuli_skipped": 0,
+      "stimuli_used": 2025,
+      "training_states_observed": 58,
+      "training_states_unobserved": 6
+    },
+    {
+      "candidate_validation_log_rmse": [
+        {
+          "regularization": 0.05,
+          "validation_log_rmse": 0.1640521321229637
+        },
+        {
+          "regularization": 0.2,
+          "validation_log_rmse": 0.16413171929585763
+        },
+        {
+          "regularization": 0.5,
+          "validation_log_rmse": 0.1642001679559672
+        },
+        {
+          "regularization": 1,
+          "validation_log_rmse": 0.16424086907368185
+        },
+        {
+          "regularization": 2,
+          "validation_log_rmse": 0.16428744650498794
+        }
+      ],
+      "metrics": {
+        "direction_shared_12_parameter": {
+          "selected_ridge_alpha": 0.01,
+          "test_log_rmse": 0.1717925444208376,
+          "test_mean_absolute_relative_error": 0.11879121251248832,
+          "test_median_absolute_relative_error": 0.07863799045681698,
+          "validation_log_rmse": 0.1640521321229637
+        },
+        "edgewise_learned_384_parameter": {
+          "selected_ridge_alpha": 0.01,
+          "test_log_rmse": 0.1736295567760037,
+          "test_mean_absolute_relative_error": 0.12126218617349044,
+          "test_median_absolute_relative_error": 0.08878422012139428,
+          "validation_log_rmse": 0.16742165777824902
+        },
+        "ordinary_graph": {
+          "selected_ridge_alpha": 0.01,
+          "test_log_rmse": 0.17138347304230628,
+          "test_mean_absolute_relative_error": 0.11804602218203758,
+          "test_median_absolute_relative_error": 0.07793127081623365,
+          "validation_log_rmse": 0.16398846647163007
+        },
+        "orthogonal_spherical_sheaf": {
+          "selected_ridge_alpha": 0.01,
+          "test_log_rmse": 0.17137759230723562,
+          "test_mean_absolute_relative_error": 0.11804430807551337,
+          "test_median_absolute_relative_error": 0.07793831724477117,
+          "validation_log_rmse": 0.16398698899466807
+        }
+      },
+      "operator": {
+        "bochner_min_eigenvalue": -4.884981308350689e-15,
+        "decomposition_reconstruction_error": 0,
+        "direction_t_values": [
+          [
+            0.011797419203445791,
+            -0.016750060029002034
+          ],
+          [
+            -0.19999999999999996,
+            -0.19999999999999996
+          ],
+          [
+            -0.19999999999999996,
+            -0.19999999999999996
+          ],
+          [
+            0.018083984350996174,
+            -0.008591646626715743
+          ],
+          [
+            -0.1984577161352996,
+            -0.19999999999999996
+          ],
+          [
+            -0.19999999999999996,
+            -0.19999999999999996
+          ]
+        ],
+        "edgewise_reference_filter_tau": 0.06400780044703225,
+        "forman_frobenius_norm": 9.751762306669294,
+        "forman_nonzero_vertex_blocks": 64,
+        "gain_max": 1.2,
+        "gain_min": 0.8,
+        "laplacian_max_eigenvalue": 12.320708761805466,
+        "laplacian_min_eigenvalue": 1.7347233998862195e-15,
+        "parameter_count": 12,
+        "shared_filter_tau": 0.07304774566135551
+      },
+      "sector_49_training_mass_fraction": 0.7894001411432604,
+      "seed": 20261216,
+      "selected_shared_regularization": 0.05,
+      "selected_validation_log_rmse": 0.1640521321229637,
+      "split_sizes": {
+        "test": 305,
+        "train": 1417,
+        "validation": 303
+      },
+      "stimuli_skipped": 0,
+      "stimuli_used": 2025,
+      "training_states_observed": 59,
+      "training_states_unobserved": 5
+    },
+    {
+      "candidate_validation_log_rmse": [
+        {
+          "regularization": 0.05,
+          "validation_log_rmse": 0.18159810119994624
+        },
+        {
+          "regularization": 0.2,
+          "validation_log_rmse": 0.18160485715099475
+        },
+        {
+          "regularization": 0.5,
+          "validation_log_rmse": 0.18161078499874453
+        },
+        {
+          "regularization": 1,
+          "validation_log_rmse": 0.18161465083396355
+        },
+        {
+          "regularization": 2,
+          "validation_log_rmse": 0.18162629289223126
+        }
+      ],
+      "metrics": {
+        "direction_shared_12_parameter": {
+          "selected_ridge_alpha": 0.01,
+          "test_log_rmse": 0.15970818251157992,
+          "test_mean_absolute_relative_error": 0.11714462748308334,
+          "test_median_absolute_relative_error": 0.08765873912362195,
+          "validation_log_rmse": 0.18159810119994624
+        },
+        "edgewise_learned_384_parameter": {
+          "selected_ridge_alpha": 0.01,
+          "test_log_rmse": 0.1611739341514085,
+          "test_mean_absolute_relative_error": 0.11814719759225523,
+          "test_median_absolute_relative_error": 0.08658890558168371,
+          "validation_log_rmse": 0.18292991922004312
+        },
+        "ordinary_graph": {
+          "selected_ridge_alpha": 0.01,
+          "test_log_rmse": 0.1592347976657118,
+          "test_mean_absolute_relative_error": 0.11627719361689663,
+          "test_median_absolute_relative_error": 0.0872631211362268,
+          "validation_log_rmse": 0.18150660212370792
+        },
+        "orthogonal_spherical_sheaf": {
+          "selected_ridge_alpha": 0.01,
+          "test_log_rmse": 0.15922703373903102,
+          "test_mean_absolute_relative_error": 0.11628248505328685,
+          "test_median_absolute_relative_error": 0.08732518420513045,
+          "validation_log_rmse": 0.18149970757207126
+        }
+      },
+      "operator": {
+        "bochner_min_eigenvalue": 5.851764385556013e-15,
+        "decomposition_reconstruction_error": 0,
+        "direction_t_values": [
+          [
+            0.012183977614866004,
+            -0.01776887215486861
+          ],
+          [
+            -0.19438868636199041,
+            -0.19999999999999996
+          ],
+          [
+            -0.19999999999999996,
+            -0.19999999999999996
+          ],
+          [
+            0.011903948637478345,
+            -0.031628084239809784
+          ],
+          [
+            -0.19999999999999996,
+            -0.19999999999999996
+          ],
+          [
+            -0.19999999999999996,
+            -0.19999999999999996
+          ]
+        ],
+        "edgewise_reference_filter_tau": 0.06337689038670237,
+        "forman_frobenius_norm": 9.737737644431236,
+        "forman_nonzero_vertex_blocks": 64,
+        "gain_max": 1.2,
+        "gain_min": 0.8,
+        "laplacian_max_eigenvalue": 12.322632137060685,
+        "laplacian_min_eigenvalue": -5.1041527775186485e-15,
+        "parameter_count": 12,
+        "shared_filter_tau": 0.07303634402046484
+      },
+      "sector_49_training_mass_fraction": 0.7821383203952011,
+      "seed": 20261217,
+      "selected_shared_regularization": 0.05,
+      "selected_validation_log_rmse": 0.18159810119994624,
+      "split_sizes": {
+        "test": 305,
+        "train": 1417,
+        "validation": 303
+      },
+      "stimuli_skipped": 0,
+      "stimuli_used": 2025,
+      "training_states_observed": 59,
+      "training_states_unobserved": 5
+    },
+    {
+      "candidate_validation_log_rmse": [
+        {
+          "regularization": 2,
+          "validation_log_rmse": 0.16173014433028204
+        },
+        {
+          "regularization": 1,
+          "validation_log_rmse": 0.1617664670108028
+        },
+        {
+          "regularization": 0.5,
+          "validation_log_rmse": 0.1618403670198487
+        },
+        {
+          "regularization": 0.2,
+          "validation_log_rmse": 0.16187253564021212
+        },
+        {
+          "regularization": 0.05,
+          "validation_log_rmse": 0.1618813718571954
+        }
+      ],
+      "metrics": {
+        "direction_shared_12_parameter": {
+          "selected_ridge_alpha": 0.01,
+          "test_log_rmse": 0.17232506317559595,
+          "test_mean_absolute_relative_error": 0.12252295163988831,
+          "test_median_absolute_relative_error": 0.08784430165816264,
+          "validation_log_rmse": 0.16173014433028204
+        },
+        "edgewise_learned_384_parameter": {
+          "selected_ridge_alpha": 0.0001,
+          "test_log_rmse": 0.17258726649849165,
+          "test_mean_absolute_relative_error": 0.12630632269530367,
+          "test_median_absolute_relative_error": 0.09093846351185363,
+          "validation_log_rmse": 0.16460641780218765
+        },
+        "ordinary_graph": {
+          "selected_ridge_alpha": 0.01,
+          "test_log_rmse": 0.17211018585454044,
+          "test_mean_absolute_relative_error": 0.12220011717577302,
+          "test_median_absolute_relative_error": 0.0862952900927608,
+          "validation_log_rmse": 0.16121037997214638
+        },
+        "orthogonal_spherical_sheaf": {
+          "selected_ridge_alpha": 0.01,
+          "test_log_rmse": 0.17210777633843022,
+          "test_mean_absolute_relative_error": 0.1222102008354071,
+          "test_median_absolute_relative_error": 0.08633053314160408,
+          "validation_log_rmse": 0.16119508645543015
+        }
+      },
+      "operator": {
+        "bochner_min_eigenvalue": -7.218392854555932e-15,
+        "decomposition_reconstruction_error": 0,
+        "direction_t_values": [
+          [
+            -0.00062808429376493,
+            -0.0011611361917607255
+          ],
+          [
+            -0.047720547547519254,
+            -0.07850297909825565
+          ],
+          [
+            -0.05820260110008196,
+            -0.06431126679903393
+          ],
+          [
+            -0.0009800934385748028,
+            -0.0009183574347856882
+          ],
+          [
+            -0.04574260620362297,
+            -0.07481589156516039
+          ],
+          [
+            -0.05391682229418948,
+            -0.06335651655054453
+          ]
+        ],
+        "edgewise_reference_filter_tau": 0.06405942290776392,
+        "forman_frobenius_norm": 2.821092070950647,
+        "forman_nonzero_vertex_blocks": 64,
+        "gain_max": 1.0785029790982557,
+        "gain_min": 0.9214970209017443,
+        "laplacian_max_eigenvalue": 12.039824628404682,
+        "laplacian_min_eigenvalue": -4.010680678517961e-15,
+        "parameter_count": 12,
+        "shared_filter_tau": 0.07475191938233847
+      },
+      "sector_49_training_mass_fraction": 0.7722371206774876,
+      "seed": 20261218,
+      "selected_shared_regularization": 2,
+      "selected_validation_log_rmse": 0.16173014433028204,
+      "split_sizes": {
+        "test": 305,
+        "train": 1417,
+        "validation": 303
+      },
+      "stimuli_skipped": 0,
+      "stimuli_used": 2025,
+      "training_states_observed": 58,
+      "training_states_unobserved": 6
+    },
+    {
+      "candidate_validation_log_rmse": [
+        {
+          "regularization": 0.05,
+          "validation_log_rmse": 0.1862647120702077
+        },
+        {
+          "regularization": 0.5,
+          "validation_log_rmse": 0.18628797149369522
+        },
+        {
+          "regularization": 1,
+          "validation_log_rmse": 0.1862901726125772
+        },
+        {
+          "regularization": 0.2,
+          "validation_log_rmse": 0.18629263747360753
+        },
+        {
+          "regularization": 2,
+          "validation_log_rmse": 0.1863023059627132
+        }
+      ],
+      "metrics": {
+        "direction_shared_12_parameter": {
+          "selected_ridge_alpha": 0.01,
+          "test_log_rmse": 0.1679026385158212,
+          "test_mean_absolute_relative_error": 0.11883920066235289,
+          "test_median_absolute_relative_error": 0.08380131382210587,
+          "validation_log_rmse": 0.1862647120702077
+        },
+        "edgewise_learned_384_parameter": {
+          "selected_ridge_alpha": 0.01,
+          "test_log_rmse": 0.16879800851567978,
+          "test_mean_absolute_relative_error": 0.11989216113550018,
+          "test_median_absolute_relative_error": 0.0833532170711043,
+          "validation_log_rmse": 0.18703069426189453
+        },
+        "ordinary_graph": {
+          "selected_ridge_alpha": 0.01,
+          "test_log_rmse": 0.16760688837678367,
+          "test_mean_absolute_relative_error": 0.11828731114251036,
+          "test_median_absolute_relative_error": 0.08342027691603567,
+          "validation_log_rmse": 0.1862384968745282
+        },
+        "orthogonal_spherical_sheaf": {
+          "selected_ridge_alpha": 0.01,
+          "test_log_rmse": 0.16760703645059113,
+          "test_mean_absolute_relative_error": 0.11829853071792863,
+          "test_median_absolute_relative_error": 0.08341237156392523,
+          "validation_log_rmse": 0.1862370636222407
+        }
+      },
+      "operator": {
+        "bochner_min_eigenvalue": 2.7478019859472624e-15,
+        "decomposition_reconstruction_error": 0,
+        "direction_t_values": [
+          [
+            -0.0059776127969402015,
+            -0.008514140521948266
+          ],
+          [
+            -0.19999999999999996,
+            -0.19999999999999996
+          ],
+          [
+            -0.19999999999999996,
+            -0.19999999999999996
+          ],
+          [
+            -0.003817114409967015,
+            -0.008424070434288833
+          ],
+          [
+            -0.19029608081260413,
+            -0.19999999999999996
+          ],
+          [
+            -0.19999999999999996,
+            -0.19999999999999996
+          ]
+        ],
+        "edgewise_reference_filter_tau": 0.06409631113577674,
+        "forman_frobenius_norm": 9.685887486910868,
+        "forman_nonzero_vertex_blocks": 64,
+        "gain_max": 1.2,
+        "gain_min": 0.8,
+        "laplacian_max_eigenvalue": 12.320286911103025,
+        "laplacian_min_eigenvalue": -4.155129279145699e-15,
+        "parameter_count": 12,
+        "shared_filter_tau": 0.07305024684034925
+      },
+      "sector_49_training_mass_fraction": 0.7762738179251941,
+      "seed": 20261219,
+      "selected_shared_regularization": 0.05,
+      "selected_validation_log_rmse": 0.1862647120702077,
+      "split_sizes": {
+        "test": 305,
+        "train": 1417,
+        "validation": 303
+      },
+      "stimuli_skipped": 0,
+      "stimuli_used": 2025,
+      "training_states_observed": 58,
+      "training_states_unobserved": 6
+    }
+  ],
+  "protocol": {
+    "bootstrap": "hierarchical paired bootstrap over seeds and held-out stimuli",
+    "max_gain_deviation": 0.2,
+    "noise_sigma_rad": 0.05,
+    "observations_per_stimulus": 100,
+    "readout": "same validation-selected ridge protocol as base D6 audit",
+    "regularization_grid": [
+      0.05,
+      0.2,
+      0.5,
+      1,
+      2
+    ],
+    "regularization_selection": "validation log-RMSE only",
+    "restriction_fit": "training only",
+    "seeds": [
+      20261215,
+      20261216,
+      20261217,
+      20261218,
+      20261219
+    ],
+    "shared_parameterization": "six direction classes, two diagonal stalk coordinates per class; 12 total parameters",
+    "split": "70/15/15 by stimulus, independently permuted for each seed",
+    "stimuli_per_seed": 2025,
+    "symmetric_gauge": "A_e=diag(1+t_k), B_e=diag(1-t_k)"
+  },
+  "q6": {
+    "edges": 192,
+    "partition": [
+      1,
+      7,
+      7,
+      49
+    ],
+    "vertices": 64
+  },
+  "scope": "D6 binocular synthetic observations -> Q6 local tangent features -> learned sheaf diffusion -> depth ridge readout",
+  "selected_regularization_by_seed": [
+    2,
+    0.05,
+    0.05,
+    2,
+    0.05
+  ],
+  "shared_minus_reference_relative_error": {
+    "edgewise": {
+      "bootstrap_replicates": 4000,
+      "hierarchical_bootstrap_95_percentile_CI": [
+        -0.003311737300654769,
+        -0.0009783793097922957
+      ],
+      "mean_shared_minus_reference_relative_error": -0.0020144169076845323,
+      "resampling": "seeds with replacement, then test stimuli within each sampled seed"
+    },
+    "graph": {
+      "bootstrap_replicates": 4000,
+      "hierarchical_bootstrap_95_percentile_CI": [
+        0.00031878582241156233,
+        0.0008015481617864923
+      ],
+      "mean_shared_minus_reference_relative_error": 0.0005479960455294097,
+      "resampling": "seeds with replacement, then test stimuli within each sampled seed"
+    },
+    "spherical": {
+      "bootstrap_replicates": 4000,
+      "hierarchical_bootstrap_95_percentile_CI": [
+        0.00030697474604598243,
+        0.0008005878658216675
+      ],
+      "mean_shared_minus_reference_relative_error": 0.0005426718497149299,
+      "resampling": "seeds with replacement, then test stimuli within each sampled seed"
+    }
+  },
+  "status": "NUMERIC_FIVE_SEED_SYNTHETIC_BENCHMARK"
+}
+
+`````
+
+
+## `audits/Q6_D6_LEARNED_BINOCULAR_SHEAF.json`
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/audits/Q6_D6_LEARNED_BINOCULAR_SHEAF.json · Blob SHA: `fb346e28e8dda1b4a0278d664450d9ce574ef4ea`
+
+`````json
+{
+  "status": "NUMERIC_SYNTHETIC_TRAIN_ONLY_LEARNED_SHEAF_BENCHMARK",
+  "scope": "D6 binocular disparity features -> learned Q6 edge restrictions -> depth readout",
+  "protocol": {
+    "stimuli_used": 2025,
+    "stimuli_skipped_nontriangulable": 0,
+    "split": "70/15/15 by stimulus; same deterministic split as base benchmark",
+    "seed": 20261215,
+    "restriction_fit": "training features only; one positive diagonal gain pair per edge and stalk coordinate",
+    "calibration_objective": "min_t sum_train(((1+t)x_u-(1-t)x_v)^2) + 2 lambda_e t^2",
+    "regularization": 0.05,
+    "max_gain_deviation": 0.45,
+    "learned_filter_tau": 0.06394025335796319,
+    "readout": "same validation-selected ridge readout as baseline"
+  },
+  "q6": {
+    "vertices": 64,
+    "edges": 192,
+    "partition": [
+      1,
+      7,
+      7,
+      49
+    ],
+    "training_states_observed": 58,
+    "training_states_unobserved": 6,
+    "sector_49_training_mass_fraction": 0.7841637261820749
+  },
+  "metrics": {
+    "ordinary_graph_diffusion": {
+      "selected_ridge_alpha": 0.01,
+      "test_log_rmse": 0.17495153751087772,
+      "test_mean_absolute_relative_error": 0.12139138850070738,
+      "test_median_absolute_relative_error": 0.08190534861501411,
+      "validation_log_rmse": 0.15760481583826988
+    },
+    "orthogonal_spherical_sheaf": {
+      "selected_ridge_alpha": 0.01,
+      "test_log_rmse": 0.17494771193870293,
+      "test_mean_absolute_relative_error": 0.1213931289148615,
+      "test_median_absolute_relative_error": 0.0819002768115544,
+      "validation_log_rmse": 0.15760219671549272
+    },
+    "learned_nonorthogonal_sheaf": {
+      "selected_ridge_alpha": 0.01,
+      "test_log_rmse": 0.1766298652014527,
+      "test_mean_absolute_relative_error": 0.12340622978744507,
+      "test_median_absolute_relative_error": 0.08604360381737032,
+      "validation_log_rmse": 0.15988399448362298
+    }
+  },
+  "paired_comparisons": {
+    "learned_vs_graph": {
+      "mean_learned_minus_reference": 0.002014841286737703,
+      "median_learned_minus_reference": 0.0006804557408347789,
+      "bootstrap_95_percentile_CI_mean": [
+        0.0009562440245650117,
+        0.0031067374646705686
+      ],
+      "replicates": 2000,
+      "interpretation": "LEARNED_HIGHER_ERROR_IN_THIS_SYNTHETIC_BENCHMARK"
+    },
+    "learned_vs_spherical": {
+      "mean_learned_minus_reference": 0.0020131008725835777,
+      "median_learned_minus_reference": 0.0006891830072009303,
+      "bootstrap_95_percentile_CI_mean": [
+        0.0009555435410845084,
+        0.0031100906498174627
+      ],
+      "replicates": 2000,
+      "interpretation": "LEARNED_HIGHER_ERROR_IN_THIS_SYNTHETIC_BENCHMARK"
+    }
+  },
+  "learned_operator": {
+    "laplacian_min_eigenvalue": 0.06062554809241239,
+    "laplacian_max_eigenvalue": 14.075640191186592,
+    "bochner_min_eigenvalue": -3.552713678800501e-15,
+    "decomposition_reconstruction_error": 0,
+    "forman_frobenius_norm": 40.1594671903704,
+    "forman_nonzero_vertex_blocks": 64,
+    "gain_min": 0.55,
+    "gain_max": 1.45,
+    "mean_absolute_edge_gain_asymmetry": 0.39397368894159007
+  },
+  "forman_localization_diagnostic": {
+    "target": "held-out edge-consistency residual energy, attributed equally to incident vertices",
+    "pearson_correlation_forman_norm_vs_heldout_residual": -0.5279321834221201,
+    "spearman_correlation_forman_norm_vs_heldout_residual": -0.6887820512820512,
+    "interpretation": "DESCRIPTIVE_ONLY; inverse association in this one synthetic split, not causal or physiological"
+  },
+  "epistemic_limits": {
+    "human_validation": "NOT_PERFORMED",
+    "physiological_claim": "NOT_MADE",
+    "learned_restrictions": "synthetic calibration from training-only features; not learned from human eye-tracking or neural data",
+    "forman_localization": "single-split descriptive correlation only",
+    "sector_49_mechanism": "NOT_ESTABLISHED"
+  }
+}
+
+`````
+
+
+## `audits/Q6_D6_SHEAF_BENCHMARK.json`
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/audits/Q6_D6_SHEAF_BENCHMARK.json · Blob SHA: `b26c59a351d45e0135062ead45411da3beabfdb3`
+
+`````json
+{
+  "status": "NUMERIC_SYNTHETIC_BENCHMARK",
+  "scope": "D6 binocular angles -> Q6 states -> graph/sheaf diffusion",
+  "protocol": {
+    "stimuli_requested": 2025,
+    "stimuli_used": 2025,
+    "stimuli_skipped_nontriangulable": 0,
+    "observations_per_stimulus": 100,
+    "noise_sigma_rad": 0.05,
+    "baseline_m": 0.065,
+    "fixation_distance_m": 0.3,
+    "seed": 20261215,
+    "split": "70/15/15 by stimulus",
+    "zone_edges_rad": [
+      0.17213258,
+      0.3258972,
+      0.5186336
+    ],
+    "filter_tau": 0.08333333333333333,
+    "features": "first-order occupancy-weighted local tangent disparity (2D)",
+    "connection": "training-only state frames; spherical Levi-Civita transport",
+    "readout": "ridge; alpha selected on validation set"
+  },
+  "q6": {
+    "vertices": 64,
+    "edges": 192,
+    "partition": [
+      1,
+      7,
+      7,
+      49
+    ],
+    "training_states_observed": 58,
+    "training_states_unobserved": 6,
+    "sector_49_training_mass_fraction": 0.7841637261820749
+  },
+  "continuous_triangulation": {
+    "test_median_absolute_relative_error": 0.10720391706159384,
+    "test_mean_absolute_relative_error": 0.13721235384919017,
+    "mean_valid_ray_fraction": 0.9751475409836066,
+    "valid_stimulus_fraction": 1
+  },
+  "ordinary_graph_diffusion": {
+    "selected_ridge_alpha": 0.01,
+    "validation_log_rmse": 0.15760481583826988,
+    "test_log_rmse": 0.17495153751087772,
+    "test_median_absolute_relative_error": 0.08190534861501411,
+    "test_mean_absolute_relative_error": 0.12139138850070738
+  },
+  "spherical_sheaf_diffusion": {
+    "selected_ridge_alpha": 0.01,
+    "validation_log_rmse": 0.15760219671549272,
+    "test_log_rmse": 0.17494771193870293,
+    "test_median_absolute_relative_error": 0.0819002768115544,
+    "test_mean_absolute_relative_error": 0.1213931289148615
+  },
+  "paired_sheaf_minus_graph_relative_error": {
+    "mean_difference": 0.00000174041415412468,
+    "median_difference": 0.0000036390567142718933,
+    "bootstrap_95_percentile_CI_mean": [
+      -0.0000062366367874073215,
+      0.000008983812512102059
+    ],
+    "bootstrap_replicates": 2000,
+    "interpretation": "NO_DEMONSTRATED_SHEAF_ADVANTAGE"
+  },
+  "sheaf_without_49_sector": {
+    "selected_ridge_alpha": 0.0001,
+    "validation_log_rmse": 0.24588405259842225,
+    "test_log_rmse": 0.2713100221045861,
+    "test_median_absolute_relative_error": 0.14623463129155995,
+    "test_mean_absolute_relative_error": 0.20035116565924568
+  },
+  "sheaf_connection": {
+    "curvature_energy": 0.05088896161167552,
+    "laplacian_min_eigenvalue": 0.00005252601707148578,
+    "laplacian_max_eigenvalue": 11.999947473982928,
+    "energy_identity": "L=delta*delta by construction"
+  },
+  "epistemic_limits": {
+    "human_validation": "NOT_PERFORMED",
+    "physiological_claim": "NOT_MADE",
+    "deep_end_to_end_training": "NOT_IMPLEMENTED",
+    "49_sector_mechanism": "NOT_ESTABLISHED"
+  }
+}
+
+`````
+
+
+## `audits/Q6_DEGREE_ONE_CUBICAL_WEITZENBOECK.json`
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/audits/Q6_DEGREE_ONE_CUBICAL_WEITZENBOECK.json · Blob SHA: `143207ac5acc02fea05c7a4cb3359af0bf492444`
+
+`````json
+{
+  "cases": {
+    "flat": {
+      "bochner_min_eigenvalue": -1.4210854715202004e-14,
+      "cube_face_incidence_count": 960,
+      "d0_shape": [
+        384,
+        128
+      ],
+      "d1_shape": [
+        480,
+        384
+      ],
+      "d1d0_fro": 0.0,
+      "d1d0_holonomy_match_fro": 0.0,
+      "decomposition_error_fro": 0.0,
+      "degree_one_laplacian_shape": [
+        384,
+        384
+      ],
+      "every_face_in_four_cubes": true,
+      "face_cube_incidence_count": 960,
+      "face_holonomy_defect_fro": 0.0,
+      "forman_fro": 39.191835884530846,
+      "forman_min_eigenvalue": 2.0,
+      "incidence_balance": true,
+      "interpretation": {
+        "bochner_forman": "exact block-operator decomposition of the degree-one Laplacian",
+        "cartan_identification": "NOT_ESTABLISHED",
+        "covariant_bianchi_on_3_cells": "see cubical_bianchi audit; lattice identity only",
+        "d1d0": "curvature/holonomy obstruction; zero iff this connection is flat on every square"
+      },
+      "laplacian_min_eigenvalue": 1.9999999999999898,
+      "n_cubes": 160,
+      "n_edges": 192,
+      "n_faces": 240,
+      "n_vertices": 64,
+      "scope": "rank-two orthogonal edge connection on the Q6 cubical 2-skeleton",
+      "status": "NUMERIC_COVARIANT_DEGREE_ONE_AUDIT"
+    },
+    "generic_curved": {
+      "bochner_min_eigenvalue": 1.2039809948654856,
+      "cube_face_incidence_count": 960,
+      "d0_shape": [
+        384,
+        128
+      ],
+      "d1_shape": [
+        480,
+        384
+      ],
+      "d1d0_fro": 16.909960478653595,
+      "d1d0_holonomy_match_fro": 0.0,
+      "decomposition_error_fro": 0.0,
+      "degree_one_laplacian_shape": [
+        384,
+        384
+      ],
+      "every_face_in_four_cubes": true,
+      "face_cube_incidence_count": 960,
+      "face_holonomy_defect_fro": 16.909960478653595,
+      "forman_fro": 19.55257988585561,
+      "forman_min_eigenvalue": -2.0404365167625578,
+      "incidence_balance": true,
+      "interpretation": {
+        "bochner_forman": "exact block-operator decomposition of the degree-one Laplacian",
+        "cartan_identification": "NOT_ESTABLISHED",
+        "covariant_bianchi_on_3_cells": "see cubical_bianchi audit; lattice identity only",
+        "d1d0": "curvature/holonomy obstruction; zero iff this connection is flat on every square"
+      },
+      "laplacian_min_eigenvalue": 1.5847625203072628,
+      "n_cubes": 160,
+      "n_edges": 192,
+      "n_faces": 240,
+      "n_vertices": 64,
+      "scope": "rank-two orthogonal edge connection on the Q6 cubical 2-skeleton",
+      "status": "NUMERIC_COVARIANT_DEGREE_ONE_AUDIT"
+    }
+  },
+  "cubical_bianchi": {
+    "cases": {
+      "flat_so2": {
+        "construction": "six adjacent-swap face loops of the coordinate permutohedron, each holonomy conjugated to the cube lower vertex by P^{-1} H P",
+        "cubes_over_tolerance": 0,
+        "identity_status": "lattice groupoid Bianchi identity; exact for any invertible edge links, verified numerically",
+        "max_residual": 0.0,
+        "mean_residual": 0.0,
+        "n_cubes": 160,
+        "not_identified_with": [
+          "continuum Bianchi identity D_nabla F = 0",
+          "Cartan torsion or curvature",
+          "flatness of the connection"
+        ],
+        "stalk_dimension": 2,
+        "tolerance": 1e-09,
+        "worst_cube_axes": [
+          0,
+          1,
+          2
+        ],
+        "worst_cube_base": 56
+      },
+      "generic_curved_so2": {
+        "construction": "six adjacent-swap face loops of the coordinate permutohedron, each holonomy conjugated to the cube lower vertex by P^{-1} H P",
+        "cubes_over_tolerance": 0,
+        "identity_status": "lattice groupoid Bianchi identity; exact for any invertible edge links, verified numerically",
+        "max_residual": 1.787596980229968e-15,
+        "mean_residual": 5.229090778236472e-16,
+        "n_cubes": 160,
+        "not_identified_with": [
+          "continuum Bianchi identity D_nabla F = 0",
+          "Cartan torsion or curvature",
+          "flatness of the connection"
+        ],
+        "stalk_dimension": 2,
+        "tolerance": 1e-09,
+        "worst_cube_axes": [
+          0,
+          1,
+          5
+        ],
+        "worst_cube_base": 24
+      },
+      "generic_so3": {
+        "construction": "six adjacent-swap face loops of the coordinate permutohedron, each holonomy conjugated to the cube lower vertex by P^{-1} H P",
+        "cubes_over_tolerance": 0,
+        "identity_status": "lattice groupoid Bianchi identity; exact for any invertible edge links, verified numerically",
+        "max_residual": 3.3408176689739725e-15,
+        "mean_residual": 2.0018788368220824e-15,
+        "n_cubes": 160,
+        "not_identified_with": [
+          "continuum Bianchi identity D_nabla F = 0",
+          "Cartan torsion or curvature",
+          "flatness of the connection"
+        ],
+        "stalk_dimension": 3,
+        "tolerance": 1e-09,
+        "worst_cube_axes": [
+          0,
+          3,
+          5
+        ],
+        "worst_cube_base": 0
+      }
+    },
+    "status": "NUMERIC_LATTICE_BIANCHI_ALL_160_CUBES"
+  },
+  "status": "NUMERIC_AUDIT_WITH_EXACT_INCIDENCE_COUNTS"
+}
+
+`````
+
+
+## `audits/Q6_DIRAC_INDEX.json`
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/audits/Q6_DIRAC_INDEX.json · Blob SHA: `c3277e50ade871f609cf3d070fb15b15e432af5d`
+
+`````json
+{
+  "e1_chirality": {
+    "cold": 0.0,
+    "pure_gauge": 0.0,
+    "hot": 0.0,
+    "hot_sym": 0.0
+  },
+  "e3_J1_A1U": {
+    "cold": {
+      "commutator": 15.737282468149493,
+      "relative": 0.11398663135684856
+    },
+    "pure_gauge": {
+      "commutator": 90.08798535656553,
+      "relative": 0.643960077554851
+    },
+    "hot": {
+      "commutator": 105.43927651568222,
+      "relative": 0.7270612321578996
+    },
+    "hot_sym": {
+      "commutator": 100.48793361722561,
+      "relative": 0.6996403066046917
+    }
+  },
+  "e4_e5_dirac": {
+    "cold": {
+      "small_eigs": [
+        1.054811085820274,
+        1.0548110858202748,
+        1.0548110858202748,
+        1.054811085820275,
+        1.0548110858202753,
+        1.0548110858202753,
+        1.0548110858202753,
+        1.0548110858202755
+      ],
+      "chirality_weights_small": [
+        1.682681771697503e-16,
+        3.86843335142828e-16,
+        6.42715047849407e-16,
+        4.225135866176011e-16,
+        2.5760643618255585e-16,
+        6.483528991463317e-16,
+        1.3444106938820255e-16,
+        4.3042826247674526e-16
+      ],
+      "supertrace_t0.5": -1.7474702146535204e-15,
+      "supertrace_t2.0": 1.0912651150240913e-16,
+      "supertrace_t8.0": 6.346997606383427e-19
+    },
+    "pure_gauge": {
+      "small_eigs": [
+        1.2247448713915838,
+        1.2247448713915852,
+        1.2247448713915852,
+        1.2247448713915852,
+        1.2247448713915854,
+        1.2247448713915856,
+        1.2247448713915856,
+        1.2247448713915856
+      ],
+      "chirality_weights_small": [
+        3.157196726277789e-16,
+        1.1345091532888318e-15,
+        -4.198030811863873e-16,
+        -5.0133508455729725e-16,
+        6.418476861114186e-17,
+        1.061650767297806e-15,
+        8.153200337090993e-17,
+        3.365363543395006e-16
+      ],
+      "supertrace_t0.5": 1.0994127470054104e-15,
+      "supertrace_t2.0": 1.1587725100780062e-16,
+      "supertrace_t8.0": 1.4300388844976234e-20
+    },
+    "hot": {
+      "small_eigs": [
+        0.022013529150718227,
+        0.0220135291507186,
+        0.02201352915071869,
+        0.022013529150718754,
+        0.022013529150718768,
+        0.022013529150718796,
+        0.022013529150718844,
+        0.022013529150718896
+      ],
+      "chirality_weights_small": [
+        -4.0245584642661925e-15,
+        1.7014167852380524e-14,
+        2.2239154962022667e-15,
+        7.91033905045424e-16,
+        -5.835609773185979e-15,
+        -1.426636586643326e-14,
+        -3.4555691641457997e-15,
+        4.98212582300539e-15
+      ],
+      "supertrace_t0.5": -4.841175915226607e-15,
+      "supertrace_t2.0": -2.053002638216695e-15,
+      "supertrace_t8.0": 1.0570118028701717e-15
+    },
+    "hot_sym": {
+      "small_eigs": [
+        0.07029595516539455,
+        0.07029595516539518,
+        0.0702959551653952,
+        0.07029595516539523,
+        0.07029595516539534,
+        0.07029595516539534,
+        0.07029595516539537,
+        0.07029595516539543
+      ],
+      "chirality_weights_small": [
+        -3.382710778154774e-16,
+        1.3877787807814457e-16,
+        -2.732189474663471e-16,
+        -2.1096405872222945e-15,
+        1.9567680809018384e-15,
+        2.2551405187698492e-15,
+        -2.1076890233118206e-15,
+        1.7555401576885288e-15
+      ],
+      "supertrace_t0.5": -1.834613699422837e-15,
+      "supertrace_t2.0": -1.764380173634846e-18,
+      "supertrace_t8.0": 2.7759891392722444e-15
+    }
+  },
+  "e6_dt": {
+    "cold": {
+      "n_nonzero": 0,
+      "histogram": {
+        "0": 160
+      }
+    },
+    "pure_gauge": {
+      "n_nonzero": 0,
+      "histogram": {
+        "0": 160
+      }
+    },
+    "hot": {
+      "n_nonzero": 82,
+      "histogram": {
+        "-2": 2,
+        "-1": 39,
+        "0": 78,
+        "1": 37,
+        "2": 4
+      }
+    },
+    "hot_sym": {
+      "n_nonzero": 54,
+      "histogram": {
+        "-2": 1,
+        "-1": 26,
+        "0": 106,
+        "1": 26,
+        "2": 1
+      }
+    }
+  }
+}
+
+`````
+
+
+## `audits/Q6_DISCRETE_CARTAN_AUDIT.json`
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/audits/Q6_DISCRETE_CARTAN_AUDIT.json · Blob SHA: `40a6bd036826abfaf42051c84c787e831212d879`
+
+`````json
+{
+  "status": "FINITE_SPATIAL_DISCRETE_CARTAN_CANDIDATE_GAUGE_COVARIANCE_AUDITED",
+  "origin": {
+    "carrier": "64 six-bit I Ching hexagrams",
+    "adjacency": "single-line flip / Hamming distance one",
+    "vertices": 64,
+    "edges": 192,
+    "degree": 6,
+    "square_faces": 240,
+    "seed_sha256": "6a158cb30a671a5c994d8ab223e9283b57ac703808041d46e67f286126e419cf",
+    "edge_sha256": "da7854ca655577b629dc508208918326fde1d50563485f953ea0fdc1b2fb78e8"
+  },
+  "discrete_geometry": {
+    "coframe": "theta_(g->h) = E_g (X_h-X_g), source orthonormal frame",
+    "connection": "U_(g->h) = shortest SO(3) radial rotation",
+    "face_torsion": "developed boundary closure defect sum_i P_i^{-1} theta_i",
+    "face_curvature": "ordered face holonomy U_3 U_2 U_1 U_0",
+    "link_orthogonality_max": 2.0890611678812595e-15,
+    "link_determinant_residual_max": 1.4432899320127035e-15,
+    "torsion_norm": {
+      "mean": 1.8525813160054148,
+      "rms": 2.364804814473499,
+      "max": 5.957710833788747,
+      "p95": 5.095047299270552
+    },
+    "curvature_angle_radians": {
+      "mean": 0.6692474408678497,
+      "rms": 1.0062929279515107,
+      "max": 3.020912654710447,
+      "p95": 2.1407209800090423
+    },
+    "faces_with_both_nonzero": 236
+  },
+  "gauge_covariance": {
+    "deterministic_seed": 20261127,
+    "torsion_covariance_max": 5.760335218184685e-15,
+    "curvature_conjugation_max": 2.1652469311575958e-15
+  },
+  "epistemic_limits": [
+    "finite spatial SO(3) construction only",
+    "no Lorentzian Spin(1,3) or physical time leg",
+    "no teleparallel flat representative",
+    "no discrete non-Abelian cube Bianchi audit",
+    "no common variational action",
+    "no continuum Cartan or Mosco convergence theorem"
+  ],
+  "ci": {
+    "workflow": "Q6 face-cochain Green-Kubo audit",
+    "run_number": 43,
+    "run_id": 46059768375,
+    "conclusion": "success",
+    "url": "https://github.com/fabianleonaressi95/theorem/actions/runs/46059768375"
+  }
+}
+
+`````
+
+
+## `audits/Q6_FULL_CUBICAL_HODGE_AUDIT.json`
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/audits/Q6_FULL_CUBICAL_HODGE_AUDIT.json · Blob SHA: `7ab147d8f10ae3897307d6b9736d00d246519c55`
+
+`````json
+{
+  "model": "standard cubical 6-cube",
+  "convention": "D_k: C^k -> C^(k+1); rows=(k+1)-cells, columns=k-cells",
+  "cell_dimensions": [
+    64,
+    192,
+    240,
+    160,
+    60,
+    12,
+    1
+  ],
+  "coboundary_shapes": {
+    "0": [
+      192,
+      64
+    ],
+    "1": [
+      240,
+      192
+    ],
+    "2": [
+      160,
+      240
+    ],
+    "3": [
+      60,
+      160
+    ],
+    "4": [
+      12,
+      60
+    ],
+    "5": [
+      1,
+      12
+    ]
+  },
+  "coboundary_ranks": {
+    "1": 63,
+    "2": 129,
+    "3": 111,
+    "4": 49,
+    "5": 11,
+    "6": 1
+  },
+  "D_squared_zero": {
+    "D2D1": true,
+    "D3D2": true,
+    "D4D3": true,
+    "D5D4": true,
+    "D6D5": true
+  },
+  "betti_numbers": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "hodge_decomposition": {
+    "1": {
+      "spectrum": {
+        "2": 6,
+        "4": 30,
+        "6": 60,
+        "8": 60,
+        "10": 30,
+        "12": 6
+      },
+      "exact_dimension": 63,
+      "coexact_dimension": 129,
+      "harmonic_dimension": 0
+    },
+    "2": {
+      "spectrum": {
+        "4": 15,
+        "6": 60,
+        "8": 90,
+        "10": 60,
+        "12": 15
+      },
+      "exact_dimension": 129,
+      "coexact_dimension": 111,
+      "harmonic_dimension": 0
+    },
+    "3": {
+      "spectrum": {
+        "6": 20,
+        "8": 60,
+        "10": 60,
+        "12": 20
+      },
+      "exact_dimension": 111,
+      "coexact_dimension": 49,
+      "harmonic_dimension": 0
+    },
+    "4": {
+      "spectrum": {
+        "8": 15,
+        "10": 30,
+        "12": 15
+      },
+      "exact_dimension": 49,
+      "coexact_dimension": 11,
+      "harmonic_dimension": 0
+    },
+    "5": {
+      "spectrum": {
+        "10": 6,
+        "12": 6
+      },
+      "exact_dimension": 11,
+      "coexact_dimension": 1,
+      "harmonic_dimension": 0
+    }
+  },
+  "metric": "unit weights; cubical cells orthonormal",
+  "status": {
+    "incidence_and_ranks": "EXACT",
+    "unit_weight_hodge_spectra": "EXACT (product formula)",
+    "PSU_geometric_identification": "OPEN",
+    "Lorentzian_or_physical_Hodge_star": "OPEN",
+    "gauge_covariant_C2_C3_extension": "OPEN",
+    "PSU_AntiTwin_throat_matching": "OPEN"
+  }
+}
+
+`````
