@@ -131,18 +131,20 @@ def run():
     results={}
     for mode in ("ideal","constant"):
         image,coords=render_isoplanatic(curve,mode)
-        recovered=np.asarray([centroid_near(image,coords[j]) for j in ids])
+        recovered_all=np.asarray([centroid_near(image,coords[j],radius=3) for j in range(len(coords))])
+        recovered=recovered_all[ids]
         results[mode]={
           "landmark_rms_error_px":float(np.sqrt(np.mean(np.sum((recovered-truth)**2,axis=1)))),
           "pascal_residual":pascal_residual_xy(recovered),
-          "conic_fit_residual":conic_fit_residual(recovered)
+          "conic_fit_residual_all_contour_samples":conic_fit_residual(recovered_all)
         }
     image,coords,ncache=render_field_dependent(curve)
-    recovered=np.asarray([centroid_near(image,coords[j]) for j in ids])
+    recovered_all=np.asarray([centroid_near(image,coords[j],radius=3) for j in range(len(coords))])
+    recovered=recovered_all[ids]
     results["field_varying"]={
       "landmark_rms_error_px":float(np.sqrt(np.mean(np.sum((recovered-truth)**2,axis=1)))),
       "pascal_residual":pascal_residual_xy(recovered),
-      "conic_fit_residual":conic_fit_residual(recovered),
+      "conic_fit_residual_all_contour_samples":conic_fit_residual(recovered_all),
       "field_psf_cache_entries":ncache
     }
     return {
