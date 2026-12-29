@@ -143,3 +143,25 @@ I teoremi attualmente individuati in `theorems/` sono prevalentemente riferiti a
 ## F. Materiale precedente incluso
 
 Le sezioni B1–B8 ricostruiscono il contenuto sostanziale dei dossier B7 precedenti 7–14 e 18–21, più il confronto 25, con le formule e le cautele necessarie a renderlo leggibile senza accesso alla cronologia della chat. Per la riproduzione integrale dei dati, usare gli script `scripts/audits/b7_*.py`, i JSON corrispondenti in `audits/` e i dossier storici nella [cartella del progetto](https://github.com/fabianleonaressi95/theorem/tree/docs/fano-q6-bbgn-dossier-completion/bibliography/fano-q6-bbgn). Il presente testo è una sintesi tecnica autonoma, non una trascrizione letterale dei file storici.
+
+
+
+## Appendici documentali integrali e riferimenti di verifica
+
+Le fonti precedenti non sono sostituite da riassunti: le trascrizioni integrali sono raccolte nei tre archivi seguenti, con percorso originale, URL GitHub e SHA del blob per ogni singolo file.
+
+- [Dossier numerati 01–25, copia integrale](29_materiali_integrali_dossier_01_25.md). Per il filone B7: dossier 01, 05, 07–14, 18–21 e 25; consultare anche 14 per il ponte B7→BGTD→Cartan→Q6.
+- [Script pertinenti di scripts/audits, copia integrale](30_materiali_integrali_scripts_audits.md): 91 sorgenti tra Python, GAP e shell. Partire da b7_intrinsic_sheaf_exact_verify.py, b7_orbits_and_selection_principle.py, b7_uniqueness_isometry_gauge_audit.py, b7_cartan_coframe_and_exact_gauge.py, b7_covariant_cartan_sheaf_connection.py, b7_dirac_index_*, b7_nilpotency_defect_theorem_audit.py, b7_to_q6_cartan_torsion_bridge.py, q6_b7_* e heptagonal_bipyramid_hodge_audit.py.
+- [Certificati JSON di audits, copia integrale](31_materiali_integrali_audits_json.md): 46 file JSON, ciascuno con link e SHA alla sorgente.
+
+### Orientamento nel repository dei teoremi
+- [T114 — Q6 gauge-covariant cubical Dirac–Kähler](../../theorems/T114-q6-gauge-covariant-cubical-dirac-kaehler.md)
+- [T190 — Q6 discrete Cartan](../../theorems/T190-q6-discrete-cartan-rt.md)
+- [T197 — Q6 cubical complex and Hodge](../../theorems/T197-q6-cubical-complex-hodge.md)
+- [T198 — bulk–boundary Hodge](../../theorems/T198-q6-bulk-boundary-hodge.md)
+- [T199 — symmetry representation](../../theorems/T199-q6-symmetry-representation.md)
+- [T200 — positivity and spectral gap](../../theorems/T200-q6-positivity-spectral.md)
+- [T201 — kernel/mixed-sector identification](../../theorems/T201-q6-kernel-mixed-identification.md)
+- [T202 — cup product](../../theorems/T202-q6-cup-product.md)
+
+Distinguere sempre il complesso cellulare piatto dal complesso covariante curvo: un difetto di nilpotenza covariante è un difetto di curvatura/trasporto, non un errore nella relazione d²=0 dell'incidenza ordinaria.
