@@ -54,7 +54,7 @@ def endpoint(label, vectors, eps, mu):
       "count_computed_below_mu":int(np.sum(vals<float(mu))),
       "nearest_below_mu":float(vals[vals<float(mu)][-1]) if np.any(vals<float(mu)) else None,
       "nearest_above_mu":float(vals[vals>float(mu)][0]) if np.any(vals>float(mu)) else None,
-      "min_metric_eigenvalue":float(min(np.linalg.eigvalsh((np.eye(4)+float(eps)*S)[np.ix_([0,1,2,3],[0,1,2,3])]))),
+      "min_ambient_metric_eigenvalue":float(np.min(np.linalg.eigvalsh(H))),
       "solver":"scipy eigsh generalized symmetric shift-invert"
     }
 
