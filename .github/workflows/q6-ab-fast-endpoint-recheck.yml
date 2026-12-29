@@ -1,0 +1,37 @@
+name: Q6 A-B fast endpoint spectral recheck
+on:
+  push:
+    branches:
+      - audit/q6-ab-crossing-fast-endpoint
+    paths:
+      - "scripts/audits/q6_freudenthal_ab_fast_endpoint_recheck.py"
+      - "scripts/audits/q6_freudenthal_ab_exact_audit.py"
+      - "scripts/audits/q6_freudenthal_ab_spectral_audit.py"
+      - ".github/workflows/q6-ab-fast-endpoint-recheck.yml"
+  pull_request:
+    branches:
+      - docs/fano-q6-bbgn-dossier-completion
+    paths:
+      - "scripts/audits/q6_freudenthal_ab_fast_endpoint_recheck.py"
+      - "scripts/audits/q6_freudenthal_ab_exact_audit.py"
+      - "scripts/audits/q6_freudenthal_ab_spectral_audit.py"
+      - ".github/workflows/q6-ab-fast-endpoint-recheck.yml"
+permissions:
+  contents: read
+jobs:
+  fast-endpoint-recheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install sympy scipy numpy
+      - name: Recompute endpoint eigenvalues
+        run: python scripts/audits/q6_freudenthal_ab_fast_endpoint_recheck.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: q6-ab-fast-endpoint-recheck
+          path: audits/Q6_FREUDENTHAL_AB_FAST_ENDPOINT_RECHECK.json
+          if-no-files-found: error
