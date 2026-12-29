@@ -20,7 +20,7 @@ img{max-width:100%;height:auto}hr{border:0;border-top:1px solid #dfe3e8;margin:2
  #toolbar,#indice{display:none!important}
  main{display:block;width:auto;max-width:none;margin:0;padding:0;box-shadow:none;border:0;border-radius:0;overflow:visible}
  h1{break-before:page;page-break-before:always}
- h1:first-child{break-before:auto;page-break-before:auto}
+ h1:first-child{break-before:auto;page-break-before:auto}\n h1 + h2{break-before:avoid-page;page-break-before:auto}
  h2{break-before:page;page-break-before:always}
  h1,h2,h3,h4{break-after:avoid-page;page-break-after:avoid;break-inside:avoid-page}
  p,li{orphans:3;widows:3}
@@ -47,7 +47,7 @@ window.addEventListener('load',function(){
  const headings=Array.from(root.querySelectorAll('h1,h2,h3'));
  headings.forEach((h,i)=>{if(!h.id)h.id='sezione-'+(i+1)});
  const nav=document.getElementById('indice');
- headings.forEach(h=>{const a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;a.className='livello-'+h.tagName.slice(1);a.addEventListener('click',()=>{nav.hidden=true;document.getElementById('indice-btn').setAttribute('aria-expanded','false')});nav.appendChild(a)});
+ headings.forEach(h=>{const a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;a.className='niveau-'+h.tagName.slice(1);a.addEventListener('click',()=>{nav.hidden=true;document.getElementById('indice-btn').setAttribute('aria-expanded','false')});nav.appendChild(a)});
  document.getElementById('status').textContent=md.length.toLocaleString('it-IT')+' caratteri · testo integrale';
  document.addEventListener('fullscreenchange',()=>{document.getElementById('fullscreen-btn').textContent=document.fullscreenElement?'ESCI DA SCHERMO INTERO':'SCHERMO INTERO'});
  if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([root]);
