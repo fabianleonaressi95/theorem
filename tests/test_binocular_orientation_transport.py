@@ -3,8 +3,9 @@ import unittest
 import numpy as np
 
 from scripts.audits.binocular_orientation_transport import (
-    angular_chart, finite_difference_jacobian, projective_angle_difference,
-    pullback_orientation, retinal_jacobian, retinal_orientation, unit,
+    angular_chart, binocular_compatibility_gate, binocular_orientation_disagreement,
+    finite_difference_jacobian, projective_angle_difference, pullback_orientation,
+    retinal_jacobian, retinal_orientation, unit,
 )
 
 
@@ -50,6 +51,43 @@ class BinocularOrientationTransportTests(unittest.TestCase):
             self.assertLess(projective_angle_difference(
                 math.atan2(recovered[1], recovered[0]),
                 math.atan2(eta[1], eta[0])), 1e-10)
+
+    def test_scene_frame_comparison_removes_chart_angle_difference(self):
+        eta = np.array([1.0, 0.7])
+        JL = retinal_jacobian(self.X, self.CL, self.B)
+        JR = retinal_jacobian(self.X, self.CR, self.B)
+        # Retinal vectors are the projections of the same scene tangent.
+        disagreement = binocular_orientation_disagreement(JL, JL @ eta, JR, JR @ eta)
+        self.assertLess(disagreement, 1e-10)
+
+    def test_joint_panums_gate_is_one_at_zero_disparity_and_same_line(self):
+        eta = np.array([1.0, 0.7])
+        JL = retinal_jacobian(self.X, self.CL, self.B)
+        JR = retinal_jacobian(self.X, self.CR, self.B)
+        result = binocular_compatibility_gate(
+            [0.0, 0.0], np.diag([0.01, 0.02]), JL, JL @ eta, JR, JR @ eta, 0.2
+        )
+        self.assertAlmostEqual(result["gate"], 1.0, places=12)
+
+    def test_joint_gate_decreases_with_scene_orientation_mismatch(self):
+        JL = retinal_jacobian(self.X, self.CL, self.B)
+        JR = retinal_jacobian(self.X, self.CR, self.B)
+        vL = JL @ np.array([1.0, 0.0])
+        vR = JR @ np.array([0.0, 1.0])
+        result = binocular_compatibility_gate(
+            [0.0, 0.0], np.eye(2), JL, vL, JR, vR, 0.1
+        )
+        self.assertLess(result["gate"], 1.0)
+        self.assertGreater(result["scene_orientation_disagreement_rad"], 0.5)
+
+    def test_joint_gate_rejects_non_positive_definite_covariance(self):
+        JL = retinal_jacobian(self.X, self.CL, self.B)
+        JR = retinal_jacobian(self.X, self.CR, self.B)
+        with self.assertRaises(ValueError):
+            binocular_compatibility_gate(
+                [0.0, 0.0], [[1.0, 0.0], [0.0, 0.0]],
+                JL, JL @ [1.0, 0.0], JR, JR @ [1.0, 0.0], 0.2
+            )
 
     def test_vertical_pole_chart_is_rejected(self):
         with self.assertRaises(ValueError):
