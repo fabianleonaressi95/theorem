@@ -1,9 +1,19 @@
 name: Q6 A-B ambient metric perturbation audit
 
 on:
+  pull_request:
+    branches:
+      - docs/fano-q6-bbgn-dossier-completion
+    paths:
+      - "scripts/audits/q6_freudenthal_ab_metric_perturbation_audit.py"
+      - "scripts/audits/q6_freudenthal_ab_spectral_audit.py"
+      - "scripts/audits/q6_freudenthal_ab_exact_audit.py"
+      - "audits/Q6_FREUDENTHAL_AB_EXACT.json"
+      - ".github/workflows/q6-freudenthal-ab-metric-perturbations.yml"
   push:
     branches:
       - audit/q6-fano-subspace-sheaves-ab
+      - audit/q6-freudenthal-ab-dense-scan
     paths:
       - "scripts/audits/q6_freudenthal_ab_metric_perturbation_audit.py"
       - "scripts/audits/q6_freudenthal_ab_spectral_audit.py"
