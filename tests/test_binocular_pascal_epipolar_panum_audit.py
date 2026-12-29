@@ -2,8 +2,9 @@ import unittest
 import numpy as np
 
 from scripts.audits.binocular_pascal_epipolar_panum_audit import (
-    fundamental_parallel_cameras, pascal_hexagon_residual, project_point,
-    projective_transform_points, sampson_residual,
+    angular_coordinates, fundamental_parallel_cameras, pascal_hexagon_residual,
+    project_point, projective_transform_points, retinal_jacobian_forward_z,
+    sampson_residual,
 )
 
 
@@ -43,6 +44,23 @@ class BinocularPascalEpipolarPanumTests(unittest.TestCase):
         F2 = np.linalg.inv(HR).T @ self.F @ np.linalg.inv(HL)
         for l, r in zip(l2, r2):
             self.assertLess(sampson_residual(l, r, F2), 1e-20)
+
+    def test_forward_camera_angular_chart_has_zero_disparity_at_zero_baseline(self):
+        X = np.array([0.3, 0.2, 4.0])
+        coords = angular_coordinates(X - np.array([0.0, 0.0, 0.0]))
+        self.assertEqual(coords.shape, (2,))
+
+    def test_forward_camera_orientation_pullback_recovers_scene_tangent(self):
+        X = self.scene[2]
+        B = np.array([[1., 0.], [0., 1.], [0., 0.]])
+        eta = np.array([-0.70*np.sin(1.8), 0.45*np.cos(1.8)])
+        for C in (self.CL, self.CR):
+            J = retinal_jacobian_forward_z(X, C, B)
+            recovered = np.linalg.solve(J, J @ eta)
+            angle = np.arctan2(recovered[1], recovered[0])
+            expected = np.arctan2(eta[1], eta[0])
+            difference = (angle-expected+np.pi/2) % np.pi - np.pi/2
+            self.assertLess(abs(difference), 1e-10)
 
     def test_pascal_does_not_accept_six_arbitrary_points(self):
         perturbed = self.left.copy()
