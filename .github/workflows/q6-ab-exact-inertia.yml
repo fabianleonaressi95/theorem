@@ -1,0 +1,36 @@
+name: Q6 A-B exact rational endpoint inertia
+on:
+  pull_request:
+    branches:
+      - docs/fano-q6-bbgn-dossier-completion
+    paths:
+      - "scripts/audits/q6_freudenthal_ab_exact_inertia.py"
+      - "scripts/audits/q6_freudenthal_ab_exact_crossing_endpoints.py"
+      - "scripts/audits/q6_freudenthal_ab_exact_audit.py"
+      - "scripts/audits/q6_freudenthal_ab_spectral_audit.py"
+      - ".github/workflows/q6-ab-exact-inertia.yml"
+  push:
+    branches:
+      - audit/q6-freudenthal-ab-dense-scan
+    paths:
+      - "scripts/audits/q6_freudenthal_ab_exact_inertia.py"
+      - ".github/workflows/q6-ab-exact-inertia.yml"
+permissions:
+  contents: read
+jobs:
+  exact-endpoint-inertia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install sympy scipy numpy python-flint
+      - name: Compute exact rational endpoint inertia
+        run: python scripts/audits/q6_freudenthal_ab_exact_inertia.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: q6-ab-exact-endpoint-inertia
+          path: audits/Q6_FREUDENTHAL_AB_EXACT_INERTIA.json
+          if-no-files-found: error
