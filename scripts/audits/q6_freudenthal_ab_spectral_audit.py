@@ -141,7 +141,7 @@ def main():
                 for degree in ("0", "1", "2")}
         for label in ("A", "B")
     }), file=sys.stderr)
-    rendered = json.dumps(result, indent=2) + "\\n"
+    rendered = json.dumps(result, indent=2) + "\n"
     if "--write-reference" in sys.argv[1:]:
         out = Path("audits/Q6_FREUDENTHAL_AB_SPECTRAL.json")
         out.parent.mkdir(parents=True, exist_ok=True)
