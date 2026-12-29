@@ -26,5 +26,8 @@ def test_local_panum_tube_halfwidth_is_positive_and_finite():
         assert np.isfinite(width) and width>0
         assert np.all(np.isfinite(J))
         vertical_width,Jv=local_vertical_tube_halfwidth(phi,.12,4.,S)
-        assert np.isfinite(vertical_width) and vertical_width>0
+        if phi==0.0:
+            assert vertical_width is None  # vertical disparity has zero first derivative at fixation
+        else:
+            assert np.isfinite(vertical_width) and vertical_width>0
         assert np.all(np.isfinite(Jv))
