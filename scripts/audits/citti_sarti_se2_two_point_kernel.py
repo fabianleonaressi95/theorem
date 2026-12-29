@@ -21,7 +21,7 @@ def relative_pose(g,h):
 
 
 def solve_relative_kernel(nx=41,ny=41,ntheta=32,half_width=2.5,
-                          sigma_xy=0.12,sigma_theta=0.16,final_time=0.08):
+                          sigma_xy=0.12,sigma_theta=0.16,final_time=0.08,max_dt=None):
     """Cell-centred upwind x,y; periodic angular diffusion; open spatial edges."""
     dx=2*half_width/nx; dy=2*half_width/ny; dth=2*np.pi/ntheta
     x=-half_width+(np.arange(nx)+0.5)*dx
@@ -34,7 +34,10 @@ def solve_relative_kernel(nx=41,ny=41,ntheta=32,half_width=2.5,
              -da[None,None,:]**2/(2*sigma_theta**2))
     p/=p.sum()*dx*dy*dth
     stable_dt=0.42/(1/dx+1/dy+2/dth**2)
-    nsteps=int(np.ceil(final_time/stable_dt)); dt=final_time/nsteps
+    requested_dt=stable_dt if max_dt is None else float(max_dt)
+    if requested_dt <= 0 or requested_dt > stable_dt*(1+1e-12):
+        raise ValueError(f\"max_dt must be positive and <= stability limit {stable_dt}\")
+    nsteps=int(np.ceil(final_time/requested_dt)); dt=final_time/nsteps
     for _ in range(nsteps):
         left=np.zeros_like(p); left[1:]=p[:-1]
         right=np.zeros_like(p); right[:-1]=p[1:]
