@@ -83,7 +83,7 @@ def main():
             out["configuration"][label][key] = {
                 "cochain_dimension_degree_1": int(dims[1]),
                 "G_shape": list(G.shape), "K_shape": list(K.shape),
-                "G_nnz": int(G.nnz()), "K_nnz": int(K.nnz()),
+                "G_nnz": int(sum(1 for value in G if value != 0)), "K_nnz": int(sum(1 for value in K if value != 0)),
                 "G_sha256": matrix_digest(G), "K_sha256": matrix_digest(K),
                 "local_gram_blocks_exactly_spd": local_count,
                 "K_exactly_symmetric": True,
