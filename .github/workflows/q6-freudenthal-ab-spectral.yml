@@ -10,6 +10,7 @@ on:
       - "audits/Q6_FREUDENTHAL_AB_SPECTRAL.json"
       - "audits/Q6_FREUDENTHAL_AB_EXACT.json"
       - "bibliography/fano-q6-bbgn/33_Q6_Freudenthal_AB_metric_spectrum.md"
+      - "bibliography/fano-q6-bbgn/34_Q6_AB_metric_coordinate_invariance_and_stability.md"
       - ".github/workflows/q6-freudenthal-ab-spectral.yml"
   workflow_dispatch:
 
