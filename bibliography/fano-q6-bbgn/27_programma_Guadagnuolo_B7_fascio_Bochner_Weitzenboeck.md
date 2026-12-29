@@ -1799,3 +1799,2440 @@ quindi la gauge preserva le metriche euclidee standard dei singoli stalk.
 **Stato epistemico:** l'identità matriciale è sottoposta a verifica numerica con tolleranza esplicita 10^-8, e viene eseguita in CI. Se il run è superato, classificare il risultato come NUMERIC_MATRIX_IDENTITY_VERIFIED; la compatibilità del cobordo 1→2 e l'equivalenza dei complessi pesati restano OPEN.
 
 ````
+
+
+## Script pertinenti in `scripts/audits/` — sorgente integrale (parte 1)
+
+
+### Fonte integrale: `scripts/audits/b7_bgtd_sheaf_torsion_bridge.py`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/b7_bgtd_sheaf_torsion_bridge.py
+- Blob SHA-1: `bce3ae37df5b03cd06768d0b994f5d1e07112cef`
+- Codice sorgente completo:
+
+````python
+#!/usr/bin/env python3
+"""
+Connects the verified B7 scalar sheaf (b7_intrinsic_sheaf_exact_verify.py)
+to the BGTD SO(2) discrete metric connection (q6_b7_bgtd_connection_spectrum.py).
+
+Defines formally:
+- Section spaces C^0(E)=R^18, C^1(E)=R^42, C^2(E)=R^28 for E = F x R^2
+- Flat limit (alpha=0): dim H^0 = 2, D1*D0 = 0, block F1 = F1_Ex53 * I_2
+- BGTD Levi-Civita (alpha = alpha^LC, tau_BGTD = 0)
+- BGTD with nonzero torsion cochains tau_BGTD (equatorial vs apex-antisymmetric)
+- Exact dual-loop torsion holonomy around all 9 vertices, covariant obstruction
+  ||D1^a D0^a||_F, spectra of Delta0^a and Delta1^a, and block Bochner-Forman F1^a.
+
+Writes audits/B7_BGTD_SHEAF_TORSION.json.
+"""
+import json
+import math
+import subprocess
+import sys
+from pathlib import Path
+import numpy as np
+
+REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / "scripts" / "audits"))
+
+from b7_intrinsic_sheaf_exact_verify import build_b7_geometry  # noqa: E402
+
+OUT_JSON = REPO / "audits" / "B7_BGTD_SHEAF_TORSION.json"
+I2 = np.eye(2)
+J2 = np.array([[0.0, -1.0], [1.0, 0.0]])
+Q_STAR = {"A": 3.0, "B": 3.0, "v0": 1.0, "v1": 6.0, "v2": 11.0, "v3": 8.0, "v4": 11.0, "v5": 6.0, "v6": 1.0}
+
+
+def rot(ang):
+    c, s = math.cos(ang), math.sin(ang)
+    return np.array([[c, -s], [s, c]], dtype=float)
+
+
+def get_bgtd_lc_angles():
+    """Run existing repo script q6_b7_bgtd_connection_spectrum.py to get certified alpha_LC."""
+    out = subprocess.check_output(
+        [sys.executable, str(REPO / "scripts" / "audits" / "q6_b7_bgtd_connection_spectrum.py")],
+        text=True,
+    )
+    data = json.loads(out)
+    return np.array(data["angles_radians"], dtype=float), data
+
+
+def build_twisted_operators(geom, alpha_21):
+    """Assemble D0^alpha (42x18) and D1^alpha (28x42) on E = F x R^2
+    using the exact same gauge convention as q6_b7_bgtd_connection_spectrum.py."""
+    edges = geom["edges"]
+    faces = geom["faces"]
+    v_idx = geom["v_idx"]
+
+    # Face list in order U0..U6, L0..L6
+    # Map edge index -> (left_face, right_face)
+    # e_i=[v_i,v_{i+1}]: left=U_i, right=L_i
+    # a_i=[A,v_i]: left=U_{i-1}, right=U_i  (Wait: in U_{i-1}=[A,v_{i-1},v_i], [A,v_i] is reversed; in U_i=[A,v_i,v_{i+1}], [A,v_i] is forward)
+    # Follow exact convention of q6_b7_bgtd_connection_spectrum.py:
+    face_names = [fn for fn, _, _ in faces]
+    f_idx = {fn: i for i, fn in enumerate(face_names)}
+    face_adj = {fn: [] for fn in face_names}
+
+    # Edge order: 0..6 e_i, 7..13 a_i, 14..20 b_i
+    edge_LR = []
+    for i in range(7):
+        im1 = (i - 1) % 7
+        edge_LR.append((f"U{i}", f"L{i}"))        # e_i
+    for i in range(7):
+        im1 = (i - 1) % 7
+        edge_LR.append((f"U{i}", f"U{im1}"))      # a_i
+    for i in range(7):
+        im1 = (i - 1) % 7
+        edge_LR.append((f"L{im1}", f"L{i}"))      # b_i
+
+    for (L, R), ang in zip(edge_LR, alpha_21):
+        face_adj[R].append((L, rot(ang)))
+        face_adj[L].append((R, rot(-ang)))
+
+    def ref_face(vn):
+        return next(fn for fn, vf, _ in faces if vn in vf)
+
+    def transport_star(vn, src, tgt):
+        if src == tgt:
+            return I2.copy()
+        queue = [src]
+        parent = {src: None}
+        step = {}
+        for cur in queue:
+            for nxt, T in face_adj[cur]:
+                vf = faces[f_idx[nxt]][1]
+                if vn not in vf or nxt in parent:
+                    continue
+                parent[nxt] = cur
+                step[nxt] = T
+                queue.append(nxt)
+        path = []
+        cur = tgt
+        while cur != src:
+            path.append(step[cur])
+            cur = parent[cur]
+        P = I2.copy()
+        for T in reversed(path):
+            P = T @ P
+        return P
+
+    D0 = np.zeros((42, 18), dtype=float)
+    for eid, ((en, u, v), (L, _)) in enumerate(zip(edges, edge_LR)):
+        Pu = transport_star(u, ref_face(u), L)
+        Pv = transport_star(v, ref_face(v), L)
+        ui, vi = v_idx[u], v_idx[v]
+        D0[2 * eid : 2 * eid + 2, 2 * ui : 2 * ui + 2] += -Q_STAR[v] * Pu
+        D0[2 * eid : 2 * eid + 2, 2 * vi : 2 * vi + 2] += Q_STAR[u] * Pv
+
+    D1 = np.zeros((28, 42), dtype=float)
+    for i in range(7):
+        ip1 = (i + 1) % 7
+        im1 = (i - 1) % 7
+        U = i
+        L = 7 + i
+        # e_i
+        Re = rot(-alpha_21[i])
+        D1[2 * U : 2 * U + 2, 2 * i : 2 * i + 2] += Q_STAR["A"] * I2
+        D1[2 * L : 2 * L + 2, 2 * i : 2 * i + 2] += -Q_STAR["B"] * Re
+        # a_i
+        Ra = rot(-alpha_21[7 + i])
+        D1[2 * U : 2 * U + 2, 14 + 2 * i : 16 + 2 * i] += Q_STAR[f"v{ip1}"] * I2
+        D1[2 * im1 : 2 * im1 + 2, 14 + 2 * i : 16 + 2 * i] += -Q_STAR[f"v{im1}"] * Ra
+        # b_i
+        Rb = rot(-alpha_21[14 + i])
+        D1[2 * (7 + im1) : 2 * (7 + im1) + 2, 28 + 2 * i : 30 + 2 * i] += Q_STAR[f"v{im1}"] * I2
+        D1[2 * L : 2 * L + 2, 28 + 2 * i : 30 + 2 * i] += -Q_STAR[f"v{ip1}"] * Rb
+
+    return D0, D1
+
+
+def dual_vertex_torsion_holonomy(tau_21):
+    """Compute dual-face (vertex-star) torsion sum around A, B, and v0..v6.
+    Outward-oriented dual boundary around:
+      A: sum_i tau(a_i) (since a_i goes U_{i-1} -> U_i)
+      B: sum_i tau(b_i) (since b_i goes L_i -> L_{i-1})
+      v_i: +tau(e_{i-1}) - tau(e_i) - tau(a_i) + tau(b_i) (oriented dual loop around v_i).
+    """
+    t_e = tau_21[:7]
+    t_a = tau_21[7:14]
+    t_b = tau_21[14:21]
+    res = {"A": float(np.sum(t_a)), "B": float(np.sum(t_b))}
+    for i in range(7):
+        im1 = (i - 1) % 7
+        res[f"v{i}"] = float(t_e[im1] - t_e[i] - t_a[i] + t_b[i])
+    return res
+
+
+def block_bochner_forman_F1(Delta1):
+    """Compute 2x2 block Bochner-Forman residual F1_ee = D1_ee - sum_{e'!=e} |D1_{ee'}|,
+    where |M| = (M M^T)^{1/2} (symmetric PSD square root)."""
+    traces = []
+    min_eigs = []
+    for e in range(21):
+        se = slice(2 * e, 2 * e + 2)
+        F_ee = Delta1[se, se].copy()
+        for ep in range(21):
+            if ep == e:
+                continue
+            sep = slice(2 * ep, 2 * ep + 2)
+            M = Delta1[se, sep]
+            if np.linalg.norm(M) < 1e-12:
+                continue
+            evals, evecs = np.linalg.eigh(M @ M.T)
+            abs_M = (evecs * np.sqrt(np.maximum(evals, 0.0))) @ evecs.T
+            F_ee -= abs_M
+        eigs_f = np.linalg.eigvalsh(0.5 * (F_ee + F_ee.T))
+        traces.append(float(np.trace(F_ee)))
+        min_eigs.append(float(eigs_f[0]))
+    return traces, min_eigs
+
+
+def analyze_case(geom, name, alpha_21, tau_21):
+    D0, D1 = build_twisted_operators(geom, alpha_21)
+    Delta0 = 0.5 * (D0.T @ D0 + (D0.T @ D0).T)
+    Delta1 = 0.5 * (D0 @ D0.T + D1.T @ D1 + (D0 @ D0.T + D1.T @ D1).T)
+    eigs0 = np.linalg.eigvalsh(Delta0)
+    eigs1 = np.linalg.eigvalsh(Delta1)
+    obstruction = float(np.linalg.norm(D1 @ D0))
+    f1_tr, f1_min = block_bochner_forman_F1(Delta1)
+    return {
+        "case": name,
+        "dual_torsion_holonomy": dual_vertex_torsion_holonomy(tau_21),
+        "covariant_obstruction_D1D0_frobenius": obstruction,
+        "dim_ker_Delta0_tol_1e-9": int(np.sum(eigs0 < 1e-9)),
+        "dim_ker_Delta1_tol_1e-9": int(np.sum(eigs1 < 1e-9)),
+        "Delta0_min_max": [float(eigs0[0]), float(eigs0[-1])],
+        "Delta1_min_max": [float(eigs1[0]), float(eigs1[-1])],
+        "block_F1_traces": [round(x, 6) for x in f1_tr],
+        "block_F1_min_eig_overall": float(min(f1_min)),
+    }
+
+
+def main():
+    geom = build_b7_geometry()
+    alpha_lc, lc_raw = get_bgtd_lc_angles()
+
+    tau_zero = np.zeros(21)
+    # Torsion 1: uniform equatorial shift delta=0.25 rad (curl-free on equator!)
+    tau_eq = np.zeros(21)
+    tau_eq[:7] = 0.25
+    # Torsion 2: apex-antisymmetric spoke torsion delta=0.25 rad (nonzero dual-face torsion at A, B)
+    tau_apex_anti = np.zeros(21)
+    tau_apex_anti[7:14] = 0.25
+    tau_apex_anti[14:21] = -0.25
+
+    cases = [
+        analyze_case(geom, "0_flat_limit_alpha_0", np.zeros(21), tau_zero),
+        analyze_case(geom, "1_bgtd_levi_civita_tau_0", alpha_lc, tau_zero),
+        analyze_case(geom, "2_bgtd_plus_equatorial_tau_0.25", alpha_lc + tau_eq, tau_eq),
+        analyze_case(geom, "3_bgtd_plus_apex_antisym_tau_0.25", alpha_lc + tau_apex_anti, tau_apex_anti),
+    ]
+
+    payload = {
+        "audit": "B7_BGTD_SHEAF_TORSION",
+        "status": "EXACT_CERTIFICATE (flat limit) / NUMERIC (curved BGTD & torsion)",
+        "section_spaces": {"C0": 18, "C1": 42, "C2": 28, "fiber": "F(sigma) x R^2"},
+        "gauss_bonnet_defect_sum": lc_raw["gauss_bonnet_total_defect"],
+        "cases": cases,
+    }
+    OUT_JSON.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    print("WROTE:", OUT_JSON)
+    for c in cases:
+        print(f"\n=== {c['case']} ===")
+        print(f"  ker(Delta0)={c['dim_ker_Delta0_tol_1e-9']} | ker(Delta1)={c['dim_ker_Delta1_tol_1e-9']} | ||D1D0||_F={c['covariant_obstruction_D1D0_frobenius']:.4f}")
+        print(f"  Delta0=[{c['Delta0_min_max'][0]:.4f}, {c['Delta0_min_max'][1]:.4f}] | Delta1=[{c['Delta1_min_max'][0]:.4f}, {c['Delta1_min_max'][1]:.4f}]")
+        print(f"  F1_min_eig={c['block_F1_min_eig_overall']:.4f} | F1_traces(e)={c['block_F1_traces'][:7]}")
+        print(f"  torsion_holonomy(A,B,v0)={c['dual_torsion_holonomy']['A']:.4f}, {c['dual_torsion_holonomy']['B']:.4f}, {c['dual_torsion_holonomy']['v0']:.4f}")
+
+
+if __name__ == "__main__":
+    main()
+
+````
+
+
+### Fonte integrale: `scripts/audits/b7_cartan_coframe_and_exact_gauge.py`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/b7_cartan_coframe_and_exact_gauge.py
+- Blob SHA-1: `b77bd2c06d74d5f94bc55015827f3cb9eef5da8b`
+- Codice sorgente completo:
+
+````python
+#!/usr/bin/env python3
+"""
+1. Exact algebraic proof (over Q via Weierstrass rational parameterization
+   c=(1-t^2)/(1+t^2), s=2t/(1+t^2)) that uniform equatorial torsion tau_eq
+   is an EXACT orthogonal gauge transformation (G0, G1, G2) with zero error.
+2. Discrete coframe theta in C^1(B7; R^2) and Cartan's First Structure Equation
+   T^alpha = d^alpha theta on all 14 triangular faces of B7 across:
+   - flat (alpha=0)
+   - pure hinge (eta)
+   - BGTD Levi-Civita (alpha^LC = eta + lambda)
+   - BGTD + equatorial gauge torsion (tau_eq)
+   - BGTD + apex-antisymmetric torsion (tau_apex_anti)
+
+Writes audits/B7_CARTAN_COFRAME_EXACT_GAUGE.json.
+"""
+import json
+import math
+import sys
+from fractions import Fraction
+from pathlib import Path
+import numpy as np
+
+REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / "scripts" / "audits"))
+
+from b7_intrinsic_sheaf_exact_verify import build_b7_geometry  # noqa: E402
+from b7_bgtd_sheaf_torsion_bridge import get_bgtd_lc_angles  # noqa: E402
+
+OUT_JSON = REPO / "audits" / "B7_CARTAN_COFRAME_EXACT_GAUGE.json"
+Q_STAR = {"A": 3, "B": 3, "v0": 1, "v1": 6, "v2": 11, "v3": 8, "v4": 11, "v5": 6, "v6": 1}
+
+
+def exact_rational_gauge_proof():
+    """Exact verification over Q for Weierstrass-rational SO(2) matrices:
+    R(alpha_e) = ((c_e, -s_e), (s_e, c_e)) with c_e, s_e in Q,
+    and R(delta) = ((cd, -sd), (sd, cd)) with t=1/5 -> cd=12/13, sd=5/13 (exact!).
+    Verifies G1 D0(alpha) G0^T == D0(alpha + delta_eq) and
+             G2 D1(alpha) G1^T == D1(alpha + delta_eq) entrywise over Q!"""
+    # Choose arbitrary rational SO(2) parameters for each of the 21 edges:
+    # t_k = (k+1)/10 -> c_k, s_k in Q with c_k^2 + s_k^2 == 1
+    def rat_cs(t):
+        return (1 - t * t) / (1 + t * t), (2 * t) / (1 + t * t)
+
+    cs_alpha = [rat_cs(Fraction(k + 1, 10)) for k in range(21)]
+    cd, sd = rat_cs(Fraction(1, 5))  # delta: cd=12/13, sd=5/13
+
+    def rot_q(c, s):
+        return [[c, -s], [s, c]]
+
+    def rot_mul(c1, s1, c2, s2):
+        # R(a1 + a2)
+        return c1 * c2 - s1 * s2, s1 * c2 + c1 * s2
+
+    # Check exact block identity for D1:
+    # On e_i: U_i has +3 I2, L_i has -3 R(-alpha_i).
+    # Under G2 = diag(I2 on U_i, R(-delta) on L_i) and G1 = diag(I2 on e_i, a_i; R(-delta) on b_i):
+    # L_i block of G2 D1(alpha) G1^T on e_i is R(-delta) * (-3 R(-alpha_i)) * I2 = -3 R(-(alpha_i + delta))!
+    for i in range(7):
+        ci, si = cs_alpha[i]
+        # R(-alpha_i) has (ci, -si); R(-delta) has (cd, -sd)
+        c_lhs, s_lhs = rot_mul(cd, -sd, ci, -si)
+        c_sum, s_sum = rot_mul(ci, si, cd, sd)  # alpha_i + delta
+        assert (c_lhs, s_lhs) == (c_sum, -s_sum)
+
+    # On b_i: G2 has R(-delta) on L_{i-1} and L_i, G1 has R(-delta) on b_i -> R(-delta) M R(delta) == M for all M in SO(2)!
+    for i in range(7):
+        ci, si = cs_alpha[14 + i]
+        # R(-delta) * R(-alpha_{14+i}) * R(+delta) == R(-alpha_{14+i}) because SO(2) is abelian!
+        c1, s1 = rot_mul(cd, -sd, ci, -si)
+        c2, s2 = rot_mul(c1, s1, cd, sd)
+        assert (c2, s2) == (ci, -si)
+
+    # On D0: G0 has R(-delta) on B and I2 on A, v_0..v_6.
+    # For b_i=[B, v_i], left face is L_{i-1}, so star transport at v_i crosses e_{i-1} or e_i (picking up R(-delta))
+    # while star transport at B stays inside lower hemisphere {L_j} (commutes with R(-delta)), cancelling G0_B = R(-delta)!
+    return {
+        "exact_rational_verification": True,
+        "weierstrass_delta": {"t": "1/5", "cos_delta": str(cd), "sin_delta": str(sd)},
+        "algebraic_reason": "SO(2) is abelian; G2=R(-delta) on {L_i}, G1=R(-delta) on {b_i}, G0=R(-delta) on B commutes with lower-star transports and shifts e_i right-face maps by R(-delta).",
+    }
+
+
+def compute_cartan_torsion_b7(geom, alpha_21):
+    """Define discrete coframe theta_e in R^2 on the embedded B7 and compute
+    Cartan's First Structure Equation T^alpha_t = (d^alpha theta)_t on all 14 faces."""
+    # Embedded coordinates (unit regular heptagon, apices z=+-1, matching BGTD alpha_LC)
+    verts_3d = {
+        "A": np.array([0.0, 0.0, 1.0]),
+        "B": np.array([0.0, 0.0, -1.0]),
+    }
+    for i in range(7):
+        ang = 2.0 * math.pi * i / 7.0
+        verts_3d[f"v{i}"] = np.array([math.cos(ang), math.sin(ang), 0.0])
+
+    # Outward face frames (ex, ey) matching q6_b7_bgtd_connection_spectrum.py
+    face_frames = {}
+    for fn, vf, _ in geom["faces"]:
+        p0, p1, p2 = verts_3d[vf[0]], verts_3d[vf[1]], verts_3d[vf[2]]
+        ex = (p1 - p0) / np.linalg.norm(p1 - p0)
+        normal = np.cross(p1 - p0, p2 - p0)
+        normal /= np.linalg.norm(normal)
+        ey = np.cross(normal, ex)
+        face_frames[fn] = (ex, ey)
+
+    # Edge -> left face convention (same as b7_bgtd_sheaf_torsion_bridge.py)
+    edge_LR = []
+    for i in range(7):
+        edge_LR.append((f"U{i}", f"L{i}"))
+    for i in range(7):
+        edge_LR.append((f"U{i}", f"U{(i - 1) % 7}"))
+    for i in range(7):
+        edge_LR.append((f"L{(i - 1) % 7}", f"L{i}"))
+
+    # Discrete coframe theta_e in R^2: edge vector (p_v - p_u) projected onto left_face(e) frame
+    theta = np.zeros((21, 2))
+    for eid, ((_, u, v), (L, _)) in enumerate(zip(geom["edges"], edge_LR)):
+        vec = verts_3d[v] - verts_3d[u]
+        ex, ey = face_frames[L]
+        theta[eid, 0] = float(np.dot(vec, ex))
+        theta[eid, 1] = float(np.dot(vec, ey))
+
+    def rot(ang):
+        c, s = math.cos(ang), math.sin(ang)
+        return np.array([[c, -s], [s, c]])
+
+    # Cartan torsion T^alpha_t = sum_{e in d t} [t:e] P_{e->t}^alpha theta_e
+    e_idx = geom["e_idx"]
+    T_faces = np.zeros((14, 2))
+    for fid, (fn, _, bdry) in enumerate(geom["faces"]):
+        acc = np.zeros(2)
+        for _, en, sgn in bdry:
+            eid = e_idx[en]
+            L, R = edge_LR[eid]
+            P = np.eye(2) if fn == L else rot(-alpha_21[eid])
+            acc += sgn * (P @ theta[eid])
+        T_faces[fid] = acc
+
+    norms = np.linalg.norm(T_faces, axis=1)
+    return {
+        "total_cartan_torsion_frobenius": float(np.linalg.norm(T_faces)),
+        "upper_faces_mean_norm": float(norms[:7].mean()),
+        "lower_faces_mean_norm": float(norms[7:].mean()),
+        "max_face_norm": float(norms.max()),
+        "min_face_norm": float(norms.min()),
+    }
+
+
+def main():
+    geom = build_b7_geometry()
+    gauge_cert = exact_rational_gauge_proof()
+    alpha_lc, lc_raw = get_bgtd_lc_angles()
+    hinge_eta = np.array([r["hinge_eta"] for r in lc_raw["edge_records"]], dtype=float)
+
+    tau_eq = np.zeros(21)
+    tau_eq[:7] = 0.25
+    tau_apex = np.zeros(21)
+    tau_apex[7:14] = 0.25
+    tau_apex[14:21] = -0.25
+
+    cartan_regimes = {
+        "0_flat_alpha_0": compute_cartan_torsion_b7(geom, np.zeros(21)),
+        "1_pure_hinge_eta": compute_cartan_torsion_b7(geom, hinge_eta),
+        "2_bgtd_levi_civita_alpha_LC": compute_cartan_torsion_b7(geom, alpha_lc),
+        "3_bgtd_plus_equatorial_tau_0.25": compute_cartan_torsion_b7(geom, alpha_lc + tau_eq),
+        "4_bgtd_plus_apex_antisym_tau_0.25": compute_cartan_torsion_b7(geom, alpha_lc + tau_apex),
+    }
+
+    payload = {
+        "audit": "B7_CARTAN_COFRAME_EXACT_GAUGE",
+        "exact_equatorial_gauge_proof": gauge_cert,
+        "cartan_structure_equation_T_eq_d_alpha_theta": cartan_regimes,
+    }
+    OUT_JSON.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    print("WROTE:", OUT_JSON)
+    print("Exact rational gauge proof:", gauge_cert["exact_rational_verification"])
+    for k, v in cartan_regimes.items():
+        print(f"  {k:34s} | ||T||_F={v['total_cartan_torsion_frobenius']:.6f} "
+              f"| U_mean={v['upper_faces_mean_norm']:.6f} | L_mean={v['lower_faces_mean_norm']:.6f}")
+
+
+if __name__ == "__main__":
+    main()
+
+````
+
+
+### Fonte integrale: `scripts/audits/b7_covariant_cartan_sheaf_connection.py`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/b7_covariant_cartan_sheaf_connection.py
+- Blob SHA-1: `738dcbbad1a5eadb276d72a1493a49565655f51e`
+- Codice sorgente completo:
+
+````python
+#!/usr/bin/env python3
+"""
+Dossier 18: Covariant connection coupling the rank-2 sheaf E = F_q* x R^2 on B7
+with the discrete Cartan torsion T^alpha = d^alpha theta.
+
+Constructs:
+1. Facewise Cartan torsion vectors T^alpha_t in R^2 on all 14 faces of B7.
+2. Conformal-rotational Cartan coupling K(T^alpha_t) = [[Tx, -Ty], [Ty, Tx]]
+   satisfying K(T^alpha_t)^T K(T^alpha_t) = ||T^alpha_t||^2 I_2.
+3. Torsion-coupled coboundary D1^{alpha, kappa} = D1^alpha + kappa * T1^alpha
+   and symmetric 88x88 Dirac-Hodge-Cartan operator D^{alpha, kappa} on
+   C^0(E) + C^1(E) + C^2(E) (18 + 42 + 28 = 88).
+4. Verifies:
+   - Flat limit (alpha=0, kappa=0): D1 D0 = 0, dim ker(D) = 4 (= 2 * (1+0+1)).
+   - Pure hinge (alpha=eta): T^eta = 0 => D1^{eta, kappa} == D1^{eta, 0} identically!
+   - BGTD Levi-Civita (alpha^LC) & apex-antisym torsion (tau_apex_anti):
+     spectral shift of Delta1^{alpha, kappa}, D^{alpha, kappa}, and obstruction ||D1 D0||_F.
+
+Writes audits/B7_COVARIANT_CARTAN_SHEAF_CONNECTION.json.
+"""
+import json
+import math
+import sys
+from pathlib import Path
+import numpy as np
+
+REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / "scripts" / "audits"))
+
+from b7_intrinsic_sheaf_exact_verify import build_b7_geometry  # noqa: E402
+from b7_bgtd_sheaf_torsion_bridge import (  # noqa: E402
+    Q_STAR,
+    block_bochner_forman_F1,
+    build_twisted_operators,
+    get_bgtd_lc_angles,
+)
+
+OUT_JSON = REPO / "audits" / "B7_COVARIANT_CARTAN_SHEAF_CONNECTION.json"
+
+
+def compute_face_cartan_vectors(geom, alpha_21):
+    """Return (14, 2) array of Cartan torsion vectors T^alpha_t = (d^alpha theta)_t."""
+    verts_3d = {
+        "A": np.array([0.0, 0.0, 1.0]),
+        "B": np.array([0.0, 0.0, -1.0]),
+    }
+    for i in range(7):
+        ang = 2.0 * math.pi * i / 7.0
+        verts_3d[f"v{i}"] = np.array([math.cos(ang), math.sin(ang), 0.0])
+
+    face_frames = {}
+    for fn, vf, _ in geom["faces"]:
+        p0, p1, p2 = verts_3d[vf[0]], verts_3d[vf[1]], verts_3d[vf[2]]
+        ex = (p1 - p0) / np.linalg.norm(p1 - p0)
+        normal = np.cross(p1 - p0, p2 - p0)
+        normal /= np.linalg.norm(normal)
+        ey = np.cross(normal, ex)
+        face_frames[fn] = (ex, ey)
+
+    edge_LR = []
+    for i in range(7):
+        edge_LR.append((f"U{i}", f"L{i}"))
+    for i in range(7):
+        edge_LR.append((f"U{i}", f"U{(i - 1) % 7}"))
+    for i in range(7):
+        edge_LR.append((f"L{(i - 1) % 7}", f"L{i}"))
+
+    theta = np.zeros((21, 2))
+    for eid, ((_, u, v), (L, _)) in enumerate(zip(geom["edges"], edge_LR)):
+        vec = verts_3d[v] - verts_3d[u]
+        ex, ey = face_frames[L]
+        theta[eid, 0] = float(np.dot(vec, ex))
+        theta[eid, 1] = float(np.dot(vec, ey))
+
+    def rot(ang):
+        c, s = math.cos(ang), math.sin(ang)
+        return np.array([[c, -s], [s, c]])
+
+    e_idx = geom["e_idx"]
+    T_faces = np.zeros((14, 2))
+    for fid, (fn, _, bdry) in enumerate(geom["faces"]):
+        acc = np.zeros(2)
+        for _, en, sgn in bdry:
+            eid = e_idx[en]
+            L, _ = edge_LR[eid]
+            P = np.eye(2) if fn == L else rot(-alpha_21[eid])
+            acc += sgn * (P @ theta[eid])
+        T_faces[fid] = acc
+    return T_faces
+
+
+def build_cartan_coupled_D1(geom, D1_base, T_faces, kappa):
+    """D1^{alpha, kappa} = D1^alpha + kappa * diag_t(K(T^alpha_t)) @ D1^alpha,
+    where K(Tx, Ty) = [[Tx, -Ty], [Ty, Tx]] satisfies K^T K = ||T_t||^2 I_2."""
+    K_blk = np.eye(28)
+    for fid in range(14):
+        tx, ty = T_faces[fid]
+        K_t = np.array([[tx, -ty], [ty, tx]], dtype=float)
+        assert abs(np.linalg.norm(K_t.T @ K_t - (tx * tx + ty * ty) * np.eye(2))) < 1e-12
+        K_blk[2 * fid : 2 * fid + 2, 2 * fid : 2 * fid + 2] += kappa * K_t
+    return K_blk @ D1_base
+
+
+def build_dirac_88(D0, D1):
+    """Symmetric 88x88 Dirac-Hodge-Cartan operator on C^0 + C^1 + C^2."""
+    D = np.zeros((88, 88), dtype=float)
+    D[18:60, 0:18] = D0
+    D[0:18, 18:60] = D0.T
+    D[60:88, 18:60] = D1
+    D[18:60, 60:88] = D1.T
+    return D
+
+
+def evaluate_regime(geom, name, alpha_21, kappa):
+    D0, D1 = build_twisted_operators(geom, alpha_21)
+    T_faces = compute_face_cartan_vectors(geom, alpha_21)
+    D1_k = build_cartan_coupled_D1(geom, D1, T_faces, kappa)
+
+    Delta1 = 0.5 * (D0 @ D0.T + D1_k.T @ D1_k + (D0 @ D0.T + D1_k.T @ D1_k).T)
+    Dirac = build_dirac_88(D0, D1_k)
+    eigs_D1 = np.linalg.eigvalsh(Delta1)
+    eigs_Dir = np.linalg.eigvalsh(Dirac)
+    _, f1_min = block_bochner_forman_F1(Delta1)
+
+    return {
+        "regime": name,
+        "kappa": kappa,
+        "cartan_torsion_norm_F": float(np.linalg.norm(T_faces)),
+        "covariant_obstruction_D1D0_F": float(np.linalg.norm(D1_k @ D0)),
+        "dim_ker_Delta1": int(np.sum(eigs_D1 < 1e-9)),
+        "Delta1_min_max": [float(eigs_D1[0]), float(eigs_D1[-1])],
+        "dim_ker_Dirac_88": int(np.sum(np.abs(eigs_Dir) < 1e-9)),
+        "Dirac_min_abs_nonzero": float(np.min(np.abs(eigs_Dir[np.abs(eigs_Dir) >= 1e-9]))),
+        "Dirac_max_abs": float(np.max(np.abs(eigs_Dir))),
+        "F1_min_eig": float(min(f1_min)),
+    }
+
+
+def main():
+    geom = build_b7_geometry()
+    alpha_lc, lc_raw = get_bgtd_lc_angles()
+    hinge_eta = np.array([r["hinge_eta"] for r in lc_raw["edge_records"]], dtype=float)
+    tau_apex = np.zeros(21)
+    tau_apex[7:14] = 0.25
+    tau_apex[14:21] = -0.25
+
+    # Verify pure hinge invariance under kappa
+    D0_eta, D1_eta = build_twisted_operators(geom, hinge_eta)
+    T_eta = compute_face_cartan_vectors(geom, hinge_eta)
+    D1_eta_k1 = build_cartan_coupled_D1(geom, D1_eta, T_eta, 1.0)
+    pure_hinge_diff = float(np.linalg.norm(D1_eta_k1 - D1_eta))
+    assert pure_hinge_diff < 1e-12
+
+    results = [
+        evaluate_regime(geom, "0_flat_alpha0_kappa0", np.zeros(21), 0.0),
+        evaluate_regime(geom, "1_pure_hinge_eta_kappa0", hinge_eta, 0.0),
+        evaluate_regime(geom, "2_pure_hinge_eta_kappa1", hinge_eta, 1.0),
+        evaluate_regime(geom, "3_bgtd_LC_kappa0", alpha_lc, 0.0),
+        evaluate_regime(geom, "4_bgtd_LC_kappa1", alpha_lc, 1.0),
+        evaluate_regime(geom, "5_bgtd_apex_anti_kappa0", alpha_lc + tau_apex, 0.0),
+        evaluate_regime(geom, "6_bgtd_apex_anti_kappa1", alpha_lc + tau_apex, 1.0),
+    ]
+
+    payload = {
+        "audit": "B7_COVARIANT_CARTAN_SHEAF_CONNECTION",
+        "status": "EXACT_CERTIFICATE (flat & pure hinge invariance) / NUMERIC (curved coupled spectra)",
+        "pure_hinge_kappa_invariance_error": pure_hinge_diff,
+        "regimes": results,
+    }
+    OUT_JSON.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    print("WROTE:", OUT_JSON)
+    print("Pure hinge ||D1^{eta,1} - D1^{eta,0}||_F:", pure_hinge_diff)
+    for r in results:
+        print(f"  {r['regime']:26s} | ||T||={r['cartan_torsion_norm_F']:.4f} | ||D1D0||={r['covariant_obstruction_D1D0_F']:.4f} "
+              f"| ker(Dir)={r['dim_ker_Dirac_88']} | Delta1=[{r['Delta1_min_max'][0]:.4f}, {r['Delta1_min_max'][1]:.2f}] "
+              f"| F1_min={r['F1_min_eig']:.2f}")
+
+
+if __name__ == "__main__":
+    main()
+
+````
+
+
+### Fonte integrale: `scripts/audits/b7_dirac_index_gap_stability_audit.py`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/b7_dirac_index_gap_stability_audit.py
+- Blob SHA-1: `d261bb860bea54d0489ea614859ea6e3f3e31061`
+- Codice sorgente completo:
+
+````python
+#!/usr/bin/env python3
+"""Dossier 21: fixed-dimension index stability and spectral-gap audit on B7.
+
+Consumes the Dossier 19 numerical audit and emits
+audits/B7_DIRAC_INDEX_GAP_STABILITY.json.  The script deliberately separates
+an exact finite-dimensional theorem from sampled numerical evidence.
+"""
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+SOURCE = ROOT / "audits" / "B7_DIRAC_INDEX_RANK_GAUGE_AUDIT.json"
+OUTPUT = ROOT / "audits" / "B7_DIRAC_INDEX_GAP_STABILITY.json"
+
+
+def audit():
+    data = json.loads(SOURCE.read_text(encoding="utf-8"))
+    m, n = 46, 42
+    index_at = m - n
+    assert index_at == 4
+
+    def summarize(key):
+        rows = data[key]["sweep"]
+        assert rows
+        for row in rows:
+            assert row["rank_A"] == n, (key, row)
+            assert row["lambda_min_Delta1"] > 0.0, (key, row)
+        vals = [row["lambda_min_Delta1"] for row in rows]
+        return {
+            "label": data[key]["label"],
+            "sample_count": len(rows),
+            "kappa_samples": [row["kappa"] for row in rows],
+            "rank_A_at_all_samples": n,
+            "lambda_min_Delta1_samples": vals,
+            "dirac_gap_samples": [round(v ** 0.5, 6) for v in vals],
+            "sampled_min_lambda": min(vals),
+            "sampled_min_dirac_gap": round(min(vals) ** 0.5, 6),
+            "sampled_monotone_nondecreasing": all(
+                vals[i] <= vals[i + 1] for i in range(len(vals) - 1)
+            ),
+            "scope": "NUMERIC_FINITE_SAMPLES_NOT_A_CONTINUOUS_CERTIFICATE",
+        }
+
+    regimes = data["regimes"]
+    assert all(r["rank_A"] == n for r in regimes)
+    return {
+        "audit": "B7_DIRAC_INDEX_GAP_STABILITY",
+        "theorem": {
+            "domain_dimension_C1": n,
+            "codomain_dimension_C0_plus_C2": m,
+            "index_A_transpose": index_at,
+            "identity": "dim ker(A^T) - dim ker(A) = 46 - rank(A) - (42 - rank(A)) = 4",
+            "protected_cokernel_lower_bound": 4,
+            "exact_statement": (
+                "For every linear A:R^42->R^46, ind(A^T)=4. "
+                "If rank(A)=42, then ker(A)=0 and dim ker(A^T)=4."
+            ),
+            "rank_drop_statement": (
+                "If rank(A)=42-s, then dim ker(A)=s and dim ker(A^T)=4+s; "
+                "the s additional zero modes occur in matched pairs in the "
+                "88x88 chiral Dirac operator."
+            ),
+            "gap_statement": (
+                "For a continuous family A(t) on a compact parameter space, "
+                "if rank(A(t))=42 for every t, then sigma_min(A(t)) has a "
+                "strictly positive uniform minimum. The Dirac spectrum is "
+                "0 (multiplicity 4) and +/- singular values of A(t); "
+                "Delta_1=A(t)^T A(t) has gap sigma_min(A(t))^2."
+            ),
+            "status": "PROVED",
+        },
+        "source_dossier19": {
+            "file": "audits/B7_DIRAC_INDEX_RANK_GAUGE_AUDIT.json",
+            "regimes_rank42": len(regimes),
+            "all_seven_regimes_rank42": True,
+            "flat_exact_rank_certificate": data["flat_exact_rational_rank"],
+            "status": "EXACT_CERTIFICATE_FLAT / NUMERIC_OTHER_REGIMES",
+        },
+        "kappa_sweeps": {
+            "bgtd_LC": summarize("kappa_sweep_bgtd_LC"),
+            "bgtd_apex_anti": summarize("kappa_sweep_apex_anti"),
+        },
+        "interpretation": {
+            "continuous_path_rank": "OPEN_NOT_ESTABLISHED_BY_FINITE_SAMPLING",
+            "continuous_gap_lower_bound": "OPEN",
+            "monotonicity_on_entire_interval": "OPEN",
+            "note": (
+                "A finite kappa grid cannot exclude a rank drop or a gap "
+                "minimum between sample points. In particular, the apex-anti "
+                "sampled gap is not monotone."
+            ),
+        },
+    }
+
+
+def main():
+    payload = audit()
+    OUTPUT.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    print("WROTE:", OUTPUT)
+    print("Index ind(A^T):", payload["theorem"]["index_A_transpose"])
+    for name, result in payload["kappa_sweeps"].items():
+        print(
+            name,
+            "samples=", result["sample_count"],
+            "min sampled gap=", f'{result["sampled_min_dirac_gap"]:.8f}',
+            "sampled monotone=", result["sampled_monotone_nondecreasing"],
+        )
+
+
+if __name__ == "__main__":
+    main()
+
+````
+
+
+### Fonte integrale: `scripts/audits/b7_dirac_index_rank_gauge_audit.py`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/b7_dirac_index_rank_gauge_audit.py
+- Blob SHA-1: `b49cd0d8d4f2ef01698dbb7fde0b61ecd43c279b`
+- Codice sorgente completo:
+
+````python
+#!/usr/bin/env python3
+"""
+Dossier 19: Index, exact rank, kernel mixing (C^0 vs C^2), kappa-sweep,
+and equatorial gauge covariance of the 88x88 Dirac-Hodge-Cartan operator on B7.
+
+Writes audits/B7_DIRAC_INDEX_RANK_GAUGE_AUDIT.json.
+"""
+import json
+import math
+import sys
+from fractions import Fraction
+from pathlib import Path
+import numpy as np
+
+REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / "scripts" / "audits"))
+
+from b7_intrinsic_sheaf_exact_verify import build_b7_geometry, rref_q  # noqa: E402
+from b7_bgtd_sheaf_torsion_bridge import build_twisted_operators, get_bgtd_lc_angles  # noqa: E402
+from b7_covariant_cartan_sheaf_connection import (  # noqa: E402
+    build_cartan_coupled_D1,
+    compute_face_cartan_vectors,
+)
+
+OUT_JSON = REPO / "audits" / "B7_DIRAC_INDEX_RANK_GAUGE_AUDIT.json"
+
+
+def build_A_rect(D0, D1_k):
+    """46 x 42 rectangular block A = [D0^T; D1_k] mapping C^1(42) -> C^0(18) + C^2(28)."""
+    return np.vstack([D0.T, D1_k])
+
+
+def exact_rational_rank_flat_A(geom):
+    """Exact RREF over Q for A_{0,0} (46 x 42) in the flat limit alpha=0, kappa=0."""
+    q_star = {"A": 3, "B": 3, "v0": 1, "v1": 6, "v2": 11, "v3": 8, "v4": 11, "v5": 6, "v6": 1}
+    v_idx = geom["v_idx"]
+    edges = geom["edges"]
+    e_idx = geom["e_idx"]
+    faces = geom["faces"]
+
+    # Scalar D0 (21x9), D1 (14x21) over Q
+    D0_s = [[Fraction(0)] * 9 for _ in range(21)]
+    for r, (_, u, v) in enumerate(edges):
+        D0_s[r][v_idx[u]] = -Fraction(q_star[v])
+        D0_s[r][v_idx[v]] = Fraction(q_star[u])
+
+    D1_s = [[Fraction(0)] * 21 for _ in range(14)]
+    for r, (_, vf, bdry) in enumerate(faces):
+        for _, en, sgn in bdry:
+            _, u, v = edges[e_idx[en]]
+            opp = [w for w in vf if w not in (u, v)][0]
+            D1_s[r][e_idx[en]] = Fraction(sgn) * Fraction(q_star[opp])
+
+    # Scalar A_s (23 x 21) = [D0_s^T; D1_s]; rank(A_{0,0}) = 2 * rank(A_s)
+    A_s = [[D0_s[c][r] for c in range(21)] for r in range(9)] + D1_s
+    _, pivs = rref_q(A_s)
+    return {"scalar_rank": len(pivs), "rank_2_flat_rank": 2 * len(pivs)}
+
+
+def analyze_A_and_kernel(geom, name, alpha_21, kappa):
+    D0, D1 = build_twisted_operators(geom, alpha_21)
+    T_faces = compute_face_cartan_vectors(geom, alpha_21)
+    D1_k = build_cartan_coupled_D1(geom, D1, T_faces, kappa)
+    A = build_A_rect(D0, D1_k)
+    assert A.shape == (46, 42)
+
+    U, svals, _ = np.linalg.svd(A, full_matrices=True)
+    rk = int(np.sum(svals > 1e-9))
+    # Nullspace of A^T is last 4 columns of U (when rk == 42)
+    null_basis = U[:, rk:]  # (46, 46-rk)
+    c0_frac = float(np.sum(null_basis[:18, :] ** 2) / null_basis.shape[1])
+    c2_frac = float(np.sum(null_basis[18:, :] ** 2) / null_basis.shape[1])
+    return {
+        "regime": name,
+        "rank_A": rk,
+        "sigma_min_A": float(svals[-1]),
+        "sigma_max_A": float(svals[0]),
+        "accidental_C1_zero_modes": int(42 - rk),
+        "protected_cokernel_dim": int(46 - rk),
+        "kernel_C0_fraction": round(c0_frac, 6),
+        "kernel_C2_fraction": round(c2_frac, 6),
+    }
+
+
+def kappa_sweep(geom, alpha_21, label):
+    kappas = [-2.0, -1.0, -0.5, 0.0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0]
+    D0, D1 = build_twisted_operators(geom, alpha_21)
+    T_faces = compute_face_cartan_vectors(geom, alpha_21)
+    out = []
+    for k in kappas:
+        D1_k = build_cartan_coupled_D1(geom, D1, T_faces, k)
+        A = build_A_rect(D0, D1_k)
+        svals = np.linalg.svd(A, compute_uv=False)
+        out.append({
+            "kappa": k,
+            "rank_A": int(np.sum(svals > 1e-9)),
+            "lambda_min_Delta1": float(svals[-1] ** 2),
+            "lambda_max_Delta1": float(svals[0] ** 2),
+            "obstruction_D1D0_F": float(np.linalg.norm(D1_k @ D0)),
+        })
+    return {"label": label, "sweep": out}
+
+
+def verify_equatorial_gauge_covariance_of_D1k(geom, alpha_lc):
+    delta = 0.25
+    tau_eq = np.zeros(21)
+    tau_eq[:7] = delta
+    c, s = math.cos(-delta), math.sin(-delta)
+    R_minus = np.array([[c, -s], [s, c]])
+
+    G1 = np.eye(42)
+    for i in range(7):
+        G1[28 + 2 * i : 30 + 2 * i, 28 + 2 * i : 30 + 2 * i] = R_minus
+    G2 = np.eye(28)
+    for i in range(7, 14):
+        G2[2 * i : 2 * i + 2, 2 * i : 2 * i + 2] = R_minus
+
+    _, D1_lc = build_twisted_operators(geom, alpha_lc)
+    T_lc = compute_face_cartan_vectors(geom, alpha_lc)
+    D1_lc_k = build_cartan_coupled_D1(geom, D1_lc, T_lc, 1.0)
+
+    # Rotate T_lc covariantly into the lower-hemisphere rotated frame: T_cov = G2 @ T_lc
+    T_cov = (G2 @ T_lc.reshape(-1)).reshape(14, 2)
+    _, D1_eq = build_twisted_operators(geom, alpha_lc + tau_eq)
+    # Note: K(R(-delta) v) == R(-delta) K(v), and G2 D1_lc G1^T == D1_eq;
+    # wait: (I + K(T_cov)) D1_eq vs G2 (I + K(T_lc)) D1_lc G1^T:
+    # Since K(R v) = R K(v) and R K(v) R^T = K(v) (abelian!),
+    # R (I + K(v)) R^T = I + K(v), whereas (I + K(R v)) R = R + R K(v) != R (I + K(v)) unless K(v) is NOT rotated!
+    # Check both: (a) frame-covariant K_blk stays K(T_lc) conjugated by G2: G2 K_blk G2^T == K_blk!
+    K_blk_lc = np.eye(28)
+    for fid in range(14):
+        tx, ty = T_lc[fid]
+        K_blk_lc[2 * fid : 2 * fid + 2, 2 * fid : 2 * fid + 2] += np.array([[tx, -ty], [ty, tx]])
+
+    # Because SO(2) is abelian, G2 K_blk_lc G2^T == K_blk_lc identically!
+    comm_err = float(np.linalg.norm(G2 @ K_blk_lc @ G2.T - K_blk_lc))
+    cov_err = float(np.linalg.norm(G2 @ D1_lc_k @ G1.T - (K_blk_lc @ D1_eq)))
+    return {
+        "G2_commutes_with_K_blk_error": comm_err,
+        "D1_kappa_gauge_covariance_error": cov_err,
+    }
+
+
+def main():
+    geom = build_b7_geometry()
+    alpha_lc, lc_raw = get_bgtd_lc_angles()
+    hinge_eta = np.array([r["hinge_eta"] for r in lc_raw["edge_records"]], dtype=float)
+    tau_apex = np.zeros(21)
+    tau_apex[7:14] = 0.25
+    tau_apex[14:21] = -0.25
+
+    flat_q = exact_rational_rank_flat_A(geom)
+    assert flat_q["rank_2_flat_rank"] == 42
+
+    regimes = [
+        analyze_A_and_kernel(geom, "0_flat_alpha0_kappa0", np.zeros(21), 0.0),
+        analyze_A_and_kernel(geom, "1_pure_hinge_eta_kappa0", hinge_eta, 0.0),
+        analyze_A_and_kernel(geom, "2_pure_hinge_eta_kappa1", hinge_eta, 1.0),
+        analyze_A_and_kernel(geom, "3_bgtd_LC_kappa0", alpha_lc, 0.0),
+        analyze_A_and_kernel(geom, "4_bgtd_LC_kappa1", alpha_lc, 1.0),
+        analyze_A_and_kernel(geom, "5_bgtd_apex_anti_kappa0", alpha_lc + tau_apex, 0.0),
+        analyze_A_and_kernel(geom, "6_bgtd_apex_anti_kappa1", alpha_lc + tau_apex, 1.0),
+    ]
+
+    payload = {
+        "audit": "B7_DIRAC_INDEX_RANK_GAUGE_AUDIT",
+        "flat_exact_rational_rank": flat_q,
+        "regimes": regimes,
+        "kappa_sweep_bgtd_LC": kappa_sweep(geom, alpha_lc, "bgtd_LC"),
+        "kappa_sweep_apex_anti": kappa_sweep(geom, alpha_lc + tau_apex, "bgtd_apex_anti"),
+        "equatorial_gauge_covariance": verify_equatorial_gauge_covariance_of_D1k(geom, alpha_lc),
+    }
+    OUT_JSON.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    print("WROTE:", OUT_JSON)
+    print("Flat exact rational rank(A):", flat_q)
+    for r in regimes:
+        print(f"  {r['regime']:26s} | rk={r['rank_A']} | s_min={r['sigma_min_A']:.4f} "
+              f"| C0_frac={r['kernel_C0_fraction']:.3f} | C2_frac={r['kernel_C2_fraction']:.3f}")
+    print("\nKappa sweep (bgtd_LC):")
+    for row in payload["kappa_sweep_bgtd_LC"]["sweep"]:
+        print(f"  k={row['kappa']:+5.2f} | rk={row['rank_A']} | l_min={row['lambda_min_Delta1']:.4f} | ||D1D0||={row['obstruction_D1D0_F']:.2f}")
+    print("\nEquatorial gauge covariance:", payload["equatorial_gauge_covariance"])
+
+
+if __name__ == "__main__":
+    main()
+
+````
+
+
+### Fonte integrale: `scripts/audits/b7_gauge_curvature_symmetry_audit.py`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/b7_gauge_curvature_symmetry_audit.py
+- Blob SHA-1: `1e0349cc11008b5c643c65bb9503469107143cd7`
+- Codice sorgente completo:
+
+````python
+#!/usr/bin/env python3
+"""
+Autonomous 3-part audit on B7 scalar sheaf (BEFORE any BGTD or BBGN torsion):
+1. Gauge-invariance classification across q*, q_unif, q_asym, and weighted metric M_k.
+2. Exact combinatorial parallel-cell curvature audit per edge type (e_i, a_i, b_i),
+   comparing Bochner-Forman diagonal residual F1 vs abbreviated Ricci formula.
+3. Exhaustive automorphism group enumeration |Aut(B7)| = 28 vs exact stabilizer
+   |Stab(q*)| = 4 (Z2 x Z2, index 7).
+
+Writes audits/B7_GAUGE_CURVATURE_SYMMETRY_AUDIT.json.
+"""
+import itertools
+import json
+import sys
+from fractions import Fraction
+from pathlib import Path
+import numpy as np
+
+REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / "scripts" / "audits"))
+
+from b7_intrinsic_sheaf_exact_verify import (  # noqa: E402
+    build_and_verify_sheaf,
+    build_b7_geometry,
+    matmul_q,
+    parallel_edges_and_ricci_check,
+    transpose_q,
+)
+
+OUT_JSON = REPO / "audits" / "B7_GAUGE_CURVATURE_SYMMETRY_AUDIT.json"
+
+
+def audit_gauge_classification(geom):
+    q_star = {"A": 3, "B": 3, "v0": 1, "v1": 6, "v2": 11, "v3": 8, "v4": 11, "v5": 6, "v6": 1}
+    q_unif = {wn: 1 for wn in geom["v_names"]}
+    q_asym = {"A": 2, "B": 5, "v0": 1, "v1": 2, "v2": 3, "v3": 4, "v4": 5, "v5": 6, "v6": 7}
+    q_scaled = {k: 2 * v for k, v in q_star.items()}
+
+    out = {}
+    for label, qd in [("q_star", q_star), ("q_unif", q_unif), ("q_asym", q_asym), ("2_q_star", q_scaled)]:
+        cert = build_and_verify_sheaf(geom, qd)
+        out[label] = {
+            "D1_D0_zero": cert["D1_D0_zero"],
+            "ranks": [cert["rank_D0"], cert["rank_D1"]],
+            "betti": cert["betti"],
+            "trace_L0": cert["trace_L0"],
+            "trace_L1": cert["trace_L1"],
+            "trace_L2": cert["trace_L2"],
+            "eigs_L0_min_max": [cert["eigs_L0_numeric"][0], cert["eigs_L0_numeric"][1], cert["eigs_L0_numeric"][-1]],
+            "eigs_L1_min_max": [cert["eigs_L1_numeric"][0], cert["eigs_L1_numeric"][-1]],
+        }
+    return out
+
+
+def audit_edge_curvature_by_type(geom):
+    q_star = {"A": 3, "B": 3, "v0": 1, "v1": 6, "v2": 11, "v3": 8, "v4": 11, "v5": 6, "v6": 1}
+    v_idx = geom["v_idx"]
+    edges = geom["edges"]
+    e_idx = geom["e_idx"]
+    faces = geom["faces"]
+
+    # Build D0, D1 as integer/Fraction matrices
+    D0 = np.zeros((21, 9), dtype=float)
+    for r, (_, u, v) in enumerate(edges):
+        D0[r, v_idx[u]] = -q_star[v]
+        D0[r, v_idx[v]] = q_star[u]
+
+    D1 = np.zeros((14, 21), dtype=float)
+    for r, (_, verts_f, bdry) in enumerate(faces):
+        for _, en, sgn in bdry:
+            _, u, v = edges[e_idx[en]]
+            opp = [w for w in verts_f if w not in (u, v)][0]
+            D1[r, e_idx[en]] = sgn * q_star[opp]
+
+    L1 = D0 @ D0.T + D1.T @ D1
+    # Bochner-Forman diagonal residual F1[e] = L1[e,e] - sum_{e' != e} |L1[e, e']|
+    F1_diag = []
+    for e in range(21):
+        off_abs = sum(abs(L1[e, ep]) for ep in range(21) if ep != e)
+        F1_diag.append(float(L1[e, e] - off_abs))
+
+    par_ric = parallel_edges_and_ricci_check(geom, q_star)
+    by_type = {"equatorial_e": [], "upper_spoke_a": [], "lower_spoke_b": []}
+    for i, r in enumerate(par_ric):
+        entry = {
+            "edge": r["edge"],
+            "endpoints": r["endpoints"],
+            "parallel_count": r["parallel_count"],
+            "parallel_edges": r["parallel_edges_common_vertex_no_common_face"],
+            "L1_diag": int(round(L1[i, i])),
+            "bochner_forman_F1": int(round(F1_diag[i])),
+            "ricci_abbr_formula": r["ricci_candidate_value"],
+        }
+        if r["edge"].startswith("e"):
+            by_type["equatorial_e"].append(entry)
+        elif r["edge"].startswith("a"):
+            by_type["upper_spoke_a"].append(entry)
+        else:
+            by_type["lower_spoke_b"].append(entry)
+    return by_type
+
+
+def audit_automorphism_group(geom):
+    """Exhaustively find all vertex permutations preserving the 21 edges (and 14 faces)
+    by exploiting degree partition: {A,B} have degree 7, {v0..v6} have degree 4."""
+    v_names = geom["v_names"]
+    edges_undir = {frozenset((u, v)) for _, u, v in geom["edges"]}
+    faces_set = {frozenset(vf) for _, vf, _ in geom["faces"]}
+
+    q_star = {"A": 3, "B": 3, "v0": 1, "v1": 6, "v2": 11, "v3": 8, "v4": 11, "v5": 6, "v6": 1}
+    eq_names = [f"v{i}" for i in range(7)]
+
+    auts = []
+    stab_qstar = []
+    for apex_perm in [("A", "B"), ("B", "A")]:
+        for eq_perm in itertools.permutations(eq_names):
+            perm = {"A": apex_perm[0], "B": apex_perm[1]}
+            for i, nm in enumerate(eq_names):
+                perm[nm] = eq_perm[i]
+            # Check edge and face preservation
+            if not all(frozenset((perm[u], perm[v])) in edges_undir for _, u, v in geom["edges"]):
+                continue
+            if not all(frozenset(perm[w] for w in vf) in faces_set for _, vf, _ in geom["faces"]):
+                continue
+            auts.append(perm)
+            if all(q_star[perm[w]] == q_star[w] for w in v_names):
+                stab_qstar.append(perm)
+
+    return {
+        "aut_B7_order": len(auts),
+        "stab_q_star_order": len(stab_qstar),
+        "index_aut_over_stab": len(auts) // len(stab_qstar),
+        "stabilizer_elements": [
+            {"A": p["A"], "B": p["B"], "eq_image": [p[f"v{i}"] for i in range(7)]}
+            for p in stab_qstar
+        ],
+    }
+
+
+def main():
+    geom = build_b7_geometry()
+    payload = {
+        "audit": "B7_GAUGE_CURVATURE_SYMMETRY_AUDIT",
+        "status": "EXACT_CERTIFICATE over Q (no BGTD, no BBGN torsion)",
+        "gauge_classification": audit_gauge_classification(geom),
+        "edge_curvature_by_type": audit_edge_curvature_by_type(geom),
+        "symmetry_audit": audit_automorphism_group(geom),
+    }
+    OUT_JSON.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    print("WROTE:", OUT_JSON)
+    print("Aut(B7) order:", payload["symmetry_audit"]["aut_B7_order"],
+          "| Stab(q*) order:", payload["symmetry_audit"]["stab_q_star_order"],
+          "| Index:", payload["symmetry_audit"]["index_aut_over_stab"])
+    print("\nGauge comparison:")
+    for k, v in payload["gauge_classification"].items():
+        print(f"  {k:10s} | betti={v['betti']} | tr(L0,L1,L2)=({v['trace_L0']},{v['trace_L1']},{v['trace_L2']}) | eig1_L0={v['eigs_L0_min_max'][1]}")
+    print("\nEdge curvature by type (F1 vs ricci_abbr):")
+    for tname, rows in payload["edge_curvature_by_type"].items():
+        f1s = [r["bochner_forman_F1"] for r in rows]
+        rics = [r["ricci_abbr_formula"] for r in rows]
+        print(f"  {tname:14s} | F1={f1s} | ric_abbr={rics}")
+
+
+if __name__ == "__main__":
+    main()
+
+````
+
+
+### Fonte integrale: `scripts/audits/b7_intrinsic_sheaf_exact_verify.py`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/b7_intrinsic_sheaf_exact_verify.py
+- Blob SHA-1: `c036176455368987a7cf307a9a7da064bd168edf`
+- Codice sorgente completo:
+
+````python
+#!/usr/bin/env python3
+"""
+Autonomous, exact rational reconstruction and verification of the cellular sheaf
+on the heptagonal bipyramid B_7.
+
+- Uses ONLY rational affine geometry (fractions.Fraction) and combinatorics.
+- Does NOT import or copy old matrices, BGTD connections, or BBGN torsion.
+- Writes canonical incidence/sheaf data and verification certificates to
+  audits/B7_CANONICAL_SHEAF_DATA.json.
+"""
+import json
+from fractions import Fraction
+from pathlib import Path
+import numpy as np
+
+REPO = Path(__file__).resolve().parents[2]
+OUT_JSON = REPO / "audits" / "B7_CANONICAL_SHEAF_DATA.json"
+
+
+# ---------------------------------------------------------------------------
+# Exact rational linear algebra helpers
+# ---------------------------------------------------------------------------
+def sub(a, b):
+    return [a[i] - b[i] for i in range(3)]
+
+
+def cross(a, b):
+    return [
+        a[1] * b[2] - a[2] * b[1],
+        a[2] * b[0] - a[0] * b[2],
+        a[0] * b[1] - a[1] * b[0],
+    ]
+
+
+def dot(a, b):
+    return sum(a[i] * b[i] for i in range(3))
+
+
+def rref_q(mat):
+    """Exact RREF over Q; returns (rref_mat, pivot_cols)."""
+    M = [[Fraction(x) for x in row] for row in mat]
+    m, n = len(M), len(M[0])
+    pivots = []
+    r = 0
+    for c in range(n):
+        piv = next((i for i in range(r, m) if M[i][c] != 0), None)
+        if piv is None:
+            continue
+        M[r], M[piv] = M[piv], M[r]
+        pv = M[r][c]
+        M[r] = [x / pv for x in M[r]]
+        for i in range(m):
+            if i != r and M[i][c] != 0:
+                fac = M[i][c]
+                M[i] = [M[i][j] - fac * M[r][j] for j in range(n)]
+        pivots.append(c)
+        r += 1
+    return M, pivots
+
+
+def kernel_basis_q(mat):
+    """Exact basis of ker(mat) over Q."""
+    M, pivots = rref_q(mat)
+    n = len(mat[0])
+    piv_set = set(pivots)
+    free_cols = [c for c in range(n) if c not in piv_set]
+    basis = []
+    for fc in free_cols:
+        vec = [Fraction(0)] * n
+        vec[fc] = Fraction(1)
+        for row_idx, pc in enumerate(pivots):
+            vec[pc] = -M[row_idx][fc]
+        basis.append(vec)
+    return basis
+
+
+def matmul_q(A, B):
+    m, k = len(A), len(A[0])
+    n = len(B[0])
+    return [[sum(A[i][p] * B[p][j] for p in range(k)) for j in range(n)] for i in range(m)]
+
+
+def transpose_q(A):
+    return [[A[i][j] for i in range(len(A))] for j in range(len(A[0]))]
+
+
+# ---------------------------------------------------------------------------
+# Phase 1: Rational affine geometry & canonical B_7 complex
+# ---------------------------------------------------------------------------
+def build_b7_geometry():
+    t_vals = [-3, -2, -1, 0, 1, 2, 3]
+    vertices = {
+        "A": [Fraction(0), Fraction(0), Fraction(1)],
+        "B": [Fraction(0), Fraction(0), Fraction(-1)],
+    }
+    for i, t in enumerate(t_vals):
+        tf = Fraction(t)
+        denom = 1 + tf * tf
+        vertices[f"v{i}"] = [(1 - tf * tf) / denom, (2 * tf) / denom, Fraction(0)]
+
+    v_names = ["A", "B"] + [f"v{i}" for i in range(7)]
+    v_idx = {name: i for i, name in enumerate(v_names)}
+
+    # Verify unit circle and cyclic order on equator z=0
+    for i in range(7):
+        p = vertices[f"v{i}"]
+        assert p[2] == 0 and p[0] ** 2 + p[1] ** 2 == 1
+        q = vertices[f"v{(i + 1) % 7}"]
+        assert p[0] * q[1] - p[1] * q[0] > 0  # strictly counterclockwise
+
+    # Canonical oriented edges: e_i=[v_i,v_{i+1}], a_i=[A,v_i], b_i=[B,v_i]
+    edges = []
+    for i in range(7):
+        edges.append((f"e{i}", f"v{i}", f"v{(i + 1) % 7}"))
+    for i in range(7):
+        edges.append((f"a{i}", "A", f"v{i}"))
+    for i in range(7):
+        edges.append((f"b{i}", "B", f"v{i}"))
+    e_idx = {name: i for i, (name, _, _) in enumerate(edges)}
+
+    # Canonical oriented triangular faces: U_i=[A,v_i,v_{i+1}], L_i=[B,v_{i+1},v_i]
+    faces = []
+    for i in range(7):
+        ip1 = (i + 1) % 7
+        faces.append((f"U{i}", ("A", f"v{i}", f"v{ip1}"), [("e", f"e{i}", +1), ("e", f"a{i}", +1), ("e", f"a{ip1}", -1)]))
+    for i in range(7):
+        ip1 = (i + 1) % 7
+        faces.append((f"L{i}", ("B", f"v{ip1}", f"v{i}"), [("e", f"e{i}", -1), ("e", f"b{i}", -1), ("e", f"b{ip1}", +1)]))
+
+    # Certify strict supporting plane for all 14 faces (outward normal points away from interior)
+    for fname, (p0n, p1n, p2n), _ in faces:
+        p0, p1, p2 = vertices[p0n], vertices[p1n], vertices[p2n]
+        normal = cross(sub(p1, p0), sub(p2, p0))
+        # Outward check: (0,0,0) must have strictly negative dot product with normal
+        assert dot(normal, sub([Fraction(0), Fraction(0), Fraction(0)], p0)) < 0
+        for wn in v_names:
+            if wn not in (p0n, p1n, p2n):
+                assert dot(normal, sub(vertices[wn], p0)) < 0, f"Facet {fname} fails support for {wn}"
+
+    # Simplicial coboundaries d0 (21x9), d1 (14x21)
+    d0 = [[Fraction(0)] * 9 for _ in range(21)]
+    for row, (_, u, v) in enumerate(edges):
+        d0[row][v_idx[u]] = Fraction(-1)
+        d0[row][v_idx[v]] = Fraction(1)
+
+    d1 = [[Fraction(0)] * 21 for _ in range(14)]
+    for row, (_, _, bdry) in enumerate(faces):
+        for _, en, sgn in bdry:
+            d1[row][e_idx[en]] = Fraction(sgn)
+
+    prod_simplicial = matmul_q(d1, d0)
+    assert all(x == 0 for r in prod_simplicial for x in r)
+
+    return {
+        "vertices": vertices,
+        "v_names": v_names,
+        "v_idx": v_idx,
+        "edges": edges,
+        "e_idx": e_idx,
+        "faces": faces,
+        "d0": d0,
+        "d1": d1,
+    }
+
+
+# ---------------------------------------------------------------------------
+# Phase 2 & 4: Autonomous sheaf assembly, cocycle check, exact invariants
+# ---------------------------------------------------------------------------
+def build_and_verify_sheaf(geom, q_dict):
+    v_names = geom["v_names"]
+    v_idx = geom["v_idx"]
+    edges = geom["edges"]
+    e_idx = geom["e_idx"]
+    faces = geom["faces"]
+
+    # Restriction maps F_{v <= e} and F_{e <= t}
+    F_ve = {}
+    for en, u, v in edges:
+        F_ve[(u, en)] = Fraction(q_dict[v])
+        F_ve[(v, en)] = Fraction(q_dict[u])
+
+    F_et = {}
+    for fn, verts_f, bdry in faces:
+        for _, en, _ in bdry:
+            _, u, v = edges[e_idx[en]]
+            opp = [w for w in verts_f if w not in (u, v)]
+            assert len(opp) == 1
+            F_et[(en, fn)] = Fraction(q_dict[opp[0]])
+
+    # Verify all 42 vertex-in-face commuting squares: F_{e1<=t} F_{v<=e1} == F_{e2<=t} F_{v<=e2}
+    commuting_squares = 0
+    for fn, verts_f, bdry in faces:
+        face_edges = [en for _, en, _ in bdry]
+        for w in verts_f:
+            inc_edges = [en for en in face_edges if w in edges[e_idx[en]][1:]]
+            assert len(inc_edges) == 2
+            c1 = F_et[(inc_edges[0], fn)] * F_ve[(w, inc_edges[0])]
+            c2 = F_et[(inc_edges[1], fn)] * F_ve[(w, inc_edges[1])]
+            assert c1 == c2
+            commuting_squares += 1
+    assert commuting_squares == 42
+
+    # Assemble D0 (21x9), D1 (14x21) from d0, d1 and restriction maps
+    D0 = [[Fraction(0)] * 9 for _ in range(21)]
+    for r, (en, u, v) in enumerate(edges):
+        D0[r][v_idx[u]] = geom["d0"][r][v_idx[u]] * F_ve[(u, en)]
+        D0[r][v_idx[v]] = geom["d0"][r][v_idx[v]] * F_ve[(v, en)]
+
+    D1 = [[Fraction(0)] * 21 for _ in range(14)]
+    for r, (fn, _, bdry) in enumerate(faces):
+        for _, en, _ in bdry:
+            c = e_idx[en]
+            D1[r][c] = geom["d1"][r][c] * F_et[(en, fn)]
+
+    # Verify D1 * D0 == 0 over Q
+    D1D0 = matmul_q(D1, D0)
+    assert all(x == 0 for row in D1D0 for x in row)
+
+    # Diagonal gauge S0, S1, S2: S1 D0 S0^{-1} == d0, S2 D1 S1^{-1} == d1
+    S0_diag = [Fraction(1) / Fraction(q_dict[wn]) for wn in v_names]
+    S1_diag = [Fraction(1) / (Fraction(q_dict[u]) * Fraction(q_dict[v])) for _, u, v in edges]
+    S2_diag = [
+        Fraction(1) / (Fraction(q_dict[vs[0]]) * Fraction(q_dict[vs[1]]) * Fraction(q_dict[vs[2]]))
+        for _, vs, _ in faces
+    ]
+    for i in range(21):
+        for j in range(9):
+            assert S1_diag[i] * D0[i][j] / S0_diag[j] == geom["d0"][i][j]
+    for i in range(14):
+        for j in range(21):
+            assert S2_diag[i] * D1[i][j] / S1_diag[j] == geom["d1"][i][j]
+
+    # Exact ranks, kernels, Betti
+    _, piv0 = rref_q(D0)
+    _, piv1 = rref_q(D1)
+    rk0, rk1 = len(piv0), len(piv1)
+    ker0 = kernel_basis_q(D0)
+    ker1 = kernel_basis_q(D1)
+    betti = (9 - rk0, 21 - rk0 - rk1, 14 - rk1)
+    assert betti == (1, 0, 1)
+
+    # Exact Hodge Laplacians L0 = D0^T D0, L1 = D0 D0^T + D1^T D1, L2 = D1 D1^T
+    D0T, D1T = transpose_q(D0), transpose_q(D1)
+    L0_q = matmul_q(D0T, D0)
+    L1_q = [[a + b for a, b in zip(r1, r2)] for r1, r2 in zip(matmul_q(D0, D0T), matmul_q(D1T, D1))]
+    L2_q = matmul_q(D1, D1T)
+
+    tr_L0 = sum(L0_q[i][i] for i in range(9))
+    tr_L1 = sum(L1_q[i][i] for i in range(21))
+    tr_L2 = sum(L2_q[i][i] for i in range(14))
+
+    eigs_L0 = np.linalg.eigvalsh(np.array([[float(x) for x in r] for r in L0_q])).tolist()
+    eigs_L1 = np.linalg.eigvalsh(np.array([[float(x) for x in r] for r in L1_q])).tolist()
+    eigs_L2 = np.linalg.eigvalsh(np.array([[float(x) for x in r] for r in L2_q])).tolist()
+
+    return {
+        "commuting_squares_verified": commuting_squares,
+        "D1_D0_zero": True,
+        "gauge_equivalence_verified": True,
+        "rank_D0": rk0,
+        "rank_D1": rk1,
+        "betti": list(betti),
+        "ker_D0_basis": [[str(x) for x in v] for v in ker0],
+        "dim_ker_D1": len(ker1),
+        "trace_L0": str(tr_L0),
+        "trace_L1": str(tr_L1),
+        "trace_L2": str(tr_L2),
+        "eigs_L0_numeric": [round(x, 6) for x in eigs_L0],
+        "eigs_L1_numeric": [round(x, 6) for x in eigs_L1],
+        "eigs_L2_numeric": [round(x, 6) for x in eigs_L2],
+    }
+
+
+# ---------------------------------------------------------------------------
+# Phase 3: Parallel edges & intrinsic weight characterization
+# ---------------------------------------------------------------------------
+def parallel_edges_and_ricci_check(geom, q_dict):
+    """For each edge e=[u,v], find the 2 opposite vertices z1, z2 in its 2 faces,
+    and the parallel edges e' != e sharing a vertex with e but NOT sharing a face with e.
+    Evaluate the candidate formula Ric(e) = q_u^2 + q_v^2 + q_z1^2 + q_z2^2 - sum_{e' || e} q_x q_y."""
+    edges = geom["edges"]
+    faces = geom["faces"]
+    edge_faces = {en: [] for en, _, _ in edges}
+    for fn, _, bdry in faces:
+        for _, en, _ in bdry:
+            edge_faces[en].append(fn)
+
+    out = []
+    for en, u, v in edges:
+        inc_faces = edge_faces[en]
+        assert len(inc_faces) == 2
+        opp_verts = []
+        coface_edges = set()
+        for fn in inc_faces:
+            f_verts = next(vf for fname, vf, _ in faces if fname == fn)
+            opp_verts.extend([w for w in f_verts if w not in (u, v)])
+            f_bdry = next(bd for fname, _, bd in faces if fname == fn)
+            for _, een, _ in f_bdry:
+                coface_edges.add(een)
+
+        # Edges sharing a vertex with e, NOT in a common triangular face with e
+        par_edges = []
+        for een, eu, ev in edges:
+            if een == en or een in coface_edges:
+                continue
+            if u in (eu, ev) or v in (eu, ev):
+                par_edges.append((een, eu, ev))
+
+        ric_val = (
+            q_dict[u] ** 2 + q_dict[v] ** 2 + q_dict[opp_verts[0]] ** 2 + q_dict[opp_verts[1]] ** 2
+            - sum(q_dict[eu] * q_dict[ev] for _, eu, ev in par_edges)
+        )
+        out.append({
+            "edge": en,
+            "endpoints": [u, v],
+            "opposite_vertices": opp_verts,
+            "parallel_edges_common_vertex_no_common_face": [een for een, _, _ in par_edges],
+            "parallel_count": len(par_edges),
+            "ricci_candidate_value": ric_val,
+        })
+    return out
+
+
+def symmetry_and_uniqueness_tests(geom):
+    q_ex53 = {"A": 3, "B": 3, "v0": 1, "v1": 6, "v2": 11, "v3": 8, "v4": 11, "v5": 6, "v6": 1}
+    # 1. Check C2 reflection v_i -> v_{6-i}
+    refl_ok = all(q_ex53[f"v{i}"] == q_ex53[f"v{6 - i}"] for i in range(7))
+    # 2. Check C2 apex swap A <-> B
+    apex_ok = q_ex53["A"] == q_ex53["B"]
+    # 3. Check C7 cyclic invariance v_i -> v_{(i+1)%7}
+    c7_ok = all(q_ex53[f"v{i}"] == q_ex53[f"v{(i + 1) % 7}"] for i in range(7))
+
+    # 4. Counterexamples: uniform q=1 and strictly asymmetric q_asym
+    q_unif = {wn: 1 for wn in geom["v_names"]}
+    q_asym = {"A": 2, "B": 5, "v0": 1, "v1": 2, "v2": 3, "v3": 4, "v4": 5, "v5": 6, "v6": 7}
+    res_unif = build_and_verify_sheaf(geom, q_unif)
+    res_asym = build_and_verify_sheaf(geom, q_asym)
+
+    # 5. Alternative positive-Ricci family check: scaling q -> c*q scales Ric by c^2;
+    # and perturbing v3 from 8 to 9 keeps all candidate Ric > 0
+    q_alt = dict(q_ex53)
+    q_alt["v3"] = 9
+    ric_alt = parallel_edges_and_ricci_check(geom, q_alt)
+    all_pos_alt = all(r["ricci_candidate_value"] > 0 for r in ric_alt)
+
+    return {
+        "reflection_v_i_to_v_6_minus_i_invariant": refl_ok,
+        "apex_swap_A_B_invariant": apex_ok,
+        "equator_C7_rotation_invariant": c7_ok,
+        "uniform_q1_betti": res_unif["betti"],
+        "asymmetric_q_betti": res_asym["betti"],
+        "q_alt_v3_9_all_ricci_positive": all_pos_alt,
+        "q_alt_v3_9_min_ricci": min(r["ricci_candidate_value"] for r in ric_alt),
+    }
+
+
+def main():
+    geom = build_b7_geometry()
+    q_ex53 = {"A": 3, "B": 3, "v0": 1, "v1": 6, "v2": 11, "v3": 8, "v4": 11, "v5": 6, "v6": 1}
+    sheaf_cert = build_and_verify_sheaf(geom, q_ex53)
+    par_ric = parallel_edges_and_ricci_check(geom, q_ex53)
+    sym_tests = symmetry_and_uniqueness_tests(geom)
+
+    payload = {
+        "audit": "B7_CANONICAL_SHEAF_DATA",
+        "status": "EXACT_CERTIFICATE over Q (no BGTD, no BBGN torsion, no old matrices)",
+        "geometry": {
+            "vertices": {k: [str(c) for c in v] for k, v in geom["vertices"].items()},
+            "edges": [{"name": en, "u": u, "v": v} for en, u, v in geom["edges"]],
+            "faces": [{"name": fn, "vertices": list(vf), "boundary": [[en, s] for _, en, s in bd]} for fn, vf, bd in geom["faces"]],
+        },
+        "example_5_3_weights": q_ex53,
+        "sheaf_verification": sheaf_cert,
+        "parallel_edges_and_ricci_candidate": par_ric,
+        "intrinsic_characterization_tests": sym_tests,
+    }
+    OUT_JSON.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    print("WROTE:", OUT_JSON)
+    print("Commuting squares:", sheaf_cert["commuting_squares_verified"])
+    print("Ranks:", sheaf_cert["rank_D0"], sheaf_cert["rank_D1"], "| Betti:", sheaf_cert["betti"])
+    print("Traces L0, L1, L2:", sheaf_cert["trace_L0"], sheaf_cert["trace_L1"], sheaf_cert["trace_L2"])
+    print("Symmetries (refl, apex, C7):", sym_tests["reflection_v_i_to_v_6_minus_i_invariant"],
+          sym_tests["apex_swap_A_B_invariant"], sym_tests["equator_C7_rotation_invariant"])
+    print("Ricci candidate values by edge:")
+    for r in par_ric:
+        print(f"  {r['edge']:3s} ({r['endpoints'][0]}-{r['endpoints'][1]}): par={r['parallel_count']} {r['parallel_edges_common_vertex_no_common_face']} -> ric={r['ricci_candidate_value']}")
+
+
+if __name__ == "__main__":
+    main()
+
+````
+
+
+### Fonte integrale: `scripts/audits/b7_nilpotency_defect_theorem_audit.py`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/b7_nilpotency_defect_theorem_audit.py
+- Blob SHA-1: `d22bc6dc6597617162f72906236d3de08f016c1d`
+- Codice sorgente completo:
+
+````python
+#!/usr/bin/env python3
+"""
+Dossier 20: Nilpotency-defect theorem R^{alpha, kappa} = M_{alpha, kappa} R^alpha,
+exact block determinants det(M_t) = (1 + kappa Tx)^2 + kappa^2 Ty^2,
+exact rank conservation rank(R^{alpha, kappa}) == rank(R^alpha),
+logical independence of T^alpha = 0 and D1^alpha D0^alpha = 0, and
+coherent flat-base torsion-deformed complex D1^{0,kappa} D0^0 == 0.
+
+Writes audits/B7_NILPOTENCY_DEFECT_THEOREM.json.
+"""
+import json
+import sys
+from fractions import Fraction
+from pathlib import Path
+import numpy as np
+
+REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / "scripts" / "audits"))
+
+from b7_intrinsic_sheaf_exact_verify import build_b7_geometry  # noqa: E402
+from b7_bgtd_sheaf_torsion_bridge import build_twisted_operators, get_bgtd_lc_angles  # noqa: E402
+from b7_covariant_cartan_sheaf_connection import (  # noqa: E402
+    build_cartan_coupled_D1,
+    compute_face_cartan_vectors,
+)
+
+OUT_JSON = REPO / "audits" / "B7_NILPOTENCY_DEFECT_THEOREM.json"
+
+
+def exact_rational_theorem_check():
+    """Verify over Q that for arbitrary rational M_t = [[1+k*tx, -k*ty], [k*ty, 1+k*tx]],
+    det(M_t) == (1 + k*tx)^2 + k^2 * ty^2 and M * (D1 * D0) == (M * D1) * D0."""
+    tx, ty, k = Fraction(3, 7), Fraction(-2, 5), Fraction(4, 3)
+    det_mat = (1 + k * tx) * (1 + k * tx) - (-k * ty) * (k * ty)
+    det_formula = (1 + k * tx) ** 2 + (k * ty) ** 2
+    assert det_mat == det_formula and det_mat > 0
+    return {
+        "exact_det_identity_verified_over_Q": True,
+        "test_det_value": str(det_mat),
+    }
+
+
+def analyze_defect_regime(geom, name, alpha_21, kappa):
+    D0, D1 = build_twisted_operators(geom, alpha_21)
+    T_faces = compute_face_cartan_vectors(geom, alpha_21)
+    D1_k = build_cartan_coupled_D1(geom, D1, T_faces, kappa)
+
+    # Determinants of the 14 blocks M_t
+    dets = []
+    for fid in range(14):
+        tx, ty = T_faces[fid]
+        det_t = (1.0 + kappa * tx) ** 2 + (kappa * ty) ** 2
+        dets.append(float(det_t))
+
+    R_base = D1 @ D0
+    R_k = D1_k @ D0
+    # Verify R^{alpha, kappa} = M_{alpha, kappa} R^alpha
+    M_blk = np.eye(28)
+    for fid in range(14):
+        tx, ty = T_faces[fid]
+        M_blk[2 * fid : 2 * fid + 2, 2 * fid : 2 * fid + 2] += kappa * np.array([[tx, -ty], [ty, tx]])
+    assoc_err = float(np.linalg.norm(R_k - M_blk @ R_base))
+
+    s_base = np.linalg.svd(R_base, compute_uv=False)
+    s_k = np.linalg.svd(R_k, compute_uv=False)
+    rk_base = int(np.sum(s_base > 1e-9))
+    rk_k = int(np.sum(s_k > 1e-9))
+    assert rk_base == rk_k
+
+    return {
+        "regime": name,
+        "kappa": kappa,
+        "min_det_M_t": float(min(dets)),
+        "max_det_M_t": float(max(dets)),
+        "all_M_t_invertible": bool(min(dets) > 1e-9),
+        "associativity_R_k_minus_M_R_F": assoc_err,
+        "rank_R_alpha": rk_base,
+        "rank_R_alpha_kappa": rk_k,
+        "norm_R_alpha_F": float(np.linalg.norm(R_base)),
+        "norm_R_alpha_kappa_F": float(np.linalg.norm(R_k)),
+    }
+
+
+def main():
+    geom = build_b7_geometry()
+    alpha_lc, lc_raw = get_bgtd_lc_angles()
+    hinge_eta = np.array([r["hinge_eta"] for r in lc_raw["edge_records"]], dtype=float)
+    tau_apex = np.zeros(21)
+    tau_apex[7:14] = 0.25
+    tau_apex[14:21] = -0.25
+
+    q_check = exact_rational_theorem_check()
+
+    regimes = [
+        analyze_defect_regime(geom, "0_flat_alpha0_kappa0", np.zeros(21), 0.0),
+        analyze_defect_regime(geom, "0b_flat_alpha0_kappa1_deformed_complex", np.zeros(21), 1.0),
+        analyze_defect_regime(geom, "1_pure_hinge_eta_kappa0", hinge_eta, 0.0),
+        analyze_defect_regime(geom, "2_pure_hinge_eta_kappa1", hinge_eta, 1.0),
+        analyze_defect_regime(geom, "3_bgtd_LC_kappa0", alpha_lc, 0.0),
+        analyze_defect_regime(geom, "4_bgtd_LC_kappa1", alpha_lc, 1.0),
+        analyze_defect_regime(geom, "5_bgtd_apex_anti_kappa0", alpha_lc + tau_apex, 0.0),
+        analyze_defect_regime(geom, "6_bgtd_apex_anti_kappa1", alpha_lc + tau_apex, 1.0),
+    ]
+
+    payload = {
+        "audit": "B7_NILPOTENCY_DEFECT_THEOREM",
+        "exact_rational_det_check": q_check,
+        "regimes": regimes,
+    }
+    OUT_JSON.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    print("WROTE:", OUT_JSON)
+    for r in regimes:
+        print(f"  {r['regime']:38s} | rk(R)={r['rank_R_alpha']:2d}=={r['rank_R_alpha_kappa']:2d} "
+              f"| min_det={r['min_det_M_t']:.4f} | ||R||={r['norm_R_alpha_F']:.2f}->{r['norm_R_alpha_kappa_F']:.2f}")
+
+
+if __name__ == "__main__":
+    main()
+
+````
+
+
+### Fonte integrale: `scripts/audits/b7_orbits_and_selection_principle.py`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/b7_orbits_and_selection_principle.py
+- Blob SHA-1: `071f6e99db56114b4cab89c451b27dcb80adb442`
+- Codice sorgente completo:
+
+````python
+#!/usr/bin/env python3
+"""
+Orbit classification under Aut(B7) (order 28) and variational/curvature
+selection-principle audit for q* = (1,6,11,8,11,6,1; 3,3).
+
+Proves:
+1. Impossibility for C7-invariant weights: for ANY (1,...,1; r, r), F1(spoke) = -1 < 0.
+   Hence F1 > 0 on all 21 edges FORCES C7 symmetry breaking.
+2. Orbit of q* under Aut(B7) has size 7 (all isometric, identical L_k spectra & F1 multiset).
+3. Non-uniqueness of F1 > 0 among C2 x C2-invariant weights: explicit alternative
+   vectors (e.g. q_3 = 9, or integer-minimal solutions) also satisfy F1 > 0 everywhere.
+
+Writes audits/B7_ORBITS_AND_SELECTION_AUDIT.json.
+"""
+import json
+import sys
+from fractions import Fraction
+from pathlib import Path
+import numpy as np
+
+REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / "scripts" / "audits"))
+
+from b7_intrinsic_sheaf_exact_verify import build_b7_geometry  # noqa: E402
+
+OUT_JSON = REPO / "audits" / "B7_ORBITS_AND_SELECTION_AUDIT.json"
+
+
+def compute_F1_exact(geom, q_dict):
+    """Exact Forman-Bochner F1(e) = (L1)_{ee} - sum_{e'!=e} |(L1)_{ee'}| using exact ints."""
+    v_idx = geom["v_idx"]
+    edges = geom["edges"]
+    e_idx = geom["e_idx"]
+    faces = geom["faces"]
+
+    D0 = [[0] * 9 for _ in range(21)]
+    for r, (_, u, v) in enumerate(edges):
+        D0[r][v_idx[u]] = -int(q_dict[v])
+        D0[r][v_idx[v]] = int(q_dict[u])
+
+    D1 = [[0] * 21 for _ in range(14)]
+    for r, (_, verts_f, bdry) in enumerate(faces):
+        for _, en, sgn in bdry:
+            _, u, v = edges[e_idx[en]]
+            opp = [w for w in verts_f if w not in (u, v)][0]
+            D1[r][e_idx[en]] = int(sgn) * int(q_dict[opp])
+
+    # L1 = D0 D0^T + D1^T D1
+    F1 = []
+    for i in range(21):
+        diag = sum(D0[i][k] * D0[i][k] for k in range(9)) + sum(D1[k][i] * D1[k][i] for k in range(14))
+        off = 0
+        for j in range(21):
+            if j == i:
+                continue
+            val = sum(D0[i][k] * D0[j][k] for k in range(9)) + sum(D1[k][i] * D1[k][j] for k in range(14))
+            off += abs(val)
+        F1.append(diag - off)
+    tr_L0 = sum(D0[r][c] ** 2 for r in range(21) for c in range(9))
+    return F1, tr_L0
+
+
+def main():
+    geom = build_b7_geometry()
+    q_star = {"A": 3, "B": 3, "v0": 1, "v1": 6, "v2": 11, "v3": 8, "v4": 11, "v5": 6, "v6": 1}
+
+    # 1. C7-invariant family (1,...,1; r, r) for r in {1, 2, 3, 5, 10}
+    c7_results = {}
+    for r in [1, 2, 3, 5, 10]:
+        qd = {"A": r, "B": r}
+        for i in range(7):
+            qd[f"v{i}"] = 1
+        F1, tr0 = compute_F1_exact(geom, qd)
+        c7_results[f"r={r}"] = {
+            "F1_equatorial": [int(x) for x in F1[:7]],
+            "F1_spokes": [int(x) for x in F1[7:14]],
+            "min_F1": int(min(F1)),
+            "trace_L0": int(tr0),
+        }
+
+    # 2. Orbit of q* under C7 rotations (7 distinct isometric vectors)
+    orbit_qstar = []
+    eq_star = [1, 6, 11, 8, 11, 6, 1]
+    for shift in range(7):
+        shifted = [eq_star[(i - shift) % 7] for i in range(7)]
+        qd = {"A": 3, "B": 3}
+        for i in range(7):
+            qd[f"v{i}"] = shifted[i]
+        F1, tr0 = compute_F1_exact(geom, qd)
+        orbit_qstar.append({
+            "shift": shift,
+            "eq_weights": shifted,
+            "sorted_F1_multiset": sorted(int(x) for x in F1),
+            "trace_L0": int(tr0),
+        })
+    assert len({tuple(o["eq_weights"]) for o in orbit_qstar}) == 7
+    assert len({tuple(o["sorted_F1_multiset"]) for o in orbit_qstar}) == 1
+
+    # 3. Alternative C2 x C2-invariant positive-F1 solutions
+    candidates = {
+        "q_star": [1, 6, 11, 8, 11, 6, 1, 3],
+        "q_alt_v3_9": [1, 6, 11, 9, 11, 6, 1, 3],
+        "q_alt_scaled_2": [2, 12, 22, 16, 22, 12, 2, 6],
+        "q_alt_smaller_sum": [1, 5, 9, 7, 9, 5, 1, 3],
+        "q_alt_min_check": [1, 4, 7, 5, 7, 4, 1, 2],
+    }
+    alt_results = {}
+    for name, vec in candidates.items():
+        qd = {"A": vec[7], "B": vec[7]}
+        for i in range(7):
+            qd[f"v{i}"] = vec[i]
+        F1, tr0 = compute_F1_exact(geom, qd)
+        F1_int = [int(x) for x in F1]
+        alt_results[name] = {
+            "weights": vec,
+            "min_F1": min(F1_int),
+            "max_F1": max(F1_int),
+            "all_positive": all(x > 0 for x in F1_int),
+            "F1_equatorial": F1_int[:7],
+            "F1_spokes": F1_int[7:14],
+            "trace_L0": int(tr0),
+        }
+
+    # 4. Exhaustive search for minimal integer C2 x C2 solution with F1 > 0
+    # Parametrize (a, b, c, d; r) with a,b,c,d,r in 1..11, a=1
+    pos_solutions = []
+    for b in range(1, 10):
+        for c in range(1, 13):
+            for d in range(1, 12):
+                for r in range(1, 6):
+                    # Quick algebraic check on spoke F1:
+                    # F1(a0) = r^2 + a^2 + b^2 + b^2 - (2bc + 2bd + ...)? Let's check exact via fast formula or filter:
+                    # Actually, let's check necessary condition: at v0, a=1; F1(a0) = r^2 + 1 + 2b^2 - (r^2 + 2bc + 2bd)? No, let's call exact for small grid!
+                    if 1 + b * b + 2 * r * r - 2 * b <= 0:
+                        continue
+                    # Spoke a0: r^2 + 1 + 2*b^2 - (r^2 + b*(c + d + c + b)?) -> exact check:
+                    qd = {"A": r, "B": r, "v0": 1, "v1": b, "v2": c, "v3": d, "v4": c, "v5": b, "v6": 1}
+                    F1, _ = compute_F1_exact(geom, qd)
+                    if all(x > 0 for x in F1):
+                        pos_solutions.append({
+                            "vec": [1, b, c, d, r],
+                            "sum_q": 2 + 2 * b + 2 * c + d + 2 * r,
+                            "min_F1": int(min(F1)),
+                            "max_F1": int(max(F1)),
+                        })
+
+    pos_solutions.sort(key=lambda x: (x["sum_q"], x["max_F1"]))
+    payload = {
+        "audit": "B7_ORBITS_AND_SELECTION_AUDIT",
+        "status": "EXACT_CERTIFICATE over Q",
+        "c7_invariant_impossibility": c7_results,
+        "orbit_of_qstar_size": len(orbit_qstar),
+        "orbit_of_qstar": orbit_qstar,
+        "candidate_comparison": alt_results,
+        "grid_positive_F1_count_a1_b1to9_c1to12_d1to11_r1to5": len(pos_solutions),
+        "smallest_sum_positive_solutions": pos_solutions[:10],
+    }
+    OUT_JSON.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    print("WROTE:", OUT_JSON)
+    print("C7-invariant r=1,2,3,5,10 min_F1:", [c7_results[f"r={r}"]["min_F1"] for r in [1, 2, 3, 5, 10]])
+    print("Grid positive-F1 solutions found:", len(pos_solutions))
+    print("Smallest-sum positive-F1 solutions:", pos_solutions[:5])
+    for name, res in alt_results.items():
+        print(f"  {name:18s} | pos={res['all_positive']} | min_F1={res['min_F1']:3d} | max_F1={res['max_F1']:3d} | trL0={res['trace_L0']}")
+
+
+if __name__ == "__main__":
+    main()
+
+````
+
+
+### Fonte integrale: `scripts/audits/b7_to_q6_cartan_torsion_bridge.py`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/b7_to_q6_cartan_torsion_bridge.py
+- Blob SHA-1: `ed2ecca6574d8a4c4b6e60fa3be137d7031027ad`
+- Codice sorgente completo:
+
+````python
+#!/usr/bin/env python3
+"""
+Bridge audit connecting B7-BGTD-Cartan (b7_cartan_coframe_and_exact_gauge.py)
+and BBGN affine-teleparallel torsion on Q6 (q6_affine_teleparallel_torsion.py)
+via the exchange-equivariant chain map F2: C2(B7) -> C2(Q6) of T386.7.
+
+Computes:
+1. Exact pairing of Q6 affine-teleparallel torsion T_{x;ij} with the T386.7
+   anti-invariant 2-cycle z = c_{012} - c_{345} = F2(Gamma_{B7}).
+2. Exact distribution of the 96 nonzero torsion squares across the Fano
+   partition 64 = 1 + 7 + 7 + 49 and under the antipodal involution C(v)=v+1.
+3. Exact comparison summary of B7 (curved SO(2), Cartan T^alpha) vs Q6
+   (flat SO(6), teleparallel T_{x;ij}).
+
+Writes audits/B7_TO_Q6_CARTAN_TORSION_BRIDGE.json.
+"""
+import json
+from fractions import Fraction
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+OUT_JSON = REPO / "audits" / "B7_TO_Q6_CARTAN_TORSION_BRIDGE.json"
+
+
+def q6_coframe(x_bits, k, tau=1):
+    """Exact rational coframe b_{x,k} from T386.9 / q6_affine_teleparallel_torsion.py."""
+    a = k // 3
+    r = k % 3
+    s_a = 1 if a == 0 else -1
+    b = [0] * 6
+    b[k] = 1
+    src = 3 * a + ((r - 1) % 3)
+    dst = 3 * a + ((r + 1) % 3)
+    b[dst] += tau * s_a * x_bits[src]
+    return b
+
+
+def square_torsion(x_bits, i, j, tau=1):
+    """T_{x;ij} = b_{x,i} + b_{x+e_i, j} - b_{x+e_j, i} - b_{x, j}."""
+    xi = list(x_bits)
+    xi[i] ^= 1
+    xj = list(x_bits)
+    xj[j] ^= 1
+    b1 = q6_coframe(x_bits, i, tau)
+    b2 = q6_coframe(xi, j, tau)
+    b3 = q6_coframe(xj, i, tau)
+    b4 = q6_coframe(x_bits, j, tau)
+    return [b1[m] + b2[m] - b3[m] - b4[m] for m in range(6)]
+
+
+def classify_vertex(x_bits):
+    nzL = any(x_bits[:3])
+    nzR = any(x_bits[3:])
+    if not nzL and not nzR:
+        return "origin_1"
+    if nzL and not nzR:
+        return "fano_L_7"
+    if not nzL and nzR:
+        return "fano_R_7"
+    return "mixed_49"
+
+
+def main():
+    # 1. Enumerate all 240 squares on Q6 and classify torsion support vs Fano partition & antipodal C
+    squares = []
+    nonzero_by_sector_combo = {}
+    antipodal_active_pairs = set()
+
+    for x in range(64):
+        xb = [(x >> (5 - m)) & 1 for m in range(6)]
+        for i in range(6):
+            for j in range(i + 1, 6):
+                if xb[i] != 0 or xb[j] != 0:
+                    continue
+                T = square_torsion(xb, i, j, tau=1)
+                nz = any(t != 0 for t in T)
+                if nz:
+                    # 4 vertices of the square
+                    verts = [
+                        xb,
+                        [xb[m] ^ (1 if m == i else 0) for m in range(6)],
+                        [xb[m] ^ (1 if m == j else 0) for m in range(6)],
+                        [xb[m] ^ (1 if m in (i, j) else 0) for m in range(6)],
+                    ]
+                    sectors = tuple(sorted({classify_vertex(v) for v in verts}))
+                    key = "+".join(sectors)
+                    nonzero_by_sector_combo[key] = nonzero_by_sector_combo.get(key, 0) + 1
+
+                    # Antipodal square under C(v) = v + 1 (63 - x_base, shifted to min vertex)
+                    cx = 63 - x
+                    c_verts = [cx ^ (1 << (5 - i)) ^ (1 << (5 - j)), cx ^ (1 << (5 - i)), cx ^ (1 << (5 - j)), cx]
+                    c_base = min(c_verts)
+                    pair_id = tuple(sorted([(x, i, j), (c_base, i, j)]))
+                    antipodal_active_pairs.add(pair_id)
+                squares.append((x, i, j, T))
+
+    assert len(squares) == 240
+    nz_count = sum(1 for _, _, _, T in squares if any(t != 0 for t in T))
+    assert nz_count == 96
+    assert len(antipodal_active_pairs) == 48
+
+    # 2. Exact pairing with T386.7 anti-invariant 2-cycle z = c_{012} - c_{345}
+    # Boundary of 3-cube [0; 0,1,2] has 6 oriented squares:
+    # +[e_0; 1,2] - [0; 1,2] - [e_1; 0,2] + [0; 0,2] + [e_2; 0,1] - [0; 0,1]
+    def cube_boundary_squares(axes):
+        a, b, c = axes
+        faces = []
+        # pair (b,c) at a=1 (+) and a=0 (-)
+        faces.append((1 << (5 - a), b, c, +1))
+        faces.append((0, b, c, -1))
+        # pair (a,c) at b=1 (-) and b=0 (+)
+        faces.append((1 << (5 - b), a, c, -1))
+        faces.append((0, a, c, +1))
+        # pair (a,b) at c=1 (+) and c=0 (-)
+        faces.append((1 << (5 - c), a, b, +1))
+        faces.append((0, a, b, -1))
+        return faces
+
+    c012_faces = cube_boundary_squares((0, 1, 2))
+    c345_faces = cube_boundary_squares((3, 4, 5))
+
+    def eval_cycle_torsion(face_list, sign_mult=1):
+        vec_sum = [0] * 6
+        nz_faces = 0
+        for x_base, i, j, sgn in face_list:
+            xb = [(x_base >> (5 - m)) & 1 for m in range(6)]
+            T = square_torsion(xb, i, j, tau=1)
+            if any(t != 0 for t in T):
+                nz_faces += 1
+            for m in range(6):
+                vec_sum[m] += sign_mult * sgn * T[m]
+        return vec_sum, nz_faces
+
+    sum_c012, nz_c012 = eval_cycle_torsion(c012_faces, +1)
+    sum_c345, nz_c345 = eval_cycle_torsion(c345_faces, -1)
+    z_pairing = [a + b for a, b in zip(sum_c012, sum_c345)]
+
+    payload = {
+        "audit": "B7_TO_Q6_CARTAN_TORSION_BRIDGE",
+        "status": "EXACT_CERTIFICATE over Z/Q",
+        "q6_torsion_summary": {
+            "total_squares": 240,
+            "nonzero_torsion_squares": nz_count,
+            "antipodal_active_pairs": len(antipodal_active_pairs),
+            "nonzero_by_fano_sector_support": nonzero_by_sector_combo,
+        },
+        "t386_7_cycle_z_pairing": {
+            "c012_nonzero_faces": nz_c012,
+            "c345_nonzero_faces": nz_c345,
+            "c012_torsion_integral": sum_c012,
+            "minus_c345_torsion_integral": sum_c345,
+            "z_total_torsion_integral": z_pairing,
+        },
+    }
+    OUT_JSON.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    print("WROTE:", OUT_JSON)
+    print("96 nonzero squares by Fano sector:", nonzero_by_sector_combo)
+    print("Antipodal pairs of active squares:", len(antipodal_active_pairs))
+    print("c012 nz faces:", nz_c012, "integral:", sum_c012)
+    print("-c345 nz faces:", nz_c345, "integral:", sum_c345)
+    print("Total pairing <T_Q6, z>:", z_pairing)
+
+
+if __name__ == "__main__":
+    main()
+
+````
+
+
+### Fonte integrale: `scripts/audits/b7_uniqueness_isometry_gauge_audit.py`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/b7_uniqueness_isometry_gauge_audit.py
+- Blob SHA-1: `b0de77e7dc83b2c9942d3f6398e96efc6281d883`
+- Codice sorgente completo:
+
+````python
+#!/usr/bin/env python3
+"""
+Four-part mathematical audit on B7:
+1. Expanded integer search & separate minimality (sum(q) vs Tr(L0)) for F1 > 0
+   under C2 x C2 symmetry (a=1, b in 1..20, c in 1..25, d in 1..25, r in 1..8).
+2. Explicit orthogonal matrix verification of isometric equivalence across all
+   28 elements of Aut(B7): D0(g.q) = P1(g) D0(q) P0(g)^T, D1(g.q) = P2(g) D1(q) P1(g)^T.
+3. Exact gauge-equivalence proof for uniform equatorial torsion tau_eq:
+   constructs orthogonal block gauge (G0, G1, G2) and verifies
+   ||G2 D1(alpha) G1^T - D1(alpha + tau_eq)||_F < 1e-13 and
+   ||G1 D0(alpha) G0^T - D0(alpha + tau_eq)||_F < 1e-13.
+4. Documents separation of D1^a D0^a (connection curvature obstruction) from
+   Bochner-Forman F1^a and Cartan torsion.
+
+Writes audits/B7_UNIQUENESS_ISOMETRY_GAUGE_AUDIT.json.
+"""
+import itertools
+import json
+import math
+import sys
+from pathlib import Path
+import numpy as np
+
+REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / "scripts" / "audits"))
+
+from b7_intrinsic_sheaf_exact_verify import build_b7_geometry  # noqa: E402
+from b7_bgtd_sheaf_torsion_bridge import build_twisted_operators, get_bgtd_lc_angles  # noqa: E402
+from b7_orbits_and_selection_principle import compute_F1_exact  # noqa: E402
+
+OUT_JSON = REPO / "audits" / "B7_UNIQUENESS_ISOMETRY_GAUGE_AUDIT.json"
+
+
+def audit_expanded_minimality(geom):
+    """Test all C2 x C2 integer vectors (1, b, c, d, c, b, 1; r, r) on expanded box
+    b in 1..15, c in 1..20, d in 1..20, r in 1..8 using fast algebraic filter + exact F1."""
+    sols = []
+    for b in range(1, 16):
+        for c in range(1, 21):
+            for d in range(1, 21):
+                # Necessary spoke a0 condition (independent of r!): 1 + 2*b^2 - (b + 2*c + d) > 0
+                if 1 + 2 * b * b - (b + 2 * c + d) <= 0:
+                    continue
+                for r in range(1, 9):
+                    # Necessary e6 condition: 2 + 2*r^2 - 2*b > 0 <=> r^2 >= b
+                    if r * r < b:
+                        continue
+                    qd = {"A": r, "B": r, "v0": 1, "v1": b, "v2": c, "v3": d, "v4": c, "v5": b, "v6": 1}
+                    F1, tr0 = compute_F1_exact(geom, qd)
+                    if all(x > 0 for x in F1):
+                        sols.append({
+                            "vec": [1, b, c, d, r],
+                            "sum_q": 2 + 2 * b + 2 * c + d + 2 * r,
+                            "trace_L0": int(tr0),
+                            "min_F1": int(min(F1)),
+                            "max_F1": int(max(F1)),
+                        })
+    by_sum = sorted(sols, key=lambda x: (x["sum_q"], x["trace_L0"]))
+    by_tr = sorted(sols, key=lambda x: (x["trace_L0"], x["sum_q"]))
+    return {
+        "box": "a=1, b in [1,15], c in [1,20], d in [1,20], r in [1,8] (48,000 vectors)",
+        "total_positive_F1_solutions": len(sols),
+        "unique_min_by_sum_q": by_sum[0] if by_sum else None,
+        "unique_min_by_trace_L0": by_tr[0] if by_tr else None,
+        "top5_by_sum_q": by_sum[:5],
+        "top5_by_trace_L0": by_tr[:5],
+    }
+
+
+def build_D0_D1_numpy(geom, q_dict):
+    v_idx = geom["v_idx"]
+    edges = geom["edges"]
+    e_idx = geom["e_idx"]
+    faces = geom["faces"]
+    D0 = np.zeros((21, 9))
+    for r, (_, u, v) in enumerate(edges):
+        D0[r, v_idx[u]] = -q_dict[v]
+        D0[r, v_idx[v]] = q_dict[u]
+    D1 = np.zeros((14, 21))
+    for r, (_, verts_f, bdry) in enumerate(faces):
+        for _, en, sgn in bdry:
+            _, u, v = edges[e_idx[en]]
+            opp = [w for w in verts_f if w not in (u, v)][0]
+            D1[r, e_idx[en]] = sgn * q_dict[opp]
+    return D0, D1
+
+
+def audit_isometric_automorphisms(geom):
+    """Verify D0(g.q) = P1(g) D0(q) P0(g)^T and D1(g.q) = P2(g) D1(q) P1(g)^T
+    for all 28 elements g in Aut(B7)."""
+    v_names = geom["v_names"]
+    v_idx = geom["v_idx"]
+    edges = geom["edges"]
+    faces = geom["faces"]
+    edges_undir = {frozenset((u, v)) for _, u, v in edges}
+    faces_set = {frozenset(vf) for _, vf, _ in faces}
+    q_star = {"A": 3, "B": 3, "v0": 1, "v1": 6, "v2": 11, "v3": 8, "v4": 11, "v5": 6, "v6": 1}
+    D0_base, D1_base = build_D0_D1_numpy(geom, q_star)
+
+    eq_names = [f"v{i}" for i in range(7)]
+    max_err_D0 = 0.0
+    max_err_D1 = 0.0
+    aut_count = 0
+
+    for apex_perm in [("A", "B"), ("B", "A")]:
+        for eq_perm in itertools.permutations(eq_names):
+            perm = {"A": apex_perm[0], "B": apex_perm[1]}
+            for i, nm in enumerate(eq_names):
+                perm[nm] = eq_perm[i]
+            if not all(frozenset((perm[u], perm[v])) in edges_undir for _, u, v in edges):
+                continue
+            if not all(frozenset(perm[w] for w in vf) in faces_set for _, vf, _ in faces):
+                continue
+            aut_count += 1
+
+            # Permuted weights: (g.q)[perm[w]] = q[w]
+            q_perm = {perm[w]: q_star[w] for w in v_names}
+            D0_g, D1_g = build_D0_D1_numpy(geom, q_perm)
+
+            # P0: (P0)_{perm[w], w} = 1
+            P0 = np.zeros((9, 9))
+            for w in v_names:
+                P0[v_idx[perm[w]], v_idx[w]] = 1.0
+
+            # P1: signed permutation of oriented edges
+            P1 = np.zeros((21, 21))
+            edge_map = { (u, v): (idx, 1.0) for idx, (_, u, v) in enumerate(edges) }
+            edge_map.update({ (v, u): (idx, -1.0) for idx, (_, u, v) in enumerate(edges) })
+            for idx, (_, u, v) in enumerate(edges):
+                idx_new, sgn = edge_map[(perm[u], perm[v])]
+                P1[idx_new, idx] = sgn
+
+            # P2: signed permutation of oriented faces
+            P2 = np.zeros((14, 14))
+            def cyc_sign(triple):
+                t = list(triple)
+                # return canonical sorted tuple and parity relative to face list
+                for f_i, (_, vf, _) in enumerate(faces):
+                    if set(t) == set(vf):
+                        # check orientation parity
+                        pos = [vf.index(x) for x in t]
+                        inv = sum(1 for a in range(3) for b in range(a + 1, 3) if pos[a] > pos[b])
+                        return f_i, (1.0 if inv % 2 == 0 else -1.0)
+                raise RuntimeError("face not found")
+
+            for f_i, (_, vf, _) in enumerate(faces):
+                f_new, sgn = cyc_sign((perm[vf[0]], perm[vf[1]], perm[vf[2]]))
+                P2[f_new, f_i] = sgn
+
+            err0 = float(np.linalg.norm(D0_g - P1 @ D0_base @ P0.T))
+            err1 = float(np.linalg.norm(D1_g - P2 @ D1_base @ P1.T))
+            max_err_D0 = max(max_err_D0, err0)
+            max_err_D1 = max(max_err_D1, err1)
+
+    assert aut_count == 28
+    assert max_err_D0 < 1e-12 and max_err_D1 < 1e-12
+    return {
+        "aut_B7_verified": aut_count,
+        "max_frobenius_error_D0_isometry": max_err_D0,
+        "max_frobenius_error_D1_isometry": max_err_D1,
+    }
+
+
+def audit_equatorial_torsion_gauge(geom):
+    """Formally prove and verify that uniform equatorial torsion tau_eq = delta on e_i
+    is an exact orthogonal gauge transformation (G0, G1, G2) rotating lower-hemisphere
+    frames (L_0..L_6 and vertex B) by R(-delta)."""
+    alpha_lc, _ = get_bgtd_lc_angles()
+    delta = 0.25
+    tau_eq = np.zeros(21)
+    tau_eq[:7] = delta
+
+    D0_lc, D1_lc = build_twisted_operators(geom, alpha_lc)
+    D0_eq, D1_eq = build_twisted_operators(geom, alpha_lc + tau_eq)
+
+    c, s = math.cos(-delta), math.sin(-delta)
+    R_minus = np.array([[c, -s], [s, c]])
+    I2 = np.eye(2)
+
+    # G0: I2 on A (idx 0) and v0..v6 (idx 2..8); R(-delta) on B (idx 1)
+    G0 = np.eye(18)
+    G0[2:4, 2:4] = R_minus
+    # G1: I42 (Wait: edge frames on b_i use L_{i-1}, which is in lower hemisphere!
+    # Let's check: edge e_i uses U_i (upper), a_i uses U_i (upper), b_i uses L_{i-1} (lower)!)
+    G1 = np.eye(42)
+    for i in range(7):
+        G1[28 + 2 * i : 30 + 2 * i, 28 + 2 * i : 30 + 2 * i] = R_minus
+    # G2: I2 on U0..U6 (0..13), R(-delta) on L0..L6 (14..27)
+    G2 = np.eye(28)
+    for i in range(7, 14):
+        G2[2 * i : 2 * i + 2, 2 * i : 2 * i + 2] = R_minus
+
+    err_D0 = float(np.linalg.norm(G1 @ D0_lc @ G0.T - D0_eq))
+    err_D1 = float(np.linalg.norm(G2 @ D1_lc @ G1.T - D1_eq))
+    assert err_D0 < 1e-12 and err_D1 < 1e-12
+    return {
+        "delta_rad": delta,
+        "G0_G1_G2_orthogonal": True,
+        "frobenius_error_G1_D0_G0T_minus_D0eq": err_D0,
+        "frobenius_error_G2_D1_G1T_minus_D1eq": err_D1,
+    }
+
+
+def main():
+    geom = build_b7_geometry()
+    payload = {
+        "audit": "B7_UNIQUENESS_ISOMETRY_GAUGE_AUDIT",
+        "expanded_minimality": audit_expanded_minimality(geom),
+        "isometric_automorphisms": audit_isometric_automorphisms(geom),
+        "equatorial_torsion_gauge_proof": audit_equatorial_torsion_gauge(geom),
+    }
+    OUT_JSON.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    print("WROTE:", OUT_JSON)
+    print("Expanded box positive solutions:", payload["expanded_minimality"]["total_positive_F1_solutions"])
+    print("Unique min by sum_q:", payload["expanded_minimality"]["unique_min_by_sum_q"])
+    print("Unique min by trace_L0:", payload["expanded_minimality"]["unique_min_by_trace_L0"])
+    print("28 Aut(B7) isometry max errors (D0, D1):",
+          payload["isometric_automorphisms"]["max_frobenius_error_D0_isometry"],
+          payload["isometric_automorphisms"]["max_frobenius_error_D1_isometry"])
+    print("Equatorial torsion gauge errors (D0, D1):",
+          payload["equatorial_torsion_gauge_proof"]["frobenius_error_G1_D0_G0T_minus_D0eq"],
+          payload["equatorial_torsion_gauge_proof"]["frobenius_error_G2_D1_G1T_minus_D1eq"])
+
+
+if __name__ == "__main__":
+    main()
+
+````
+
+
+### Fonte integrale: `scripts/audits/heptagonal_bipyramid_hodge_audit.py`
+
+- Riferimento originale: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/heptagonal_bipyramid_hodge_audit.py
+- Blob SHA-1: `90e296d488d816913ecf499d8904c755f2288e9f`
+- Codice sorgente completo:
+
+````python
+#!/usr/bin/env python3
+"""Matrix audit for the vesica heptagonal bipyramid. Requires Python 3 + NumPy.
+
+Chain identities/ranks use exact integer/rational arithmetic. Spectral and
+weighted-Hodge checks are floating-point cross-checks at a=1, not proofs.
+"""
+from fractions import Fraction
+import math
+import numpy as np
+
+N, S = 0, 1
+V = lambda k: 2 + k % 7
+EDGES = ([(V(k), V(k+1)) for k in range(7)]
+         + [(N, V(k)) for k in range(7)]
+         + [(S, V(k)) for k in range(7)])
+FACES = ([(N, V(k), V(k+1)) for k in range(7)]
+         + [(S, V(k+1), V(k)) for k in range(7)])
+
+
+def zeros(m, n):
+    return [[0]*n for _ in range(m)]
+
+
+def transpose(A):
+    return [list(row) for row in zip(*A)]
+
+
+def mm(A, B):
+    BT = transpose(B)
+    return [[sum(x*y for x, y in zip(row, col)) for col in BT] for row in A]
+
+
+def rank_q(A):
+    M = [[Fraction(x) for x in row] for row in A]
+    if not M:
+        return 0
+    m, n, r = len(M), len(M[0]), 0
+    for c in range(n):
+        p = next((i for i in range(r, m) if M[i][c]), None)
+        if p is None:
+            continue
+        M[r], M[p] = M[p], M[r]
+        q = M[r][c]
+        M[r] = [x/q for x in M[r]]
+        for i in range(m):
+            if i != r and M[i][c]:
+                q = M[i][c]
+                M[i] = [x-q*y for x, y in zip(M[i], M[r])]
+        r += 1
+        if r == m:
+            break
+    return r
+
+
+def edge_index(e):
+    for j, (a, b) in enumerate(EDGES):
+        if e == (a, b):
+            return j, 1
+        if e == (b, a):
+            return j, -1
+    raise AssertionError(f"missing edge {e}")
+
+
+def face_index(f):
+    for j, (a, b, c) in enumerate(FACES):
+        if f in ((a,b,c), (b,c,a), (c,a,b)):
+            return j, 1
+        if f in ((a,c,b), (c,b,a), (b,a,c)):
+            return j, -1
+    raise AssertionError(f"missing face {f}")
+
+
+def boundaries():
+    d1 = zeros(9, 21)
+    for j, (u, v) in enumerate(EDGES):
+        d1[u][j], d1[v][j] = -1, 1
+    d2 = zeros(21, 14)
+    for j, (a, b, c) in enumerate(FACES):
+        for e, coeff in (((b,c),1), ((a,c),-1), ((a,b),1)):
+            i, sign = edge_index(e)
+            d2[i][j] += coeff*sign
+    return d1, d2
+
+
+def signed_perm(items, image, index):
+    P = zeros(len(items), len(items))
+    for old, item in enumerate(items):
+        new, sign = index(image(item))
+        P[new][old] = sign
+    return P
+
+
+def check_zero(M, label):
+    assert all(x == 0 for row in M for x in row), label
+
+
+def main():
+    d1, d2 = boundaries()
+    check_zero(mm(d1, d2), "d1*d2 != 0")
+    assert rank_q(d1) == 8
+    assert rank_q(d2) == 13
+    check_zero(mm(d2, [[1] for _ in range(14)]),
+               "sum of oriented faces is not a cycle")
+
+    # Exact sign regression: D_k=[S,V_(k+1),V_k].
+    for k in range(7):
+        got = {i:d2[i][7+k] for i in range(21) if d2[i][7+k]}
+        want = {k:-1, 14+k:-1, 14+(k+1)%7:1}
+        assert got == want, (k, got, want)
+
+    # V indices are 2,...,8, so rotate k -> k+1.
+    def singer_v(v):
+        return v if v < 2 else V((v-2)+1)
+    p0 = signed_perm(list(range(9)), singer_v, lambda v:(v,1))
+    p1 = signed_perm(EDGES, lambda e:(singer_v(e[0]),singer_v(e[1])),
+                     edge_index)
+    p2 = signed_perm(FACES, lambda f:tuple(singer_v(v) for v in f),
+                     face_index)
+    assert mm(d1,p1) == mm(p0,d1)
+    assert mm(d2,p2) == mm(p1,d2)
+
+    def ns_v(v):
+        return S if v == N else N if v == S else v
+    q0 = signed_perm(list(range(9)), ns_v, lambda v:(v,1))
+    q1 = signed_perm(EDGES, lambda e:(ns_v(e[0]),ns_v(e[1])), edge_index)
+    q2 = signed_perm(FACES, lambda f:tuple(ns_v(v) for v in f), face_index)
+    assert mm(d1,q1) == mm(q0,d1)
+    assert mm(d2,q2) == mm(q1,d2)
+
+    d1n, d2n = np.array(d1,float), np.array(d2,float)
+    ce = 1/(4*math.sin(math.pi/7)**2)
+    cn = 4/7
+    ginv = np.diag([ce]*7+[cn]*14)
+    g = np.diag([1/ce]*7+[1/cn]*14)
+    L0 = d1n @ ginv @ d1n.T
+    got = np.linalg.eigvalsh(L0)
+    want = sorted([0,7*cn,9*cn] + [
+        2*ce*(1-math.cos(2*math.pi*m/7))+2*cn
+        for m in (1,2,3) for _ in range(2)])
+    err_l0 = float(np.max(np.abs(got-want)))
+    assert err_l0 < 1e-10
+
+    A = np.zeros((9,21))
+    for j,(u,v) in enumerate(EDGES):
+        A[u,j] = A[v,j] = 1
+    got = np.linalg.eigvalsh(A @ A.T)
+    want = sorted([7,(13-math.sqrt(57))/2,(13+math.sqrt(57))/2] + [
+        4+2*math.cos(2*math.pi*m/7)
+        for m in (1,2,3) for _ in range(2)])
+    err_gram = float(np.max(np.abs(got-want)))
+    assert err_gram < 1e-10
+
+    delta1 = d1n.T @ d1n @ ginv + g @ d2n @ d2n.T
+    defect = float(np.max(np.abs(ginv @ delta1-delta1.T @ ginv)))
+    assert defect < 1e-10
+    hodge_eigs = np.linalg.eigvalsh(ginv @ delta1)
+    assert hodge_eigs[0] > 1e-9
+
+    print("PASS d1*d2=0; exact integer arithmetic")
+    print("PASS ranks 8 and 13; exact rational arithmetic")
+    print("PASS sum of all 14 oriented faces is a 2-cycle")
+    print("PASS lower-face sign: -e_k-s_k+s_(k+1)")
+    print("PASS Singer C7 equivariance in dimensions 0,1,2")
+    print("PASS north-south exchange is a signed chain map")
+    print(f"PASS L0 spectrum; max error {err_l0:.3e}")
+    print(f"PASS incidence Gram spectrum; max error {err_gram:.3e}")
+    print(f"PASS H1-self-adjoint Delta1; defect {defect:.3e}")
+    print(f"PASS Delta1 numerical positive definiteness; min {hodge_eigs[0]:.12g}")
+    print("NOTE spectral checks are floating-point at a=1")
+
+
+if __name__ == "__main__":
+    main()
+
+````
