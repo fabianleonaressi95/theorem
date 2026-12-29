@@ -3,8 +3,8 @@ import numpy as np
 
 from scripts.audits.binocular_pascal_epipolar_panum_audit import (
     angular_coordinates, fundamental_parallel_cameras, pascal_hexagon_residual,
-    project_point, projective_transform_points, retinal_jacobian_forward_z,
-    sampson_residual,
+    planar_homography_parallel, project_point, projective_transform_points,
+    retinal_jacobian_forward_z, sampson_residual,
 )
 
 
@@ -23,6 +23,11 @@ class BinocularPascalEpipolarPanumTests(unittest.TestCase):
         rR, _ = pascal_hexagon_residual(self.right)
         self.assertLess(rL, 1e-12)
         self.assertLess(rR, 1e-12)
+
+    def test_known_scene_plane_induces_exact_left_to_right_homography(self):
+        H = planar_homography_parallel(self.CL, self.CR, 4.0)
+        predicted = projective_transform_points(H, self.left)
+        self.assertLess(float(np.max(np.abs(predicted-self.right))), 1e-14)
 
     def test_labelled_pairs_satisfy_epipolar_constraint(self):
         for l, r in zip(self.left, self.right):
