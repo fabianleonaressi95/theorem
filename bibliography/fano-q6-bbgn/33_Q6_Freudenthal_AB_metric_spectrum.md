@@ -39,9 +39,9 @@ Terms outside degrees 0–3 are omitted. The computation uses sparse shift-inver
 
 | Degree | A | B | Comparison |
 |---|---:|---:|---|
-| \(\Delta_0\) | 12.6090974 | 11.2128856 | A > B |
-| \(\Delta_1\) | 0.3318095 | 0.4535973 | A < B |
-| \(\Delta_2\) | 0.0598991 | 0.0848175 | A < B |
+| \(\Delta_0\) | 8.9048097703 | 8.9048097703 | identical |
+| \(\Delta_1\) | 0.1086021039 | 0.1611414899 | A < B |
+| \(\Delta_2\) | 0.0519558416 | 0.0805804082 | A < B |
 
 Values are numerical approximations, rounded for display. The complete computed eigenvalue windows and solver metadata are stored in `audits/Q6_FREUDENTHAL_AB_SPECTRAL.json`.
 
@@ -55,7 +55,7 @@ In particular, the third-skeleton extension distinguishes A and B already by exa
 
 ## Interpretation and limits
 
-1. **What is established:** for these two explicit rational subspace-sheaf constructions on the Freudenthal-triangulated Q6 3-skeleton, the exact cohomology differs and the low-lying metric spectra differ under the stated common metric prescription.
+1. **What is established:** for these two explicit rational subspace-sheaf constructions on the Freudenthal-triangulated Q6 3-skeleton, the exact cohomology differs; under the stated common metric, the degree-zero Laplacians have the same low spectrum, while the degree-one and degree-two Laplacians have different low spectra.
 2. **What is not established:** the configurations are not claimed to be a representation of the Fano matroid over \(\mathbb Q\); they do not yet define a canonical BBGN/Fano sheaf; no advantage over GNNs or Sheaf Neural Networks has been shown.
 3. **Metric dependence:** spectra depend on the chosen inner products. The induced ambient Euclidean metric is explicit and geometrically motivated, but other metrics must be treated as separate experiments. Cohomology is independent of this metric.
 4. **Next mathematical test:** prove stability of the A/B spectral separation under controlled metric perturbations and compare against coordinate-orthonormalized stalk metrics. Only after that should these invariants be considered as candidate neural features.
