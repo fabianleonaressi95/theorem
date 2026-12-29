@@ -62,6 +62,16 @@ def skew(v):
     return np.array([[0., -z, y], [z, 0., -x], [-y, x, 0.]])
 
 
+def planar_homography_parallel(C_left, C_right, plane_z):
+    """Left-to-right homography for parallel +z cameras and the plane z=plane_z."""
+    if plane_z == 0:
+        raise ValueError("plane must not pass through the camera centers")
+    baseline_x = float(np.asarray(C_right)[0] - np.asarray(C_left)[0])
+    return np.array([[1.0, 0.0, -baseline_x / plane_z],
+                     [0.0, 1.0, 0.0],
+                     [0.0, 0.0, 1.0]])
+
+
 def fundamental_parallel_cameras(C_left, C_right):
     """F for normalized parallel cameras: x_R^T F x_L = 0."""
     baseline = np.asarray(C_right, dtype=float) - np.asarray(C_left, dtype=float)
@@ -153,6 +163,9 @@ def audit():
     image_left = np.array([project_point(X, C_left) for X in scene])
     image_right = np.array([project_point(X, C_right) for X in scene])
     F = fundamental_parallel_cameras(C_left, C_right)
+    H_plane = planar_homography_parallel(C_left, C_right, z0)
+    predicted_right = projective_transform_points(H_plane, image_left)
+    planar_homography_max_error = float(np.max(np.abs(predicted_right-image_right)))
     pascal_left, _ = pascal_hexagon_residual(image_left)
     pascal_right, _ = pascal_hexagon_residual(image_right)
     epipolar = [sampson_residual(l, r, F)
@@ -193,6 +206,8 @@ def audit():
         "six_scene_points_on_one_planar_conic": True,
         "pascal_residual_left": pascal_left,
         "pascal_residual_right": pascal_right,
+        "planar_homography_left_to_right": H_plane.tolist(),
+        "planar_homography_max_abs_error": planar_homography_max_error,
         "epipolar_sampson_max": max(epipolar),
         "pascal_residual_left_after_independent_projectivity": transformed_pascal_left,
         "pascal_residual_right_after_independent_projectivity": transformed_pascal_right,
