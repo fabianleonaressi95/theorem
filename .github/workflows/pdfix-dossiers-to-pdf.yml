@@ -1,0 +1,75 @@
+name: Build dossier PDFs with PDFix
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "bibliography/fano-q6-bbgn/26_Borgi_Q6_LEGGIBILE.html"
+      - "bibliography/fano-q6-bbgn/27_Guadagnuolo_B7_LEGGIBILE.html"
+      - "bibliography/fano-q6-bbgn/28_Programma_comune_B7_Q6_LEGGIBILE.html"
+      - ".github/workflows/pdfix-dossiers-to-pdf.yml"
+  pull_request:
+    paths:
+      - "bibliography/fano-q6-bbgn/26_Borgi_Q6_LEGGIBILE.html"
+      - "bibliography/fano-q6-bbgn/27_Guadagnuolo_B7_LEGGIBILE.html"
+      - "bibliography/fano-q6-bbgn/28_Programma_comune_B7_Q6_LEGGIBILE.html"
+      - ".github/workflows/pdfix-dossiers-to-pdf.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  convert:
+    name: Convert dossiers 26–28 to PDF
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Create PDF output directory
+        run: mkdir -p dist/pdf
+
+      - name: Convert dossier 26
+        run: >-
+          docker run --rm
+          -v "${GITHUB_WORKSPACE}:/data"
+          -w /data
+          pdfix/html-to-pdf:latest
+          html-to-pdf
+          -i /data/bibliography/fano-q6-bbgn/26_Borgi_Q6_LEGGIBILE.html
+          -o /data/dist/pdf/26_Borgi_Q6.pdf
+
+      - name: Convert dossier 27
+        run: >-
+          docker run --rm
+          -v "${GITHUB_WORKSPACE}:/data"
+          -w /data
+          pdfix/html-to-pdf:latest
+          html-to-pdf
+          -i /data/bibliography/fano-q6-bbgn/27_Guadagnuolo_B7_LEGGIBILE.html
+          -o /data/dist/pdf/27_Guadagnuolo_B7.pdf
+
+      - name: Convert dossier 28
+        run: >-
+          docker run --rm
+          -v "${GITHUB_WORKSPACE}:/data"
+          -w /data
+          pdfix/html-to-pdf:latest
+          html-to-pdf
+          -i /data/bibliography/fano-q6-bbgn/28_Programma_comune_B7_Q6_LEGGIBILE.html
+          -o /data/dist/pdf/28_Programma_comune_B7_Q6.pdf
+
+      - name: Verify generated PDFs
+        run: |
+          test -s dist/pdf/26_Borgi_Q6.pdf
+          test -s dist/pdf/27_Guadagnuolo_B7.pdf
+          test -s dist/pdf/28_Programma_comune_B7_Q6.pdf
+          file dist/pdf/*.pdf
+
+      - name: Upload PDF files
+        uses: actions/upload-artifact@v4
+        with:
+          name: dossiers-26-28-pdf
+          path: dist/pdf/*.pdf
+          if-no-files-found: error
+          retention-days: 30
