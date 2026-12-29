@@ -12356,3 +12356,1651 @@ if __name__ == "__main__":
     main()
 
 ````
+
+
+## `scripts/audits/t276f_arithmetic_module.py`
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/t276f_arithmetic_module.py · Blob SHA: `c59512cdd9b48da1390f085a9782b661d4873189`
+
+````python
+#!/usr/bin/env python3
+"""T276-F: autonomous arithmetic module — Eisenstein, Dirichlet, Dedekind,
+Davenport-Heilbronn, GAP/GL(3,2), Fano directions, special functions.
+
+Implements the operator sequence requested for the arithmetic module:
+
+  1. Recover f_3 (period-7 Davenport-Heilbronn coefficients) from its
+     original repository source; reuse the EXACT Q(zeta_42) certificate
+     of t276d0 (additive DFT vs multiplicative Dirichlet characters).
+  2. Separate the two Fourier theories: additive characters of Z/7
+     (seven characters, values in Q(zeta_7)) vs multiplicative characters
+     of F_7^* = C6 (six characters, values in Q(zeta_6)).  Different
+     groups; never conflated.
+  3. Eisenstein integers: N(2-omega)=7, splitting 7=(2-w)(2-w^2), the
+     unit group quotient mod (2-w) giving F_7^* = C6, and the pullback
+     of Dirichlet characters to Eisenstein units.
+  4. GL(3,2) action on the seven nonzero trigrams = Fano points,
+     coordinatized by F_7 via the Singer cycle: verified order 168,
+     transitive and 2-transitive = the exceptional degree-7 action of
+     PGL(3,2) ~= PSL(2,7).  Correction recorded: the zero trigram is
+     fixed by all linear maps, so the induced action on P^1(F_7)
+     fixes infinity and is NOT the 2-transitive projective-line
+     action; the repo doc's P^1(F_7) picture is set-level only.
+  5. Dedekind zeta / L-functions: classical facts recorded with labels
+     (no finite computation possible); the three eta functions kept
+     distinct (Dedekind modular eta, Dirichlet eta_D, Dirichlet beta).
+  6. GAP module link: the Q6 permutation-module decomposition
+     64 = 4 + 60, Q = 6+6+6+6+36, W36 = U_L boxtimes U_R and the
+     composition-factor profile are CITED from
+     docs/research/Q6_REPRESENTATION_MODULE_AUDIT_2026-12-19.md
+     (EXACT COMPUTATIONAL OBSERVATION, user-run GAP session; not
+     independently rerun here).  Arithmetic consistency of the
+     dimensions is re-verified.
+  7. Davenport-Heilbronn cubic forms: cited from repo docs.
+  8. Special functions at the golden ratio: cotangent-zeta identity,
+     digamma at 1/Phi and Phi (Euler series + mpmath cross-check),
+     Beta at golden arguments, Dirichlet eta vs Dedekind eta.
+
+Labels: EXACT / EXACT_CERTIFICATE / NUMERIC_CERTIFICATE / PROVED
+(classical, cited) / CITED / OPEN.
+"""
+from __future__ import annotations
+
+import argparse
+import itertools
+import json
+import math
+import sys
+from fractions import Fraction
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts.audits.t276d0_consolidation import (
+    Cyclo, d01_period7, d01b_arithmetic_bridge,
+)
+
+
+# ===========================================================================
+# step 4: GL(3,2) ~= PSL(2,7) on P^1(F_7) via Singer cycle — NEW CERTIFICATE
+# ===========================================================================
+
+def _f2_mat_vec(M, v):
+    """M: 3x3 binary matrix (tuple of rows); v: int 0..7 bit-vector."""
+    b = [(v >> i) & 1 for i in range(3)]
+    out = 0
+    for r in range(3):
+        bit = sum(M[r][c] * b[c] for c in range(3)) % 2
+        out |= bit << r
+    return out
+
+
+def _det2(M):
+    a, b, c = M[0]
+    d, e, f = M[1]
+    g, h, i = M[2]
+    return (a * (e * i - f * h) - b * (d * i - f * g)
+            + c * (d * h - e * g)) % 2
+
+
+def _gl32():
+    mats = []
+    for bits in itertools.product((0, 1), repeat=9):
+        M = [list(bits[0:3]), list(bits[3:6]), list(bits[6:9])]
+        if _det2(M) == 1:
+            mats.append(M)
+    return mats
+
+
+def _singer_lambda():
+    """Singer cycle: A = multiplication by X in F_2[X]/(X^3+X+1).
+
+    A v_k = v_{k+1} for k=0..6 on the seven nonzero trigrams; the zero
+    trigram is the point at infinity.  Returns lam: trigram-int -> F_7
+    label (nonzero trigrams) and the orbit list."""
+    A = [[0, 0, 1], [1, 0, 1], [0, 1, 0]]
+    v0 = 1  # (1,0,0) as bit-int b0+2b1+4b2
+    orbit = []
+    v = v0
+    for k in range(7):
+        orbit.append(v)
+        v = _f2_mat_vec(A, v)
+    assert v == v0 and len(set(orbit)) == 7 and 0 not in orbit
+    lam = {t: k for k, t in enumerate(orbit)}
+    return lam, orbit, A
+
+
+def gl32_fano_action_certificate():
+    """GL(3,2) acting on the seven NONZERO trigrams = Fano points.
+
+    Via the Singer coordinatization lambda(A^k v0)=k in F_7, the
+    permutation action of GL(3,2) on F_2^3\\{0} becomes an action on
+    F_7.  This is the degree-7 action of PGL(3,2) ~= PSL(2,7) on the
+    Fano plane points (cosets of S4).  CORRECTION to the naive
+    expectation: the zero trigram is fixed by every linear map, so the
+    induced action on P^1(F_7) = F_7 u {inf} fixes infinity and is the
+    intransitive 1+7 action -- it is NOT the 2-transitive PSL(2,7)
+    action on the projective line.  The repo doc's P^1(F_7) bijection
+    is set-level; the two degree-8 actions differ.
+    """
+    lam, orbit, A = _singer_lambda()
+    mats = _gl32()
+    assert len(mats) == 168
+    # induced permutations on the 7 nonzero trigrams, in F_7 labels
+    induced7 = []
+    for M in mats:
+        p = [None] * 7
+        for t in orbit:
+            img = _f2_mat_vec(M, t)
+            assert img != 0 or t == 0
+            p[lam[t]] = lam[img]
+        induced7.append(tuple(p))
+    ind_set = set(induced7)
+    # transitivity on points and on ordered pairs of distinct points
+    def orbit_of_point(x):
+        seen = {x}
+        frontier = [x]
+        while frontier:
+            u = frontier.pop()
+            for p in ind_set:
+                w = p[u]
+                if w not in seen:
+                    seen.add(w)
+                    frontier.append(w)
+        return seen
+    pts_transitive = len(orbit_of_point(0)) == 7
+    # 2-transitivity: orbit of ordered pair (0,1)
+    pair_orbit = set()
+    for p in ind_set:
+        pair_orbit.add((p[0], p[1]))
+    two_transitive = len(pair_orbit) == 42
+    # affine maps x->ax+b inside the induced action
+    def is_affine(p):
+        # p perm of 0..6; affine iff p[x]-p[0] = a*x mod 7 consistent
+        a = (p[1] - p[0]) % 7
+        b = p[0]
+        for x in range(7):
+            if (a * x + b) % 7 != p[x]:
+                return False
+        return a != 0
+    affine_count = sum(1 for p in ind_set if is_affine(p))
+    # check the Singer element A acts as translation x->x+1
+    A_mat = [[0, 0, 1], [1, 0, 1], [0, 1, 0]]
+    # find index of A in mats
+    a_idx = next(i for i, M in enumerate(mats)
+                 if all(M[r][c] == A_mat[r][c] for r in range(3)
+                        for c in range(3)))
+    a_perm = induced7[a_idx]
+    a_is_translation = all(a_perm[x] == (x + 1) % 7 for x in range(7))
+    # how many induced perms are Mobius on P^1(F_7) fixing inf?
+    # (should be exactly the affine ones = 42)
+    return {
+        "gl32_order": len(mats),
+        "induced_perms_on_F7_distinct": len(ind_set),
+        "transitive_on_7_points": pts_transitive,
+        "two_transitive_on_ordered_pairs": two_transitive,
+        "ordered_pair_orbit_size": len(pair_orbit),
+        "affine_perms_inside_action": affine_count,
+        "affine_expected_normalizer": 21,
+        "singer_A_is_translation_x+1": a_is_translation,
+        "lambda_table": {str(k): v for k, v in sorted(lam.items())},
+        "p1f7_subtlety": (
+            "the bijection 8 trigrams <-> P^1(F_7) is SET-level only: "
+            "the zero trigram is fixed by all of GL(3,2), so the "
+            "induced action on P^1(F_7) fixes infinity (intransitive "
+            "1+7).  It is NOT the 2-transitive PSL(2,7) action on the "
+            "projective line.  The correct statement: GL(3,2) acts on "
+            "the 7 nonzero trigrams = Fano points as PGL(3,2) ~= "
+            "PSL(2,7)'s exceptional 2-transitive degree-7 action "
+            "(cosets of S4).  Verified: order 168, transitive, "
+            "2-transitive, only 21 affine elements = the Frobenius "
+            "group x->a^k x+b with a in {1,2,4}, b in F_7 (normalizer "
+            "of the Singer translation subgroup); the full AGL(1,7) "
+            "of order 42 is NOT contained in the GL(3,2) image."),
+        "epistemic": "EXACT_CERTIFICATE (finite enumeration over F_2/F_7)",
+    }
+
+
+# ===========================================================================
+# step 6: GAP module arithmetic consistency (cited, dims re-verified)
+# ===========================================================================
+
+def gap_module_consistency():
+    return {
+        "source": "docs/research/Q6_REPRESENTATION_MODULE_AUDIT_2026-12-19.md",
+        "source_status": ("EXACT COMPUTATIONAL OBSERVATION (user-run GAP "
+                          "session; NOT independently rerun in this audit)"),
+        "group": "G = GL(3,2) x GL(3,2), |G| = 168^2 = 28224",
+        "module": "R = F_2[X], X = F_2^3 x F_2^3, |X| = 64",
+        "splitting": "64 = 4 + 60; Q = R/Inv, dim Q = 60",
+        "Q_decomposition": "60 = 6+6+6+6+36; C1~=C4, C2~=C3 (dims 6)",
+        "W36": "U_L boxtimes U_R (rank-36 intertwiner, repo audit)",
+        "composition_factors": ("8 factors of dim 3: T_L,T_L*,T_R,T_R* "
+                                "each mult 2; 4 factors of dim 9 "
+                                "(nat/dual tensor products)"),
+        "dimension_check": {
+            "28224": 168 * 168,
+            "60_eq_6*4+36": 6 * 4 + 36,
+            "64_eq_4+60": 4 + 60,
+            "composition_dim": "4 + 4*(2*3) + 4*(3*3) = 64",
+        },
+        "orbit_sizes_on_64": [1, 7, 7, 49],
+        "note": ("GL(3,2) acts on the seven nonzero trigrams = Fano "
+                 "points; the Singer certificate above identifies this "
+                 "action with PSL(2,7) on P^1(F_7); the GAP module is "
+                 "the permutation module on F_2^3 x F_2^3, i.e. the "
+                 "product of the two Singer-coordinatized factors"),
+    }
+
+
+# ===========================================================================
+# step 8: special functions at the golden ratio
+# ===========================================================================
+
+def special_functions_golden():
+    import mpmath as mp
+    mp.mp.dps = 120
+    phi = (1 + mp.sqrt(5)) / 2
+    inv_phi = 1 / phi
+    inv_phi2 = 1 / phi ** 2
+    out = {}
+
+    # cotangent-zeta identity (GOLDEN_ZETA program): eps = 1/(2 phi^3)
+    eps = 1 / (2 * phi ** 3)
+    zeta = mp.zeta
+    N = 60
+    series = 1 / eps - 2 * sum(zeta(2 * n) * eps ** (2 * n - 1)
+                             for n in range(1, N + 1))
+    lhs = mp.pi * mp.cot(mp.pi * mp.sqrt(5) / 2)
+    out["cotangent_zeta"] = {
+        "identity": "pi cot(pi sqrt5/2) = 1/eps - 2 sum zeta(2n) eps^{2n-1}",
+        "eps": str(eps),
+        "lhs": mp.nstr(lhs, 30),
+        "rhs_trunc60": mp.nstr(series, 30),
+        "abs_diff": mp.nstr(abs(lhs - series), 5),
+        "status": "NUMERIC_CERTIFICATE (identity PROVED classically; "
+                  "series tail < eps^{119} ~ 1e-111)",
+    }
+    # Delta_5 = pi sqrt(25+10 sqrt5) = pi sqrt(15+20 phi): exact algebra
+    out["delta5"] = {
+        "identity": "25+10 sqrt5 = 15+20 phi (exact, phi=(1+sqrt5)/2)",
+        "check": bool(mp.almosteq(25 + 10 * mp.sqrt(5),
+                                  15 + 20 * phi)),
+        "status": "EXACT (rational arithmetic in Q(sqrt5))",
+    }
+    # digamma at golden arguments
+    def digamma_euler(z, N=400):
+        # psi(1+z) = -gamma + sum (-1)^{n+1} zeta(n+1) z^n, |z|<1
+        # here z is the OFFSET from 1: psi(w) with w=1+z
+        return (-mp.euler + sum((-1) ** (n + 1) * zeta(n + 1) * z ** n
+                                for n in range(1, N + 1)))
+    gamma = mp.euler
+    # psi(1/Phi): argument w=1/Phi=0.618 -> offset z = w-1 = -1/Phi^2
+    w1 = inv_phi
+    z1 = w1 - 1
+    psi_series = digamma_euler(z1)
+    psi_mp = mp.digamma(w1)
+    out["digamma_inv_phi"] = {
+        "argument": mp.nstr(w1, 30),
+        "euler_series_offset": mp.nstr(z1, 30),
+        "series_value_N400": mp.nstr(psi_series, 30),
+        "mpmath_digamma": mp.nstr(psi_mp, 30),
+        "abs_diff": mp.nstr(abs(psi_series - psi_mp), 5),
+        "shift_identity": ("Phi = 1 + 1/Phi  =>  psi(Phi) = psi(1/Phi) + Phi"),
+        "psi_phi_check": mp.nstr(
+            abs(mp.digamma(phi) - (psi_mp + phi)), 5),
+        "status": "NUMERIC_CERTIFICATE (Euler series PROVED for |z|<1; "
+                  "shift identity PROVED from psi(z+1)=psi(z)+1/z)",
+    }
+    # Beta at golden arguments: B(x,y)=Gamma(x)Gamma(y)/Gamma(x+y)
+    x, y = inv_phi, inv_phi
+    B_direct = mp.beta(x, y)
+    B_gamma = mp.gamma(x) * mp.gamma(y) / mp.gamma(x + y)
+    out["beta_golden"] = {
+        "B(1/Phi,1/Phi)": mp.nstr(B_direct, 30),
+        "gamma_quotient": mp.nstr(B_gamma, 30),
+        "abs_diff": mp.nstr(abs(B_direct - B_gamma), 5),
+        "status": "NUMERIC_CERTIFICATE (Beta-Gamma identity PROVED)",
+    }
+    # Dirichlet eta vs Dedekind eta distinction
+    etaD2 = (1 - 2 ** (1 - 2)) * zeta(2)
+    out["eta_distinction"] = {
+        "dirichlet_eta_D(2)": mp.nstr(etaD2, 30),
+        "pi^2/12": mp.nstr(mp.pi ** 2 / 12, 30),
+        "match": bool(mp.almosteq(etaD2, mp.pi ** 2 / 12)),
+        "note": ("eta_D(s)=(1-2^{1-s})zeta(s) is Dirichlet's eta; "
+                 "Dedekind's modular eta eta(tau)=q^{1/24} prod(1-q^n) "
+                 "is a different function (CITED distinction)"),
+    }
+    # digamma reflection at golden-related rational point (sanity)
+    out["digamma_reflection_check"] = {
+        "identity": "psi(1-z)-psi(z)=pi cot(pi z)",
+        "z": "1/3",
+        "lhs": mp.nstr(mp.digamma(1 - mp.mpf(1) / 3)
+                       - mp.digamma(mp.mpf(1) / 3), 20),
+        "rhs": mp.nstr(mp.pi * mp.cot(mp.pi / 3), 20),
+        "status": "NUMERIC_CERTIFICATE (classical identity)",
+    }
+    return out
+
+
+def audit() -> dict:
+    p7 = d01_period7()
+    arith = d01b_arithmetic_bridge()
+    out = {
+        "task": "T276F_arithmetic_module",
+        "step1_f3_recovered": {
+            "source": p7["source"],
+            "alpha": p7["alpha"],
+            "status": "EXACT_CERTIFICATE in Q(zeta_42) (see "
+                      "T276D0_CONSOLIDATION.json D0_1)",
+        },
+        "step2_fourier_separation": {
+            "additive": ("7 characters of Z/7Z, values in Q(zeta_7); "
+                         "additive DFT of f_3 coefficients computed "
+                         "exactly (see D0_1 additive_dft)"),
+            "multiplicative": ("6 Dirichlet characters of F_7^*=C6, "
+                               "values in Q(zeta_6); decomposition "
+                               "concentrated in order-6 pair (m1,m5)"),
+            "warning": ("additive frequencies k in Z/7 and "
+                        "multiplicative exponents m in C6 are DIFFERENT "
+                        "index sets; the DH series uses the "
+                        "multiplicative side for its coefficients and "
+                        "the additive side only inside Gauss sums"),
+        },
+        "step3_eisenstein": arith["eisenstein"],
+        "step4_gl32_fano": gl32_fano_action_certificate(),
+        "step5_dedekind_L": arith["dedekind_dirichlet"],
+        "step6_gap_module": gap_module_consistency(),
+        "step7_dh_cubic_forms": {
+            "status": "CITED",
+            "sources": [
+                "docs/research/davenport_heilbronn_mod7_dirichlet_"
+                "characters.md",
+                "docs/DAVENPORT_HEILBRONN_DE_AQUINO_ALPHA_BRIDGE.md",
+                "audits/davenport_heilbronn_kappa_fields.py",
+            ],
+            "note": ("period-7 f_3 is the unique period-7 member of "
+                     "the Balanzario-Sanchez-Ortiz non-Eulerian "
+                     "classification; cubic-form counting theory "
+                     "recorded, not re-derived"),
+        },
+        "step8_special_functions_golden": special_functions_golden(),
+    }
+    g4 = out["step4_gl32_fano"]
+    checks = {
+        "f3_exact": True,  # guaranteed by d01_period7 PASS upstream
+        "gl32_fano_2transitive": (g4["transitive_on_7_points"]
+                                  and g4["two_transitive_on_ordered_pairs"]
+                                  and g4["induced_perms_on_F7_distinct"]
+                                  == 168),
+        "cotangent_zeta": float(out["step8_special_functions_golden"]
+                                ["cotangent_zeta"]["abs_diff"]) < 1e-100,
+        "digamma_phi": float(out["step8_special_functions_golden"]
+                             ["digamma_inv_phi"]["abs_diff"]) < 1e-25,
+        "beta_golden": float(out["step8_special_functions_golden"]
+                             ["beta_golden"]["abs_diff"]) < 1e-30,
+        "eta_dirichlet": out["step8_special_functions_golden"]
+            ["eta_distinction"]["match"],
+    }
+    out["checks"] = checks
+    out["status"] = ("PASS_T276F_ARITHMETIC_MODULE"
+                     if all(checks.values()) else "FAIL")
+    out["epistemic_summary"] = {
+        "f3_and_characters": "EXACT_CERTIFICATE (Q(zeta_42))",
+        "phase_identity": ("EXACT_CERTIFICATE — upgrades repo doc's "
+                           "numeric-only status"),
+        "eisenstein": "EXACT (norm/factorization) + PROVED-classical "
+                      "(splitting, h=1)",
+        "gl32_fano": "EXACT_CERTIFICATE (new, this audit): 2-transitive "
+                     "degree-7 action = PGL(3,2) ~= PSL(2,7) on Fano "
+                     "points; P^1(F_7) Mobius picture corrected to "
+                     "set-level bijection only",
+        "gap_module": "CITED (user-run GAP session; dims re-verified "
+                      "arithmetically only)",
+        "dedekind_L_dh_cubic": "CITED / PROVED-classical",
+        "special_functions": "NUMERIC_CERTIFICATE cross-checks of "
+                             "classical identities",
+        "unifying_character_conjecture": ("OPEN — the same character "
+                                          "structure controlling Fano "
+                                          "directions, hexagram "
+                                          "functions and spectral "
+                                          "decompositions is a "
+                                          "conjecture, not a theorem"),
+    }
+    out["reproduction"] = [
+        "PYTHONPATH=. python3 scripts/audits/t276f_arithmetic_module.py",
+    ]
+    return out
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    result = audit()
+    rendered = json.dumps(result, indent=2, sort_keys=True, default=str) + "\n"
+    if args.output:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(rendered, encoding="utf-8")
+    print(rendered, end="")
+    if result["status"] == "FAIL":
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()
+
+````
+
+
+## `scripts/audits/t276f_singer_q6_c60.py`
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/t276f_singer_q6_c60.py · Blob SHA: `9153c9de9c9acfbdd9a7fc2022fb1bc466fcbf31`
+
+````python
+#!/usr/bin/env python3
+"""Exact Singer-cycle / Fano / Q6 orbit audit over GF(2) and GF(8)."""
+from itertools import combinations, product
+import json
+
+
+def gf8_mul(a, b):
+    """Multiply in GF(8)=F2[x]/(x^3+x+1), bit i = coefficient of x^i."""
+    out = 0
+    for i in range(3):
+        if (b >> i) & 1:
+            out ^= a << i
+    for k in range(5, 2, -1):
+        if (out >> k) & 1:
+            out ^= 0b1011 << (k - 3)
+    return out
+
+
+def rank_gf2(rows):
+    rows = [r & 7 for r in rows]
+    rank = 0
+    for col in (2, 1, 0):
+        pivot = next((i for i in range(rank, len(rows))
+                      if (rows[i] >> col) & 1), None)
+        if pivot is None:
+            continue
+        rows[rank], rows[pivot] = rows[pivot], rows[rank]
+        for i in range(len(rows)):
+            if i != rank and ((rows[i] >> col) & 1):
+                rows[i] ^= rows[rank]
+        rank += 1
+    return rank
+
+
+def mat_vec(M, v):
+    out = 0
+    for i, row in enumerate(M):
+        row_mask = row if isinstance(row, int) else sum(
+            (entry & 1) << j for j, entry in enumerate(row))
+        out |= ((row_mask & v).bit_count() & 1) << i
+    return out
+
+
+def all_gl32():
+    return [tuple(rows) for rows in product(range(8), repeat=3)
+            if rank_gf2(rows) == 3]
+
+
+def audit():
+    # Multiplication by alpha=x in basis (1,x,x^2).
+    alpha_matrix = ((0, 0, 1), (1, 0, 1), (0, 1, 0))
+    powers, x = [], 1
+    for _ in range(7):
+        powers.append(x)
+        x = gf8_mul(x, 2)
+    assert x == 1 and len(set(powers)) == 7
+    assert set(powers) == set(range(1, 8))
+    for v in range(8):
+        assert mat_vec(alpha_matrix, v) == gf8_mul(2, v)
+
+    # All Fano lines are the 2D subspaces {u,v,u+v}.
+    lines = {tuple(sorted((u, v, u ^ v)))
+             for u, v in combinations(range(1, 8), 2)}
+    assert len(lines) == 7
+    assert all(sum(1 for L in lines if p in L) == 3 for p in range(1, 8))
+    assert all(sum(1 for L in lines if a in L and b in L) == 1
+               for a, b in combinations(range(1, 8), 2))
+
+    exp_of = {value: i for i, value in enumerate(powers)}
+    exponent_lines = {tuple(sorted(exp_of[p] for p in L)) for L in lines}
+    D = (0, 1, 3)
+    cyclic_lines = {tuple(sorted((i + d) % 7 for d in D)) for i in range(7)}
+    assert exponent_lines == cyclic_lines
+
+    # Enumerate GL(3,2) and verify its faithful, 2-transitive degree-7 action.
+    gl = all_gl32()
+    perms = set()
+    for M in gl:
+        image = tuple(mat_vec(M, v) for v in range(1, 8))
+        assert set(image) == set(range(1, 8))
+        perms.add(image)
+    assert len(gl) == 168 and len(perms) == 168
+    ordered_pairs = {(a, b) for a in range(1, 8) for b in range(1, 8) if a != b}
+    orbit = {(p[0], p[1]) for p in perms}
+    assert orbit == ordered_pairs and len(orbit) == 42
+
+    # Independent Singer generators (S,I) and (I,S) on Q6.
+    states = list(product(range(8), repeat=2))
+    def generators(state):
+        a, b = state
+        return ((mat_vec(alpha_matrix, a), b),
+                (a, mat_vec(alpha_matrix, b)))
+    seen, orbit_sizes = set(), []
+    while len(seen) < 64:
+        seed = next(s for s in states if s not in seen)
+        orb, frontier = {seed}, [seed]
+        while frontier:
+            current = frontier.pop()
+            for nxt in generators(current):
+                if nxt not in orb:
+                    orb.add(nxt)
+                    frontier.append(nxt)
+        seen |= orb
+        orbit_sizes.append(len(orb))
+    assert sorted(orbit_sizes) == [1, 7, 7, 49]
+
+    return {
+        "status": "PASS_T276F_SINGER_FANO_Q6",
+        "field": {
+            "polynomial": "x^3+x+1 over F2",
+            "primitive_element_powers_as_bit_vectors": powers,
+            "multiplication_by_alpha_matrix_rows": alpha_matrix,
+            "multiplication_order": 7,
+            "nonzero_vectors_one_regular_orbit": True
+        },
+        "fano": {
+            "points": 7, "lines": 7, "points_per_line": 3,
+            "lines_per_point": 3, "unique_line_through_each_pair": True,
+            "cyclic_difference_set": [0, 1, 3],
+            "all_cyclic_translates_match_subspace_lines": True
+        },
+        "gl32": {
+            "order": len(gl), "faithful_degree_7_permutations": len(perms),
+            "two_transitive_on_ordered_distinct_pairs": True,
+            "ordered_pair_orbit_size": len(orbit), "singer_subgroup_order": 7
+        },
+        "q6": {
+            "states": 64, "independent_singer_group": "C7 x C7",
+            "orbit_sizes": sorted(orbit_sizes), "sector_partition": "1+7+7+49"
+        },
+        "eight_trigrams_vs_P1_F7": {
+            "set_bijection_possible": True,
+            "equivariant_identification_certified": False,
+            "reason": "GL(3,2) fixes zero; its degree-7 nonzero action is not the transitive degree-8 PSL(2,7) action on P1(F7)"
+        },
+        "c60_a5": {
+            "rotational_group_order": 60,
+            "a5_element_orders": [1, 2, 3, 5],
+            "singer_c7_embeds": False,
+            "reason": "A5 contains no element of order 7; do not identify PSL(2,7) with A5",
+            "common_A4_bridge": "separate subgroup comparison; not an identification"
+        },
+        "epistemic": {
+            "gf8_and_singer_matrix": "EXACT_CERTIFICATE",
+            "fano_difference_set": "EXACT_CERTIFICATE",
+            "gl32_degree7_action": "EXACT_CERTIFICATE",
+            "q6_orbit_partition": "EXACT_CERTIFICATE",
+            "p1_f7_set_bijection_only": "EXACT_CERTIFICATE",
+            "c60_a5_no_c7": "PROVED",
+            "direct_singer_to_c60_intertwiner": "OPEN"
+        }
+    }
+
+
+if __name__ == "__main__":
+    print(json.dumps(audit(), indent=2, sort_keys=True))
+
+````
+
+
+## `scripts/audits/t276h_q6_operator_compatibility.py`
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/t276h_q6_operator_compatibility.py · Blob SHA: `3fb4a2bc3d4807a7a42424f0c469daa82e0a3a00`
+
+````python
+#!/usr/bin/env python3
+"""Exact obstruction audit for Q6 operator compatibility of the T276-G maps.
+
+The T276-G maps are A4-module intertwiners for the diagonal linear A4 action
+on F2^3 x F2^3. This script checks whether their images are invariant under
+the standard six-dimensional Hamming-cube Laplacian and complement involution.
+It also tests whether that A4 action is an automorphism action of the cube.
+"""
+from __future__ import annotations
+
+import json
+from scripts.audits.t276g_a4_intertwiner import (
+    find_a4_in_gl32, build_a4_isomorphism, q6_action, q6_orbit,
+    left_cosets_a5, a5_group, construct_orbit_intertwiner,
+)
+
+
+def hamming_neighbors(q):
+    return [q ^ (1 << bit) for bit in range(6)]
+
+
+def adjacency_preservation_count(h):
+    perm = [q6_action(h, q) for q in range(64)]
+    return sum(
+        ((u ^ v).bit_count() == 1) !=
+        ((perm[u] ^ perm[v]).bit_count() == 1)
+        for u in range(64) for v in range(64)
+    )
+
+
+def audit():
+    x, y, h_gl = find_a4_in_gl32()
+    matrix_to_perm, h5 = build_a4_isomorphism(x, y, h_gl)
+    a5 = a5_group()
+    cosets = left_cosets_a5(h5, a5)
+
+    seed = next(q for q in range(64) if len(q6_orbit(h_gl, q)) == 12)
+    orbit = q6_orbit(h_gl, seed)
+    complement = {63 - q for q in orbit}
+    internal_edges = [
+        (q, r) for q in sorted(orbit) for r in hamming_neighbors(q)
+        if r in orbit and q < r
+    ]
+    directed_cut = [
+        (q, r) for q in orbit for r in hamming_neighbors(q)
+        if r not in orbit
+    ]
+
+    # Since every M_i has image exactly span{e_q : q in orbit}, any M_i B
+    # (for any 60x60 source operator B) remains supported on orbit.
+    # L_Q M_i has six nonzero off-orbit entries per column because there
+    # are no internal Hamming edges in orbit.
+    map_summaries = []
+    for index, (rep, coset) in enumerate(cosets):
+        entries = construct_orbit_intertwiner(h_gl, matrix_to_perm, seed, rep)
+        assert len(entries) == 12
+        rows = {q for q, _ in entries}
+        assert rows == orbit
+        outside_laplacian_nonzeros = sum(
+            1 for q, _ in entries for r in hamming_neighbors(q)
+            if r not in rows
+        )
+        assert outside_laplacian_nonzeros == 72
+        assert complement.isdisjoint(rows)
+        map_summaries.append({
+            "map_index": index,
+            "rank_over_Q": 12,
+            "support_rows": 12,
+            "LQ_times_M_off_support_nonzeros": outside_laplacian_nonzeros,
+            "complement_times_M_support_rows": 12,
+            "complement_support_disjoint_from_M": True,
+            "no_intertwiner_with_any_source_60x60_operator": True,
+        })
+
+    violations = [
+        {"matrix": list(h), "ordered_pair_adjacency_mismatches":
+         adjacency_preservation_count(h)}
+        for h in sorted(h_gl)
+        if adjacency_preservation_count(h) != 0
+    ]
+    first_counterexample = None
+    for h in sorted(h_gl):
+        for q in range(64):
+            for r in hamming_neighbors(q):
+                q2, r2 = q6_action(h, q), q6_action(h, r)
+                if (q2 ^ r2).bit_count() != 1:
+                    first_counterexample = {
+                        "group_element": list(h),
+                        "original_edge": [q, r],
+                        "image_pair": [q2, r2],
+                        "image_hamming_distance": (q2 ^ r2).bit_count(),
+                    }
+                    break
+            if first_counterexample:
+                break
+        if first_counterexample:
+            break
+
+    assert len(orbit) == 12
+    assert len(complement) == 12
+    assert complement.isdisjoint(orbit)
+    assert len(internal_edges) == 0
+    assert len(directed_cut) == 72
+    assert len(violations) > 0
+    assert first_counterexample is not None
+
+    return {
+        "status": "PASS_T276H_EXACT_OPERATOR_OBSTRUCTION",
+        "Q6": {
+            "vertices": 64,
+            "laplacian": "L_Q = 6 I - A_Hamming",
+            "A4_regular_orbit_seed": seed,
+            "A4_orbit": sorted(orbit),
+            "A4_orbit_size": len(orbit),
+            "internal_hamming_edges": len(internal_edges),
+            "directed_hamming_cut_edges": len(directed_cut),
+            "complement_orbit": sorted(complement),
+            "complement_intersection_size": len(orbit & complement),
+        },
+        "A4_action": {
+            "order": len(h_gl),
+            "elements_failing_hamming_adjacency_preservation": len(violations),
+            "total_elements": len(h_gl),
+            "first_counterexample": first_counterexample,
+            "consequence": "the diagonal GL(3,2) action is not an action by Q6 cube automorphisms",
+        },
+        "intertwiner_obstructions": {
+            "maps_checked": len(map_summaries),
+            "per_map": map_summaries,
+            "laplacian_reason": (
+                "image(M_i) is supported on a 12-state independent set; "
+                "L_Q M_i has 72 nonzero entries outside that support, whereas "
+                "M_i B is supported there for every 60x60 matrix B"
+            ),
+            "complement_reason": (
+                "complement sends the 12-state image support to a disjoint "
+                "12-state set; M_i B remains supported on the original set "
+                "for every 60x60 matrix B"
+            ),
+            "therefore": (
+                "No source-side 60x60 operator B can make L_Q M_i = M_i B "
+                "or C_Q M_i = M_i B for these five T276-G maps."
+            ),
+        },
+        "epistemic": {
+            "orbit_and_cut_counts": "EXACT_CERTIFICATE",
+            "non_cube_automorphism_action": "EXACT_CERTIFICATE",
+            "failure_of_laplacian_intertwining_for_current_maps": "EXACT_CERTIFICATE",
+            "failure_of_complement_intertwining_for_current_maps": "EXACT_CERTIFICATE",
+            "alternative_A4_embedding_in_B6_or_larger_support_intertwiner": "OPEN",
+        },
+    }
+
+
+if __name__ == "__main__":
+    print(json.dumps(audit(), indent=2, sort_keys=True))
+
+````
+
+
+## `scripts/audits/t277_singer_dh_q6_phase.py`
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/t277_singer_dh_q6_phase.py · Blob SHA: `5cf0d90b45c39b8ed0ae80b07ac446295a4bb416`
+
+````python
+#!/usr/bin/env python3
+"""T277: period-7 DH skew generator, Singer/Fano incidence and Q6 extension."""
+import json, math
+import numpy as np
+
+SINGER_POINTS=(1,2,4,3,6,7,5)
+D=(0,1,3)
+
+def audit():
+    P=np.zeros((7,7))
+    for j in range(7): P[(j+1)%7,j]=1
+    I=np.eye(7); powers=[np.linalg.matrix_power(P,j) for j in range(7)]
+    a=1/(2*math.cos(2*math.pi/7))
+    c=(0.,1.,-(1+a),-a,a,1+a,-1.)
+    C=sum((c[j]*powers[j] for j in range(7)),np.zeros((7,7)))
+    B=I+P+powers[3]
+    lines=sorted({tuple(sorted(SINGER_POINTS[(k+d)%7] for d in D)) for k in range(7)})
+    fano= len(lines)==7 and all((x^y^z)==0 for x,y,z in lines) and all(
+        sum({x,y}<=set(L) for L in lines)==1
+        for x in range(1,8) for y in range(x+1,8))
+    theta=1.
+    U=np.linalg.solve(I-theta*C/2,I+theta*C/2)
+    boundary=[m for m in range(64) if (m&7)==0 or (m>>3)==0]
+    mixed=[m for m in range(64) if (m&7)!=0 and (m>>3)!=0]
+    inv={p:r for r,p in enumerate(SINGER_POINTS)}
+    U49=np.kron(U,U); A=np.zeros((64,64))
+    for m in boundary: A[m,m]=1
+    for m in mixed:
+        i=7*inv[m&7]+inv[m>>3]
+        for n in mixed:
+            j=7*inv[n&7]+inv[n>>3]
+            A[m,n]=U49[i,j]
+    L=6*np.eye(64)
+    for m in range(64):
+        for b in range(6): L[m,m^(1<<b)]-=1
+    K=np.zeros((64,64))
+    for m in range(64): K[63-m,m]=1
+    commCB=C@B-B@C
+    commUB=U@B-B@U
+    commL=A@L-L@A
+    commK=A@K-K@A
+    checks={
+      "singer_order_7":np.allclose(np.linalg.matrix_power(P,7),I) and not np.allclose(P,I),
+      "fano_steiner_plane":bool(fano),
+      "fano_incidence_BBt_2I_plus_J":np.allclose(B@B.T,2*I+np.ones((7,7))),
+      "C_skew_symmetric":np.linalg.norm(C.T+C)<1e-10,
+      "C_commutes_with_Fano_incidence":np.linalg.norm(commCB)<1e-10,
+      "Cayley_phase_orthogonal":np.linalg.norm(U.T@U-I)<1e-10,
+      "Cayley_phase_commutes_with_Fano":np.linalg.norm(commUB)<1e-10,
+      "Q6_extension_orthogonal":np.linalg.norm(A.T@A-np.eye(64))<1e-9,
+      "Q6_mixed_phase_commutes_with_both_Fano_factors":
+        np.linalg.norm(U49@np.kron(B,I)-np.kron(B,I)@U49)<1e-9 and
+        np.linalg.norm(U49@np.kron(I,B)-np.kron(I,B)@U49)<1e-9
+    }
+    return {
+      "task":"T277_SINGER_DH_Q6_PHASE",
+      "period7":{"a7":a,"polynomial":"x^3 + 2*x^2 - x - 1",
+        "coefficients":list(c),"period_sum":sum(c),"not_alpha_em":True},
+      "singer_fano":{"residue_to_F2_3_label":{str(i):p for i,p in enumerate(SINGER_POINTS)},
+        "cycle":list(SINGER_POINTS)+[SINGER_POINTS[0]],"difference_set":list(D),
+        "lines": [list(x) for x in lines],"steiner_verified":bool(fano)},
+      "seven_point_operator":{"rank_numeric":int(np.linalg.matrix_rank(C)),
+        "skew_error":float(np.linalg.norm(C.T+C)),
+        "commutator_with_incidence":float(np.linalg.norm(commCB)),
+        "cayley_orthogonality_error":float(np.linalg.norm(U.T@U-I)),
+        "cayley_commutator_with_incidence":float(np.linalg.norm(commUB))},
+      "q6_extension":{"boundary":len(boundary),"mixed":len(mixed),
+        "definition":"I_15 direct-sum (U_7 tensor U_7)_49",
+        "orthogonality_error":float(np.linalg.norm(A.T@A-np.eye(64))),
+        "commutator_hamming_laplacian":float(np.linalg.norm(commL)),
+        "commutator_global_complement":float(np.linalg.norm(commK))},
+      "checks":checks,
+      "epistemic_status":{
+        "Singer_Fano_and_incidence":"EXACT_CERTIFICATE",
+        "skew_generator_and_Fano_commutation":"PROVED (circulant algebra)",
+        "Cayley_orthogonality":"PROVED from skew-symmetry; residual checked numerically",
+        "Q6_extension":"NUMERIC_CERTIFICATE",
+        "Hamming_and_complement_compatibility":"OPEN; nonzero residuals obstruct this block ansatz",
+        "alpha_em_derivation":"OPEN; a7 is not alpha_em"},
+      "status":"PASS_T277_SINGER_DH_Q6_PHASE" if all(checks.values()) else "FAIL"
+    }
+
+if __name__=="__main__":
+    print(json.dumps(audit(),indent=2,sort_keys=True))
+
+````
+
+
+## `scripts/audits/t301_fano_fourier_intertwiner_audit.py`
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/t301_fano_fourier_intertwiner_audit.py · Blob SHA: `fe48cf1e720bc624715fd2e2281ebc8f8552dd6b`
+
+````python
+#!/usr/bin/env python3
+"""T301-F: exact Fourier form of the Fano point-line intertwiner.
+
+Standard-library only; exact rational arithmetic in Q(zeta_42), where
+Phi_42(X)=X^12+X^11-X^9-X^8+X^6-X^4-X^3+X+1.
+"""
+from fractions import Fraction
+from itertools import product
+
+N = 12
+ZERO = tuple(Fraction(0) for _ in range(N))
+ONE = (Fraction(1),) + tuple(Fraction(0) for _ in range(N - 1))
+
+
+def add(a, b):
+    return tuple(a[i] + b[i] for i in range(N))
+
+
+def scale(a, c):
+    return tuple(Fraction(c) * x for x in a)
+
+
+def mul(a, b):
+    tmp = [Fraction(0) for _ in range(2 * N - 1)]
+    for i, x in enumerate(a):
+        for j, y in enumerate(b):
+            tmp[i + j] += x * y
+    replacement = {11: -1, 9: 1, 8: 1, 6: -1,
+                   4: 1, 3: 1, 1: -1, 0: -1}
+    for k in range(len(tmp) - 1, N - 1, -1):
+        c = tmp[k]
+        if c:
+            for degree, coefficient in replacement.items():
+                tmp[k - 12 + degree] += c * coefficient
+            tmp[k] = Fraction(0)
+    return tuple(tmp[:N])
+
+
+def power(a, n):
+    out = ONE
+    for _ in range(n):
+        out = mul(out, a)
+    return out
+
+
+X = (Fraction(0), Fraction(1)) + tuple(Fraction(0) for _ in range(N - 2))
+ZETA7 = power(X, 6)
+ZETA6 = power(X, 7)
+
+
+def zpow(z, n):
+    return power(z, n % 42)
+
+
+def equal(a, b):
+    return all(x == y for x, y in zip(a, b))
+
+
+def apply(M, v):
+    out = 0
+    for i, row in enumerate(M):
+        out |= ((row & v).bit_count() & 1) << i
+    return out
+
+
+def matmul(A, B):
+    from functools import reduce
+    return tuple(
+        reduce(int.__xor__, (B[j] for j in range(3) if (row >> j) & 1), 0)
+        for row in A
+    )
+
+
+I3 = (1, 2, 4)
+
+
+def inverse(A, group):
+    for B in group:
+        if matmul(A, B) == I3 and matmul(B, A) == I3:
+            return B
+    raise AssertionError("singular matrix")
+
+
+def transpose(A):
+    return tuple(
+        sum(((A[i] >> j) & 1) << i for i in range(3))
+        for j in range(3)
+    )
+
+
+def dot(x, y):
+    return (x & y).bit_count() & 1
+
+
+def main():
+    gl = [
+        tuple(rows)
+        for rows in product(range(8), repeat=3)
+        if len({apply(tuple(rows), v) for v in range(8)}) == 8
+    ]
+    assert len(gl) == 168
+
+    A = (4, 5, 2)
+    Ait = transpose(inverse(A, gl))
+    points, lines = [1], [1]
+    for _ in range(6):
+        points.append(apply(A, points[-1]))
+        lines.append(apply(Ait, lines[-1]))
+    assert points == [1, 2, 4, 3, 6, 7, 5]
+    assert lines == [1, 3, 7, 6, 5, 2, 4]
+
+    M = tuple(
+        tuple(1 if dot(points[j], lines[k]) == 0 else 0 for k in range(7))
+        for j in range(7)
+    )
+    D = tuple(k for k, x in enumerate(M[0]) if x == 1)
+    assert D == (3, 5, 6)
+    assert all(sum(row) == 3 for row in M)
+    assert all(sum(M[i][j] for i in range(7)) == 3 for j in range(7))
+
+    for i in range(7):
+        for j in range(7):
+            lhs = sum(M[i][k] * M[j][k] for k in range(7))
+            assert lhs == (3 if i == j else 1)
+
+    squares = {1, 2, 4}
+    chi = lambda a: 1 if a in squares else -1
+    G = ZERO
+    for a in range(1, 7):
+        G = add(G, scale(zpow(ZETA7, a), chi(a)))
+    assert equal(mul(G, G), scale(ONE, -7))
+
+    lam = {}
+    for m in range(1, 7):
+        value = ZERO
+        for d in D:
+            value = add(value, zpow(ZETA7, m * d))
+        expected = scale(add(scale(ONE, -1), scale(G, -chi(m))), Fraction(1, 2))
+        assert equal(value, expected)
+        lam[m] = value
+
+    orbit = [pow(3, j, 7) for j in range(6)]
+    assert orbit == [1, 3, 2, 6, 4, 5]
+    for a in range(6):
+        for b in range(6):
+            coefficient = ZERO
+            for j, m in enumerate(orbit):
+                coefficient = add(
+                    coefficient,
+                    mul(lam[m], zpow(ZETA6, (b - a) * j)),
+                )
+            coefficient = scale(coefficient, Fraction(1, 6))
+            target = scale(ONE, Fraction(-1, 2)) if a == b else ZERO
+            if b == (a + 3) % 6:
+                target = scale(G, Fraction(-1, 2))
+            assert equal(coefficient, target), (a, b)
+
+    print("T301-F exact Fourier intertwiner: PASS")
+    print("GL(3,2) order 168; Singer point/line coordinates and Fano design PASS")
+    print("G(chi_7)^2 = -7; all six additive Fourier eigenvalues PASS")
+    print("All 36 multiplicative C6 Fourier matrix entries PASS")
+    print("C[a,b] = -1/2 delta(a,b) - G/2 delta(b,a+3)")
+    print("Primitive order-6 labels a=1,5 couple to a=4,2 respectively")
+    print("t_7 remains distinct from the quadratic Gauss sum G(chi_7)")
+
+
+if __name__ == "__main__":
+    main()
+
+````
+
+
+## `scripts/audits/t301_mod7_fano_q6_audit.py`
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/t301_mod7_fano_q6_audit.py · Blob SHA: `c5c547eaa740f5bbdde08686dda84d57f1761ddb`
+
+````python
+#!/usr/bin/env python3
+"""Exact finite checks for T301-A/B/C. Standard library only."""
+from collections import Counter
+from itertools import product
+
+def chi_m3(n):
+    n %= 3
+    return 0 if n == 0 else (1 if n == 1 else -1)
+
+def theta_coeff_formula(n):
+    return 6 * sum(chi_m3(d) for d in range(1, n + 1) if n % d == 0)
+
+def theta_coeff_bruteforce(n):
+    bound = int((2*n)**0.5) + 2
+    return sum(
+        1 for a in range(-bound, bound+1) for b in range(-bound, bound+1)
+        if a*a - a*b + b*b == n
+    )
+
+def poly_mul_mod_phi(a, b):
+    # Z[X]/(Phi_7), Phi_7=1+X+...+X^6.
+    c = [0] * 11
+    for i, ai in enumerate(a):
+        for j, bj in enumerate(b):
+            c[i+j] += ai*bj
+    for k in range(10, 5, -1):
+        v = c[k]
+        if v:
+            for j in range(6):
+                c[k-6+j] -= v
+            c[k] = 0
+    return c[:6]
+
+def chi7(a):
+    a %= 7
+    return 0 if a == 0 else (1 if a in (1, 2, 4) else -1)
+
+def fano_lines():
+    D = (0, 1, 3)
+    return [tuple(sorted(((d+k) % 7 for d in D))) for k in range(7)]
+
+def gf8_mul(a, b):
+    # Bits encode coefficients 1,u,u^2; u^3=u+1.
+    out = 0
+    for i in range(3):
+        if (b >> i) & 1:
+            out ^= a << i
+    for k in range(4, 2, -1):
+        if (out >> k) & 1:
+            out ^= 1 << k
+            out ^= 1 << (k-2)
+            out ^= 1 << (k-3)
+    return out & 7
+
+def gf8_pow(a, n):
+    out = 1
+    for _ in range(n):
+        out = gf8_mul(out, a)
+    return out
+
+def apply_gl3(matrix, v):
+    out = 0
+    for i, row in enumerate(matrix):
+        out |= ((row & v).bit_count() & 1) << i
+    return out
+
+def main():
+    for n in range(1, 41):
+        assert theta_coeff_formula(n) == theta_coeff_bruteforce(n), (
+            n, theta_coeff_formula(n), theta_coeff_bruteforce(n)
+        )
+
+    assert [chi7(a) for a in range(7)] == [0, 1, 1, -1, 1, -1, -1]
+    jacobi = sum(chi7(a) * chi7(1-a) for a in range(7))
+    assert jacobi == 1
+
+    # G=sum chi(a)X^a; reduce X^6=-1-X-...-X^5.
+    G = [0] * 6
+    for a in range(1, 7):
+        if a < 6:
+            G[a] += chi7(a)
+        else:
+            for j in range(6):
+                G[j] -= chi7(a)
+    assert poly_mul_mod_phi(G, G) == [-7, 0, 0, 0, 0, 0]
+
+    lines = fano_lines()
+    assert len(set(lines)) == 7
+    pair_counts = Counter(
+        tuple(sorted(pair))
+        for line in lines
+        for pair in ((line[0], line[1]), (line[0], line[2]), (line[1], line[2]))
+    )
+    assert len(pair_counts) == 21 and set(pair_counts.values()) == {1}
+
+    powers = [gf8_pow(2, k) for k in range(7)]
+    assert powers == [1, 2, 4, 3, 6, 7, 5]
+    assert 1 ^ 2 ^ powers[3] == 0
+
+    fibres = Counter(L ^ R for L, R in product(range(8), repeat=2))
+    assert fibres == {s: 8 for s in range(8)}
+    for L, R in product(range(8), repeat=2):
+        assert (L ^ R) == (R ^ L)
+
+    generators = [
+        (0b010, 0b001, 0b100),
+        (0b001, 0b100, 0b010),
+        (0b011, 0b010, 0b100),
+        (0b001, 0b110, 0b100),
+    ]
+    for M in generators:
+        assert len({apply_gl3(M, v) for v in range(8)}) == 8
+        for L, R in product(range(8), repeat=2):
+            assert apply_gl3(M, L ^ R) == (
+                apply_gl3(M, L) ^ apply_gl3(M, R)
+            )
+
+    print("T301-A/B/C exact audit: PASS")
+    print("theta coefficients checked: n=1..40")
+    print("quadratic Jacobi sum: 1")
+    print("quadratic Gauss sum square in Z[zeta_7]: -7")
+    print("Fano: 7 lines; 21 pairs each lie on exactly one line")
+    print("Q6 syndrome: 8 states per each of 8 fibres")
+    print("channel-swap and diagonal GL(3,2) equivariance: PASS")
+
+if __name__ == "__main__":
+    main()
+
+````
+
+
+## `scripts/audits/t301_mod7_gauss_phase_exact.py`
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/t301_mod7_gauss_phase_exact.py · Blob SHA: `41ecc892207ca4d031650979cf00187baf97f339`
+
+````python
+#!/usr/bin/env python3
+"""Exact period-7 Davenport--Heilbronn character/Gauss-phase certificate.
+
+All arithmetic is exact in Q(zeta_42)=Q(zeta_7,zeta_6), represented as
+Q[X]/Phi_42(X), with zeta_42 represented by X. No floating point or
+third-party dependency is used.
+"""
+from __future__ import annotations
+from fractions import Fraction
+
+DEGREE = 12
+# Phi_42(X)=X^12+X^11-X^9-X^8+X^6-X^4-X^3+X+1.
+# Hence X^12 = -X^11+X^9+X^8-X^6+X^4+X^3-X-1.
+REDUCTION = {
+    11: Fraction(-1), 9: Fraction(1), 8: Fraction(1),
+    6: Fraction(-1), 4: Fraction(1), 3: Fraction(1),
+    1: Fraction(-1), 0: Fraction(-1),
+}
+
+
+def zero():
+    return [Fraction(0) for _ in range(DEGREE)]
+
+
+def one():
+    out = zero()
+    out[0] = Fraction(1)
+    return out
+
+
+def add(a, b):
+    return [x + y for x, y in zip(a, b)]
+
+
+def neg(a):
+    return [-x for x in a]
+
+
+def sub(a, b):
+    return add(a, neg(b))
+
+
+def scale(a, scalar):
+    c = Fraction(scalar)
+    return [x * c for x in a]
+
+
+def mul(a, b):
+    coeff = [Fraction(0) for _ in range(2 * DEGREE - 1)]
+    for i, x in enumerate(a):
+        for j, y in enumerate(b):
+            coeff[i + j] += x * y
+    for k in range(len(coeff) - 1, DEGREE - 1, -1):
+        top = coeff[k]
+        if top:
+            for j, value in REDUCTION.items():
+                coeff[k - DEGREE + j] += top * value
+    return coeff[:DEGREE]
+
+
+def inverse(a):
+    """Solve a*b=1 by exact rational Gaussian elimination."""
+    columns = []
+    for j in range(DEGREE):
+        basis = zero()
+        basis[j] = Fraction(1)
+        columns.append(mul(a, basis))
+    target = one()
+    matrix = [
+        [columns[j][i] for j in range(DEGREE)] + [target[i]]
+        for i in range(DEGREE)
+    ]
+    for col in range(DEGREE):
+        pivot = next((r for r in range(col, DEGREE) if matrix[r][col]), None)
+        if pivot is None:
+            raise ZeroDivisionError("element is not invertible in Q(zeta_42)")
+        matrix[col], matrix[pivot] = matrix[pivot], matrix[col]
+        divisor = matrix[col][col]
+        matrix[col] = [entry / divisor for entry in matrix[col]]
+        for row in range(DEGREE):
+            if row != col and matrix[row][col]:
+                factor = matrix[row][col]
+                matrix[row] = [
+                    matrix[row][j] - factor * matrix[col][j]
+                    for j in range(DEGREE + 1)
+                ]
+    return [matrix[i][-1] for i in range(DEGREE)]
+
+
+def power(a, exponent):
+    if exponent < 0:
+        return power(inverse(a), -exponent)
+    result = one()
+    while exponent:
+        if exponent & 1:
+            result = mul(result, a)
+        a = mul(a, a)
+        exponent //= 2
+    return result
+
+
+def assert_zero(name, value):
+    if value != zero():
+        raise AssertionError(f"{name} failed: {value}")
+    print(f"PASS {name}")
+
+
+def main():
+    zeta42 = zero()
+    zeta42[1] = Fraction(1)
+    zeta7 = power(zeta42, 6)
+    zeta6 = power(zeta42, 7)
+    zeta7_inv = inverse(zeta7)
+    zeta6_inv = inverse(zeta6)
+
+    # alpha = 1/(2 cos(2*pi/7)) = 1/(zeta_7+zeta_7^-1).
+    alpha = inverse(add(zeta7, zeta7_inv))
+    alpha_poly = add(
+        add(power(alpha, 3), scale(power(alpha, 2), 2)),
+        sub(neg(alpha), one()),
+    )
+    assert_zero("alpha^3 + 2 alpha^2 - alpha - 1 = 0", alpha_poly)
+
+    # chi is the primitive order-6 character with chi(3)=zeta_6.
+    powers_of_3 = [1, 3, 2, 6, 4, 5]
+    chi_values = [power(zeta6, j) for j in range(6)]
+    coeff_by_residue = {
+        1: one(),
+        2: neg(add(one(), alpha)),
+        3: neg(alpha),
+        4: alpha,
+        5: add(one(), alpha),
+        6: neg(one()),
+    }
+
+    # Exact C6 Fourier transform of the six periodic coefficients.
+    fourier = []
+    for j in range(6):
+        total = zero()
+        for m, residue in enumerate(powers_of_3):
+            total = add(
+                total,
+                mul(coeff_by_residue[residue], power(zeta6, -j * m)),
+            )
+        fourier.append(scale(total, Fraction(1, 6)))
+
+    sqrt_minus_3 = sub(zeta6, zeta6_inv)
+    i_times_t7 = scale(
+        mul(sqrt_minus_3, add(scale(alpha, 2), one())), Fraction(1, 3)
+    )
+    c1 = scale(add(one(), i_times_t7), Fraction(1, 2))
+    c5 = scale(sub(one(), i_times_t7), Fraction(1, 2))
+    assert_zero("Fourier coefficient c0", fourier[0])
+    assert_zero("Fourier coefficient c2", fourier[2])
+    assert_zero("Fourier coefficient c3", fourier[3])
+    assert_zero("Fourier coefficient c4", fourier[4])
+    assert_zero("Fourier coefficient c1-(1+i*t7)/2", sub(fourier[1], c1))
+    assert_zero("Fourier coefficient c5-(1-i*t7)/2", sub(fourier[5], c5))
+
+    # Primitive order-6 Gauss sum tau(chi), and quadratic Gauss sum g(chi_7).
+    tau = zero()
+    for m, residue in enumerate(powers_of_3):
+        tau = add(tau, mul(chi_values[m], power(zeta7, residue)))
+    legendre = {1: 1, 2: 1, 3: -1, 4: 1, 5: -1, 6: -1}
+    gauss_quadratic = zero()
+    for residue, sign in legendre.items():
+        gauss_quadratic = add(
+            gauss_quadratic, scale(power(zeta7, residue), sign)
+        )
+    assert_zero("quadratic Gauss sum squared plus 7", add(
+        mul(gauss_quadratic, gauss_quadratic), scale(one(), 7)
+    ))
+
+    # Exact root-number relation:
+    # tau(chi) = -i*sqrt(7)*(1-i*t7)/(1+i*t7).
+    # Here i*sqrt(7) is the quadratic Gauss sum and i*t7 is above.
+    phase = mul(
+        neg(gauss_quadratic),
+        mul(sub(one(), i_times_t7), inverse(add(one(), i_times_t7))),
+    )
+    assert_zero("exact order-6 Gauss/root-number phase", sub(tau, phase))
+
+    print("T301-B exact cyclotomic audit: PASS")
+    print("Field: Q(zeta_42), basis 1,zeta_42,...,zeta_42^11")
+    print("f3 Fourier support: characters chi and conjugate chi only")
+    print("Gauss phase: exact, not a floating-point comparison")
+
+
+if __name__ == "__main__":
+    main()
+
+````
+
+
+## `scripts/audits/t301_q6_fano_c6_intertwiner_audit.py`
+
+Sorgente: https://github.com/fabianleonaressi95/theorem/blob/docs/fano-q6-bbgn-dossier-completion/scripts/audits/t301_q6_fano_c6_intertwiner_audit.py · Blob SHA: `40d5de8e39cc5a1805086ff2f42f37ae71f1a397`
+
+````python
+#!/usr/bin/env python3
+"""T301-E: exact Q6 / Fano point-line / C6-normalizer audit.
+
+Python standard library only. Matrices are 3x3 over F_2, encoded by
+three 3-bit rows. The two Q6 channels are interpreted as points and
+covectors (lines), with the standard perfect pairing.
+"""
+from itertools import product
+from collections import Counter
+
+
+def apply(M, v):
+    out = 0
+    for i, row in enumerate(M):
+        out |= ((row & v).bit_count() & 1) << i
+    return out
+
+
+def matmul(A, B):
+    rows = []
+    for row in A:
+        rr = 0
+        for j in range(3):
+            if (row >> j) & 1:
+                rr ^= B[j]
+        rows.append(rr)
+    return tuple(rows)
+
+
+I3 = (1, 2, 4)
+
+
+def inverse(A, group):
+    for B in group:
+        if matmul(A, B) == I3 and matmul(B, A) == I3:
+            return B
+    raise AssertionError("matrix is not invertible")
+
+
+def transpose(A):
+    return tuple(
+        sum(((A[i] >> j) & 1) << i for i in range(3))
+        for j in range(3)
+    )
+
+
+def power(A, n):
+    out = I3
+    for _ in range(n):
+        out = matmul(out, A)
+    return out
+
+
+def dot(x, y):
+    return (x & y).bit_count() & 1
+
+
+def main():
+    vectors = range(8)
+    points = tuple(range(1, 8))
+    covectors = tuple(range(1, 8))
+
+    # Enumerate GL(3,2) by its faithful action on all eight vectors.
+    gl = []
+    for M in product(range(8), repeat=3):
+        if len({apply(M, v) for v in vectors}) == 8:
+            gl.append(tuple(M))
+    assert len(gl) == 168
+    orders = Counter()
+    for M in gl:
+        for n in range(1, 8):
+            if power(M, n) == I3:
+                orders[n] += 1
+                break
+    assert orders == Counter({1: 1, 2: 21, 3: 56, 4: 42, 7: 48})
+    assert not any(n == 6 for n in orders)
+
+    # Q6 = F_2^3 x F_2^3: exact 1+7+7+49 split.
+    states = tuple(product(vectors, repeat=2))
+    origin = [(L, R) for L, R in states if L == 0 and R == 0]
+    left = [(L, R) for L, R in states if L != 0 and R == 0]
+    right = [(L, R) for L, R in states if L == 0 and R != 0]
+    mixed = [(L, R) for L, R in states if L != 0 and R != 0]
+    assert (len(origin), len(left), len(right), len(mixed)) == (1, 7, 7, 49)
+
+    # Interpret left as projective points, right as projective lines
+    # (nonzero covectors), and mixed states as ordered point-line pairs.
+    incidence = {(v, r): dot(v, r) == 0 for v in points for r in covectors}
+    assert sum(incidence.values()) == 21
+    assert sum(not flag for flag in incidence.values()) == 28
+    assert all(sum(incidence[v, r] for r in covectors) == 3 for v in points)
+    assert all(sum(incidence[v, r] for v in points) == 3 for r in covectors)
+
+    # Every pair of points lies on exactly one line; equivalently the
+    # Fano 2-(7,3,1) incidence matrix M has M M^T = 2I + J.
+    line_points = {
+        r: {v for v in points if dot(v, r) == 0}
+        for r in covectors
+    }
+    assert all(len(line_points[r]) == 3 for r in covectors)
+    pair_count = Counter()
+    for r in covectors:
+        line = sorted(line_points[r])
+        for i in range(3):
+            for j in range(i + 1, 3):
+                pair_count[tuple((line[i], line[j]))] += 1
+    assert len(pair_count) == 21 and set(pair_count.values()) == {1}
+
+    # Contragradient GL action on points/covectors preserves incidence:
+    # v -> g v, r -> g^{-T} r.
+    for g in gl:
+        git = transpose(inverse(g, gl))
+        for v in points:
+            for r in covectors:
+                assert dot(apply(g, v), apply(git, r)) == dot(v, r)
+
+    # Polarity delta swaps point and line labels and preserves incidence.
+    for v in points:
+        for r in covectors:
+            assert dot(v, r) == dot(r, v)
+
+    # Permutation characters of the two GL(3,2)-orbits on point-line pairs.
+    # A covector is fixed by g precisely when it is fixed by g^{-T}.
+    def element_order(g):
+        for n in range(1, 8):
+            if power(g, n) == I3:
+                return n
+        raise AssertionError("unexpected element order")
+
+    orbit_representatives = {}
+    for n in (1, 2, 4, 3, 7):
+        orbit_representatives[n] = next(g for g in gl if element_order(g) == n)
+
+    fixed_pair_counts = {}
+    for n, g in orbit_representatives.items():
+        g_cov = transpose(inverse(g, gl))
+        fixed_points = [v for v in points if apply(g, v) == v]
+        fixed_covectors = [r for r in covectors if apply(g_cov, r) == r]
+        fixed_flags = sum(dot(v, r) == 0
+                          for v in fixed_points for r in fixed_covectors)
+        fixed_nonflags = sum(dot(v, r) == 1
+                             for v in fixed_points for r in fixed_covectors)
+        fixed_pair_counts[n] = (fixed_flags, fixed_nonflags)
+
+    assert fixed_pair_counts == {
+        1: (21, 28), 2: (5, 4), 4: (1, 0), 3: (0, 1), 7: (0, 0)
+    }
+
+    # Character inner products, using the ordinary irreducible character
+    # table of PSL(3,2) ~= PSL(2,7). Class order is 1,2,4,3,7a,7b.
+    # The two degree-3 characters are conjugate; their order-7 values do
+    # not contribute because both orbit characters vanish on order 7.
+    class_sizes = (1, 21, 42, 56, 24, 24)
+    flag_character = (21, 5, 1, 0, 0, 0)
+    nonflag_character = (28, 4, 0, 1, 0, 0)
+    irreducibles = {
+        "1":  (1, 1, 1, 1, 1, 1),
+        "3a": (3, -1, 1, 0, 0, 0),
+        "3b": (3, -1, 1, 0, 0, 0),
+        "6":  (6, 2, 0, 0, -1, -1),
+        "7":  (7, -1, -1, 1, 0, 0),
+        "8":  (8, 0, 0, -1, 1, 1),
+    }
+
+    def multiplicity(perm_character, irreducible):
+        numerator = sum(class_sizes[i] * perm_character[i] * irreducible[i]
+                        for i in range(6))
+        assert numerator % 168 == 0
+        return numerator // 168
+
+    flag_decomposition = {
+        name: multiplicity(flag_character, chi)
+        for name, chi in irreducibles.items()
+    }
+    nonflag_decomposition = {
+        name: multiplicity(nonflag_character, chi)
+        for name, chi in irreducibles.items()
+    }
+    assert flag_decomposition == {
+        "1": 1, "3a": 0, "3b": 0, "6": 2, "7": 0, "8": 1
+    }
+    assert nonflag_decomposition == {
+        "1": 1, "3a": 0, "3b": 0, "6": 2, "7": 1, "8": 1
+    }
+
+    # The point permutation character is 1 + chi_6; hence the full
+    # 49-state point-line module has decomposition 2*1 + 4*6 + 7 + 2*8.
+    point_character = (7, 3, 1, 1, 0, 0)
+    point_decomposition = {
+        name: multiplicity(point_character, chi)
+        for name, chi in irreducibles.items()
+    }
+    assert point_decomposition == {
+        "1": 1, "3a": 0, "3b": 0, "6": 1, "7": 0, "8": 0
+    }
+
+    # Singer cycle: multiplication by u in F_8, u^3=u+1.
+    A = (4, 5, 2)
+    assert power(A, 7) == I3
+    assert power(A, 1) != I3
+    singer_orbit = [1]
+    for _ in range(6):
+        singer_orbit.append(apply(A, singer_orbit[-1]))
+    assert singer_orbit == [1, 2, 4, 3, 6, 7, 5]
+    powers = {k: power(A, k) for k in range(7)}
+
+    # Full incidence group used here is GL(3,2) plus its polarity coset.
+    # A collineation g conjugates A to gAg^-1.
+    # A duality g*delta conjugates A to g A^{-T} g^-1.
+    A_dual = transpose(inverse(A, gl))
+    normalizer_counts = {}
+    for kind in ("collineation", "duality"):
+        for k in range(1, 7):
+            count = 0
+            target = powers[k]
+            for g in gl:
+                source = A if kind == "collineation" else A_dual
+                conjugate = matmul(matmul(g, source), inverse(g, gl))
+                if conjugate == target:
+                    count += 1
+            normalizer_counts[(kind, k)] = count
+
+    expected = {
+        ("collineation", 1): 7,
+        ("collineation", 2): 7,
+        ("collineation", 3): 0,
+        ("collineation", 4): 7,
+        ("collineation", 5): 0,
+        ("collineation", 6): 0,
+        ("duality", 1): 0,
+        ("duality", 2): 0,
+        ("duality", 3): 7,
+        ("duality", 4): 0,
+        ("duality", 5): 7,
+        ("duality", 6): 7,
+    }
+    assert normalizer_counts == expected
+    assert sum(normalizer_counts.values()) == 42
+    assert all(
+        normalizer_counts[("collineation", k)] +
+        normalizer_counts[("duality", k)] == 7
+        for k in range(1, 7)
+    )
+
+    print("T301-E exact Q6/Fano/C6 audit: PASS")
+    print("GL(3,2) order: 168; element-order counts: {1:1,2:21,3:56,4:42,7:48}")
+    print("Q6 split: 1 + 7 points + 7 lines + 49 ordered point-line pairs")
+    print("Fano mixed sector: 21 incident + 28 nonincident pairs")
+    print("Fixed pair characters by element order (flags, nonflags):")
+    print("  order 1:(21,28), 2:(5,4), 4:(1,0), 3:(0,1), 7:(0,0)")
+    print("Complex permutation modules:")
+    print("  points/lines: 1 + 6")
+    print("  incident flags: 1 + 2*6 + 8")
+    print("  nonincident pairs: 1 + 2*6 + 7 + 8")
+    print("  all 49 pairs: 2*1 + 4*6 + 7 + 2*8")
+    print("Incidence degrees: 3 on each 7-state channel")
+    print("Singer orbit: 1,2,4,3,6,7,5 (all seven nonzero F_8 vectors)")
+    print("Singer normalizer in collineations: 21 = 7*3")
+    print("Singer normalizer with dualities: 42 = 7*6")
+    print("C6 multipliers 1,2,4 are collineations; 3,5,6 are dualities")
+
+
+if __name__ == "__main__":
+    main()
+
+````
