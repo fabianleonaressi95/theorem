@@ -52,3 +52,5 @@ jobs:
           name: q6-ab-metric-perturbation-results
           path: audits/Q6_FREUDENTHAL_AB_METRIC_PERTURBATIONS.json
           if-no-files-found: error
+
+# Manual dispatch is enabled; this comment also provides a push trigger for the audit branch.
