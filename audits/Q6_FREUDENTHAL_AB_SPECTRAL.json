@@ -4,23 +4,217 @@
   "metric": "Euclidean metric induced from R^4 on each stalk W_I; local Gram matrix B_I^T B_I in the deterministic basis",
   "cochain_inner_product": "orthogonal direct sum of the induced stalk metrics",
   "laplacian_definition": "Delta_k = delta_{k-1} delta_{k-1}^* + delta_k^* delta_k; generalized symmetric eigenproblem K_k x = lambda G_k x",
-  "simplex_counts_by_dimension": [64, 592, 1440, 960],
+  "simplex_counts_by_dimension": [
+    64,
+    592,
+    1440,
+    960
+  ],
   "A": {
-    "vectors": [[1,0,0],[0,1,0],[0,0,1],[1,1,0],[0,1,1],[1,2,1]],
-    "exact_betti_numbers": [1,6,3,214],
+    "vectors": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        2,
+        1
+      ]
+    ],
+    "exact_betti_numbers": [
+      1,
+      6,
+      3,
+      214
+    ],
     "spectra": {
-      "0": {"cochain_dimension":64,"exact_betti_nullity":1,"smallest_computed_eigenvalues":[-0.0,12.6090973817,12.7690771063,13.7448618829,13.8603189696,14.7026675598,16.3228885157],"first_positive_eigenvalues":[12.6090973817,12.7690771063,13.7448618829,13.8603189696,14.7026675598,16.3228885157],"first_positive_eigenvalue":12.6090973817,"solver":"scipy.sparse.linalg.eigsh generalized symmetric shift-invert"},
-      "1": {"cochain_dimension":1720,"exact_betti_nullity":6,"smallest_computed_eigenvalues":[0.0,0.0,0.0,0.0,0.0,0.0,0.3318094885],"first_positive_eigenvalues":[0.3318094885],"first_positive_eigenvalue":0.3318094885,"solver":"scipy.sparse.linalg.eigsh generalized symmetric shift-invert"},
-      "2": {"cochain_dimension":5136,"exact_betti_nullity":3,"smallest_computed_eigenvalues":[-0.0,0.0,0.0,0.0598991104,0.0609438354,0.06426808,0.0664792997],"first_positive_eigenvalues":[0.0598991104,0.0609438354,0.06426808,0.0664792997],"first_positive_eigenvalue":0.0598991104,"solver":"scipy.sparse.linalg.eigsh generalized symmetric shift-invert"}
+      "0": {
+        "cochain_dimension": 64,
+        "exact_betti_nullity": 1,
+        "smallest_computed_eigenvalues": [
+          0,
+          12.6090973817,
+          12.7690771063,
+          13.7448618829,
+          13.8603189696,
+          14.7026675598,
+          16.3228885157
+        ],
+        "first_positive_eigenvalues": [
+          12.6090973817,
+          12.7690771063,
+          13.7448618829,
+          13.8603189696,
+          14.7026675598,
+          16.3228885157
+        ],
+        "first_positive_eigenvalue": 12.6090973817,
+        "solver": "scipy.sparse.linalg.eigsh generalized symmetric shift-invert"
+      },
+      "1": {
+        "cochain_dimension": 1720,
+        "exact_betti_nullity": 6,
+        "smallest_computed_eigenvalues": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.3318094885
+        ],
+        "first_positive_eigenvalues": [
+          0.3318094885
+        ],
+        "first_positive_eigenvalue": 0.3318094885,
+        "solver": "scipy.sparse.linalg.eigsh generalized symmetric shift-invert"
+      },
+      "2": {
+        "cochain_dimension": 5136,
+        "exact_betti_nullity": 3,
+        "smallest_computed_eigenvalues": [
+          0,
+          0,
+          0,
+          0.0598991104,
+          0.0609438354,
+          0.06426808,
+          0.0664792997
+        ],
+        "first_positive_eigenvalues": [
+          0.0598991104,
+          0.0609438354,
+          0.06426808,
+          0.0664792997
+        ],
+        "first_positive_eigenvalue": 0.0598991104,
+        "solver": "scipy.sparse.linalg.eigsh generalized symmetric shift-invert"
+      }
     }
   },
   "B": {
-    "vectors": [[1,0,0],[0,1,0],[0,0,1],[1,1,0],[0,1,1],[1,1,1]],
-    "exact_betti_numbers": [1,6,4,207],
+    "vectors": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "exact_betti_numbers": [
+      1,
+      6,
+      4,
+      207
+    ],
     "spectra": {
-      "0": {"cochain_dimension":64,"exact_betti_nullity":1,"smallest_computed_eigenvalues":[-0.0,11.2128855924,11.9405885994,12.0618101511,12.4970674641,12.6938720828,15.9955904459],"first_positive_eigenvalues":[11.2128855924,11.9405885994,12.0618101511,12.4970674641,12.6938720828,15.9955904459],"first_positive_eigenvalue":11.2128855924,"solver":"scipy.sparse.linalg.eigsh generalized symmetric shift-invert"},
-      "1": {"cochain_dimension":1712,"exact_betti_nullity":6,"smallest_computed_eigenvalues":[-0.0,-0.0,0.0,0.0,0.0,0.0,0.4535973728],"first_positive_eigenvalues":[0.4535973728],"first_positive_eigenvalue":0.4535973728,"solver":"scipy.sparse.linalg.eigsh generalized symmetric shift-invert"},
-      "2": {"cochain_dimension":5088,"exact_betti_nullity":4,"smallest_computed_eigenvalues":[-0.0,-0.0,0.0,0.0,0.0848175274,0.0867394879,0.0905087349],"first_positive_eigenvalues":[0.0848175274,0.0867394879,0.0905087349],"first_positive_eigenvalue":0.0848175274,"solver":"scipy.sparse.linalg.eigsh generalized symmetric shift-invert"}
+      "0": {
+        "cochain_dimension": 64,
+        "exact_betti_nullity": 1,
+        "smallest_computed_eigenvalues": [
+          0,
+          11.2128855924,
+          11.9405885994,
+          12.0618101511,
+          12.4970674641,
+          12.6938720828,
+          15.9955904459
+        ],
+        "first_positive_eigenvalues": [
+          11.2128855924,
+          11.9405885994,
+          12.0618101511,
+          12.4970674641,
+          12.6938720828,
+          15.9955904459
+        ],
+        "first_positive_eigenvalue": 11.2128855924,
+        "solver": "scipy.sparse.linalg.eigsh generalized symmetric shift-invert"
+      },
+      "1": {
+        "cochain_dimension": 1712,
+        "exact_betti_nullity": 6,
+        "smallest_computed_eigenvalues": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.4535973728
+        ],
+        "first_positive_eigenvalues": [
+          0.4535973728
+        ],
+        "first_positive_eigenvalue": 0.4535973728,
+        "solver": "scipy.sparse.linalg.eigsh generalized symmetric shift-invert"
+      },
+      "2": {
+        "cochain_dimension": 5088,
+        "exact_betti_nullity": 4,
+        "smallest_computed_eigenvalues": [
+          0,
+          0,
+          0,
+          0,
+          0.0848175274,
+          0.0867394879,
+          0.0905087349
+        ],
+        "first_positive_eigenvalues": [
+          0.0848175274,
+          0.0867394879,
+          0.0905087349
+        ],
+        "first_positive_eigenvalue": 0.0848175274,
+        "solver": "scipy.sparse.linalg.eigsh generalized symmetric shift-invert"
+      }
     }
   }
 }
