@@ -29,7 +29,7 @@ def support(simplex):
 
 def build_deltas(vectors):
     indices = [{s: i for i, s in enumerate(level)} for level in LEVELS]
-    bases = [[exact.local_basis(vectors, support(s))[0] for s in level]
+    bases = [[exact.local_basis(vectors, support(s)) for s in level]
              for level in LEVELS]
     dimensions = [sum(M.cols for M in level) for level in bases]
     offsets = []
