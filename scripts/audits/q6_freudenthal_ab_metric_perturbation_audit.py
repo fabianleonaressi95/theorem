@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+"""Controlled ambient-metric perturbation audit for Q6 Freudenthal A/B sheaves."""
+from __future__ import annotations
+import json
+from pathlib import Path
+import numpy as np
+import scipy.sparse as sps
+import scipy.sparse.linalg as spla
+import q6_freudenthal_ab_exact_audit as exact
+import q6_freudenthal_ab_spectral_audit as spectral
+
+EPS_GRID = (0.10, 0.25, 0.50, 0.75)
+DIRECTIONS = {
+    "diagonal_axis": np.diag([1.0, -1.0, 0.0, 0.0]),
+    "off_diagonal_01": np.array([[0,1,0,0],[1,0,0,0],[0,0,0,0],[0,0,0,0]], dtype=float),
+    "mixed_03": np.array([[0,0,0,1],[0,0,0,0],[0,0,0,0],[1,0,0,0]], dtype=float),
+}
+DEGREES = (1, 2)
+
+def gram_blocks(bases, H):
+    all_grams, all_inverses = [], []
+    for level in bases:
+        gs, gis = [], []
+        for B in level:
+            Bn = np.asarray(B.tolist(), dtype=float)
+            G = Bn.T @ H @ Bn
+            if float(np.linalg.eigvalsh(G)[0]) <= 0:
+                raise ValueError("non-positive stalk Gram matrix")
+            gs.append(sps.csr_matrix(G))
+            gis.append(sps.csr_matrix(np.linalg.inv(G)))
+        all_grams.append(sps.block_diag(gs, format="csc"))
+        all_inverses.append(sps.block_diag(gis, format="csc"))
+    return all_grams, all_inverses
+
+def prepare():
+    return {"A": spectral.build_deltas(exact.A), "B": spectral.build_deltas(exact.B)}
+
+def evaluate(prepared, H):
+    ref = json.loads(Path("audits/Q6_FREUDENTHAL_AB_EXACT.json").read_text(encoding="utf-8"))
+    vals, residuals = {}, {}
+    for label in ("A", "B"):
+        bases, dimensions, deltas = prepared[label]
+        grams, inverses = gram_blocks(bases, H)
+        vals[label], residuals[label] = {}, {}
+        for degree in DEGREES:
+            K = spectral.stiffness(deltas, grams, inverses, degree)
+            nullity = int(ref[label]["betti_numbers"][degree])
+            eig = spla.eigsh(K, k=nullity+1, M=grams[degree], sigma=1e-6,
+                             which="LM", tol=2e-8, maxiter=30000,
+                             return_eigenvectors=False)
+            eig = np.sort(np.real(eig))
+            residual = float(np.max(np.abs(eig[:nullity])))
+            if residual > 2e-6 or eig[nullity] <= 1e-7:
+                raise RuntimeError(f"harmonic/null-gap check failed: {label}, {degree}, {eig}")
+            vals[label][str(degree)] = float(eig[nullity])
+            residuals[label][str(degree)] = residual
+    gaps = {str(k): vals["B"][str(k)]-vals["A"][str(k)] for k in DEGREES}
+    return {"first_positive": vals, "max_harmonic_residual": residuals, "gaps_B_minus_A": gaps}
+
+def main():
+    prepared = prepare()
+    baseline = evaluate(prepared, np.eye(4))
+    records = []
+    for name, S in DIRECTIONS.items():
+        norm = float(np.linalg.norm(S, 2))
+        assert abs(norm-1.0) < 1e-12
+        for sign in (-1, 1):
+            for eps in EPS_GRID:
+                t = sign*eps
+                H = np.eye(4)+t*S
+                min_eig_H = float(np.linalg.eigvalsh(H)[0])
+                assert min_eig_H > 0
+                records.append({"direction":name,"S":S.tolist(),"operator_norm_S":norm,
+                                "epsilon":t,"min_eigenvalue_H":min_eig_H,
+                                **evaluate(prepared,H)})
+    crossings = []
+    for name in DIRECTIONS:
+        for degree in DEGREES:
+            series = sorted([r for r in records if r["direction"]==name], key=lambda r:r["epsilon"])
+            points = [(0.0,baseline["gaps_B_minus_A"][str(degree)])]
+            points += [(r["epsilon"],r["gaps_B_minus_A"][str(degree)]) for r in series]
+            points.sort()
+            for (x0,y0),(x1,y1) in zip(points,points[1:]):
+                if y0*y1 < 0:
+                    crossings.append({"direction":name,"degree":degree,
+                                      "bracket":[x0,x1],"gap_values":[y0,y1]})
+    result = {
+        "status":"NUMERIC",
+        "carrier":"Freudenthal triangulation of Q6 3-skeleton",
+        "perturbation":"H(epsilon)=I+epsilon*S; S symmetric; operator_norm(S)=1",
+        "epsilon_grid_each_sign":list(EPS_GRID),
+        "directions":{k:v.tolist() for k,v in DIRECTIONS.items()},
+        "degrees_tested":list(DEGREES),
+        "baseline":baseline,
+        "samples":records,
+        "sampled_gap_sign_change_brackets":crossings,
+        "conclusion":("A sampled sign change was detected; refine its bracket by bisection."
+                      if crossings else
+                      "No sign change on this finite grid. This is not a uniform stability certificate."),
+        "limitations":["Eigenvalues are numerical approximations.",
+                       "A finite grid does not prove a direction-uniform perturbation radius.",
+                       "Only the listed ambient metric directions and epsilon values were tested.",
+                       "Exact cohomology is metric-independent and certified separately."]
+    }
+    out=Path("audits/Q6_FREUDENTHAL_AB_METRIC_PERTURBATIONS.json")
+    out.parent.mkdir(parents=True,exist_ok=True)
+    out.write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
+    print(json.dumps(result,indent=2))
+
+if __name__=="__main__": main()
