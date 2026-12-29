@@ -57,6 +57,47 @@ def compare_on_common_grid(a,b):
             "moment_L2":float(np.linalg.norm(moments(a)-moments(b)))}
 
 
+def _axis_report(name, values, h_values, solutions):
+    differences=[compare_on_common_grid(solutions[i],solutions[i+1])
+                 for i in range(len(solutions)-1)]
+    # For three levels, estimate p from adjacent differences and the
+    # geometric-mean refinement ratio. This is diagnostic, not a proof.
+    p=None
+    if len(differences)==2 and differences[0]["L2_absolute"]>0 and differences[1]["L2_absolute"]>0:
+        ratio=np.sqrt((h_values[0]/h_values[1])*(h_values[1]/h_values[2]))
+        p=float(np.log(differences[0]["L2_absolute"]/differences[1]["L2_absolute"])/np.log(ratio))
+    return {"axis":name,"levels":values,"effective_steps":h_values,
+            "adjacent_common_grid_differences":differences,
+            "empirical_order_L2":p,
+            "monotone_L1":all(differences[i+1]["L1_absolute"]<differences[i]["L1_absolute"] for i in range(len(differences)-1)),
+            "monotone_L2":all(differences[i+1]["L2_absolute"]<differences[i]["L2_absolute"] for i in range(len(differences)-1)),
+            "mass_errors":[abs(s["mass"]-1.0) for s in solutions],
+            "boundary_cell_mass_fractions":[s["boundary_cell_mass_fraction"] for s in solutions]}
+
+
+def run_disentangled_refinement():
+    common=dict(half_width=3.0,sigma_xy=.18,sigma_theta=.22,final_time=.06)
+    # Spatial: theta resolution and time-step cap fixed.
+    spatial_n=[25,33,45]
+    spatial=[solve_relative_kernel(nx=n,ny=n,ntheta=28,max_dt=.002,**common) for n in spatial_n]
+    # Angular: spatial resolution and time-step cap fixed.
+    angular_n=[20,28,40]
+    angular=[solve_relative_kernel(nx=33,ny=33,ntheta=n,max_dt=.002,**common) for n in angular_n]
+    # Temporal: spatial and angular grids fixed; requested dt is halved.
+    dt_caps=[.006,.003,.0015]
+    temporal=[solve_relative_kernel(nx=33,ny=33,ntheta=28,max_dt=h,**common) for h in dt_caps]
+    return {
+      "controls":{"half_width":3.0,"final_time":.06,"sigma_xy":.18,"sigma_theta":.22},
+      "spatial":_axis_report("spatial_nx_ny",spatial_n,[s["dx"] for s in spatial],spatial),
+      "angular":_axis_report("angular_ntheta",angular, [s["dtheta"] for s in angular],angular),
+      "temporal":_axis_report("time_step",temporal,[s["dt"] for s in temporal],temporal),
+      "resolutions":{
+        "spatial":[{"grid":s["grid"],"dx":s["dx"],"dtheta":s["dtheta"],"dt":s["dt"],"steps":s["steps"]} for s in spatial],
+        "angular":[{"grid":s["grid"],"dx":s["dx"],"dtheta":s["dtheta"],"dt":s["dt"],"steps":s["steps"]} for s in angular],
+        "temporal":[{"grid":s["grid"],"dx":s["dx"],"dtheta":s["dtheta"],"dt":s["dt"],"steps":s["steps"]} for s in temporal]},
+      "interpretation":"Each sweep changes one discretization axis while holding the other grid parameters fixed. Spatial/angular sweeps use a common conservative time-step cap; temporal sweep halves dt. Empirical orders are diagnostic only."}
+
+
 def run_grid_refinement():
     configs=[(25,20),(33,28),(45,40)]
     sols=[solve_relative_kernel(nx=n,ny=n,ntheta=m,half_width=3.0,
@@ -70,16 +111,14 @@ def run_grid_refinement():
           "boundary_cell_mass_fraction":s["boundary_cell_mass_fraction"],
           "moments":moments(s).tolist()} for s in sols],
        "adjacent_common_grid_differences":adjacent,
-       "interpretation":"Differences are diagnostics; monotone decrease is required before claiming convergence."}
+       "interpretation":"Coupled refinement retained as historical diagnostic; use disentangled_refinement for axis-specific evidence."}
 
 
 def run_domain_sensitivity():
-    # Similar spatial mesh width, same time, angular grid, and source width.
     small=solve_relative_kernel(nx=33,ny=33,ntheta=28,half_width=3.0,
        sigma_xy=.18,sigma_theta=.22,final_time=.06)
     large=solve_relative_kernel(nx=45,ny=45,ntheta=28,half_width=4.0,
        sigma_xy=.18,sigma_theta=.22,final_time=.06)
-    # Compare both solutions on the same interior physical sample lattice.
     q=np.linspace(-2.5,2.5,21)
     th=np.arange(28)*2*np.pi/28
     X,Y,T=np.meshgrid(q,q,th,indexing="ij")
@@ -98,11 +137,10 @@ def run_domain_sensitivity():
        "moment_difference_L2":float(np.linalg.norm(moments(small)-moments(large))),
        "interpretation":"Domain sensitivity is confounded slightly by the matched-but-not-identical dx; report it as a diagnostic, not a clean domain-only limit."}
 
-
 def audit():
-    return {"epistemic_status":"NUMERIC","grid_refinement":run_grid_refinement(),
+    return {"epistemic_status":"NUMERIC","disentangled_refinement":run_disentangled_refinement(),\n            "grid_refinement":run_grid_refinement(),
             "domain_sensitivity":run_domain_sensitivity(),
-            "claims_not_made":["continuum convergence theorem","exact Green function",
+            "claims_not_made":["continuum convergence theorem","certified convergence rate","exact Green function",
               "physiological calibration","theta modulo pi quotient validation"]}
 
 
