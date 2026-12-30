@@ -71,11 +71,38 @@ def lucas_mod10(n):
     return b
 
 def lucas_period():
-    seq = [lucas_mod10(n) for n in range(25)]
-    for p in range(1,25):
-        if all(seq[i] == seq[i%p] for i in range(len(seq))):
-            return p, seq[:p]
-    raise AssertionError("period not found")
+    # The recurrence state is (L_n, L_{n+1}) modulo 10.
+    # Its first positive return to (2, 1) is the minimal period.
+    state = (2, 1)
+    cycle = [state[0]]
+    current = (state[1], (state[0] + state[1]) % 10)
+    period = 1
+    while current != state:
+        cycle.append(current[0])
+        current = (current[1], (current[0] + current[1]) % 10)
+        period += 1
+        if period > 100:
+            raise AssertionError("Lucas state failed to return within safety bound")
+    return period, cycle
+
+def q6_product_orbits(group):
+    # Compute the four orbits from actual images under GL(3,2) x GL(3,2).
+    zero = (0, 0, 0)
+    e1 = (1, 0, 0)
+    representatives = ((zero, zero), (e1, zero), (zero, e1), (e1, e1))
+    orbits = []
+    for left, right in representatives:
+        orbit = {
+            (f2_mat_vec(g, left), f2_mat_vec(h, right))
+            for g in group for h in group
+        }
+        orbits.append(orbit)
+    universe = set(product(tuple(product((0, 1), repeat=3)),
+                           tuple(product((0, 1), repeat=3))))
+    assert all(orbits[i].isdisjoint(orbits[j])
+               for i in range(4) for j in range(i + 1, 4))
+    assert set.union(*orbits) == universe
+    return orbits
 
 def audit():
     H = hurwitz_vertices_doubled()
@@ -99,10 +126,11 @@ def audit():
     period, cycle = lucas_period()
     assert (period, cycle) == (12, [2,1,3,4,7,1,8,9,7,6,3,9])
 
-    # The product action is faithful; the four orbits are classified by
-    # whether each coordinate is zero or nonzero.
-    orbit_sizes = [1,7,7,49]
-    assert len(G)**2 == 28224 and sum(orbit_sizes) == 64
+    # Verify the actual product action, not hard-coded orbit cardinalities.
+    orbits = q6_product_orbits(G)
+    orbit_sizes = sorted(len(orbit) for orbit in orbits)
+    assert orbit_sizes == [1, 7, 7, 49]
+    assert len(G)**2 == 28224
     return {
         "Hurwitz_units": len(H),
         "quaternion_products_checked": len(H)**2,
