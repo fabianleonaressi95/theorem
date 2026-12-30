@@ -1,0 +1,29 @@
+name: Theodorus exterior torsion audit
+
+on:
+  push:
+    branches:
+      - research/theodorus-torsion-q6-audit
+    paths:
+      - 'scripts/audits/theodorus_torsion_exterior_audit.py'
+      - '.github/workflows/theodorus-torsion-audit.yml'
+  pull_request:
+    paths:
+      - 'scripts/audits/theodorus_torsion_exterior_audit.py'
+      - '.github/workflows/theodorus-torsion-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run exact Q(sqrt(2)) exterior-algebra audit
+        run: python scripts/audits/theodorus_torsion_exterior_audit.py
