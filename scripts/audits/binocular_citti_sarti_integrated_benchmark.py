@@ -330,6 +330,26 @@ def run():
                         covariance, sigma_orientation_rad)
     oblique = evaluate_pair(*args, oblique_target, left, right, fixation,
                             covariance, sigma_orientation_rad)
+    sweep_targets = [
+        np.array([0.015, 0.006, 0.95]),
+        np.array([0.015, 0.012, 0.95]),
+        np.array([0.015, 0.024, 0.95]),
+        np.array([0.015, -0.012, 0.95]),
+        np.array([0.015, 0.012, 0.90]),
+        np.array([0.015, 0.012, 1.05]),
+    ]
+    orientation_sweep = []
+    for target in sweep_targets:
+        sample = evaluate_pair(*args, target, left, right, fixation,
+                               covariance, sigma_orientation_rad)
+        orientation_sweep.append({
+            "target_m": target.tolist(),
+            "residuals": sample["target_tangent_identifications"],
+            "gate_ratios": {
+                key: value["orientation_gate_ratio"]
+                for key, value in sample["tangent_identification_gates"].items()
+            },
+        })
 
     swapped_off = evaluate_pair(*args, off_horopter_target, right, left, fixation,
                                 covariance, sigma_orientation_rad)
@@ -377,6 +397,7 @@ def run():
         "horopter_pair": horopter,
         "off_horopter_pair": off,
         "oblique_pair": oblique,
+        "orientation_sweep": orientation_sweep,
         "oblique_swapped_pair": swapped_oblique,
         "eye_swap_residual": eye_swap_residual,
         "oblique_eye_swap_residual": oblique_eye_swap_residual,
