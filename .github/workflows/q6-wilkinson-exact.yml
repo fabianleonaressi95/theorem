@@ -5,12 +5,15 @@ on:
       - "scripts/audits/q6_wilkinson_exact.py"
       - "scripts/audits/test_q6_wilkinson_exact.py"
       - "scripts/audits/benchmark_q6_wilkinson.py"
+      - "scripts/audits/q6_freudenthal_ab_exact_inertia.py"
+      - "scripts/audits/q6_freudenthal_ab_exact_audit.py"
+      - "scripts/audits/q6_freudenthal_ab_wilkinson_full.py"
       - "scripts/audits/q6_exact_block_ldlt.py"
       - ".github/workflows/q6-wilkinson-exact.yml"
 jobs:
   exact-wilkinson:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -20,6 +23,9 @@ jobs:
       - name: Test exact Wilkinson kernel against independent block LDLT
         working-directory: scripts/audits
         run: python test_q6_wilkinson_exact.py
+      - name: Apply exact Wilkinson to all four complete Q6 endpoint matrices
+        working-directory: scripts/audits
+        run: python q6_freudenthal_ab_wilkinson_full.py
       - name: Progressive exact benchmark on Q6 principal blocks
         working-directory: scripts/audits
         run: python benchmark_q6_wilkinson.py
