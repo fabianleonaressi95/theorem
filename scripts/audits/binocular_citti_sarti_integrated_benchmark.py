@@ -181,7 +181,6 @@ def run():
     fixation = np.array([0.0, 0.0, 1.0])
     source = fixation.copy()
 
-    # Vieth–Müller circle through the two eye centres and fixation.
     circle_center_z = (1.0 - half_baseline**2) / 2.0
     circle_radius = math.hypot(half_baseline, circle_center_z)
     x_target = 0.015
@@ -189,50 +188,56 @@ def run():
     horopter_target = np.array([
         x_target, 0.0, circle_center_z + circle_radius * math.sin(angle)
     ])
-    # Same horizontal eccentricity, but moved off the ideal horopter.
     off_horopter_target = np.array([x_target, 0.0, 0.95])
+    oblique_target = np.array([0.015, 0.012, 0.95])
 
-    sigma_arcmin = 5.0  # illustrative only; not a universal Panum calibration
+    sigma_arcmin = 5.0
     sigma_rad = math.radians(sigma_arcmin / 60.0)
     covariance = np.diag([sigma_rad**2, sigma_rad**2])
-    sigma_orientation_deg = 3.0  # illustrative, not psychophysically calibrated
+    sigma_orientation_deg = 3.0
     sigma_orientation_rad = math.radians(sigma_orientation_deg)
 
     solution = solve_relative_kernel(
         nx=41, ny=41, ntheta=32, half_width=2.5,
         sigma_xy=0.12, sigma_theta=0.16, final_time=0.08
     )
-    horopter = evaluate_pair(solution, source, horopter_target,
-                             left, right, fixation, covariance, sigma_orientation_rad)
-    off = evaluate_pair(solution, source, off_horopter_target,
-                        left, right, fixation, covariance)
+    args = (solution, source)
+    horopter = evaluate_pair(*args, horopter_target, left, right, fixation,
+                             covariance, sigma_orientation_rad)
+    off = evaluate_pair(*args, off_horopter_target, left, right, fixation,
+                        covariance, sigma_orientation_rad)
+    oblique = evaluate_pair(*args, oblique_target, left, right, fixation,
+                            covariance, sigma_orientation_rad)
 
-    swapped = evaluate_pair(solution, source, off_horopter_target,
-                            right, left, fixation, covariance)
-    eye_swap_residual = abs(off["binocular_gated_kernel"] -
-                            swapped["binocular_gated_kernel"])
-    rotation_residual = abs(
-        off["gated_to_monocular_ratio"] -
-        float(binocular_association_kernel(
-            1.0, 1.0,
-            np.array(off["source_disparity"]),
-            np.array(off["target_disparity"]),
-            covariance
-        ))
+    swapped_off = evaluate_pair(*args, off_horopter_target, right, left, fixation,
+                                covariance, sigma_orientation_rad)
+    swapped_oblique = evaluate_pair(*args, oblique_target, right, left, fixation,
+                                    covariance, sigma_orientation_rad)
+    eye_swap_residual = abs(
+        off["binocular_panum_orientation_kernel"] -
+        swapped_off["binocular_panum_orientation_kernel"]
+    )
+    oblique_eye_swap_residual = abs(
+        oblique["binocular_panum_orientation_kernel"] -
+        swapped_oblique["binocular_panum_orientation_kernel"]
+    )
+    reciprocity_residual = max(
+        abs(oblique["source_orientation_transport"]["reciprocity_residual_rad"]),
+        abs(oblique["target_orientation_transport"]["reciprocity_residual_rad"])
     )
 
     return {
         "epistemic_status": "NUMERIC",
-        "model": "separate retinal lifts -> two monocular SE(2) kernels -> endpoint Panum gate",
+        "model": "two eye-specific SE(2) kernels + endpoint Panum gate + spherical orientation transport gate",
         "geometry": {
             "half_baseline_m": half_baseline,
             "fixation_z_m": 1.0,
             "target_x_m": x_target,
             "horopter_target_z_m": float(horopter_target[2]),
             "off_horopter_target_z_m": float(off_horopter_target[2]),
+            "oblique_target_m": oblique_target.tolist(),
             "panum_sigma_arcmin_illustrative": sigma_arcmin,
             "orientation_sigma_degrees_illustrative": sigma_orientation_deg,
-            "oblique_target_m": oblique_target.tolist(),
         },
         "monocular_solver": {
             "grid": solution["grid"],
@@ -246,19 +251,17 @@ def run():
         "horopter_pair": horopter,
         "off_horopter_pair": off,
         "oblique_pair": oblique,
-        "oblique_eye_swap_residual": oblique_eye_swap_residual,
         "eye_swap_residual": eye_swap_residual,
-        "ratio_formula_residual": rotation_residual,
+        "oblique_eye_swap_residual": oblique_eye_swap_residual,
+        "orientation_transport_reciprocity_residual_rad": reciprocity_residual,
         "interpretation": [
-            "The monocular product is the no-binocular-gate baseline.",
-            "The gated value is the same two-eye product multiplied by symmetric endpoint Panum weights.",
-            "The horopter/off-horopter contrast is a controlled geometric demonstration, not psychophysical validation.",
-            "Orientation is compared by Levi-Civita parallel transport along the shortest great-circle arc between the two eye rays at each endpoint.",
-            "The orientation gate is an illustrative Gaussian on the transported angular residual, not a physiological law.",
-            "The illustrative 5 arcmin sigma must be replaced by subject/task-specific measured tolerance."
+            "The monocular product is the no-gate baseline.",
+            "Panum disparity and transported orientation are gated independently at both endpoints.",
+            "Orientation transport is Levi-Civita parallel transport along the shortest great-circle arc between the two eye rays.",
+            "Both Gaussian widths are illustrative and are not psychophysically calibrated.",
+            "The oblique test is a geometric numerical audit, not physiological validation."
         ],
     }
-
 
 if __name__ == "__main__":
     print(json.dumps(run(), indent=2, sort_keys=True))
