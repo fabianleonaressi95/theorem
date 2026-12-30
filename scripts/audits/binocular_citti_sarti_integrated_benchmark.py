@@ -122,7 +122,7 @@ def run():
         x_target, 0.0, circle_center_z + circle_radius * math.sin(angle)
     ])
     # Same horizontal eccentricity, but moved off the ideal horopter.
-    off_horopter_target = np.array([x_target, 0.0, 0.80])
+    off_horopter_target = np.array([x_target, 0.0, 0.95])
 
     sigma_arcmin = 5.0  # illustrative only; not a universal Panum calibration
     sigma_rad = math.radians(sigma_arcmin / 60.0)
