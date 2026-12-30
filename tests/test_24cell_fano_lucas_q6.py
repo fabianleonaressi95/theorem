@@ -1,7 +1,7 @@
 import unittest
 from fractions import Fraction
 
-from audit_24cell_fano_lucas_q6 import audit, hurwitz_vertices_doubled, gl32, fano_lines, lucas_period
+from audit_24cell_fano_lucas_q6 import (audit, hurwitz_vertices_doubled, gl32, fano_lines, lucas_period, q6_product_orbits)
 from audits.t035_exact_binary_icosahedral_model import binary_icosahedral_elements
 
 
@@ -26,7 +26,16 @@ class ExactAudit(unittest.TestCase):
         self.assertEqual(len(fano_lines()), 7)
 
     def test_lucas_period(self):
-        self.assertEqual(lucas_period()[0], 12)
+        period, cycle = lucas_period()
+        self.assertEqual(period, 12)
+        self.assertEqual(cycle, [2, 1, 3, 4, 7, 1, 8, 9, 7, 6, 3, 9])
+
+    def test_q6_orbits_are_computed_and_partition_all_64_states(self):
+        orbits = q6_product_orbits(gl32())
+        self.assertEqual(sorted(map(len, orbits)), [1, 7, 7, 49])
+        flattened = set().union(*orbits)
+        self.assertEqual(len(flattened), 64)
+        self.assertEqual(sum(map(len, orbits)), 64)
 
     def test_combined_certificate(self):
         result = audit()
