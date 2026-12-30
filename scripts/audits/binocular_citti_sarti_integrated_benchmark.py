@@ -77,7 +77,15 @@ def wrap_angle(a):
     return float((a + np.pi) % (2*np.pi) - np.pi)
 
 
-def parallel_transport_orientation(point, tangent, eye_from, eye_to, frame_to):
+def local_tangent_basis(ray, chart_frame):
+    """Orthonormal basis of the ray's actual tangent plane."""
+    chart_right, _, _ = chart_frame
+    right = unit(chart_right - np.dot(chart_right, ray) * ray)
+    up = unit(np.cross(ray, right))
+    return right, up
+
+
+def parallel_transport_orientation(point, tangent, eye_from, eye_to, fixation):
     """Levi-Civita transport along the shortest great-circle arc on S^2."""
     ray_from = unit(np.asarray(point, float) - np.asarray(eye_from, float))
     ray_to = unit(np.asarray(point, float) - np.asarray(eye_to, float))
@@ -95,26 +103,40 @@ def parallel_transport_orientation(point, tangent, eye_from, eye_to, frame_to):
                        + np.cross(axis, tangent_from) * math.sin(angle)
                        + axis * np.dot(axis, tangent_from) * (1.0-math.cos(angle)))
     transported = unit(transported - np.dot(transported, ray_to) * ray_to)
-    right, up, _ = frame_to
-    return math.atan2(float(np.dot(transported, up)),
-                      float(np.dot(transported, right)))
+    frame_to = retinal_frame(eye_to, fixation)
+    right_to, up_to = local_tangent_basis(ray_to, frame_to)
+    return math.atan2(float(np.dot(transported, up_to)),
+                      float(np.dot(transported, right_to)))
 
 
 def orientation_transport_at(point, tangent, left, right, fixation,
                              theta_left, theta_right):
+    ray_l = unit(np.asarray(point, float) - np.asarray(left, float))
+    ray_r = unit(np.asarray(point, float) - np.asarray(right, float))
     frame_l = retinal_frame(left, fixation)
     frame_r = retinal_frame(right, fixation)
+    right_l, up_l = local_tangent_basis(ray_l, frame_l)
+    right_r, up_r = local_tangent_basis(ray_r, frame_r)
+    tangent_l = unit(np.asarray(tangent, float) -
+                     np.dot(tangent, ray_l) * ray_l)
+    tangent_r = unit(np.asarray(tangent, float) -
+                     np.dot(tangent, ray_r) * ray_r)
+    theta_l_local = math.atan2(float(np.dot(tangent_l, up_l)),
+                               float(np.dot(tangent_l, right_l)))
+    theta_r_local = math.atan2(float(np.dot(tangent_r, up_r)),
+                               float(np.dot(tangent_r, right_r)))
     transported = parallel_transport_orientation(
-        point, tangent, left, right, frame_r
+        point, tangent_l, left, right, fixation
     )
-    residual = wrap_angle(transported - theta_right)
+    residual = wrap_angle(transported - theta_r_local)
     reverse = parallel_transport_orientation(
-        point, tangent, right, left, frame_l
+        point, tangent_r, right, left, fixation
     )
-    reverse_residual = wrap_angle(reverse - theta_left)
+    reverse_residual = wrap_angle(reverse - theta_l_local)
     return {
         "left_to_right_transported_angle_rad": transported,
-        "right_measured_angle_rad": float(theta_right),
+        "right_measured_local_angle_rad": theta_r_local,
+        "left_measured_local_angle_rad": theta_l_local,
         "left_to_right_residual_rad": residual,
         "right_to_left_residual_rad": reverse_residual,
         "reciprocity_residual_rad": wrap_angle(residual + reverse_residual),
