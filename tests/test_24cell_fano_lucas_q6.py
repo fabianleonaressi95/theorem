@@ -1,20 +1,18 @@
 import unittest
 from fractions import Fraction
 
-from audit_24cell_fano_lucas_q6 import audit, hurwitz_units, gl32, fano_lines, lucas_period
+from audit_24cell_fano_lucas_q6 import audit, hurwitz_vertices_doubled, gl32, fano_lines, lucas_period
 from audits.t035_exact_binary_icosahedral_model import binary_icosahedral_elements
 
 
 class ExactAudit(unittest.TestCase):
     def test_hurwitz_vertex_count(self):
-        self.assertEqual(len(hurwitz_units()), 24)
+        self.assertEqual(len(hurwitz_vertices_doubled()), 24)
 
-    def test_hurwitz_is_the_binary_tetrahedral_subgroup_inside_existing_2I_model(self):
-        # T035 already constructs the 120 vertices of 2I/600-cell over Q(phi).
-        # Embed doubled Hurwitz coordinates as rational elements of Q(phi).
+    def test_hurwitz_is_binary_tetrahedral_subgroup_of_existing_2I_model(self):
         hurwitz = {
             tuple((Fraction(component, 2), Fraction(0)) for component in q)
-            for q in hurwitz_units()
+            for q in hurwitz_vertices_doubled()
         }
         two_i = set(binary_icosahedral_elements())
         self.assertEqual(len(two_i), 120)
@@ -32,7 +30,6 @@ class ExactAudit(unittest.TestCase):
 
     def test_combined_certificate(self):
         result = audit()
-        self.assertEqual(result["Q6_product_group_order"], 28282 - 0 + 0) if False else None
         self.assertEqual(result["Q6_product_group_order"], 28224)
         self.assertEqual(result["Q6_orbits"], [1, 7, 7, 49])
         self.assertEqual(result["24cell_to_Q6_equivariant_map"], "OPEN")
