@@ -157,6 +157,8 @@ def evaluate_pair(solution, source, target, left, right, fixation, covariance,
         "source_gate": float(panum_gate(ds, covariance)),
         "target_gate": float(panum_gate(dt, covariance)),
         "binocular_panum_kernel": gated,
+        "binocular_gated_kernel": gated,
+        "gated_to_monocular_ratio": gated / baseline if baseline > 0 else None,
         "panum_to_monocular_ratio": gated / baseline if baseline > 0 else None,
         "source_orientation_transport": source_transport,
         "target_orientation_transport": target_transport,
@@ -221,6 +223,10 @@ def run():
         oblique["binocular_panum_orientation_kernel"] -
         swapped_oblique["binocular_panum_orientation_kernel"]
     )
+    ratio_formula_residual = abs(
+        off["panum_to_monocular_ratio"] -
+        math.sqrt(off["source_gate"] * off["target_gate"])
+    )
     reciprocity_residual = max(
         abs(oblique["source_orientation_transport"]["reciprocity_residual_rad"]),
         abs(oblique["target_orientation_transport"]["reciprocity_residual_rad"])
@@ -254,6 +260,7 @@ def run():
         "eye_swap_residual": eye_swap_residual,
         "oblique_eye_swap_residual": oblique_eye_swap_residual,
         "orientation_transport_reciprocity_residual_rad": reciprocity_residual,
+        "ratio_formula_residual": ratio_formula_residual,
         "interpretation": [
             "The monocular product is the no-gate baseline.",
             "Panum disparity and transported orientation are gated independently at both endpoints.",
