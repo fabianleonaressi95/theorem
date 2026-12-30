@@ -1,0 +1,47 @@
+name: Q6 exact inertia clean preflight
+on:
+  pull_request:
+    branches:
+      - docs/fano-q6-bbgn-dossier-completion
+    paths:
+      - "scripts/audits/q6_freudenthal_ab_exact_audit.py"
+      - "scripts/audits/q6_freudenthal_ab_exact_inertia.py"
+      - "scripts/audits/q6_exact_block_ldlt.py"
+      - "scripts/audits/test_q6_exact_block_ldlt.py"
+      - "scripts/audits/q6_freudenthal_ab_charpoly_inertia.py"
+      - "scripts/audits/test_q6_charpoly_inertia.py"
+      - ".github/workflows/q6-exact-inertia-clean.yml"
+  push:
+    branches:
+      - fresh/q6-exact-inertia-pr
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: python -m pip install --disable-pip-version-check sympy python-flint
+      - name: Compile
+        run: |
+          python -m py_compile \
+            scripts/audits/q6_freudenthal_ab_exact_audit.py \
+            scripts/audits/q6_freudenthal_ab_exact_inertia.py \
+            scripts/audits/q6_exact_block_ldlt.py \
+            scripts/audits/test_q6_exact_block_ldlt.py \
+            scripts/audits/q6_freudenthal_ab_charpoly_inertia.py \
+            scripts/audits/test_q6_charpoly_inertia.py
+      - name: Exact LDLT regression
+        working-directory: scripts/audits
+        run: python test_q6_exact_block_ldlt.py
+      - name: Characteristic polynomial regression cross-check
+        working-directory: scripts/audits
+        run: python test_q6_charpoly_inertia.py
