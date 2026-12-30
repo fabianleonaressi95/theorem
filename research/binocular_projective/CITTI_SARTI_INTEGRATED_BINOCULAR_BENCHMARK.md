@@ -243,3 +243,58 @@ validation. The 3-degree angular width remains illustrative.
 The three candidates must be judged by their geometric properties, their
 sensitivity across this sweep, and eventually psychophysical data. No one
 is selected as the biological law by the numerical comparison alone.
+
+
+## 11. Three-way comparison: measured finite-sample results
+
+**Actions PASS:** run 52727140745 completed successfully on
+\`ffa0ec94b289af50f48f463c876fd0847f8a41ce\`; the integrated benchmark
+and all focused tests passed. The solver's mass error remained
+\(3.33\times10^{-16}\).
+
+For the principal oblique target \((0.015,0.012,0.95)\) m, the endpoint
+residuals are:
+
+| Identification | Source residual | Target residual |
+|---|---:|---:|
+| Levi-Civita | -0.1044223 rad | -0.1035932 rad |
+| Direct projection | -0.1034495 rad | -0.1025156 rad |
+| Gnomonic chart differential | -0.1044223 rad | -0.1044223 rad |
+
+With the same illustrative \(\sigma_\theta=3^\circ\), the symmetrized
+orientation gate ratios for this target are:
+- Levi-Civita: 0.13904909;
+- direct projection: 0.13889636;
+- gnomonic chart: 0.13687943.
+
+The corresponding combined scores are close (the Panum-only score is
+51.19449): the three-way spread is small for this particular depth and
+orientation. The difference is not identically zero, so the methods should
+not be conflated.
+
+The six-target sweep produced:
+
+| Target (m) | LC gate | Direct projection gate | Gnomonic chart gate |
+|---|---:|---:|---:|
+| (0.015, 0.006, 0.95) | 0.368596 | 0.367988 | 0.366540 |
+| (0.015, 0.012, 0.95) | 0.139049 | 0.138896 | 0.136879 |
+| (0.015, 0.024, 0.95) | 0.192522 | 0.192791 | 0.187068 |
+| (0.015, -0.012, 0.95) | 0.139049 | 0.138896 | 0.136879 |
+| (0.015, 0.012, 0.90) | 0.000310 | 0.000309 | 0.000300 |
+| (0.015, 0.012, 1.05) | 0.135026 | 0.134892 | 0.136879 |
+
+The sign reversal in lateral orientation preserves the symmetrized gate
+ratios, while changing depth from 0.95 m to 0.90 m produces a much stronger
+attenuation in all three models. The three conventions remain numerically
+close in this designed sweep, but their ordering can change with geometry:
+there is no universal winner by score magnitude.
+
+**Conclusion: NUMERIC, not a model selection theorem.** Levi-Civita has the
+cleanest intrinsic geometric characterization: it is an isometry and is
+defined without privileging a retinal chart. Direct projection is simpler
+but not norm-preserving and must be symmetrized across eye order. The
+gnomonic differential is natural if the chart coordinates themselves are
+the intended representational variables, but it is chart-dependent. The
+current small sweep does not discriminate a biological law. A defensible
+choice requires a declared modelling principle (intrinsic geometry versus
+chart-coordinate encoding) and psychophysical calibration.
