@@ -1,0 +1,30 @@
+name: Q6 full-matrix Wilkinson inertia
+on:
+  pull_request:
+    paths:
+      - "scripts/audits/q6_freudenthal_ab_exact_audit.py"
+      - "scripts/audits/q6_freudenthal_ab_exact_inertia.py"
+      - "scripts/audits/q6_wilkinson_exact.py"
+      - "scripts/audits/q6_freudenthal_ab_wilkinson_full.py"
+      - ".github/workflows/q6-ab-wilkinson-full.yml"
+jobs:
+  full-wilkinson:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --upgrade pip sympy
+      - name: Validate exact Wilkinson kernel
+        working-directory: scripts/audits
+        run: python test_q6_wilkinson_exact.py
+      - name: Run exact Wilkinson on all four complete Q6 endpoint matrices
+        working-directory: scripts/audits
+        run: python q6_freudenthal_ab_wilkinson_full.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: q6-ab-wilkinson-full-inertia
+          path: scripts/audits/audits/Q6_AB_WILKINSON_FULL_INERTIA.json
+          if-no-files-found: error
