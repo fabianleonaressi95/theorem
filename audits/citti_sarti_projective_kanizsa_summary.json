@@ -1,0 +1,33 @@
+{
+  "classification": "NUMERIC_SYNTHETIC_FIXED_FIELD_SUBPROBLEM",
+  "not_reproduction_of_Citti_Sarti_original_images": true,
+  "not_full_joint_minimization_in_(u,A)": true,
+  "grid_size": 64,
+  "sigma": 1.5,
+  "delta": 0.001,
+  "maxiter": 300,
+  "optimizer": "scipy.optimize.L-BFGS-B",
+  "n_runs": 24,
+  "all_optimizers_success": true,
+  "algebraic_regressions": {
+    "discrete_adjoint_residual": 7.105427357601002e-15,
+    "projective_sign_invariance_residual": 0.0,
+    "oriented_sign_identity_residual": 1.5631940186722204e-13,
+    "projective_coupling_gradient_relative_residual": 5.394812841395277e-10
+  },
+  "sign_invariance_tests": [
+    {"shape":"square","misalignment_deg":0,"model":"oriented","relative_solution_gap_under_A_to_minus_A":0.2059446240055841},
+    {"shape":"square","misalignment_deg":0,"model":"projective","relative_solution_gap_under_A_to_minus_A":0.0},
+    {"shape":"square","misalignment_deg":6,"model":"oriented","relative_solution_gap_under_A_to_minus_A":0.19646626175272405},
+    {"shape":"square","misalignment_deg":6,"model":"projective","relative_solution_gap_under_A_to_minus_A":0.0},
+    {"shape":"square","misalignment_deg":12,"model":"oriented","relative_solution_gap_under_A_to_minus_A":0.19801364842634378},
+    {"shape":"square","misalignment_deg":12,"model":"projective","relative_solution_gap_under_A_to_minus_A":0.0},
+    {"shape":"diamond","misalignment_deg":0,"model":"oriented","relative_solution_gap_under_A_to_minus_A":0.19782144498222806},
+    {"shape":"diamond","misalignment_deg":0,"model":"projective","relative_solution_gap_under_A_to_minus_A":0.0},
+    {"shape":"diamond","misalignment_deg":6,"model":"oriented","relative_solution_gap_under_A_to_minus_A":0.20157103257033568},
+    {"shape":"diamond","misalignment_deg":6,"model":"projective","relative_solution_gap_under_A_to_minus_A":0.0},
+    {"shape":"diamond","misalignment_deg":12,"model":"oriented","relative_solution_gap_under_A_to_minus_A":0.19945052424856166},
+    {"shape":"diamond","misalignment_deg":12,"model":"projective","relative_solution_gap_under_A_to_minus_A":0.0}
+  ],
+  "run_table": "See citti_sarti_projective_kanizsa_results.csv for all 24 optimizer rows."
+}
