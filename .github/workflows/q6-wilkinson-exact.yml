@@ -7,15 +7,6 @@ on:
       - "scripts/audits/benchmark_q6_wilkinson.py"
       - "scripts/audits/q6_exact_block_ldlt.py"
       - ".github/workflows/q6-wilkinson-exact.yml"
-  push:
-    branches:
-      - "audit/q6-ab-exact-inertia"
-    paths:
-      - "scripts/audits/q6_wilkinson_exact.py"
-      - "scripts/audits/test_q6_wilkinson_exact.py"
-      - "scripts/audits/benchmark_q6_wilkinson.py"
-      - "scripts/audits/q6_exact_block_ldlt.py"
-      - ".github/workflows/q6-wilkinson-exact.yml"
 jobs:
   exact-wilkinson:
     runs-on: ubuntu-latest
