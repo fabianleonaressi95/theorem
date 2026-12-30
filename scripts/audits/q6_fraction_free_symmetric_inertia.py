@@ -112,18 +112,27 @@ def exact_fraction_free_inertia(matrix, progress_interval=100):
         neighbors = [j for j in active if j != pivot_index
                      and _get(rows, pivot_index, j) != 0]
         old_column = {j: _get(rows, j, pivot_index) for j in neighbors}
-        for pos, i in enumerate(sorted(active - {pivot_index})):
-            for j in sorted(active - {pivot_index})[pos:]:
-                numerator = p * _get(rows, i, j) - old_column.get(i, 0) * old_column.get(j, 0)
-                quotient, remainder = divmod(numerator, previous_pivot)
-                if remainder:
-                    raise ArithmeticError(
-                        f"non-exact Bareiss division at ({i},{j}): "
-                        f"{numerator}/{previous_pivot}")
-                exact_divisions += 1
-                _set(rows, i, j, quotient)
-                if i != j:
-                    _set(rows, j, i, quotient)
+        remaining = active - {pivot_index}
+        update_pairs = set()
+        for i in remaining:
+            for j, value in rows[i].items():
+                if j in remaining and j >= i and value:
+                    update_pairs.add((i, j))
+        ordered_neighbors = sorted(neighbors)
+        for pos, i in enumerate(ordered_neighbors):
+            for j in ordered_neighbors[pos:]:
+                update_pairs.add((i, j))
+        for i, j in sorted(update_pairs):
+            numerator = p * _get(rows, i, j) - old_column.get(i, 0) * old_column.get(j, 0)
+            quotient, remainder = divmod(numerator, previous_pivot)
+            if remainder:
+                raise ArithmeticError(
+                    f"non-exact Bareiss division at ({i},{j}): "
+                    f"{numerator}/{previous_pivot}")
+            exact_divisions += 1
+            _set(rows, i, j, quotient)
+            if i != j:
+                _set(rows, j, i, quotient)
 
         effective = sp.Rational(p, previous_pivot)
         sign = _sign(effective)
@@ -140,6 +149,7 @@ def exact_fraction_free_inertia(matrix, progress_interval=100):
         })
         for i in active:
             rows[i].pop(pivot_index, None)
+        rows[pivot_index].clear()
         active.remove(pivot_index)
         previous_pivot = p
 
