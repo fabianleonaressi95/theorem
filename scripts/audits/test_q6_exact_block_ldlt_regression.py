@@ -37,9 +37,9 @@ def congruence_example(diagonal, seed):
 
 def expected_from_diagonal(diagonal):
     signs = [sp.sign(sp.Rational(x)) for x in diagonal]
-    return (sum(s > 0 for s in signs),
-            sum(s < 0 for s in signs),
-            sum(s == 0 for s in signs))
+    return (sum(int(s > 0) for s in signs),
+            sum(int(s < 0) for s in signs),
+            sum(int(s == 0) for s in signs))
 
 
 def test_exact_rational_scalar_pivots():
@@ -60,11 +60,12 @@ def test_singular_matrix_and_exact_nullity():
 
 
 def test_simultaneous_permutation_invariance():
-    A = congruence_example([5, -3, 2, -7, 0], seed=23)
+    diagonal = [5, -3, 2, -7, 0]
+    A = congruence_example(diagonal, seed=23)
     permutation = [3, 0, 4, 1, 2]
     P = sp.eye(5)[:, permutation]
     permuted = P.T * A * P
-    expected = expected_from_diagonal([5, -3, 2, -7, 0])
+    expected = expected_from_diagonal(diagonal)
     assert inertia(A)[0] == expected
     assert inertia(permuted)[0] == expected
 
