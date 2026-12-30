@@ -73,6 +73,114 @@ def fano_data():
     return points, lines, incidence
 
 
+
+def graph_components(vertices, edges):
+    adjacency = {v: set() for v in vertices}
+    for u, v in edges:
+        adjacency[u].add(v)
+        adjacency[v].add(u)
+    unseen = set(vertices)
+    components = []
+    while unseen:
+        root = unseen.pop()
+        component = {root}
+        frontier = [root]
+        while frontier:
+            u = frontier.pop()
+            for v in adjacency[u] & unseen:
+                unseen.remove(v)
+                component.add(v)
+                frontier.append(v)
+        components.append(component)
+    return components
+
+
+def cubical_cells(n, degree):
+    out = []
+    for axes in combinations(range(n), degree):
+        for base in range(1 << n):
+            if not any((base >> axis) & 1 for axis in axes):
+                out.append((base, axes))
+    return tuple(out)
+
+
+def cubical_boundary(cell):
+    base, axes = cell
+    out = {}
+    for j, axis in enumerate(axes):
+        remaining = tuple(a for a in axes if a != axis)
+        low = (base, remaining)
+        high = (base | (1 << axis), remaining)
+        sign = (-1) ** j
+        out[high] = out.get(high, 0) + sign
+        out[low] = out.get(low, 0) - sign
+    return {face: sign for face, sign in out.items() if sign}
+
+
+def transfer_sparse_cochain(cochain, coefficient_map):
+    """Apply a coefficient map to a sparse cell⊗coefficient cochain."""
+    out = {}
+    for (cell, coefficient), value in cochain.items():
+        for target, scale in coefficient_map(coefficient).items():
+            key = (cell, target)
+            out[key] = out.get(key, 0) + value * scale
+    return {key: value for key, value in out.items() if value}
+
+
+def cubical_differential_basis(cell, coefficient, degree):
+    """Apply the cubical coboundary to one cell/coefficient basis vector."""
+    return {
+        (face, coefficient): sign
+        for face, sign in cubical_boundary(cell).items()
+    }
+
+
+def verify_constant_coefficient_cochain_maps():
+    """Exhaustively check d∘pi=pi∘d and d∘Bᵀpi=Bᵀpi∘d on Q6 cells."""
+    points, lines, _ = fano_data()
+    states = tuple(product(range(8), repeat=2))
+
+    def pi_basis(state):
+        point = state[0] ^ state[1]
+        return {} if point == 0 else {point: 1}
+
+    def incidence_basis(point):
+        return {i: 1 for i, line in enumerate(lines) if point in line}
+
+    def composite_basis(state):
+        return {
+            line: 1
+            for point in pi_basis(state)
+            for line in incidence_basis(point)
+        }
+
+    for degree in (1, 2):
+        for cell in cubical_cells(6, degree):
+            for state in states:
+                d_then_pi = transfer_sparse_cochain(
+                    cubical_differential_basis(cell, state, degree), pi_basis
+                )
+                pi_then_d = {
+                    (face, point): sign * coefficient
+                    for face, sign in cubical_boundary(cell).items()
+                    for point, coefficient in pi_basis(state).items()
+                }
+                if d_then_pi != pi_then_d:
+                    return False
+
+                d_then_incidence = transfer_sparse_cochain(
+                    cubical_differential_basis(cell, state, degree),
+                    composite_basis,
+                )
+                incidence_then_d = {
+                    (face, line): sign * coefficient
+                    for face, sign in cubical_boundary(cell).items()
+                    for line, coefficient in composite_basis(state).items()
+                }
+                if d_then_incidence != incidence_then_d:
+                    return False
+    return True
+
 def build_audit():
     points, lines, B = fano_data()
     Bt = transpose(B)
@@ -134,6 +242,14 @@ def build_audit():
         q1[h_edge_index[(li, delta[s])]][j] = 1
     assert matmul(q0, DE) == matmul(DH, q1)
     assert rank(DE) == 62 and rank(DH) == 13
+    components_e = graph_components(e_vertices, [(e_vertices[e_index[("L", li)]], e_vertices[e_index[("S", s)]]) for li, s in e_edges])
+    components_h = graph_components(h_vertices, [(h_vertices[h_index[("L", li)]], h_vertices[h_index[("P", p)]]) for li, p in h_edges])
+    assert len(components_e) == len(components_h) == 1
+    cycle_rank_e = len(e_edges) - len(e_vertices) + len(components_e)
+    cycle_rank_h = len(h_edges) - len(h_vertices) + len(components_h)
+    assert (cycle_rank_e, cycle_rank_h) == (106, 8)
+    coefficient_cochain_maps_commute = verify_constant_coefficient_cochain_maps()
+    assert coefficient_cochain_maps_commute
 
     # Chain section: p -> (p,0), each line fixed; each incidence edge lifted likewise.
     s0 = [[0] * len(h_vertices) for _ in e_vertices]
@@ -161,10 +277,11 @@ def build_audit():
         "fiber_sizes_delta_0_to_7": [len(fibers[p]) for p in range(8)],
         "rank_pi_over_Q": rank(pi),
         "kernel_pi_dimension": 57,
-        "expanded_graph": {"vertices": 63, "edges": 168, "cycle_rank": 106},
-        "Heawood_graph": {"vertices": 14, "edges": 21, "cycle_rank": 8},
+        "expanded_graph": {"vertices": 63, "edges": 168, "components": len(components_e), "cycle_rank": cycle_rank_e},
+        "Heawood_graph": {"vertices": 14, "edges": 21, "components": len(components_h), "cycle_rank": cycle_rank_h},
         "boundary_rank_expanded": 62,
         "boundary_rank_Heawood": 13,
+        "constant_coefficient_cochain_maps_commute": coefficient_cochain_maps_commute,
         "q_chain_map": "PASS exact",
         "section_chain_map": "PASS exact",
         "q_after_section": "IDENTITY",

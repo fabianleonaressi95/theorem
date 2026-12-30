@@ -21,6 +21,16 @@ class TestQ6FanoHeawoodCellularSheafBridge(unittest.TestCase):
         self.assertEqual(result["section_chain_map"], "PASS exact")
         self.assertEqual(result["H1_kernel_dimension_over_Q"], 98)
 
+    def test_graph_connectivity_and_cycle_ranks(self):
+        result = build_audit()
+        self.assertEqual(result["expanded_graph"]["components"], 1)
+        self.assertEqual(result["Heawood_graph"]["components"], 1)
+        self.assertEqual(result["expanded_graph"]["cycle_rank"], 106)
+        self.assertEqual(result["Heawood_graph"]["cycle_rank"], 8)
+
+    def test_constant_sheaf_cochain_maps_commute(self):
+        self.assertTrue(build_audit()["constant_coefficient_cochain_maps_commute"])
+
     def test_coefficient_homology_dimensions(self):
         result = build_audit()["coefficient_H2_dimensions_if_b2_Q6_111"]
         self.assertEqual(result, {"source": 7104, "target": 777, "kernel": 6327})

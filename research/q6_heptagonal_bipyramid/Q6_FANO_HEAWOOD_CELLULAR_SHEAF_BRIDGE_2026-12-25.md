@@ -195,12 +195,14 @@ The construction uses established frameworks, not a new Hodge theorem:
 | A nonconstant cellular sheaf encoding the physical local transition operators | **OPEN** |
 | Hodge-Laplacian intertwining between cubical Q6 and Heawood | **OPEN** |
 
-### Reproducible finite checks to add
+### Reproducible finite checks implemented in the audit
 
 1. Enumerate the seven nonzero vectors and seven Fano lines; verify point degree 3, pairwise line intersection 1, and \(BB^{\mathsf T}=2I+J\).
 2. Construct \(\pi\) as a \(7\times64\) integer matrix; verify rank 7 and the fiber-kernel decomposition \(8+7\cdot7\).
 3. Construct the 14-by-21 Heawood boundary matrix and the 63-by-168 expanded boundary matrix; verify \(\partial^2=0\), \(q_0\partial_E=\partial_Hq_1\), and \(q s=I\).
 4. Compute exact rational ranks to certify cycle ranks 106 and 8 and the induced kernel rank 98.
 5. Keep the cellular-sheaf coefficient calculation separate from the graph-chain calculation in both code and reporting.
+
+**Reproduction.** From the repository root run `python3 scripts/audits/q6_fano_heawood_cellular_sheaf_bridge.py` and `python3 -m unittest discover -s tests -p 'test_q6_fano_heawood_cellular_sheaf_bridge.py' -v`. The workflow `.github/workflows/q6-fano-heawood-cellular-sheaf-bridge.yml` runs these checks on relevant pull-request changes.
 
 **Conclusion.** This is a genuine, explicit bridge at the level of equivariant coefficient sheaves and graph-chain correspondences. It preserves the cubical cohomology factor while exposing the Fano quotient and the 98-dimensional graph-cycle kernel. It does not collapse the three topologies into one, and it identifies exactly which further geometric and Hodge-theoretic statements remain open.
