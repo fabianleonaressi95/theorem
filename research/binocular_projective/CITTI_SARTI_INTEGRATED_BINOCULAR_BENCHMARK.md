@@ -298,3 +298,56 @@ the intended representational variables, but it is chart-dependent. The
 current small sweep does not discriminate a biological law. A defensible
 choice requires a declared modelling principle (intrinsic geometry versus
 chart-coordinate encoding) and psychophysical calibration.
+
+
+## 12. Field-level binocular orientation audit (Actions run 52727991456)
+
+The single-segment comparison has been extended to a finite retinal patch at
+depth 0.95 m. A 5 x 5 grid samples
+\(x\in[-0.025,0.025]\) m and \(y\in[-0.020,0.020]\) m. Three smooth
+scene-tangent fields are used as controlled inputs:
+
+- **constant:** a uniform horizontal tangent;
+- **radial:** tangent direction proportional to the position vector (with a
+  small nonzero central regularizer);
+- **swirl:** tangent direction orthogonal to the position vector (with the
+  same central regularizer).
+
+At each of the 25 points, the audit computes left-to-right and
+right-to-left orientation residuals under Levi-Civita transport, direct
+ambient projection, and the gnomonic-chart differential. The angular gate
+uses the geometric mean of the two directional weights. It is multiplied
+by the endpoint Panum gate. Spatial aggregation uses a fixed Gaussian
+weight centred on the patch. The eye-swapped experiment is run independently.
+
+**Actions PASS:** run 52727991456 completed on commit
+46889a91596c62393c2f89b385d8cb0fea9c6796. The focused kernel and
+binocular test suite reports **30 passed in 0.73 s**. Both the integrated
+benchmark and the new field benchmark completed successfully.
+
+Weighted mean combined gates (Panum times orientation) were:
+
+| Scene tangent field | Levi-Civita | Direct projection | Gnomonic chart |
+|---|---:|---:|---:|
+| Constant | 0.07109089 | 0.07109089 | 0.07107980 |
+| Radial | 0.07107863 | 0.07107045 | 0.07109089 |
+| Swirl | 0.07109087 | 0.07108272 | 0.07107982 |
+
+The corresponding mean orientation-only gates are all very close to one
+(approximately 0.9997--1.0000); in this patch, the disparity/Panum factor
+dominates the combined attenuation. The three tangent-plane conventions
+remain close, and their relative ordering changes across fields. Therefore
+this finite patch does not select a preferred binocular connection.
+
+The maximum aggregate eye-swap residual is exactly zero at the reported
+precision for all three fields and all three methods. This is a symmetry
+check of the symmetrized construction, not evidence that the biological
+visual system implements any one of these maps.
+
+**Epistemic status: NUMERIC / CONDITIONAL.** The field extension verifies
+finite-sample consistency, smooth-field handling, bounded gates, and
+eye-order symmetry in the implemented geometry. The inputs are analytic
+test fields, not measured cortical orientation maps. The 5 arcmin and
+3 degree widths remain illustrative. This is not a full Citti-Sarti
+cortical PDE, a neural-dynamics model, a continuum convergence theorem,
+or psychophysical validation.
