@@ -77,7 +77,7 @@ def build_pencil(vectors, eps, mu):
                     z=sign*X[i,j]
                     if z: entries[(ro+i,co+j)]=entries.get((ro+i,co+j),0)+z
     D0=sp.SparseMatrix(dims[1],dims[0],{k:v for k,v in entries.items() if v})
-    D1=deltas_all[0]
+    D1=deltas_all[1]
     # Degree-1 stiffness matrix in the cochain inner product.
     K=G1*D0*G0i*D0.T*G1 + D1.T*G2*D1
     A=K-mu*G1
