@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - "scripts/audits/q6_freudenthal_ab_exact_inertia.py"
+      - "scripts/audits/q6_exact_block_ldlt.py"
+      - "scripts/audits/test_q6_exact_block_ldlt.py"
       - "scripts/audits/q6_freudenthal_ab_exact_audit.py"
       - ".github/workflows/q6-ab-exact-inertia.yml"
   push:
@@ -22,6 +24,8 @@ jobs:
         with:
           python-version: "3.11"
       - run: python -m pip install --upgrade pip sympy
+      - name: Unit-test exact rational 1x1/2x2 block LDLT
+        run: python scripts/audits/test_q6_exact_block_ldlt.py
       - name: Exact rational endpoint inertia
         run: python scripts/audits/q6_freudenthal_ab_exact_inertia.py
       - name: Upload exact certificate
