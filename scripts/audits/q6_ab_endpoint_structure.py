@@ -117,7 +117,7 @@ def main():
     }
     Path("audits").mkdir(exist_ok=True)
     Path("audits/Q6_AB_ENDPOINT_STRUCTURAL_AUDIT.json").write_text(
-        json.dumps(out, indent=2) + "\\n", encoding="utf-8")
+        json.dumps(out, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(out, indent=2), flush=True)
 
 
