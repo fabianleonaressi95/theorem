@@ -54,7 +54,7 @@ def retinal_pose_pair(source, target, eye, frame):
     right, up, _ = frame
     poses = []
     for point, tangent in ((source, target - source),
-                           (target, source - target)):
+                           (target, target - source)):
         ray = unit(point - np.asarray(eye, float))
         tangent_plane = tangent - np.dot(tangent, ray) * ray
         components = np.array([np.dot(tangent_plane, right),
