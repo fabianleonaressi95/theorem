@@ -1,0 +1,21 @@
+name: Q6 higher-order cellular sheaf exact audit
+on:
+  push:
+    branches: [audit/q6-higher-order-cellular-sheaf]
+    paths:
+      - "scripts/audits/q6_higher_order_cellular_sheaf_audit.py"
+      - "audits/Q6_HIGHER_ORDER_CELLULAR_SHEAF.json"
+      - ".github/workflows/q6-higher-order-cellular-sheaf.yml"
+  workflow_dispatch:
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact integer and modular-rank checks
+        run: python scripts/audits/q6_higher_order_cellular_sheaf_audit.py
+      - name: Ensure committed certificate is reproducible
+        run: git diff --exit-code -- audits/Q6_HIGHER_ORDER_CELLULAR_SHEAF.json

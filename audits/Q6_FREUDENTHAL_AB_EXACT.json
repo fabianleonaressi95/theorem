@@ -1,0 +1,260 @@
+{
+  "status": "EXACT_CERTIFICATE",
+  "carrier": "Freudenthal triangulation of the Q6 3-skeleton",
+  "simplex_counts_by_dimension": [
+    64,
+    592,
+    1440,
+    960
+  ],
+  "coefficient_field": "Q",
+  "stalk_rule": "W_I = span_Q(e0, v_i for i in support(simplex))",
+  "restriction_maps": "canonical subspace inclusions",
+  "A": {
+    "vectors": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        2,
+        1
+      ]
+    ],
+    "dependent_direction_triples": [
+      [
+        0,
+        1,
+        3
+      ],
+      [
+        1,
+        2,
+        4
+      ],
+      [
+        3,
+        4,
+        5
+      ]
+    ],
+    "cochain_dimensions": [
+      64,
+      1720,
+      5136,
+      3696
+    ],
+    "coboundary_shapes": [
+      [
+        1720,
+        64
+      ],
+      [
+        5136,
+        1720
+      ],
+      [
+        3696,
+        5136
+      ]
+    ],
+    "coboundary_ranks_over_Q": [
+      63,
+      1651,
+      3482
+    ],
+    "betti_numbers": [
+      1,
+      6,
+      3,
+      214
+    ],
+    "stalk_dimension_histograms": [
+      {
+        "1": 64
+      },
+      {
+        "2": 192,
+        "3": 264,
+        "4": 136
+      },
+      {
+        "3": 624,
+        "4": 816
+      },
+      {
+        "3": 144,
+        "4": 816
+      }
+    ],
+    "identities": {
+      "delta1_delta0_zero_over_Q": true,
+      "delta2_delta1_zero_over_Q": true
+    },
+    "modular_rank_checks": {
+      "101": [
+        63,
+        1651,
+        3482
+      ],
+      "103": [
+        63,
+        1651,
+        3482
+      ],
+      "107": [
+        63,
+        1651,
+        3482
+      ]
+    }
+  },
+  "B": {
+    "vectors": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "dependent_direction_triples": [
+      [
+        0,
+        1,
+        3
+      ],
+      [
+        0,
+        4,
+        5
+      ],
+      [
+        1,
+        2,
+        4
+      ],
+      [
+        2,
+        3,
+        5
+      ]
+    ],
+    "cochain_dimensions": [
+      64,
+      1712,
+      5088,
+      3648
+    ],
+    "coboundary_shapes": [
+      [
+        1712,
+        64
+      ],
+      [
+        5088,
+        1712
+      ],
+      [
+        3648,
+        5088
+      ]
+    ],
+    "coboundary_ranks_over_Q": [
+      63,
+      1643,
+      3441
+    ],
+    "betti_numbers": [
+      1,
+      6,
+      4,
+      207
+    ],
+    "stalk_dimension_histograms": [
+      {
+        "1": 64
+      },
+      {
+        "2": 192,
+        "3": 272,
+        "4": 128
+      },
+      {
+        "3": 672,
+        "4": 768
+      },
+      {
+        "3": 192,
+        "4": 768
+      }
+    ],
+    "identities": {
+      "delta1_delta0_zero_over_Q": true,
+      "delta2_delta1_zero_over_Q": true
+    },
+    "modular_rank_checks": {
+      "101": [
+        63,
+        1643,
+        3441
+      ],
+      "103": [
+        63,
+        1643,
+        3441
+      ],
+      "107": [
+        63,
+        1643,
+        3441
+      ]
+    }
+  }
+}
