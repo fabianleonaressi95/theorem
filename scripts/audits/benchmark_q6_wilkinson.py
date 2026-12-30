@@ -10,13 +10,14 @@ import time
 from pathlib import Path
 import sympy as sp
 import q6_freudenthal_ab_exact_inertia as endpoint
+import q6_freudenthal_ab_exact_audit as geometry
 from q6_wilkinson_exact import exact_wilkinson_inertia, ZeroLeadingMinor
 
 
 def main():
     eps, mu = endpoint.EPS[0], endpoint.MU[0]
     print(f"ASSEMBLE Q6 endpoint epsilon={eps} mu={mu}", flush=True)
-    matrix, dimension = endpoint.build_pencil(endpoint.A, eps, mu)
+    matrix, dimension = endpoint.build_pencil(geometry.A, eps, mu)
     assert dimension == matrix.rows
     report = {
         "status": "BENCHMARK_ONLY",
