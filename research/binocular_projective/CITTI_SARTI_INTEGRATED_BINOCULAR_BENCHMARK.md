@@ -381,3 +381,30 @@ Reproduction:
 python scripts/audits/binocular_citti_sarti_texture_lift.py
 python -m pytest -q tests/test_binocular_citti_sarti_texture_lift.py
 ```
+
+
+## 14. Texture-induced cortical SE(2) lift
+
+The synthetic scene texture now drives an actual finite-grid SE(2) kernel
+evaluation. For each eye, the local scene isophote is intersected with that
+eye's viewing tangent plane, differentiated through its own gnomonic retinal
+chart, and represented as a line angle \(\theta\in[0,\pi)\). Neighboring
+line angles are aligned by choosing the representative modulo \(\pi\) with
+smallest angular difference. The resulting retinal poses
+\((x,y,\theta)\) are evaluated with the repository's finite-time
+hypoelliptic kernel for \(FP=X_1+X_2^2\), where
+\(X_1=\cos\theta\,\partial_x+\sin\theta\,\partial_y\) and
+\(X_2=\partial_\theta\). A Panum endpoint gate couples the left/right
+edge-kernel scores.
+
+This is a stronger cortical-lift benchmark than comparing tangent-plane
+identifications alone: the texture-induced orientation field now enters the
+SE(2) transition kernel itself. The test covers all 40 horizontal/vertical
+nearest-neighbor edges of a 5 x 5 patch and checks eye-swap invariance and
+kernel mass.
+
+**Limits:** NUMERIC only. The texture and Panum width are synthetic/
+illustrative; the kernel is finite-grid, finite-time, and uses the existing
+FP operator. It does not derive neuronal boundary conditions, fit
+psychophysics, prove a continuum Green function, or identify the biological
+connection.
