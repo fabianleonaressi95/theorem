@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Run exact tests
+      - name: Install exact algebra dependency\n        run: python -m pip install sympy\n      - name: Run exact tests
         run: python -m unittest discover -s tests -p 'test_*.py' -v
       - name: Emit audit ledger
         run: python scripts/audit_24cell_fano_lucas_q6.py
