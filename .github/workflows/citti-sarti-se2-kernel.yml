@@ -1,4 +1,4 @@
-name: Citti-Sarti SE(2) kernel convergence audit
+name: Citti-Sarti SE(2) kernel and binocular Panum audit
 
 on:
   workflow_dispatch:
@@ -8,12 +8,16 @@ on:
     paths:
       - "scripts/audits/citti_sarti_se2_*.py"
       - "tests/test_citti_sarti_se2_*.py"
+      - "scripts/audits/binocular_citti_sarti_*.py"
+      - "tests/test_binocular_citti_sarti_*.py"
       - "research/binocular_projective/CITTI_SARTI_*.md"
       - ".github/workflows/citti-sarti-se2-kernel.yml"
   pull_request:
     paths:
       - "scripts/audits/citti_sarti_se2_*.py"
       - "tests/test_citti_sarti_se2_*.py"
+      - "scripts/audits/binocular_citti_sarti_*.py"
+      - "tests/test_binocular_citti_sarti_*.py"
       - "research/binocular_projective/CITTI_SARTI_*.md"
       - ".github/workflows/citti-sarti-se2-kernel.yml"
 
@@ -26,7 +30,7 @@ concurrency:
 
 jobs:
   kernel-audit:
-    name: Kernel diagnostics and focused pytest
+    name: Kernel diagnostics and binocular Panum benchmark
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -45,10 +49,14 @@ jobs:
           python -m pip install numpy pytest
       - name: Run two-point kernel diagnostic
         run: python scripts/audits/citti_sarti_se2_two_point_kernel.py --json
-      - name: Run grid-refinement and domain-sensitivity audit
+      - name: Run independent grid-refinement audit
         run: python scripts/audits/citti_sarti_se2_convergence_audit.py --json
-      - name: Run focused kernel test suite
+      - name: Run integrated binocular retinal-lift benchmark
+        run: python scripts/audits/binocular_citti_sarti_integrated_benchmark.py
+      - name: Run focused kernel and binocular test suite
         run: |
           python -m pytest -q \
             tests/test_citti_sarti_se2_two_point_kernel.py \
-            tests/test_citti_sarti_se2_convergence_audit.py
+            tests/test_citti_sarti_se2_convergence_audit.py \
+            tests/test_binocular_citti_sarti_panum_gate.py \
+            tests/test_binocular_citti_sarti_integrated_benchmark.py
