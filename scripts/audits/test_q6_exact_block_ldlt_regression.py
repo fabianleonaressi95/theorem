@@ -36,10 +36,11 @@ def congruence_example(diagonal, seed):
 
 
 def expected_from_diagonal(diagonal):
-    signs = [sp.sign(sp.Rational(x)) for x in diagonal]
-    return (sum(int(s > 0) for s in signs),
-            sum(int(s < 0) for s in signs),
-            sum(int(s == 0) for s in signs))
+    # Convert SymPy's sign objects to native Python integers before counting.
+    signs = [int(sp.sign(sp.Rational(x))) for x in diagonal]
+    return (sum(s == 1 for s in signs),
+            sum(s == -1 for s in signs),
+            sum(s == 0 for s in signs))
 
 
 def test_exact_rational_scalar_pivots():
