@@ -1,6 +1,11 @@
 name: Q6 A-B exact rational endpoint inertia
 on:
-  # Manual only: run the exact factorization after the analytic stalk split.
+  push:
+    branches:
+      - audit/q6-ab-exact-inertia
+    paths:
+      - "scripts/audits/q6_freudenthal_ab_hodge_split_inertia.py"
+      - ".github/workflows/q6-ab-exact-inertia.yml"
   workflow_dispatch:
 jobs:
   exact-inertia:
