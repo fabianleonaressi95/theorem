@@ -1,12 +1,11 @@
 name: Q6 A-B exact rational endpoint inertia
 on:
-  # Manual only until the replacement exact algorithm is validated.
-  # Prevent repeated 30-minute runs of the known-intractable block LDLT path.
+  # Manual only: run the exact factorization after the analytic stalk split.
   workflow_dispatch:
 jobs:
   exact-inertia:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -15,11 +14,10 @@ jobs:
       - run: python -m pip install --upgrade pip sympy
       - name: Unit-test exact rational 1x1/2x2 block LDLT
         run: python scripts/audits/test_q6_exact_block_ldlt.py
-      - name: Exact rational endpoint inertia (legacy LDLT; manual diagnostic only)
-        run: python scripts/audits/q6_freudenthal_ab_exact_inertia.py
-      - name: Upload exact certificate
-        uses: actions/upload-artifact@v4
+      - name: Exact scalar/directional Q6 Hodge split and endpoint inertia
+        run: python scripts/audits/q6_freudenthal_ab_hodge_split_inertia.py
+      - uses: actions/upload-artifact@v4
         with:
-          name: q6-ab-exact-rational-inertia
-          path: audits/Q6_FREUDENTHAL_AB_EXACT_INERTIA.json
+          name: q6-ab-hodge-split-exact-inertia
+          path: audits/Q6_FREUDENTHAL_AB_HODGE_SPLIT_INERTIA.json
           if-no-files-found: error
