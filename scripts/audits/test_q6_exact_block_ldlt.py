@@ -22,7 +22,7 @@ def test_required_two_by_two_pivot():
 def test_mixed_exact_rational_matrix():
     check([[sp.Rational(1, 3), 1, 0],
            [1, sp.Rational(2, 5), 1],
-           [0, 1, -sp.Rational(7, 4)]], (2, 1, 0))
+           [0, 1, -sp.Rational(7, 4)]], (1, 2, 0))
 
 
 if __name__ == "__main__":
