@@ -351,3 +351,33 @@ test fields, not measured cortical orientation maps. The 5 arcmin and
 3 degree widths remain illustrative. This is not a full Citti-Sarti
 cortical PDE, a neural-dynamics model, a continuum convergence theorem,
 or psychophysical validation.
+
+
+## Texture-induced orientation lift (scene differential)
+
+This follow-up replaces prescribed constant/radial/swirl tangent fields with
+orientations induced by one shared smooth synthetic 3-D scene texture. Its
+differential is the sum of three nonseparable plane-wave gradients. At each
+scene point P and for each eye ray r_e(P), the retinal isophote direction is
+\[
+v_e(P)=\frac{r_e(P)\times\nabla I(P)}
+{\|r_e(P)\times\nabla I(P)\|}.
+\]
+Thus each eye's local retinal orientation is derived from the same scene
+stimulus through its own viewing ray.
+
+The audit samples a 5 x 5 patch at depth 0.95 m, computes eye-specific
+isophote tangents, and compares Levi-Civita, direct-projection, and
+gnomonic-chart tangent-plane identifications. It retains illustrative
+5 arcmin Panum and 3 degree angular widths and tests eye-order invariance.
+
+**Epistemic boundary:** NUMERIC only. The texture is synthetic, not a measured
+image or cortical orientation map. This does not solve the full Citti-Sarti
+cortical sub-Riemannian PDE, derive neuronal dynamics, calibrate psychophysical
+widths, or establish which connection is biological.
+
+Reproduction:
+```bash
+python scripts/audits/binocular_citti_sarti_texture_lift.py
+python -m pytest -q tests/test_binocular_citti_sarti_texture_lift.py
+```
