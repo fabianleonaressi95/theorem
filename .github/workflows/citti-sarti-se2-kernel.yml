@@ -61,5 +61,5 @@ jobs:
             tests/test_citti_sarti_se2_two_point_kernel.py \
             tests/test_citti_sarti_se2_convergence_audit.py \
             tests/test_binocular_citti_sarti_panum_gate.py \
-            tests/test_binocular_citti_sarti_integrated_benchmark.py \\
+            tests/test_binocular_citti_sarti_integrated_benchmark.py \
             tests/test_binocular_citti_sarti_orientation_field.py
