@@ -15,7 +15,7 @@ import sympy as sp
 
 import q6_freudenthal_ab_exact_audit as geometry
 import q6_freudenthal_ab_exact_inertia as endpoint
-from q6_exact_block_ldlt import exact_block_ldlt_inertia
+from q6_fraction_free_symmetric_inertia import exact_fraction_free_inertia
 
 EPS = endpoint.EPS
 MU = endpoint.MU
@@ -48,8 +48,8 @@ def factor_record(M, label):
     # The endpoint assembler currently returns a dense SymPy Matrix.
     # Convert explicitly to SparseMatrix because the exact LDLT kernel consumes todok().
     M = sp.SparseMatrix(M)
-    result = exact_block_ldlt_inertia(M, progress_interval=50)
-    assert result["factorization_identity_verified_exactly"] is True
+    result = exact_fraction_free_inertia(M, progress_interval=100)
+    assert result["all_bareiss_divisions_exact"] is True
     return {
         "label": label,
         "dimension": M.rows,
@@ -58,17 +58,18 @@ def factor_record(M, label):
         "negative": result["negative"],
         "zero": result["zero"],
         "pivot_count": result["pivot_count"],
-        "block_sizes": result["block_sizes"],
-        "permutation_new_to_old": result["permutation_new_to_old"],
-        "pivot_blocks": result["pivot_blocks"],
-        "factorization_identity_verified_exactly": True,
+        "positive_denominator_scale": result["positive_denominator_scale"],
+        "pivot_ledger": result["pivot_ledger"],
+        "unimodular_shears": result["unimodular_shears"],
+        "exact_bareiss_divisions": result["exact_bareiss_divisions"],
+        "all_bareiss_divisions_exact": True,
     }
 
 
 def main():
     report = {
         "status": "RUNNING",
-        "method": "exact rational block LDL^T after canonical scalar/directional decomposition",
+        "method": "fraction-free symmetric Bareiss congruence after canonical scalar/directional decomposition",
         "coefficient_field": "Q",
         "matrix": "K=G1*D0*G0^{-1}*D0.T*G1 + D1.T*G2*D1; M=K-mu*G1",
         "structural_proof": {
