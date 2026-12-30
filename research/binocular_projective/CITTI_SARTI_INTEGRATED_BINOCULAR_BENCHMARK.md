@@ -351,3 +351,38 @@ test fields, not measured cortical orientation maps. The 5 arcmin and
 3 degree widths remain illustrative. This is not a full Citti-Sarti
 cortical PDE, a neural-dynamics model, a continuum convergence theorem,
 or psychophysical validation.
+
+
+## 13. Texture-induced orientation lift (scene differential, not prescribed vector field)
+
+The next audit replaces the constant/radial/swirl test vectors with orientations
+derived from a shared smooth 3-D scene texture. The stimulus is a controlled
+sum of three nonseparable plane-wave components. At each sampled scene point
+\(P\), its image differential is \(\nabla I(P)\). For each eye with ray
+\(r_e(P)\), the local retinal isophote direction is constructed as
+\[
+v_e(P)=\frac{r_e(P)\times\nabla I(P)}
+{\|r_e(P)\times\nabla I(P)\|}.
+\]
+This is the tangent direction to the intersection of the scene isophote
+surface with that eye's viewing tangent plane. The two eyes therefore obtain
+their local orientation from the same scene texture but through their own
+rays, rather than receiving an imposed constant, radial, or swirl field.
+
+The audit samples the same 5 x 5 patch at depth 0.95 m, computes eye-specific
+isophote tangents, and compares the three tangent-plane identifications
+(Levi-Civita, direct projection, gnomonic chart). It retains the illustrative
+5 arcmin Panum width and 3 degree angular width and checks eye-order invariance.
+
+**Important modelling boundary:** this is a texture-induced retinal orientation
+lift, not yet a full Citti–Sarti cortical construction. In particular, it does
+not solve the cortical sub-Riemannian PDE or derive a neuronal connection from
+cortical boundary conditions. The stimulus is synthetic, and the angular/Panum
+widths are not psychophysically calibrated. The test can establish internal
+finite-sample consistency only; it cannot select a biological connection.
+
+Reproduction:
+```bash
+python scripts/audits/binocular_citti_sarti_texture_lift.py
+python -m pytest -q tests/test_binocular_citti_sarti_texture_lift.py
+```
