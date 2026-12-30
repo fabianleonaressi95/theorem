@@ -45,6 +45,31 @@ class IntegratedBinocularCittiSartiTests(unittest.TestCase):
         self.assertGreaterEqual(solver["minimum_density"], -1e-14)
         self.assertTrue(np.isfinite(solver["boundary_cell_mass_fraction"]))
 
+    def test_oblique_scene_has_nontrivial_interocular_orientation_residual(self):
+        pair = self.result["oblique_pair"]
+        source = abs(pair["source_orientation_transport"]["left_to_right_residual_rad"])
+        target = abs(pair["target_orientation_transport"]["left_to_right_residual_rad"])
+        self.assertGreater(max(source, target), 1e-6)
+        self.assertLess(
+            self.result["orientation_transport_reciprocity_residual_rad"], 1e-10
+        )
+
+    def test_orientation_gate_attenuates_oblique_pair(self):
+        pair = self.result["oblique_pair"]
+        self.assertGreater(pair["panum_to_monocular_ratio"], 0.0)
+        self.assertLess(pair["orientation_gate_ratio"], 1.0)
+        self.assertLess(
+            pair["combined_to_monocular_ratio"],
+            pair["panum_to_monocular_ratio"]
+        )
+        self.assertLessEqual(
+            pair["binocular_panum_orientation_kernel"],
+            pair["binocular_panum_kernel"] * (1.0 + 1e-12)
+        )
+
+    def test_oblique_eye_swap_is_invariant(self):
+        self.assertLess(self.result["oblique_eye_swap_residual"], 1e-9)
+
 
 if __name__ == "__main__":
     unittest.main()
