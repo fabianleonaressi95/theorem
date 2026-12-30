@@ -1,0 +1,36 @@
+name: Q6 exact Wilkinson inertia prototype
+on:
+  pull_request:
+    paths:
+      - "scripts/audits/q6_wilkinson_exact.py"
+      - "scripts/audits/test_q6_wilkinson_exact.py"
+      - "scripts/audits/q6_exact_block_ldlt.py"
+      - ".github/workflows/q6-wilkinson-exact.yml"
+  push:
+    branches:
+      - "audit/q6-ab-exact-inertia"
+    paths:
+      - "scripts/audits/q6_wilkinson_exact.py"
+      - "scripts/audits/test_q6_wilkinson_exact.py"
+      - "scripts/audits/q6_exact_block_ldlt.py"
+      - ".github/workflows/q6-wilkinson-exact.yml"
+jobs:
+  exact-wilkinson:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --upgrade pip sympy
+      - name: Test exact Wilkinson kernel against independent block LDLT
+        working-directory: scripts/audits
+        run: python test_q6_wilkinson_exact.py
+      - name: Upload source and test log
+        uses: actions/upload-artifact@v4
+        with:
+          name: q6-wilkinson-exact-prototype
+          path: |
+            scripts/audits/q6_wilkinson_exact.py
+            scripts/audits/test_q6_wilkinson_exact.py
