@@ -208,3 +208,38 @@ The next scientific requirement is to compare this connection with
 alternative identifications of the two retinal tangent planes (e.g. direct
 projection and a chart-induced connection) and test stability across
 oblique scene orientations and depths before selecting a binocular law.
+
+
+## 10. Three tangent-plane identifications: comparison protocol
+
+The binocular orientation comparison now distinguishes three maps; they are
+not interchangeable definitions of the same transport.
+
+1. **Levi-Civita (LC):** shortest-great-circle parallel transport on \(S^2\),
+   implemented by the minimal rotation taking the left ray to the right ray.
+2. **Direct ambient projection (DP):** project the left tangent vector in
+   \(\mathbb R^3\) onto the right ray's tangent plane, then compare in the
+   right local orthonormal frame. This is not generally an isometry and is
+   direction-dependent.
+3. **Gnomonic chart differential (GC):** apply the differential of each
+   eye's own gnomonic chart to the same scene tangent, then compare the
+   resulting 2D chart angles. This identifies chart-coordinate directions,
+   not physical tangent vectors.
+
+For each method the code computes both left-to-right and right-to-left
+residuals. Because direct projection is not generally reciprocal, the
+reported method gate is explicitly symmetrized: it is the geometric mean of
+the forward and reverse endpoint-gate ratios. This prevents eye ordering from
+silently selecting a preferred direction. The LC method has a genuine
+isometric transport; DP and GC are alternative comparison conventions.
+
+The finite benchmark also sweeps six oblique targets: four lateral
+orientations (including a sign reversal) and three depths (0.90, 0.95,
+1.05 m). For every target it records the three orientation residuals and
+the corresponding symmetrized gate ratios. This is a stability/contrast
+audit over a small designed sample, not a statistical or physiological
+validation. The 3-degree angular width remains illustrative.
+
+The three candidates must be judged by their geometric properties, their
+sensitivity across this sweep, and eventually psychophysical data. No one
+is selected as the biological law by the numerical comparison alone.
