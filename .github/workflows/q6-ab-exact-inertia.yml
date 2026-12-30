@@ -32,3 +32,5 @@ jobs:
           if-no-files-found: error
 
 # Re-trigger after correcting the metric block selection in the audit script.
+
+# Trigger exact-inertia rerun after correcting the degree-one coboundary selection.
