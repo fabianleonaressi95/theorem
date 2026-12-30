@@ -1,0 +1,65 @@
+name: Citti-Sarti SE(2) kernel and binocular Panum audit
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/binocular-retinal-sphere-panums
+    paths:
+      - "scripts/audits/citti_sarti_se2_*.py"
+      - "tests/test_citti_sarti_se2_*.py"
+      - "scripts/audits/binocular_citti_sarti_*.py"
+      - "tests/test_binocular_citti_sarti_*.py"
+      - "research/binocular_projective/CITTI_SARTI_*.md"
+      - ".github/workflows/citti-sarti-se2-kernel.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/citti_sarti_se2_*.py"
+      - "tests/test_citti_sarti_se2_*.py"
+      - "scripts/audits/binocular_citti_sarti_*.py"
+      - "tests/test_binocular_citti_sarti_*.py"
+      - "research/binocular_projective/CITTI_SARTI_*.md"
+      - ".github/workflows/citti-sarti-se2-kernel.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: citti-sarti-se2-kernel-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  kernel-audit:
+    name: Kernel diagnostics and binocular Panum benchmark
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONPATH: .
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install numerical and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy pytest
+      - name: Run two-point kernel diagnostic
+        run: python scripts/audits/citti_sarti_se2_two_point_kernel.py --json
+      - name: Run independent grid-refinement audit
+        run: python scripts/audits/citti_sarti_se2_convergence_audit.py --json
+      - name: Run integrated binocular retinal-lift benchmark
+        run: python scripts/audits/binocular_citti_sarti_integrated_benchmark.py
+      - name: Run binocular orientation-field benchmark
+        run: python scripts/audits/binocular_citti_sarti_orientation_field.py
+      - name: Run focused kernel and binocular test suite
+        run: |
+          python -m pytest -q \
+            tests/test_citti_sarti_se2_two_point_kernel.py \
+            tests/test_citti_sarti_se2_convergence_audit.py \
+            tests/test_binocular_citti_sarti_panum_gate.py \
+            tests/test_binocular_citti_sarti_integrated_benchmark.py \
+            tests/test_binocular_citti_sarti_orientation_field.py
