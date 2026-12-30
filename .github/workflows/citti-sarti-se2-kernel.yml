@@ -55,6 +55,8 @@ jobs:
         run: python scripts/audits/binocular_citti_sarti_integrated_benchmark.py
       - name: Run binocular orientation-field benchmark
         run: python scripts/audits/binocular_citti_sarti_orientation_field.py
+      - name: Run texture-driven cortical SE(2) lift
+        run: python scripts/audits/binocular_citti_sarti_cortical_lift.py
       - name: Run focused kernel and binocular test suite
         run: |
           python -m pytest -q \
@@ -62,4 +64,5 @@ jobs:
             tests/test_citti_sarti_se2_convergence_audit.py \
             tests/test_binocular_citti_sarti_panum_gate.py \
             tests/test_binocular_citti_sarti_integrated_benchmark.py \
-            tests/test_binocular_citti_sarti_orientation_field.py
+            tests/test_binocular_citti_sarti_orientation_field.py \
+            tests/test_binocular_citti_sarti_cortical_lift.py
