@@ -1,0 +1,27 @@
+{
+  "status": "EXACT_INTEGER_H2_LATTICE_GLUING_CERTIFICATE",
+  "construction": "geometric antipode from archived immersion; saturated integer kernels obtained from unimodular Smith transformations",
+  "ranks": {
+    "rank_d2_plus": 65, "rank_d2_minus": 64, "rank_d2_full": 129,
+    "rank_H2_plus": 55, "rank_H2_minus": 56, "rank_H2_full": 111
+  },
+  "inclusion": {
+    "map": "H2_plus_lattice direct_sum H2_minus_lattice -> H2_full_lattice",
+    "matrix_shape": [111, 111],
+    "smith_invariant_factors": {"1": 56, "2": 55},
+    "index": "36028797018963968",
+    "quotient": "(Z/2Z)^55",
+    "rank_mod_2": 56
+  },
+  "interpretation": {
+    "over_Q": "H2(Q6;Q) is the direct sum of the 55-dimensional even and 56-dimensional odd eigenspaces",
+    "over_Z": "the sum of the integral parity cycle lattices is a proper sublattice of H2(Q6;Z), of index 2^55",
+    "gluing": "55 independent order-two gluing classes are required to recover the full H2 lattice from the direct sum of the two eigenlattices",
+    "caution": "the quotient measures failure of the parity cycle lattices to span the full integral H2 lattice; it is not torsion in H2(Q6;Z), which is free of rank 111"
+  },
+  "checks": {
+    "plus_H2_rank_55": true, "minus_H2_rank_56": true, "full_H2_rank_111": true,
+    "inclusion_matrix_integral_full_rank": true, "smith_factors_are_56_ones_55_twos": true,
+    "index_is_2_power_55": true, "mod2_rank_is_56": true
+  }
+}
