@@ -60,9 +60,9 @@ def test_deterministic_congruence_families():
                 L[i, j] = sp.Rational(rng.randint(-2, 2), rng.randint(1, 5))
         D = sp.diag(*[sp.Rational(x) for x in diagonal])
         check(L * D * L.T, (
-            sum(sp.sign(x) > 0 for x in diagonal),
-            sum(sp.sign(x) < 0 for x in diagonal),
-            sum(sp.sign(x) == 0 for x in diagonal),
+            sum(bool(sp.sign(x) > 0) for x in diagonal),
+            sum(bool(sp.sign(x) < 0) for x in diagonal),
+            sum(bool(sp.sign(x) == 0) for x in diagonal),
         ))
 
 
