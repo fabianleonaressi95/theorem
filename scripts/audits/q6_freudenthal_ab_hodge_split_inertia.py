@@ -45,6 +45,9 @@ def degree_one_coordinate_split(vectors):
 
 
 def factor_record(M, label):
+    # The endpoint assembler currently returns a dense SymPy Matrix.
+    # Convert explicitly to SparseMatrix because the exact LDLT kernel consumes todok().
+    M = sp.SparseMatrix(M)
     result = exact_block_ldlt_inertia(M, progress_interval=50)
     assert result["factorization_identity_verified_exactly"] is True
     return {
@@ -93,6 +96,7 @@ def main():
             print(f"ASSEMBLE {label} endpoint={endpoint_index} eps={eps} mu={mu}", flush=True)
             M, n = endpoint.build_pencil(vectors, eps, mu)
             assert n == dimension
+            M = sp.SparseMatrix(M)
             scalar = M.extract(scalar_indices, scalar_indices)
             directional = M.extract(directional_indices, directional_indices)
             cross_sd = M.extract(scalar_indices, directional_indices)
