@@ -88,12 +88,15 @@ def exact_wilkinson_inertia(matrix, progress_interval=0):
     operations = 0
     for i in range(n):
         parity = 0
-        # Work only on the active row, as in the OSPA implementation.
-        jlist = sorted(j for j, value in rows[i].items() if j < i and value)
-        for j in jlist:
+        # Re-fetch the leftmost active entry after every transformation.
+        # A row interchange can expose fill entries that were not in the
+        # original row's lower-triangular pattern.
+        while True:
+            lower = [j for j, value in rows[i].items() if j < i and value]
+            if not lower:
+                break
+            j = min(lower)
             aij = rows[i].get(j, sp.S.Zero)
-            if not aij:
-                continue
             ajj = rows[j].get(j, sp.S.Zero)
             if abs(ajj) < abs(aij):
                 rows[i], rows[j] = rows[j], rows[i]
