@@ -100,6 +100,22 @@ class IntegratedBinocularCittiSartiTests(unittest.TestCase):
             b = swapped["tangent_identification_gates"][method]["combined_score"]
             self.assertLess(abs(a - b), 1e-8)
 
+    def test_orientation_sweep_covers_multiple_directions_and_depths(self):
+        sweep = self.result["orientation_sweep"]
+        self.assertEqual(len(sweep), 6)
+        for sample in sweep:
+            self.assertEqual(set(sample["gate_ratios"]), {
+                "levi_civita", "direct_projection", "gnomonic_chart"
+            })
+            for value in sample["gate_ratios"].values():
+                self.assertTrue(np.isfinite(value))
+                self.assertGreaterEqual(value, 0.0)
+                self.assertLessEqual(value, 1.0)
+        ys = {round(sample["target_m"][1], 6) for sample in sweep}
+        zs = {round(sample["target_m"][2], 6) for sample in sweep}
+        self.assertGreaterEqual(len(ys), 4)
+        self.assertGreaterEqual(len(zs), 3)
+
 
 if __name__ == "__main__":
     unittest.main()
