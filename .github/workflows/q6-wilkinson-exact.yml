@@ -4,6 +4,8 @@ on:
     paths:
       - "scripts/audits/q6_wilkinson_exact.py"
       - "scripts/audits/test_q6_wilkinson_exact.py"
+      - "scripts/audits/benchmark_q6_wilkinson.py"
+      - "scripts/audits/benchmark_q6_wilkinson.py"
       - "scripts/audits/q6_exact_block_ldlt.py"
       - ".github/workflows/q6-wilkinson-exact.yml"
   push:
@@ -27,10 +29,15 @@ jobs:
       - name: Test exact Wilkinson kernel against independent block LDLT
         working-directory: scripts/audits
         run: python test_q6_wilkinson_exact.py
-      - name: Upload source and test log
+      - name: Progressive exact benchmark on Q6 principal blocks
+        working-directory: scripts/audits
+        run: python benchmark_q6_wilkinson.py
+      - name: Upload source, tests, and benchmark
+
         uses: actions/upload-artifact@v4
         with:
           name: q6-wilkinson-exact-prototype
           path: |
             scripts/audits/q6_wilkinson_exact.py
             scripts/audits/test_q6_wilkinson_exact.py
+            q6_wilkinson_benchmark.json
