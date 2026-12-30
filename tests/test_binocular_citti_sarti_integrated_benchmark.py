@@ -1,0 +1,47 @@
+import unittest
+import numpy as np
+
+from scripts.audits.binocular_citti_sarti_integrated_benchmark import (
+    run,
+    disparity_at,
+)
+
+
+class IntegratedBinocularCittiSartiTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.result = run()
+
+    def test_horopter_pair_has_negligible_endpoint_disparity(self):
+        pair = self.result["horopter_pair"]
+        self.assertLess(np.linalg.norm(pair["source_disparity"]), 1e-10)
+        self.assertLess(np.linalg.norm(pair["target_disparity"]), 1e-8)
+
+    def test_off_horopter_pair_has_larger_disparity(self):
+        h = np.linalg.norm(self.result["horopter_pair"]["target_disparity"])
+        o = np.linalg.norm(self.result["off_horopter_pair"]["target_disparity"])
+        self.assertGreater(o, h + 1e-5)
+
+    def test_panum_gate_attenuates_monocular_baseline(self):
+        for key in ("horopter_pair", "off_horopter_pair"):
+            pair = self.result[key]
+            self.assertGreater(pair["monocular_product_baseline"], 0.0)
+            self.assertGreaterEqual(pair["binocular_gated_kernel"], 0.0)
+            self.assertLessEqual(
+                pair["binocular_gated_kernel"],
+                pair["monocular_product_baseline"] * (1.0 + 1e-12)
+            )
+
+    def test_eye_swap_and_endpoint_gate_formula(self):
+        self.assertLess(self.result["eye_swap_residual"], 1e-12)
+        self.assertLess(self.result["ratio_formula_residual"], 1e-12)
+
+    def test_monocular_solver_mass_and_density(self):
+        solver = self.result["monocular_solver"]
+        self.assertLess(solver["mass_error"], 1e-12)
+        self.assertGreaterEqual(solver["minimum_density"], -1e-14)
+        self.assertTrue(np.isfinite(solver["boundary_cell_mass_fraction"]))
+
+
+if __name__ == "__main__":
+    unittest.main()
