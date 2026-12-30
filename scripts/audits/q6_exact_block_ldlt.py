@@ -64,6 +64,9 @@ def exact_block_ldlt_inertia(matrix, progress_interval=100):
 
     order = _minimum_degree_order(source)
     inverse_order = {old: new for new, old in enumerate(order)}
+    # The symbolic minimum-degree order must drive numeric elimination too.
+    # Previously it was computed but then discarded: pivots were reselected by
+    # current numerical degree, defeating the fill-reducing ordering.
     rows = [dict() for _ in range(n)]
     for old_i, row in enumerate(source):
         i = inverse_order[old_i]
@@ -71,15 +74,14 @@ def exact_block_ldlt_inertia(matrix, progress_interval=100):
             rows[i][inverse_order[old_j]] = value
     original = [dict(row) for row in rows]
     active = set(range(n))
+    order_position = {new: pos for pos, new in enumerate(range(n))}
     blocks, factors = [], []
     positive = negative = zero = 0
 
     while active:
         diagonal = [i for i in active if rows[i].get(i, 0)]
         if diagonal:
-            p = min(diagonal, key=lambda i: (
-                sum(1 for j, v in rows[i].items()
-                    if j in active and j != i and v), i))
+            p = min(diagonal, key=lambda i: (order_position[i], i))
             d = rows[p][p]
             neighbors = sorted(j for j, v in rows[p].items()
                                if j in active and j != p and v)
@@ -112,10 +114,8 @@ def exact_block_ldlt_inertia(matrix, progress_interval=100):
                 active.clear()
                 break
             p, q = min(pairs, key=lambda ij: (
-                sum(1 for k, v in rows[ij[0]].items()
-                    if k in active and k != ij[0] and v) +
-                sum(1 for k, v in rows[ij[1]].items()
-                    if k in active and k != ij[1] and v), ij))
+                max(order_position[ij[0]], order_position[ij[1]]),
+                order_position[ij[0]], order_position[ij[1]]))
             a, b, c = rows[p].get(p, 0), rows[p].get(q, 0), rows[q].get(q, 0)
             det = a*c - b*b
             if det == 0:
