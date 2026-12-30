@@ -54,7 +54,7 @@ def build_pencil(vectors, eps, mu):
         deltas.append(sp.SparseMatrix(dims[degree],dims[degree-1],
                                       {k:v for k,v in entries.items() if v}))
     gb=metric_blocks(vectors,bases,eps)
-    G0,G1,G2=[gram_matrix(x) for x in gb]
+    G0,G1,G2=[gram_matrix(x) for x in gb[:3]]
     G0i=gram_matrix([[x.inv() for x in gb[0]]])
     D0=sp.SparseMatrix(dims[1],dims[0],{})
     # Build delta_0 too: it is needed by the degree-1 stiffness matrix.
