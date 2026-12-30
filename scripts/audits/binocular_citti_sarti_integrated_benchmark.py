@@ -109,6 +109,65 @@ def parallel_transport_orientation(point, tangent, eye_from, eye_to, fixation):
                       float(np.dot(transported, right_to)))
 
 
+def gnomonic_differential_angle(point, tangent, eye, fixation):
+    """Angle of the differential of the gnomonic chart applied to a 3D tangent."""
+    frame = retinal_frame(eye, fixation)
+    ray = unit(np.asarray(point, float) - np.asarray(eye, float))
+    tangent = np.asarray(tangent, float)
+    tangent = tangent - np.dot(tangent, ray) * ray
+    right, up, forward = frame
+    depth = float(np.dot(ray, forward))
+    if depth <= 1e-12:
+        raise ValueError("point lies on or behind the gnomonic horizon")
+    ddepth = float(np.dot(tangent, forward))
+    x = float(np.dot(ray, right))
+    y = float(np.dot(ray, up))
+    dx = (float(np.dot(tangent, right)) * depth - x * ddepth) / depth**2
+    dy = (float(np.dot(tangent, up)) * depth - y * ddepth) / depth**2
+    if math.hypot(dx, dy) <= 1e-14:
+        raise ValueError("gnomonic differential is degenerate")
+    return math.atan2(dy, dx)
+
+
+def direct_projection_residual(point, tangent, left, right, fixation):
+    """Identify tangent planes by ambient projection from left to right."""
+    ray_l = unit(np.asarray(point, float) - np.asarray(left, float))
+    ray_r = unit(np.asarray(point, float) - np.asarray(right, float))
+    v_l = np.asarray(tangent, float)
+    v_l = unit(v_l - np.dot(v_l, ray_l) * ray_l)
+    projected = v_l - np.dot(v_l, ray_r) * ray_r
+    if np.linalg.norm(projected) <= 1e-14:
+        raise ValueError("direct projection is degenerate")
+    projected = unit(projected)
+    frame_r = retinal_frame(right, fixation)
+    right_r, up_r = local_tangent_basis(ray_r, frame_r)
+    theta_projected = math.atan2(float(np.dot(projected, up_r)),
+                                 float(np.dot(projected, right_r)))
+    v_r = np.asarray(tangent, float)
+    v_r = unit(v_r - np.dot(v_r, ray_r) * ray_r)
+    theta_r = math.atan2(float(np.dot(v_r, up_r)), float(np.dot(v_r, right_r)))
+    return wrap_angle(theta_projected - theta_r)
+
+
+def chart_induced_residual(point, tangent, left, right, fixation):
+    """Compare differential angles in the two gnomonic coordinate charts."""
+    theta_l = gnomonic_differential_angle(point, tangent, left, fixation)
+    theta_r = gnomonic_differential_angle(point, tangent, right, fixation)
+    return wrap_angle(theta_l - theta_r)
+
+
+def compare_tangent_identifications(point, tangent, left, right, fixation):
+    """Return residuals from three distinct tangent-plane identifications."""
+    lc = orientation_transport_at(point, tangent, left, right, fixation, 0.0, 0.0)
+    direct = direct_projection_residual(point, tangent, left, right, fixation)
+    chart = chart_induced_residual(point, tangent, left, right, fixation)
+    return {
+        "levi_civita_residual_rad": lc["left_to_right_residual_rad"],
+        "direct_projection_residual_rad": direct,
+        "gnomonic_chart_residual_rad": chart,
+    }
+
+
 def orientation_transport_at(point, tangent, left, right, fixation,
                              theta_left, theta_right):
     ray_l = unit(np.asarray(point, float) - np.asarray(left, float))
@@ -170,6 +229,28 @@ def evaluate_pair(solution, source, target, left, right, fixation, covariance,
     )**2)
     angular_ratio = math.sqrt(angular_source * angular_target)
     combined = gated * angular_ratio
+    source_methods = compare_tangent_identifications(
+        source, tangent, left, right, fixation
+    )
+    target_methods = compare_tangent_identifications(
+        target, tangent, left, right, fixation
+    )
+    method_width = sigma_orientation_rad
+    method_gates = {}
+    for method in ("levi_civita", "direct_projection", "gnomonic_chart"):
+        rs = source_methods[method + "_residual_rad"]
+        rt = target_methods[method + "_residual_rad"]
+        gs = math.exp(-0.5 * (rs / method_width)**2)
+        gt = math.exp(-0.5 * (rt / method_width)**2)
+        ratio = math.sqrt(gs * gt)
+        method_gates[method] = {
+            "source_gate": gs,
+            "target_gate": gt,
+            "orientation_gate_ratio": ratio,
+            "combined_score": gated * ratio,
+            "combined_to_monocular_ratio": (gated * ratio / baseline
+                                             if baseline > 0 else None),
+        }
     return {
         "monocular_left": kl,
         "monocular_right": kr,
@@ -183,6 +264,9 @@ def evaluate_pair(solution, source, target, left, right, fixation, covariance,
         "gated_to_monocular_ratio": gated / baseline if baseline > 0 else None,
         "panum_to_monocular_ratio": gated / baseline if baseline > 0 else None,
         "source_orientation_transport": source_transport,
+        "source_tangent_identifications": source_methods,
+        "target_tangent_identifications": target_methods,
+        "tangent_identification_gates": method_gates,
         "target_orientation_transport": target_transport,
         "source_orientation_gate": angular_source,
         "target_orientation_gate": angular_target,
