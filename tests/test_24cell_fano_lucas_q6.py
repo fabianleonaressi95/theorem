@@ -17,6 +17,7 @@ class ExactAudit(unittest.TestCase):
         two_i = set(binary_icosahedral_elements())
         self.assertEqual(len(two_i), 120)
         self.assertEqual(len(hurwitz), 24)
+        self.assertEqual(len(hurwitz & two_i), 24)
         self.assertTrue(hurwitz.issubset(two_i))
 
     def test_fano_automorphism_group_order(self):
