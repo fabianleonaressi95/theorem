@@ -11,6 +11,8 @@ on:
     branches:
       - "audit/q6-ab-exact-inertia"
     paths:
+      - "scripts/audits/q6_exact_block_ldlt.py"
+      - "scripts/audits/test_q6_exact_block_ldlt.py"
       - "scripts/audits/q6_freudenthal_ab_exact_inertia.py"
       - "scripts/audits/q6_freudenthal_ab_exact_audit.py"
       - ".github/workflows/q6-ab-exact-inertia.yml"
