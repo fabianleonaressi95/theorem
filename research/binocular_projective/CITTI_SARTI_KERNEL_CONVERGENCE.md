@@ -95,3 +95,43 @@ Domain sensitivity (half-width 3 versus 4) gives interior common-lattice L1=0.01
 ## 7. Next decision gate
 
 Only after separated spatial, angular, and temporal refinement checks are stable should the next module evaluate monocular kernels at the two camera lifts. Binocular compatibility remains a separate factor and must be compared against a monocular baseline.
+
+
+## 8. Measured outcome: independent refinement sweeps (Actions run 52552699199)
+
+**Workflow status: PASS** on commit
+`b5898b9bf160b01f0bdfc6e55069390438f93189`. The three sweeps were run
+independently with the other discretization parameters held fixed as specified
+above. All three report monotone decreases in both adjacent common-grid L1 and
+L2 discrepancies.
+
+| Sweep | L2, level 1→2 | L2, level 2→3 | Moment L2, level 1→2 | Moment L2, level 2→3 | Diagnostic empirical L2 order |
+|---|---:|---:|---:|---:|---:|
+| Spatial (25→33→45) | 0.09685044 | 0.04189141 | 0.00408332 | 0.00343886 | 2.85167 |
+| Angular (20→28→40) | 0.04350353 | 0.02453155 | 0.00032877 | 0.00014281 | 1.65299 |
+| Temporal (dt caps 0.006→0.003→0.0015) | 0.01218062 | 0.00594141 | 0.00021808 | 0.00010858 | 1.03571 |
+
+The reported empirical orders are diagnostics computed from only two adjacent
+differences; they are not established asymptotic orders and must not be used
+as formal convergence rates. In particular, the spatial value is not evidence
+of a second- or third-order theorem.
+
+Mass conservation is at floating-point precision in every sweep: the maximum
+absolute mass errors are 2.22e-16 (spatial), 4.44e-16 (angular), and
+2.22e-16 (temporal). Boundary-cell mass fractions are respectively:
+- spatial: 8.79e-16, 4.11e-20, 5.13e-26;
+- angular: 4.16e-20, 4.11e-20, 4.10e-20;
+- temporal: 7.52e-24, 9.03e-21, 8.07e-20.
+
+**Conclusion (NUMERIC):** the independently varied spatial, angular, and
+temporal discretizations each show decreasing common-grid L1/L2 discrepancies
+over the two tested refinement intervals, with mass conserved to machine
+precision and negligible boundary occupancy. This is substantially stronger
+than the earlier coupled-grid diagnostic and supports numerical stabilization
+of this finite-time, regularized, finite-box computation. It is still not a
+proof of convergence to a continuum kernel: only three levels per axis are
+available, the common-grid comparison includes interpolation, and no
+asymptotic regime or interpolation-error bound has been established. The
+kernel is therefore suitable for the next controlled binocular comparison as
+a **NUMERIC** object, not as an EXACT_CERTIFICATE or a mathematically
+validated continuum Green function.
