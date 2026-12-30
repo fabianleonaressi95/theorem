@@ -1,9 +1,11 @@
 name: 24-cell Fano Lucas Q6 exact audit
 on:
   push:
-    branches: [audit/24cell-fano-lucas-q6]
+    branches:
+      - audit/24cell-fano-lucas-q6
   pull_request:
-    branches: [main]
+    branches:
+      - main
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,9 +17,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: "3.12"
       - name: Install exact algebra dependency
-        run: python -m pip install sympy\n      - name: Run exact tests
+        run: python -m pip install sympy
+      - name: Run exact tests
         run: python -m unittest discover -s tests -p 'test_*.py' -v
       - name: Emit audit ledger
         run: python scripts/audit_24cell_fano_lucas_q6.py
