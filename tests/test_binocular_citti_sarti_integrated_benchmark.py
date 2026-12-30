@@ -70,6 +70,36 @@ class IntegratedBinocularCittiSartiTests(unittest.TestCase):
     def test_oblique_eye_swap_is_invariant(self):
         self.assertLess(self.result["oblique_eye_swap_residual"], 1e-9)
 
+    def test_three_tangent_identifications_are_reported(self):
+        pair = self.result["oblique_pair"]
+        source = pair["source_tangent_identifications"]
+        target = pair["target_tangent_identifications"]
+        methods = ("levi_civita", "direct_projection", "gnomonic_chart")
+        for method in methods:
+            self.assertTrue(np.isfinite(source[method + "_residual_rad"]))
+            self.assertTrue(np.isfinite(target[method + "_residual_rad"]))
+            self.assertGreaterEqual(
+                pair["tangent_identification_gates"][method]["orientation_gate_ratio"],
+                0.0
+            )
+            self.assertLessEqual(
+                pair["tangent_identification_gates"][method]["orientation_gate_ratio"],
+                1.0
+            )
+        self.assertAlmostEqual(
+            source["levi_civita_residual_rad"],
+            pair["source_orientation_transport"]["left_to_right_residual_rad"],
+            places=12
+        )
+
+    def test_tangent_identification_comparison_is_eye_swap_symmetric(self):
+        pair = self.result["oblique_pair"]
+        swapped = self.result["oblique_swapped_pair"]
+        for method in ("levi_civita", "direct_projection", "gnomonic_chart"):
+            a = pair["tangent_identification_gates"][method]["combined_score"]
+            b = swapped["tangent_identification_gates"][method]["combined_score"]
+            self.assertLess(abs(a - b), 1e-8)
+
 
 if __name__ == "__main__":
     unittest.main()
