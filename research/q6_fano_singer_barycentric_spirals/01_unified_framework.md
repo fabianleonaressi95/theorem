@@ -280,11 +280,63 @@ La classificazione delle realizzazioni che producono Tree Grid o Kristall è OPE
 - PR #1931 — T378, baricentri e covarianze della bipiramide eptagonale: https://github.com/fabianleonaressi95/theorem/pull/1931
 - PR #1968 — nota sui vettori baricentrici radiali nella spirale di Teodoro: https://github.com/fabianleonaressi95/theorem/pull/1968
 
+
+## 13. Classificazione esatta delle deformazioni a baricentri fissati
+
+Per un triangolo isoscele con vertice comune O=0, vertici laterali
+\[
+a=r(\cos(\phi-\theta/2),\sin(\phi-\theta/2)),\quad
+b=r(\cos(\phi+\theta/2),\sin(\phi+\theta/2)),
+\]
+il baricentro è
+\[
+g=s(\cos\phi,\sin\phi),\qquad
+s=\frac{2r}{3}\cos(\theta/2).
+\]
+Assumiamo r>0 e 0<theta<pi, così s>0.
+
+**Proposizione (fibra baricentrica isoscele).** Fissato un vettore non nullo g, tutti e soli i triangoli isosceli della forma precedente che hanno baricentro g sono parametrizzati da un unico parametro theta in (0,pi), mediante
+\[
+\phi=\arg(g),\qquad
+r(\theta)=\frac{3|g|}{2\cos(\theta/2)}.
+\]
+
+**Dimostrazione.** L'espressione di g impone s=|g| e la direzione phi=arg(g). Risolvendo s=(2r/3)cos(theta/2) rispetto a r si ottiene la formula. Viceversa, sostituendo tale r nella formula del baricentro si recupera esattamente g. QED.
+
+Per sette baricentri non nulli fissati, se non si impongono vincoli fra i triangoli, il prodotto delle sette fibre è parametrizzato da (0,pi)^7: vi sono sette gradi di libertà reali. Il limite theta→pi non è incluso e corrisponde a r→infinito a baricentro fissato.
+
+### Caso Singer regolare
+
+Se i baricentri soddisfano
+\[
+g_j=s(\cos(\phi_0+2\pi mj/7),\sin(\phi_0+2\pi mj/7)),
+\quad j\in\mathbb Z/7,
+\]
+con s>0 e m in {1,2,3}, la matrice delle distanze è
+\[
+D_{ij}=|g_i-g_j|^2
+=2s^2\left(1-\cos\frac{2\pi m(i-j)}7\right).
+\]
+Poiché m è coprimo con 7, i sette baricentri sono i vertici di un eptagono regolare, con l'ordine ciclico eventualmente permutato.
+
+Ogni triangolo può tuttavia essere deformato indipendentemente:
+\[
+\theta_j\in(0,\pi),\qquad
+r_j=\frac{3s}{2\cos(\theta_j/2)}.
+\]
+I baricentri e la matrice D restano invariati. Se invece si richiede che la rotazione S=R(2pi m/7) porti l'intero triangolo j nel triangolo j+1, allora la congruenza impone theta_j=theta_0 e r_j=r_0 per tutti j. Dunque:
+- **simmetria dei soli baricentri:** sette parametri indipendenti;
+- **simmetria rotazionale dell'intera famiglia di triangoli:** un solo profilo triangolare ripetuto, nessuna deformazione indipendente per indice.
+
+La matrice D descrive la geometria metrica dei sette baricentri, ma non ricostruisce da sola l'incidenza di Fano. L'etichettatura Singer e la struttura delle rette Fano restano dati combinatori separati.
+
+**Stato:** la classificazione della fibra baricentrica isoscele è PROVED sotto le ipotesi dichiarate. L'identificazione di una particolare famiglia Tree Grid o Kristall con questa famiglia resta OPEN.
+
 ## 12. Etichette epistemiche
 
 - **PROVED / EXACT:** definizione e proprietà del quoziente \(\Delta\), fibre di cardinalità 8, equivarianza diagonale di Singer, compatibilità con lo scambio, identità baricentrica sotto le ipotesi date, formule e audit già citati nei PR precedenti.
 - **NUMERIC / CERTIFICATE:** solo i risultati che i rispettivi audit documentano come calcoli esatti o regressioni numeriche; non generalizzare oltre il loro ambito.
 - **CONDITIONAL:** costruzione della famiglia a blocchi \(g_{7k+j}\), subordinata alla scelta dei parametri geometrici.
-- **OPEN:** equivalenza Tree Grid–Kristall, classificazione delle realizzazioni, interpretazione geometrica canonica della mappa Q6→Fano e nuovi intertwining Hodge/teleparalleli.
+- **OPEN:** equivalenza Tree Grid–Kristall, identificazione di tali oggetti con una particolare famiglia della classificazione isoscele, interpretazione geometrica canonica della mappa Q6→Fano e nuovi intertwining Hodge/teleparalleli.
 
 **Nota di integrità:** questo documento consolida risultati e ipotesi di ricerca già discussi; non dichiara che i risultati preesistenti siano stati rieseguiti in questa sessione e non dichiara una nuova verifica Lean o GitHub Actions.
