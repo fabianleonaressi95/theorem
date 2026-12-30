@@ -10,6 +10,10 @@ on:
       - "scripts/audits/q6_b7_common_dual_holonomy_audit.py"
       - "scripts/audits/q6_b7_c7_equivariant_inverse_audit.py"
       - "scripts/audits/q6_b7_c7_gauge_intertwining_audit.py"
+      - "scripts/audits/q6_b7_dual_graph_d0_gauge_audit.py"
+      - "scripts/audits/q6_b7_dual_graph_d1_gauge_audit.py"
+      - "scripts/audits/q6_b7_primal_dual_hodge_star_audit.py"
+      - "scripts/audits/q6_b7_primal_dual_curvature_laplacian_audit.py"
       - "scripts/audits/q6_b7_bgtd_connection_spectrum.py"
       - ".github/workflows/q6-fano-b7-audit.yml"
       - "bibliography/fano-q6-bbgn/21_q6_fibratura_fano_b7.md"
@@ -17,6 +21,7 @@ on:
   push:
     branches:
       - "docs/fano-q6-bbgn-dossier-completion"
+      - "research/q6-b7-dual-gauge-d0-intertwining"
     paths:
       - "scripts/audits/q6_fano_b7_audit.py"
       - "scripts/audits/q6_b7_curved_transport_audit.py"
@@ -25,6 +30,9 @@ on:
       - "scripts/audits/q6_b7_common_dual_holonomy_audit.py"
       - "scripts/audits/q6_b7_c7_equivariant_inverse_audit.py"
       - "scripts/audits/q6_b7_c7_gauge_intertwining_audit.py"
+      - "scripts/audits/q6_b7_dual_graph_d0_gauge_audit.py"
+      - "scripts/audits/q6_b7_dual_graph_d1_gauge_audit.py"
+      - "scripts/audits/q6_b7_primal_dual_hodge_star_audit.py"
       - "scripts/audits/q6_b7_bgtd_connection_spectrum.py"
       - ".github/workflows/q6-fano-b7-audit.yml"
       - "bibliography/fano-q6-bbgn/21_q6_fibratura_fano_b7.md"
@@ -59,6 +67,34 @@ jobs:
         run: python3 scripts/audits/q6_b7_c7_equivariant_inverse_audit.py | tee audits/Q6_B7_C7_EQUIVARIANT_INVERSE.json
       - name: Verify edgewise SO(2) gauge intertwining of C7 fit and BGTD
         run: python3 scripts/audits/q6_b7_c7_gauge_intertwining_audit.py | tee audits/Q6_B7_C7_GAUGE_INTERTWINING.json
+      - name: Verify matrix-level dual graph D0 gauge intertwining
+        run: set -o pipefail; python3 scripts/audits/q6_b7_dual_graph_d0_gauge_audit.py | tee audits/Q6_B7_DUAL_GRAPH_D0_GAUGE.json
+      - name: Verify matrix-level dual cellular D1 gauge intertwining
+        run: set -o pipefail; python3 scripts/audits/q6_b7_dual_graph_d1_gauge_audit.py | tee audits/Q6_B7_DUAL_GRAPH_D1_GAUGE.json
+      - name: Verify primal-dual weighted Hodge-star transpose identities
+        run: set -o pipefail; python3 scripts/audits/q6_b7_primal_dual_hodge_star_audit.py | tee audits/Q6_B7_PRIMAL_DUAL_HODGE_STAR.json
+      - name: Verify primal-dual curvature and weighted Laplacian intertwining
+        run: set -o pipefail; python3 scripts/audits/q6_b7_primal_dual_curvature_laplacian_audit.py | tee audits/Q6_B7_PRIMAL_DUAL_CURVATURE_LAPLACIANS.json
+      - name: Upload primal-dual curvature and Laplacian result
+        uses: actions/upload-artifact@v4
+        with:
+          name: q6-b7-primal-dual-curvature-laplacians
+          path: audits/Q6_B7_PRIMAL_DUAL_CURVATURE_LAPLACIANS.json
+      - name: Upload primal-dual Hodge-star result
+        uses: actions/upload-artifact@v4
+        with:
+          name: q6-b7-primal-dual-hodge-star
+          path: audits/Q6_B7_PRIMAL_DUAL_HODGE_STAR.json
+      - name: Upload dual graph D1 gauge result
+        uses: actions/upload-artifact@v4
+        with:
+          name: q6-b7-dual-graph-d1-gauge
+          path: audits/Q6_B7_DUAL_GRAPH_D1_GAUGE.json
+      - name: Upload dual graph D0 gauge result
+        uses: actions/upload-artifact@v4
+        with:
+          name: q6-b7-dual-graph-d0-gauge
+          path: audits/Q6_B7_DUAL_GRAPH_D0_GAUGE.json
       - name: Upload C7 gauge-intertwining result
         uses: actions/upload-artifact@v4
         with:
@@ -79,3 +115,5 @@ jobs:
         with:
           name: q6-b7-bgtd-fourier-holonomy
           path: audits/Q6_B7_BGTD_FOURIER_HOLONOMY_COMPARISON.json
+
+# Fail-fast is enabled on all numerical audit pipelines above.

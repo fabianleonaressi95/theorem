@@ -416,3 +416,176 @@ Questo controllo distingue tre livelli:
 3. **Cobordi e metriche del fascio:** non sono identificati automaticamente dal precedente intertwiner. La matrice BGTD pubblicata nel relativo script è un fascio di rango due sul complesso primale, con \(D_0\in M_{42\times18}\) e \(D_1\in M_{28\times42}\), mentre il fit appena costruito vive sul grafo duale. Per confrontare i cobordi occorre ancora definire mappe di identificazione degli stalk primali/duali, i trasporti indotti su ogni stalk e verificare le identità di commutazione. Analogamente, l'ortogonalità delle rotazioni \(R(\phi_w)\) preserva la metrica euclidea standard sui singoli stalk \(\mathbb R^2\), ma non certifica l'isometria dei pesi/metriche globali usati nei Laplaciani BGTD.
 
 **Stato epistemico:** il codice fornisce un test numerico esplicito di gauge-intertwining delle 21 matrici di trasporto \(SO(2)\); il risultato è da considerare **NUMERIC_DIAGNOSTIC** fino al completamento CI. L'equivalenza dei complessi di co-catene pesati e l'equivalenza metrica globale restano **OPEN**.
+
+
+
+## 13. Intertwining matriciale del cobordo duale D0
+
+L'audit `scripts/audits/q6_b7_dual_graph_d0_gauge_audit.py` costruisce i cobordi di grafo di rango due sullo scheletro duale comune, con stalk \(\mathbb R^2\) ai 14 vertici e ai 21 spigoli. Gli stalk degli spigoli sono espressi nel frame del vertice di arrivo. Le fasi di gauge \(\phi_w\) ottenute nell'audit spigolo-per-spigolo definiscono matrici ortogonali a blocchi \(G_0\) e \(G_1\), e il controllo CI verifica
+
+\[
+D_{0,\mathrm{BGTD}}G_0=G_1D_{0,C_7},
+\qquad D_0\in M_{42\times28}.
+\]
+
+Il residuo massimo e quello di Frobenius sono inferiori a \(10^{-8}\); sono inoltre controllate le identità ortogonali \(G_0^TG_0=I_{28}\) e \(G_1^TG_1=I_{42}\). L'esito è **NUMERIC_MATRIX_IDENTITY_VERIFIED**: è una verifica numerica di matrici costruite dagli angoli BGTD, non un certificato simbolico degli angoli.
+
+## 14. Intertwining matriciale del cobordo cellulare duale D1
+
+Il duale cellulare di \(B_7\) ha 14 vertici duali, 21 spigoli duali e 9 facce duali. Le nove facce corrispondono ai nove vertici primali. Per fissare senza ambiguità orientazioni e frame, i bordi orientati sono:
+
+\[
+\partial A=\sum_i a_i,\qquad
+\partial B=\sum_i b_i,\qquad
+\partial v_i=a_i-e_i+b_i+e_{i-1}.
+\]
+
+L’orientazione duale indotta dalla superficie inverte i due bordi apicali rispetto alla percorrenza ciclica positiva: \(\partial A=-\sum_i a_i\) e \(\partial B=-\sum_i b_i\); i bordi equatoriali mantengono \(\partial v_i=a_i-e_i+b_i+e_{i-1}\). Per ogni faccia duale si sceglie un vertice duale base: \(U_0\) per \(A\), \(L_0\) per \(B\), e \(U_{i-1}\) per \(v_i\). Ogni stalk di spigolo resta nel frame del suo vertice di arrivo canonico; prima di sommare al cobordo di faccia, il valore viene trasportato lungo il tratto restante del bordo fino al frame base. Questa convenzione determina una matrice
+
+\[
+D_{1,\mathrm{dual}}\in M_{18\times42}(\mathbb R).
+\]
+
+Lo script `scripts/audits/q6_b7_dual_graph_d1_gauge_audit.py` costruisce separatamente la matrice per il fit \(C_7\) e quella per BGTD, quindi verifica
+
+\[
+\boxed{D_{1,\mathrm{BGTD}}G_1=G_2D_{1,C_7}},
+\]
+
+dove \(G_2\) è la somma diretta delle nove rotazioni di gauge nei frame base delle facce. L'audit controlla anche \(G_2^TG_2=I_{18}\), oltre all'ortogonalità di \(G_1\). L'output JSON registra i nove bordi, le lunghezze 7,7,4,...,4 e i residui delle identità.
+
+**Interpretazione corretta.** Insieme alla §13, questo completa l'intertwining gauge-covariante delle due mappe cellulari del complesso duale:
+\[
+\mathbb R^{28}\xrightarrow{D_0}\mathbb R^{42}
+\xrightarrow{D_1}\mathbb R^{18}.
+\]
+Le due identità di intertwining sono compatibili con la curvatura: non si conclude \(D_1D_0=0\). In particolare, la composizione può essere non nulla e il diagramma gauge-commutativo non trasforma automaticamente il sistema curvo in un complesso di co-catene. Il risultato non identifica ancora il complesso duale con il fascio primale BGTD \((18,42,28)\), né dimostra l'isometria dei Laplaciani con pesi globali o l'equivalenza con il modello BBGN completo.
+
+**Stato epistemico:** NUMERIC_MATRIX_IDENTITY_VERIFIED dopo il superamento CI; la dualità combinatoria e le orientazioni sono esatte, mentre i coefficienti delle connessioni e i residui di intertwining sono numerici.
+
+
+## 15. Ponte primale-duale: ricerca vincolata dell'operatore di Hodge
+
+Il duale cellulare di una triangolazione orientata di \(S^2\) scambia le dimensioni dei gradi: il fascio primale BGTD ha dimensioni \((18,42,28)\), mentre il duale ha dimensioni \((28,42,18)\). La dualità cellulare suggerisce due identità di trasposizione pesata. Con \(S_0,S_1,S_2\) mappe di Hodge diagonali per blocchi, una per ogni stalk e della forma \(s_c I_2\), si cercano
+
+\[
+D_{0,\mathrm{dual}}S_2=S_1D_{1,\mathrm{primale}}^T,
+\qquad
+D_{1,\mathrm{dual}}S_1=S_0D_{0,\mathrm{primale}}^T.
+\]
+
+Gli stalk sono identificati mediante le corrispondenze cellulari: facce primali ↔ vertici duali, spigoli ↔ spigoli duali, vertici primali ↔ facce duali. Le basi delle nove facce duali sono scelte in modo coerente con le facce di riferimento usate nella costruzione primale. Le connessioni e gli angoli sono quelli BGTD dello script `q6_b7_bgtd_connection_spectrum.py`; gli operatori primali sono ricostruiti indipendentemente da `b7_bgtd_sheaf_torsion_bridge.py`.
+
+Lo script `scripts/audits/q6_b7_primal_dual_hodge_star_audit.py` usa l’orientazione duale indotta (segno meno sulle due facce apicali) e non assume a priori i pesi: assembla un sistema lineare omogeneo per i 44 scalari (9 in grado 0, 21 in grado 1, 14 in grado 2), imponendo entrambe le identità blocco per blocco. La positività di tutti i coefficienti, la nullità numerica unidimensionale (scala globale) e i residui sono controllati separatamente. Il test è deliberatamente restrittivo: ogni blocco di Hodge è uno scalare positivo per \(I_2\), senza rotazioni aggiuntive né accoppiamenti tra celle.
+
+**Esito del primo test (cobordo duale ottenuto seguendo il bordo):** il sistema non ammette una soluzione scalare positiva esatta con quel particolare \(D_{1,\mathrm{dual}}^{\partial}\) (nullità numerica 0, residuo relativo circa \(4.86\cdot10^{-3}\)). Questo non esclude la dualità Hodge: in presenza di curvatura, il cammino lungo il bordo può differire dal cammino nello star primale per olonomia. La costruzione corretta con trasporto coerente è sviluppata nella §16.
+
+In entrambi i casi non si deduce automaticamente \(D_1D_0=0\): il modello BGTD considerato è curvo e la composizione primale resta l’ostruzione già misurata.
+
+**Stato del test iniziale:** NO_POSITIVE_SCALAR_HODGE_STAR per la scelta di trasporto lungo il bordo; non è un no-go per una dualità Hodge generale.
+
+
+## 16. Hodge dualità primale-duale con orientazione indotta e trasporto coerente
+
+Il primo tentativo numerico della §15 ha mostrato che il cobordo duale ottenuto trasportando ogni coefficiente lungo il resto del bordo della faccia non coincide, in presenza di curvatura, con il trasposto del cobordo primale: i cammini possono differire per olonomia. L'audit ha anche isolato il segno d'orientazione necessario sulle due facce duali apicali. Non si deve confondere quel cobordo di bordo-percorso con il cobordo duale Hodge.
+
+La costruzione corretta del duale Hodge usa, per ogni incidenza vertice-spigolo primale, lo stesso trasporto nello star del vertice che compare in \(D_{0,\mathrm{primale}}\), invertito per passare dal frame dello spigolo al frame del vertice. Il cobordo duale di grado 1 è quindi definito dalla trasposizione pesata:
+\[
+D_{1,\mathrm{dual}}^{H}=S_0D_{0,\mathrm{primale}}^TS_1^{-1}.
+\]
+Questa scelta non è una scorciatoia: esplicita il dato di cammino necessario quando la connessione è curva. La differenza rispetto al cobordo ottenuto seguendo il bordo della faccia è misurata separatamente dallo script.
+
+Per i pesi scalari del fascio BGTD, indicando con \(q_i=q(v_i)\), \(q_A=q_B=3\), e con \(c>0\) una scala globale, la soluzione attesa è:
+\[
+\begin{aligned}
+s_0(A)=s_0(B)&=c, &
+s_0(v_i)&=c\,q_i/3,\\
+s_1(e_i)&=c\,q_iq_{i+1}/3, &
+s_1(a_i)=s_1(b_i)&=c\,q_i,\\
+s_2(U_i)=s_2(L_i)&=c\,q_iq_{i+1}.
+\end{aligned}
+\]
+La relazione \(q_iq_{i+1}/(q_{i-1}q_i)=q_{i+1}/q_{i-1}\) assicura la compatibilità ciclica. L'audit `q6_b7_primal_dual_hodge_star_audit.py` ricava i pesi dal sistema di intertwining, verifica positività e consistenza delle nove scale vertexali, quindi controlla entrambe le identità matriciali e l'ortogonalità di ogni blocco di trasporto.
+
+L'orientazione duale indotta è \(\partial A=-\sum_i a_i\), \(\partial B=-\sum_i b_i\), mentre \(\partial v_i=a_i-e_i+b_i+e_{i-1}\). Con questa convenzione, il segno delle due facce apicali è coerente con il cobordo primale trasposto.
+
+**Distinzione essenziale.** Il cobordo \(D_{1,\mathrm{dual}}^{H}\) è il duale Hodge costruito con i cammini di trasporto primali; il cobordo \(D_{1,\mathrm{dual}}^{\partial}\) costruito lungo il bordo duale è un'altra scelta in presenza di curvatura. La loro differenza non è un errore numerico, ma una diagnostica della dipendenza dal cammino. Il nuovo audit misura
+\(\|D_{1,\mathrm{dual}}^{H}-D_{1,\mathrm{dual}}^{\partial}\|_F\).
+L'equivalenza Hodge primale-duale è verificata solo per il primo operatore e per i pesi esplicitati; non si afferma che la connessione sia piatta o che \(D_1D_0=0\).
+
+**Stato:** la dualità Hodge è da etichettare NUMERIC_MATRIX_IDENTITY_VERIFIED dopo il superamento CI con residui sotto soglia; le formule dei pesi sono algebriche in \(q_i\), mentre gli operatori di trasporto BGTD sono numerici.
+
+
+## 17. Curvatura e Laplaciani pesati nella dualità Hodge
+
+Si considerino gli operatori primali
+\[
+D_{0,p}:C^0_p\to C^1_p,\qquad D_{1,p}:C^1_p\to C^2_p,
+\]
+e le mappe Hodge positive \(S_0,S_1,S_2\) della §16. Gli operatori duali sono
+\[
+D_{0,d}=S_1D_{1,p}^{T}S_2^{-1},\qquad
+D_{1,d}=S_0D_{0,p}^{T}S_1^{-1}.
+\]
+
+### 17.1 Curvatura: trasposizione, non annullamento
+
+Definiamo
+\[
+F_p=D_{1,p}D_{0,p}:C^0_p\to C^2_p,\qquad
+F_d=D_{1,d}D_{0,d}:C^0_d\to C^2_d.
+\]
+Per sostituzione algebrica,
+\[
+\boxed{F_d=S_0F_p^TS_2^{-1}.}
+\]
+La dualità Hodge scambia sorgente e bersaglio e trasporta la curvatura nel suo trasposto pesato. Non ne implica l'annullamento. In particolare, \(F_p\ne0\) è compatibile con le identità Hodge.
+
+### 17.2 Metriche duali indotte e aggiunti
+
+Si parte dalle metriche euclidee primali e si definiscono le metriche duali
+\[
+W_{d,0}=S_2^{-2},\qquad W_{d,1}=S_1^{-2},\qquad
+W_{d,2}=S_0^{-2}.
+\]
+Esse rendono \(S_2,S_1,S_0\) isometrie nei gradi invertiti. Gli aggiunti duali sono
+\[
+D_{0,d}^{*}=W_{d,0}^{-1}D_{0,d}^{T}W_{d,1},\qquad
+D_{1,d}^{*}=W_{d,1}^{-1}D_{1,d}^{T}W_{d,2}.
+\]
+I Laplaciani normali sono
+\[
+\begin{aligned}
+L_{p,0}&=D_{0,p}^{T}D_{0,p},\\
+L_{p,1}&=D_{0,p}D_{0,p}^{T}+D_{1,p}^{T}D_{1,p},\\
+L_{p,2}&=D_{1,p}D_{1,p}^{T}.
+\end{aligned}
+\]
+Definendo analogamente quelli duali con gli aggiunti pesati, le identità attese sono
+\[
+\boxed{
+L_{d,0}=S_2L_{p,2}S_2^{-1},\quad
+L_{d,1}=S_1L_{p,1}S_1^{-1},\quad
+L_{d,2}=S_0L_{p,0}S_0^{-1}.}
+\]
+Sono similitudini: gli spettri coincidono con inversione dei gradi, \(0\leftrightarrow2\), mentre il grado \(1\) resta invariato. La positività dei Laplaciani normali non richiede \(D_{1,p}D_{0,p}=0\).
+
+### 17.3 Audit numerico
+
+Lo script di audit ricostruisce gli operatori BGTD, riusa i pesi positivi della §16, assembla le metriche duali indotte e controlla:
+- l'identità di curvatura \(F_d=S_0F_p^TS_2^{-1}\);
+- l'invarianza della norma di Frobenius pesata della curvatura;
+- le tre similitudini dei Laplaciani;
+- la coincidenza degli spettri ordinati nei gradi invertiti;
+- la consistenza dei pesi vertexali.
+
+L'audit non impone né usa \(D_1D_0=0\), e non identifica il cobordo Hodge con quello ottenuto seguendo il bordo duale.
+
+**Esito CI — NUMERIC_MATRIX_IDENTITY_VERIFIED.** Run 52121108429, commit f99ebb029a6e207dedc465f3989e5ae67a82735d, conclusione `success`. L'artifact `q6-b7-primal-dual-curvature-laplacians` (ID 17980472611) registra:
+- residuo relativo dell'identità di curvatura: \(4.9600\cdot10^{-14}\);
+- differenza tra le norme di curvatura, con la metrica duale indotta: \(6.2528\cdot10^{-13}\);
+- ranghi numerici di \(F_p\) e \(F_d\): entrambi 14;
+- residui delle tre similitudini dei Laplaciani: \(1.4050\cdot10^{-14}\), \(8.7647\cdot10^{-15}\), \(1.7989\cdot10^{-16}\);
+- massimi scarti spettrali nei gradi invertiti: \(5.1159\cdot10^{-12}\), \(3.7517\cdot10^{-12}\), \(1.1937\cdot10^{-12}\).
+
+La curvatura primale ha norma di Frobenius euclidea \(187.1618\), mentre quella duale ha norma euclidea \(5.4705\): non sono confrontabili senza le metriche. La norma duale pesata coincide con quella primale entro il residuo riportato. Nessuna piattezza o condizione \(D_1D_0=0\) è stata dedotta.
