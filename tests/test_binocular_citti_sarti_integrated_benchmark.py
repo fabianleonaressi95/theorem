@@ -21,6 +21,9 @@ class IntegratedBinocularCittiSartiTests(unittest.TestCase):
         h = np.linalg.norm(self.result["horopter_pair"]["target_disparity"])
         o = np.linalg.norm(self.result["off_horopter_pair"]["target_disparity"])
         self.assertGreater(o, h + 1e-5)
+        ratio = self.result["off_horopter_pair"]["gated_to_monocular_ratio"]
+        self.assertGreater(ratio, 0.0)
+        self.assertLess(ratio, 1.0)
 
     def test_panum_gate_attenuates_monocular_baseline(self):
         for key in ("horopter_pair", "off_horopter_pair"):
