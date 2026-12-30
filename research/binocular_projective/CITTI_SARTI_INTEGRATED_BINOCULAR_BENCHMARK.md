@@ -118,3 +118,48 @@ controlled, moderate-disparity case. It does not show that the illustrative
 disagreement is zero in this horizontal planar test; a nontrivial oblique
 scene and a calibrated inter-eye orientation transport remain the next
 geometric audit. No neural or psychophysical validation is claimed.
+
+
+## 8. Oblique segment and spherical orientation transport
+
+For an oblique scene segment, compare the two retinal orientation vectors only
+after identifying their tangent spaces. At a scene endpoint \(P\), let
+\(r_L(P)\) and \(r_R(P)\) be the unit eye rays and let \(v_L(P)\) be the
+left-eye projected segment tangent. The proposed identification is the
+Levi-Civita parallel transport on the unit sphere along the shortest great
+circle from \(r_L(P)\) to \(r_R(P)\). It is implemented as the unique minimal
+3D rotation taking \(r_L\) to \(r_R\), applied to \(v_L\), followed by
+measurement in the right retinal tangent frame.
+
+The transported angular residual is
+\[
+\epsilon_\theta(P)=\operatorname{wrap}
+\left(\theta_{L\to R}^{\rm PT}(P)-\theta_R(P)\right).
+\]
+The reverse transport is also computed. Its signed residual should be the
+negative of the forward residual (up to numerical precision); this is tested
+as a reciprocity identity. This is a geometric convention, not a claim that
+the visual cortex implements this connection.
+
+A second, explicitly proposed gate is
+\[
+A_\theta(P)=\exp\left[-\frac{\epsilon_\theta(P)^2}
+{2\sigma_\theta^2}\right],
+\quad
+R_\theta=\sqrt{A_\theta(X)A_\theta(Y)}.
+\]
+The combined candidate score is
+\[
+K_{\rm bin}^{\rm combined}
+=K_LK_R\sqrt{W_\Sigma(\delta(X))W_\Sigma(\delta(Y))}
+R_\theta.
+\]
+The benchmark uses a deliberately illustrative \(\sigma_\theta=3^\circ\).
+It reports the Panum-only ratio and orientation-only ratio separately so the
+effect of the added angular factor is identifiable.
+
+The new oblique scene target is \((0.015,0.012,0.95)\) m, with the same
+64 mm baseline and 1 m fixation. Tests require a nonzero transported
+orientation residual, reciprocal transport, eye-swap invariance of the
+combined score, and attenuation by the angular gate. The numerical result
+and its epistemic status are appended after the next Actions run.
