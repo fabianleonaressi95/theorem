@@ -163,3 +163,48 @@ The new oblique scene target is \((0.015,0.012,0.95)\) m, with the same
 orientation residual, reciprocal transport, eye-swap invariance of the
 combined score, and attenuation by the angular gate. The numerical result
 and its epistemic status are appended after the next Actions run.
+
+
+## 9. Oblique benchmark outcome (Actions run 52726526799)
+
+**PASS:** the Citti–Sarti workflow completed successfully on commit
+\`3877fc3e902faf90b26eeea833a6d1d5742a1240\`; 22 focused tests passed.
+
+For the oblique target \(Y=(0.015,0.012,0.95)\) m, the two monocular
+orientation directions differ by about \(0.10442\) rad (\(5.98^\circ\)).
+After Levi-Civita transport along the shortest great-circle arc, the
+left-to-right residual is:
+- source endpoint: \(-0.1044223162\) rad;
+- target endpoint: \(-0.1035932397\) rad.
+
+The reverse residuals have the opposite signs, and the maximum reported
+transport-reciprocity residual is exactly zero at the displayed precision.
+The illustrative angular width is \(\sigma_\theta=3^\circ\).
+
+| Oblique case quantity | Measured value |
+|---|---:|
+| Left monocular kernel | 13.84003328 |
+| Right monocular kernel | 13.92214446 |
+| Monocular product baseline | 192.68294257 |
+| Panum-only ratio | 0.26569291 |
+| Orientation-only ratio | 0.13904909 |
+| Combined ratio | 0.03694436 |
+| Panum-only score | 51.19449243 |
+| Panum + orientation score | 7.11854742 |
+| Eye-swap residual (combined score) | below \(10^{-9}\) |
+| Transport reciprocity residual | 0 |
+
+Thus the added orientation gate multiplies the Panum-only score by about
+0.13905, giving a combined attenuation of about 96.31% relative to the
+monocular product. The horopter and horizontal off-horopter controls retain
+orientation ratio 1, as expected for this planar configuration.
+
+**Interpretation: NUMERIC / CONDITIONAL.** The experiment verifies the
+geometry and internal symmetries of the *chosen* Levi-Civita transport and
+Gaussian angular gate on this finite example. It does not prove that the
+visual system uses Levi-Civita transport, that a Gaussian gate is
+physiologically correct, or that \(3^\circ\) is a measured tolerance.
+The next scientific requirement is to compare this connection with
+alternative identifications of the two retinal tangent planes (e.g. direct
+projection and a chart-induced connection) and test stability across
+oblique scene orientations and depths before selecting a binocular law.
