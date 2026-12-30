@@ -76,3 +76,45 @@ The Citti–Sarti Actions workflow now runs this integrated benchmark and its fo
 - The 5 arcmin covariance must be replaced by task- and subject-specific measured data before physiological interpretation.
 - Raw inter-eye orientation disagreement is recorded but not used as a gate. A calibrated orientation-transport law between the two retinal tangent frames remains **OPEN**.
 - The finite-grid kernel is still **NUMERIC**, not an exact Green function. The benchmark does not establish a continuum limit, neural dynamics, or a clinical/physiological Panum law.
+
+
+## 7. Measured outcome (GitHub Actions run 52725712470)
+
+**PASS:** the workflow completed successfully on commit
+\`48e53d97cecb2b4753699904b7f1bee5f6c4f20f\`; the focused suite reports
+19 tests passed.
+
+The controlled comparison used a 64 mm interocular baseline, fixation at
+1.0 m, target horizontal coordinate 0.015 m, and illustrative Panum sigma
+5 arcmin. The horopter target is at depth 0.999775 m; the moderate
+off-horopter target is at depth 0.95 m.
+
+| Quantity | Vieth–Müller horopter | Moderate off-horopter |
+|---|---:|---:|
+| Left monocular kernel | 14.04643180 | 13.96889188 |
+| Right monocular kernel | 14.04643180 | 14.07453343 |
+| Monocular product baseline | 197.30224638 | 196.60563568 |
+| Target horizontal disparity | approximately 0 | 0.003348874 rad |
+| Target Panum gate | 1.000000 | 0.0705954 |
+| Gated / baseline ratio | 1.000000 | 0.2656980 |
+| Binocular gated score | 197.30224638 | 52.23772675 |
+
+The moderate off-horopter disparity is about 11.52 arcmin. Since the source
+is the fixation point, its gate is 1; the endpoint formula therefore gives
+\(\sqrt{0.0705954}=0.2656980\). The proposed gate reduces the product score
+by about 73.43% in this illustrative case, while leaving the horopter pair
+unchanged to numerical precision.
+
+The underlying monocular solve uses a 41 x 41 x 32 grid, 14 time steps,
+mass error \(3.33\times10^{-16}\), and boundary-cell mass fraction
+\(9.80\times10^{-28}\). Eye-swap residual and endpoint-ratio formula residual
+are both zero at the reported precision.
+
+**Interpretation: NUMERIC.** This demonstrates, within the implemented
+finite-grid model, that the two-eye retinal lifts can be evaluated separately
+and that an endpoint Panum gate can attenuate the binocular product in a
+controlled, moderate-disparity case. It does not show that the illustrative
+5 arcmin covariance is physiologically correct. The two eyes' raw orientation
+disagreement is zero in this horizontal planar test; a nontrivial oblique
+scene and a calibrated inter-eye orientation transport remain the next
+geometric audit. No neural or psychophysical validation is claimed.
