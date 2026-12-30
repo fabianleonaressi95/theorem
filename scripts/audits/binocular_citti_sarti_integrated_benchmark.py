@@ -240,12 +240,26 @@ def evaluate_pair(solution, source, target, left, right, fixation, covariance,
     for method in ("levi_civita", "direct_projection", "gnomonic_chart"):
         rs = source_methods[method + "_residual_rad"]
         rt = target_methods[method + "_residual_rad"]
+        reverse_rs = compare_tangent_identifications(
+            source, tangent, right, left, fixation
+        )[method + "_residual_rad"]
+        reverse_rt = compare_tangent_identifications(
+            target, tangent, right, left, fixation
+        )[method + "_residual_rad"]
         gs = math.exp(-0.5 * (rs / method_width)**2)
         gt = math.exp(-0.5 * (rt / method_width)**2)
-        ratio = math.sqrt(gs * gt)
+        reverse_gs = math.exp(-0.5 * (reverse_rs / method_width)**2)
+        reverse_gt = math.exp(-0.5 * (reverse_rt / method_width)**2)
+        forward_ratio = math.sqrt(gs * gt)
+        reverse_ratio = math.sqrt(reverse_gs * reverse_gt)
+        ratio = math.sqrt(forward_ratio * reverse_ratio)
         method_gates[method] = {
-            "source_gate": gs,
-            "target_gate": gt,
+            "source_gate_forward": gs,
+            "target_gate_forward": gt,
+            "source_gate_reverse": reverse_gs,
+            "target_gate_reverse": reverse_gt,
+            "orientation_gate_ratio_forward": forward_ratio,
+            "orientation_gate_ratio_reverse": reverse_ratio,
             "orientation_gate_ratio": ratio,
             "combined_score": gated * ratio,
             "combined_to_monocular_ratio": (gated * ratio / baseline
@@ -363,6 +377,7 @@ def run():
         "horopter_pair": horopter,
         "off_horopter_pair": off,
         "oblique_pair": oblique,
+        "oblique_swapped_pair": swapped_oblique,
         "eye_swap_residual": eye_swap_residual,
         "oblique_eye_swap_residual": oblique_eye_swap_residual,
         "orientation_transport_reciprocity_residual_rad": reciprocity_residual,
