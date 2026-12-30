@@ -84,70 +84,12 @@ def build_pencil(vectors, eps, mu):
     return A, dims[1]
 
 def exact_sparse_inertia(M):
-    """Fraction-free symmetric Bareiss elimination; exact integer pivots.
-
-    A single positive common denominator clears all rational entries.  The
-    signs of successive Bareiss pivot ratios are the exact LDL inertia signs.
-    This avoids repeated rational Schur-complement divisions and denominator
-    explosion.  A nonzero off-diagonal block with zero diagonal pivots is
-    rejected rather than silently mis-certified.
-    """
-    n,m=M.shape
-    if n!=m: raise ValueError("matrix is not square")
-    entries={}; den=sp.Integer(1)
-    for (i,j),v in M.todok().items():
-        q=sp.Rational(v)
-        if q: den=sp.ilcm(den,q.q)
-    for (i,j),v in M.todok().items():
-        q=sp.Rational(v)
-        z=int(q*den)
-        if z: entries[(i,j)]=z
-    rows=[{} for _ in range(n)]
-    for (i,j),v in entries.items(): rows[i][j]=v
-    active=set(range(n)); positive=negative=0
-    prev=1; pivots=[]
-    for step in range(n):
-        candidates=[i for i in active if rows[i].get(i,0)!=0]
-        if not candidates:
-            remaining=list(active)
-            offdiag=any(rows[i].get(j,0)!=0 for i in remaining
-                        for j in rows[i] if j in active and j!=i)
-            if offdiag:
-                raise ArithmeticError("singular 1x1 pivot block; exact 2x2 pivot required")
-            zero=len(active)
-            break
-        p=min(candidates,key=lambda i: sum(1 for j in rows[i]
-                                           if j in active and j!=i and rows[i][j]))
-        d=rows[p][p]
-        ratio_sign=1 if d*prev>0 else -1
-        if ratio_sign>0: positive+=1
-        else: negative+=1
-        pivots.append({"pivot":str(d),"previous_pivot":str(prev),
-                       "sign":ratio_sign})
-        nbr=[j for j in rows[p] if j in active and j!=p and rows[p][j]!=0]
-        vals={j:rows[p][j] for j in nbr}
-        for ii,i in enumerate(nbr):
-            ri=rows[i]
-            for j in nbr[ii:]:
-                numerator=d*ri.get(j,0)-vals[i]*vals[j]
-                q,r=divmod(numerator,prev)
-                if r:
-                    raise ArithmeticError("Bareiss exact-division invariant failed")
-                if q: ri[j]=q; rows[j][i]=q
-                else: ri.pop(j,None); rows[j].pop(i,None)
-        for i in nbr: rows[i].pop(p,None)
-        rows[p].clear(); active.remove(p); prev=d
-        if step and step%100==0:
-            print(f"Bareiss pivots {step}/{n}; active={len(active)}",flush=True)
-    else:
-        zero=0
-    return {"positive":positive,"negative":negative,"zero":zero,
-            "pivot_count":len(pivots),"pivot_signs":[x["sign"] for x in pivots],
-            "method":"fraction-free symmetric Bareiss",
-            "common_denominator":str(den)}
+    """Exact sparse symmetric-indefinite block LDL^T with reconstruction."""
+    from q6_exact_block_ldlt import exact_block_ldlt_inertia
+    return exact_block_ldlt_inertia(M, progress_interval=50)
 
 def main():
-    result={"status":"EXACT_CERTIFICATE","method":"fraction-free symmetric Bareiss inertia over a positive integer scaling",
+    result={"status":"RUNNING","method":"exact sparse symmetric block LDL^T over QQ",
             "degree":1,"endpoints":{}}
     for label,vectors in (("A",exact.A),("B",exact.B)):
         result["endpoints"][label]=[]
@@ -167,6 +109,9 @@ def main():
       "A_right_above_mu":neg("A",1)==6,
       "B_right_below_mu":neg("B",1)==7}
     assert all(result["certified_comparisons"].values()), result["certified_comparisons"]
+    assert all(x["inertia"]["factorization_identity_verified_exactly"] for group in result["endpoints"].values() for x in group)
+    assert all(x["inertia"]["zero"] == 0 for group in result["endpoints"].values() for x in group)
+    result["status"]="EXACT_CERTIFICATE"
     result["crossing_existence"]="EXACT_BY_CONTINUITY_IF_METRIC_PENCIL_IS_CONTINUOUS_AND_POSITIVE_DEFINITE"
     result["uniqueness"]="OPEN: endpoint inertia does not prove a unique crossing"
     Path("audits/Q6_FREUDENTHAL_AB_EXACT_INERTIA.json").write_text(json.dumps(result,indent=2)+"\n")
