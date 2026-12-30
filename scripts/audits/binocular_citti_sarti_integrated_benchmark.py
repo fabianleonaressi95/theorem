@@ -77,7 +77,52 @@ def wrap_angle(a):
     return float((a + np.pi) % (2*np.pi) - np.pi)
 
 
-def evaluate_pair(solution, source, target, left, right, fixation, covariance):
+def parallel_transport_orientation(point, tangent, eye_from, eye_to, frame_to):
+    """Levi-Civita transport along the shortest great-circle arc on S^2."""
+    ray_from = unit(np.asarray(point, float) - np.asarray(eye_from, float))
+    ray_to = unit(np.asarray(point, float) - np.asarray(eye_to, float))
+    tangent_from = np.asarray(tangent, float)
+    tangent_from = unit(tangent_from - np.dot(tangent_from, ray_from) * ray_from)
+    cross = np.cross(ray_from, ray_to)
+    sine = float(np.linalg.norm(cross))
+    cosine = float(np.clip(np.dot(ray_from, ray_to), -1.0, 1.0))
+    if sine <= 1e-14:
+        transported = tangent_from if cosine > 0 else -tangent_from
+    else:
+        axis = cross / sine
+        angle = math.atan2(sine, cosine)
+        transported = (tangent_from * math.cos(angle)
+                       + np.cross(axis, tangent_from) * math.sin(angle)
+                       + axis * np.dot(axis, tangent_from) * (1.0-math.cos(angle)))
+    transported = unit(transported - np.dot(transported, ray_to) * ray_to)
+    right, up, _ = frame_to
+    return math.atan2(float(np.dot(transported, up)),
+                      float(np.dot(transported, right)))
+
+
+def orientation_transport_at(point, tangent, left, right, fixation,
+                             theta_left, theta_right):
+    frame_l = retinal_frame(left, fixation)
+    frame_r = retinal_frame(right, fixation)
+    transported = parallel_transport_orientation(
+        point, tangent, left, right, frame_r
+    )
+    residual = wrap_angle(transported - theta_right)
+    reverse = parallel_transport_orientation(
+        point, tangent, right, left, frame_l
+    )
+    reverse_residual = wrap_angle(reverse - theta_left)
+    return {
+        "left_to_right_transported_angle_rad": transported,
+        "right_measured_angle_rad": float(theta_right),
+        "left_to_right_residual_rad": residual,
+        "right_to_left_residual_rad": reverse_residual,
+        "reciprocity_residual_rad": wrap_angle(residual + reverse_residual),
+    }
+
+
+def evaluate_pair(solution, source, target, left, right, fixation, covariance,
+                  sigma_orientation_rad):
     frame_l = retinal_frame(left, fixation)
     frame_r = retinal_frame(right, fixation)
     gl, hl = retinal_pose_pair(source, target, left, frame_l)
@@ -88,6 +133,21 @@ def evaluate_pair(solution, source, target, left, right, fixation, covariance):
     dt = disparity_at(target, left, right, fixation)
     baseline = kl * kr
     gated = float(binocular_association_kernel(kl, kr, ds, dt, covariance))
+    tangent = np.asarray(target, float) - np.asarray(source, float)
+    source_transport = orientation_transport_at(
+        source, tangent, left, right, fixation, gl[2], gr[2]
+    )
+    target_transport = orientation_transport_at(
+        target, tangent, left, right, fixation, hl[2], hr[2]
+    )
+    angular_source = math.exp(-0.5 * (
+        source_transport["left_to_right_residual_rad"] / sigma_orientation_rad
+    )**2)
+    angular_target = math.exp(-0.5 * (
+        target_transport["left_to_right_residual_rad"] / sigma_orientation_rad
+    )**2)
+    angular_ratio = math.sqrt(angular_source * angular_target)
+    combined = gated * angular_ratio
     return {
         "monocular_left": kl,
         "monocular_right": kr,
@@ -96,8 +156,16 @@ def evaluate_pair(solution, source, target, left, right, fixation, covariance):
         "target_disparity": dt.tolist(),
         "source_gate": float(panum_gate(ds, covariance)),
         "target_gate": float(panum_gate(dt, covariance)),
-        "binocular_gated_kernel": gated,
-        "gated_to_monocular_ratio": gated / baseline if baseline > 0 else None,
+        "binocular_panum_kernel": gated,
+        "panum_to_monocular_ratio": gated / baseline if baseline > 0 else None,
+        "source_orientation_transport": source_transport,
+        "target_orientation_transport": target_transport,
+        "source_orientation_gate": angular_source,
+        "target_orientation_gate": angular_target,
+        "orientation_gate_ratio": angular_ratio,
+        "binocular_panum_orientation_kernel": combined,
+        "combined_to_monocular_ratio": combined / baseline if baseline > 0 else None,
+        "orientation_sigma_rad_illustrative": sigma_orientation_rad,
         "orientation_left_rad": [float(gl[2]), float(hl[2])],
         "orientation_right_rad": [float(gr[2]), float(hr[2])],
         "raw_orientation_disagreement_rad": [
@@ -127,13 +195,15 @@ def run():
     sigma_arcmin = 5.0  # illustrative only; not a universal Panum calibration
     sigma_rad = math.radians(sigma_arcmin / 60.0)
     covariance = np.diag([sigma_rad**2, sigma_rad**2])
+    sigma_orientation_deg = 3.0  # illustrative, not psychophysically calibrated
+    sigma_orientation_rad = math.radians(sigma_orientation_deg)
 
     solution = solve_relative_kernel(
         nx=41, ny=41, ntheta=32, half_width=2.5,
         sigma_xy=0.12, sigma_theta=0.16, final_time=0.08
     )
     horopter = evaluate_pair(solution, source, horopter_target,
-                             left, right, fixation, covariance)
+                             left, right, fixation, covariance, sigma_orientation_rad)
     off = evaluate_pair(solution, source, off_horopter_target,
                         left, right, fixation, covariance)
 
@@ -161,6 +231,8 @@ def run():
             "horopter_target_z_m": float(horopter_target[2]),
             "off_horopter_target_z_m": float(off_horopter_target[2]),
             "panum_sigma_arcmin_illustrative": sigma_arcmin,
+            "orientation_sigma_degrees_illustrative": sigma_orientation_deg,
+            "oblique_target_m": oblique_target.tolist(),
         },
         "monocular_solver": {
             "grid": solution["grid"],
@@ -173,13 +245,16 @@ def run():
         },
         "horopter_pair": horopter,
         "off_horopter_pair": off,
+        "oblique_pair": oblique,
+        "oblique_eye_swap_residual": oblique_eye_swap_residual,
         "eye_swap_residual": eye_swap_residual,
         "ratio_formula_residual": rotation_residual,
         "interpretation": [
             "The monocular product is the no-binocular-gate baseline.",
             "The gated value is the same two-eye product multiplied by symmetric endpoint Panum weights.",
             "The horopter/off-horopter contrast is a controlled geometric demonstration, not psychophysical validation.",
-            "Raw orientation disagreement is reported but is not yet used as a gate; calibrated inter-eye orientation transport remains open.",
+            "Orientation is compared by Levi-Civita parallel transport along the shortest great-circle arc between the two eye rays at each endpoint.",
+            "The orientation gate is an illustrative Gaussian on the transported angular residual, not a physiological law.",
             "The illustrative 5 arcmin sigma must be replaced by subject/task-specific measured tolerance."
         ],
     }
