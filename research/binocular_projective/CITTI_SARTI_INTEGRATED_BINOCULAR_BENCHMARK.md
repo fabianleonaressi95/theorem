@@ -55,7 +55,7 @@ The ratio \(K_{\mathrm{bin}}/(K_LK_R)\) isolates the effect of binocular gating 
 
 ## 4. Controlled geometric contrast
 
-The benchmark compares a pair whose target lies on the ideal symmetric Vieth–Müller circle with a target at the same horizontal eccentricity but displaced in depth off that circle. The source is the fixation point. The Panum width is set to an explicitly illustrative 5 arcmin in both tangent-chart coordinates; this is a numerical demonstration parameter, not a universal or empirically calibrated tolerance.
+The benchmark compares a pair whose target lies on the ideal symmetric Vieth–Müller circle with a target at the same horizontal eccentricity but displaced in depth off that circle (target depth 0.95 m versus approximately 1.00 m on the horopter). The source is the fixation point. The Panum width is set to an explicitly illustrative 5 arcmin in both tangent-chart coordinates; this is a numerical demonstration parameter, not a universal or empirically calibrated tolerance.
 
 Reported quantities include each eye's monocular kernel, their product baseline, source/target disparities and gate weights, gated score, attenuation ratio, raw inter-eye orientation differences, solver mass error, minimum density, and boundary occupancy. Eye-swap and gate-ratio identities are tested.
 
