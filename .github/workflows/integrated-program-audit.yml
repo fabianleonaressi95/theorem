@@ -1,0 +1,55 @@
+name: Integrated Adiprasito-Giesler-Kim-Pellis-Rizzo-Frolov-Kerr Audit
+
+on:
+  push:
+    branches:
+      - "research/integrated-adiprasito-giesler-kim-pellis-rizzo"
+    paths:
+      - "research/integrated_program/**"
+      - "scripts/audits/adiprasito_s6_track_a_b_fh_audit.py"
+      - "scripts/audits/giesler_hesse_elliptic_certificate.py"
+      - "scripts/audits/q6_square_triangulation_symmetry_audit.py"
+      - "scripts/audits/spinor_720_and_supergolden_audit.py"
+      - "scripts/audits/BLACK_HOLE_PARITY_INVARIANTS.py"
+      - "scripts/audits/KERR_FROLOV_SYMBOLIC_CERTIFICATE.py"
+      - "scripts/audits/MOBIUS_KERR_SPINOR_CERTIFICATE.py"
+      - ".github/workflows/integrated-program-audit.yml"
+  pull_request:
+    branches:
+      - "main"
+
+jobs:
+  integrated-certificates:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python dependencies
+        run: python -m pip install --upgrade pip && pip install sympy numpy mpmath pytest
+
+      - name: Run Adiprasito Track A/B f-h audit
+        run: python3 scripts/audits/adiprasito_s6_track_a_b_fh_audit.py
+
+      - name: Run Giesler Hesse elliptic certificate
+        run: python3 scripts/audits/giesler_hesse_elliptic_certificate.py
+
+      - name: Run Q6 square triangulation symmetry audit
+        run: python3 scripts/audits/q6_square_triangulation_symmetry_audit.py
+
+      - name: Run 720-degree spinor and supergolden audit
+        run: python3 scripts/audits/spinor_720_and_supergolden_audit.py
+
+      - name: Run Black Hole parity invariants certificate
+        run: python3 scripts/audits/BLACK_HOLE_PARITY_INVARIANTS.py
+
+      - name: Run Kerr-Frolov symbolic certificate
+        run: python3 scripts/audits/KERR_FROLOV_SYMBOLIC_CERTIFICATE.py
+
+      - name: Run Mobius-Kerr-Spinor mapping torus certificate
+        run: python3 scripts/audits/MOBIUS_KERR_SPINOR_CERTIFICATE.py
