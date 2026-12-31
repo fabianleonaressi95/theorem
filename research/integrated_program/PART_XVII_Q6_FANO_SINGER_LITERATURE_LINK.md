@@ -1,0 +1,24 @@
+# Part XVII — Cross-reference to the Q6–Fano–Singer literature audit
+
+**Companion repository:** [fabianleonaressi95/BBGN-Research, PR #57](https://github.com/fabianleonaressi95/BBGN-Research/pull/57)  
+**Master geometry note:** [PART_XVII_Q6_FANO_SINGER_ANISOTROPIC_MASTER_GEOMETRY.md](https://github.com/fabianleonaressi95/BBGN-Research/blob/research/master-q6-majorana-psu-mobius-integration/geometry/master_integration/PART_XVII_Q6_FANO_SINGER_ANISOTROPIC_MASTER_GEOMETRY.md)  
+**Annotated bibliography:** [PART_XVII_LITERATURE_REVIEW_Q6_FANO_SINGER_MAJORANA_MOBIUS_FLUID_KERR.md](https://github.com/fabianleonaressi95/BBGN-Research/blob/research/master-q6-majorana-psu-mobius-integration/references/PART_XVII_LITERATURE_REVIEW_Q6_FANO_SINGER_MAJORANA_MOBIUS_FLUID_KERR.md)
+
+This file is the cross-repository index for Part XVII. The full literature analysis and the Singer/Q6 exact audit live in BBGN-Research to keep the BBGN geometry dossier and its source bibliography together.
+
+## Mathematical points imported into this repository
+
+1. **Singer/Fano:** Singer's 1938 construction gives a regular cyclic action on the seven points of PG(2,2), with cyclic difference set D={0,1,3}.
+2. **Real representation:** the regular C7 permutation representation on R7 decomposes as 1⊕2⊕2⊕2. The corresponding four real projectors are defined on the seven-point permutation module, not on the six coordinate axes of Q6.
+3. **Q6 compatibility obstruction:** for the explicit GF(2) generator S, S^7=I and the seven nonzero vectors form one Fano orbit, but S(e3)=e1+e2. Hence Singer does not preserve standard Q3 Hamming adjacency, and S⊕S does not preserve standard Q6 adjacency.
+4. **Hodge:** for a curved connection, d_nabla^2=F_nabla wedge; a twisted covariant derivative is not automatically a cochain differential. Use the complete degree-k Hodge Laplacian.
+5. **Majorana:** a linear involution or a unitary intertwiner of involutions is not by itself a Majorana reality structure; antilinearity, Clifford covariance, signature and the square of charge conjugation must be checked.
+6. **Möbius/fluid/Kerr:** distinguish the already specified transverse reversal from a bare sheet swap; separate conservative action from two-sheet dissipation; use Israel for non-null shells and Barrabès–Israel for null shells.
+
+## Status and scope
+
+- Singer/Fano finite geometry and the standard representation-theoretic facts: **SOURCE-ESTABLISHED**.
+- Explicit failure of Singer to preserve the standard Q6 cube graph: **EXACT_CERTIFICATE** in BBGN-Research PR #57.
+- Canonical Fano-to-Q6 transfer, Singer-derived six-axis metric, curved Hodge complex, physical Majorana identification, common gauge-fluid-Cartan action, and exact rotating Möbius–Kerr matching: **OPEN / CONDITIONAL**, not promoted by bibliography alone.
+
+Do not infer that the full master programme is proved from the finite obstruction certificate. The certificate is a precise compatibility boundary: any future Fano–Q6 bridge must state a new carrier or map rather than silently treating Singer as a symmetry of the standard cube graph.
