@@ -1,0 +1,59 @@
+name: Q6 A-B exact rational endpoint inertia
+on:
+  push:
+    branches:
+      - audit/q6-ab-exact-inertia
+    paths:
+      - "scripts/audits/q6_freudenthal_ab_exact_audit.py"
+      - "scripts/audits/q6_freudenthal_ab_exact_inertia.py"
+      - "scripts/audits/q6_freudenthal_ab_charpoly_inertia.py"
+      - "scripts/audits/q6_exact_block_ldlt.py"
+      - "scripts/audits/test_q6_exact_block_ldlt.py"
+      - "scripts/audits/test_q6_charpoly_inertia.py"
+      - ".github/workflows/q6-ab-exact-inertia.yml"
+  workflow_dispatch:
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install only the dependencies required by exact regressions
+        run: python -m pip install sympy python-flint
+      - name: Compile every Q6 exact-inertia module
+        run: |
+          python -m py_compile \
+            scripts/audits/q6_freudenthal_ab_exact_audit.py \
+            scripts/audits/q6_freudenthal_ab_exact_inertia.py \
+            scripts/audits/q6_freudenthal_ab_charpoly_inertia.py \
+            scripts/audits/q6_exact_block_ldlt.py \
+            scripts/audits/test_q6_exact_block_ldlt.py \
+            scripts/audits/test_q6_charpoly_inertia.py
+      - name: Run exact rational LDLT regression
+        working-directory: scripts/audits
+        run: python test_q6_exact_block_ldlt.py
+      - name: Run characteristic-polynomial regression against LDLT
+        working-directory: scripts/audits
+        run: python test_q6_charpoly_inertia.py
+  exact-endpoints:
+    if: github.event_name == 'workflow_dispatch'
+    needs: preflight
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install sympy python-flint
+      - name: Exact Q6 A/B endpoint inertia from integer characteristic polynomials
+        working-directory: scripts/audits
+        run: python q6_freudenthal_ab_charpoly_inertia.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: q6-ab-charpoly-exact-inertia
+          path: audits/Q6_FREUDENTHAL_AB_CHARPOLY_INERTIA.json
+          if-no-files-found: error

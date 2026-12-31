@@ -1,0 +1,25 @@
+name: Q6 exact inertia regression tests
+on:
+  push:
+    branches:
+      - test/q6-exact-inertia-regression-suite
+    paths:
+      - "scripts/audits/q6_exact_block_ldlt.py"
+      - "scripts/audits/test_q6_exact_block_ldlt.py"
+      - "scripts/audits/test_q6_exact_block_ldlt_regression.py"
+      - ".github/workflows/q6-exact-inertia-regression.yml"
+  workflow_dispatch:
+jobs:
+  exact-inertia-regressions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install sympy
+      - name: Existing exact LDLT unit tests
+        run: python scripts/audits/test_q6_exact_block_ldlt.py
+      - name: Exact rational congruence and pivot regression tests
+        run: python scripts/audits/test_q6_exact_block_ldlt_regression.py

@@ -1,0 +1,32 @@
+name: Q6 A-B fraction-free exact inertia
+on:
+  push:
+    branches:
+      - audit/q6-ab-exact-inertia
+    paths:
+      - "scripts/audits/q6_fraction_free_symmetric_inertia.py"
+      - "scripts/audits/test_q6_fraction_free_inertia.py"
+      - "scripts/audits/q6_freudenthal_ab_hodge_split_inertia.py"
+      - ".github/workflows/q6-fraction-free-inertia.yml"
+  workflow_dispatch:
+jobs:
+  fraction-free-inertia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --upgrade pip sympy
+      - name: Reference rational 1x1/2x2 LDLT regression
+        run: python scripts/audits/test_q6_exact_block_ldlt.py
+      - name: Fraction-free Bareiss inertia regression against rational LDLT
+        run: python scripts/audits/test_q6_fraction_free_inertia.py
+      - name: Exact Q6 A/B endpoint inertia using fraction-free congruence
+        run: python scripts/audits/q6_freudenthal_ab_hodge_split_inertia.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: q6-ab-fraction-free-exact-inertia
+          path: audits/Q6_FREUDENTHAL_AB_HODGE_SPLIT_INERTIA.json
+          if-no-files-found: error
