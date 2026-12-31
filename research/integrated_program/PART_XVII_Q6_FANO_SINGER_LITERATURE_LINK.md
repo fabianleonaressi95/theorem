@@ -22,3 +22,16 @@ This file is the cross-repository index for Part XVII. The full literature analy
 - Canonical Fano-to-Q6 transfer, Singer-derived six-axis metric, curved Hodge complex, physical Majorana identification, common gauge-fluid-Cartan action, and exact rotating Möbius–Kerr matching: **OPEN / CONDITIONAL**, not promoted by bibliography alone.
 
 Do not infer that the full master programme is proved from the finite obstruction certificate. The certificate is a precise compatibility boundary: any future Fano–Q6 bridge must state a new carrier or map rather than silently treating Singer as a symmetry of the standard cube graph.
+
+
+## Part XVII-B — Explicit Fano incidence refinement
+
+The companion dossier now defines Q6=V⊕V* with point-line incidence φ(v)=0. It refines the mixed 49 states into 21 incident flags and 28 nonincident pairs:
+\[
+64=1+7+7+21+28.
+\]
+The Singer difference set D={0,1,3} gives the explicit incidence matrix N_ij, with NN^T=2I+J and det(N)=24. The contragredient GL(3,2) action (v,φ)↦(gv,g^{-T}φ) preserves the pairing; the audit exhausts all 168 group elements.
+
+See [BBGN-Research Part XVII-B dossier](https://github.com/fabianleonaressi95/BBGN-Research/blob/research/master-q6-majorana-psu-mobius-integration/geometry/master_integration/PART_XVII_B_EXPLICIT_FANO_INCIDENCE_Q6_V_DUAL.md) and [exact certificate](https://github.com/fabianleonaressi95/BBGN-Research/blob/research/master-q6-majorana-psu-mobius-integration/certificates/PART_XVII_B_FANO_INCIDENCE_Q6_AUDIT.py). CI run [#53009092257](https://github.com/fabianleonaressi95/BBGN-Research/actions/runs/53009092257) passed.
+
+This resolves the point/dual-line incidence definition, not the B7-to-Q6 chain map, 64→60 reduction, or transport intertwiner. Those remain OPEN.
