@@ -35,3 +35,12 @@ The Singer difference set D={0,1,3} gives the explicit incidence matrix N_ij, wi
 See [BBGN-Research Part XVII-B dossier](https://github.com/fabianleonaressi95/BBGN-Research/blob/research/master-q6-majorana-psu-mobius-integration/geometry/master_integration/PART_XVII_B_EXPLICIT_FANO_INCIDENCE_Q6_V_DUAL.md) and [exact certificate](https://github.com/fabianleonaressi95/BBGN-Research/blob/research/master-q6-majorana-psu-mobius-integration/certificates/PART_XVII_B_FANO_INCIDENCE_Q6_AUDIT.py). CI run [#53009092257](https://github.com/fabianleonaressi95/BBGN-Research/actions/runs/53009092257) passed.
 
 This resolves the point/dual-line incidence definition, not the B7-to-Q6 chain map, 64→60 reduction, or transport intertwiner. Those remain OPEN.
+
+
+## Part XVII-C — B7 into the halved-Q6 clique complex
+
+A further companion dossier constructs an explicit injective simplicial embedding of B7 into the clique complex of the halved Q6 graph (even-parity states with Hamming-distance-2 edges). It preserves the 9 vertices, 21 edges and 14 triangular faces, and its oriented fundamental 2-cycle is certified. This is a derived diagonal/clique carrier, not the standard cubical Q6 complex.
+
+There is a fixed-point obstruction to making this embedding C7-equivariant under the chosen natural Singer action: the B7 rotation fixes two apices, while the point/dual Singer action on V⊕V* fixes only zero. Therefore the explicit embedding is non-equivariant; Fano incidence compatibility remains OPEN.
+
+Dossier: [PART_XVII_C_B7_HALVED_Q6_SIMPLICIAL_EMBEDDING.md](https://github.com/fabianleonaressi95/BBGN-Research/blob/research/master-q6-majorana-psu-mobius-integration/geometry/master_integration/PART_XVII_C_B7_HALVED_Q6_SIMPLICIAL_EMBEDDING.md).
