@@ -156,8 +156,7 @@ check(gm(II,II)==MINUS,"Spin^c determinant of that holonomy equals the Q6 Wilson
 gauge={v:sum((j+1)*v[j] for j in range(N))%2 for v in vertices}
 ag=[a[k]^gauge[u]^gauge[v] for k,(u,v,axis) in enumerate(edges)]
 check(sum(ag[e] for e in loop)%2==loop_parity,"Q6 Wilson character is gauge invariant")
-for q in squares:
-    check(sum(ag[e] for e in q)%2==sum(a[e] for e in q)%2,
-          "Q6 square curvature is gauge invariant")
+check(all(sum(ag[e] for e in q)%2==sum(a[e] for e in q)%2 for q in squares),
+      "all Q6 square curvatures are gauge invariant")
 print("LIMIT: this is a Spin^c representation-theoretic intertwiner candidate.")
 print("LIMIT: canonical/Fano-invariant defect selection and DQI circuit realization remain OPEN.")
