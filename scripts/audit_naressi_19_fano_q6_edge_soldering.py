@@ -63,7 +63,7 @@ def run():
     print("PASS: all three conductance channels are J-odd.")
     print("PASS: the three channels transform covariantly under all six A-coordinate permutations.")
     print("PASS: conductances remain positive on the open L1 parameter ball.")
-    print("PASS: the S3-invariant sum channel has four distinct pair responses; it is not uniform.")
+    print("PASS: the S3-invariant sum channel has two values on canonical even-parity representatives; reversing pair orientation gives their negatives.")
     print("OBSTRUCTION: A4 and the selected S3 generate S4; no simultaneous 3 <-> 3' S4 intertwiner.")
     print("STATUS: coframe-to-edge map exact; absolute Fano-to-coframe frame still requires an oriented marked flag.")
 if __name__=="__main__": run()
