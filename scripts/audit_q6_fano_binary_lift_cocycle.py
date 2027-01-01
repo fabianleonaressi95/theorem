@@ -172,7 +172,8 @@ def audit():
       "epistemic":{
         "local_binary_double_cover_and_nonsplitting":"EXACT_CERTIFICATE",
         "Fano_cocycle_lift_central_defect_for_chosen_section":"EXACT_CERTIFICATE",
-        "global_cohomology_class_independence_of_section":"OPEN",
+        "action_groupoid_obstruction_class_nontriviality":"EXACT_CERTIFICATE",
+        "canonical_section_independent_cocycle_representative":"OPEN",
         "canonical_Fano_line_and_global_2O_lift":"OPEN",
         "B7_T381_chain_level_torsion_equivalence":"OPEN"
       }
