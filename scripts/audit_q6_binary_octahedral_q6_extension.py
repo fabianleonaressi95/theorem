@@ -125,10 +125,41 @@ def verify_group():
 
 # The following lattice checks use the already-defined Q8 connection and
 # central face correction from GEOM-BB-20, but permit arbitrary 2O vertex gauges.
-from scripts.audit_q6_quaternion_q8_central_bianchi import (
-    CHANNELS, NEXT, EDGES, FACES, CUBES, VERTICES, I as QI,
-    link as q8_link, central_2cochain as q8_B,
-)
+# Self-contained Q6 cell and Q8 background definitions.  This audit is
+# executable as a file (python scripts/...) without importing a sibling script.
+from itertools import combinations as _combinations
+
+QI=(1,0,0,0)
+QNEG_I=(-1,0,0,0)
+Q_I=(0,1,0,0)
+Q_J=(0,0,1,0)
+Q_K=(0,0,0,1)
+CHANNELS={"L":(0,1,2),"R":(3,4,5)}
+NEXT={0:1,1:2,2:0,3:4,4:5,5:3}
+LIFTS={"L":(Q_I,Q_J,Q_K),"R":(Q_I,Q_J,Q_K)}
+VERTICES=tuple(range(64))
+
+def _cells(k):
+    out=[]
+    for free in _combinations(range(6),k):
+        fixed=[d for d in range(6) if d not in free]
+        for bits in range(1 << len(fixed)):
+            base=sum(((bits>>j)&1)<<d for j,d in enumerate(fixed))
+            out.append((base,free))
+    return tuple(out)
+
+EDGES,FACES,CUBES=_cells(1),_cells(2),_cells(3)
+
+def q8_link(channel,direction,base):
+    axes=CHANNELS[channel]
+    if direction not in axes or not ((base >> NEXT[direction]) & 1):
+        return QI
+    return LIFTS[channel][axes.index(direction)]
+
+def q8_B(channel,base,a,b):
+    if channel=="L" and (a,b)==(0,1) and ((base>>2)&1): return QNEG_I
+    if channel=="R" and (a,b)==(3,4) and ((base>>5)&1): return QNEG_I
+    return QI
 
 def lift_q8(q):
     return tuple((4*c,0) for c in q)
