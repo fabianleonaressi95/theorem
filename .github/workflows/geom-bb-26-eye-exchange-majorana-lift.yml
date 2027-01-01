@@ -1,0 +1,27 @@
+name: GEOM-BB-26 eye exchange Majorana lift
+on:
+  push:
+    paths:
+      - "research/GEOM_BB_26_EYE_EXCHANGE_MAJORANA_LIFT.md"
+      - "scripts/audit_geom_bb_26_eye_exchange_majorana_lift.py"
+      - "tests/test_geom_bb_26_eye_exchange_majorana_lift.py"
+      - ".github/workflows/geom-bb-26-eye-exchange-majorana-lift.yml"
+  pull_request:
+    paths:
+      - "research/GEOM_BB_26_EYE_EXCHANGE_MAJORANA_LIFT.md"
+      - "scripts/audit_geom_bb_26_eye_exchange_majorana_lift.py"
+      - "tests/test_geom_bb_26_eye_exchange_majorana_lift.py"
+      - ".github/workflows/geom-bb-26-eye-exchange-majorana-lift.yml"
+  workflow_dispatch:
+jobs:
+  exact-eye-exchange:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact matrix audit
+        run: python scripts/audit_geom_bb_26_eye_exchange_majorana_lift.py
+      - name: Run GEOM-BB-26 tests
+        run: python -m unittest discover -s tests -p 'test_geom_bb_26_eye_exchange_majorana_lift.py' -v
