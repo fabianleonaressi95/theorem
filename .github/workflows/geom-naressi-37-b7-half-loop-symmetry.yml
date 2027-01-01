@@ -1,0 +1,32 @@
+name: GEOM-NARESSI-37 B7 half-loop symmetry
+
+on:
+  push:
+    paths:
+      - "scripts/audits/geom_naressi_37_b7_half_loop_symmetry.py"
+      - "tests/test_geom_naressi_37_b7_half_loop_symmetry.py"
+      - "scripts/audits/geom_naressi_36_b7_kato_audit.py"
+      - "scripts/audits/b7_covariant_cartan_sheaf_connection.py"
+      - "scripts/audits/b7_bgtd_sheaf_torsion_bridge.py"
+      - "scripts/audits/b7_intrinsic_sheaf_exact_verify.py"
+      - ".github/workflows/geom-naressi-37-b7-half-loop-symmetry.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/geom_naressi_37_b7_half_loop_symmetry.py"
+      - "tests/test_geom_naressi_37_b7_half_loop_symmetry.py"
+      - "scripts/audits/geom_naressi_36_b7_kato_audit.py"
+      - "scripts/audits/b7_covariant_cartan_sheaf_connection.py"
+      - "scripts/audits/b7_bgtd_sheaf_torsion_bridge.py"
+      - "scripts/audits/b7_intrinsic_sheaf_exact_verify.py"
+      - ".github/workflows/geom-naressi-37-b7-half-loop-symmetry.yml"
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install numpy pytest
+      - run: python scripts/audits/geom_naressi_37_b7_half_loop_symmetry.py
+      - run: python -m pytest -q tests/test_geom_naressi_37_b7_half_loop_symmetry.py
