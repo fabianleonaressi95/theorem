@@ -184,13 +184,13 @@ def audit_css_transport():
     # U_H Z_4 U_H^dagger = X_5 X_0 -> E_5 X_L.
     # It anticommutes with S_5, hence is not in the CSS normalizer.
     image_Z4 = (lx, errors[4])  # X-mask, Z-mask
-    assert parity((image_Z4[0] & checks[4])) == 1
+    assert parity((image_Z4[1] & checks[4])) == 1
 
     # U_H Z_0 U_H^dagger = X_4 X_5 -> E_4 E_5.
     # This changes the S_4 and S_5 syndromes.
     image_Z0 = (0, errors[3] ^ errors[4])
-    assert parity(image_Z0[0] & checks[3]) == 1
-    assert parity(image_Z0[0] & checks[4]) == 1
+    assert parity(image_Z0[1] & checks[3]) == 1
+    assert parity(image_Z0[1] & checks[4]) == 1
 
     # U_H X_M U_H^dagger=-Z_4 -> -S_4, while
     # U_H Z_M U_H^dagger=-X_4X_5 -> -E_4E_5.
