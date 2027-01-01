@@ -27,7 +27,7 @@ def a_index(x):
 
 
 def baseline(a):
-    return sp.Matrix([(-1) ** ((a >> i) & 1) for i in range(3)]) / SQRT3
+    return sp.Matrix([2 * ((a >> i) & 1) - 1 for i in range(3)]) / SQRT3
 
 
 def skew(v):
@@ -97,11 +97,11 @@ def perm_matrix(p):
 
 
 def permute_a(a, p):
-    signs = [(-1) ** ((a >> i) & 1) for i in range(3)]
+    signs = [2 * ((a >> i) & 1) - 1 for i in range(3)]
     new_signs = [None] * 3
     for j in range(3):
         new_signs[p[j]] = signs[j]
-    return sum((0 if s == 1 else 1) << i for i, s in enumerate(new_signs))
+    return sum((1 if s == 1 else 0) << i for i, s in enumerate(new_signs))
 
 
 def permute_vertex(x, p):
