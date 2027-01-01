@@ -91,6 +91,81 @@ A twist wall, vortex line and half-turn/nematic twist are meaningful candidate d
 \]
 but the map (\Phi), its domain/codomain, and its equivariance conditions still need construction. The Möbiuson–Q6 compatibility remains **OPEN**.
 
+
+## 1B. Möbiusons — central topological/defect sector (not a synonym for Majorana)
+
+The Möbiuson sector is a **separate physical/topological object** coupled to the Majorana and Q6 constructions through transport and monodromy. It must not be collapsed into either a Majorana zero mode, a canonical boson, or a literal discretized Möbius strip.
+
+### Order parameter and defect class
+
+For a uniaxial nematic director, the physical orientation is head-tail invariant:
+\[
+n\in S^2,\qquad n\sim -n.
+\]
+The order-parameter space is therefore
+\[
+\mathcal N=S^2/(n\sim -n)=\mathbb{RP}^2,
+\qquad \pi_1(\mathbb{RP}^2)=\mathbb Z_2.
+\]
+A loop in the nontrivial homotopy class lifts to a path in (S^2) beginning at (n) and ending at (-n). This is the precise Z2 director monodromy that the proposed Möbiuson transport must reproduce.
+
+The working defect morphology distinguishes:
+- **twist wall:** a soliton-like region across which the director undergoes a half-turn/twist;
+- **vortex/disclination line:** a singular or defect core around which a linking loop represents the nontrivial Z2 class;
+- **Möbius-type texture:** a global arrangement of the director/transport whose orientation reverses after one circuit.
+
+These are candidate field configurations in an order-parameter theory. Their stability, energy, dynamics, quantization and statistics require a specified free-energy/Lagrangian and boundary conditions; topology alone does not establish them.
+
+### Do not confuse three different spaces
+
+1. The nematic director target (\mathbb{RP}^2) has (\pi_1=\mathbb Z_2).
+2. The mathematical Möbius strip (M) has (\pi_1(M)=\mathbb Z) and nontrivial first Stiefel–Whitney class (w_1(TM)\ne0).
+3. The antipodal double cover (S^2\to\mathbb{RP}^2) records the director's head-tail identification.
+
+They are related possible geometric descriptions, but are not interchangeable. In particular, a Möbiuson is not defined merely by drawing or discretizing a Möbius strip.
+
+### Majorana bilinears and the bosonic sector
+
+Six Majorana generators give 15 even bilinears (B_{ij}=\frac{i}{2}[\gamma_i,\gamma_j]), generating the spin representation of (\mathfrak{so}(6)\cong\mathfrak{su}(4)). Relative to a chosen complex structure/U(3) subgroup,
+\[
+\mathfrak{so}(6)\cong\mathfrak{su}(3)\oplus\mathfrak u(1)
+\oplus\mathbf3\oplus\overline{\mathbf3}.
+\]
+These are **even fermionic operators** and can furnish collective/bilinear observables. Their even parity does not make them independent canonical boson creation/annihilation operators.
+
+Keep the representation spaces distinct:
+\[
+\mathcal F_F=\bigoplus_k\Lambda^k\mathbb C^3
+\quad\text{(fermionic Fock)},\qquad
+\mathcal F_B=\bigoplus_k\operatorname{Sym}^k\mathbb C^3
+\quad\text{(bosonic Fock)}.
+\]
+The two have different occupation rules and dimensions in each particle-number sector. A bosonic Möbiuson excitation, if realized, needs its own collective field/operator construction and commutation relations. The phrase “bosonic Majorana sector” must therefore mean a specified even/bilinear or collective sector, not that Majorana operators themselves become bosons.
+
+### Required common transport test
+
+Let (\ell\) be a closed loop linking a proposed defect. Define:
+- (T_{\rm dir}(\ell)\) on the director double cover;
+- (T_{Q6}(\ell)\) on the signed Q6 state/module;
+- (T_{Cl}(\ell)\) on the Clifford/Pin or Spin module;
+- (T_{\rm log}(\ell)\) on the selected logical fibre, if it is preserved.
+
+The target Z2 signature is
+\[
+T_{\rm dir}(\ell):n\mapsto -n
+\]
+for the nontrivial class. The proposed bridge must supply explicit intertwiners (\Phi_Q,\Phi_{Cl}\) and prove the relevant squares commute, for example
+\[
+\Phi_Q T_{Q6}(\ell)=T_{\rm dir}(\ell)\Phi_Q,
+\qquad
+\Phi_{Cl}T_{Cl}(\ell)=T_{\rm dir}(\ell)\Phi_{Cl}.
+\]
+For the logical qubit, calculate the induced (2\times2) holonomy and its action on (X_M,Z_M); do not assume it is simply (-I), a Pauli, or a protected gate. The spinorial lift may carry a sign under a (2\pi) rotation, but this alone does not prove that the nematic defect realizes that loop in the relevant representation.
+
+**Status:** (\pi_1(\mathbb{RP}^2)=\mathbb Z_2), the director double-cover description, and the distinction between fermionic bilinears and canonical bosons are **PROVED**. The physical Möbiuson solution, its energy/stability, a Pin/Spin lift tied to the defect, its Q6 realization, its logical-qubit holonomy, and its quantization/statistics remain **OPEN**.
+
+**Prior work to preserve:** Dossier 22, `dossiers/DOSSIER_22_MAJORANA_BOSONIC_MOBIUS_TRANSPORT.md`, test `tests/majorana_bosonic_mobius.py`, PR #2012 (Majorana/bilinear algebra and Möbius transport audit), PR #2014 (Q6 Z2 defect-cycle/double-cover work), and PR #2013 (SU(3) logical fibre; Möbius holonomy still open). Do not duplicate or overwrite these branches; Dossier 24 is their integration point.
+
 ### C. SU(3) logical fibre
 
 The current SU(3) fibre result records
@@ -211,7 +286,7 @@ This dossier is a synthesis index and proof plan. It does not rewrite, close, me
 | Q6–DQI resource advantage / 892 qubit candidate | OPEN; 892 candidate failed recorded test |
 | Canonical Fano/Vesica binocular reduction | OPEN; extra geometric datum required |
 | Optical complement ↔ Majorana pairing as a physical intertwiner | OPEN |
-| Möbiuson ↔ Q6 signed transport | OPEN |
+| Nematic director target \\(\\mathbb{RP}^2\\) and Z2 defect class | PROVED |\n| Möbiuson physical field/energy solution and Pin/Spin lift | OPEN |\n| Möbiuson ↔ Q6 signed transport and logical holonomy | OPEN |
 | Two-sheeted conic lift and incidence-even/chirotope-odd law | PROVED / EXACT_CERTIFICATE as recorded in PR #2028 |
 | Full five-strand commuting diagram | OPEN |
 
