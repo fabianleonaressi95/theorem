@@ -146,7 +146,18 @@ La terna Green–Kubo di GEOM-NARESSI-15 trasforma come \(\mathbf1\oplus\mathbf2
 
 Non è ancora dimostrato che la perturbazione anisotropa \(V_i\) sia l'operatore indotto dalla connessione \(U_e\), dal bivettore Fano \(\Phi\), o da \(K(\Xi_{bino})\). La derivata Green–Kubo \(57/320\) resta un certificato esatto per la famiglia di Laplaciani pesati già definita, non una conseguenza automatica del trasporto Majorana.
 
-## 7. Stato epistemico
+
+## 7. Controllo incrociato: Möbius, qubit e topologia delle coppie
+
+Le altre chat impediscono tre identificazioni troppo rapide:
+
+1. **Möbius / doppio infinito.** L'identificazione antipodale \(n\sim -n\) sulla sfera dà \(\mathbb{RP}^2\), con \(\pi_1=\mathbb Z_2\). Il complesso cubicale completo di Q6 è invece contrattile; la traslazione J è libera sui vertici ma non come azione cubicale geometrica: 8 cubi tridimensionali sono fissati setwise e i loro centri sono punti fissi. Quindi la monodromia di Möbius non si trasferisce automaticamente al quoziente Q6.
+2. **Cociclo scalare e perforazioni.** Nei dossier GEOM-NARESSI-27 i complessi \(K_+\) e \(K_{log}\) hanno rispettivamente (24,36,18) e (16,24,12) celle di dimensione 0,1,2 e \(H^1(\mathbb F_2)=0\). Non esiste dunque olonomia scalare piatta non banale \(\mathbb Z_2\) senza introdurre perforazioni/ostruzioni. Il lift Majorana d'ordine quattro di BB-29 non è la stessa cosa di un cociclo scalare \(\mathbb Z_2\).
+3. **Qubit / bivettori.** Il candidato \(U_Z=i\gamma_3\gamma_4\) agisce come \(Z_M\) sul settore \(P_4=+1\) e manda \(X_M\mapsto-X_M\), ma l'intertwiner completo Möbius→Spin→qubit→CSS resta OPEN. I 15 bivettori \(\gamma_i\gamma_j\) generano \(\mathfrak{so}(6)\); non sono automaticamente la connessione indotta dal bivettore Fano \(\Phi\) né dall'operatore Fock \(K(\Xi_{bino})\).
+
+Questi controlli sostengono una gerarchia di strutture: monodromia topologica \(\mathbb Z_2\), lift di scambio Majorana \(\mathbb Z_4\), e trasporto di connessione su Q6 sono livelli distinti finché non viene costruito un unico cociclo/intertwiner che li colleghi.
+
+## 8. Stato epistemico
 
 - **PROVED / EXACT_CERTIFICATE:** \(P=1\oplus2\), \(R=\mathrm{sgn}\oplus2\), intertwiner standard \(J_W\), intertwiner ortogonale T306 \(O\), decomposizione Fano \(V_8|_{S_4}=2+3+3'\), restrizione a S3, scambio BBGN \(E\), compensatore binocular e 4-forma \(\Xi_{bino}\).
 - **EXACT_CERTIFICATE:** legge \(D(\sigma)=\operatorname{diag}(R,MRM)\) commuta con E; connessione Q6 campionata exchange-compatible.
