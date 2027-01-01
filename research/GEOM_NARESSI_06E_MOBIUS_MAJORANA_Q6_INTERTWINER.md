@@ -297,3 +297,28 @@ Parity-doubled Pin transport and observable-only transport remain alternative ma
 - **OPEN:** canonical/Fano-equivariant defect and Majorana 2-plane; deriving the Spin^c phase from the Naressi geometry; full DQI circuit realization and 900-resource bijection; physical nematic Möbiuson identification; physical zero modes or topological protection.
 
 **Conclusion:** for the chosen Q6 defect and Majorana plane, the discrete \\(\\mathbb Z_2\\) Wilson character, the Spin^c determinant character, and the parity-preserving Majorana logical action now fit into one exact representation-theoretic construction. This is not yet a canonical Fano-equivariant geometric derivation or a DQI circuit proof.
+
+
+## 11. DQI boundary audit: what log5.pdf does and does not establish
+
+The 95-page `log5.pdf` source bundle is now compared against the exact Spin^c/CSS representative. It records:
+- candidate `hybrid6-guard893`;
+- bundle SHA-256 `a7f22360aa7d1f5137b8cd2c6525e7eb05f826a031fcd751ce56f388aee5fafe`;
+- expected circuit SHA-256 `fb2da4f299c4d41e421e5e57d07915599617291ab1c41d4e0fcefa6db1f2079c`;
+- 248 inventoried paths, declared counts 218/26/4, `INTEGRITY: PASS`, and no bad files.
+
+The credits distinguish the DQI circuit built from the q18 source from the reused inverse-square-root and chemistry artifacts. The portable transform records homogeneous groups 6–16, carry groups 7–16 and `guard=893`; the source builder allocates 70 twelve-qubit blocks in one register family. These are implementation facts, not a decomposition of the Q6 CSS operator. The same credits explicitly state that the selected DQI circuit is approximate and that finite passing verifier samples do not prove universal exactness of its domain assumptions.
+
+The current exact Q6 result is the 192-edge Pauli
+\\[
+U_Z=S_4Z_L,
+\\]
+with support indices and weights listed in Section 8. The log5 bundle does **not** yet provide a mapping from those 192 edge indices to the DQI circuit's live wires, nor a gate sequence whose conjugation realizes (U_Z) on the Q6 logical subspace. The bundle hash and candidate label authenticate the packaged inputs; they do not supply that missing intertwiner.
+
+Therefore:
+- **EXACT_CERTIFICATE:** the Q6 Spin^c holonomy and its 192-edge CSS Pauli representative.
+- **EXACT_BUNDLE_INTEGRITY:** the listed log5 source bundle inventory and hashes.
+- **OPEN:** a wire map from the Q6 edge set to DQI registers, a gate-level realization of (S_4Z_L), and a verifier test that the circuit preserves the intended logical action.
+- **NOT PROVED:** any inference from (900=60\cdot15), from the candidate name, or from the file count to a Q6/Spin^c/DQI equivalence.
+
+The next DQI audit must be constructive: obtain the exact compiled circuit artifact identified by the expected SHA-256, recover its wire/register map, and test the conjugation action on the encoded logical operators. If the artifact is not included in the bundle, the source builder and the official competition inputs must be used to reproduce it first.
