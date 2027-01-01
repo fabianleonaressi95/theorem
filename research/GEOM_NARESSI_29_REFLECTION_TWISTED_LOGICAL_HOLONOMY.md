@@ -69,8 +69,15 @@ This is an SU(2) matrix (determinant one), and
 \[
 U^2=-I_2,\qquad U^4=I_2.
 \]
-The combined reflection acts on the logical fibre by X_M. Its
-equivariance condition is not commutation but
+The proposed fibre action for the reflection is X_M. Important scope
+qualification: the base reflection rho swaps spectator coordinates
+(x1,x2), whereas PR #2013's X_M acts on active logical occupations.
+The operator identity below is exact, but a bundle map over rho that
+induces X_M has not yet been constructed. Thus the following is an
+algebraic representation of the infinite-dihedral relation; its
+identification with the geometric spectator reflection is **OPEN**.
+
+Its equivariance condition is not commutation but
 \[
 X_M U(\gamma)X_M^{-1}
 =U(\gamma)^{-1}
