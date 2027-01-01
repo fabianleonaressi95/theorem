@@ -78,7 +78,9 @@ def verify_singular_member():
 
 
 def verify_fixed_boundary_and_chirotope():
-    points = [(F(1), F(i), F(i*i)) for i in range(5)]
+    # Transform the conic parametrization (X,Y,Z)=(1,t,t²)
+    # into (A,B,Y)=((1+t²)/2,(1-t²)/2,t).
+    points = [((F(1)+F(i*i))/2, (F(1)-F(i*i))/2, F(i)) for i in range(5)]
     # For fixed boundary points, the ordered 3x3 determinants do not involve u.
     def det(p, q, r):
         return (p[0]*(q[1]*r[2]-q[2]*r[1])
