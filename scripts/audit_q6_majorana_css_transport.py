@@ -111,7 +111,7 @@ def audit_transport():
             pj=transported[j]["global_phase_i_power"]
             phase=(pi+pj+2*parity(zi & xj))%4
             x=xi^xj; z=zi^zj
-            assert phase in (1,3)  # gamma_i gamma_j is anti-Hermitian
+            assert (phase % 2)!=parity(x & z)  # gamma_i gamma_j is anti-Hermitian
             assert symplectic((x,z),(parity_x,0))==0
             bivectors.append({
                 "pair":[i+1,j+1],
