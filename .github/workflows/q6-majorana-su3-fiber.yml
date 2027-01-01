@@ -1,0 +1,24 @@
+name: Q6 Majorana SU3 logical-fiber audit
+
+on:
+  pull_request:
+    paths:
+      - "research/Q6_MAJORANA_SU3_LOGICAL_FIBER_V01.md"
+      - "scripts/audit_q6_majorana_su3_fiber.py"
+      - "tests/test_q6_majorana_su3_fiber.py"
+      - ".github/workflows/q6-majorana-su3-fiber.yml"
+      - "scripts/audit_q6_majorana_clifford.py"
+  workflow_dispatch:
+
+jobs:
+  exact-su3-fiber-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact SU3 and logical-fiber audit
+        run: python scripts/audit_q6_majorana_su3_fiber.py
+      - name: Run regression tests
+        run: python -m unittest tests.test_q6_majorana_su3_fiber -v
