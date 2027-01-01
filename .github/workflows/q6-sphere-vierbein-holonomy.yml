@@ -1,0 +1,29 @@
+name: Q6 spherical vierbein holonomy
+
+on:
+  push:
+    paths:
+      - "research/Q6_SPHERE_VIERBEIN_HOLONOMY.md"
+      - "scripts/audit_q6_sphere_vierbein_holonomy.py"
+      - "tests/test_q6_sphere_vierbein_holonomy.py"
+      - ".github/workflows/q6-sphere-vierbein-holonomy.yml"
+  pull_request:
+    paths:
+      - "research/Q6_SPHERE_VIERBEIN_HOLONOMY.md"
+      - "scripts/audit_q6_sphere_vierbein_holonomy.py"
+      - "tests/test_q6_sphere_vierbein_holonomy.py"
+      - ".github/workflows/q6-sphere-vierbein-holonomy.yml"
+  workflow_dispatch:
+
+jobs:
+  spherical-holonomy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run Clifford and holonomy audit
+        run: python scripts/audit_q6_sphere_vierbein_holonomy.py
+      - name: Run regression tests
+        run: python -m unittest discover -s tests -p "test_q6_sphere_vierbein_holonomy.py" -v
