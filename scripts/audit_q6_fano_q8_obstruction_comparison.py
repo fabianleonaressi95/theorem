@@ -8,6 +8,11 @@ They share the same central kernel and quaternionic lift, but are not identified
 as cochains in the same complex by this audit.
 """
 from __future__ import annotations
+import sys
+from pathlib import Path
+
+# Support both direct execution (python scripts/...) and module execution.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import json
 
 from scripts.audit_q6_binary_octahedral_q6_extension import (
