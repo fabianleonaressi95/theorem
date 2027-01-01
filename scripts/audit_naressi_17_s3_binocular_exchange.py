@@ -43,10 +43,10 @@ for p in perms:
     assert mm(M,Rright)==mm(R,M)  # equivalent conjugate-channel soldering identity
     assert parity(p)**2==1
 
-# Group law for all 36 products, using sigma∘tau convention.
+# Group law for all 36 products, using the matrix-index convention induced by P[i,p[i]]=1.
 for p in perms:
   for q in perms:
-    pq=tuple(p[q[i]] for i in range(3))
+    pq=tuple(q[p[i]] for i in range(3))
     assert mm(Rs[p],Rs[q])==Rs[pq]
 
 # Character decomposition: permutation module 1+2, proper twist sign+2.
