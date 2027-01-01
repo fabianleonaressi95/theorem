@@ -112,7 +112,7 @@ def main():
     rho1 = G1@P1@G1.T
     rho2 = G2@P2@G2.T
     Dbgtd_from_gauge = G2@Dfit@G1.T
-    gauge_d1_res = float(np.linalg.norm(Dbgtd-D bgtd_from_gauge)) if False else float(np.linalg.norm(Dbgtd-Dbgtd_from_gauge))
+    gauge_d1_res = float(np.linalg.norm(Dbgtd-Dbgtd_from_gauge))
     intertwining_bgtd = float(np.linalg.norm(Dbgtd@rho1-rho2@Dbgtd))
     rho1_order = float(np.linalg.norm(np.linalg.matrix_power(rho1,7)-np.eye(42)))
     rho2_order = float(np.linalg.norm(np.linalg.matrix_power(rho2,7)-np.eye(18)))
