@@ -76,7 +76,16 @@ The primitive element has pair coordinates
 \\[
 \\alpha=(0,54)_{64},
 \\]
-where `54` is hexadecimal `0x36` in the \\(\\beta\\)-basis. Multiplication by \\(\\alpha\\) is therefore an explicit invertible \\(2\\times2\\) matrix over \\(\\mathbb F_{64}\\), i.e. a linear update of the two six-bit channels.
+where `54` is hexadecimal `0x36` in the \\(\\beta\\)-basis. Multiplication by \\(\\alpha\\) is the explicit invertible matrix
+\\[
+M_\\alpha=
+\\begin{pmatrix}
+0&9\\\\
+54&54
+\\end{pmatrix}
+\\in GL(2,64),
+\\]
+with entries in the \\(\\beta\\)-basis. It is a linear update of the two six-bit channels. Its projective action is the order-65 Singer cycle on \\(\\mathbb P^1(\\mathbb F_{64})\\).
 
 ## 3. The 4095 evaluation points form a Singer spread
 
