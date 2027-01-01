@@ -15,7 +15,7 @@ try:
         logical_operators, parity,
     )
 except ModuleNotFoundError:
-    from audit_q6_majorana_clifford import I2,X,Y,Z,tensor,mm,add,sc,err,eye
+    from audit_q6_majorana_clifford import I2,X,Y,Z,tensor,mm,add,sc,err,eye,dag,zero
     from audit_q6_antipodal_isometry import (
         build_isometry_data, edge_incidence_rows, RELATIVE_VERTICES,
         logical_operators, parity,
