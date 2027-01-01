@@ -394,3 +394,14 @@ longer merely a spectator factor in this alternative frame.
 - The source splitting and selected fifth syndrome representative are the
   explicit, noncanonical choices of PR #1522. Locality and physical
   topological-superconductor realization are not established.
+
+
+The new \((X_M,Z_M)\) pair is a **sector-fiber logical qubit** in the
+parity-fixed 32D subspace, not a second protected logical qubit of the
+\([[192,1,6]]\) stabilizer code. In particular \(X_M=-E_5X_L\) changes
+the fifth syndrome while flipping the original CSS logical X, so it is not
+in the normalizer of all five selected X checks. It preserves the four
+chosen sector labels and the combined parity \(-S_4S_5Z_L\). This is
+precisely why it acts as a Pauli X on each two-dimensional parity-fixed
+fiber without contradicting the original CSS code's single protected
+logical qubit.
