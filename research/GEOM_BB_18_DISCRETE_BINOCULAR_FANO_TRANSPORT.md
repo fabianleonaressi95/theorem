@@ -67,7 +67,7 @@ For a smooth connection (A\), (F=dA+A\wedge A) obeys
 [
 D_AF=dF+A\wedge F-F\wedge A=0.
 ]
-This is the differential Bianchi identity. It follows algebraically from (D_A^2F=[F,F]) together with the graded Jacobi identity (equivalently, by expanding (dF+[A,F]), using (d^2=0), and cancelling the cubic terms). The audit includes an exact rational (\mathfrak{so}(3))-valued 2-jet regression at one point.
+This is the differential Bianchi identity. It follows directly by expanding (dF+[A,F]), substituting (F=dA+A\\wedge A), using (d^2=0) and the graded Jacobi identity, and cancelling the terms. The audit includes an exact rational (\mathfrak{so}(3))-valued 2-jet regression at one point.
 
 **Important boundary:** this does not prove a non-Abelian cubical lattice Bianchi identity for the Q6 cell complex. That requires an explicit oriented Q6 edge labelling, face transports, and a consistent base-point/dual-tree convention. It remains OPEN, as does a canonical Fano-equivariant assignment of those transports to Q6 edges.
 
