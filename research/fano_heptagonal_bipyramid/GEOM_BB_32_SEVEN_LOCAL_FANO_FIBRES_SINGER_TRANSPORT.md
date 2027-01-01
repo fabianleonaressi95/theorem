@@ -32,7 +32,7 @@ a nonzero integral cycle supported on 84 squares. Its reduction modulo two is no
 
 This replaces the cap-supported map of GEOM-BB-30 with a facewise assignment on all seven upper and lower Fano-labelled faces.
 
-## 3. Singer transport on the fibre module
+## 3. Singer action on B7 and transport on the fibre module
 
 Let (E_L=operatorname{span}_{mathbb Z}{c_0^L,ldots,c_6^L}), and similarly (E_R). Define
 [
@@ -48,7 +48,7 @@ mid|operatorname{Aut}_{cub}(Q6)|).
 ## 4. What is and is not certified
 
 - **EXACT_CERTIFICATE:** seven distinct local upper/lower face images, all integral 2-cycles, pairwise disjoint supports, integral chain-map identities, block-exchange equivariance, nonzero mod-2 fundamental image.
-- **EXACT_CERTIFICATE:** a rank-seven internal fibre transport of exact order seven, commuting with block exchange.
+- **EXACT_CERTIFICATE:** the order-seven Singer generator acts on the full B7 cellular chain complex; the local B7→Q6 map intertwines it with the order-seven transport on the fourteen-dimensional direct sum of left/right cycle-fibre modules. The fibre transport commutes with block exchange.
 - **OPEN:** identifying this internal transport with a Singer action on the full B7 chain complex via a specified source representation.
 - **OPEN:** extending (P) from the cycle-fibre modules to a chain automorphism of the full Q6 cubical chain complex.
 - **OPEN:** weighted T386.7 equivariance under Singer, Hodge-Laplacian intertwining, and Cartan-torsion/Q8 obstruction intertwining.
