@@ -7,12 +7,14 @@ on:
       - geom-naressi-24-unified-bridge
     paths:
       - "research/GEOM_NARESSI_30_MAJORANA_BB31_HOLONOMY_BRIDGE.md"
+      - "research/GEOM_NARESSI_30_CI_TRIGGER.md"
       - "scripts/audit_geom_naressi_30_majorana_bb31_holonomy_bridge.py"
       - "tests/test_geom_naressi_30_majorana_bb31_holonomy_bridge.py"
       - ".github/workflows/geom-naressi-30-majorana-bb31-holonomy-bridge.yml"
   pull_request:
     paths:
       - "research/GEOM_NARESSI_30_MAJORANA_BB31_HOLONOMY_BRIDGE.md"
+      - "research/GEOM_NARESSI_30_CI_TRIGGER.md"
       - "scripts/audit_geom_naressi_30_majorana_bb31_holonomy_bridge.py"
       - "tests/test_geom_naressi_30_majorana_bb31_holonomy_bridge.py"
       - ".github/workflows/geom-naressi-30-majorana-bb31-holonomy-bridge.yml"
