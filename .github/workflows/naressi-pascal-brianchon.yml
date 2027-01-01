@@ -25,6 +25,8 @@ on:
       - "scripts/audit_naressi_18_fano_green_operator_boundary.py"
       - "scripts/audit_naressi_19_fano_q6_edge_soldering.py"
       - "scripts/audit_naressi_20_fano_to_q6_edge_map.py"
+      - "scripts/audit_geom_bb_33_explicit_fano_bivector_intertwiner.py"
+      - "scripts/audit_geom_bb_34_fano_s4_orthogonal_projectors.py"
       - "scripts/audit_naressi_12_q6_antitwin_green_kubo.py"
       - "research/GEOM_NARESSI_01_PASCAL_BRIANCHON_BOUNDARY.md"
       - "research/GEOM_NARESSI_02_SINGER_CONIC_OBSTRUCTION.md"
