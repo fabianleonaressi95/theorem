@@ -126,6 +126,11 @@ def main():
     aggregation_res=float(np.linalg.norm(A@Q-P2local@A))
     D1_intertwining=float(np.linalg.norm(D1@P1-P2local@D1))
     P2_order=float(np.linalg.norm(np.linalg.matrix_power(P2local,7)-np.eye(18)))
+    apex_res=max(per_face["A"]["max_incidence_residual"],
+                 per_face["B"]["max_incidence_residual"])
+    equatorial_res=max(per_face[f"v{i}"]["max_incidence_residual"] for i in range(N))
+    assert apex_res>1e-1 and equatorial_res<TOL
+    assert aggregation_res>1e-1 and P2_order>1e-1
 
     result={
       "audit":"GEOM_NARESSI_09_INCIDENCE_RESOLVED_SINGER",
@@ -137,6 +142,8 @@ def main():
       "reconstruction_D1_equals_aggregation_times_incidence_map":float(np.linalg.norm(D1-A@T)),
       "best_local_face_maps":per_face,
       "max_local_face_map_incidence_residual":max_local_res,
+      "apex_face_max_residual":apex_res,
+      "equatorial_face_max_residual":equatorial_res,
       "aggregation_equivariance_residual":aggregation_res,
       "aggregated_D1_equivariance_residual":D1_intertwining,
       "local_face_map_order7_residual":P2_order,
