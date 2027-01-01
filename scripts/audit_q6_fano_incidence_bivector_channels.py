@@ -35,7 +35,7 @@ def fano_lines():
 LINES = fano_lines()
 
 
-def chi_w(g):
+def character_w(g):
     total = 0
     for line in LINES:
         image_line = frozenset(g[p] for p in line)
@@ -60,10 +60,10 @@ def run():
         count += 1
         g2 = {p: g[g[p]] for p in range(1, 8)}
         chi6 = sum(g[p] == p for p in range(1, 8)) - 1
-        chi_w = chi_w(g)
-        chi_w2 = chi_w(g2)
-        chi8 = chi_w - chi6
-        chi_wedge = (chi_w * chi_w - chi_w2) // 2
+        character = character_w(g)
+        character_g2 = character_w(g2)
+        chi8 = character - chi6
+        chi_wedge = (character * character - character_g2) // 2
         chi6_values.append(chi6)
         chi8_values.append(chi8)
         wedge_values.append(chi_wedge)
