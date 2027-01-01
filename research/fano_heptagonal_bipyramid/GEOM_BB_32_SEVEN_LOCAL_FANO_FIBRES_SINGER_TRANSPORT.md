@@ -45,12 +45,37 @@ e I); since 7 is prime, (P) has exact order seven. It commutes with the left/rig
 Crucially, (P) is an automorphism of the rank-seven cycle-fibre modules (E_L,E_R). It is **not** asserted to be induced by a cubical automorphism of Q6. This is precisely how the construction avoids the GEOM-BB-31 obstruction (7
 mid|operatorname{Aut}_{cub}(Q6)|).
 
-## 4. What is and is not certified
+## 4. Weighted Singer action: T386.7
+
+Let (T_k=A_k^{-1}) be the exact diagonal gauge from T386.7 and let (F_k^wt=F_k T_k) be the weighted chain map. The bare Singer permutation (R_k) need not commute with the nonconstant diagonal weights. The correct action in weighted/sheaf coordinates is the conjugate
+
+[
+R_k^wt=T_k^{-1}R_kT_k.
+]
+
+The audit now verifies the two weighted source-chain identities
+
+[
+d_0^T R_1^wt=R_0^wt d_0^T,qquad
+d_1^T R_2^wt=R_1^wt d_1^T,
+]
+
+and the weighted fibre intertwiner
+
+[
+F_2^wt R_2^wt= P_{14}F_2^wt,
+\qquad P_{14}=operatorname{diag}(P,P).
+]
+
+It also verifies (R_k^wt)^7=I. This is an exact gauge-conjugated Singer action, not a claim that the unweighted permutation commutes with T386.7.
+
+## 5. What is and is not certified
 
 - **EXACT_CERTIFICATE:** seven distinct local upper/lower face images, all integral 2-cycles, pairwise disjoint supports, integral chain-map identities, block-exchange equivariance, nonzero mod-2 fundamental image.
 - **EXACT_CERTIFICATE:** the order-seven Singer generator acts on the full B7 cellular chain complex; the local B7→Q6 map intertwines it with the order-seven transport on the fourteen-dimensional direct sum of left/right cycle-fibre modules. The fibre transport commutes with block exchange.
 - **OPEN:** identifying this internal transport with a Singer action on the full B7 chain complex via a specified source representation.
 - **OPEN:** extending (P) from the cycle-fibre modules to a chain automorphism of the full Q6 cubical chain complex.
-- **OPEN:** weighted T386.7 equivariance under Singer, Hodge-Laplacian intertwining, and Cartan-torsion/Q8 obstruction intertwining.
+- **EXACT_CERTIFICATE:** T386.7-weighted Singer action by gauge conjugation, its two chain identities, and the weighted B7→Q6 fibre intertwiner.
+- **OPEN:** Hodge-Laplacian intertwining and Cartan-torsion/Q8 obstruction cochain intertwining.
 
 The construction is therefore a local seven-fibre chain map plus an exact internal (C_7) transport, not yet a full geometric equivalence.
