@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+"""Exact Spin^c lift of the Q6 Z2 defect character to the Majorana logical fibre.
+
+All matrix entries are Gaussian integers (re, im) with exact integer arithmetic.
+This certifies the representation-theoretic candidate, not a canonical physical
+identification of the selected Q6 defect edge or a DQI implementation.
+"""
+G0=(0,0); ONE=(1,0); MINUS=(-1,0); II=(0,1)
+
+def ga(a,b): return (a[0]+b[0],a[1]+b[1])
+def gn(a): return (-a[0],-a[1])
+def gm(a,b): return (a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0])
+def gc(a): return (a[0],-a[1])
+
+def mat_add(a,b):
+    return [[ga(a[i][j],b[i][j]) for j in range(len(a[0]))] for i in range(len(a))]
+def mat_neg(a): return [[gn(x) for x in row] for row in a]
+def mat_mul(a,b):
+    out=[]
+    for i in range(len(a)):
+        row=[]
+        for j in range(len(b[0])):
+            z=G0
+            for k in range(len(b)): z=ga(z,gm(a[i][k],b[k][j]))
+            row.append(z)
+        out.append(row)
+    return out
+def mat_scale(c,a): return [[gm(c,x) for x in row] for row in a]
+def mat_kron(a,b):
+    return [[gm(a[i][j],b[k][l])
+             for j in range(len(a[0])) for l in range(len(b[0]))]
+            for i in range(len(a)) for k in range(len(b))]
+def eye(n): return [[ONE if i==j else G0 for j in range(n)] for i in range(n)]
+def zero(a): return all(x==G0 for row in a for x in row)
+def eq(a,b): return zero(mat_add(a,mat_neg(b)))
+def check(ok,msg):
+    if not ok: raise AssertionError(msg)
+    print("PASS:",msg)
+
+I2=[[ONE,G0],[G0,ONE]]
+X=[[G0,ONE],[ONE,G0]]
+Y=[[G0,gn(II)],[II,G0]]
+Z=[[ONE,G0],[G0,MINUS]]
+G=[mat_kron(X,I2),mat_kron(Y,I2),mat_kron(Z,X),mat_kron(Z,Y)]
+Id=eye(4)
+for i in range(4):
+    for j in range(4):
+        rhs=mat_scale((2,0),Id) if i==j else [[G0]*4 for _ in range(4)]
+        check(eq(mat_add(mat_mul(G[i],G[j]),mat_mul(G[j],G[i])),rhs),
+              f"Clifford anticommutator gamma_{i+3},gamma_{j+3}")
+
+P=mat_scale(MINUS,mat_mul(mat_mul(mat_mul(G[0],G[1]),G[2]),G[3]))
+check(eq(mat_mul(P,P),Id),"four-Majorana parity involution")
+XL=mat_scale(II,mat_mul(G[1],G[2]))
+ZL=mat_scale(II,mat_mul(G[2],G[3]))
+g=mat_mul(G[0],G[1])
+check(eq(mat_mul(g,g),mat_scale(MINUS,Id)),"Spin lift g=gamma_3 gamma_4 has square -I")
+check(eq(mat_mul(P,g),mat_mul(g,P)),"Spin lift preserves block parity")
+
+# Spin^c element [g,i] in (Spin(6) x U(1))/<(−1,−1)>.
+# Its square is [−1,−1] = identity in Spin^c(6).
+spin_square=mat_mul(g,g)
+phase_square=gm(II,II)
+check(eq(spin_square,mat_scale(MINUS,Id)) and phase_square==MINUS,
+      "Spin^c square is the quotient identity (−1,−1)")
+check(gm(II,II)==MINUS,"Spin^c determinant character z^2 equals -1")
+
+# Spinor representation of [g,i] is U=i*rho(g).
+U=mat_scale(II,g)
+check(eq(mat_mul(U,U),Id),"Spin^c spinor operator U=i gamma_3 gamma_4 is an involution")
+check(eq(mat_mul(P,U),mat_mul(U,P)),"Spin^c operator preserves fixed parity")
+check(eq(mat_mul(mat_mul(U,XL),U),mat_neg(XL)),
+      "Spin^c operator sends logical X to -X")
+check(eq(mat_mul(mat_mul(U,ZL),U),ZL),
+      "Spin^c operator fixes logical Z")
+
+# On P4=+1, U equals Z_M; use the unnormalised projector numerator I+P.
+check(eq(mat_mul(mat_add(U,mat_neg(ZL)),mat_add(Id,P)),
+          [[G0]*4 for _ in range(4)]),
+      "on P4=+1, Spin^c operator equals Majorana logical Z")
+
+# A Z2 defect cocycle a on K_flat maps edgewise to [g,i]^a.
+# Since [g,i]^2=1 in Spin^c, this is a genuine Z2 representation.
+edge_zero=[Id,ONE]
+edge_defect=[U,II]
+check(eq(mat_mul(edge_defect[0],edge_defect[0]),Id),
+      "defect-edge transport squares to identity on spinors")
+# Its determinant character is the original sign Wilson character.
+check(gm(edge_defect[1],edge_defect[1])==MINUS,
+      "determinant holonomy of the defect edge is the Wilson sign -1")
+
+# The logical Z eigenspaces are invariant; the -1 eigenspace carries the
+# one-dimensional sign representation of the defect deck group.
+# Verify (U+I)(U-I)=0 and that neither eigenspace is accidentally absent.
+plus=mat_add(U,Id); minus=mat_add(U,mat_neg(Id))
+check(eq(mat_mul(plus,minus),[[G0]*4 for _ in range(4)]),
+      "logical fibre decomposes into Z2 eigenspaces")
+check(not zero(plus) and not zero(minus),
+      "both trivial and sign eigenspaces are nonzero")
+
+print("LIMIT: this is a Spin^c representation-theoretic intertwiner candidate.")
+print("LIMIT: canonical/Fano-invariant defect selection and DQI circuit realization remain OPEN.")
