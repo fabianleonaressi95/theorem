@@ -93,9 +93,6 @@ def audit_encoded_logical():
     phys_parity=(s4^s5,lz)
     # Four sector check operators S_1,...,S_4.
     sector_comm=[]
-    for s in hx[:0]+[hx[RELATIVE_VERTICES.index(v)] for v in selected[:4]]:
-        sector_comm.append(parity((phys_x[0]&0)) if False else 0)
-        assert parity((phys_x[0] & 0))==0
     def sp(a,b):
         ax,az=a; bx,bz=b
         return parity((ax&bz)^(az&bx))
@@ -110,6 +107,7 @@ def audit_encoded_logical():
       "majorana_support_coordinates":["x4","x5","x0"],
       "clifford_relations":"PASS",
       "fermion_parity_identity":"P_f = i^3 gamma_1...gamma_6 = -Z4 Z5 Z0",
+      "four_majorana_block_parity":"(i gamma_3 gamma_4)(i gamma_5 gamma_6) = Z5 Z0; fixed total parity and Z4 fix this block parity in each sector",
       "fermion_parity_identity_error":parity_error,
       "fixed_parity_dimension":32,
       "independent_sector_labels":["x1","x2","x3","x4"],
