@@ -13,8 +13,18 @@ class TestGeomNaressi34PinChannelExchange(unittest.TestCase):
         self.assertEqual(self.result["exchange_square"], "I6")
         self.assertFalse(self.result["spin6_implementer_exists"])
 
-    def test_pin_lift_is_an_involution_after_phase_normalization(self):
-        self.assertEqual(self.result["pin_representative_square"], "-I8")
+    def test_standard_pin_and_ordinary_adjoint_are_distinguished(self):
+        self.assertEqual(
+            self.result["standard_pin_lift"],
+            "q=w1*w2*w3 under twisted adjoint",
+        )
+        self.assertEqual(
+            self.result["ordinary_adjoint_implementer"],
+            "p=v1*v2*v3",
+        )
+
+    def test_phase_normalized_operator_is_an_involution(self):
+        self.assertEqual(self.result["ordinary_implementer_square"], "-I8")
         self.assertEqual(self.result["S_square"], "I8")
         self.assertTrue(self.result["S_hermitian"])
 
