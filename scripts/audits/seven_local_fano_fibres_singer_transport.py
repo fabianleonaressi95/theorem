@@ -101,11 +101,8 @@ def audit():
     # by P on E and by the same P on Delta_2 E. Check that the relations
     # among the 28 generators are preserved by diag(P14,P14).
     coefficient_shift = sp.diag(p14_hodge, p14_hodge)
-    # Build the Q6 block exchange on C2 for the Hodge-Krylov representation.
-    s2_hodge = sp.zeros(len(q2))
-    for col, cell in enumerate(q2):
-        image_cell, image_sign = map_cell_under_swap(cell)
-        s2_hodge[indices[2][image_cell], col] = image_sign
+    # Reuse the exact Q6 block-exchange chain matrix from q6_data().
+    s2_hodge = s2
 
     relation_rank = krylov.col_join(krylov * coefficient_shift).rank()
     assert relation_rank == 24
