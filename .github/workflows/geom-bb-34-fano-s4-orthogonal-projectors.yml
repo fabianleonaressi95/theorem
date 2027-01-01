@@ -1,0 +1,27 @@
+name: GEOM-BB-34 Fano S4 orthogonal projectors
+on:
+  push:
+    paths:
+      - "research/GEOM_BB_34_FANO_S4_ORTHOGONAL_PROJECTORS.md"
+      - "scripts/audit_geom_bb_34_fano_s4_orthogonal_projectors.py"
+      - "tests/test_geom_bb_34_fano_s4_orthogonal_projectors.py"
+      - ".github/workflows/geom-bb-34-fano-s4-orthogonal-projectors.yml"
+  pull_request:
+    paths:
+      - "research/GEOM_BB_34_FANO_S4_ORTHOGONAL_PROJECTORS.md"
+      - "scripts/audit_geom_bb_34_fano_s4_orthogonal_projectors.py"
+      - "tests/test_geom_bb_34_fano_s4_orthogonal_projectors.py"
+      - ".github/workflows/geom-bb-34-fano-s4-orthogonal-projectors.yml"
+  workflow_dispatch:
+jobs:
+  exact-projectors:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact GEOM-BB-34 audit
+        run: python scripts/audit_geom_bb_34_fano_s4_orthogonal_projectors.py
+      - name: Run GEOM-BB-34 regression tests
+        run: python -m unittest discover -s tests -p 'test_geom_bb_34_fano_s4_orthogonal_projectors.py' -v
