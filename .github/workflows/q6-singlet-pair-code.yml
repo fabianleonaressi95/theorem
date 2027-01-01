@@ -18,6 +18,9 @@ on:
       - "tests/test_q6_singlet_pair_code.py"
       - "tests/test_q6_binocular_discrete_fano_transport.py"
       - "tests/test_q6_cubical_fano_v4_connection.py"
+      - "scripts/audit_q6_quaternion_q8_central_bianchi.py"
+      - "research/GEOM_BB_20_QUATERNION_Q8_CENTRAL_BIANCHI_Q6.md"
+      - "tests/test_q6_quaternion_q8_central_bianchi.py"
       - ".github/workflows/q6-singlet-pair-code.yml"
   workflow_dispatch:
 
@@ -39,5 +42,7 @@ jobs:
         run: python scripts/audit_q6_binocular_discrete_fano_transport.py
       - name: Run full Q6 cubical Fano-V4 connection audit
         run: python scripts/audit_q6_cubical_fano_v4_connection.py
+      - name: Run quaternionic Q8 lift and central Bianchi audit
+        run: python scripts/audit_q6_quaternion_q8_central_bianchi.py
       - name: Run regression tests
-        run: python -m unittest tests.test_q6_singlet_pair_code tests.test_q6_binocular_discrete_fano_transport tests.test_q6_cubical_fano_v4_connection -v
+        run: python -m unittest tests.test_q6_singlet_pair_code tests.test_q6_binocular_discrete_fano_transport tests.test_q6_cubical_fano_v4_connection tests.test_q6_quaternion_q8_central_bianchi -v
