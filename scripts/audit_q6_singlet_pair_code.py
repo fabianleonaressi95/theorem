@@ -176,8 +176,19 @@ def audit_singlet_pair_code():
     assert gf2_rank(packed + [logical_x[0] | (logical_x[1] << 192)]) == 192
     assert gf2_rank(packed + [logical_z[0] | (logical_z[1] << 192)]) == 192
 
-    # Record whether the active stabilizers are CSS-type or mixed.
-    active_css_type = all((x == 0 or z == 0) for x, z, _ in (K12, K23))
+    # Prove non-CSS in this Pauli frame: neither component of the single
+    # mixed stabilizer can be removed using the existing pure-X or pure-Z
+    # stabilizers. Thus pure-X rank + pure-Z rank is 190, not 191.
+    pure_x_rows = [row for row in image_x + spectator_checks]
+    pure_z_rows = image_z + ([K23[1]] if K23[0] == 0 else [])
+    pure_x_rank = gf2_rank(pure_x_rows)
+    pure_z_rank = gf2_rank(pure_z_rows)
+    mixed_x_rank = gf2_rank(pure_x_rows + [K12[0]])
+    mixed_z_rank = gf2_rank(pure_z_rows + [K12[1]])
+    assert K23[0] == 0 and K23[1] != 0
+    assert mixed_x_rank == pure_x_rank + 1
+    assert mixed_z_rank == pure_z_rank + 1
+    active_css_type = False
 
     return {
         "complex_mode_convention": "c_j=(gamma_j+i gamma_(j+3))/2; Hodge-compatible pairing",
@@ -199,6 +210,10 @@ def audit_singlet_pair_code():
                 "Hodge_pair_stabilizers": 2
             },
             "total_stabilizer_rank": stabilizer_rank,
+            "pure_X_stabilizer_rank": pure_x_rank,
+            "pure_Z_stabilizer_rank": pure_z_rank,
+            "mixed_generator_X_component_independent": mixed_x_rank == pure_x_rank + 1,
+            "mixed_generator_Z_component_independent": mixed_z_rank == pure_z_rank + 1,
             "code_parameters": "[[192,1,d_new]], d_new OPEN",
             "Hodge_pair_stabilizer_words": [
                 {"X_weight": K12[0].bit_count(), "Z_weight": K12[1].bit_count(), "phase_i_power": K12[2]},
