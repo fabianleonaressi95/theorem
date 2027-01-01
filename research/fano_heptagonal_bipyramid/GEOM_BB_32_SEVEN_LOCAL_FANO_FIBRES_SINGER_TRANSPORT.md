@@ -69,13 +69,31 @@ F_2^wt R_2^wt= P_{14}F_2^wt,
 
 It also verifies (R_k^wt)^7=I. This is an exact gauge-conjugated Singer action, not a claim that the unweighted permutation commutes with T386.7.
 
-## 5. What is and is not certified
+## 5. Standard cubical Hodge test: an exact obstruction
+
+For the ordinary Euclidean cubical chain inner product on Q6, construct the degree-two combinatorial Hodge Laplacian
+
+[
+Delta_2=partial_2^T partial_2+partial_3 partial_3^T.
+]
+
+Let (E) be the 14-dimensional span of the seven left and seven right local cube-boundary cycles, with Gram matrix (E^TE=6I). The exact audit finds:
+
+- (Delta_2 E) is **not** contained in (E): the residual after orthogonal projection has rank 2 and 36 nonzero entries.
+- The compressed operator (H_E=E^T Delta_2 E/6) does **not** commute with the chosen cyclic Singer shift (P_L direct-sum P_R): the commutator has rank 14 and 48 nonzero entries.
+
+Therefore the present local fibre shift is not a symmetry of the standard Q6 cubical Hodge operator, even after compression to the selected 14-cycle module. This is an **EXACT_OBSTRUCTION for this chosen embedding and shift**, not a no-go for every possible Fano fibre realization.
+
+This calculation uses the standard unweighted cubical inner product. The T386.7-weighted Hodge Laplacian, and any Cartan-contorsion-modified operator, require their own explicitly defined metrics/adjoints and remain OPEN; gauge-conjugating the chain action alone does not establish Hodge intertwining.
+
+## 6. What is and is not certified
 
 - **EXACT_CERTIFICATE:** seven distinct local upper/lower face images, all integral 2-cycles, pairwise disjoint supports, integral chain-map identities, block-exchange equivariance, nonzero mod-2 fundamental image.
 - **EXACT_CERTIFICATE:** the order-seven Singer generator acts on the full B7 cellular chain complex; the local B7→Q6 map intertwines it with the order-seven transport on the fourteen-dimensional direct sum of left/right cycle-fibre modules. The fibre transport commutes with block exchange.
 - **OPEN:** identifying this internal transport with a Singer action on the full B7 chain complex via a specified source representation.
 - **OPEN:** extending (P) from the cycle-fibre modules to a chain automorphism of the full Q6 cubical chain complex.
 - **EXACT_CERTIFICATE:** T386.7-weighted Singer action by gauge conjugation, its two chain identities, and the weighted B7→Q6 fibre intertwiner.
-- **OPEN:** Hodge-Laplacian intertwining and Cartan-torsion/Q8 obstruction cochain intertwining.
+- **EXACT_OBSTRUCTION:** the chosen 14-cycle fibre is not invariant under the standard Q6 cubical Hodge Laplacian, and its compressed Hodge operator fails to commute with the chosen Singer shift.
+- **OPEN:** a different/canonical Fano fibre realization with Hodge-compatible Singer transport; T386.7-weighted Hodge intertwining; Cartan-torsion/Q8 obstruction cochain intertwining.
 
 The construction is therefore a local seven-fibre chain map plus an exact internal (C_7) transport, not yet a full geometric equivalence.
