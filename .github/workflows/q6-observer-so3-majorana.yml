@@ -8,6 +8,7 @@ on:
     paths:
       - "scripts/audit_q6_observer_so3_majorana.py"
       - "tests/test_q6_observer_so3_majorana.py"
+      - "research/Q6_OBSERVER_SO3_MAJORANA_CSS_BRIDGE.md"
       - "scripts/audit_q6_majorana_encoded_logical.py"
       - "scripts/audit_q6_antipodal_isometry.py"
       - ".github/workflows/q6-observer-so3-majorana.yml"
