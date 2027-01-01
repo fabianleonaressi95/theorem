@@ -1,0 +1,30 @@
+name: GEOM-NARESSI-06K QArena Fano audit
+
+on:
+  push:
+    branches:
+      - geom-naressi-06-double-oriented-infinity
+
+permissions:
+  contents: read
+
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Identity regression
+        run: python scripts/audit_geom_naressi_06k_qarena_b12n70.py --self-test
+      - name: Regenerate and audit all 4095 QArena twists
+        run: python scripts/audit_geom_naressi_06k_qarena_b12n70.py --audit-instance > geom-naressi-06k-b12-n70-results.json
+      - name: Upload exact audit result
+        uses: actions/upload-artifact@v4
+        with:
+          name: geom-naressi-06k-b12-n70-results
+          path: geom-naressi-06k-b12-n70-results.json
