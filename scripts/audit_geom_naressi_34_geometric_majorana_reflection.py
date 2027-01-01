@@ -84,6 +84,23 @@ def audit():
     assert sp.simplify((R*cp-cp))==sp.zeros(6,1)
     assert sp.simplify((R*cm+cm))==sp.zeros(6,1)
     assert sp.simplify((R*n+n))==sp.zeros(6,1)
+    # Seam and reflection have distinct SO(3) actions on (c+,c-,n).
+    Dseam=sp.diag(-1,-1,1)
+    Dref=sp.diag(1,-1,-1)
+    assert Dseam.det()==1 and Dref.det()==1
+    assert Dseam*Dseam==sp.eye(3) and Dref*Dref==sp.eye(3)
+    Useam=gam[2]*gam[3]
+    Sref=gam[3]*gam[4]
+    assert Useam*Useam==-I8
+    assert Sref*Sref==-I8
+    assert XM==sp.I*Sref
+    assert XM*Useam*XM.inv()==Useam.inv()
+    e010=sp.zeros(8,1); e010[2]=1
+    e001=sp.zeros(8,1); e001[1]=1
+    B=sp.Matrix.hstack(e010,e001)
+    Ulogical=sp.simplify(B.T*Useam*B)
+    Zlogical=sp.simplify(B.T*(sp.I*gam[4]*gam[5])*B)
+    assert Ulogical==sp.I*Zlogical
     # Original BB-31 E is order four, unlike this involution.
     E=sp.zeros(6)
     E[:3,3:]=M
@@ -97,6 +114,12 @@ def audit():
       "logical_X":"i gamma_4 gamma_5","logical_X_square":"I8",
       "induced_majorana_vector_action":str(induced),
       "matches_compensator_reflection_on_3plane":True,
+      "seam_transition":"diag(-1,-1,+1)",
+      "seam_spin_lift":"gamma_3 gamma_4",
+      "seam_logical_holonomy":"i Z_M",
+      "reflection_matrix_on_3plane":"diag(+1,-1,-1)",
+      "reflection_spin_lift":"gamma_4 gamma_5",
+      "logical_dihedral_relation":"X_M (i Z_M) X_M^-1 = (i Z_M)^-1",
       "BB31_E_square":"-I6","base_scope":"RP1 or punctured RP2",
       "w2_full_RP2":"nonzero a^2","w2_restricted_base":"zero"
     }
