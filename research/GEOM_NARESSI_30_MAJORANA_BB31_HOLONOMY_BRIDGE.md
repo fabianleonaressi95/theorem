@@ -90,6 +90,15 @@ U_\gamma
 the lift of a half-turn in the Majorana 3–4 plane. This is a genuine
 Spin element, not merely a scalar Wilson sign.
 
+The matrix identity is exact on the logical fibre, but there is a
+geometric distinction to retain: the base reflection in GEOM-NARESSI-29
+was defined by swapping the spectator coordinates \((x_1,x_2)\) of
+the punctured cube. The PR #2013 operator \(X_M\) acts on the active
+logical occupations. We have not constructed the bundle map over that
+spectator reflection whose fibre action is \(X_M\). Thus the operator
+relation below is an exact candidate equivariance law, while its
+identification with the geometric base reflection remains **OPEN**.
+
 The PR #2013 logical reflection also gives the dihedral relation:
 \[
 X_MU_\gamma X_M^{-1}
