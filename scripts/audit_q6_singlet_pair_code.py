@@ -2,15 +2,26 @@
 """Exact audit of the parity-mixed SU(3)/SO(3)/Hodge singlet-pair code."""
 from __future__ import annotations
 
-from scripts.audit_q6_observer_so3_majorana import (
-    active_majoranas, mm, madd, msub, sc, err, eye, zeros, comm,
-    dagger, trace,
-)
-from scripts.audit_q6_majorana_su3_fiber import make_gell_mann
-from scripts.audit_q6_antipodal_isometry import (
-    build_isometry_data, edge_incidence_rows, face_boundary_rows,
-    RELATIVE_VERTICES, logical_operators, parity, gf2_rank,
-)
+try:
+    from scripts.audit_q6_observer_so3_majorana import (
+        active_majoranas, mm, madd, msub, sc, err, eye, zeros, comm,
+        dagger, trace,
+    )
+    from scripts.audit_q6_majorana_su3_fiber import make_gell_mann
+    from scripts.audit_q6_antipodal_isometry import (
+        build_isometry_data, edge_incidence_rows, face_boundary_rows,
+        RELATIVE_VERTICES, logical_operators, parity, gf2_rank,
+    )
+except ModuleNotFoundError:
+    from audit_q6_observer_so3_majorana import (
+        active_majoranas, mm, madd, msub, sc, err, eye, zeros, comm,
+        dagger, trace,
+    )
+    from audit_q6_majorana_su3_fiber import make_gell_mann
+    from audit_q6_antipodal_isometry import (
+        build_isometry_data, edge_incidence_rows, face_boundary_rows,
+        RELATIVE_VERTICES, logical_operators, parity, gf2_rank,
+    )
 
 
 def apply(a, v):
