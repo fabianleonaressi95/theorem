@@ -61,7 +61,7 @@ Consequently:
 - The geometrically induced eye swap in the oriented tetrahedral completion is the even element (13)(24).
 - Identifying eye swap with a single transposition in the T306 abstract S4 would require a different, explicitly justified encoding; it does not follow from the natural binocular frame.
 
-This resolves a potential category error between an abstract S4 proper-rotation representation and the actual proper symmetry group A4 of a tetrahedron.
+This resolves a potential category error between an abstract S4 proper-rotation representation and the actual proper symmetry group A4 of a tetrahedron. Moreover, in the actual tetrahedral rotation group A4, the stabilizer of one vertex is C3, not S3. Thus the S3 subgroup fixing a fourth label in the full abstract S4 cannot be interpreted as the proper rotational stabilizer of a tetrahedral vertex.
 
 ## 6. Relation to Vieth–Müller and Vesica
 
