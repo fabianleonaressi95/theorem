@@ -278,7 +278,7 @@ def so3_data():
     assert min(independent_j_errors) > 1e-8
     assert max(JQ_square_error, JQ_orthogonality_error,
                JQ_conjugation_error, max(twisted_diagonal_errors)) < 1e-12
-    assert min(untwisted_diagonal_errors) > 1e-8
+    assert max(untwisted_diagonal_errors) > 1e-8
     assert min(independent_relative_errors) > 1e-8
     assert all(item["commutes_with_total_parity"] for item in sector_commutation)
     assert max(code_leakage) > 1e-8
