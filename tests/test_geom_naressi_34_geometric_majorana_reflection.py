@@ -13,6 +13,8 @@ class TestGeomNaressi34(unittest.TestCase):
         self.assertTrue(self.r["matches_compensator_reflection_on_3plane"])
         self.assertEqual(self.r["adapted_eigenvalues_cplus_cminus_n"],[1,-1,-1])
         self.assertEqual(self.r["logical_X_square"],"I8")
+    def test_connection_intertwining(self):
+        self.assertIn("exact on RP1",self.r["connection_intertwining"])
     def test_seam_and_reflection_spin_lifts(self):
         self.assertEqual(self.r["seam_transition"],"diag(-1,-1,+1)")
         self.assertEqual(self.r["seam_spin_lift"],"gamma_3 gamma_4")
