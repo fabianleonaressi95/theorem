@@ -2,16 +2,22 @@
 """Exact audit: binocular relative-frame Hodge fibres, Fano S4 cocycles and BBGN torsion."""
 from __future__ import annotations
 import json
+import sys
+from pathlib import Path
 
-from scripts.audit_t306_fano_stabilizer_frame_cocycle import (
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE / "audits"))
+
+from audit_t306_fano_stabilizer_frame_cocycle import (
     gl32, inverse_table, build_local_rotation_representation, audit as audit_fano_cocycle,
 )
-from scripts.audits.q6_bgn_parallel_torsion import audit as audit_bbgntorsion
-from scripts.audit_q6_singlet_pair_code import (
+from q6_bgn_parallel_torsion import audit as audit_bbgntorsion
+from audit_q6_singlet_pair_code import (
     independent_gf2, symplectic, multiply_words, pauli_from_support,
 )
-from scripts.audit_q6_majorana_encoded_logical import audit_encoded_logical
-from scripts.audit_q6_antipodal_isometry import (
+from audit_q6_majorana_encoded_logical import audit_encoded_logical
+from audit_q6_antipodal_isometry import (
     build_isometry_data, edge_incidence_rows, face_boundary_rows,
     RELATIVE_VERTICES, gf2_rank,
 )
