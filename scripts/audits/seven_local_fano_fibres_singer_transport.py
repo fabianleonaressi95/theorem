@@ -5,6 +5,7 @@ The C7 action is defined on the rank-seven cycle-fibre module, not as a
 cubical automorphism of the Q6 base.
 """
 from pathlib import Path
+from itertools import combinations
 import sys
 import sympy as sp
 
@@ -56,6 +57,36 @@ def audit():
         for j in range(i):
             assert supports[i].isdisjoint(supports[j])
     assert all(len(s) == 6 for s in supports)
+
+    # Standard unweighted cubical Hodge Laplacian on Q6 C2:
+    # Delta_2 = partial_2^T partial_2 + partial_3 partial_3^T.
+    # This tests whether the selected 14-dimensional fibre module is
+    # actually Hodge-invariant, rather than assuming it.
+    q3 = [(base, free) for free in combinations(range(6), 3)
+          for base in range(64)
+          if not any((base >> axis) & 1 for axis in free)]
+    q3_indices = {cell: i for i, cell in enumerate(q3)}
+    qbd3 = sp.zeros(len(q2), len(q3))
+    for col, (base, free) in enumerate(q3):
+        for row, coeff in boundary_of_cell(base, free, indices[2]).items():
+            qbd3[row, col] = coeff
+    delta2 = qbd2.T * qbd2 + qbd3 * qbd3.T
+    fibre = sp.Matrix.hstack(*all_cycles)
+    assert fibre.T * fibre == 6 * sp.eye(14)
+    delta_fibre = delta2 * fibre
+    projected_hodge = fibre.T * delta_fibre / 6
+    hodge_residual = delta_fibre - fibre * projected_hodge
+    assert hodge_residual.rank() == 2
+    assert sum(1 for x in hodge_residual if x != 0) == 36
+    p14_hodge = sp.diag(p if False else sp.eye(7), sp.eye(7))
+    # The fibre shift is defined below; form it here independently.
+    p7_hodge = sp.zeros(7, 7)
+    for i in range(7):
+        p7_hodge[(i + 1) % 7, i] = 1
+    p14_hodge = sp.diag(p7_hodge, p7_hodge)
+    hodge_commutator = projected_hodge * p14_hodge - p14_hodge * projected_hodge
+    assert hodge_commutator.rank() == 14
+    assert sum(1 for x in hodge_commutator if x != 0) == 48
 
     # The block exchange sends the left labelled fibre to the corresponding
     # right fibre (same complementary offset).
@@ -166,6 +197,16 @@ def audit():
         "squares_per_cycle": 6,
         "pairwise_disjoint_cycle_supports": 91,
         "all_cycle_boundary_checks": 14,
+        "standard_Q6_cubical_Hodge": {
+            "operator": "Delta2 = d2.T*d2 + d3*d3.T",
+            "fibre_module_Hodge_invariant": False,
+            "Hodge_residual_rank": 2,
+            "Hodge_residual_nonzero_entries": 36,
+            "compressed_Hodge_commutes_with_Singer": False,
+            "compressed_Hodge_commutator_rank": 14,
+            "compressed_Hodge_commutator_nonzero_entries": 48,
+            "status": "EXACT_OBSTRUCTION_FOR_THIS_LOCAL_FIBRE_SHIFT"
+        },
         "singer_transport": {
             "source_B7_chain_action": "EXACT_CERTIFICATE",
             "source_chain_map_identities": 2,
