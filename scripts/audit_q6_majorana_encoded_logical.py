@@ -169,7 +169,7 @@ def audit_encoded_logical():
         "commutes_with_four_sector_observables_and_total_parity":logical_comm<1e-12
       },
       "transported_majorana_count":len(transported),
-      "transported_majorana_words":[{"source_word":t["source_word"],"X_weight":t["x"].bit_count(),"Z_weight":t["z"].bit_count(),"phase_i_power":t["phase"]} for t in transported],
+      "transported_majorana_words":[{"source_word":t["source_word"],"physical_X_support":[i for i in range(192) if (t["x"]>>i)&1],"physical_Z_support":[i for i in range(192) if (t["z"]>>i)&1],"X_weight":t["x"].bit_count(),"Z_weight":t["z"].bit_count(),"phase_i_power":t["phase"]} for t in transported],
       "transported_majoranas_anticommute":"PASS",
       "all_majoranas_flip_total_parity":"PASS",
       "css_transport":{
