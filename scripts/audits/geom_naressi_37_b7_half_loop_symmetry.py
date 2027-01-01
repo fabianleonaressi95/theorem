@@ -22,13 +22,13 @@ def build_geometric_involution(geom):
     emap={}
     esign={}
     for i in range(7):
-        emap[f"e{i}"]=f"e{5-i}"; esign[f"e{i}"]=-1
+        emap[f"e{i}"]=f"e{(5-i)%7}"; esign[f"e{i}"]=-1
         emap[f"a{i}"]=f"b{6-i}"; esign[f"a{i}"]=1
         emap[f"b{i}"]=f"a{6-i}"; esign[f"b{i}"]=1
     fmap={}
     for i in range(7):
-        fmap[f"U{i}"]=f"L{5-i}"
-        fmap[f"L{i}"]=f"U{5-i}"
+        fmap[f"U{i}"]=f"L{(5-i)%7}"
+        fmap[f"L{i}"]=f"U{(5-i)%7}"
     def put(block, source, target, sign=1):
         for k in range(2):
             S[block+2*target+k,block+2*source+k]=sign
