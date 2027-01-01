@@ -114,7 +114,7 @@ U_EK(\Xi_{\rm bino})U_E^{-1}=K(\Xi_{\rm bino}),
 \]
 Thus the derived operator is exchange-invariant and parity-even.
 
-This is a candidate **Fock-space potential/endormorphism**, not a connection coefficient: it has degree zero as an operator on Fock space and is self-adjoint. It is not a \(\mathfrak{so}(6)\)-valued one-form and is not added to the spin connection. A Dirac/Bochner coupling still requires an independently specified operator, domain, and dynamics.
+This is a candidate **Fock-space potential/endomorphism**, not a connection coefficient: it has degree zero as an operator on Fock space and is self-adjoint. It is not a \(\mathfrak{so}(6)\)-valued one-form and is not added to the spin connection. A Dirac/Bochner coupling still requires an independently specified operator, domain, and dynamics.
 
 ## 6. Connection qualification
 
