@@ -16,6 +16,13 @@ class TestSevenLocalFanoFibresSingerTransport(unittest.TestCase):
         self.assertEqual(hodge["Hodge_residual_rank"], 2)
         self.assertFalse(hodge["compressed_Hodge_commutes_with_Singer"])
         self.assertEqual(hodge["compressed_Hodge_commutator_rank"], 14)
+        closure = result["Hodge_Krylov_closure"]
+        self.assertEqual(closure["dimension"], 16)
+        self.assertTrue(closure["stabilizes_after_first_Hodge_image"])
+        self.assertTrue(closure["Hodge_invariant"])
+        self.assertFalse(closure["Singer_extension_preserving_Delta2_relations"])
+        self.assertEqual(closure["relation_space_rank_after_candidate_shift"], 24)
+        self.assertEqual(closure["original_relation_space_rank"], 16)
         self.assertTrue(result["b7_q6_map"]["mod2_image_nonzero"])
 
 
