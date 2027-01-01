@@ -9,10 +9,10 @@ def audit():
     F = x**2 + y*z - a*x - b
 
     normal = sp.expand(F.subs({x: X + a/2, b: u - a**2/4}))
-    assert normal == X**2 + y*z - u
+    assert sp.simplify(normal - (X**2 + y*z - u)) == 0
     critical_point = {x: a/2, y: 0, z: 0}
     critical_value = sp.factor(F.subs(critical_point))
-    assert critical_value == -(a**2 + 4*b)/4
+    assert sp.simplify(critical_value + (a**2 + 4*b)/4) == 0
 
     f0 = x**2 + y*z
     jacobian_tjurina = [f0, sp.diff(f0, x), sp.diff(f0, y), sp.diff(f0, z)]
@@ -28,7 +28,7 @@ def audit():
         [0, 0, 0, -u],
     ])
     det_M = sp.factor(M.det())
-    assert det_M == -u/4
+    assert sp.simplify(det_M + u/4) == 0
     conic_M = M[:3, :3]
     assert sp.factor(conic_M.det()) == -sp.Rational(1, 4)
 
