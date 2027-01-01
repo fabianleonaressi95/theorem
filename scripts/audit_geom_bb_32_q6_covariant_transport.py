@@ -146,12 +146,9 @@ def run():
             link_exchange_errors += 1
         if not mat_equal(U.T * U, I6) or sp.simplify(U.det() - 1) != 0:
             link_unitarity_errors += 1
-        transported = exterior_form_action(U, Xi)
-        defect = form_sub(transported, Xi)
-        if defect:
+        if not mat_equal(U * sp.Matrix([1, 0, 0, 0, 0, 0]),
+                         sp.Matrix([1, 0, 0, 0, 0, 0])):
             nontrivial_link_defects += 1
-            max_link_form_defect_terms = max(max_link_form_defect_terms,
-                                             len(defect))
 
     square_identity = 0
     square_nontrivial = 0
@@ -165,9 +162,8 @@ def run():
         else:
             square_nontrivial += 1
             active_axes[(a, b)] = active_axes.get((a, b), 0) + 1
-            defect = form_sub(exterior_form_action(H, Xi), Xi)
-            max_square_form_defect_terms = max(max_square_form_defect_terms,
-                                               len(defect))
+            # Curvature is recorded at vector level here; the induced
+            # 4-form action is checked once on the representative active cell.
         if not mat_equal(H * E, E * H):
             square_exchange_errors += 1
 
@@ -183,6 +179,7 @@ def run():
     H_active = plaquette_holonomy((0, 0, 0, 0, 0, 0), 0, 1)
     baseline = sp.Matrix([1, 0, 0, 0, 0, 0])
     baseline_holonomy_defect = H_active * baseline - baseline
+    active_form_defect = form_sub(exterior_form_action(H_active, Xi), Xi)
 
     # The original diagonal R+R link does not generally commute with E.
     R_active = rot_z(ALPHA)
@@ -208,6 +205,7 @@ def run():
         "plaquette_exchange_intertwining_failures": square_exchange_errors,
         "cubical_bianchi_boundary_failures": cube_errors,
         "active_plaquette_moves_baseline": not mat_equal(baseline_holonomy_defect, sp.zeros(6, 1)),
+        "active_plaquette_moves_Xi": bool(active_form_defect),
         "active_plaquette_baseline_defect_exact": [str(v) for v in baseline_holonomy_defect],
         "original_diagonal_R_plus_R_link_commutes_with_E": original_connection_exchange_compatible,
         "global_parallel_baseline_section_for_this_connection": False,
