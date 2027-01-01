@@ -7,9 +7,11 @@ on:
       - "scripts/audit_q6_majorana_clifford.py"
       - "scripts/audit_q6_majorana_joint_model.py"
       - "scripts/audit_q6_majorana_css_transport.py"
+      - "scripts/audit_q6_majorana_encoded_logical.py"
       - "tests/test_q6_majorana_clifford.py"
       - "tests/test_q6_majorana_joint_model.py"
       - "tests/test_q6_majorana_css_transport.py"
+      - "tests/test_q6_majorana_encoded_logical.py"
       - ".github/workflows/q6-majorana-clifford.yml"
   workflow_dispatch:
 
@@ -27,5 +29,7 @@ jobs:
         run: python scripts/audit_q6_majorana_joint_model.py
       - name: Run exact CSS transport audit
         run: python scripts/audit_q6_majorana_css_transport.py
+      - name: Run parity-fixed Majorana logical audit
+        run: python scripts/audit_q6_majorana_encoded_logical.py
       - name: Run regression tests
-        run: python -m unittest tests.test_q6_majorana_clifford tests.test_q6_majorana_joint_model tests.test_q6_majorana_css_transport -v
+        run: python -m unittest tests.test_q6_majorana_clifford tests.test_q6_majorana_joint_model tests.test_q6_majorana_css_transport tests.test_q6_majorana_encoded_logical -v
