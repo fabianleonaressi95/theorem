@@ -141,6 +141,78 @@ def character_data(group):
     return mult6, mult8, Counter(vals)
 
 
+
+def cycle_type(permutation):
+    seen = set()
+    lengths = []
+    for start in range(len(permutation)):
+        if start not in seen:
+            current, length = start, 0
+            while current not in seen:
+                seen.add(current)
+                length += 1
+                current = permutation[current]
+            lengths.append(length)
+    return tuple(sorted(lengths, reverse=True))
+
+
+def stabilizer_restriction(group):
+    # The point stabilizer of Fano point 1 acts as S4 on the four
+    # Fano lines not containing 1.
+    subgroup = [g for g in group if g[1] == 1]
+    nonincident = [line for line in LINES if 1 not in line]
+    class_sizes = Counter()
+    char_values = {}
+    for g in subgroup:
+        perm = tuple(nonincident.index(tuple(sorted(g[p] for p in line)))
+                     for line in nonincident)
+        ct = cycle_type(perm)
+        chi6 = sum(g[p] == p for p in range(1, 8)) - 1
+        chiw = sum(
+            sum(g[p] == p for p in line) - 1
+            for line in LINES
+            if tuple(sorted(g[p] for p in line)) == line
+        )
+        chi8 = chiw - chi6
+        class_sizes[ct] += 1
+        char_values[ct] = chi8
+    ordered_classes = ((1, 1, 1, 1), (2, 1, 1), (2, 2), (3, 1), (4,))
+    expected_sizes = (1, 6, 3, 8, 6)
+    expected_chi8 = (8, 0, 0, -1, 0)
+    assert len(subgroup) == 24
+    assert tuple(class_sizes[c] for c in ordered_classes) == expected_sizes
+    assert tuple(char_values[c] for c in ordered_classes) == expected_chi8
+
+    # S4 irreducible characters in class order 1, (12), (12)(34), (123), (1234).
+    irreps = {
+        "trivial_1": (1, 1, 1, 1, 1),
+        "sign_1": (1, -1, 1, 1, -1),
+        "standard_2": (2, 0, 2, -1, 0),
+        "standard_3": (3, 1, -1, 0, -1),
+        "sign_twisted_standard_3": (3, -1, -1, 0, 1),
+    }
+    multiplicities = {}
+    for name, chi in irreps.items():
+        numerator = sum(size * val * irrep
+                        for size, val, irrep in zip(expected_sizes,
+                                                    expected_chi8, chi))
+        assert numerator % 24 == 0
+        multiplicities[name] = numerator // 24
+    assert multiplicities == {
+        "trivial_1": 0, "sign_1": 0, "standard_2": 1,
+        "standard_3": 1, "sign_twisted_standard_3": 1
+    }
+    return {
+        "stabilizer_order": len(subgroup),
+        "action_on_four_nonincident_Fano_lines": "S4",
+        "cycle_class_sizes": {
+            ",".join(map(str, ct)): class_sizes[ct] for ct in ordered_classes
+        },
+        "v8_character_by_class": list(expected_chi8),
+        "irreducible_multiplicities": multiplicities,
+        "decomposition": "V8|S4 = 2 + 3 + 3'",
+    }
+
 def run():
     group = list(enumerate_gl32())
     assert len(group) == 168 and len(LINES) == 7
@@ -192,6 +264,7 @@ def run():
     rank_N = rank_rational(N)
 
     mult6, mult8, distribution = character_data(group)
+    s4_restriction = stabilizer_restriction(group)
     result = {
         "group_order": len(group),
         "fano_lines": [list(x) for x in LINES],
@@ -209,12 +282,14 @@ def run():
         "hom_W_to_wedge2_v6_dimension": mult6 + mult8,
         "kernel_dimension": 14 - rank_N,
         "image_dimension": rank_N,
+        "point_stabilizer_restriction": s4_restriction,
         "arithmetic": "exact integer/rational only",
     }
     assert rank_N == 8
     assert intertwiner_failures == 0
     assert kernel_failures == 0
     assert (mult6, mult8) == (0, 1)
+    assert s4_restriction["decomposition"] == "V8|S4 = 2 + 3 + 3'"
     assert result["hom_W_to_wedge2_v6_dimension"] == 1
     return result
 
