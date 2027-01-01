@@ -15,7 +15,7 @@ For the Q6 connection, choose the section `s(1)=1, s(i)=i, s(j)=j, s(k)=k`. For 
 
 This is a central face discrepancy. It is **not yet proved** to be the pullback/transgression of the group-extension factor set. In particular, we must check whether the projected face holonomies actually visit nonidentity elements of V4. If they are all identity, section-independence is vacuous for this connection and eta reduces to the central face holonomy itself.
 
-The present audit therefore makes no ordinary classifying-map pullback claim and does not identify the group H2 class with a cubical cohomology class.
+The audit now exhausts all eight normalized set-theoretic sections (the three nonidentity V4 representatives may independently be sign-flipped) on all 240 squares. It reports how many projected face holonomies are nonidentity and whether any section changes eta. If all projections are identity, the observed section-independence is vacuous for this connection. The audit makes no ordinary classifying-map pullback claim and does not identify the group H2 class with a cubical cohomology class.
 
 ## 2. Cubical obstruction comparison
 
@@ -33,7 +33,7 @@ The known correction is
 Over `F2`, solve the 240 edge-to-square equations for a 1-cochain A:
 `eta * B^(-1) = dA`.
 
-The cubical edge-to-square coboundary matrix has rank 129. The audit uses deterministic exact elimination and checks every face equation. If successful, the conclusion is a cochain-level equivalence between two face trivializations of the same cubical 3-defect. It is **not** an equality of H2 classes, since eta and B need not be cocycles.
+The cubical edge-to-square coboundary matrix has rank 129. The audit uses deterministic exact elimination and checks every face equation. If successful, the conclusion is a cochain-level equivalence between two face trivializations of the same cubical 3-defect. It is **not** an equality of H2 classes, since eta and B need not be cocycles. The section-exhaustion result is recorded separately and does not by itself establish a transgression of the group-extension factor set.
 
 ## 4. Epistemic ledger
 
