@@ -14,6 +14,7 @@ on:
       - "scripts/audit_naressi_06_conic_tangent_sector.py"
       - "scripts/audit_naressi_07_bgtd_singer_twists.py"
       - "scripts/audit_naressi_08_bgtd_singer_dual_D1.py"
+      - "scripts/audit_naressi_09_incidence_resolved_singer.py"
       - "research/GEOM_NARESSI_01_PASCAL_BRIANCHON_BOUNDARY.md"
       - "research/GEOM_NARESSI_02_SINGER_CONIC_OBSTRUCTION.md"
       - "research/GEOM_NARESSI_03_FANO_EQUIVARIANT_BUNDLE.md"
@@ -64,3 +65,4 @@ jobs:
           python scripts/audit_naressi_06_conic_tangent_sector.py
           python scripts/audit_naressi_07_bgtd_singer_twists.py
           python scripts/audit_naressi_08_bgtd_singer_dual_D1.py
+          python scripts/audit_naressi_09_incidence_resolved_singer.py
