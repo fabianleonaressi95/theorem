@@ -17,7 +17,7 @@ def mul(x: G, y: G) -> G:
     return (x[0]*y[0] - x[1]*y[1], x[0]*y[1] + x[1]*y[0])
 
 
-Z = (0, 0)
+Z0 = (0, 0)
 ONE = (1, 0)
 I = (0, 1)
 
@@ -35,10 +35,10 @@ def meq(A, B):
     return A == B
 
 
-ID = ((ONE, Z), (Z, ONE))
-X = ((Z, ONE), (ONE, Z))
-U = ((I, Z), (Z, neg(I)))       # i Z_M
-V = ((neg(ONE), Z), (Z, ONE))   # -Z_M, phase-adjusted involution
+ID = ((ONE, Z0), (Z0, ONE))
+X = ((Z0, neg(ONE)), (neg(ONE), Z0))   # -sigma_x, PR #2013 convention
+U = ((neg(I), Z0), (Z0, I))            # i Z_M = diag(-i,i)
+V = ((ONE, Z0), (Z0, neg(ONE)))        # -Z_M = diag(1,-1), Spin^c action
 
 
 def verify_spin_dihedral_relation():
@@ -60,7 +60,6 @@ def verify_spinc_phase_obstruction():
 
 def verify_projective_equivalence_not_linear_equality():
     # U = -i V; the scalar -i is projectively invisible, but changes the square.
-    # Since V=-Z_M, -i*V = diag(i,-i), the Spin representative.
     assert meq(mm(U, U), mneg(ID))
     assert meq(mm(V, V), ID)
     print("CENTRAL PHASE: PASS (same projective Pauli class, distinct linear squares)")
