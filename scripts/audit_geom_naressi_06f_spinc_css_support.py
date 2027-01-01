@@ -6,7 +6,7 @@ spinor action U_Z is represented on the total-parity +1 source image by
 Z_4 Z_0, hence by the selected fourth X-check S_4 times logical Z_L.
 """
 from audit_q6_antipodal_isometry import (
-    build_isometry_data, edge_incidence_rows, RELATIVE_VERTICES,
+    build_isometry_data, edge_incidence_rows, face_boundary_rows, RELATIVE_VERTICES,
     logical_operators, parity,
 )
 
@@ -40,6 +40,8 @@ def audit():
     assert symp((xmask,zmask),logical_x)==1
     assert symp((xmask,zmask),logical_z)==0
     assert all(symp((xmask,zmask),(s,0))==0 for s in check_masks)
+    # The X support also commutes with every relative Z-check (face boundary).
+    assert all(parity(xmask & face)==0 for face in face_boundary_rows())
 
     # Source-level identity on total parity +1:
     # P_f=-Z4 Z5 Z0=+1, U=-Z5=Z4 Z0 -> S4 Z_L.
@@ -58,7 +60,7 @@ def audit():
         "logical_action":{
             "anticommutes_with_X_L":True,
             "commutes_with_Z_L":True,
-            "commutes_with_all_five_selected_X_checks":True
+            "commutes_with_all_five_selected_X_checks":True,\n            "commutes_with_all_relative_Z_checks":True
         },
         "status":"EXACT_PAULI_SUPPORT_FROM_EXISTING_Q6_CSS_ISOMETRY",
         "limitations":[
