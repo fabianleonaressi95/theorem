@@ -209,12 +209,12 @@ def audit_singlet_pair_code():
         "logical_pair": {
             "X": "i gamma1 gamma2 gamma3",
             "Z": "K1=i gamma1 gamma4",
-            "physical_X_weight": logical_x[0].bit_count() + logical_x[1].bit_count(),
-            "physical_Z_weight": logical_z[0].bit_count() + logical_z[1].bit_count(),
+            "physical_X_pauli_weight": (logical_x[0] | logical_x[1]).bit_count(),
+            "physical_Z_pauli_weight": (logical_z[0] | logical_z[1]).bit_count(),
             "symplectic_product": 1
         },
         "total_parity": "P_f=-K1 K2 K3; the code spans opposite parity singlets",
-        "distance": "OPEN; no fault-tolerance or protection claim",
+        "distance": "OPEN; explicit logical representative gives d_new <= " + str((logical_x[0] | logical_x[1]).bit_count()),
         "interpretation": (
             "The Hodge-complex-structure singlet pair defines a rank-two "
             "stabilizer code invariant under SU(3), observer SO(3), and Hodge "
