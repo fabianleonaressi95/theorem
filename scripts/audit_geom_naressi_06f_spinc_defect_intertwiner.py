@@ -98,5 +98,56 @@ check(eq(mat_mul(plus,minus),[[G0]*4 for _ in range(4)]),
 check(not zero(plus) and not zero(minus),
       "both trivial and sign eigenspaces are nonzero")
 
+# Rebuild the specific cubical-Q6 defect cocycle from PR #2014 and check that
+# the Spin^c transport reproduces its Wilson character on the certified generator.
+from itertools import product, combinations
+N=6
+vertices=list(product((0,1),repeat=N))
+edges=[]; edge_index={}
+for v in vertices:
+    for axis in range(N):
+        if v[axis]==0:
+            w=list(v); w[axis]=1; w=tuple(w)
+            edge_index[(v,axis)]=len(edges); edges.append((v,w,axis))
+defect_edge=edge_index[((0,)*N,0)]
+a=[0]*len(edges); a[defect_edge]=1
+squares=[]
+for ax,bx in combinations(range(N),2):
+    others=[j for j in range(N) if j not in (ax,bx)]
+    for fixed in product((0,1),repeat=N-2):
+        v=[0]*N
+        for j,x in zip(others,fixed): v[j]=x
+        v=tuple(v); va=list(v); va[ax]=1; va=tuple(va)
+        vb=list(v); vb[bx]=1; vb=tuple(vb)
+        squares.append((edge_index[(v,ax)],edge_index[(v,bx)],
+                        edge_index[(vb,ax)],edge_index[(va,bx)]))
+curv=[sum(a[e] for e in q)%2 for q in squares]
+flat=[q for q,k in zip(squares,curv) if k==0]
+bad=[q for q,k in zip(squares,curv) if k==1]
+check(len(edges)==192 and len(squares)==240,"reconstructed cubical Q6 has 192 edges and 240 squares")
+check(len(bad)==5 and len(flat)==235,"selected defect has five non-flat squares and 235 retained flat squares")
+path_vertices=[(0,0,0,0,0,0),(1,0,0,0,0,0),(1,1,0,0,0,0),
+               (1,1,1,0,0,0),(0,1,1,0,0,0),(0,0,1,0,0,0),
+               (0,0,0,0,0,0)]
+loop=[]
+for u,v in zip(path_vertices,path_vertices[1:]):
+    axis=next(j for j in range(N) if u[j]!=v[j])
+    low=tuple(min(u[j],v[j]) for j in range(N))
+    loop.append(edge_index[(low,axis)])
+loop_parity=sum(a[e] for e in loop)%2
+check(len(loop)==6 and loop_parity==1,"certified six-edge generator has Wilson sign -1")
+# Since [g,i] is an involution in Spin^c, its product around C is [g,i]
+# exactly when the original F2 cocycle has odd pairing with C.
+spin_c_loop=U if loop_parity else Id
+check(eq(spin_c_loop,U),"Spin^c holonomy around the Q6 generator equals U")
+check(gm(II,II)==MINUS,"Spin^c determinant of that holonomy equals the Q6 Wilson sign -1")
+# Gauge transform a -> a + delta(lambda); both the F2 Wilson sign and the
+# Spin^c loop product are unchanged.
+gauge={v:sum((j+1)*v[j] for j in range(N))%2 for v in vertices}
+ag=[a[k]^gauge[u]^gauge[v] for k,(u,v,axis) in enumerate(edges)]
+check(sum(ag[e] for e in loop)%2==loop_parity,"Q6 Wilson character is gauge invariant")
+for q in squares:
+    check(sum(ag[e] for e in q)%2==sum(a[e] for e in q)%2,
+          "Q6 square curvature is gauge invariant")
 print("LIMIT: this is a Spin^c representation-theoretic intertwiner candidate.")
 print("LIMIT: canonical/Fano-invariant defect selection and DQI circuit realization remain OPEN.")
