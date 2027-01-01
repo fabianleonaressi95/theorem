@@ -59,9 +59,8 @@ def verify_spinc_phase_obstruction():
 
 
 def verify_projective_equivalence_not_linear_equality():
-    # U = i V; the scalar i is projectively invisible, but changes the square.
-    # Since V=-Z_M, i*V = diag(-i,i); changing the global sign convention
-    # for the Spin lift gives the equivalent representative diag(i,-i).
+    # U = -i V; the scalar -i is projectively invisible, but changes the square.
+    # Since V=-Z_M, -i*V = diag(i,-i), the Spin representative.
     assert meq(mm(U, U), mneg(ID))
     assert meq(mm(V, V), ID)
     print("CENTRAL PHASE: PASS (same projective Pauli class, distinct linear squares)")
