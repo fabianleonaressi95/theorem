@@ -323,3 +323,74 @@ bivector acts on the corresponding geometric square cells, preserves their
 incidence data, or is equivariant under the full cubical automorphism group.
 In particular, it does not yet turn the 15 orientation types into a
 canonical resource map for DQI.
+
+
+## Parity-fixed Majorana encoding of the existing Q6 logical qubit (v0.6)
+
+A second, more informative Clifford frame puts the six Majorana generators on
+the three Q6 source coordinates \((x_4,x_5,x_0)\), leaving \(x_1,x_2,x_3\)
+as spectator sector labels. In tensor order \((x_1,x_2,x_3,x_4,x_5,x_0)\)
+use the standard Jordan–Wigner frame
+\[
+\begin{aligned}
+\gamma_1&=X_4,&\gamma_2&=Y_4,\\
+\gamma_3&=Z_4X_5,&\gamma_4&=Z_4Y_5,\\
+\gamma_5&=Z_4Z_5X_0,&\gamma_6&=Z_4Z_5Y_0.
+\end{aligned}
+\]
+It satisfies the six-generator Clifford relations and has total parity
+\[
+P_f=i^3\gamma_1\cdots\gamma_6=-Z_4Z_5Z_0.
+\]
+Fixing \(P_f=+1\) leaves a 32-dimensional subspace. Four independent
+sector labels \((x_1,x_2,x_3,x_4)\) give 16 joint sectors, and the script
+computes each joint projector explicitly: every sector has rank 2.
+
+The four-Majorana block \((\gamma_3,\gamma_4,\gamma_5,\gamma_6)\) has
+parity \((i\gamma_3\gamma_4)(i\gamma_5\gamma_6)=Z_5Z_0\). In each fixed
+\(x_4\) sector, total parity fixes this block parity, so it carries one
+two-dimensional Majorana qubit. Its Pauli pair is
+\[
+X_M=i\gamma_4\gamma_5=-X_5X_0,\qquad
+Z_M=i\gamma_5\gamma_6=-Z_0.
+\]
+They anticommute, square to the identity, and commute with total parity and
+the four sector observables \(Z_1,Z_2,Z_3,Z_4\).
+
+Now use the exact PR #1522 isometry dictionary:
+\[
+X_j\mapsto E_j,\quad Z_j\mapsto S_j\ (j=1,\ldots,5),\qquad
+X_0\mapsto X_L,\quad Z_0\mapsto Z_L.
+\]
+The encoded Majorana logical pair and total parity become
+\[
+X_M\mapsto -E_5X_L,\qquad
+Z_M\mapsto -Z_L,\qquad
+P_f\mapsto -S_4S_5Z_L.
+\]
+The code audit exports the six full 192-edge Pauli supports, checks their
+15 pairwise anticommutations and their anticommutation with total parity,
+then verifies that the two even bilinears form an anticommuting logical pair
+which preserves parity and the four sector labels.
+
+This is the stronger connection to the previously found Q6 logical qubit:
+**the CSS logical (X_L) is dressed by the fifth syndrome representative
+(E_5) to become a parity-even Majorana bilinear.** The logical qubit is no
+longer merely a spectator factor in this alternative frame.
+
+### Exact scope and caveats
+
+- **EXACT_PARITY_FIXED_INTERTWINER:** the parity-fixed 32D subspace decomposes
+  into 16 rank-two sectors, each carrying the same Majorana-bilinear logical
+  qubit; its Pauli pair is explicitly transported to the 192-edge CSS image.
+- The fifth syndrome coordinate is no longer an independent sector label
+  after imposing the parity relation; there are four free sector bits.
+  Therefore the raw five-syndrome factor in \(5\times12\times15\) must
+  not be interpreted as five independent physical Majorana occupation bits.
+- The 32D subspace is still inside the 64D syndrome-sector image, not the
+  zero-syndrome CSS code space. Full syndrome measurement destroys coherence
+  between sectors. Fault tolerance and coherent preparation/readout remain
+  open.
+- The source splitting and selected fifth syndrome representative are the
+  explicit, noncanonical choices of PR #1522. Locality and physical
+  topological-superconductor realization are not established.
