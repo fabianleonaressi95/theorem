@@ -5,25 +5,22 @@ import sympy as sp
 
 
 def audit():
-    x, y, z, a, b, X, u, W = sp.symbols("x y z a b X u W")
+    x, y, z, a, b, X, u = sp.symbols("x y z a b X u")
     F = x**2 + y*z - a*x - b
 
-    # Parameter-dependent translation and essential smoothing parameter.
     normal = sp.expand(F.subs({x: X + a/2, b: u - a**2/4}))
     assert normal == X**2 + y*z - u
     critical_point = {x: a/2, y: 0, z: 0}
     critical_value = sp.factor(F.subs(critical_point))
     assert critical_value == -(a**2 + 4*b)/4
 
-    # Tjurina algebra of the central A1 germ.
     f0 = x**2 + y*z
     jacobian_tjurina = [f0, sp.diff(f0, x), sp.diff(f0, y), sp.diff(f0, z)]
     G = sp.groebner(jacobian_tjurina, x, y, z, order="lex")
-    assert set(map(sp.expand, G.polys[i].as_expr() for i in range(len(G.polys)))) == {x, y, z}
-    assert sp.rem(-x, G) == 0
-    assert sp.rem(sp.Integer(-1), G) == -1
+    assert {sp.expand(poly.as_expr()) for poly in G.polys} == {x, y, z}
+    assert G.reduce(-x)[1] == 0
+    assert G.reduce(sp.Integer(-1))[1] == -1
 
-    # Projective quadric X0*Z0 - Y0^2 - u*W^2.
     M = sp.Matrix([
         [0, 0, sp.Rational(1, 2), 0],
         [0, -1, 0, 0],
@@ -35,7 +32,6 @@ def audit():
     conic_M = M[:3, :3]
     assert sp.factor(conic_M.det()) == -sp.Rational(1, 4)
 
-    # Pascal: chord coordinates and the three opposite-side intersections.
     ts = sp.symbols("t1:7")
 
     def chord(s, t):
