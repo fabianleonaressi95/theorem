@@ -8,6 +8,7 @@ on:
       - research/q6-fano-binary-lift-cocycle-v01
       - research/q6-fano-q8-obstruction-comparison-v01
       - research/q6-extension-cubical-transgression-v01
+      - research/q6-q8-factor-set-square-transgression-v01
   pull_request:
     paths:
       - "scripts/audit_q6_singlet_pair_code.py"
@@ -39,6 +40,9 @@ on:
       - "scripts/audit_q6_extension_cubical_transgression.py"
       - "research/GEOM_BB_26_Q8_EXTENSION_CUBICAL_TRANSGRESSION.md"
       - "tests/test_q6_extension_cubical_transgression.py"
+      - "scripts/audit_q6_q8_factor_set_square_transgression.py"
+      - "research/GEOM_BB_27_Q8_FACTOR_SET_SQUARE_TRANSGRESSION.md"
+      - "tests/test_q6_q8_factor_set_square_transgression.py"
       - ".github/workflows/q6-singlet-pair-code.yml"
   workflow_dispatch:
 
@@ -72,5 +76,7 @@ jobs:
         run: python scripts/audit_q6_fano_q8_obstruction_comparison.py
       - name: Run Q8 extension to Q6 cubical transgression audit
         run: python scripts/audit_q6_extension_cubical_transgression.py
+      - name: Run Q8 factor-set square transgression audit
+        run: python scripts/audit_q6_q8_factor_set_square_transgression.py
       - name: Run regression tests
-        run: python -m unittest tests.test_q6_singlet_pair_code tests.test_q6_binocular_discrete_fano_transport tests.test_q6_cubical_fano_v4_connection tests.test_q6_quaternion_q8_central_bianchi tests.test_q6_binary_octahedral_q6_extension tests.test_q6_genuine_binary_octahedral_curvature tests.test_q6_fano_binary_lift_cocycle tests.test_q6_fano_q8_obstruction_comparison tests.test_q6_extension_cubical_transgression -v
+        run: python -m unittest tests.test_q6_singlet_pair_code tests.test_q6_binocular_discrete_fano_transport tests.test_q6_cubical_fano_v4_connection tests.test_q6_quaternion_q8_central_bianchi tests.test_q6_binary_octahedral_q6_extension tests.test_q6_genuine_binary_octahedral_curvature tests.test_q6_fano_binary_lift_cocycle tests.test_q6_fano_q8_obstruction_comparison tests.test_q6_extension_cubical_transgression tests.test_q6_q8_factor_set_square_transgression -v
