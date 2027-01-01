@@ -84,6 +84,7 @@ def audit_transport():
         for q,label in enumerate(row):
             (x,z),ph=image_pauli(label,q)
             xp ^= x; zp ^= z; phase_i=(phase_i+ph)%4
+        assert phase_i in (1,3) and parity(xp & zp)==1  # Hermitian Majorana, square +I
         transported.append({"source_pauli_word":"".join(row),
                             "physical_X_support":[i for i in range(192) if (xp>>i)&1],
                             "physical_Z_support":[i for i in range(192) if (zp>>i)&1],
