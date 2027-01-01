@@ -9,7 +9,8 @@ class Q6ExtensionCubicalTransgressionTests(unittest.TestCase):
         self.assertEqual(result["cubical_obstruction"]["d_eta_equals_raw_Q8_Bianchi"], 320)
         self.assertEqual(result["cochain_comparison"]["GF2_boundary_matrix_rank"], 129)
         self.assertEqual(result["cochain_comparison"]["edge_primitive_support_size"], 64)
-        self.assertEqual(result["face_transgression"]["nontrivial_faces"], 48)
+        self.assertEqual(result["face_discrepancy"]["normalized_set_theoretic_sections_exhausted"], 8)
+        self.assertEqual(result["face_discrepancy"]["section_variant_face_evaluations"], 1920)
 
 if __name__ == "__main__":
     unittest.main()
