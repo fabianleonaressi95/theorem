@@ -13,6 +13,13 @@ class TestGeomNaressi34(unittest.TestCase):
         self.assertTrue(self.r["matches_compensator_reflection_on_3plane"])
         self.assertEqual(self.r["adapted_eigenvalues_cplus_cminus_n"],[1,-1,-1])
         self.assertEqual(self.r["logical_X_square"],"I8")
+    def test_seam_and_reflection_spin_lifts(self):
+        self.assertEqual(self.r["seam_transition"],"diag(-1,-1,+1)")
+        self.assertEqual(self.r["seam_spin_lift"],"gamma_3 gamma_4")
+        self.assertEqual(self.r["seam_logical_holonomy"],"i Z_M")
+        self.assertEqual(self.r["reflection_matrix_on_3plane"],"diag(+1,-1,-1)")
+        self.assertEqual(self.r["reflection_spin_lift"],"gamma_4 gamma_5")
+        self.assertIn("X_M",self.r["logical_dihedral_relation"])
     def test_distinguish_bb31_complex_structure(self):
         self.assertEqual(self.r["BB31_E_square"],"-I6")
         self.assertEqual(self.r["Q_channel_swap_det"],-1)
