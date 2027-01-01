@@ -17,7 +17,7 @@ def mm(A,B):
     return tuple(tuple(sum(A[i][k]*B[k][j] for k in range(3)) for j in range(3)) for i in range(3))
 
 def compose(p,q):
-    return tuple(p[q[i]] for i in range(3))
+    return tuple(q[p[i]] for i in range(3))
 
 def det(A):
     return (A[0][0]*(A[1][1]*A[2][2]-A[1][2]*A[2][1])
