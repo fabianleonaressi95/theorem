@@ -1,0 +1,27 @@
+name: GEOM-BB-25 binocular tetrahedral exchange
+on:
+  push:
+    paths:
+      - "research/GEOM_BB_25_BINOCULAR_TETRAHEDRAL_EXCHANGE.md"
+      - "scripts/audit_geom_bb_25_binocular_tetrahedral_exchange.py"
+      - "tests/test_geom_bb_25_binocular_tetrahedral_exchange.py"
+      - ".github/workflows/geom-bb-25-binocular-tetrahedral-exchange.yml"
+  pull_request:
+    paths:
+      - "research/GEOM_BB_25_BINOCULAR_TETRAHEDRAL_EXCHANGE.md"
+      - "scripts/audit_geom_bb_25_binocular_tetrahedral_exchange.py"
+      - "tests/test_geom_bb_25_binocular_tetrahedral_exchange.py"
+      - ".github/workflows/geom-bb-25-binocular-tetrahedral-exchange.yml"
+  workflow_dispatch:
+jobs:
+  exact-binocular-exchange:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact integer binocular tetrahedral audit
+        run: python scripts/audit_geom_bb_25_binocular_tetrahedral_exchange.py
+      - name: Run GEOM-BB-25 tests
+        run: python -m unittest discover -s tests -p 'test_geom_bb_25_binocular_tetrahedral_exchange.py' -v
