@@ -236,6 +236,24 @@ U_Z=Z_4 Z_0 \\longmapsto S_4 Z_L,
 \\]
 where Z_4 is the fourth source sector phase and S_4 its selected CSS X-check image. On each fixed x_4 fibre this is the logical Z action up to the displayed sector sign; on the active x_4=0 doublet it maps to +Z_L. It is not a uniform bare Z_L on all 16 sectors.
 
+### Exact 192-edge CSS representative
+
+The existing PR #1522 isometry fixes the physical Pauli representative without an arbitrary new encoding. The fourth selected X-check is
+\\[
+S_4=X_{\\{4,36,52,56,64,66\\}},
+\\]
+and the logical Z representative is
+\\[
+Z_L=Z_{\\{0,112,160,180,188,191\\}},
+\\]
+with zero-based edge indices. Their supports are disjoint, so
+\\[
+U_Z=S_4Z_L
+\\]
+has X-weight 6, Z-weight 6, total support weight 12, and no Y-overlap. It anticommutes with the certified logical X, commutes with logical Z, and commutes with all 62 relative X-checks and all 240 relative Z-checks. It is therefore an explicit normalizer representative of logical Z, dressed by the fourth selected X-check. This is the precise CSS-level output of the Spin^c lift; it is not yet a gate decomposition in the 900-qubit DQI circuit.
+
+The audit is `scripts/audit_geom_naressi_06f_spinc_css_support.py`, run with the existing Q6 isometry source. It computes the supports from the exact boundary matrices rather than hard-coding them.
+
 ### Edgewise transport of the actual Q6 cochain
 
 Let a be the specific F2 edge cochain of PR #2014 on the retained defect complement K_flat. Assign to each oriented edge e the Spin^c transport
@@ -263,7 +281,7 @@ The exact standard-library audit is `scripts/audit_geom_naressi_06f_spinc_defect
 
 The Pin-odd reflection is excluded as an internal operation on a fixed-parity fibre. The Spin^c construction resolves the order-two lifting issue for the selected defect: \\([g,i]\\) is an honest order-two element of Spin^c(6), its determinant character is the Wilson sign, and its spinor action is a parity-preserving logical Pauli on each Q6 rank-two sector. The active \\(x_4=0\\) SU(2) doublet receives (+Z_L) under the existing CSS convention.
 
-The remaining work is no longer to invent a lift, but to establish its geometric canonicity:
+The remaining work is no longer to invent a lift or find its CSS representative, but to establish its geometric canonicity:
 1. prove that the selected defect edge/face orbit and the Majorana (3,4)-plane are compatible with the required Fano/Q6 symmetry, or replace them with a canonical orbit construction;
 2. derive the Spin^c phase (i) from the Naressi geometric data rather than choosing it to cancel the Spin central square;
 3. transport the sector-controlled operator (S_4 Z_L) through the full Q6/CSS and DQI circuit description, including the actual support, phase and resource map;
