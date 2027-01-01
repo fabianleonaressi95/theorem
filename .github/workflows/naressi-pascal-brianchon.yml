@@ -27,8 +27,18 @@ on:
       - "scripts/audit_naressi_20_fano_to_q6_edge_map.py"
       - "scripts/audit_naressi_21_q6_link_transport_nonidentifiability.py"
       - "scripts/audit_naressi_22_fano_coframe_geodesic_spin_connection.py"
+      - "scripts/audit_naressi_23_green_spin_fock_normalization.py"
+      - "research/GEOM_NARESSI_23_GREEN_SPIN_FOCK_NORMALIZATION.md"
       - "research/GEOM_NARESSI_18_FANO_GREEN_OPERATOR_BOUNDARY.md"
       - "research/GEOM_NARESSI_19_FANO_Q6_EDGE_SOLDERING.md"
+      - "scripts/audit_naressi_20_fano_to_q6_edge_map.py"
+      - "scripts/audit_naressi_21_q6_link_transport_nonidentifiability.py"
+      - "scripts/audit_naressi_22_fano_coframe_geodesic_spin_connection.py"
+      - "scripts/audit_naressi_23_green_spin_fock_normalization.py"
+      - "research/GEOM_NARESSI_20_FANO_TO_Q6_EDGE_MAP.md"
+      - "research/GEOM_NARESSI_21_Q6_LINK_TRANSPORT_NONIDENTIFIABILITY.md"
+      - "research/GEOM_NARESSI_22_FANO_COFRAME_GEODESIC_SPIN_CONNECTION.md"
+      - "research/GEOM_NARESSI_23_GREEN_SPIN_FOCK_NORMALIZATION.md"
       - "scripts/audit_naressi_20_fano_to_q6_edge_map.py"
       - "scripts/audit_naressi_21_q6_link_transport_nonidentifiability.py"
       - "scripts/audit_naressi_22_fano_coframe_geodesic_spin_connection.py"
@@ -147,3 +157,4 @@ jobs:
           python scripts/audit_naressi_20_fano_to_q6_edge_map.py
           python scripts/audit_naressi_21_q6_link_transport_nonidentifiability.py
           python scripts/audit_naressi_22_fano_coframe_geodesic_spin_connection.py
+          python scripts/audit_naressi_23_green_spin_fock_normalization.py
