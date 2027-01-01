@@ -11,6 +11,7 @@ on:
       - "scripts/audit_q6_binocular_discrete_fano_transport.py"
       - "research/Q6_BINOCULAR_HODGE_FANO_BBGN_TORSION.md"
       - "research/GEOM_BB_17_BINOCULAR_FANO_HODGE_BBGN_CONNECTION.md"
+      - "research/GEOM_BB_18_DISCRETE_BINOCULAR_FANO_TRANSPORT.md"
       - "tests/test_q6_singlet_pair_code.py"
       - "tests/test_q6_binocular_discrete_fano_transport.py"
       - ".github/workflows/q6-singlet-pair-code.yml"
