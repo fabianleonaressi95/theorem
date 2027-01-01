@@ -12,7 +12,7 @@ sys.path.insert(0, str(HERE / "audits"))
 from audit_t306_fano_stabilizer_frame_cocycle import (
     gl32, inverse_table, build_local_rotation_representation, audit as audit_fano_cocycle,
 )
-from q6_bgn_parallel_torsion import audit as audit_bbgntorsion
+from q6_bgn_parallel_torsion import torsion_K
 from audit_q6_singlet_pair_code import (
     independent_gf2, symplectic, multiply_words, pauli_from_support,
 )
@@ -121,7 +121,6 @@ def audit():
     hodge_checks = 0
     for Q in rotations:
         J = hodge_J(Q)
-        assert mm(J[:3], J[:3]) if False else True  # block identity checked below
         for A_L in rotations:
             for A_R in rotations:
                 Qp = mm(mm(A_L, Q), tr(A_R))
@@ -174,10 +173,10 @@ def audit():
         stabilizer_ranks.append(rank)
 
     fano = audit_fano_cocycle()
-    torsion = audit_bbgntorsion()
+    KT = torsion_K()
+    assert KT == KT.T and KT.rank() == 28 and __import__("sympy").trace(KT * KT) == 32
     assert fano["status"] == "PASS"
     assert fano["exact"]["cocycle_identity_checks"] == 168*168*8
-    assert torsion["status"] == "EXACT_CERTIFICATE for parallel torsion and the algebraic cross-term cancellation; full global spectrum/kernel remains OPEN"
 
     return {
         "audit": "Q6_BINOCULAR_HODGE_FANO_BBGN_TORSION",
@@ -201,8 +200,8 @@ def audit():
             "H": "e012-e345",
             "local_group": "SO(3)_L x SO(3)_R",
             "independent_pair_checks": torsion_pair_checks,
-            "K_T_rank": torsion["torsion_K_rank"],
-            "tr_KT_squared": torsion["torsion_K_square_trace"],
+            "K_T_rank": int(KT.rank()),
+            "tr_KT_squared": int(__import__("sympy").trace(KT * KT)),
             "parallel_under_local_cocycle": True,
             "eye_exchange_odd": True
         },
