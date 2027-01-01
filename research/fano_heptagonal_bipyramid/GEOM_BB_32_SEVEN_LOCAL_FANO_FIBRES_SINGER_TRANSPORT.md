@@ -86,7 +86,32 @@ Therefore the present local fibre shift is not a symmetry of the standard Q6 cub
 
 This calculation uses the standard unweighted cubical inner product. The T386.7-weighted Hodge Laplacian, and any Cartan-contorsion-modified operator, require their own explicitly defined metrics/adjoints and remain OPEN; gauge-conjugating the chain action alone does not establish Hodge intertwining.
 
-## 6. What is and is not certified
+## 6. Hodge-Krylov closure and obstruction to extending the prescribed Singer shift
+
+Rather than discard the 14-cycle module, close it under the standard Hodge operator:
+\[
+K=\operatorname{span}\{E,\Delta_2E,\Delta_2^2E,\ldots\}.
+\]
+The exact finite audit gives
+\[
+\dim E=14,\qquad \dim K=16,
+\]
+and the span stabilizes after the first Hodge image:
+\[
+K=\operatorname{im}[E\;\Delta_2E],\qquad \Delta_2K\subseteq K.
+\]
+Thus a 16-dimensional Hodge-invariant subspace is obtained canonically from the chosen embedding and the standard Laplacian. This is a closure construction, not yet a Fano-canonical realization.
+
+There is a second obstruction. If an operator \(A\) on \(K\) were to commute with \(\Delta_2\) and restrict to the original Singer shift \(P_{14}\) on \(E\), then necessarily
+\[
+A(Ea)=E P_{14}a,\qquad
+A(\Delta_2Eb)=\Delta_2E P_{14}b.
+\]
+The 28 generators \([E\;\Delta_2E]\) have a 12-dimensional relation space. The candidate coefficient shift \(\operatorname{diag}(P_{14},P_{14})\) does not preserve those relations: the exact rank of the vertically stacked relation test is 24, rather than 16. Hence this prescribed Singer action does **not** descend to a well-defined operator on the 16-dimensional Krylov closure, and in particular cannot provide the desired commuting extension.
+
+This is an **EXACT_OBSTRUCTION for extending this specific shift while requiring Hodge commutation**. It does not rule out a different order-seven representation on the 16-dimensional closure, a different initial Fano subspace, or a different weighted/Cartan Hodge operator.
+
+## 7. What is and is not certified
 
 - **EXACT_CERTIFICATE:** seven distinct local upper/lower face images, all integral 2-cycles, pairwise disjoint supports, integral chain-map identities, block-exchange equivariance, nonzero mod-2 fundamental image.
 - **EXACT_CERTIFICATE:** the order-seven Singer generator acts on the full B7 cellular chain complex; the local B7→Q6 map intertwines it with the order-seven transport on the fourteen-dimensional direct sum of left/right cycle-fibre modules. The fibre transport commutes with block exchange.
@@ -94,6 +119,8 @@ This calculation uses the standard unweighted cubical inner product. The T386.7-
 - **OPEN:** extending (P) from the cycle-fibre modules to a chain automorphism of the full Q6 cubical chain complex.
 - **EXACT_CERTIFICATE:** T386.7-weighted Singer action by gauge conjugation, its two chain identities, and the weighted B7→Q6 fibre intertwiner.
 - **EXACT_OBSTRUCTION:** the chosen 14-cycle fibre is not invariant under the standard Q6 cubical Hodge Laplacian, and its compressed Hodge operator fails to commute with the chosen Singer shift.
-- **OPEN:** a different/canonical Fano fibre realization with Hodge-compatible Singer transport; T386.7-weighted Hodge intertwining; Cartan-torsion/Q8 obstruction cochain intertwining.
+- **EXACT_CERTIFICATE:** the Hodge-Krylov closure of the chosen 14-cycle fibre has dimension 16 and is invariant under the standard \(\Delta_2\).
+- **EXACT_OBSTRUCTION:** the prescribed Singer shift on the 14-cycle fibre does not extend to an operator on that 16-dimensional closure commuting with \(\Delta_2\), because it fails to preserve the generator relations.
+- **OPEN:** a different order-seven action on the 16-dimensional closure, a different/canonical Fano fibre realization with Hodge-compatible Singer transport, T386.7-weighted Hodge intertwining, and Cartan-torsion/Q8 obstruction cochain intertwining.
 
 The construction is therefore a local seven-fibre chain map plus an exact internal (C_7) transport, not yet a full geometric equivalence.
