@@ -1,4 +1,5 @@
 name: GEOM-BB-26 eye exchange Majorana lift
+# Exact rational audit of both Pin-type and Spin-type combined exchanges.
 on:
   push:
     paths:
