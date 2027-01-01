@@ -8,29 +8,31 @@ class Q6SingletPairCodeTests(unittest.TestCase):
     def setUpClass(cls):
         cls.result = audit_singlet_pair_code()
 
-    def test_su3_so3_and_hodge_invariance(self):
+    def test_hodge_compatible_su3_so3_singlets(self):
         r = self.result
-        self.assertTrue(r["SU3_all_eight_generators_annihilate_both_singlets"])
-        self.assertTrue(r["SO3_all_three_generators_annihilate_both_singlets"])
-        self.assertTrue(r["Hodge_Spin_lift_preserves_subspace"])
-        self.assertLess(r["SU3_projector_commutator_max"], 1e-12)
-        self.assertLess(r["SO3_projector_commutator_max"], 1e-12)
+        self.assertTrue(r["all_eight_SU3_generators_annihilate_both_singlets"])
+        self.assertTrue(r["all_three_observer_SO3_generators_annihilate_both_singlets"])
+        self.assertTrue(r["Hodge_Spin_lift_preserves_pair"])
+        self.assertEqual(r["singlet_projector_ranks"], [1, 1])
+        self.assertLess(r["singlet_projector_residual_max"], 1e-12)
 
-    def test_no_fixed_parity_rank_two_invariant_fiber(self):
-        self.assertTrue(self.result["no_rank2_invariant_subspace_within_one_fixed_parity_sector"])
+    def test_fixed_parity_rank_two_no_go(self):
+        self.assertTrue(r["no_rank2_invariant_subspace_in_one_fixed_parity_sector"])
         for sector in self.result["fixed_parity_decomposition"]:
             self.assertEqual((sector["dimension"], sector["triplet_rank"], sector["singlet_rank"]), (4, 3, 1))
 
-    def test_new_stabilizer_code_and_logical_pair(self):
-        code = self.result["new_code_stabilizers"]
-        self.assertEqual(code["common_X_check_rank"], 61)
-        self.assertEqual(code["Z_check_rank"], 129)
-        self.assertEqual(code["total_independent_stabilizer_rank"], 191)
-        self.assertFalse(code["CSS"])
-        self.assertEqual(self.result["new_logical_pair"]["symplectic_product"], 1)
+    def test_physical_stabilizer_code_and_logical_pair(self):
+        code = self.result["CSS_isometry_image"]
+        self.assertEqual(code["image_code_stabilizers"]["unselected_X_checks"], 57)
+        self.assertEqual(code["image_code_stabilizers"]["Z_face_checks"], 129)
+        self.assertEqual(code["image_code_stabilizers"]["spectator_checks"], 3)
+        self.assertEqual(code["image_code_stabilizers"]["Hodge_pair_stabilizers"], 2)
+        self.assertEqual(code["total_stabilizer_rank"], 191)
+        self.assertFalse(code["CSS_in_displayed_frame"])
+        self.assertEqual(self.result["logical_pair"]["symplectic_product"], 1)
 
     def test_distance_is_not_overclaimed(self):
-        self.assertEqual(self.result["distance"], "OPEN; no error-correction or protection claim")
+        self.assertEqual(self.result["distance"], "OPEN; no fault-tolerance or protection claim")
 
 
 if __name__ == "__main__":
