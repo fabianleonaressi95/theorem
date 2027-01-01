@@ -78,6 +78,9 @@ check(eq(mat_mul(mat_mul(U,ZL),U),ZL),
 check(eq(mat_mul(mat_add(U,mat_neg(ZL)),mat_add(Id,P)),
           [[G0]*4 for _ in range(4)]),
       "on P4=+1, Spin^c operator equals Majorana logical Z")
+check(eq(mat_mul(mat_add(U,ZL),mat_add(Id,mat_neg(P))),
+          [[G0]*4 for _ in range(4)]),
+      "on P4=-1, Spin^c operator equals minus Majorana logical Z")
 
 def trace(a):
     z=G0
