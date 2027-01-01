@@ -107,7 +107,8 @@ def audit():
         - sp.Rational(8, 9) * gamma[0] * gamma[1] * gamma[2] * gamma[5]
         - gamma[0] * gamma[3] * gamma[4] * gamma[5]
     )
-    assert C_Xi * Pf == Pf * C_Xi\n    compressed_Xi = sp.simplify(basis.T * C_Xi * basis)
+    assert C_Xi * Pf == Pf * C_Xi
+    compressed_Xi = sp.simplify(basis.T * C_Xi * basis)
     expected_compressed = sp.Matrix([
         [sp.Rational(1, 9), -sp.Rational(8, 9) + 4 * sp.I / 9],
         [-sp.Rational(8, 9) - 4 * sp.I / 9, -sp.Rational(1, 9)],
@@ -147,7 +148,8 @@ def audit():
             "compressed_matrix": str(compressed_Xi),
             "compressed_square": "I2",
             "leakage_rank_out_of_logical_fiber": leakage.rank(),
-            "preserves_total_parity": True,\n            "preserves_logical_fiber": False,
+            "preserves_total_parity": True,
+            "preserves_logical_fiber": False,
             "conclusion": "Clifford action of Xi_bino is not a logical-fiber endomorphism; compression alone is not a gate",
         },
         "epistemic_status": {
