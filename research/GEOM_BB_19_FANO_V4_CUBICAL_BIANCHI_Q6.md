@@ -33,7 +33,7 @@ Thus the Fano line is represented exactly by the three nonidentity elements of
 The full group (GL(3,2)), of order 168, acts transitively on the seven Fano lines. The stabilizer of the selected line has order 24 and acts faithfully as (S_4) on the four points of the complementary affine plane. A section of the seven-line orbit gives the induced rotation cocycle
 
 \[
-c(g,\\ell)=\\rho\\bigl(s(g\\ell)^{-1}g s(\\ell)\\bigr)\\in SO(3).
+c(g,\ell)=\rho\bigl(s(g\ell)^{-1}g s(\ell)\bigr)\in SO(3).
 \]
 
 The audit checks its cocycle identity exhaustively (197,568 cases). A Singer cycle of order 7 is transitive on the seven lines, and the induced fibre transport closes after one seven-step orbit. This retains the global Fano/Singer action on the **bundle of line choices**. It does not claim that Singer preserves the cubical axes of one fixed Q6 chart.
@@ -48,7 +48,7 @@ G_{\rm loc}=S_{4,L}\times S_{4,R}.
 \]
 This is a local gauge group acting on the two 3-dimensional fibres. It does **not** assert a faithful embedding (GL(3,2)\to SO(3)), nor does it make a chosen covector or oriented Fano line canonical under all of (GL(3,2)).
 
-The BBGN 3-form (H=\\mathrm{vol}_L-\\mathrm{vol}_R) is preserved by independent proper rotations in (S_{4,L}\\times S_{4,R}), because both determinants are (+1); channel exchange sends (H\\mapsto-H). This is checked over all 576 independent pairs of local rotations.
+The BBGN 3-form (H=\mathrm{vol}_L-\mathrm{vol}_R) is preserved by independent proper rotations in (S_{4,L}\times S_{4,R}), because both determinants are (+1); channel exchange sends (H\mapsto-H). This is checked over all 576 independent pairs of local rotations.
 
 ## 4. Exact edge connection on the 6-cube
 
@@ -118,7 +118,7 @@ python -m unittest tests.test_q6_cubical_fano_v4_connection -v
 | Fano-line to (V_4) representation | **EXACT_CERTIFICATE** |
 | Local octahedral (S_4) normalizer and (S_3) action | **EXACT_CERTIFICATE** |
 | Full (GL(3,2))/Singer action on seven Fano-line fibres via induced (SO(3)) cocycle | **EXACT_CERTIFICATE** |
-| BBGN (H=\\mathrm{vol}_L-\\mathrm{vol}_R) invariance and exchange-oddness | **EXACT_CERTIFICATE** |
+| BBGN (H=\mathrm{vol}_L-\mathrm{vol}_R) invariance and exchange-oddness | **EXACT_CERTIFICATE** |
 | 64/192/240/160 Q6 cell counts | **EXACT_CERTIFICATE** |
 | 96 active faces, 48 antipodal pairs, 144 cross-channel flat faces | **EXACT_CERTIFICATE** |
 | Cubical Bianchi for the specified two-channel connection | **EXACT_CERTIFICATE** |
