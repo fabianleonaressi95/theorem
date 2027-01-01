@@ -31,7 +31,7 @@ No physical identification is assumed between the experimental director texture 
 ## 4. Minimal discrete transport audit
 A finite first test uses a cycle C4 with edge signs s_e in {+1,-1}. Its holonomy is W(C4)=product_e s_e. Under vertex gauge transformations s_uv -> g_u s_uv g_v, g_v in {+1,-1}, the cycle holonomy is invariant. The script chooses W=-1 and checks gauge invariance exactly.
 
-A Clifford/Pin toy reflection is also checked by conjugating the six Majorana matrices by one unit Majorana. This induces an exact signed action on the six-dimensional Clifford vector and hence on all bivectors. It is an algebraic reflection lift, not yet the geometric Pin structure of the liquid-crystal sample. A true comparison must derive the relevant frame bundle and Pin+/Pin- choice from the physical director and tangent data.
+A Clifford/Pin toy reflection is checked with the standard twisted adjoint action v -> -gammma_0 v gammma_0 for one unit Majorana. This induces an exact single-axis reflection on the six-dimensional Clifford vector; the induced action on bivectors is the corresponding exterior-square action. It is an algebraic reflection lift, not yet the geometric Pin structure of the liquid-crystal sample. A true comparison must derive the relevant frame bundle and Pin+/Pin- choice from the physical director and tangent data.
 
 ## 5. Reproducible tests
 Run: python tests/majorana_bosonic_mobius.py
