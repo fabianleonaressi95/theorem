@@ -158,6 +158,12 @@ PR #1522. It is not a newly proved canonical choice.
    operators therefore require an explicit chain-level or Pauli-level
    intertwiner; a 64D source-space Clifford model is not itself that
    identification.
+5. **Homological quantum codes.** Bombin and Martin-Delgado, "Homological
+   error correction: Classical and quantum codes", *J. Math. Phys.* 48,
+   052105 (2007), DOI 10.1063/1.2731356, establish the homological
+   framework for quantum codes. Bravyi and Hastings, "Homological Product
+   Codes", STOC 2014, DOI 10.1145/2591796.2591870, develop the homological
+   product construction for CSS codes.
 
 ### Updated epistemic status
 
