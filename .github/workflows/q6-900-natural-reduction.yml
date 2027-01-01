@@ -1,0 +1,23 @@
+name: Q6 900 natural-reduction audit
+
+on:
+  pull_request:
+    paths:
+      - "research/Q6_900_NATURAL_REDUCTION_AUDIT_V01.md"
+      - "scripts/audit_q6_900_natural_reduction.py"
+      - "tests/test_q6_900_natural_reduction.py"
+      - ".github/workflows/q6-900-natural-reduction.yml"
+  workflow_dispatch:
+
+jobs:
+  exact-finite-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact audit
+        run: python scripts/audit_q6_900_natural_reduction.py
+      - name: Run regression tests
+        run: python -m unittest tests.test_q6_900_natural_reduction -v
