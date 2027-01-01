@@ -255,3 +255,18 @@ the Q6 syndrome/logical structure carried by the larger CSS isometry image.
 **Status:** exact algebraic parity identity in this representation; no claim
 that the five selected CSS X-checks are a physical superconducting island's
 fermion-parity measurement.
+
+
+The same transport script also forms all 15 products
+\[
+M_{ij}=\tfrac12\gamma_i\gamma_j,\qquad 1\leq i<j\leq6,
+\]
+as explicit physical Pauli words (including their phases and edge supports).
+It checks that each product commutes with the total-parity operator. Thus
+the full 15-dimensional \(\mathfrak{so}(6)\) bivector frame survives the
+fixed-parity restriction, unlike the individual parity-odd generators.
+This supplies an algebraic reason why the number 15 appears naturally in
+the Q6/Majorana comparison: it is both \(\binom62\) and the number of
+independent coordinate 2-planes of a six-dimensional frame. The identification
+of these bivectors with the *specific cubical face planes* is still a separate
+geometric claim and is not asserted here.
