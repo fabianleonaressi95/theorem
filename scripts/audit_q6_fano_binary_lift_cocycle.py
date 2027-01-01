@@ -117,7 +117,6 @@ def audit():
                 line2=line_image(g2,line)
                 line12=line_image(g1,line2)
                 h1=gf2_mm(gf2_mm(inverses[section[line2]],g1),section[line])
-                h2=gf2_mm(gf2_mm(inverses[section[line]],g2),section[line]) if False else None
                 # c(g2,L) and c(g1,g2 L)
                 h_g2=gf2_mm(gf2_mm(inverses[section[line2]],g2),section[line])
                 h_g1=gf2_mm(gf2_mm(inverses[section[line12]],g1),section[line2])
