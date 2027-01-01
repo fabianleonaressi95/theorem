@@ -28,6 +28,15 @@ class GeomBB33ExplicitFanoBivectorIntertwinerTests(unittest.TestCase):
         self.assertTrue(self.data["intertwiner_is_N_over_168"])
         self.assertEqual(self.data["group_order"], 168)
 
+    def test_point_stabilizer_splits_the_eight_dimensional_image(self):
+        data = self.data["point_stabilizer_restriction"]
+        self.assertEqual(data["stabilizer_order"], 24)
+        self.assertEqual(data["action_on_four_nonincident_Fano_lines"], "S4")
+        self.assertEqual(data["decomposition"], "V8|S4 = 2 + 3 + 3'")
+        self.assertEqual(data["irreducible_multiplicities"]["standard_2"], 1)
+        self.assertEqual(data["irreducible_multiplicities"]["standard_3"], 1)
+        self.assertEqual(data["irreducible_multiplicities"]["sign_twisted_standard_3"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()
