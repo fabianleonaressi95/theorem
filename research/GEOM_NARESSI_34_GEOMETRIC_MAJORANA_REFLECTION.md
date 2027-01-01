@@ -144,3 +144,14 @@ The adapted compensator frame on the rank-three bundle is F(s)=(c_+(s),c_-(s),n)
 The geometric reflection itself has matrix D_refl=diag(+1,-1,-1) on that same three-frame. Its Spin lift is gamma_4 gamma_5, and the logical unitary is X_M=i gamma_4 gamma_5. These are different transformations: D_seam is the loop transition, while D_refl is the reflection symmetry. Their induced logical operators satisfy X_M (i Z_M) X_M^-1=(i Z_M)^-1. This recovers the infinite-dihedral relation of GEOM-NARESSI-29 from the two geometric operations, at the bundle-action level.
 
 The seam transition is in SO(3), and its lift is fixed up to the central sign by the chosen Spin structure/path convention. No global Spin structure on the full RP2 is asserted.
+
+
+## 10. Connection-level bundle intertwining on RP1
+
+On the universal cover of RP1 use the local orthonormal frame F(s)=(c_+(s),c_-(s),n). Direct differentiation gives F(s)^T dF(s)=0: the c1,c2 diagonal terms are u^T du=0, the channel cross terms vanish, and n is constant. The deck transformation s->s+1 has F(s+1)=F(s)D_seam with D_seam=diag(-1,-1,+1). Thus the descended connection is flat locally, with global vector holonomy D_seam.
+
+Define the rank-three Majorana vector bundle over the same base by local frame G=(gamma_3,gamma_4,gamma_5), the same transition D_seam, and the flat local connection G^T dG=0. The map Phi(F)=G is then a genuine connection-preserving bundle isometry: it matches both local connection matrices (zero) and the seam transition. Its Spin lift has monodromy gamma_3 gamma_4, restricting to i Z_M on the PR #2013 logical doublet.
+
+The reflection has constant matrix D_refl=diag(+1,-1,-1) in both frames. Since D_refl commutes with D_seam, it is a globally defined parallel bundle endomorphism. Its Spin lift is gamma_4 gamma_5, with logical representative X_M=i gamma_4 gamma_5, and it conjugates the seam Spin monodromy to its inverse. Therefore the abstract flat bundle with connection, seam holonomy, and reflection action are intertwined exactly over RP1.
+
+Scope: the target Majorana vector bundle and its connection here are the bundle transported by Phi. This proves an abstract geometric connection model and its exact intertwining. It does not prove that a microscopic BBGN/Q6 Hamiltonian or a device's independently defined Majorana zero-mode bundle produces this connection. That physical derivation remains OPEN.
