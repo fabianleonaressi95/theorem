@@ -5,9 +5,9 @@ from itertools import permutations
 
 C = Fraction(57, 320)
 SIGNS = [
-    (1 if (a >> 0) & 1 else -1,
-     1 if (a >> 1) & 1 else -1,
-     1 if (a >> 2) & 1 else -1)
+    (1 if not ((a >> 0) & 1) else -1,
+     1 if not ((a >> 1) & 1) else -1,
+     1 if not ((a >> 2) & 1) else -1)
     for a in range(8)
 ]
 
