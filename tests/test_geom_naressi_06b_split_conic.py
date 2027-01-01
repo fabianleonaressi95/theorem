@@ -13,6 +13,9 @@ class SplitConicLiftTests(unittest.TestCase):
     def test_brianchon_exact(self):
         audit.verify_brianchon()
 
+    def test_sheet_exchange_and_chirotope(self):
+        audit.verify_sheet_exchange_and_chirotope()
+
     def test_fixed_boundary_exact(self):
         audit.verify_fixed_boundary()
 
