@@ -28,6 +28,9 @@ class Q6SingletPairCodeTests(unittest.TestCase):
         self.assertEqual(code["image_code_stabilizers"]["spectator_checks"], 3)
         self.assertEqual(code["image_code_stabilizers"]["Hodge_pair_stabilizers"], 2)
         self.assertEqual(code["total_stabilizer_rank"], 191)
+        self.assertEqual(code["pure_X_stabilizer_rank"] + code["pure_Z_stabilizer_rank"], 190)
+        self.assertTrue(code["mixed_generator_X_component_independent"])
+        self.assertTrue(code["mixed_generator_Z_component_independent"])
         self.assertFalse(code["CSS_in_displayed_frame"])
         self.assertEqual(self.result["logical_pair"]["symplectic_product"], 1)
 
