@@ -77,3 +77,8 @@ L'audit complementare [GEOM-NARESSI-06L](GEOM_NARESSI_06L_COMMON_QUADRATIC_TWIST
 - dimensione del radicale comune (\bigcap_y\ker(B_y+B_0)): 0.
 
 Quindi le differenze quadratiche generano tutto lo spazio delle forme quadratiche e non esiste una direzione non nulla nel radicale comune delle differenze polari. Questo esclude una forma quadratica identica comune e un vettore comune nel radicale polare; non esclude ogni possibile simmetria non lineare o equivarianza.
+
+
+## Ponte 06M — normalizzatore di Singer
+
+L'audit [GEOM-NARESSI-06M](GEOM_NARESSI_06M_SINGER_ORTHOGONAL_INTERSECTION.md) verifica tutti i 49,140 elementi del normalizzatore (\Gamma L(1,4096)), che preserva la spread Fano. Soltanto l'identità preserva anche (q_{\rm poly}). Questo esclude una simmetria comune non banale dentro il normalizzatore di Singer, ma non calcola l'intersezione completa (\Gamma L(4,8)\cap O(q_{\rm poly})).
