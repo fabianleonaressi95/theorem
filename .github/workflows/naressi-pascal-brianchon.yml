@@ -10,11 +10,11 @@ on:
       - "scripts/audit_naressi_singer_conic.py"
       - "scripts/audit_naressi_fano_equivariant_bundle.py"
       - "scripts/audit_naressi_04_finite_group_obstruction.py"
+      - "scripts/audit_naressi_05_fano_permutation_fourier.py"
       - "research/GEOM_NARESSI_01_PASCAL_BRIANCHON_BOUNDARY.md"
       - "research/GEOM_NARESSI_02_SINGER_CONIC_OBSTRUCTION.md"
       - "research/GEOM_NARESSI_03_FANO_EQUIVARIANT_BUNDLE.md"
       - "research/GEOM_NARESSI_04_SINGER_CARTAN_B7_COMPARISON.md"
-      - "scripts/audit_naressi_05_fano_permutation_fourier.py"
       - "research/GEOM_NARESSI_05_FANO_PERMUTATION_FOURIER.md"
       - ".github/workflows/naressi-pascal-brianchon.yml"
   pull_request:
@@ -23,10 +23,12 @@ on:
       - "scripts/audit_naressi_singer_conic.py"
       - "scripts/audit_naressi_fano_equivariant_bundle.py"
       - "scripts/audit_naressi_04_finite_group_obstruction.py"
+      - "scripts/audit_naressi_05_fano_permutation_fourier.py"
       - "research/GEOM_NARESSI_01_PASCAL_BRIANCHON_BOUNDARY.md"
       - "research/GEOM_NARESSI_02_SINGER_CONIC_OBSTRUCTION.md"
       - "research/GEOM_NARESSI_03_FANO_EQUIVARIANT_BUNDLE.md"
       - "research/GEOM_NARESSI_04_SINGER_CARTAN_B7_COMPARISON.md"
+      - "research/GEOM_NARESSI_05_FANO_PERMUTATION_FOURIER.md"
       - ".github/workflows/naressi-pascal-brianchon.yml"
   workflow_dispatch:
 
