@@ -83,7 +83,7 @@ def run():
         "2pi_total_spinor_sign": central_spinor_sign,
         "su2_central_element_acts_trivially": central_spinor_sign == 1,
         "representation_descends_to_SO3": central_spinor_sign == 1,
-        "connection_definition": "Omega_mu = varpi_mu^x Lx + varpi_mu^y Ly + varpi_mu^z Lz",
+        "connection_definition": "varpi_mu^k = -1/2 epsilon^k_ij omega_mu^ij; Omega_mu = varpi_mu^i L_i",
         "curvature_definition": "dOmega + Omega wedge Omega",
         "boost_generators_claimed": False,
         "spacetime_curvature_computed": False,
