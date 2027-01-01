@@ -46,12 +46,12 @@ assert not zero(Pann[0]*Pdag[0]-Pdag[0]*Pann[0]-ID)
 edges=[1,1,1,-1]; hol=s.prod(edges); assert hol==-1
 g=[-1,1,-1,1]; gauged=[g[i]*edges[i]*g[(i+1)%4] for i in range(4)]
 assert s.prod(gauged)==hol
-G=gamma[0]; R=[G*x*G for x in gamma]; signs=[]
+G=gamma[0]; R=[-G*x*G for x in gamma]; signs=[]
 for x,y in zip(R,gamma):
     if zero(x-y): signs.append(1)
     elif zero(x+y): signs.append(-1)
     else: raise AssertionError("Clifford reflection failed")
-assert signs==[1,-1,-1,-1,-1,-1]
+assert signs==[-1,1,1,1,1,1]
 for i in range(6):
     for j in range(i+1,6):
         assert zero(G*(I*gamma[i]*gamma[j])*G-signs[i]*signs[j]*(I*gamma[i]*gamma[j]))
@@ -60,5 +60,5 @@ print("PASS: 8 su(3) + centred U(1) + 3 pair creation + 3 pair annihilation")
 print("PASS: 15 operators span exactly the same so(6) bivector space")
 print("PASS: pair operators are parity-even but not canonical bosons")
 print("PASS: C4 Z2 cycle holonomy -1 is gauge invariant")
-print("PASS: Pin/Clifford reflection acts exactly on bivectors")
+print("PASS: Pin twisted-adjoint reflection acts exactly on vectors and bivectors")
 print("LIMIT: toy transport only; identification with physical möbiuson remains OPEN")
