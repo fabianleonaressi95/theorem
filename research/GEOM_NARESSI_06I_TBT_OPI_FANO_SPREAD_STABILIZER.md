@@ -78,3 +78,17 @@ Accordingly, do not claim that the 893-qubit candidate uses 4095 independently s
 
 - T. Khattar et al., *Verifiable Quantum Advantage via Optimized DQI Circuits*, arXiv:2510.10967, Definition III.5 and Lemma III.6 (TBT-OPI random independent \(GL_{2k}(2)\) twists).
 - GEOM-NARESSI-06G and GEOM-NARESSI-06H for the nested field tower and the base Fano spread.
+
+
+## Executable audit — exact matrix interface
+
+Added `scripts/audit_geom_naressi_06i_tbt_opi_matrices.py`. It accepts a JSON array of 12-column binary matrices in the declared GF(2^12) polynomial basis, checks invertibility, maps all 585 source Fano planes, and tests whether each image plane remains one member of the original fixed spread. It also checks that the 585 image planes are distinct. The self-test verifies two known semilinear stabilizer elements: multiplication by the primitive field element and Frobenius squaring.
+
+Independent local regression:
+- field subfield generator `gamma = 0x3a9);
+- spread partition covers exactly 4095 nonzero field elements;
+- multiplication-by-alpha: 585/585 planes preserved;
+- Frobenius square: 585/585 planes preserved;
+- elementary binary shear: 512 source planes fail the fixed-spread membership test, and its image meets 73 distinct original spread planes.
+
+This validates the auditor on positive and negative controls. It does **not** supply or certify the missing instance matrices. The executable input contract is now ready for an authentic OPI instance export.
