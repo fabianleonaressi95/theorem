@@ -308,3 +308,71 @@ Under a general local Lorentz transformation mixing boosts and rotations, the si
 - D. Samtleben, *Introduction to Geometry and Gravity* (lecture notes), discussion of the vielbein postulate, Lorentz spin connection and curvature: https://saalburg.aei.mpg.de/wp-content/uploads/sites/25/2017/03/samtleben.pdf
 - *Teleparallel Gravity: From Theory to Cosmology*, section 2.2.3, for the simultaneous local Lorentz transformation of tetrad and spin connection: https://doi.org/10.1088/1361-6633/ac9cef
 - *Loop Quantum Gravity: Quantum Space and New Coherent States from Twisted Geometries*, section on time gauge and the reduction from local Lorentz symmetry to the compact spatial subgroup: https://amslaurea.unibo.it/id/eprint/20474/1/Loop%20Quantum%20Gravity%EF%BC%9A%20Quantum%20Space%20and%20New%20Coherent%20States%20from%20Twisted%20Geometries.pdf
+
+
+## 9. Exact round-sphere test in north/south frame patches
+
+The spherical-frame statement can be checked directly from Cartan's first structure equation, without relying only on a verbal comparison of solid angles.
+
+Take the round two-sphere of radius \(R\), away from the poles, with
+\[
+e^1=R\,d\theta,\qquad e^2=R\sin\theta\,d\phi.
+\]
+The torsion-free Cartan equations
+\[
+de^a+\omega^a{}_b\wedge e^b=0
+\]
+give, with the convention \(\omega^2{}_1=\omega\),
+\[
+\omega=\cos\theta\,d\phi,\qquad \omega^1{}_2=-\omega^2{}_1.
+\]
+Its curvature is
+\[
+d\omega=-\sin\theta\,d\theta\wedge d\phi
+=-\frac{1}{R^2}e^1\wedge e^2.
+\]
+The sign is tied to the displayed index and orientation convention; the Gaussian-curvature magnitude is \(1/R^2\).
+
+For the latitude \(\theta=\theta_0\), \(0\leq\phi\leq2\pi\), the connection integral in this singular spherical frame is
+\[
+\oint\omega=2\pi\cos\theta_0.
+\]
+A north-pole-regular gauge is obtained by the local frame rotation with angle \(-\phi\):
+\[
+\omega_N=(\cos\theta-1)d\phi.
+\]
+It is regular at \(\theta=0\), since \(\cos\theta-1=O(\theta^2)\), and has the same curvature. Its latitude integral is
+\[
+\oint\omega_N=-2\pi(1-\cos\theta_0),
+\]
+the signed cap-area expression in the convention used here. The two potentials differ by
+\[
+\omega-\omega_N=d\phi,\qquad
+\oint(\omega-\omega_N)=2\pi.
+\]
+A south-pole-regular choice is
+\[
+\omega_S=(\cos\theta+1)d\phi,
+\]
+regular at \(\theta=\pi\). On the overlap,
+\[
+\omega_S-\omega_N=2\,d\phi.
+\]
+The corresponding north/south frame transition winds twice around SO(2); this is the local-frame manifestation of the Euler number \(\chi(S^2)=2\), and is another way to see why no single smooth orthonormal frame covers the sphere.
+
+Now restrict the Q6 connection to this rotation axis:
+\[
+A_{\rm frame}=\omega L_z,\qquad A_N=\omega_N L_z.
+\]
+Along the latitude the two parallel-transport operators are
+\[
+H_{\rm frame}=\exp(2\pi\cos\theta_0L_z),\qquad
+H_N=\exp[-2\pi(1-\cos\theta_0)L_z].
+\]
+Since both exponents are multiples of the same \(L_z\),
+\[
+H_{\rm frame}=\exp(2\pi L_z)H_N=H_N.
+\]
+The last equality is exact for the already audited Q6 representation, because \(\exp(2\pi L_z)=I\). It is not a statement that the two connection one-forms are equal: they differ by a nontrivial local frame gauge term.
+
+**Status of this test:** exact Cartan calculation for the round \(S^2\), plus exact representation-theoretic equality of the two Q6 transport operators. It checks the spherical \(SO(2)\subset SO(3)\) subgroup only; it does not yet test a general four-dimensional vierbein, a varying observer field, or Lorentz boosts.
