@@ -259,19 +259,23 @@ The exact standard-library audit is `scripts/audit_geom_naressi_06f_spinc_defect
 
 **Scope:** this closes the algebraic lift for the particular defect and the selected Majorana 2-plane. It does not yet prove that this defect/plane is canonical or Fano-equivariant, nor that it is the unique geometric transport selected by the full Naressi construction. It also does not establish a physical liquid-crystal realization or a DQI circuit implementation.
 
-## 9. Immediate obstruction test and remaining alternatives
+## 9. What is closed and what remains open
 
-The one-Majorana reflection lift still fails the fixed-parity requirement because it is odd. The even two-Majorana Spin lift supplies a concrete candidate, but its Spin representative has square \(-I\), while its phase-adjusted logical gate has square \(+I\). This is the central extension/phase issue that the intertwiner must resolve.
+The Pin-odd reflection is excluded as an internal operation on a fixed-parity fibre. The Spin^c construction resolves the order-two lifting issue for the selected defect: \\([g,i]\\) is an honest order-two element of Spin^c(6), its determinant character is the Wilson sign, and its spinor action is a parity-preserving logical Pauli on each Q6 rank-two sector. The active \\(x_4=0\\) SU(2) doublet receives (+Z_L) under the existing CSS convention.
 
-Remaining possibilities are:
-- **Spin-even lift:** identify the defect loop with the \(\pi\)-rotation above (or another explicitly computed even lift), and track its central phase.
-- **Parity-doubled fibre:** retain both parity sectors and let a Pin-odd operation exchange them.
-- **Observable-only action:** first establish an automorphism of the even bivector/Pauli algebra, without claiming a physical unitary on the fixed-parity fibre.
+The remaining work is no longer to invent a lift, but to establish its geometric canonicity:
+1. prove that the selected defect edge/face orbit and the Majorana (3,4)-plane are compatible with the required Fano/Q6 symmetry, or replace them with a canonical orbit construction;
+2. derive the Spin^c phase (i) from the Naressi geometric data rather than choosing it to cancel the Spin central square;
+3. transport the sector-controlled operator (S_4 Z_L) through the full Q6/CSS and DQI circuit description, including the actual support, phase and resource map;
+4. compare the resulting monodromy with the independent nematic director loop and with the antipodal cap construction, without identifying them by terminology alone.
+
+Parity-doubled Pin transport and observable-only transport remain alternative mathematical models, but are no longer necessary for the present selected defect because the Spin^c lift already preserves the parity-fixed fibre.
 
 ## 10. Epistemic ledger
 
-- **PROVED / EXACT_CERTIFICATE:** six-Majorana Clifford algebra and 15 bivectors; exact \(su(3)\) Fock representation; the stated Q6 defect-complement \(H_1(\mathbb F_2)=\mathbb F_2\) and Wilson sign; the parity-fixed rank-two Q6 fibres and their CSS Pauli images; the stated \(SU(2)_{23}\) action on the \(x_4=0\) fibres.
-- **PROVED algebraically:** a one-Majorana Pin reflection is parity-odd; its twisted-adjoint action flips exactly the five bivectors containing that Majorana index; an even two-vector lift preserves parity but can square to the central \(-1\).
-- **OPEN:** canonical/Fano-equivariant defect and Majorana 2-plane; uniqueness of the Spin^c lift from the Naressi geometry; physical nematic Möbiuson identification; DQI circuit realization and 900-resource bijection; physical zero modes or topological protection.
+- **PROVED / EXACT_CERTIFICATE:** six-Majorana Clifford algebra and 15 bivectors; exact (su(3)) Fock representation; the specified Q6 defect complement (H_1(\\mathbb F_2)=\\mathbb F_2), its six-edge Wilson generator and gauge invariance; the parity-fixed rank-two Q6 fibres and their CSS Pauli images; the stated (SU(2)_{23}) action on the (x_4=0) fibres.
+- **EXACT_CERTIFICATE (new):** the edge cocycle of the selected Q6 defect maps to the order-two Spin^c element \\([g,i]\\); the Spin^c determinant character reproduces (W(C)=-1); the spinor action preserves block parity and restricts to (\pm Z_M), with the actual Q6 sector sign (U_Z=S_4Z_L) on the total-parity (+1) CSS image.
+- **PROVED algebraically:** a one-Majorana Pin reflection is parity-odd; its twisted-adjoint action flips exactly the five bivectors containing that Majorana index; the Spin lift (g) squares to the central (-1), while \\([g,i]\\) is order two in Spin^c.
+- **OPEN:** canonical/Fano-equivariant defect and Majorana 2-plane; deriving the Spin^c phase from the Naressi geometry; full DQI circuit realization and 900-resource bijection; physical nematic Möbiuson identification; physical zero modes or topological protection.
 
-**Conclusion:** the parity obstruction for a one-Majorana Pin reflection is real, but the selected Q6 defect character now has an explicit Spin^c lift. Its determinant character is the certified Wilson sign, and its spinor action is the existing logical \\(Z_M\\) on the fixed-parity fibre. The algebraic bridge is therefore **EXACT_CERTIFICATE for this chosen defect and plane**; canonicality, Fano equivariance and DQI realization remain OPEN.
+**Conclusion:** for the chosen Q6 defect and Majorana plane, the discrete \\(\\mathbb Z_2\\) Wilson character, the Spin^c determinant character, and the parity-preserving Majorana logical action now fit into one exact representation-theoretic construction. This is not yet a canonical Fano-equivariant geometric derivation or a DQI circuit proof.
