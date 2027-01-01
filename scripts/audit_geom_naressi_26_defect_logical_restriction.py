@@ -42,7 +42,6 @@ def wilson(cycle):
 
 def audit():
     active_states = list(product((0, 1), repeat=3))
-    pf_plus = [q for q in active_states if -1 if False else True]
     # Explicit parity convention: Pf=+1 iff active occupation is odd.
     pf_plus = [q for q in active_states if sum(q) % 2 == 1]
     assert len(pf_plus) == 4
