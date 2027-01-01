@@ -29,7 +29,11 @@ It satisfies
 U_H\gamma_iU_H^\dagger=\gamma_{i+3},\qquad
 U_H\gamma_{i+3}U_H^\dagger=-\gamma_i.
 \]
-It preserves total fermion parity and is an exact unitary on the existing 64D Q6 source space (identity on the spectator coordinates).
+It preserves total fermion parity and is an exact unitary on the existing 64D Q6 source space (identity on the spectator coordinates). With the convention (P_f=i^3gamma_1cdotsgamma_6), the lift also obeys the exact spin-cover identities
+\[
+U_H^2=iP_f,\qquad U_H^4=-I.
+\]
+Thus the order-four Hodge action on the six-dimensional Majorana vector lifts to an order-eight operator on the spinor space.
 
 ## B.3 The observer spatial \(SU(2)\) action
 
