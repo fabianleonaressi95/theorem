@@ -221,3 +221,37 @@ Updated status:
 - **OPEN:** locality, support minimization, symmetry-canonical choice of
   \((v,\chi)\), and any physical topological-superconductor realization.
 - **OPEN:** a Fano-orbit-12 interpretation and the 900-resource DQI map.
+
+
+## Fermion-parity constraint and the five Q6 sector coordinates (v0.5)
+
+For the exact dressing table used here, the three complex-mode parities multiply to
+[
+P_f=(i\gamma_1\gamma_2)(i\gamma_3\gamma_4)(i\gamma_5\gamma_6)
+=i^3\gamma_1\gamma_2\gamma_3\gamma_4\gamma_5\gamma_6
+=-S_1S_2S_3S_4S_5.
+]
+The matrix audit checks this identity exactly (zero residual). Consequently,
+the two total-parity eigenspaces each have dimension 32. Since
+(S_j|y,b\rangle=(-1)^{y_j}|y,b\rangle), fixing total parity selects
+exactly 16 of the 32 syndrome labels, with the two-dimensional logical
+factor retained in each selected sector.
+
+This is the correct way to reconcile the five-coordinate decomposition with
+the standard Majorana parity constraint: **the five sector labels are not
+five unconstrained physical fermion-parity degrees of freedom**. In a
+fixed-total-parity sector, one parity relation removes one independent binary
+label. The six Majorana generators themselves are parity-odd and exchange
+the two total-parity eigenspaces; parity-even bilinears preserve a fixed
+parity sector. This matches the standard Majorana zero-mode framework.
+
+The dimension 32 per total-parity sector here includes an eightfold
+multiplicity beyond the irreducible six-Majorana spinor. It must not be
+misread as the Hilbert-space dimension of an isolated six-zero-mode system:
+six zero modes have three complex modes and, after fixing total fermion
+parity, a four-dimensional spinor/fusion space. Our extra multiplicity is
+the Q6 syndrome/logical structure carried by the larger CSS isometry image.
+
+**Status:** exact algebraic parity identity in this representation; no claim
+that the five selected CSS X-checks are a physical superconducting island's
+fermion-parity measurement.
