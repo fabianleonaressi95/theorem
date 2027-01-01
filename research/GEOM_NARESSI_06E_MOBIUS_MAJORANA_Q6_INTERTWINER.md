@@ -300,26 +300,27 @@ Parity-doubled Pin transport and observable-only transport remain alternative ma
 **Conclusion:** for the chosen Q6 defect and Majorana plane, the discrete \\(\\mathbb Z_2\\) Wilson character, the Spin^c determinant character, and the parity-preserving Majorana logical action now fit into one exact representation-theoretic construction. This is not yet a canonical Fano-equivariant geometric derivation or a DQI circuit proof.
 
 
-## 11. DQI boundary audit: what log5.pdf does and does not establish
+## 11. DQI boundary audit: exact candidate, width and verifier status
 
-The 95-page `log5.pdf` source bundle is now compared against the exact Spin^c/CSS representative. It records:
-- candidate `hybrid6-guard893`;
-- bundle SHA-256 `a7f22360aa7d1f5137b8cd2c6525e7eb05f826a031fcd751ce56f388aee5fafe`;
-- expected circuit SHA-256 `fb2da4f299c4d41e421e5e57d07915599617291ab1c41d4e0fcefa6db1f2079c`;
-- 248 inventoried paths, declared counts 218/26/4, `INTEGRITY: PASS`, and no bad files.
+The 95-page `log5.pdf` bundle identifies candidate `hybrid6-guard893` and expected circuit SHA-256
+`fb2da4f299c4d41e421e5e57d07915599617291ab1c41d4e0fcefa6db1f2079c`. It authenticates 248 inventoried paths, declares counts 218/26/4, and reports `INTEGRITY: PASS` with no bad files.
 
-The credits distinguish the DQI circuit built from the q18 source from the reused inverse-square-root and chemistry artifacts. The portable transform records homogeneous groups 6–16, carry groups 7–16 and `guard=893`; the source builder allocates 70 twelve-qubit blocks in one register family. These are implementation facts, not a decomposition of the Q6 CSS operator. The same credits explicitly state that the selected DQI circuit is approximate and that finite passing verifier samples do not prove universal exactness of its domain assumptions.
+The exact same SHA-256 occurs in three public DQI run-ledger records in `nasir26/vqcc-kaggle`:
+- `2026-11-10T182450+0000_dqi.json`
+- `2026-11-10T182723+0000_dqi.json`
+- `2026-11-10T182958+0000_dqi.json`
 
-The current exact Q6 result is the 192-edge Pauli
-\\[
-U_Z=S_4Z_L,
-\\]
-with support indices and weights listed in Section 8. The log5 bundle does **not** yet provide a mapping from those 192 edge indices to the DQI circuit's live wires, nor a gate sequence whose conjugation realizes (U_Z) on the Q6 logical subspace. The bundle hash and candidate label authenticate the packaged inputs; they do not supply that missing intertwiner.
+All three identify the same circuit: `num_qubits=893`, `num_bits=102635`, `num_ops=63176209`, reaction depth 68,724, mean Toffoli count about 407,444 and maximum Toffoli count 482,802. Each record reports 102,400 verified shots and status PASS. Two records report zero value errors and zero phase errors; the third reports one value error, zero phase errors, and empirical error rate (9.765625\\times10^{-6}). Thus the exact hash resolves the width: this candidate is **893 qubits**, not 900. “900-Qubit DQI” is the upstream SomeJoint notebook/version lineage named in the credits; the selected hybrid6 guard candidate is 893.
+
+The PDF credits distinguish the DQI circuit built from the q18 source from reused inverse-square-root and chemistry artifacts. The source inventory records 70 registers of 12 qubits in `build.py` (840 register qubits), and the portable transform uses homogeneous groups 6–16, carry groups 7–16 and `guard=893`. The run ledger separately records (n=70), degree 12, (m=4095), and (r=2016). These are decoder/register parameters, not a map of the 192 cubical Q6 edge qubits. In particular, neither 893 nor 840 is 900, and the relation (900=60\\cdot15) is not supported by this circuit's actual width.
+
+The current exact Q6 result is the 192-edge Pauli (U_Z=S_4Z_L), with supports and weights in Section 8. The log5 bundle and matching run ledger still do **not** provide a mapping from those 192 edge indices to the DQI circuit's live wires, nor a gate sequence whose conjugation realizes (U_Z) on the Q6 logical subspace. The bundle hash and matching run records authenticate and characterize the DQI candidate; they do not supply that missing intertwiner.
 
 Therefore:
 - **EXACT_CERTIFICATE:** the Q6 Spin^c holonomy and its 192-edge CSS Pauli representative.
 - **EXACT_BUNDLE_INTEGRITY:** the listed log5 source bundle inventory and hashes.
+- **EXACT_DQI_RUN_IDENTITY:** the candidate matching the expected SHA-256 has 893 qubits and the recorded operation/verification metrics above.
 - **OPEN:** a wire map from the Q6 edge set to DQI registers, a gate-level realization of (S_4Z_L), and a verifier test that the circuit preserves the intended logical action.
-- **NOT PROVED:** any inference from (900=60\cdot15), from the candidate name, or from the file count to a Q6/Spin^c/DQI equivalence.
+- **NOT PROVED:** any inference from 900=60×15, the upstream notebook title, or the bundle file count to a Q6/Spin^c/DQI equivalence.
 
-The next DQI audit must be constructive: obtain the exact compiled circuit artifact identified by the expected SHA-256, recover its wire/register map, and test the conjugation action on the encoded logical operators. If the artifact is not included in the bundle, the source builder and the official competition inputs must be used to reproduce it first.
+The next DQI audit must be constructive: obtain or reproduce the exact compiled circuit identified by this SHA-256, recover its register/wire map, and test the conjugation action on the encoded logical operators. The run metrics are a circuit-performance certificate for the declared verifier samples, not a proof of universal exactness or of the geometric Q6 interpretation.
