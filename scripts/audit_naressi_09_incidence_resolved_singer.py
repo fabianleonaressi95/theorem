@@ -95,13 +95,9 @@ def main():
         tf=face_target[fid]
         candidates=[]
         for _tail,_head,eid,_sign in cycle:
-            te=next((j for j,(_t,_h,en,ix) in enumerate(E)
-                     if (en[0]=="e" and ix==(eid%N+1)%N and en[0]==E[eid][2][0])
-                     ),None)
-            # Directly use the same orbit shift as P1.
             _t,_h,en,ix=E[eid]
-            if en[0]=="e": te=(ix+1)%N
-            elif en[0]=="a": te=N+((ix-N+1)%N)
+            if en=="e": te=(ix+1)%N
+            elif en=="a": te=N+((ix-N+1)%N)
             else: te=2*N+((ix-2*N+1)%N)
             si=lookup[(fid,eid)]
             ti=lookup[(tf,te)]
@@ -109,10 +105,6 @@ def main():
             At=A[2*tf:2*tf+2,2*ti:2*ti+2]
             candidates.append(At@np.linalg.inv(As))
         B=np.mean(candidates,axis=0)
-        residuals=[float(np.linalg.norm(At - B@As))
-                   for As,At in [(A[2*fid:2*fid+2,2*lookup[(fid,eid)]:2*lookup[(fid,eid)]+2],
-                                  A[2*tf:2*tf+2,2*lookup[(tf,(N+((eid-N+1)%N) if E[eid][2][0]=="a" else (2*N+((eid-2*N+1)%N) if E[eid][2][0]=="b" else (eid+1)%N)))]:2*lookup[(tf,(N+((eid-N+1)%N) if E[eid][2][0]=="a" else (2*N+((eid-2*N+1)%N) if E[eid][2][0]=="b" else (eid+1)%N)))]+2])
-                                 for _t,_h,eid,_sgn in cycle]]
         # Recompute residuals cleanly against all incidence pairs.
         residuals=[]
         for _t,_h,eid,_sgn in cycle:
