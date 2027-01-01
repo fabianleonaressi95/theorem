@@ -22,6 +22,11 @@ I2 = sp.eye(2)
 ALPHA = -sp.pi / 8
 
 
+def mat_equal(A, B):
+    return A.shape == B.shape and all(sp.simplify(A[i, j] - B[i, j]) == 0
+                                      for i in range(A.rows) for j in range(A.cols))
+
+
 def rot_z(angle):
     c, s = sp.cos(angle), sp.sin(angle)
     return sp.Matrix([[c, -s, 0], [s, c, 0], [0, 0, 1]])
@@ -137,9 +142,9 @@ def run():
     max_link_form_defect_terms = 0
     for x, y in edges:
         U = edge_transport(x, y)
-        if U * E != E * U:
+        if not mat_equal(U * E, E * U):
             link_exchange_errors += 1
-        if U.T * U != I6 or U.det() != 1:
+        if not mat_equal(U.T * U, I6) or sp.simplify(U.det() - 1) != 0:
             link_unitarity_errors += 1
         transported = exterior_form_action(U, Xi)
         defect = form_sub(transported, Xi)
@@ -155,7 +160,7 @@ def run():
     max_square_form_defect_terms = 0
     for x, a, b in squares:
         H = plaquette_holonomy(x, a, b)
-        if H == I6:
+        if mat_equal(H, I6):
             square_identity += 1
         else:
             square_nontrivial += 1
@@ -163,12 +168,12 @@ def run():
             defect = form_sub(exterior_form_action(H, Xi), Xi)
             max_square_form_defect_terms = max(max_square_form_defect_terms,
                                                len(defect))
-        if H * E != E * H:
+        if not mat_equal(H * E, E * H):
             square_exchange_errors += 1
 
     cube_errors = 0
     for x, axes in cubes:
-        if cube_boundary(x, *axes) != I6:
+        if not mat_equal(cube_boundary(x, *axes), I6):
             cube_errors += 1
 
     # A concrete obstruction to a globally parallel baseline section:
@@ -184,7 +189,7 @@ def run():
     original_diagonal = block_transport(R_active)  # replaced below by R+R
     original_diagonal = R_active.row_join(Z3).col_join(Z3.row_join(R_active))
     original_connection_exchange_compatible = (
-        original_diagonal * E == E * original_diagonal
+        mat_equal(original_diagonal * E, E * original_diagonal)
     )
 
     result = {
@@ -202,7 +207,7 @@ def run():
         "nontrivial_plaquette_axes": {str(k): v for k, v in active_axes.items()},
         "plaquette_exchange_intertwining_failures": square_exchange_errors,
         "cubical_bianchi_boundary_failures": cube_errors,
-        "active_plaquette_moves_baseline": baseline_holonomy_defect != sp.zeros(6, 1),
+        "active_plaquette_moves_baseline": not mat_equal(baseline_holonomy_defect, sp.zeros(6, 1)),
         "active_plaquette_baseline_defect_exact": [str(v) for v in baseline_holonomy_defect],
         "original_diagonal_R_plus_R_link_commutes_with_E": original_connection_exchange_compatible,
         "global_parallel_baseline_section_for_this_connection": False,
@@ -222,7 +227,7 @@ def run():
     assert square_identity == 224 and square_nontrivial == 16
     assert active_axes == {(0, 1): 16}
     assert square_exchange_errors == 0 and cube_errors == 0
-    assert baseline_holonomy_defect != sp.zeros(6, 1)
+    assert not mat_equal(baseline_holonomy_defect, sp.zeros(6, 1))
     assert not original_connection_exchange_compatible
     return result
 
