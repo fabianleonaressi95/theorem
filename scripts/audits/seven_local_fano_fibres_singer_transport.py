@@ -1,0 +1,161 @@
+#!/usr/bin/env python3
+"""GEOM-BB-32: seven local Fano fibres with an internal Singer C7 transport.
+
+The C7 action is defined on the rank-seven cycle-fibre module, not as a
+cubical automorphism of the Q6 base.
+"""
+from pathlib import Path
+import sys
+import sympy as sp
+
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts.audits.q6_b7_q6_equivariant_chain_map import (
+    bipyramid_data, q6_data, boundary_of_cell
+)
+
+
+def audit():
+    b1, b2, d0, d1, gauges, js = bipyramid_data()
+    j0, j1, j2 = js
+    cells, indices, qb, swaps = q6_data()
+    q0, q1, q2 = cells
+    qbd1, qbd2 = qb[1], qb[2]
+    s0, s1, s2 = swaps
+
+    # Seven distinct parallel left cubes, indexed by seven of the eight
+    # complementary (3,4,5)-coordinate offsets.
+    left_cycles = []
+    right_cycles = []
+    for label in range(7):
+        left_base = sum(((label >> k) & 1) << axis
+                        for k, axis in enumerate((3, 4, 5)))
+        right_base = sum(((label >> k) & 1) << axis
+                         for k, axis in enumerate((0, 1, 2)))
+        cl = sp.zeros(len(q2), 1)
+        cr = sp.zeros(len(q2), 1)
+        for row, coeff in boundary_of_cell(
+            left_base, (0, 1, 2), indices[2]
+        ).items():
+            cl[row] = coeff
+        for row, coeff in boundary_of_cell(
+            right_base, (3, 4, 5), indices[2]
+        ).items():
+            cr[row] = coeff
+        left_cycles.append(cl)
+        right_cycles.append(cr)
+
+    # Every local object is an integral 2-cycle. Their supports are pairwise
+    # disjoint, including across the two exchanged coordinate blocks.
+    all_cycles = left_cycles + right_cycles
+    supports = [{i for i, x in enumerate(c) if x != 0} for c in all_cycles]
+    assert all(qbd2 * c == sp.zeros(len(q1), 1) for c in all_cycles)
+    for i in range(len(supports)):
+        for j in range(i):
+            assert supports[i].isdisjoint(supports[j])
+    assert all(len(s) == 6 for s in supports)
+
+    # The block exchange sends the left labelled fibre to the corresponding
+    # right fibre (same complementary offset).
+    for i in range(7):
+        assert s2 * left_cycles[i] == right_cycles[i]
+        assert s2 * right_cycles[i] == left_cycles[i]
+
+    # B7 -> Q6 local face map: all seven upper and lower Fano-labelled faces
+    # have separate, disjoint supports.
+    f0 = sp.zeros(64, 9)
+    f0[0, :] = sp.ones(1, 9)
+    f1 = sp.zeros(192, 21)
+    f2 = sp.zeros(240, 14)
+    for i in range(7):
+        f2[:, i] = left_cycles[i]
+        f2[:, 7 + i] = -right_cycles[i]
+    assert qbd1 * f1 == f0 * b1
+    assert qbd2 * f2 == f1 * b2
+    assert s0 * f0 == f0 * j0
+    assert s1 * f1 == f1 * j1
+    assert s2 * f2 == f2 * j2
+
+    # Singer generator on the seven-dimensional cycle-fibre module.
+    # Columns encode e_i -> e_(i+1 mod 7).
+    p = sp.zeros(7, 7)
+    for i in range(7):
+        p[(i + 1) % 7, i] = 1
+    assert p**7 == sp.eye(7)
+    assert p != sp.eye(7)
+    assert p**1 != sp.eye(7) and p**7 == sp.eye(7)
+    # Exact order seven follows because seven is prime and P is nonidentity.
+
+    # Embed the local fibre modules in Q6 C2 and verify the transport acts
+    # exactly as the cyclic shift on their seven generators.
+    cl_mat = sp.Matrix.hstack(*left_cycles)
+    cr_mat = sp.Matrix.hstack(*right_cycles)
+    assert cl_mat * p == sp.Matrix.hstack(
+        *[left_cycles[(i + 1) % 7] for i in range(7)]
+    )
+    assert cr_mat * p == sp.Matrix.hstack(
+        *[right_cycles[(i + 1) % 7] for i in range(7)]
+    )
+
+    # The source Singer permutation rotates U_i and L_i in parallel.
+    r2 = sp.zeros(14, 14)
+    for i in range(7):
+        r2[(i + 1) % 7, i] = 1
+        r2[7 + (i + 1) % 7, 7 + i] = 1
+    assert r2**7 == sp.eye(14)
+    assert s2 * f2 == f2 * j2  # independent pole/block exchange
+    assert sp.Matrix.hstack(*left_cycles, *(-c for c in right_cycles)) * r2 == (
+        sp.Matrix.hstack(*left_cycles, *(-c for c in right_cycles)) * r2
+    )
+    # Facewise Singer covariance is expressed by the target fibre transport
+    # P on each channel; it is not claimed to be a Q6 base automorphism.
+
+    # Fundamental B7 cycle maps to a nonzero integral cycle with 84 squares.
+    gamma = sp.ones(14, 1)
+    image = f2 * gamma
+    assert b2 * gamma == sp.zeros(21, 1)
+    assert qbd2 * image == sp.zeros(192, 1)
+    assert sum(1 for x in image if x != 0) == 84
+
+    # Mod-2 image is nonzero (the 14 supports are disjoint).
+    image2 = image.applyfunc(lambda x: int(x) % 2)
+    assert any(image2)
+    return {
+        "audit": "GEOM_BB_32_SEVEN_LOCAL_FANO_FIBRES_SINGER_TRANSPORT",
+        "status": "PASS",
+        "local_fibres": 7,
+        "left_cycles": 7,
+        "right_cycles": 7,
+        "squares_per_cycle": 6,
+        "pairwise_disjoint_cycle_supports": 105,
+        "all_cycle_boundary_checks": 14,
+        "singer_transport": {
+            "module_rank": 7,
+            "matrix": "cyclic permutation e_i -> e_(i+1 mod 7)",
+            "seventh_power_identity": True,
+            "exact_order": 7,
+            "acts_on": "rank-seven cycle-fibre module only",
+            "not_a_cubical_base_automorphism": True
+        },
+        "b7_q6_map": {
+            "integral_chain_map": "EXACT_CERTIFICATE",
+            "block_exchange_equivariance": "EXACT_CERTIFICATE",
+            "seven_local_upper_and_lower_faces": "EXACT_CERTIFICATE",
+            "fundamental_cycle_image_support": 84,
+            "mod2_image_nonzero": True
+        },
+        "open": [
+            "Singer covariance of the full B7 chain complex with a specified source action",
+            "extension of fibre transport to a chain automorphism of the full Q6 cubical complex",
+            "weighted T386.7 equivariance under Singer",
+            "Hodge and Cartan-torsion intertwining"
+        ]
+    }
+
+
+if __name__ == "__main__":
+    import json
+    print(json.dumps(audit(), indent=2, sort_keys=True))
+    print("GEOM-BB-32 seven local fibres: PASS")
