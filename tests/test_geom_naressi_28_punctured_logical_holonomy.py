@@ -3,28 +3,32 @@ from scripts.audit_geom_naressi_28_punctured_logical_holonomy import audit
 
 
 class TestGeomNaressi28PuncturedLogicalHolonomy(unittest.TestCase):
-    def test_paired_single_puncture_creates_logical_minus_identity(self):
-        result = audit()
-        puncture = result["same_puncture_in_both_copies"]
-        self.assertEqual(puncture["dim_H1_F2"], 1)
-        self.assertEqual(puncture["puncture_wilson_exponent"], 1)
-        self.assertTrue(puncture["cohomology_class_invariant_under_stabilizer"])
-        self.assertEqual(result["logical_holonomy_for_paired_single_puncture"],
-                         "-I2")
-
-    def test_puncture_stabilizer_is_axis_swap_s2(self):
-        puncture = audit()["same_puncture_in_both_copies"]
-        self.assertEqual(puncture["stabilizer"], "S2 swapping x1 and x2")
-
-    def test_full_s3_orbit_has_no_nonzero_invariant_class(self):
-        result = audit()["full_S3_orbit"]
+    def test_one_face_orbit_has_no_nonzero_s3_invariant_class(self):
+        result = audit()["one_S3_orbit_puncture"]
         self.assertEqual(result["dim_H1_F2"], 2)
         self.assertEqual(result["S3_invariant_nonzero_classes"], 0)
 
-    def test_scope_does_not_claim_full_fano_covariance(self):
+    def test_full_s3_symmetric_puncture_has_one_invariant_class(self):
+        result = audit()["full_S3_symmetric_puncture"]
+        self.assertEqual(result["dim_H1_F2"], 5)
+        self.assertEqual(result["S3_invariant_H1_cohomology_classes"], 2)
+        self.assertEqual(result["S3_invariant_nonzero_classes"], 1)
+
+    def test_explicit_invariant_class_detects_a_puncture_boundary(self):
+        result = audit()["full_S3_symmetric_puncture"]
+        witness = result["wilson_minus_one_witness_face"]
+        self.assertEqual(witness["wilson_exponent"], 1)
+        self.assertEqual(len(result["nonzero_invariant_cocycle_representative_edges"]), 4)
+
+    def test_identical_logical_fibres_give_central_minus_identity(self):
+        self.assertEqual(audit()["logical_two_copy_holonomy"],
+                         "diag(-1,-1) = -I2")
+
+    def test_scope_and_full_fano_limit_are_explicit(self):
         result = audit()
         self.assertTrue(any("full GL(3,2)" in item
-                            for item in result["epistemic_status"]["OPEN"]))
+                            for item in result["epistemic_status"]["PROVED"]))
+        self.assertIn("global phase", result["interpretation"])
 
 
 if __name__ == "__main__":
