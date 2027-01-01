@@ -9,7 +9,7 @@ is formed by even Majorana bilinears and maps explicitly through PR #1522.
 import json
 from itertools import product
 try:
-    from scripts.audit_q6_majorana_clifford import I2,X,Y,Z,tensor,mm,add,sc,err,eye
+    from scripts.audit_q6_majorana_clifford import I2,X,Y,Z,tensor,mm,add,sc,err,eye,dag,zero
     from scripts.audit_q6_antipodal_isometry import (
         build_isometry_data, edge_incidence_rows, RELATIVE_VERTICES,
         logical_operators, parity,
@@ -43,6 +43,8 @@ def audit_encoded_logical():
         parity_op=mm(parity_op,g)
     expected_parity=sc(-1,tensor([I2,I2,I2,Z,Z,Z]))
     parity_error=err(parity_op,expected_parity)
+    hermiticity_error=max(err(dag(g),g) for g in gammas)
+    parity_anticommutator_error=max(err(add(mm(g,parity_op),mm(parity_op,g)),zero(64)) for g in gammas)
 
     # Four sector labels x1,x2,x3,x4; x5 is parity-correlated with x0,x4.
     sector_ops=[]
@@ -75,7 +77,7 @@ def audit_encoded_logical():
         [err(mm(logical_z,p),mm(p,logical_z)) for p in sector_ops+[parity_op]]
     )
     assert max(cliff)<1e-12
-    assert parity_error<1e-12
+    assert parity_error<1e-12 and hermiticity_error<1e-12 and parity_anticommutator_error<1e-12
     assert len(sector_ranks)==16 and set(sector_ranks.values())=={2}
     assert max(projector_errors)<1e-12
     assert max(logical_anti,logical_x_square,logical_z_square,logical_comm)<1e-12
@@ -154,6 +156,8 @@ def audit_encoded_logical():
       "fermion_parity_identity":"P_f = i^3 gamma_1...gamma_6 = -Z4 Z5 Z0",
       "four_majorana_block_parity":"(i gamma_3 gamma_4)(i gamma_5 gamma_6) = Z5 Z0; fixed total parity and Z4 fix this block parity in each sector",
       "fermion_parity_identity_error":parity_error,
+      "majorana_hermiticity_error":hermiticity_error,
+      "majorana_parity_anticommutator_error":parity_anticommutator_error,
       "fixed_parity_dimension":32,
       "independent_sector_labels":["x1","x2","x3","x4"],
       "sector_count":16,
