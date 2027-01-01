@@ -132,13 +132,14 @@ V_i=D_i\otimes L_B.
 \]
 Hence the three conductance channels are the components of the very same marked-frame baseline section used to construct \(U_e\). Under simultaneous \(S_3\) action on the baseline and on \(\varepsilon\), the scalar perturbation is invariant.
 
-The previously exact Green audit still gives, for every canonically oriented J-pair \(p,Jp\),
-\[
-\nabla_\varepsilon
-\langle\rho_+,L_\varepsilon^\dagger\rho_-\rangle\big|_{\varepsilon=0}
-=\frac{57}{320}
-\begin{pmatrix}(-1)^{p_0}\\(-1)^{p_1}\\(-1)^{p_2}\end{pmatrix}.
-\]
+The previously exact Green audit still gives, for every canonically oriented J-pair \\(p,Jp\\),
+\\[
+\\nabla_\\varepsilon
+\\langle\\rho_+,L_\\varepsilon^\\dagger\\rho_-\\rangle\\big|_{\\varepsilon=0}
+=\\frac{57}{320}
+\\begin{pmatrix}(-1)^{p_0}\\\\(-1)^{p_1}\\\\(-1)^{p_2}\\end{pmatrix}
+=-\\frac{57\\sqrt3}{320}u(p).
+\\]
 This now has a common geometric source with the connection: the marked-frame baseline \(u(a)\). However, the coefficient is still a scalar weighted-Laplacian Green response. The present dossier does **not** prove that \(57/320\) is a contraction of the non-Abelian Spin holonomy or a matrix element of \(K_x\). That final dynamical identification remains OPEN.
 
 ## 9. Epistemic status
