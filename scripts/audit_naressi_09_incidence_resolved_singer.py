@@ -96,8 +96,8 @@ def main():
         candidates=[]
         for _tail,_head,eid,_sign in cycle:
             _t,_h,en,ix=E[eid]
-            if en=="e": te=(ix+1)%N
-            elif en=="a": te=N+((ix-N+1)%N)
+            if en[0]=="e": te=(ix+1)%N
+            elif en[0]=="a": te=N+((ix-N+1)%N)
             else: te=2*N+((ix-2*N+1)%N)
             si=lookup[(fid,eid)]
             ti=lookup[(tf,te)]
