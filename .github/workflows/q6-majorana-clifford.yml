@@ -1,0 +1,23 @@
+name: Q6 Majorana Clifford audit
+
+on:
+  pull_request:
+    paths:
+      - "research/Q6_MAJORANA_CLIFFORD_AUDIT_V01.md"
+      - "scripts/audit_q6_majorana_clifford.py"
+      - "tests/test_q6_majorana_clifford.py"
+      - ".github/workflows/q6-majorana-clifford.yml"
+  workflow_dispatch:
+
+jobs:
+  exact-clifford-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run Clifford and so(6) audit
+        run: python scripts/audit_q6_majorana_clifford.py
+      - name: Run regression tests
+        run: python -m unittest tests.test_q6_majorana_clifford -v
