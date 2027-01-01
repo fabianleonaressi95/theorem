@@ -112,15 +112,13 @@ def audit():
     assert len(pair_counts) == 21
     assert set(pair_counts.values()) == {1}
 
-    # Exact cocycle: c(k,l)=S^k S^l=S^(k+l mod 7), for all residues.
+    # Exact groupoid 1-cocycle rho(k)=S^k:
+    # rho(k) rho(ell) = rho(k+ell mod 7), for all residues.
     for k in range(7):
         for ell in range(7):
-            c_kl = mat_mul(mat_pow(S, k), mat_pow(S, ell))
-            assert c_kl == mat_pow(S, (k + ell) % 7)
-            for r in range(7):
-                lhs = mat_mul(c_kl, mat_pow(S, r))
-                rhs = mat_mul(mat_pow(S, ell), mat_pow(S, (k + ell + r) % 7))
-                assert lhs == rhs
+            lhs = mat_mul(mat_pow(S, k), mat_pow(S, ell))
+            rhs = mat_pow(S, (k + ell) % 7)
+            assert lhs == rhs
     assert mat_pow(S, 7) == IDENTITY
 
     return {
