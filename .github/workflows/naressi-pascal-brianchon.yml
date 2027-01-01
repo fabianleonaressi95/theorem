@@ -12,6 +12,7 @@ on:
       - "scripts/audit_naressi_04_finite_group_obstruction.py"
       - "scripts/audit_naressi_05_fano_permutation_fourier.py"
       - "scripts/audit_naressi_06_conic_tangent_sector.py"
+      - "scripts/audit_naressi_07_bgtd_singer_twists.py"
       - "research/GEOM_NARESSI_01_PASCAL_BRIANCHON_BOUNDARY.md"
       - "research/GEOM_NARESSI_02_SINGER_CONIC_OBSTRUCTION.md"
       - "research/GEOM_NARESSI_03_FANO_EQUIVARIANT_BUNDLE.md"
@@ -19,7 +20,6 @@ on:
       - "research/GEOM_NARESSI_05_FANO_PERMUTATION_FOURIER.md"
       - "research/GEOM_NARESSI_06_CONIC_TANGENT_SECTOR.md"
       - "research/GEOM_NARESSI_07_BGTD_SINGER_CHARACTER_TWISTS.md"
-      - "scripts/audit_naressi_07_bgtd_singer_twists.py"
       - ".github/workflows/naressi-pascal-brianchon.yml"
   pull_request:
     paths:
@@ -29,12 +29,14 @@ on:
       - "scripts/audit_naressi_04_finite_group_obstruction.py"
       - "scripts/audit_naressi_05_fano_permutation_fourier.py"
       - "scripts/audit_naressi_06_conic_tangent_sector.py"
+      - "scripts/audit_naressi_07_bgtd_singer_twists.py"
       - "research/GEOM_NARESSI_01_PASCAL_BRIANCHON_BOUNDARY.md"
       - "research/GEOM_NARESSI_02_SINGER_CONIC_OBSTRUCTION.md"
       - "research/GEOM_NARESSI_03_FANO_EQUIVARIANT_BUNDLE.md"
       - "research/GEOM_NARESSI_04_SINGER_CARTAN_B7_COMPARISON.md"
       - "research/GEOM_NARESSI_05_FANO_PERMUTATION_FOURIER.md"
       - "research/GEOM_NARESSI_06_CONIC_TANGENT_SECTOR.md"
+      - "research/GEOM_NARESSI_07_BGTD_SINGER_CHARACTER_TWISTS.md"
       - ".github/workflows/naressi-pascal-brianchon.yml"
   workflow_dispatch:
 
@@ -49,9 +51,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install SymPy
-        run: python -m pip install sympy
-      - name: Run exact and finite-group audits
+      - name: Install audit dependencies
+        run: python -m pip install sympy numpy
+      - name: Run exact, finite-group and BGTD audits
         run: |
           python scripts/audit_naressi_pascal_brianchon.py
           python scripts/audit_naressi_singer_conic.py
