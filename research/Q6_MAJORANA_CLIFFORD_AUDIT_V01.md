@@ -276,3 +276,17 @@ the Q6/Majorana comparison: it is both \(\binom62\) and the number of
 independent coordinate 2-planes of a six-dimensional frame. The identification
 of these bivectors with the *specific cubical face planes* is still a separate
 geometric claim and is not asserted here.
+
+
+### Error-correction interpretation
+
+The 64D image is the orthogonal sum of 32 nonzero-syndrome sectors, each carrying
+the same one-qubit CSS fiber. The transported Majorana words preserve this
+*chosen image* but generally move between its syndrome sectors. They are
+therefore not six logical operators acting inside the zero-syndrome
+\([[192,1,6]]\) code space, and the five selected checks are not fixed to
+eigenvalue +1 throughout the image. Measuring the full syndrome would reveal
+the sector label and destroy coherence across sectors, as already stated in
+the original PR #1522 certificate. The exact Pauli intertwiner is an algebraic
+representation on this 64D subspace, not a fault-tolerant encoded Majorana
+qubit.
