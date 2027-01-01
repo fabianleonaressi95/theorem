@@ -25,7 +25,7 @@ Choose a set-theoretic lift (widetilde c(g,L)\in2O) of each local (S_4) element.
 \widetilde c(g_1,g_2L)\widetilde c(g_2,L)
 \widetilde c(g_1g_2,L)^{-1}\in\{\pm1\}.
 \]
-The audit computes this central defect for all
+The exact reproduction gives 71,344 (+1) defects and 126,224 (-1) defects, totaling all
 \[
 168^2\cdot7=197,568
 \]
