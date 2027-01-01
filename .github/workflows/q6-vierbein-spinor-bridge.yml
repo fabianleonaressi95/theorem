@@ -9,6 +9,9 @@ on:
       - "research/Q6_VIERBEIN_SPINOR_EM_TRIFASE_DOSSIER_23.md"
       - "scripts/audit_q6_vierbein_bridge.py"
       - "tests/test_q6_vierbein_bridge.py"
+      - "research/Q6_VIERBEIN_BRIDGE_SUPPLEMENT_B_HODGE_SPIN_CSS.md"
+      - "scripts/audit_q6_hodge_spin_q6_css.py"
+      - "tests/test_q6_hodge_spin_q6_css.py"
       - ".github/workflows/q6-vierbein-spinor-bridge.yml"
 
 jobs:
@@ -21,5 +24,9 @@ jobs:
           python-version: "3.11"
       - name: Run finite-dimensional audit
         run: python scripts/audit_q6_vierbein_bridge.py
+      - name: Run Hodge-Spin-Q6-CSS exact audit
+        run: python scripts/audit_q6_hodge_spin_q6_css.py
       - name: Run regression tests
         run: python -m unittest discover -s tests -p "test_q6_vierbein_bridge.py" -v
+      - name: Run Hodge-Spin-Q6-CSS regression tests
+        run: python -m unittest discover -s tests -p "test_q6_hodge_spin_q6_css.py" -v
