@@ -43,6 +43,8 @@ def section_from_mask(mask: int):
 
 def square_edge_word(channel, base, a, b):
     """Return Q8 edge lifts and projected V4 labels in boundary order."""
+    if channel is None:
+        return ((I, 0, False), (I, 0, False), (I, 0, True), (I, 0, True))
     xa = base | (1 << a)
     xb = base | (1 << b)
     return (
