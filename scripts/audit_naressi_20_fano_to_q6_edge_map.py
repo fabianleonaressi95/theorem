@@ -7,6 +7,9 @@ All representation and metric calculations are exact over Q(sqrt(Q)).
 """
 from itertools import permutations
 from fractions import Fraction as F
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import sympy as sp
 from scripts.audit_geom_bb_33_explicit_fano_bivector_intertwiner import (
     enumerate_gl32, LINES, w_rep, run as run33
