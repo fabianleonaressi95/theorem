@@ -12,6 +12,9 @@ class Q8FactorSetSquareTransgressionTests(unittest.TestCase):
                          {"identity": 144, "i": 32, "j": 32, "k": 32})
         self.assertEqual(result["section_change"]["face_section_evaluations"], 1920)
         self.assertEqual(result["section_change"]["section_dependent_face_values"], 384)
+        self.assertEqual(result["cubical_transgression"]["d_eta_equals_dB_checks"], 1280)
+        self.assertEqual(result["cubical_transgression"]["d_eta_section_independence_checks"], 1280)
+        self.assertEqual(result["cubical_transgression"]["raw_channel_bianchi_checks"], 2560)
 
 if __name__ == "__main__":
     unittest.main()

@@ -40,13 +40,22 @@ Exact enumeration gives:
 
 Thus eta is a genuine section-dependent factor-set evaluation along the square edge word. It is not a canonical section-free face cochain.
 
-## 4. Epistemic boundary
+## 4. Section-independent cubical obstruction
 
-**EXACT_CERTIFICATE (if audit and CI pass):** factor-set cocycle identity; section-change coboundary law; exact factor-set product reproduces eta on all Q6 squares; exact counts above.
+Although the face cochain eta depends on the chosen section (384 changes across the 1,920 face/section evaluations), its cubical coboundary does not. The audit checks all 8 normalized sections on all 160 geometric cubes:
+- `d eta_s = dB`: 1,280 exact checks;
+- `d eta_s = d eta_s0`: 1,280 exact checks;
+- channel-labelled raw Q8 Bianchi compatibility: 2,560 checks.
+
+Thus the section dependence is confined to the face-level trivialization; the resulting cubical 3-defect is section-independent for this Q6 connection and equals the prescribed central Bianchi obstruction.
+
+## 5. Epistemic boundary
+
+**EXACT_CERTIFICATE (if audit and CI pass):** factor-set cocycle identity; section-change coboundary law; exact factor-set product reproduces eta on all Q6 squares; section-independent cubical coboundary and exact counts above.
 
 **OPEN:** interpreting this as an ordinary pullback in group cohomology, because the projected edge field is not a flat V4 1-cocycle; constructing the full simplicial/2-group cochain map and identifying its cubical 3-defect with the prescribed Bianchi correction; B7 T381 chain-level torsion equivalence.
 
-## 5. Reproduction
+## 6. Reproduction
 
 ```bash
 python scripts/audit_q6_q8_factor_set_square_transgression.py
