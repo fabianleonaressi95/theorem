@@ -114,6 +114,7 @@ def audit():
       "logical_X":"i gamma_4 gamma_5","logical_X_square":"I8",
       "induced_majorana_vector_action":str(induced),
       "matches_compensator_reflection_on_3plane":True,
+      "connection_intertwining":"exact on RP1: zero local connection and matched seam transition",
       "seam_transition":"diag(-1,-1,+1)",
       "seam_spin_lift":"gamma_3 gamma_4",
       "seam_logical_holonomy":"i Z_M",
