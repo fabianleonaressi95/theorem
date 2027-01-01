@@ -145,7 +145,8 @@ def audit():
         "squares_per_cycle": 6,
         "pairwise_disjoint_cycle_supports": 91,
         "all_cycle_boundary_checks": 14,
-        "singer_transport": {\n            "source_B7_chain_action": "EXACT_CERTIFICATE",\n            "source_chain_map_identities": 2,\n            "source_generator_seventh_power": True,
+        "singer_transport": {
+            "source_B7_chain_action": "EXACT_CERTIFICATE",\n            "source_chain_map_identities": 2,\n            "source_generator_seventh_power": True,
             "module_rank": 7,
             "matrix": "cyclic permutation e_i -> e_(i+1 mod 7)",
             "seventh_power_identity": True,
