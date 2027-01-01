@@ -31,7 +31,7 @@ def build_geometric_involution(geom):
         fmap[f"L{i}"]=f"U{5-i}"
     def put(block, source, target, sign=1):
         for k in range(2):
-            S[2*target+k,2*source+k]=sign
+            S[block+2*target+k,block+2*source+k]=sign
     for name,j in vi.items(): put(0,j,vi[vmap[name]])
     for name,j in ei.items(): put(18,j,ei[emap[name]],esign[name])
     for name,j in fi.items(): put(60,j,fi[fmap[name]])
