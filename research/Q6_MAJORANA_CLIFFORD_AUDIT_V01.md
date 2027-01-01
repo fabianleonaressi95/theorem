@@ -290,3 +290,14 @@ the sector label and destroy coherence across sectors, as already stated in
 the original PR #1522 certificate. The exact Pauli intertwiner is an algebraic
 representation on this 64D subspace, not a fault-tolerant encoded Majorana
 qubit.
+
+
+For the support/phase export the physical Pauli normal order is
+\(X^{x}Z^{z}\). Since the source map reverses the order of the two syndrome
+Paulis, the exact image is
+\[
+VY_jV^\dagger=iE_jS_j=-iS_jE_j,
+\]
+so the canonical \(X^{x}Z^{z}\) coefficient is \(-i\) (phase exponent 3
+modulo 4), not \(+i\). The logical-coordinate convention is unchanged:
+\(VY_0V^\dagger=iX_LZ_L\). The transport audit records this sign explicitly.
