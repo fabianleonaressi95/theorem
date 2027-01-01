@@ -47,3 +47,47 @@ Run:
 - \`python -m unittest tests.test_q6_majorana_clifford -v\`
 
 Epistemic status: Clifford representation = EXACT_CERTIFICATE; identification with the specific Q6 CSS code = OPEN; DQI reduction = OPEN.
+
+
+## Constructive joint model follow-up (v0.2)
+
+A separate exact finite-dimensional construction now tests the alternative suggested
+by the conditional no-go: allow the five sector observables to fail to commute with
+the full Majorana algebra, while preserving the logical qubit.
+
+Take
+\[
+\mathcal H=\mathbb C^8\otimes\mathbb C^2\otimes\mathbb C^2\otimes\mathbb C^2
+\cong\mathbb C^{64}.
+\]
+The first factor carries the irreducible six-generator \(Cl_6\) representation.
+Dress each Majorana generator by a diagonal Pauli \(Z\)-word on the next two
+qubits; these dressings commute pairwise, so the six dressed generators still
+satisfy the exact Clifford relations. The final qubit is untouched.
+
+Choose five commuting involutions: three independent diagonal Pauli observables
+inside the 8D spinor factor and one on each dressing qubit. Their joint eigenspaces
+give exactly 32 sectors of dimension 2. Define logical \(X_L,Z_L\) as Pauli
+operators on the untouched final qubit. They commute with all five sector
+observables and all six dressed Majoranas.
+
+At least one Majorana fails to commute with the sector observables. This is
+intentional: the construction escapes the earlier commutant-only obstruction
+without contradicting it.
+
+### Epistemic status
+
+- **EXACT_CONSTRUCTIVE_MODEL:** six Clifford generators, five independent
+  commuting sector observables, 32 two-dimensional sectors, and a preserved
+  logical Pauli pair coexist on \(\mathbb C^{64}\).
+- **NOT YET PROVED:** that these operators arise canonically from the Q6 cube,
+  the previously certified CSS code \([[192,1,6]]\), or its antipodal logical
+  operators.
+- **OPEN:** identify the five involutions with the actual Q6 syndrome
+  construction and identify the final two-dimensional factor with the
+  previously found logical qubit by an explicit intertwiner.
+- **OPEN:** derive the Fano factor 12 and the 900 DQI resource correspondence.
+
+The construction is an existence witness, not a physical Majorana device,
+not a topological-superconductor claim, and not a semantics-preserving DQI
+circuit reduction.
