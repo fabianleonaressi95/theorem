@@ -144,6 +144,8 @@ def audit_hodge_lift(g, U):
     for A in g:
         Pf = mm(Pf, A)
     assert close(mm(mm(U, Pf), dagger(U)), Pf)
+    assert close(mm(U, U), scale(1j, Pf))
+    assert close(mm(mm(U, U), mm(U, U)), scale(-1, I))
 
     Z4 = tensor3(Z, I2, I2)
     Z5 = tensor3(I2, Z, I2)
@@ -221,7 +223,7 @@ def run():
     css = audit_css_transport()
 
     print("PASS: actual Q6 JW frame satisfies Cl(6)")
-    print("PASS: Hodge J_H^2=-I and its Spin lift implements gamma_i->gamma_i+3")
+    print("PASS: Hodge J_H^2=-I; Spin lift implements gamma_i->gamma_i+3 and U_H^2=i P_f, U_H^4=-I")
     print("PASS: diagonal observer su(2) acts on both Majorana triplets and commutes with Hodge U(1)")
     print("PASS: spinor Casimir decomposition is 2 x spin-1 plus 2 x spin-0")
     print("PASS: Hodge lift preserves total fermion parity and the 64D source/CSS image")
