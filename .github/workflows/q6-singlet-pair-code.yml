@@ -9,6 +9,11 @@ on:
       - "scripts/audit_q6_singlet_pair_code.py"
       - "scripts/audit_q6_binocular_hodge_fano_torsion.py"
       - "research/Q6_BINOCULAR_HODGE_FANO_BBGN_TORSION.md"
+      - "research/GEOM_BB_17_BINOCULAR_FANO_HODGE_BBGN_CONNECTION.md"
+      - "research/GEOM_BB_18_DOUBLE_ZERNIKE_FANO_EQUIVARIANCE.md"
+      - "scripts/audit_q6_double_zernike_equivariance.py"
+      - "research/GEOM_BB_19_GEOMETRIC_CALIBRATED_BINOCULAR_DZ_TRANSPORT.md"
+      - "scripts/audit_q6_binocular_dz_projection.py"
       - "tests/test_q6_singlet_pair_code.py"
       - ".github/workflows/q6-singlet-pair-code.yml"
   workflow_dispatch:
@@ -27,5 +32,9 @@ jobs:
         run: python scripts/audit_q6_singlet_pair_code.py
       - name: Run binocular Hodge-Fano-BBGN torsion audit
         run: python scripts/audit_q6_binocular_hodge_fano_torsion.py
+      - name: Run Double-Zernike Fano equivariance audit
+        run: python scripts/audit_q6_double_zernike_equivariance.py
+      - name: Run binocular Double-Zernike projection audit
+        run: python scripts/audit_q6_binocular_dz_projection.py
       - name: Run regression tests
         run: python -m unittest tests.test_q6_singlet_pair_code -v
