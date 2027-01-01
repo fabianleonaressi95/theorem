@@ -169,15 +169,21 @@ def projective_direction(pair):
 directions = [projective_direction(p) for p in pairs]
 check(len(set(directions)) == 65,
       "the evaluation domain projects onto all 65 points of P^1(GF(64))")
-for residue in range(65):
-    group = [pairs[residue + 65*k] for k in range(63)]
-    check(len(set(group)) == 63 and
-          len({projective_direction(p) for p in group}) == 1,
-          "each residue class mod 65 is one projective direction with 63 scalars")
+check(all(
+    len(set([pairs[residue + 65*k] for k in range(63)])) == 63 and
+    len({projective_direction(pairs[residue + 65*k])
+         for k in range(63)}) == 1
+    for residue in range(65)
+), "each of the 65 projective directions has exactly 63 nonzero scalars")
 
 # alpha^65=beta is a GF(64) scalar, so [alpha] has projective order 65.
 alpha_pair = FIELD_TO_PAIR[ALPHA]
 check(alpha_pair == (0, 54), "alpha has tower coordinates (0, 0x36)")
+alpha_matrix = [[0, f64_mul(MU64, 54)], [54, 54]]
+check(alpha_matrix == [[0, 9], [54, 54]],
+      "multiplication by alpha has GF(64) matrix [[0,9],[54,54]]")
+check(f64_mul(alpha_matrix[0][1], alpha_matrix[1][0]) != 0,
+      "the alpha matrix is invertible over GF(64)")
 check(FIELD_TO_PAIR[BETA] == (2, 0),
       "alpha^65=beta is the scalar beta in the first GF(64) channel")
 orbit = []
