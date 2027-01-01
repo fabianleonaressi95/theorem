@@ -293,6 +293,7 @@ Parity-doubled Pin transport and observable-only transport remain alternative ma
 
 - **PROVED / EXACT_CERTIFICATE:** six-Majorana Clifford algebra and 15 bivectors; exact (su(3)) Fock representation; the specified Q6 defect complement (H_1(\\mathbb F_2)=\\mathbb F_2), its six-edge Wilson generator and gauge invariance; the parity-fixed rank-two Q6 fibres and their CSS Pauli images; the stated (SU(2)_{23}) action on the (x_4=0) fibres.
 - **EXACT_CERTIFICATE (new):** the edge cocycle of the selected Q6 defect maps to the order-two Spin^c element \\([g,i]\\); the Spin^c determinant character reproduces (W(C)=-1); the spinor action preserves block parity and restricts to (\pm Z_M), with the actual Q6 sector sign (U_Z=S_4Z_L) on the total-parity (+1) CSS image.
+- **EXACT_PAULI_SUPPORT (new):** the transported operator is (S_4Z_L) on the 192-edge CSS system, with X-support ({4,36,52,56,64,66}), Z-support ({0,112,160,180,188,191}), total weight 12, and commutation with all relative CSS checks.
 - **PROVED algebraically:** a one-Majorana Pin reflection is parity-odd; its twisted-adjoint action flips exactly the five bivectors containing that Majorana index; the Spin lift (g) squares to the central (-1), while \\([g,i]\\) is order two in Spin^c.
 - **OPEN:** canonical/Fano-equivariant defect and Majorana 2-plane; deriving the Spin^c phase from the Naressi geometry; full DQI circuit realization and 900-resource bijection; physical nematic Möbiuson identification; physical zero modes or topological protection.
 
