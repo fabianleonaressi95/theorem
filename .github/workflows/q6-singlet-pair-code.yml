@@ -1,4 +1,5 @@
 name: Q6 parity-mixed singlet-pair code audit
+# GEOM-BB-19: full Fano/Singer line cocycle and BBGN torsion audit
 
 on:
   push:
