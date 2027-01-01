@@ -7,8 +7,10 @@ on:
     paths:
       - "scripts/audit_zuliani_pascal_brianchon.py"
       - "scripts/audit_zuliani_singer_conic.py"
+      - "scripts/audit_zuliani_fano_equivariant_bundle.py"
       - "research/GEOM_ZULIANI_01_PASCAL_BRIANCHON_BOUNDARY.md"
       - "research/GEOM_ZULIANI_02_SINGER_CONIC_OBSTRUCTION.md"
+      - "research/GEOM_ZULIANI_03_FANO_EQUIVARIANT_BUNDLE.md"
       - ".github/workflows/zuliani-pascal-brianchon.yml"
   pull_request:
     paths:
@@ -36,3 +38,4 @@ jobs:
         run: |
           python scripts/audit_zuliani_pascal_brianchon.py
           python scripts/audit_zuliani_singer_conic.py
+          python scripts/audit_zuliani_fano_equivariant_bundle.py
