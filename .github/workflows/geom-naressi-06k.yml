@@ -23,8 +23,12 @@ jobs:
         run: python scripts/audit_geom_naressi_06k_qarena_b12n70.py --self-test
       - name: Regenerate and audit all 4095 QArena twists
         run: python scripts/audit_geom_naressi_06k_qarena_b12n70.py --audit-instance > geom-naressi-06k-b12-n70-results.json
-      - name: Upload exact audit result
+      - name: Compute common quadratic and polar invariants
+        run: python scripts/audit_geom_naressi_06l_common_quadratic_twists.py > geom-naressi-06l-common-quadratic-results.json
+      - name: Upload exact audit results
         uses: actions/upload-artifact@v4
         with:
-          name: geom-naressi-06k-b12-n70-results
-          path: geom-naressi-06k-b12-n70-results.json
+          name: geom-naressi-06kl-exact-results
+          path: |
+            geom-naressi-06k-b12-n70-results.json
+            geom-naressi-06l-common-quadratic-results.json
