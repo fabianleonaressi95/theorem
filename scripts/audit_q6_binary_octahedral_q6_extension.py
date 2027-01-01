@@ -84,7 +84,7 @@ def det3(m):
 
 def line_permutation(m):
     # Four body diagonals, represented by sign triples modulo overall sign.
-    lines=((1,1,1),(1,1,-1),(1,-1,1),(-1,1,1))
+    lines=((1,1,1),(1,1,-1),(1,-1,1),(1,-1,-1))
     images=[]
     for v in lines:
         w=tuple(sum(m[r][c]*v[c] for c in range(3)) for r in range(3))
