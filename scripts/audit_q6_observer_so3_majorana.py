@@ -167,6 +167,33 @@ def so3_data():
             mm(J, block_action(so3_basis[i], so3_basis[j])))
         for i in range(3) for j in range(3) if i != j
     ]
+
+    # A relative frame Q can be absorbed into a transported complex structure
+    # J_Q = diag(I,Q) J_M diag(I,Q)^T. Use an exact signed-permutation
+    # rotation (90 degrees about the third axis) for a reproducible audit.
+    Q = [[0, -1, 0], [1, 0, 0], [0, 0, 1]]
+    Qt = [[Q[j][i] for j in range(3)] for i in range(3)]
+    JQ = zeros(6)
+    for i in range(3):
+        for j in range(3):
+            JQ[i][j+3] = -Qt[i][j]
+            JQ[i+3][j] = Q[i][j]
+    GQ = block_action(eye(3), Q)
+    JQ_from_conjugation = mm(mm(GQ, J), dagger(GQ))
+    JQ_square_error = err(mm(JQ, JQ), sc(-1, eye(6)))
+    JQ_orthogonality_error = err(mm(dagger(JQ), JQ), eye(6))
+    JQ_conjugation_error = err(JQ, JQ_from_conjugation)
+    twisted_diagonal_errors = []
+    untwisted_diagonal_errors = []
+    independent_relative_errors = []
+    for AL in so3_basis:
+        AR = mm(mm(Q, AL), Qt)
+        Gtw = block_action(AL, AR)
+        twisted_diagonal_errors.append(err(mm(Gtw, JQ), mm(JQ, Gtw)))
+        Gdiag = block_action(AL, AL)
+        untwisted_diagonal_errors.append(err(mm(Gdiag, JQ), mm(JQ, Gdiag)))
+        Gind = block_action(AL, zeros(3))
+        independent_relative_errors.append(err(mm(Gind, JQ), mm(JQ, Gind)))
     block_errors = []
     for A in actions:
         for i in range(3):
@@ -247,6 +274,12 @@ def so3_data():
 
     assert max(lie_errors + hermiticity_errors + j_comm_errors +
                block_errors + mode_errors) < 1e-12
+    assert max(diagonal_j_errors) < 1e-12
+    assert min(independent_j_errors) > 1e-8
+    assert max(JQ_square_error, JQ_orthogonality_error,
+               JQ_conjugation_error, max(twisted_diagonal_errors)) < 1e-12
+    assert min(untwisted_diagonal_errors) > 1e-8
+    assert min(independent_relative_errors) > 1e-8
     assert all(item["commutes_with_total_parity"] for item in sector_commutation)
     assert max(code_leakage) > 1e-8
     assert casimir_idempotence_error < 1e-12
@@ -277,6 +310,15 @@ def so3_data():
             "unequal_axis_pair_min_JM_commutator_error": min(independent_j_errors),
             "independent_rotations_preserve_fixed_JM": False,
             "relative_frame_space": "(SO(3)_L x SO(3)_R)/SO(3)_diag is diffeomorphic to SO(3)",
+            "relative_complex_structure": "J_Q=[[0,-Q^T],[Q,0]]",
+            "relative_Q_exact_signed_permutation": Q,
+            "JQ_squared_plus_identity_max_error": JQ_square_error,
+            "JQ_orthogonality_max_error": JQ_orthogonality_error,
+            "JQ_conjugation_max_error": JQ_conjugation_error,
+            "twisted_diagonal_commutator_max_error": max(twisted_diagonal_errors),
+            "untwisted_diagonal_commutator_max_error": max(untwisted_diagonal_errors),
+            "left_only_rotation_commutator_min_error": min(independent_relative_errors),
+            "twisted_stabilizer_condition": "A_R = Q A_L Q^T",
         },
         "max_same_rotation_on_both_triplets_error": max(block_errors),
         "max_number_conserving_mode_action_error": max(mode_errors),
