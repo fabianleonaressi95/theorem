@@ -1,0 +1,156 @@
+# GEOM-NARESSI-06E — Möbiusons, Majorana, Q6 and the parity-lift obstruction
+
+**Role:** synthesis dossier across the existing Naressi geometry and Q6/Majorana work.  
+**No new physical identification is assumed.** This dossier records exact algebraic bridges, their limits, and the next intertwiner that must be constructed.
+
+## 1. Repository map and verified status
+
+The following work is related but not interchangeable:
+
+| Work | Current repository status | What it establishes |
+|---|---|---|
+| PR #2028, GEOM-NARESSI-06 | OPEN, draft, unmerged | Fixed projective conic; sphere/toroid transition; orientation and boundary-chirotope analysis |
+| PR #2012, Dossier 22 | CLOSED, merged | Exact six-Majorana Fock realization, 15 bivectors, second-quantized su(3), RGB/Möbiuson distinctions |
+| PR #2011, Q6 Majorana Clifford audit | OPEN, draft, unmerged | Six-generator Clifford frames; Q6-to-CSS Pauli transport; parity-fixed rank-two logical fibres |
+| PR #2013, SU(3) logical fibre | OPEN, draft, unmerged | SU(3) action and SU(2) subgroup on the Q6 parity-fixed fibres |
+| PR #2014, exact Z2 defect transport | OPEN, draft, unmerged | A specific defect complement in cubical Q6 with H1(F2)=F2 and Wilson holonomy -1 |
+
+PR #2012 is merged. PRs #2011, #2013, #2014 and #2028 remain open drafts. No merge is performed by this dossier.
+
+## 2. Three different Z2 structures
+
+Do not identify these three objects merely because each contains a sign.
+
+### 2.1 Nematic director sign
+
+A nematic director is an unoriented line:
+\\[
+[n]=\{n,-n\}\in\mathbb{RP}^2.
+\\]
+The double cover \(S^2\to\mathbb{RP}^2\) has deck group \(\mathbb Z_2\), and
+\\[
+\pi_1(\mathbb{RP}^2)\cong\mathbb Z_2.
+\\]
+The nontrivial loop lifts to a path whose endpoint is the antipode of its starting point. This is a statement about the tautological real line over the director space and its orientation character.
+
+### 2.2 Discrete defect holonomy on Q6
+
+PR #2014 specifies a 1-cochain \(a\in C^1(K';\mathbb F_2)\) on a particular defect complement. Its exact finite certificate gives:
+- 64 vertices, 192 edges and 240 squares in the cubical Q6 2-skeleton;
+- one selected negative edge;
+- five incident non-flat squares removed, leaving 235 flat squares;
+- retained square-boundary rank 128, graph cycle rank 129, hence \(\dim H_1(K';\mathbb F_2)=1\);
+- an explicit six-edge generator \(C\) with \(W(C)=(-1)^{\langle a,C\rangle}=-1\);
+- a connected 128-vertex double cover.
+
+This proves a nontrivial discrete \(\mathbb Z_2\) local system for that chosen defect. It does **not** prove that the defect is a physical liquid-crystal Möbiuson or that it is canonical/Fano-invariant. The selected edge breaks most of the Q6 symmetry.
+
+### 2.3 Majorana parity and Pin lift
+
+Six Majorana generators obey
+\\[
+\{\gamma_i,\gamma_j\}=2\delta_{ij}I,
+\\]
+and their 15 even bilinears span \(\mathfrak{so}(6)\). The total fermion parity is, up to the fixed convention for ordering and phase, the product of all six generators. Every even Clifford element preserves parity; every odd Majorana generator reverses it.
+
+Therefore a reflection lift represented by one unit Majorana is an **odd Pin operation**. It can implement a reflection on the six-dimensional vector representation, but it maps the even- and odd-parity spinor sectors into one another. It cannot by itself be a unitary holonomy acting internally on a fixed-parity logical fibre.
+
+This is the first concrete obstruction in the proposed Möbius–Majorana bridge.
+
+## 3. Exact Pin/Spin distinction
+
+Let \(r=\gamma_1\), with \(r^2=1\). Its twisted-adjoint action on vectors is
+\\[
+v\longmapsto -rvr^{-1}.
+\\]
+In the orthonormal Majorana basis it changes the sign of \(\gamma_1\) and fixes \(\gamma_2,\ldots,\gamma_6\): an orthogonal reflection. On bivectors,
+\\[
+\gamma_i\gamma_j\longmapsto s_i s_j\gamma_i\gamma_j,
+\qquad s_1=-1,\quad s_2=\cdots=s_6=+1.
+\\]
+Thus exactly the five bivectors containing index 1 change sign; the other ten are fixed.
+
+However, \(r\) is odd and anticommutes with total fermion parity. Consequently:
+- the induced automorphism of the even bivector algebra is well-defined;
+- the corresponding operator on the full spinor/Fock space exchanges parity sectors;
+- its restriction to a fixed-parity subspace is not an endomorphism.
+
+An even lift can be made from two unit vectors, for example \(g=\gamma_1\gamma_2\). It preserves fermion parity, but
+\\[
+g^2=-1.
+\\]
+Its adjoint action on bivectors may have order two while its spinor action has order four. The central minus sign is invisible in the adjoint/vector-bivector action but acts as \(-I\) on spinors. This is the familiar double-cover distinction between orthogonal transport and spinorial transport.
+
+**Consequence:** a \(\mathbb Z_2\) holonomy on director/edge data does not uniquely determine the spinorial holonomy. One must specify whether the lift is Pin-odd, Spin-even with a central phase, or a representation on an additional doubled fibre.
+
+## 4. The Q6 logical fibre already constructed
+
+PR #2011 gives an explicit parity-fixed construction on the Q6 source basis, using the coordinate splitting \((x_1,x_2,x_3,x_4,x_5,x_0)\). On the fixed total-parity subspace:
+- there are 16 rank-two sectors labelled by \((x_1,x_2,x_3,x_4)\);
+- the four-Majorana block \((\gamma_3,\gamma_4,\gamma_5,\gamma_6)\) defines a Pauli pair
+\\[
+X_M=i\gamma_4\gamma_5=-X_5X_0,\qquad
+Z_M=i\gamma_5\gamma_6=-Z_0;
+\\]
+- these are even bilinears, anticommute with one another, square to identity, and preserve total parity and the four sector labels;
+- their CSS images under the explicit (noncanonical) Q6-to-CSS isometry are \(X_M=-E_5X_L\) and \(Z_M=-Z_L\).
+
+This is a rank-two logical fibre inside the syndrome-sector image. It is **not** a second protected logical qubit of the full \([[192,1,6]]\) CSS code. The construction also does not supply a Hamiltonian, a gap, localized zero modes, braiding, or topological protection.
+
+PR #2013 further establishes, on the stated fibres:
+- for \(x_4=0\), the subgroup \(SU(2)_{23}\) acts as the defining doublet, with \(X_M=-2T_{23,x}\), \(Z_M=-2T_{23,z}\);
+- for \(x_4=1\), the two states are distinct singlets and this subgroup acts trivially;
+- full \(SU(3)\) preserves parity and spectator labels \(x_1,x_2,x_3\), but mixes the \(x_4\) fibres. It is therefore not a gate confined to a single fixed Q6 logical fibre.
+
+## 5. What the merged SU(3)/bivector dossier actually proves
+
+The merged PR #2012 constructs three fermionic modes from six Majoranas and the eight second-quantized Gell-Mann generators
+\\[
+T_A=\frac12\sum_{a,b=1}^3 c_a^\dagger(\lambda_A)_{ab}c_b.
+\\]
+It establishes the exact Fock decomposition
+\\[
+\mathcal F=\mathbf1\oplus\mathbf3\oplus\overline{\mathbf3}\oplus\mathbf1,
+\\]
+with number sectors of dimensions \((1,3,3,1)\). Fermion parity groups them as
+\\[
+\mathcal F_{\rm even}=\mathbf1\oplus\overline{\mathbf3},
+\qquad
+\mathcal F_{\rm odd}=\mathbf3\oplus\mathbf1.
+\\]
+Parity alone does not distinguish \(\mathbf3\) from \(\overline{\mathbf3}\); particle number does.
+
+The merged toy test also verifies the 15 independent Hermitian bivectors, a 15-dimensional operator basis consisting of \(8+1+3+3\) (SU(3), centred U(1), pair creation and pair annihilation), a gauge-invariant \(\mathbb Z_2\) cycle sign, and the Pin twisted-adjoint reflection law. It explicitly labels the transport as a toy model, not a physical Möbiuson model.
+
+## 6. The actual missing intertwiner
+
+The desired bridge is not a verbal identification. It is a commuting diagram of representations. Let \(\rho_D\) be the \(\mathbb Z_2\) representation on the defect local system, \(\rho_{\mathrm{Pin}}\) a chosen Pin/Spin lift on the Majorana module, and \(\rho_L\) the action on the parity-fixed Q6 logical fibre. We need an explicitly constructed map \(J\) satisfying
+\\[
+J\,\rho_D(1)=\rho_L(1)\,J,
+\\]
+with the domain, codomain, parity sector, and phases all specified.
+
+The requirements are:
+1. **Defect:** choose a canonical defect orbit or prove that the construction is independent of the selected edge; establish compatibility with the required Fano/Q6 symmetry.
+2. **Lift:** specify Pin versus Spin, the lift of the generator, its square, and its action on fermion parity.
+3. **Logical fibre:** show that the lifted operation preserves a fixed rank-two fibre and compute its exact Pauli action.
+4. **CSS transport:** map that action through the existing Q6-to-CSS isometry, retaining all Pauli supports and phases.
+5. **DQI:** only after the intertwiner is established, test whether the resulting operation is implemented by the proposed DQI circuit. The numerical factor \(900=60\cdot15\) is a resource-count observation, not a bijection or circuit proof.
+
+## 7. Immediate obstruction test and possible resolutions
+
+The one-Majorana reflection lift fails the fixed-parity requirement because it is odd. There are only three mathematically distinct ways forward:
+
+- **Even Spin lift:** use a product of two reflections. Then compute the central phase (often the lift squares to \(-1\)) and determine whether the induced logical operation is Pauli, a phase gate, or merely a scalar.
+- **Parity-doubled fibre:** retain both parity sectors and let the Pin-odd operation exchange them. This changes the logical space and must be reconciled with the already-defined Q6 code.
+- **Observable-only action:** let the defect holonomy act by automorphisms on the even bivector/Pauli algebra without claiming it is implemented by a unitary within one fixed-parity fibre. This is weaker than a physical qubit gate, but may be the correct first bridge.
+
+These alternatives must not be conflated.
+
+## 8. Epistemic ledger
+
+- **PROVED / EXACT_CERTIFICATE:** six-Majorana Clifford algebra and 15 bivectors; exact \(su(3)\) Fock representation; the stated Q6 defect-complement \(H_1(\mathbb F_2)=\mathbb F_2\) and Wilson sign; the parity-fixed rank-two Q6 fibres and their CSS Pauli images; the stated \(SU(2)_{23}\) action on the \(x_4=0\) fibres.
+- **PROVED algebraically:** a one-Majorana Pin reflection is parity-odd; its twisted-adjoint action flips exactly the five bivectors containing that Majorana index; an even two-vector lift preserves parity but can square to the central \(-1\).
+- **OPEN:** canonical/Fano-equivariant defect; physical nematic Möbiuson identification; a common Pin/Spin lift compatible with the Q6 logical fibre; a unitary intertwiner and exact logical holonomy; DQI circuit realization and 900-resource bijection; physical zero modes or topological protection.
+
+**Conclusion:** the strongest new statement is a precise obstruction, not an identification: the natural Pin reflection lift of the nematic sign exchanges Majorana parity sectors, whereas the existing Q6 logical qubit is defined inside a fixed-parity fibre. Any successful Möbiuson–Majorana–Q6 construction must resolve this mismatch explicitly.
