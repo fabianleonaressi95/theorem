@@ -19,7 +19,7 @@ def qmul(a,b):
     raw=(
       padd(pmul(w,W),pneg(pmul(x,X)),pneg(pmul(y,Y)),pneg(pmul(z,Z))),
       padd(pmul(w,X),pmul(x,W),pmul(y,Z),pneg(pmul(z,Y))),
-      padd(pmul(w,Y),pneg(pmul(w,Z)) if False else pneg(pmul(x,Z)),pmul(y,W),pmul(z,X)),
+      padd(pmul(w,Y),pneg(pmul(x,Z)),pmul(y,W),pmul(z,X)),
       padd(pmul(w,Z),pmul(x,Y),pneg(pmul(y,X)),pmul(z,W)),
     )
     assert all(c%4==0 and d%4==0 for c,d in raw), raw
