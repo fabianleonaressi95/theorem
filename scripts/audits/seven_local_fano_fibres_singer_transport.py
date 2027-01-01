@@ -102,7 +102,8 @@ def audit():
     # The Singer generator is an actual chain automorphism of the B7
     # bipyramid: it fixes both poles and cyclically rotates the heptagonal
     # equator, its three edge families, and both face families.
-    r0 = sp.eye(9)
+    r0 = sp.zeros(9, 9)
+    r0[0, 0] = r0[1, 1] = 1
     r1 = sp.zeros(21, 21)
     r2 = sp.zeros(14, 14)
     for i in range(7):
