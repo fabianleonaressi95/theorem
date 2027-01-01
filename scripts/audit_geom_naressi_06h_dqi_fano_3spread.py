@@ -177,6 +177,16 @@ check(all(
     for c in range(8) for d in range(8)
 ), "the 63-CNOT network maps every polynomial-basis word to four Fano words")
 
+# DQI's k=6 Maiorana-McFarland base target is the Q6 two-channel
+# bilinear relation <x,y>=1, with x=(a,b), y=(c,d) in GF(2)^6.
+FIELD_TO_COORD = {value: pair for pair, value in COORD_TO_FIELD.items()}
+def q6_target_bit(field_value):
+    a, b, c0, d = FIELD_TO_COORD[field_value]
+    return ((a & c0).bit_count() + (b & d).bit_count()) & 1
+
+target_count = sum(q6_target_bit(x) for x in range(4096))
+check(target_count == 2016,
+      "the Q6 two-channel target <x,y>=1 has exactly 2016 field elements")
 # All DQI evaluation points alpha^j are partitioned into 585 cosets of GF(8)^*.
 evaluation = [f12_pow(ALPHA, j) for j in range(4095)]
 check(len(set(evaluation)) == 4095 and 0 not in evaluation,
@@ -188,6 +198,20 @@ blocks = [
 check(all(len(block) == 7 for block in blocks) and
       len(set().union(*blocks)) == 4095,
       "the evaluation domain partitions into 585 disjoint Fano point sets")
+
+intersection_distribution = {}
+for r, block in enumerate(blocks):
+    count = sum(q6_target_bit(x) for x in block)
+    intersection_distribution[count] = intersection_distribution.get(count, 0) + 1
+check(intersection_distribution == {0: 45, 2: 180, 4: 252, 6: 108},
+      "Q6 target/Fano-spread intersection distribution is 45,180,252,108")
+for r, block in enumerate(blocks):
+    q0_indices = [k for k in range(7)
+                  if not q6_target_bit(evaluation[r + 585*k])]
+    if len(q0_indices) == 3:
+        check(tuple(q0_indices) in FANO_LINES,
+              "every 3-point q=0 section is a Fano line")
+
 check(585 == (8**4 - 1) // (8 - 1),
       "585 is the number of points of PG(3,8)")
 check(585 == 4095 // 7,
@@ -219,5 +243,6 @@ print("GF(4096) outer element theta: 0x%03x" % THETA)
 print("nested 12-bit basis columns:", [hex(x) for x in FULL_BASIS])
 print("CNOT count for one 12-bit basis conversion:", len(cnot_ops))
 print("Fano spread blocks:", len(blocks), "x 7 points =", 4095)
+print("Q6 target/Fano intersection distribution:", intersection_distribution)
 print("Fano cyclic difference set:", D)
 print("LIMIT: this is an exact finite-field/Fano spread, not yet the 192-edge Q6 CSS-to-DQI gate intertwiner.")
