@@ -13,7 +13,7 @@ on:
     paths:
       - "research/GEOM_NARESSI_29_REFLECTION_TWISTED_LOGICAL_HOLONOMY.md"
       - "scripts/audit_geom_naressi_29_reflection_twisted_logical_holonomy.py"
-      - "tests/test_geom_naressi_29_reflection_twisted_logical-holonomy.py"
+      - "tests/test_geom_naressi_29_reflection_twisted_logical_holonomy.py"
       - ".github/workflows/geom-naressi-29-reflection-twisted-logical-holonomy.yml"
   workflow_dispatch:
 
