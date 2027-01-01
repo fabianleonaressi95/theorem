@@ -5,7 +5,7 @@ from itertools import combinations, permutations
 import json
 import sys
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts.audit_q6_quaternion_q8_central_bianchi import (
     I, NEG_I, Q_I, Q_J, Q_K, CUBES, FACES, link, plaquette,
