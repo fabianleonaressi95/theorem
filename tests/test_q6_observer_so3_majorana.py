@@ -18,6 +18,16 @@ class Q6ObserverSO3MajoranaTests(unittest.TestCase):
         self.assertLess(self.source["max_same_rotation_on_both_triplets_error"], 1e-12)
         self.assertLess(self.source["max_number_conserving_mode_action_error"], 1e-12)
 
+    def test_each_fixed_parity_sector_is_singlet_plus_triplet(self):
+        self.assertLess(self.source["max_casimir_idempotence_error"], 1e-12)
+        self.assertLess(self.source["max_cubic_generator_polynomial_error"], 1e-12)
+        for sector in self.source["fixed_parity_so3_decomposition"]:
+            self.assertEqual(sector["parity_sector_dimension"], 4)
+            self.assertEqual(sector["triplet_projector_rank"], 3)
+            self.assertEqual(sector["singlet_projector_rank"], 1)
+            self.assertLess(sector["triplet_projector_idempotence_error"], 1e-12)
+            self.assertLess(sector["singlet_projector_idempotence_error"], 1e-12)
+
     def test_parity_preserved_but_fibers_and_code_space_not_preserved(self):
         self.assertTrue(all(x["commutes_with_total_parity"]
                             for x in self.source["parity_and_sector_audit"]))
