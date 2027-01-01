@@ -22,7 +22,7 @@ e_3=e_1 x e_2.
 
 Then (e_1,e_2,e_3) is a positively oriented orthonormal frame. It is determined by the ordered ocular pair and fixation point; it degenerates when fixation lies on the baseline. This is a geometric frame, not yet a tetrahedral structure.
 
-## 3. Canonical regular tetrahedral direction set
+## 3. A regular tetrahedral direction set (with a residual binary choice)
 
 In frame coordinates define four unit directions
 v_1=(1,1,1)/sqrt(3),
@@ -30,7 +30,7 @@ v_2=(1,-1,-1)/sqrt(3),
 v_3=(-1,1,-1)/sqrt(3),
 v_4=(-1,-1,1)/sqrt(3).
 
-They satisfy v_i.v_i=1 and v_i.v_j=-1/3 for i!=j, so they are the vertices of a regular tetrahedron centred at C (after choosing any common radius r>0, take C+r E v_i, with E=[e_1 e_2 e_3]). The set is canonical relative to the oriented frame, but its scale r is not fixed by binocular geometry. These four directions are a mathematical completion, not four anatomical or retinal points.
+They satisfy v_i.v_i=1 and v_i.v_j=-1/3 for i!=j, so they are the vertices of a regular tetrahedron centred at C (after choosing any common radius r>0, take C+r E v_i, with E=[e_1 e_2 e_3]). The frame determines the eight cube directions and splits them into two dual regular tetrahedra, distinguished by the sign of x_1 x_2 x_3. The displayed four are the product-positive choice; the product-negative four form the dual tetrahedron. The frame alone does not select between these two sets, so a residual Z2 choice is required. The scale r is also not fixed by binocular geometry. These four directions are a mathematical completion, not four anatomical or retinal points.
 
 ## 4. Eye exchange: exact induced permutation
 
@@ -98,11 +98,11 @@ The next representation-theoretic task is to specify an explicit homomorphism fr
 ## 9. Epistemic status
 
 - **PROVED:** the ordered baseline, fixation direction and oriented normal define the frame whenever nondegenerate.
-- **PROVED:** the frame-based regular tetrahedral direction set is equilateral and eye exchange acts by Q=diag(-1,1,-1).
+- **PROVED:** either frame-based sign-parity tetrahedral set is regular and eye exchange acts by Q=diag(-1,1,-1) on the chosen set.
 - **EXACT_CERTIFICATE:** the induced vertex permutation is (13)(24), a double transposition.
 - **PROVED:** ordinary proper rotational symmetries of a regular tetrahedron correspond to A4; a single vertex transposition is not a proper tetrahedral rotation.
 - **PROVED:** the T306 sign-twisted S4 action is a different SO(3) representation and must not be identified with the ordinary tetrahedral vertex action.
-- **CONDITIONAL:** treating the constructed four directions as a geometric binocular tetrahedral completion; their common scale and physiological interpretation are not fixed.
+- **CONDITIONAL:** choosing one of the two dual tetrahedra (a residual Z2 datum); their common scale and physiological interpretation are not fixed.
 - **OPEN:** canonical identification with the specific Pascal S3 subgroup; a binocularly derived T306 cocycle; Fano/Singer compatibility; CSS-code preservation; BBGN torsion coupling.
 
 ## 10. References
@@ -113,3 +113,8 @@ The next representation-theoretic task is to specify an explicit homomorphism fr
 4. Standard finite-group geometry: the rotational symmetry group of a regular tetrahedron is A4; its full symmetry group including orientation-reversing transformations is S4. The distinction is essential here.
 
 No claim is made that the cited vision literature derives a Fano plane, Q6, Majorana representation or the proposed binocular tetrahedral completion.
+
+
+## 11. Residual Z2 choice (explicit clarification)
+
+The orthonormal binocular frame canonically gives the eight cube directions (±1,±1,±1)/sqrt(3), not a unique tetrahedron. They split into two dual regular tetrahedra according to sign(x_1 x_2 x_3)=+1 or -1. GEOM-BB-25 audits the product-positive choice; the eye-exchange matrix preserves either parity class and induces a double transposition on either. Selecting which tetrahedron represents the binocular completion requires an additional binary orientation/chirality datum, which is not supplied by baseline, fixation and normal alone.
