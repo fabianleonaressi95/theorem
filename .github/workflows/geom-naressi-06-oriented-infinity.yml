@@ -1,0 +1,31 @@
+name: GEOM-NARESSI-06 oriented infinity audit
+
+on:
+  push:
+    branches: [geom-naressi-06-double-oriented-infinity]
+    paths:
+      - "research/GEOM_NARESSI_06_DOUBLE_ORIENTED_INFINITY.md"
+      - "scripts/audit_geom_naressi_06_double_oriented_infinity.py"
+      - "tests/test_geom_naressi_06_double_oriented_infinity.py"
+      - ".github/workflows/geom-naressi-06-oriented-infinity.yml"
+  pull_request:
+    paths:
+      - "research/GEOM_NARESSI_06_DOUBLE_ORIENTED_INFINITY.md"
+      - "scripts/audit_geom_naressi_06_double_oriented_infinity.py"
+      - "tests/test_geom_naressi_06_double_oriented_infinity.py"
+      - ".github/workflows/geom-naressi-06-oriented-infinity.yml"
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run oriented-infinity audit
+        run: python scripts/audit_geom_naressi_06_double_oriented_infinity.py
+      - name: Run regression tests
+        env:
+          PYTHONPATH: scripts
+        run: python -m unittest discover -s tests -p "test_geom_naressi_06_double_oriented_infinity.py" -v
