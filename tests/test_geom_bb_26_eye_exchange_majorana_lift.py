@@ -22,6 +22,13 @@ class GeomBB26EyeExchangeMajoranaLiftTests(unittest.TestCase):
     def test_relative_complex_structure_covariance(self):
         self.assertEqual(self.result["relative_complex_structure_checks"],48)
 
+    def test_combined_geometric_channel_exchange(self):
+        self.assertEqual(self.result["combined_plain_exchange_square"],"I6")
+        self.assertEqual(self.result["combined_plain_exchange_determinant"],-1)
+        self.assertEqual(self.result["combined_oriented_exchange_square"],"-I6")
+        self.assertEqual(self.result["combined_oriented_exchange_determinant"],1)
+        self.assertEqual(self.result["combined_exchange_Q_identity_checks"],2)
+
 
 if __name__=="__main__":
     unittest.main()
