@@ -63,7 +63,9 @@ on:
       - "research/GEOM_NARESSI_11_Q6_DIRAC_GREEN_KUBO.md"
       - "research/GEOM_NARESSI_12_Q6_ANTITWIN_GREEN_KUBO.md"
       - "scripts/audit_naressi_13_q6_j_odd_green_coupling.py"
+      - "scripts/audit_naressi_14_q6_coframe_green_coupling.py"
       - "research/GEOM_NARESSI_13_Q6_J_ODD_GREEN_COUPLING.md"
+      - "research/GEOM_NARESSI_14_Q6_COFRAME_GREEN_COUPLING.md"
   workflow_dispatch:
 
 permissions:
