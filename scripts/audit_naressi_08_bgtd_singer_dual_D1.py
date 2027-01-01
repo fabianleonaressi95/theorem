@@ -134,10 +134,12 @@ def main():
     action_ok = max(intertwining_fit,p2_order7,intertwining_bgtd,rho1_order,rho2_order)<TOL
     output={
         "audit":"GEOM_NARESSI_08_BGTD_SINGER_DUAL_D1",
-        "status":"NUMERIC_D1_EQUIVARIANCE_VERIFIED" if action_ok else "OPEN_D1_EQUIVARIANCE_DIAGNOSTIC",
+        "status":("NUMERIC_D1_EQUIVARIANCE_VERIFIED" if action_ok else ("NUMERIC_OBSTRUCTION_NO_FACE_MAP" if rank==18 and intertwining_fit>=TOL else "OPEN_D1_EQUIVARIANCE_DIAGNOSTIC")),
         "dimensions":{"D1_dual":[18,42],"dual_edges":21,"dual_faces":9},
         "rank_D1_fit":rank,
         "fit_D1_preserves_cyclic_kernel_residual":intertwining_fit,
+        "linear_face_intertwiner_exists_for_fixed_edge_action":intertwining_fit<TOL,
+        "least_squares_minimum_intertwining_residual":intertwining_fit,
         "induced_face_action_order7_residual":p2_order7,
         "induced_face_action_orthogonality_residual":p2_orth,
         "induced_face_action_vs_geometric_local_permutation_residual":locality_res,
