@@ -16,6 +16,7 @@ on:
       - "scripts/audit_naressi_08_bgtd_singer_dual_D1.py"
       - "scripts/audit_naressi_09_incidence_resolved_singer.py"
       - "scripts/audit_naressi_10_q6_antitwin_caps.py"
+      - "scripts/audit_naressi_11_q6_dirac_green_kubo.py"
       - "research/GEOM_NARESSI_01_PASCAL_BRIANCHON_BOUNDARY.md"
       - "research/GEOM_NARESSI_02_SINGER_CONIC_OBSTRUCTION.md"
       - "research/GEOM_NARESSI_03_FANO_EQUIVARIANT_BUNDLE.md"
@@ -26,6 +27,7 @@ on:
       - "research/GEOM_NARESSI_08_BGTD_SINGER_DUAL_D1.md"
       - "research/GEOM_NARESSI_09_INCIDENCE_RESOLVED_SINGER.md"
       - "research/GEOM_NARESSI_10_Q6_ANTITWIN_EQUIVARIANT_CAP_COMPLETION.md"
+      - "research/GEOM_NARESSI_11_Q6_DIRAC_GREEN_KUBO.md"
       - ".github/workflows/naressi-pascal-brianchon.yml"
   pull_request:
     paths:
@@ -77,3 +79,4 @@ jobs:
           python scripts/audit_naressi_08_bgtd_singer_dual_D1.py
           python scripts/audit_naressi_09_incidence_resolved_singer.py
           python scripts/audit_naressi_10_q6_antitwin_caps.py
+          python scripts/audit_naressi_11_q6_dirac_green_kubo.py
