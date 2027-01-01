@@ -127,6 +127,7 @@ def audit():
     # The full Q6 2-cochain eta is assembled from the left and right channel
     # face discrepancies; mixed faces are assigned the identity.
     eta_count = b_count = 0
+    projected_nonidentity = section_variant_differences = section_evaluations = 0
     delta_bits = []
     for base, axes in FACES:
         a, b = axes
@@ -134,6 +135,18 @@ def audit():
         bv = b_face(base, a, b)
         eta_count += eta == NEG_I
         b_count += bv == NEG_I
+        channel = face_channel(a, b)
+        h = I if channel is None else plaquette(channel, base, a, b)
+        projected = project_q8(h)
+        projected_nonidentity += projected != 0
+        # Exhaust all 2^3 normalized set-theoretic sections of Q8 -> V4.
+        for section_mask in range(8):
+            sign = NEG_I if projected and ((section_mask >> (projected - 1)) & 1) else I
+            alternate_section_value = mul(sign, SECTION[projected])
+            alternate_eta = mul(h, inv(alternate_section_value))
+            assert alternate_eta in (I, NEG_I)
+            section_variant_differences += alternate_eta != eta
+            section_evaluations += 1
         delta_bits.append(int(mul(eta, inv(bv)) == NEG_I))
 
     # The same 3-cochain is obtained from d eta, dB, and the raw channel
@@ -174,12 +187,17 @@ def audit():
         "audit": "GEOM_BB_26_Q8_EXTENSION_CUBICAL_TRANSGRESSION",
         "status": "PASS",
         "Q6_cells": {"vertices": 64, "edges": 192, "squares": 240, "cubes": 160},
-        "face_transgression": {
+        "face_discrepancy": {
             "formula": "eta(square)=H_Q8(square) * s(proj(H_Q8(square)))^(-1)",
             "section": {"1": [1,0,0,0], "i": [0,1,0,0],
                         "j": [0,0,1,0], "k": [0,0,0,1]},
             "central_sign_valued": True,
             "nontrivial_faces": eta_count,
+            "projected_nonidentity_face_holonomies": projected_nonidentity,
+            "normalized_set_theoretic_sections_exhausted": 8,
+            "section_variant_face_evaluations": section_evaluations,
+            "section_variant_discrepancies": section_variant_differences,
+            "section_independence_for_this_connection": section_variant_differences == 0,
             "status": "EXACT_CERTIFICATE"
         },
         "cubical_obstruction": {
@@ -204,7 +222,8 @@ def audit():
             "not_claimed": "no ordinary pullback on cohomology is asserted for a non-flat V4 edge field"
         },
         "epistemic": {
-            "explicit_extension_to_cube_transgression": "EXACT_CERTIFICATE",
+            "explicit_extension_to_cube_transgression": "OPEN",
+            "section_variation_of_face_discrepancy": "EXACT_CERTIFICATE",
             "same_cubical_3_obstruction": "EXACT_CERTIFICATE",
             "eta_over_B_is_exact": "EXACT_CERTIFICATE",
             "canonical_section_independent_transgression": "OPEN",
