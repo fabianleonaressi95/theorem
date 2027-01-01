@@ -121,12 +121,11 @@ def audit():
             for line in lines:
                 line2=line_image(g2,line)
                 line12=line_image(g1,line2)
-                h1=gf2_mm(gf2_mm(inverses[section[line2]],g1),section[line])
-                # c(g2,L) and c(g1,g2 L)
+                # Groupoid cocycle: c(g,L)=s(gL)^(-1) g s(L).
+                # Composition is c(g1,g2 L) * c(g2,L) = c(g1 g2,L).
                 h_g2=gf2_mm(gf2_mm(inverses[section[line2]],g2),section[line])
                 h_g1=gf2_mm(gf2_mm(inverses[section[line12]],g1),section[line2])
                 h_g12=gf2_mm(gf2_mm(inverses[section[line12]],g12),section[line])
-                assert h1==h_g1
                 assert h_g2 in perm_of and h_g1 in perm_of and h_g12 in perm_of
                 p2=perm_of[h_g2]; p1=perm_of[h_g1]; p12=perm_of[h_g12]
                 q2=lifts[p2]; q1=lifts[p1]; q12=lifts[p12]
