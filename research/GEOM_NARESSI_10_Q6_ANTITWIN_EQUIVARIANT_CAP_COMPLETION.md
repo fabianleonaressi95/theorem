@@ -27,7 +27,7 @@ J^2=1,\qquad J(g)\ne g,
 \]
 so the 64 vertices form exactly 32 two-element orbits. This is the chosen three-coordinate flip; it is **not** the all-ones antipodal map \(g\mapsto g\oplus63\).
 
-Since translation by a fixed vector preserves Hamming distance, J is an automorphism of the 1-skeleton and of the full cubical complex. It has no fixed vertices. More strongly, no cube is setwise fixed: a cube is specified by a fixed-coordinate set and fixed values on its complement; translation by (1,1,1,0,0,0) changes at least one fixed value unless all first three coordinates are free, and in that exceptional case it changes the cube's free-coordinate orientation data only by a translation within the cube. Therefore the action on cells must be audited cell-by-cell rather than inferred from vertex freeness. In particular, vertex-freeness alone does not establish a free action on the geometric realization.
+Since translation by a fixed vector preserves Hamming distance, J is an automorphism of the 1-skeleton and of the full cubical complex. It has no fixed vertices. A cube with free-coordinate set I is setwise preserved exactly when the support {1,2,3} of the flip is contained in I; such cells do occur (for example, the 3-cube in the first three coordinates with the other coordinates fixed). On the geometric realization, J acts by reflecting each of those three free coordinates, so the center of that 3-cube is fixed. Thus the action is **not free on the geometric cubical complex**, despite being free on vertices. This is a genuine obstruction to treating the quotient as an ordinary free two-sheeted covering without further subdivision or a different action. Any cap extension must account for these fixed cells and their fixed-point strata.
 
 ## 2. What “anti-twin” may and may not mean here
 
@@ -107,7 +107,7 @@ The audit must fail closed if any cap lacks a partner or explicit fixed-cap acti
 2. J preserves incidence and every attaching map.
 3. Partnering of caps is an involution.
 4. The completed links have the prescribed PL types.
-5. The global action is free only if every cell/cap stabilizer is trivial; vertex-freeness is insufficient.
+5. Compute the full fixed-point set, including fixed cells and cap interiors. The present cubical action already has fixed points, so a free quotient claim is currently ruled out for this action.
 6. The quotient is a PL complex/manifold of the claimed type.
 7. Only then compute the double and its PL type.
 
@@ -118,6 +118,7 @@ Theorem 9.2 of Adiprasito remains the topological target to compare against. Thi
 ## 7. Current conclusion
 
 - **EXACT:** J(g)=g⊕7 is a fixed-point-free involution on the 64 Q6 vertices and a cubical automorphism.
+- **EXACT NEGATIVE:** the induced geometric cubical action is not free: cubes with the first three coordinates free are setwise invariant and contain fixed centers.
 - **EXACT NEGATIVE:** the pairs (g,Jg) are not anti-twins in the ordinary simple-graph definition.
 - **OPEN:** a signed-graph anti-twin interpretation, because no signed adjacency function has yet been specified and checked.
 - **OPEN:** extension across link-caps, railway terminal caps, and tetrahedral handle-caps; the actual attaching maps and cap ledger are required.
