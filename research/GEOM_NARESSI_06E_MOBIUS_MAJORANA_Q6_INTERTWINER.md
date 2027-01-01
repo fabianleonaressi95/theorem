@@ -324,3 +324,14 @@ Therefore:
 - **NOT PROVED:** any inference from 900=60×15, the upstream notebook title, or the bundle file count to a Q6/Spin^c/DQI equivalence.
 
 The next DQI audit must be constructive: obtain or reproduce the exact compiled circuit identified by this SHA-256, recover its register/wire map, and test the conjugation action on the encoded logical operators. The run metrics are a circuit-performance certificate for the declared verifier samples, not a proof of universal exactness or of the geometric Q6 interpretation.
+
+
+## 12. DQI finite-field and Fano bridge (GEOM-NARESSI-06G/06H)
+
+The DQI comparison now has an exact algebraic bridge independent of the still-open CSS gate map:
+- `GEOM_NARESSI_06G_DQI_GF64_SINGER_SPREAD.md` constructs \\(\\mathbb F_{2^{12}}=\\mathbb F_{64}(\\theta)\\), the 6+6 bit tower basis, and the 65-point Singer cycle on \\(\\mathbb P^1(\\mathbb F_{64})\\).
+- `GEOM_NARESSI_06H_DQI_FANO_3SPREAD.md` refines the tower through \\(\\mathbb F_8\\), identifies the cyclic Fano line \\(D=\\{0,1,3\\}\\), and partitions all 4095 nonzero field elements into 585 Fano planes.
+- The DQI paper's base target set for (k=6) is exactly \\(S_6=\\{(x_L,x_R):x_L\\cdot x_R=1\\}\\), a bilinear relation between two 64-state six-bit channels. Its size is 2016.
+- The 63-CNOT basis conversion and the Fano-spread intersection distribution are exact finite-field certificates. They do not yet map the 192-edge CSS operator \\(S_4Z_L\\) into the 893-wire DQI circuit.
+
+This separates a newly proved finite-field/Fano/Q6 structure from the still-open physical/logical gate intertwiner.
