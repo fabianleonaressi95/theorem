@@ -141,10 +141,6 @@ def audit_encoded_logical():
     phys_z=(0,lz)
     phys_parity=(s4^s5,lz)
     # Four sector check operators S_1,...,S_4.
-    sector_comm=[]
-    def sp(a,b):
-        ax,az=a; bx,bz=b
-        return parity((ax&bz)^(az&bx))
     assert sp(phys_x,phys_z)==1
     assert sp(phys_x,phys_parity)==0 and sp(phys_z,phys_parity)==0
     for v in selected[:4]:
