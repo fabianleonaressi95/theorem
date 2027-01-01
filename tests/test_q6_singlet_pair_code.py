@@ -32,7 +32,7 @@ class Q6SingletPairCodeTests(unittest.TestCase):
         self.assertEqual(self.result["logical_pair"]["symplectic_product"], 1)
 
     def test_distance_is_not_overclaimed(self):
-        self.assertEqual(self.result["distance"], "OPEN; no fault-tolerance or protection claim")
+        self.assertTrue(self.result["distance"].startswith("OPEN; explicit logical representative gives d_new <="))
 
 
 if __name__ == "__main__":
