@@ -82,6 +82,17 @@ def run():
     orth68, orth68_num = inner_product(chi6_values, chi8_values)
     mult6, mult6_num = inner_product(chi6_values, wedge_values)
     mult8, mult8_num = inner_product(chi8_values, wedge_values)
+    # Frobenius-Schur indicators distinguish real, complex, and quaternionic type.
+    fs6_num = 0
+    fs8_num = 0
+    for _rows, g in enumerate_gl32():
+        g2 = {p: g[g[p]] for p in range(1, 8)}
+        a2 = sum(g2[p] == p for p in range(1, 8)) - 1
+        b2 = character_w(g2) - a2
+        fs6_num += a2
+        fs8_num += b2
+    assert fs6_num % 168 == fs8_num % 168 == 0
+    fs6, fs8 = fs6_num // 168, fs8_num // 168
 
     result = {
         "group_order": count,
@@ -98,6 +109,8 @@ def run():
         "v6_character_norm": norm6,
         "v8_character_norm": norm8,
         "v6_v8_inner_product": orth68,
+        "v6_frobenius_schur_indicator": fs6,
+        "v8_frobenius_schur_indicator": fs8,
         "v6_multiplicity_in_wedge2_w": mult6,
         "v8_multiplicity_in_wedge2_w": mult8,
         "hom_w_to_wedge2_w_dimension": mult6 + mult8,
@@ -114,6 +127,7 @@ def run():
     assert len(LINES) == 7
     assert dict(distribution) == expected
     assert (norm6, norm8, orth68) == (1, 1, 0)
+    assert (fs6, fs8) == (1, 1)
     assert (mult6, mult8) == (2, 4)
     assert result["hom_w_to_wedge2_w_dimension"] == 6
     return result
