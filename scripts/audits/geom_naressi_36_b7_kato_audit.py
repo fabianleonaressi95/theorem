@@ -9,7 +9,7 @@ from b7_intrinsic_sheaf_exact_verify import build_b7_geometry
 from b7_bgtd_sheaf_torsion_bridge import build_twisted_operators, get_bgtd_lc_angles
 from b7_covariant_cartan_sheaf_connection import build_cartan_coupled_D1, build_dirac_88, compute_face_cartan_vectors
 OUT = REPO / "audits" / "GEOM_NARESSI_36_B7_KATO_AUDIT.json"
-N_STEPS, AMPLITUDE, KAPPA, ZERO_TOL = 96, 0.25, 1.0, 1e-8
+N_STEPS, AMPLITUDE, KAPPA, ZERO_TOL = 384, 0.25, 1.0, 1e-8
 
 def operator_at(geom, alpha_lc, tau_eq, tau_apex, angle):
     alpha = alpha_lc + AMPLITUDE * (math.cos(angle)*tau_eq + math.sin(angle)*tau_apex)
