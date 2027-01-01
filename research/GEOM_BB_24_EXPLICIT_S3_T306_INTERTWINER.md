@@ -77,3 +77,8 @@ No full S4 or GL(3,2) representation on the six Majoranas is claimed, and no phy
 python scripts/audit_geom_bb_24_explicit_s3_t306_intertwiner.py
 python -m unittest discover -s tests -p 'test_geom_bb_24_explicit_s3_t306_intertwiner.py' -v
 ```
+
+
+## 8. Terminological precision (clarification added in GEOM-BB-25)
+
+The sign-twisted standard representation of S4 is an S4-to-SO(3) representation, but it is not the ordinary vertex-permutation representation of a regular tetrahedron. The latter has orientation-preserving subgroup A4. The image of the sign-twisted standard representation is the octahedral rotation group. Therefore “T306 tetrahedral action” is shorthand for the S4 sign-twisted standard model, not a claim that every element acts as a proper symmetry of one tetrahedron. See GEOM-BB-25 for the exact binocular eye-swap computation and the distinction.
