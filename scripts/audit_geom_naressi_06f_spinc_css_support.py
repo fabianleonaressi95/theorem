@@ -40,6 +40,7 @@ def audit():
     assert symp((xmask,zmask),logical_x)==1
     assert symp((xmask,zmask),logical_z)==0
     assert all(symp((xmask,zmask),(s,0))==0 for s in check_masks)
+    assert all(symp((xmask,zmask),(s,0))==0 for s in hx)
     # The X support also commutes with every relative Z-check (face boundary).
     assert all(parity(xmask & face)==0 for face in face_boundary_rows())
 
@@ -60,7 +61,7 @@ def audit():
         "logical_action":{
             "anticommutes_with_X_L":True,
             "commutes_with_Z_L":True,
-            "commutes_with_all_five_selected_X_checks":True,\n            "commutes_with_all_relative_Z_checks":True
+            "commutes_with_all_five_selected_X_checks":True,\n            "commutes_with_all_62_relative_X_checks":True,\n            "commutes_with_all_relative_Z_checks":True
         },
         "status":"EXACT_PAULI_SUPPORT_FROM_EXISTING_Q6_CSS_ISOMETRY",
         "limitations":[
