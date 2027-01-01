@@ -91,3 +91,85 @@ without contradicting it.
 The construction is an existence witness, not a physical Majorana device,
 not a topological-superconductor claim, and not a semantics-preserving DQI
 circuit reduction.
+
+
+## Q6-coordinate realization and literature audit (v0.3)
+
+The earlier 64D joint model can be placed on the already-used Q6 source basis, rather
+than treated as an unrelated abstract 64D space. Use the explicit splitting already
+present in the Q6-to-CSS isometry:
+\[
+v=e_0,\qquad \chi(x)=x_0,\qquad
+x=(x_0;x_1,\ldots,x_5).
+\]
+Order tensor factors as \((x_1,x_2,x_3,x_4,x_5,x_0)\). Then
+\[
+\mathbb C[Q_6]\cong (\mathbb C^2)^{\otimes 5}\otimes\mathbb C^2
+\cong \mathbb C^{32}\otimes\mathbb C^2.
+\]
+The five commuting sector observables are the coordinate phase operators
+\[
+S_j|x\rangle=(-1)^{x_j}|x\rangle,\quad j=1,\ldots,5.
+\]
+The logical Pauli pair is the source pair associated with the selected
+\((v,\chi)\) splitting: \(X_v\) flips \(x_0\), and \(Z_\chi\) phases by
+\((-1)^{x_0}\). This is precisely the source factorization used by the merged
+Q6-to-CSS isometry PR #1522; that isometry intertwines this logical pair with the
+certified antipodal CSS logical pair.
+
+The joint Majorana matrices in the script are now interpreted on this ordered
+Q6 coordinate Hilbert space. Their six Clifford relations and commutation with
+the logical pair are checked as matrices. The five joint-sector projectors are
+computed explicitly as
+\[
+P_y=\prod_{j=1}^5\frac{I+(-1)^{y_j}S_j}{2},
+\]
+and their idempotence and ranks are checked, rather than assigning the sector
+dimensions by construction. The result is 32 projectors of rank 2.
+
+**Scope correction:** this establishes an explicit Majorana/Clifford operator
+model on the Q6 *source* Hilbert space and transports its logical pair through
+the already-certified isometry. It does not yet prove that the transported
+Majorana operators are geometrically local CSS Pauli operators on the 192 edge
+qubits, nor that they are physical Majorana zero modes. The chosen splitting
+\((v,\chi)=(e_0,x_0)\) is the same explicit, noncanonical splitting used in
+PR #1522. It is not a newly proved canonical choice.
+
+### Literature comparison
+
+1. **Clifford / spin geometry.** In six Euclidean dimensions,
+   \(\mathrm{Spin}(6)\cong\mathrm{SU}(4)\); the complex Dirac spinor has
+   dimension 8 and splits into two chiral 4-dimensional spinors under
+   \(\mathrm{Spin}(6)\). The 15 bivectors are the Lie algebra generators
+   of \(\mathfrak{so}(6)\). This is standard representation theory, not a
+   new Q6 result.
+2. **Majorana zero modes.** Das Sarma, Freedman and Nayak review the Majorana
+   operator algebra, parity constraint, and non-Abelian braiding proposals
+   (npj Quantum Information 1, 15001 (2015), DOI:
+   10.1038/npjqi.2015.1). Six abstract Clifford generators alone do not
+   establish spatially separated zero modes, a superconducting gap, protected
+   degeneracy, or braiding.
+3. **Fermionic computation.** O'Brien, Rożek and Akhmerov explain the
+   distinction between fermionic modes and qubit encodings, including the
+   parity constraint and Jordan–Wigner overhead (Phys. Rev. Lett. 120,
+   220504 (2018), DOI: 10.1103/PhysRevLett.120.220504).
+4. **CSS / homology.** The CSS logical operators are homology/cohomology
+   classes of the associated chain complex. The Q6 code's 192 edge-qubit
+   operators therefore require an explicit chain-level or Pauli-level
+   intertwiner; a 64D source-space Clifford model is not itself that
+   identification.
+
+### Updated epistemic status
+
+- **EXACT_CERTIFICATE:** six Hermitian Clifford generators; 15
+  \(\mathfrak{so}(6)\) bivectors; five coordinate phase observables; 32
+  explicitly computed rank-2 joint sectors; logical Pauli pair commuting
+  with the Majorana generators and sector observables.
+- **EXACT_TRANSPORT (logical pair only):** the existing PR #1522 isometry
+  intertwines the selected source logical pair with the CSS antipodal pair.
+- **OPEN:** explicit transport of all six Majorana generators as geometrically
+  meaningful operators on the 192 physical edge qubits; locality and
+  stabilizer/normalizer classification of those transported operators.
+- **OPEN:** Fano orbit 12 and a bijection to the 900 DQI resources.
+- **NOT CLAIMED:** a physical topological-superconductor realization or
+  topological protection.
