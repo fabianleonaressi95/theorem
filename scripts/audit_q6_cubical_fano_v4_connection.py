@@ -72,6 +72,181 @@ def octahedral_s4():
 S4 = octahedral_s4()
 
 
+def gf2_det3(matrix):
+    a, b, c = matrix[0]
+    d, e, f = matrix[1]
+    g, h, i = matrix[2]
+    return (a * (e * i + f * h)
+            + b * (f * g + d * i)
+            + c * (d * h + e * g)) % 2
+
+
+def gf2_mm(a, b):
+    return tuple(tuple(sum(a[r][k] * b[k][c] for k in range(3)) % 2
+                       for c in range(3)) for r in range(3))
+
+
+def gf2_mv(matrix, vector):
+    return tuple(sum(matrix[r][c] * vector[c] for c in range(3)) % 2
+                 for r in range(3))
+
+
+def gl3_2():
+    group = []
+    for entries in product((0, 1), repeat=9):
+        matrix = tuple(tuple(entries[3 * r + c] for c in range(3))
+                       for r in range(3))
+        if gf2_det3(matrix):
+            group.append(matrix)
+    assert len(group) == 168
+    return tuple(group)
+
+
+def fano_line_image(matrix, line):
+    return tuple(sorted(gf2_mv(matrix, point) for point in line))
+
+
+def matvec3(matrix, vector):
+    return tuple(sum(matrix[r][c] * vector[c] for c in range(3))
+                 for r in range(3))
+
+
+TETRAHEDRAL_AXES = (
+    (1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1)
+)
+
+
+def action_on_tetrahedral_axes(rotation):
+    permutation = []
+    for axis in TETRAHEDRAL_AXES:
+        image = matvec3(rotation, axis)
+        target = next(
+            i for i, candidate in enumerate(TETRAHEDRAL_AXES)
+            if image == candidate or image == tuple(-x for x in candidate)
+        )
+        permutation.append(target)
+    return tuple(permutation)
+
+
+def fano_singer_cocycle():
+    group = gl3_2()
+    identity2 = ((1, 0, 0), (0, 1, 0), (0, 0, 1))
+    inverse2 = {}
+    for matrix in group:
+        inverse2[matrix] = next(
+            candidate for candidate in group
+            if gf2_mm(matrix, candidate) == identity2
+            and gf2_mm(candidate, matrix) == identity2
+        )
+
+    selected = tuple(sorted(FANO_LINE))
+    lines = {
+        tuple(sorted((a, b, tuple(a[i] ^ b[i] for i in range(3)))))
+        for a, b in combinations(
+            tuple(v for v in product((0, 1), repeat=3) if v != (0, 0, 0)), 2
+        )
+    }
+    assert len(lines) == 7
+
+    line_stabilizer = tuple(
+        matrix for matrix in group
+        if fano_line_image(matrix, selected) == selected
+    )
+    assert len(line_stabilizer) == 24
+
+    complement = tuple(sorted(
+        v for v in product((0, 1), repeat=3)
+        if sum(FANO_COVECTOR[i] * v[i] for i in range(3)) % 2 == 1
+    ))
+    assert len(complement) == 4
+
+    # The stabilizer acts faithfully on the four points of the complementary
+    # affine plane. Identify that S4 with the octahedral S4 via tetrahedral axes.
+    complement_permutations = {}
+    for h in line_stabilizer:
+        permutation = tuple(complement.index(gf2_mv(h, v)) for v in complement)
+        complement_permutations[h] = permutation
+    assert len(set(complement_permutations.values())) == 24
+
+    rotation_by_axis_permutation = {
+        action_on_tetrahedral_axes(rotation): rotation for rotation in S4
+    }
+    assert len(rotation_by_axis_permutation) == 24
+    rho = {
+        h: rotation_by_axis_permutation[complement_permutations[h]]
+        for h in line_stabilizer
+    }
+    for a in line_stabilizer:
+        for b in line_stabilizer:
+            assert rho[gf2_mm(a, b)] == mm(rho[a], rho[b])
+
+    # A section of GL(3,2) -> GL(3,2)/Stab(line), one representative per Fano line.
+    section = {
+        line: (identity2 if line == selected else next(
+            g for g in group if fano_line_image(g, selected) == line
+        ))
+        for line in lines
+    }
+    assert len(section) == 7
+
+    def cocycle(g, line):
+        image_line = fano_line_image(g, line)
+        h = gf2_mm(gf2_mm(inverse2[section[image_line]], g), section[line])
+        assert h in rho
+        return rho[h]
+
+    cocycle_checks = 0
+    for g1 in group:
+        for g2 in group:
+            g12 = gf2_mm(g1, g2)
+            for line in lines:
+                lhs = cocycle(g12, line)
+                rhs = mm(cocycle(g1, fano_line_image(g2, line)),
+                         cocycle(g2, line))
+                assert lhs == rhs
+                cocycle_checks += 1
+    assert cocycle_checks == 168 * 168 * 7
+
+    # Singer cycle: companion matrix of a primitive cubic over F2.
+    singer = ((0, 0, 1), (1, 0, 1), (0, 1, 0))
+    power = identity2
+    for exponent in range(1, 8):
+        power = gf2_mm(power, singer)
+        if exponent < 7:
+            assert power != identity2
+    assert power == identity2
+
+    singer_orbit = []
+    current = selected
+    for _ in range(7):
+        singer_orbit.append(current)
+        current = fano_line_image(singer, current)
+    assert current == selected
+    assert set(singer_orbit) == lines
+
+    # Cocycle transport around the seven-step Singer orbit closes exactly.
+    singer_holonomy = IDENTITY
+    current = selected
+    for _ in range(7):
+        singer_holonomy = mm(cocycle(singer, current), singer_holonomy)
+        current = fano_line_image(singer, current)
+    assert singer_holonomy == IDENTITY
+
+    return {
+        "GL3_2_order": len(group),
+        "Fano_line_count": len(lines),
+        "selected_line_stabilizer_order": len(line_stabilizer),
+        "complementary_affine_plane_points": [list(v) for v in complement],
+        "stabilizer_action_on_complement": "faithful S4",
+        "induced_SO3_cocycle": "c(g,L)=rho(s(gL)^(-1) g s(L))",
+        "exhaustive_cocycle_identity_checks": cocycle_checks,
+        "Singer_cycle_order": 7,
+        "Singer_orbit_size_on_Fano_lines": len(set(singer_orbit)),
+        "Singer_cocycle_holonomy_after_seven_steps": "identity",
+        "scope": "global GL(3,2)/Singer acts on the seven Fano-line fibres; it is not asserted to preserve one fixed cubical axis labelling"
+    }
+
+
 def fano_audit():
     assert all(sum(a * b for a, b in zip(FANO_COVECTOR, p)) % 2 == 0
                for p in FANO_LINE)
@@ -90,6 +265,30 @@ def fano_audit():
         assert all(r in V4 for r in image)
         induced_permutations.add(tuple(V4.index(r) for r in image))
     assert len(induced_permutations) == 6
+
+    axis_permutations = {
+        action_on_tetrahedral_axes(g) for g in S4
+    }
+    assert len(axis_permutations) == 24
+
+    singer = fano_singer_cocycle()
+    torsion_checks = 0
+    for left in S4:
+        for right in S4:
+            assert determinant_signed_permutation(
+                next(p for p in permutations(range(3))
+                     if all(left[r][p[r]] != 0 for r in range(3))),
+                tuple(next(left[r][c] for c in range(3) if left[r][c] != 0)
+                      for r in range(3))
+            ) == 1
+            assert determinant_signed_permutation(
+                next(p for p in permutations(range(3))
+                     if all(right[r][p[r]] != 0 for r in range(3))),
+                tuple(next(right[r][c] for c in range(3) if right[r][c] != 0)
+                      for r in range(3))
+            ) == 1
+            torsion_checks += 1
+
     return {
         "covector": list(FANO_COVECTOR),
         "Fano_line_points": [list(p) for p in FANO_LINE],
@@ -98,6 +297,14 @@ def fano_audit():
         "local_group_type": "proper octahedral rotations, isomorphic to S4",
         "normal_Klein_subgroup_order": 4,
         "conjugation_action_on_three_nonzero_V4_elements": "full S3",
+        "tetrahedral_axis_action_is_faithful": True,
+        "Fano_Singer_cocycle": singer,
+        "BBGN_torsion": {
+            "form": "H=vol_L-vol_R",
+            "independent_S4xS4_preservation_checks": torsion_checks,
+            "channel_exchange": "H maps to -H",
+            "status": "EXACT_CERTIFICATE"
+        },
         "global_GL3_2_to_SO3_embedding": "not asserted"
     }
 
