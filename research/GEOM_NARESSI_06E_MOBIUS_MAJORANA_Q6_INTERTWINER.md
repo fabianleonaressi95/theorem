@@ -214,11 +214,27 @@ On spinors, the Spin^c representation acts by z times the Spin representation. H
 \\rho_{Spin^c}(\\widehat R)=i\\rho_{Spin}(g)
 =i\\gamma_3\\gamma_4=U_Z.
 \\]
-This is a genuine order-two unitary on the spinor fibre, not a bare Spin element. It commutes with the four-Majorana parity P4 and, on P4=+1, the exact Clifford identity gives
+This is a genuine order-two unitary on the spinor fibre, not a bare Spin element. It commutes with the four-Majorana block parity
 \\[
-U_Z=Z_M=i\\gamma_5\\gamma_6.
+P_4=-\\gamma_3\\gamma_4\\gamma_5\\gamma_6
+=(i\\gamma_3\\gamma_4)(i\\gamma_5\\gamma_6).
 \\]
-Consequently the logical two-dimensional fibre decomposes into one trivial and one sign line for the defect generator. The one-dimensional sign line is the -1 eigenspace of Z_M. Under the existing Q6-to-CSS convention Z_M maps to -Z_L.
+The exact Clifford identities give the two sector-dependent restrictions
+\\[
+U_Z=Z_M \\quad(P_4=+1),\\qquad
+U_Z=-Z_M \\quad(P_4=-1),
+\\]
+where Z_M=i\\gamma_5\\gamma_6. Both parity sectors split into one trivial and one sign line for the defect generator.
+
+**Important Q6 sector correction.** In the actual PR #2011 source convention,
+\\[
+P_f=-Z_4Z_5Z_0,qquad P_4=Z_5Z_0.
+\\]
+On the selected total-parity sector P_f=+1, this gives P_4=-Z_4. Thus the active SU(2)_{23} doublet with x_4=0 has P_4=-1 and U_Z=-Z_M, while x_4=1 has P_4=+1 and U_Z=Z_M. Since the existing CSS transport is Z_M=-Z_L, the Spin^c operator on the full parity-fixed Q6 image is
+\\[
+U_Z=Z_4 Z_0 \\longmapsto S_4 Z_L,
+\\]
+where Z_4 is the fourth source sector phase and S_4 its selected CSS X-check image. On each fixed x_4 fibre this is the logical Z action up to the displayed sector sign; on the active x_4=0 doublet it maps to +Z_L. It is not a uniform bare Z_L on all 16 sectors.
 
 ### Edgewise transport of the actual Q6 cochain
 
@@ -239,7 +255,7 @@ since \\(\\langle a,C\\rangle=1\\). Applying the determinant character gives
 \\]
 This is the desired representation-theoretic intertwining: the discrete defect character is the determinant character of the Spin^c transport, while its spinor action restricts to the Q6 logical Z operation. Gauge changes a -> a+delta lambda alter edge representatives but leave retained-square curvature and closed-loop holonomy unchanged.
 
-The exact standard-library audit is `scripts/audit_geom_naressi_06f_spinc_defect_intertwiner.py`. It uses Gaussian-integer pairs (no floating-point matrix arithmetic), reconstructs the actual 64-vertex cubical Q6 defect and its six-edge generator, checks the five removed non-flat squares and 235 retained flat squares, verifies gauge invariance, the Spin^c order-two quotient relation, determinant Wilson sign, parity preservation, and the one-dimensional sign eigenspace in the fixed-parity logical fibre.
+The exact standard-library audit is `scripts/audit_geom_naressi_06f_spinc_defect_intertwiner.py`. It uses Gaussian-integer pairs (no floating-point matrix arithmetic), reconstructs the actual 64-vertex cubical Q6 defect and its six-edge generator, checks the five removed non-flat squares and 235 retained flat squares, verifies gauge invariance, the Spin^c order-two quotient relation, determinant Wilson sign, parity preservation, and the one-dimensional sign eigenspaces in both block-parity sectors.
 
 **Scope:** this closes the algebraic lift for the particular defect and the selected Majorana 2-plane. It does not yet prove that this defect/plane is canonical or Fano-equivariant, nor that it is the unique geometric transport selected by the full Naressi construction. It also does not establish a physical liquid-crystal realization or a DQI circuit implementation.
 
