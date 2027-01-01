@@ -337,7 +337,7 @@ For the latitude \(\theta=\theta_0\), \(0\leq\phi\leq2\pi\), the connection inte
 \[
 \oint\omega=2\pi\cos\theta_0.
 \]
-A north-pole-regular gauge is obtained by the local frame rotation with angle \(-\phi\):
+A north-pole-regular gauge is obtained by the local frame rotation with angle \(+\phi\):
 \[
 \omega_N=(\cos\theta-1)d\phi.
 \]
