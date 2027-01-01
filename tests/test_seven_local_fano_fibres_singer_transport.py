@@ -23,6 +23,21 @@ class TestSevenLocalFanoFibresSingerTransport(unittest.TestCase):
         self.assertFalse(closure["Singer_extension_preserving_Delta2_relations"])
         self.assertEqual(closure["relation_space_rank_after_candidate_shift"], 24)
         self.assertEqual(closure["original_relation_space_rank"], 16)
+        alternative = result["alternative_Hodge_exchange_compatible_C7"]
+        self.assertTrue(alternative["orthogonal_order_seven_action_exists"])
+        self.assertTrue(alternative["commutes_with_standard_Delta2"])
+        self.assertTrue(alternative["commutes_with_block_exchange"])
+        self.assertEqual(alternative["exact_order"], 7)
+        self.assertFalse(alternative["canonical_plane_selection_from_Fano_data"])
+        self.assertEqual(
+            alternative["joint_eigenspace_dimensions_by_Delta2_eigenvalue"],
+            {
+                "6": {"exchange_even": 1, "exchange_odd": 1},
+                "8": {"exchange_even": 3, "exchange_odd": 3},
+                "10": {"exchange_even": 3, "exchange_odd": 3},
+                "12": {"exchange_even": 1, "exchange_odd": 1},
+            },
+        )
         self.assertTrue(result["b7_q6_map"]["mod2_image_nonzero"])
 
 
