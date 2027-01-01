@@ -152,6 +152,33 @@ def so3_data():
     z5 = tensor([I2, Z, I2])
     z0 = tensor([I2, I2, Z])
     pf = sc(-1, mm(mm(z4, z5), z0))
+
+    # The SO(3) quadratic Casimir distinguishes a singlet and a vector
+    # triplet in each fixed-parity chiral 4D spinor sector.
+    casimir = sc(-1, madd(madd(mm(generators[0], generators[0]),
+                               mm(generators[1], generators[1])),
+                           mm(generators[2], generators[2])))
+    casimir_idempotence_error = err(mm(casimir, casimir), sc(2, casimir))
+    parity_projectors = [
+        sc(0.5, madd(identity, pf)),
+        sc(0.5, msub(identity, pf)),
+    ]
+    parity_decompositions = []
+    for projector in parity_projectors:
+        triplet_projector = sc(0.5, mm(projector, casimir))
+        singlet_projector = msub(projector, triplet_projector)
+        parity_decompositions.append({
+            "parity_sector_dimension": round(trace(projector).real),
+            "triplet_projector_rank": round(trace(triplet_projector).real),
+            "singlet_projector_rank": round(trace(singlet_projector).real),
+            "triplet_projector_idempotence_error": err(
+                mm(triplet_projector, triplet_projector), triplet_projector),
+            "singlet_projector_idempotence_error": err(
+                mm(singlet_projector, singlet_projector), singlet_projector),
+        })
+    cubic_generator_errors = [
+        err(madd(mm(mm(L, L), L), L), zeros(8)) for L in generators
+    ]
     x0 = tensor([I2, I2, X])
     xm = sc(1j, mm(g[3], g[4]))
     zm = sc(1j, mm(g[4], g[5]))
@@ -182,6 +209,14 @@ def so3_data():
                block_errors + mode_errors) < 1e-12
     assert all(item["commutes_with_total_parity"] for item in sector_commutation)
     assert max(code_leakage) > 1e-8
+    assert casimir_idempotence_error < 1e-12
+    assert max(cubic_generator_errors) < 1e-12
+    assert all(item["parity_sector_dimension"] == 4 and
+               item["triplet_projector_rank"] == 3 and
+               item["singlet_projector_rank"] == 1 and
+               item["triplet_projector_idempotence_error"] < 1e-12 and
+               item["singlet_projector_idempotence_error"] < 1e-12
+               for item in parity_decompositions)
 
     return {
         "generator_convention": {
@@ -197,6 +232,11 @@ def so3_data():
         "max_number_conserving_mode_action_error": max(mode_errors),
         "complex_modes_transform_as_real_three_vector": True,
         "max_trace_of_so3_generators": max(abs(trace(A)) for A in actions),
+        "max_cubic_generator_polynomial_error": max(cubic_generator_errors),
+        "casimir_identity": "C=-(Lx^2+Ly^2+Lz^2), C^2=2C",
+        "max_casimir_idempotence_error": casimir_idempotence_error,
+        "fixed_parity_so3_decomposition": parity_decompositions,
+        "fixed_parity_representation": "each 4D parity sector decomposes exactly as 1 (singlet) + 3 (vector triplet)",
         "parity_and_sector_audit": sector_commutation,
         "CSS_logical_commutation": logical_commutation,
         "Majorana_fiber_commutation": fiber_commutation,
