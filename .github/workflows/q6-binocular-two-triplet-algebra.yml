@@ -1,0 +1,29 @@
+name: Q6 binocular two-triplet algebra
+
+on:
+  push:
+    paths:
+      - "research/Q6_BINOCULAR_OBSERVER_SUPPLEMENT_C.md"
+      - "scripts/audit_q6_binocular_two_triplet_algebra.py"
+      - "tests/test_q6_binocular_two_triplet_algebra.py"
+      - ".github/workflows/q6-binocular-two-triplet-algebra.yml"
+  pull_request:
+    paths:
+      - "research/Q6_BINOCULAR_OBSERVER_SUPPLEMENT_C.md"
+      - "scripts/audit_q6_binocular_two_triplet_algebra.py"
+      - "tests/test_q6_binocular_two_triplet_algebra.py"
+      - ".github/workflows/q6-binocular-two-triplet-algebra.yml"
+  workflow_dispatch:
+
+jobs:
+  exact-two-triplet-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Exact Clifford two-triplet audit
+        run: python scripts/audit_q6_binocular_two_triplet_algebra.py
+      - name: Regression tests
+        run: python -m unittest discover -s tests -p "test_q6_binocular_two_triplet_algebra.py" -v
