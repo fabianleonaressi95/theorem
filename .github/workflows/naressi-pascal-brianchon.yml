@@ -86,3 +86,4 @@ jobs:
           python scripts/audit_naressi_09_incidence_resolved_singer.py
           python scripts/audit_naressi_10_q6_antitwin_caps.py
           python scripts/audit_naressi_11_q6_dirac_green_kubo.py
+          python scripts/audit_naressi_12_q6_antitwin_green_kubo.py
