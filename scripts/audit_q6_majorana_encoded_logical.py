@@ -43,6 +43,9 @@ def audit_encoded_logical():
         parity_op=mm(parity_op,g)
     expected_parity=sc(-1,tensor([I2,I2,I2,Z,Z,Z]))
     parity_error=err(parity_op,expected_parity)
+    block_parity=mm(sc(1j,mm(gammas[2],gammas[3])),sc(1j,mm(gammas[4],gammas[5])))
+    expected_block_parity=tensor([I2,I2,I2,I2,Z,Z])
+    block_parity_error=err(block_parity,expected_block_parity)
     hermiticity_error=max(err(dag(g),g) for g in gammas)
     parity_anticommutator_error=max(err(add(mm(g,parity_op),mm(parity_op,g)),zero(64)) for g in gammas)
 
@@ -77,7 +80,8 @@ def audit_encoded_logical():
         [err(mm(logical_z,p),mm(p,logical_z)) for p in sector_ops+[parity_op]]
     )
     assert max(cliff)<1e-12
-    assert parity_error<1e-12 and hermiticity_error<1e-12 and parity_anticommutator_error<1e-12
+    assert parity_error<1e-12 and block_parity_error<1e-12
+    assert hermiticity_error<1e-12 and parity_anticommutator_error<1e-12
     assert len(sector_ranks)==16 and set(sector_ranks.values())=={2}
     assert max(projector_errors)<1e-12
     assert max(logical_anti,logical_x_square,logical_z_square,logical_comm)<1e-12
@@ -155,6 +159,7 @@ def audit_encoded_logical():
       "clifford_relations":"PASS",
       "fermion_parity_identity":"P_f = i^3 gamma_1...gamma_6 = -Z4 Z5 Z0",
       "four_majorana_block_parity":"(i gamma_3 gamma_4)(i gamma_5 gamma_6) = Z5 Z0; fixed total parity and Z4 fix this block parity in each sector",
+      "four_majorana_block_parity_error":block_parity_error,
       "fermion_parity_identity_error":parity_error,
       "majorana_hermiticity_error":hermiticity_error,
       "majorana_parity_anticommutator_error":parity_anticommutator_error,
