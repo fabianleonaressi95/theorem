@@ -1,3 +1,4 @@
+# Re-run after exact-algebra audit correction.
 name: GEOM-NARESSI-30 Majorana BB31 holonomy bridge
 
 on:
