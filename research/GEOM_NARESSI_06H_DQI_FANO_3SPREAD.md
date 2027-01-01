@@ -6,33 +6,33 @@ This is an exact finite-field incidence bridge. It is not yet a physical identif
 
 ## 1. The DQI target set is exactly a two-channel Q6 bilinear relation
 
-The DQI paper defines, for (n=2k), the Maiorana–McFarland target
-\\[
-S_k=\\{(x,y)\\in\\mathbb F_2^k\\times\\mathbb F_2^k:
-\\langle x,y\\rangle=1\\}.
-\\]
-For the challenge instance (k=6). Each channel is therefore a six-bit vector, i.e. one of the 64 states of the Q6 vertex set (V=\\mathbb F_2^6). The base target is exactly
-\\[
-S_6=\\{(x_L,x_R)\\in V_L\\times V_R:
-x_L\\cdot x_R=1\\}.
-\\]
-For every nonzero (x_L), exactly 32 of the 64 right-channel states have odd dot product, while (x_L=0) contributes none. Hence
-\\[
-|S_6|=(64-1)\\cdot32=2016=r.
-\\]
-This is the actual meaning of (r=2016), not the set of unordered pairs counted by \\(\\binom{64}{2}\\), despite the numerical equality.
+The DQI paper defines, for \\(n=2k\\), the Maiorana–McFarland target
+\[
+S_k=\{(x,y)\in\mathbb F_2^k\times\mathbb F_2^k:
+\langle x,y\rangle=1\}.
+\]
+For the challenge instance \\(k=6\\). Each channel is therefore a six-bit vector, i.e. one of the 64 states of the Q6 vertex set (V=\mathbb F_2^6). The base target is exactly
+\[
+S_6=\{(x_L,x_R)\in V_L\times V_R:
+x_L\cdot x_R=1\}.
+\]
+For every nonzero \\(x_L\\), exactly 32 of the 64 right-channel states have odd dot product, while \\(x_L=0\\) contributes none. Hence
+\[
+|S_6|=(64-1)\cdot32=2016=r.
+\]
+This is the actual meaning of \\(r=2016\\), not the set of unordered pairs counted by \(\binom{64}{2}\), despite the numerical equality.
 
 Equivalently, on the 12-dimensional binary label space define
-\\[
-q(x_L,x_R)=x_L\\cdot x_R.
-\\]
+\[
+q(x_L,x_R)=x_L\cdot x_R.
+\]
 This is a hyperbolic quadratic form; its polar form is the standard symplectic pairing
-\\[
-\\omega((x,z),(x',z'))=x\\cdot z'+x'\\cdot z.
-\\]
-Under the standard six-qubit Pauli-label convention \\(X^{x}Z^{z}\\), (q(x,z)) is the parity of the number of Y factors. Thus (S_6) is the odd-Y-parity subset of the six-qubit Pauli-label space. This is an algebraic label-space interpretation, not a claim that the DQI circuit is physically a six-qubit Q6 code.
+\[
+\omega((x,z),(x',z'))=x\cdot z'+x'\cdot z.
+\]
+Under the standard six-qubit Pauli-label convention \(X^{x}Z^{z}\), \\(q(x,z)\\) is the parity of the number of Y factors. Thus \\(S_6\\) is the odd-Y-parity subset of the six-qubit Pauli-label space. This is an algebraic label-space interpretation, not a claim that the DQI circuit is physically a six-qubit Q6 code.
 
-The paper's Twisted Bent Target OPI construction uses invertible linear images of this base set for the individual constraints. Our nested tower basis below is a concrete choice of the 12-bit \\(\\phi\\) coordinates in which the two six-bit channels are explicit. The actual per-evaluation-point linear maps can scramble the fixed Fano spread; their exact input data must be recovered before asserting that every transformed target preserves the same incidence.
+The paper's Twisted Bent Target OPI construction uses invertible linear images of this base set for the individual constraints. Our nested tower basis below is a concrete choice of the 12-bit \(\phi\) coordinates in which the two six-bit channels are explicit. The actual per-evaluation-point linear maps can scramble the fixed Fano spread; their exact input data must be recovered before asserting that every transformed target preserves the same incidence.
 
 ## 2. The GF(8) subfield and the Fano line
 
