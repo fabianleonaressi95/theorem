@@ -27,7 +27,10 @@ class TestQ6CubicalFanoV4Connection(unittest.TestCase):
     def test_fano_klein_and_local_s4(self):
         fano = self.result["Fano_V4_S4"]
         self.assertEqual(fano["local_SO3_group_order"], 24)
-        self.assertEqual(fano["normal_Klein_subgroup_order"], 4)\n        self.assertEqual(fano["Fano_Singer_cocycle"]["Singer_orbit_size_on_Fano_lines"], 7)\n        self.assertEqual(fano["Fano_Singer_cocycle"]["exhaustive_cocycle_identity_checks"], 197568)\n        self.assertEqual(fano["BBGN_torsion"]["independent_S4xS4_preservation_checks"], 576)
+        self.assertEqual(fano["normal_Klein_subgroup_order"], 4)
+        self.assertEqual(fano["Fano_Singer_cocycle"]["Singer_orbit_size_on_Fano_lines"], 7)
+        self.assertEqual(fano["Fano_Singer_cocycle"]["exhaustive_cocycle_identity_checks"], 197568)
+        self.assertEqual(fano["BBGN_torsion"]["independent_S4xS4_preservation_checks"], 576)
         self.assertEqual(
             fano["conjugation_action_on_three_nonzero_V4_elements"], "full S3"
         )
