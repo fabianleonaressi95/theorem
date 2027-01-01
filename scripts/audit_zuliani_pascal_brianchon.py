@@ -9,7 +9,7 @@ def audit():
     critical = {x: a/2, y: 0, z: 0}
     critical_value = sp.factor(F.subs(critical))
     assert grad.subs(critical) == sp.zeros(3, 1)
-    assert critical_value == -(a**2 + 4*b)/4
+    assert sp.simplify(critical_value + (a**2 + 4*b)/4) == 0
 
     hessian = sp.hessian(F, (x, y, z))
     assert hessian == sp.Matrix([[2,0,0],[0,0,1],[0,1,0]])
@@ -22,7 +22,7 @@ def audit():
     ])
     X = sp.Matrix([x,y,z,w])
     assert sp.expand((X.T*Q*X)[0] - Fh) == 0
-    assert sp.factor(Q.det()) == (a**2 + 4*b)/16
+    assert sp.simplify(Q.det() - (a**2 + 4*b)/16) == 0
     assert sp.expand(Fh.subs(w,0) - (x**2+y*z)) == 0
 
     ts = sp.symbols("t1:7")
