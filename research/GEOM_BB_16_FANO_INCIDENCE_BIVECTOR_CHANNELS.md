@@ -57,7 +57,7 @@ The inner products are
 \langle\chi_{V_8},\chi_{V_8}\rangle_G=1,\quad
 \langle\chi_{V_6},\chi_{V_8}\rangle_G=0.
 \]
-Thus the two summands are irreducible, inequivalent real representations at the character level.
+Thus the two summands are inequivalent irreducible complexifications. Their Frobenius–Schur indicators are both +1, so both irreducibles are of real type; the character multiplicities below therefore equal the dimensions of the corresponding real intertwiner spaces.
 
 Most importantly,
 \[
