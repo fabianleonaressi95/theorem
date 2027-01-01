@@ -50,6 +50,64 @@ def majorana_complex_structure():
     return j
 
 
+
+def hodge_em(field):
+    """Hodge star on (E,B) for signature (+---), orientation 0123."""
+    e, b = field[:3], field[3:]
+    return b + [-x for x in e]
+
+
+def phi_observer(field):
+    """Observer-adapted map Phi_u(E,B)=(E,-B) to the Majorana pair basis."""
+    return field[:3] + [-x for x in field[3:]]
+
+
+def majorana_j(field):
+    """J_M(a,b)=(-b,a) in the paired six-dimensional basis."""
+    a, b = field[:3], field[3:]
+    return [-x for x in b] + a
+
+
+def split_bivector_norm(field):
+    e, b = field[:3], field[3:]
+    return sum(x*x for x in b) - sum(x*x for x in e)
+
+
+def euclidean_norm(field):
+    return sum(x*x for x in field)
+
+
+def boost_x_em(field, beta):
+    """Active boost along x in one standard convention; c=1."""
+    if not (abs(beta) < 1.0):
+        raise ValueError("A physical boost requires |beta|<1")
+    e, b = field[:3], field[3:]
+    gamma = 1.0 / math.sqrt(1.0 - beta*beta)
+    ep = [e[0],
+          gamma*(e[1] - beta*b[2]),
+          gamma*(e[2] + beta*b[1])]
+    bp = [b[0],
+          gamma*(b[1] + beta*e[2]),
+          gamma*(b[2] - beta*e[1])]
+    return ep + bp
+
+
+def audit_observer_intertwiner():
+    f = [1.0, -2.0, 0.5, 3.0, 0.25, -1.5]
+    assert all(abs(x-y) < 1e-12
+               for x, y in zip(phi_observer(hodge_em(f)),
+                               majorana_j(phi_observer(f))))
+
+    beta = 0.6
+    f0 = [0.0, 1.0, 0.0, 0.0, 0.0, 0.0]
+    f1 = boost_x_em(f0, beta)
+    assert abs(split_bivector_norm(f1) - split_bivector_norm(f0)) < 1e-12
+    assert euclidean_norm(f1) > euclidean_norm(f0)
+
+    jmf = majorana_j(phi_observer(f))
+    assert abs(euclidean_norm(jmf) - euclidean_norm(phi_observer(f))) < 1e-12
+
+
 def run():
     i2 = identity(2)
     r = c3_augmentation_rotation()
@@ -74,8 +132,11 @@ def run():
     # dimension 2 + 2*2 = 6.
     assert 2 * 1 + 2 * 2 == 6
 
-    print("PASS: C3 augmentation rotation, J_C3^2=-I, J_M^2=-I, J_M orthogonal")
-    print("OPEN: no spacetime-to-Majorana bundle intertwiner is asserted")
+    audit_observer_intertwiner()
+
+    print("PASS: C3 augmentation, J_C3, J_M, observer Hodge-Majorana intertwiner")
+    print("PASS: boost preserves split bivector norm but not observer Euclidean norm")
+    print("OPEN: Q6 realization of observer SO(3) and connection transport")
 
 
 if __name__ == "__main__":
