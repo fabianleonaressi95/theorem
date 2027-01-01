@@ -42,11 +42,11 @@ On the six-dimensional Majorana vector space define
 \[
 R_M=\begin{pmatrix}P&0\\0&P^{-1}\end{pmatrix},
 \qquad
-J_M=\begin{pmatrix}0&I\\I&0\end{pmatrix}.
+J_AT=\begin{pmatrix}0&I\\I&0\end{pmatrix}.
 \]
 Direct multiplication yields
 \[
-R_M^3=I,\quad J_M^2=I,\quad J_MR_MJ_M=R_M^{-1}.
+R_M^3=I,\quad J_AT^2=I,\quad J_ATR_MJ_AT=R_M^{-1}.
 \]
 These are the defining relations of the dihedral group of order six, conventionally denoted D_3 (isomorphic to \(S_3\)). Both matrices are orthogonal. Consequently they induce automorphisms of \(\mathrm{Cl}(6)\), preserving
 \(\{\gamma_a,\gamma_b\}=2\delta_{ab}I\).
@@ -57,10 +57,10 @@ a_j=\frac{\gamma_j+i\gamma_{j+3}}2
 \]
 the pair exchange gives
 \[
-J_M(a_j)=\frac{\gamma_{j+3}+i\gamma_j}{2}
+J_AT(a_j)=\frac{\gamma_{j+3}+i\gamma_j}{2}
 =i\,a_j^\dagger,
 \qquad
-J_M n_j J_M^{-1}=1-n_j.
+J_AT n_j J_AT^{-1}=1-n_j.
 \]
 This is an exact particle-hole transformation on the three fermionic modes.
 
@@ -81,7 +81,7 @@ J_B=\begin{pmatrix}0&S\\S&0\end{pmatrix}.
 \]
 Then
 \[
-TR_M=R_BT,\qquad TJ_M=J_BT,
+TR_M=R_BT,\qquad TJ_AT=J_BT,
 \]
 and
 \[
@@ -96,7 +96,7 @@ This is the key compatibility result. It does not map Majorana operators to boso
 
 ## 4. Q6 action
 
-Reduce the signed permutation matrices modulo two. Since signs disappear over \(\mathbb F_2\), \(R_M\) and \(J_M\) act as coordinate permutations on
+Reduce the signed permutation matrices modulo two. Since signs disappear over \(\mathbb F_2\), \(R_M\) and \(J_AT\) act as coordinate permutations on
 \[
 Q_6=(\mathbb Z_2)^6.
 \]
@@ -161,3 +161,20 @@ The script uses only the Python standard library and checks:
 - CIE standard illuminants (including D_35): official CIE datasets.
 - Standard quaternionic double cover \(SU(2)\to SO(3)\), and the Clifford/Spin representation theory.
 - Canonical commutation relations and the symplectic/metaplectic representation; anti-symplectic maps are implemented antiunitarily.
+
+
+## Notation reconciliation with the Hodge supplement (PR #2015)
+
+The operator called \(J_{\rm AT}\) here is the **anti-twin involution**
+\[
+J_{\rm AT}\gamma_i=\gamma_{i+3},\qquad
+J_{\rm AT}\gamma_{i+3}=\gamma_i,\qquad J_{\rm AT}^2=+I.
+\]
+It induces \(a_i\mapsto i a_i^\dagger\) and is orientation-reversing on the six-dimensional real Majorana vector space.
+
+It is not the Lorentzian Hodge complex structure \(J_H\) in PR #2015:
+\[
+J_H\gamma_i=\gamma_{i+3},\qquad
+J_H\gamma_{i+3}=-\gamma_i,\qquad J_H^2=-I.
+\]
+The latter induces the number-conserving phase \(c_i\mapsto -i c_i\) at duality angle \(\theta=\pi/2\), and has a Spin(6) lift. The former is a Pin-type reflection and particle-hole operation. They share the first half of their action on the basis but differ on the second half and have different squares, so they must remain distinct.
