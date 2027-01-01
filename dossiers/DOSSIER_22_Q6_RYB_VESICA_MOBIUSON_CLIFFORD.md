@@ -217,3 +217,112 @@ Fonte primaria:
 - Sharp, annuncio AQUOS Quattron, 31 maggio 2010: https://global.sharp/corporate/news/100531_1.html
 
 **Conseguenza:** Quattron mostra che un quarto subpixel può essere progettato; non dimostra che il giallo sia un primario necessario né che il quarto canale migliori sempre la riproduzione. Il modello RGB standard rimane una codifica a tre primari, mentre la fisica del display può usare architetture di emissione/filtraggio più articolate.
+
+
+## 13. Sei Majorana, tre modi fermionici e rappresentazione esplicita di SU(3)
+
+Questa è ora la costruzione algebrica centrale del dossier. Si assumono sei generatori Majorana hermitiani con algebra CAR:
+[
+\{\gamma_i,\gamma_j\}=2\delta_{ij}I,\qquad \gamma_i^\dagger=\gamma_i.
+]
+Definiamo tre modi fermionici:
+[
+c_a=\frac{\gamma_{2a-1}+i\gamma_{2a}}2,\qquad
+c_a^\dagger=\frac{\gamma_{2a-1}-i\gamma_{2a}}2,
+\quad a=1,2,3.
+]
+Ne seguono esattamente:
+[
+\{c_a,c_b^\dagger\}=\delta_{ab}I,\qquad
+\{c_a,c_b\}=0.
+]
+Gli operatori di numero sono:
+[
+n_a=c_a^\dagger c_a
+=\frac{1+i\gamma_{2a-1}\gamma_{2a}}2.
+]
+Pertanto le tre coppie Majorana determinano tre occupazioni fermioniche indipendenti. Il segno degli operatori bilineari alternativi (J_a=\pm i\gamma_{2a-1}\gamma_{2a}) dipende dalla convenzione adottata.
+
+Siano \(\lambda_A\), (A=1,\ldots,8), le matrici di Gell-Mann, normalizzate da
+\(\operatorname{tr}(\lambda_A\lambda_B)=2\delta_{AB}\), e
+\([\lambda_A,\lambda_B]=2i f_{ABC}\lambda_C\).
+Poniamo:
+[
+T_A=\frac12\sum_{a,b=1}^3 c_a^\dagger(\lambda_A)_{ab}c_b.
+]
+Usando le CAR e l'identità
+[
+[c_a^\dagger c_b,c_c^\dagger c_d]
+=\delta_{bc}c_a^\dagger c_d-\delta_{da}c_c^\dagger c_b,
+]
+si ottiene:
+[
+[T_A,T_B]=i f_{ABC}T_C.
+]
+Questa è una rappresentazione unitaria esatta di (su(3)) sullo spazio di Fock di dimensione (2^3=8). Equivalentemente, i sei Majorana generano (\mathrm{Cl}_6), e l'azione è la seconda quantizzazione fermionica della rappresentazione fondamentale tridimensionale.
+
+### Decomposizione per numero e per parità
+
+La decomposizione sotto (SU(3)) è:
+[
+\mathcal F=\Lambda^0\mathbb C^3\oplus
+\Lambda^1\mathbb C^3\oplus
+\Lambda^2\mathbb C^3\oplus
+\Lambda^3\mathbb C^3
+=\mathbf1\oplus\mathbf3\oplus\overline{\mathbf3}\oplus\mathbf1.
+]
+I settori a numero fermionico (N=0,1,2,3) hanno dimensioni (1,3,3,1). Il settore (N=2) è \(\Lambda^2\mathbf3\simeq\overline{\mathbf3}\), mentre (N=1) è \(\mathbf3\).
+
+**Correzione importante sulla parità:** la parità fermionica (P=(-1)^N) commuta con tutti gli (T_A), ma non separa da sola il tripletto dall'antitripletto:
+[
+\mathcal F_{\rm pari}=\mathbf1\oplus\overline{\mathbf3},\qquad
+\mathcal F_{\rm dispari}=\mathbf3\oplus\mathbf1.
+]
+È il numero (N), non la sola parità, a distinguere i settori (\mathbf3) e \(\overline{\mathbf3}\). La parità distingue invece il settore pari (N=0,2) da quello dispari (N=1,3).
+
+La stessa decomposizione si legge dalla restrizione dei due spinori semisimmetrici di \(\mathrm{Spin}(6)\simeq SU(4)\) al sottogruppo (SU(3)): (\mathbf4\downarrow SU(3)=\mathbf1\oplus\mathbf3) e (\overline{\mathbf4}\downarrow SU(3)=\mathbf1\oplus\overline{\mathbf3}), a convenzioni di chirality/coniugazione vicino. La somma dei due spazi spinoriali è il Fock completo a otto dimensioni.
+
+**Portata del risultato:** è una rappresentazione matematica esatta di (SU(3)) su tre modi fermionici costruiti da sei Majorana. Non identifica ancora questi gradi di libertà con i quark fisici e non costruisce da sola la dinamica di gauge QCD, i gluoni o le interazioni forti.
+
+## 14. Möbius: gruppo fondamentale e non orientabilità sono dati distinti
+
+Per il nastro di Möbius (M), che si ritrae su un cerchio:
+[
+\pi_1(M)\simeq\mathbb Z.
+]
+La non orientabilità non è espressa dal gruppo fondamentale in quanto tale. È rilevata dalla prima classe di Stiefel–Whitney del fibrato tangente:
+[
+w_1(TM)\in H^1(M;\mathbb Z_2),
+]
+che è non nulla. Il carattere di orientazione è un omomorfismo:
+[
+\pi_1(M)\longrightarrow\{\pm1\}\simeq\mathbb Z_2,
+]
+che manda il generatore del ciclo centrale nella riflessione dell'orientamento. Poiché (H^1(M;\mathbb Z_2)\simeq\mathbb Z_2), la classe (w_1) registra questa ostruzione.
+
+Questo è distinto dal fatto che per lo spazio dei direttori nematici:
+[
+\mathbb{RP}^2,\qquad \pi_1(\mathbb{RP}^2)\simeq\mathbb Z_2.
+]
+I due \(\mathbb Z_2\) possono comparire in descrizioni correlate, ma hanno origini topologiche differenti: uno è il carattere di orientazione del nastro, l'altro è il gruppo fondamentale dello spazio dei direttori nematici.
+
+Per un trasporto discreto su Q6, la variabile \(\mathbb Z_2\) deve quindi essere definita come rappresentazione/olonomia del carattere di orientazione o come classe sul complemento del difetto; non va chiamata genericamente “il gruppo fondamentale del Möbius”.
+
+## 15. Test prioritari M9–M12
+
+| Test | Costruzione | Certificato richiesto |
+|---|---|---|
+| M9 | Realizzare (c_a,c_a^\dagger) come matrici (8\times8) via Jordan–Wigner | CAR esatte su matrici intere/Gaussiane |
+| M10 | Costruire gli otto (T_A=\frac12c^\dagger\lambda_Ac) | Tutti i 28 commutatori e residuo esatto nullo |
+| M11 | Diagonalizzare (N) e (P=(-1)^N) | Blocchi (1,3,3,1), con parità pari (1+3\!bar{}) e dispari (3+1) |
+| M12 | Implementare il carattere di orientazione (\pi_1(M)\to\mathbb Z_2) sul ciclo discreto | Olonomia (-1) sul generatore e invarianza di gauge |
+
+### Etichette epistemiche aggiornate
+
+- CAR dei tre modi da sei Majorana: **EXACT** (conseguenza algebrica).
+- Rappresentazione (su(3)) mediante gli otto bilineari (T_A): **EXACT** (identità CAR).
+- Decomposizione (8=1+3+\bar3+1): **EXACT** (decomposizione per numero fermionico).
+- Separazione (3/\bar3) mediante sola parità: **FALSA**; la parità raggruppa (1+\bar3) e (3+1).
+- (\pi_1(M)=\mathbb Z) e (w_1(TM)\ne0): **EXACT**.
+- Compatibilità dell'azione (SU(3)) con il trasporto Möbius e con le simmetrie/il qubit logico di Q6: **OPEN**.
+- Identificazione con il colore fisico QCD: **OPEN**, non implicata dalla rappresentazione.
