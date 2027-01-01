@@ -4,7 +4,37 @@
 
 This is an exact finite-field incidence bridge. It is not yet a physical identification of the 192-edge Q6 CSS code or the real Möbiuson.
 
-## 1. The GF(8) subfield and the Fano line
+## 1. The DQI target set is exactly a two-channel Q6 bilinear relation
+
+The DQI paper defines, for (n=2k), the Maiorana–McFarland target
+\\[
+S_k=\\{(x,y)\\in\\mathbb F_2^k\\times\\mathbb F_2^k:
+\\langle x,y\\rangle=1\\}.
+\\]
+For the challenge instance (k=6). Each channel is therefore a six-bit vector, i.e. one of the 64 states of the Q6 vertex set (V=\\mathbb F_2^6). The base target is exactly
+\\[
+S_6=\\{(x_L,x_R)\\in V_L\\times V_R:
+x_L\\cdot x_R=1\\}.
+\\]
+For every nonzero (x_L), exactly 32 of the 64 right-channel states have odd dot product, while (x_L=0) contributes none. Hence
+\\[
+|S_6|=(64-1)\\cdot32=2016=r.
+\\]
+This is the actual meaning of (r=2016), not the set of unordered pairs counted by \\(\\binom{64}{2}\\), despite the numerical equality.
+
+Equivalently, on the 12-dimensional binary label space define
+\\[
+q(x_L,x_R)=x_L\\cdot x_R.
+\\]
+This is a hyperbolic quadratic form; its polar form is the standard symplectic pairing
+\\[
+\\omega((x,z),(x',z'))=x\\cdot z'+x'\\cdot z.
+\\]
+Under the standard six-qubit Pauli-label convention \\(X^{x}Z^{z}\\), (q(x,z)) is the parity of the number of Y factors. Thus (S_6) is the odd-Y-parity subset of the six-qubit Pauli-label space. This is an algebraic label-space interpretation, not a claim that the DQI circuit is physically a six-qubit Q6 code.
+
+The paper's Twisted Bent Target OPI construction uses invertible linear images of this base set for the individual constraints. Our nested tower basis below is a concrete choice of the 12-bit \\(\\phi\\) coordinates in which the two six-bit channels are explicit. The actual per-evaluation-point linear maps can scramble the fixed Fano spread; their exact input data must be recovered before asserting that every transformed target preserves the same incidence.
+
+## 2. The GF(8) subfield and the Fano line
 
 Use the benchmark field
 \[
@@ -38,7 +68,7 @@ D+k=\{k,k+1,k+3\}\pmod 7
 \]
 are the seven lines of the Fano plane. Every unordered pair of points occurs in exactly one translate. Thus the cyclic \((7,3,1)\) difference set used in the Naressi Fano incidence is realized literally by the multiplicative group of the DQI subfield GF(8), under the standard exponent labeling.
 
-## 2. Nested tower and four Fano coordinates per DQI symbol
+## 3. Nested tower and four Fano coordinates per DQI symbol
 
 The field tower is
 \[
@@ -91,7 +121,7 @@ are
 \]
 They have binary rank 12. A verified Gaussian-elimination decomposition gives a 63-CNOT network mapping each 12-bit polynomial-basis word to its four 3-bit GF(8) coordinates. Applying it to the 70 syndrome registers costs 4410 CNOTs for this one-way basis conversion. This is a concrete reversible encoding change, not a compilation of the nonlinear decoder.
 
-## 3. The 4095 evaluation points are 585 Fano planes
+## 4. The 4095 evaluation points are 585 Fano planes
 
 The DQI Reed–Solomon evaluation domain is
 \[
@@ -130,7 +160,7 @@ The earlier 65-point \(\mathbb P^1(\mathbb F_{64})\) description is the coarser 
 4095=65\cdot9\cdot7.
 \]
 
-## 4. What is now genuinely connected
+## 5. What is now genuinely connected
 
 - The DQI field symbol \(\mathbb F_{2^{12}}\) is exactly two 6-bit Q6 state labels.
 - Each 6-bit Q6 label is exactly two 3-bit GF(8) coordinates.
@@ -140,14 +170,14 @@ The earlier 65-point \(\mathbb P^1(\mathbb F_{64})\) description is the coarser 
 
 This is substantially stronger than a numerical count match: it is an explicit field embedding, basis change, incidence structure and projective orbit.
 
-## 5. Boundaries that remain open
+## 6. Boundaries that remain open
 
 1. **Q6 physical identification:** map the four GF(8) coordinate blocks to the user's two geometric channels and their Fano fibres, including the exact E–N–Z orientation convention.
 2. **CSS/DQI gate intertwiner:** the existing 192-edge Pauli \(S_4Z_L\) remains to be embedded into the 893-wire DQI circuit. The 63-CNOT basis transform only re-encodes each 12-bit field symbol.
 3. **Möbiusons:** the finite projective Singer cycle on \(PG(3,8)\) is not automatically the real \(\mathbb{RP}^2\) director monodromy.
 4. **DQI parameters:** (n=70=2t) is the RS syndrome length; (r=2016) is the OPI allowed-set size. Although \(2016=\binom{64}{2}\), no pair-incidence interpretation has been proved.
 
-## 6. Exact audit and epistemic ledger
+## 7. Exact audit and epistemic ledger
 
 The standard-library audit is `scripts/audit_geom_naressi_06h_dqi_fano_3spread.py`. It verifies:
 - the GF(8) subfield and \(\gamma^3+\gamma+1=0\);
