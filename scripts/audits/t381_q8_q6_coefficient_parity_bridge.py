@@ -106,14 +106,14 @@ def audit():
             "integer_a_gives_only_even_coefficients": True,
             "primitive_z_requires_a": "1/2",
             "T386_7_map_is_rational_not_integral": True,
-            "induced_F2_chain_map_from_this_T386_7_representative": "NOT_DEFINED",
-            "status": "EXACT_NO_GO_FOR_INTEGRAL_LIFT_ON_THE_SELECTED_ANTI_INVARIANT_LINE"
+            "this_specific_rational_representative_reduces_mod2": "NO; an alternative integral representative is constructed in GEOM-BB-30",
+            "status": "RESTRICTED_NO_GO_FOR_THE_SINGLE_LINE_ANSATZ_ONLY"
         },
         "epistemic": {
             "axial_lattice_to_F2_reduction": "EXACT_CERTIFICATE after fixing epsilon != 0 and the axial lattice",
             "global_B7_Q6_parity_agreement": "EXACT_CERTIFICATE",
             "local_facewise_coefficient_map": "OPEN",
-            "integral_exchange_equivariant_chain_map_to_primitive_z": "OBSTRUCTED for the selected one-dimensional target-line representative",
+            "integral_exchange_equivariant_chain_map_to_primitive_z": "EXISTS in the full Q6 chain group; see GEOM-BB-30",
             "full_B7_Cartan_operator_to_Q6_Q8_cochain_equivalence": "OPEN"
         }
     }
