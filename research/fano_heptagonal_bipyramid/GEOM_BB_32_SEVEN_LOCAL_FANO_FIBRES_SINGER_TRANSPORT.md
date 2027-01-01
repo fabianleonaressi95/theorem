@@ -111,6 +111,21 @@ The 28 generators \([E\;\Delta_2E]\) have a 12-dimensional relation space. The c
 
 This is an **EXACT_OBSTRUCTION for extending this specific shift while requiring Hodge commutation**. It does not rule out a different order-seven representation on the 16-dimensional closure, a different initial Fano subspace, or a different weighted/Cartan Hodge operator.
 
+### A different C7 action does exist, but is not canonical
+
+The restricted Hodge operator and the block-exchange involution commute and are simultaneously diagonalizable on the 16-dimensional closure. The exact joint eigenspace dimensions are:
+
+| \(\Delta_2\) eigenvalue | exchange-even | exchange-odd |
+|---:|---:|---:|
+| 6 | 1 | 1 |
+| 8 | 3 | 3 |
+| 10 | 3 | 3 |
+| 12 | 1 | 1 |
+
+Consequently, each of the four 3-dimensional joint eigenspaces (eigenvalues 8 and 10, each exchange parity) admits an orthogonal 2-plane rotation by \(2\pi/7\), fixing its orthogonal line. Take the direct sum of these four rotations and act trivially on the four 1-dimensional joint eigenspaces. This gives an **exact order-seven orthogonal action** on the 16-dimensional closure which commutes with both \(\Delta_2\) and block exchange.
+
+This is an **EXACT_EXISTENCE** result, not a canonical Fano construction: the four 2-planes can be chosen, but the current Fano-labelled data do not select them uniquely. It is also not an extension of the original cyclic shift \(P_{14}\) on the 14 generators; that extension has the separate exact obstruction above.
+
 ## 7. What is and is not certified
 
 - **EXACT_CERTIFICATE:** seven distinct local upper/lower face images, all integral 2-cycles, pairwise disjoint supports, integral chain-map identities, block-exchange equivariance, nonzero mod-2 fundamental image.
@@ -121,6 +136,7 @@ This is an **EXACT_OBSTRUCTION for extending this specific shift while requiring
 - **EXACT_OBSTRUCTION:** the chosen 14-cycle fibre is not invariant under the standard Q6 cubical Hodge Laplacian, and its compressed Hodge operator fails to commute with the chosen Singer shift.
 - **EXACT_CERTIFICATE:** the Hodge-Krylov closure of the chosen 14-cycle fibre has dimension 16 and is invariant under the standard \(\Delta_2\).
 - **EXACT_OBSTRUCTION:** the prescribed Singer shift on the 14-cycle fibre does not extend to an operator on that 16-dimensional closure commuting with \(\Delta_2\), because it fails to preserve the generator relations.
-- **OPEN:** a different order-seven action on the 16-dimensional closure, a different/canonical Fano fibre realization with Hodge-compatible Singer transport, T386.7-weighted Hodge intertwining, and Cartan-torsion/Q8 obstruction cochain intertwining.
+- **EXACT_EXISTENCE (noncanonical):** another order-seven orthogonal action exists on the 16-dimensional closure and commutes with both \(\Delta_2\) and block exchange, by rotations on four 2-planes in the 3-dimensional joint eigenspaces.
+- **OPEN:** a canonical Fano-derived selection of those planes, T386.7-weighted Hodge intertwining, and Cartan-torsion/Q8 obstruction cochain intertwining.
 
 The construction is therefore a local seven-fibre chain map plus an exact internal (C_7) transport, not yet a full geometric equivalence.
