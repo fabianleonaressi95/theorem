@@ -63,7 +63,7 @@ Let \(e^a{}_\mu\) be a Lorentzian vierbein, with internal metric
 
 Write the induced spatial connection as \(\omega_\mu{}^{ij}=-\omega_\mu{}^{ji}\), \(i,j=1,2,3\), and define
 \[
-\varpi_\mu^k=\tfrac12\epsilon^k{}_{ij}\omega_\mu{}^{ij}.
+\varpi_\mu^k=-\tfrac12\epsilon^k{}_{ij}\omega_\mu{}^{ij}.
 \]
 The Q6 connection in the representation already established is
 \[
@@ -79,7 +79,7 @@ For the Majorana operator-valued frame, the induced derivative is
 \mathcal D_\mu\gamma_A
 =\partial_\mu\gamma_A+[\Omega_\mu^{Q6},\gamma_A].
 \]
-Because the commutator action is \(A_i\oplus A_i\), this is exactly the same spatial covariant derivative on each of the two triplets. The sign convention is fixed by the displayed commutator definition; changing the convention for the tetrad connection changes both signs together.
+Because the commutator action is \(A_i\oplus A_i\), this is exactly the same spatial covariant derivative on each of the two triplets. The minus sign in the dualization is chosen so that the standard vector derivative \(D_\mu v^i=\partial_\mu v^i+\omega_\mu{}^i{}_jv^j\) agrees with the commutator convention \([L_i,\gamma_j]=(A_i)^k{}_j\gamma_k\) used above. If the opposite convention for the spin connection is adopted, both signs must be reversed together.
 
 The formula is **observer/spatial \(SO(3)\) covariant**. It is not, by itself, a representation of the full Lorentz algebra.
 
