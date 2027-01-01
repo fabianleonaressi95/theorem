@@ -1,0 +1,27 @@
+name: GEOM-BB-35 A4 Majorana channel intertwiner
+on:
+  push:
+    paths:
+      - "research/GEOM_BB_35_A4_MAJORANA_INTERTWINER.md"
+      - "scripts/audit_geom_bb_35_a4_majorana_intertwiner.py"
+      - "tests/test_geom_bb_35_a4_majorana_intertwiner.py"
+      - ".github/workflows/geom-bb-35-a4-majorana-intertwiner.yml"
+  pull_request:
+    paths:
+      - "research/GEOM_BB_35_A4_MAJORANA_INTERTWINER.md"
+      - "scripts/audit_geom_bb_35_a4_majorana_intertwiner.py"
+      - "tests/test_geom_bb_35_a4_majorana_intertwiner.py"
+      - ".github/workflows/geom-bb-35-a4-majorana-intertwiner.yml"
+  workflow_dispatch:
+jobs:
+  exact-a4-intertwiner:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact GEOM-BB-35 audit
+        run: python scripts/audit_geom_bb_35_a4_majorana_intertwiner.py
+      - name: Run GEOM-BB-35 regression tests
+        run: python -m unittest discover -s tests -p 'test_geom_bb_35_a4_majorana_intertwiner.py' -v
