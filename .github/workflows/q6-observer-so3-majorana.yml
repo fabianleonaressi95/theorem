@@ -7,7 +7,9 @@ on:
   pull_request:
     paths:
       - "scripts/audit_q6_observer_so3_majorana.py"
+      - "scripts/audit_q6_binocular_listing_stereo.py"
       - "tests/test_q6_observer_so3_majorana.py"
+      - "tests/test_q6_binocular_listing_stereo.py"
       - "research/Q6_OBSERVER_SO3_MAJORANA_CSS_BRIDGE.md"
       - "scripts/audit_q6_majorana_encoded_logical.py"
       - "scripts/audit_q6_antipodal_isometry.py"
@@ -25,4 +27,6 @@ jobs:
       - name: Run exact SO(3) source and CSS transport audit
         run: python scripts/audit_q6_observer_so3_majorana.py
       - name: Run regression tests
-        run: python -m unittest tests.test_q6_observer_so3_majorana -v
+        run: python -m unittest tests.test_q6_observer_so3_majorana tests.test_q6_binocular_listing_stereo -v
+      - name: Run binocular Listing and stereo audit
+        run: python scripts/audit_q6_binocular_listing_stereo.py
