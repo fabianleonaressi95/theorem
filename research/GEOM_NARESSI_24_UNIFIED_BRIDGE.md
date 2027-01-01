@@ -293,3 +293,8 @@ This dossier is a synthesis index and proof plan. It does not rewrite, close, me
 ## 7. Immediate next mathematical step
 
 Use the signed Clifford regular action as the common exact kernel. Next, construct the explicit (64\to8) spinor/Fock representation and compute the induced action of the six signed cube generators on the selected SU(3) logical fibre. Only after that should the Vesica/Fano reduction, optical involution and projective boundary maps be attached. This ordering avoids forcing a geometric or physical interpretation before the algebraic intertwiner exists.
+
+
+## 8. Möbiuson logical-holonomy follow-up (GEOM-NARESSI-25)
+
+The exact classification and its limits are now isolated in [GEOM-NARESSI-25](GEOM_NARESSI_25_MOBIUS_LOGICAL_HOLONOMY.md). The Q6 defect Wilson sign does not uniquely determine a logical 2x2 gate. Every complex involution on the logical doublet is conjugate to +I, -I, or diag(1,-1). Under the additional scalar-line coupling, the nontrivial loop acts as -I and fixes both logical Pauli observables by conjugation; under SU(2)23-commutation, Schur's lemma leaves only ±I. The actual coupling, preservation of the x4=0 fibre, and director/Pin/Spin intertwiner remain OPEN.
