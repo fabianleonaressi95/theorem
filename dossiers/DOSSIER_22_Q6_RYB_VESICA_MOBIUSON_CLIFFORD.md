@@ -1,163 +1,163 @@
-# Dossier 22 — Q6, triade rosso–giallo–blu, Vesica Piscis, Möbiusons e Clifford
+# Dossier 22 — Q6, RGB additivo, giallo composto, Vesica Piscis, Möbiusons e Clifford
 
 **Repository:** `fabianleonaressi95/theorem`  
 **Branch:** `dossier-22-q6-ryb-mobiuson`  
-**Stato:** proposta matematica da formalizzare; nessuna equivalenza fisica è assunta senza prova.
+**Stato:** programma di ricerca; i ponti fisici proposti restano da dimostrare.
 
-## 0. Correzione cromatica essenziale
+## 0. Correzione fondamentale: RGB, non RYB
 
-La triade indicata è **rosso–giallo–blu (RYB)**, non RGB nel significato standard della sintesi additiva (rosso–verde–blu). RYB è la triade tradizionale dei pigmenti e della mescolanza sottrattiva; non è un sistema universale di coordinate fisiche. Nel dossier si userà quindi **RYB** per la triade geometrico-concettuale dell'utente.
+Per schermi e televisori la codifica usuale è **RGB: rosso, verde, blu**, cioè sintesi additiva della luce. Il giallo non è un primario RGB: si ottiene combinando luce rossa e verde. In RGB lineare normalizzato:
+[
+Y=(1,1,0)=R+G.
+]
+Il bianco ideale del modello è:
+[
+W=(1,1,1)=R+G+B.
+]
 
-I colori non sono, da soli, tre fasi fisiche di un cristallo liquido. Per renderli matematici occorre assegnare loro tre etichette di settore, tre campi d'ordine o tre stati di una variabile discreta, e poi verificare quale assegnazione sia compatibile con le equazioni del materiale.
+Questa distinzione è centrale per il progetto: la triade fondamentale dei tre canali del display è RGB; il giallo è un colore composto e, geometricamente, occupa il settore generato dai canali rosso e verde. RYB appartiene invece alla tradizione dei primari pittorici/sottrattivi e non va usato come modello dello schermo.
 
-## 1. Ipotesi unificante
+Riferimenti tecnici indicati:
+- sRGB: https://it.wikipedia.org/wiki/Spazio_colore_sRGB
+- Image Engineering, Color Spaces: https://www.image-engineering.de/en/resources/tech-notes/color-spaces
 
-Studiare se una geometria trifase organizzata da tre settori RYB e dalle loro regioni di sovrapposizione (Vesicae) possa fornire una discretizzazione utile per descrivere:
-- il direttore nematico non orientato, \\(\\mathbf n\\sim-\\mathbf n\\);
-- pareti di twist e linee vorticali dei Möbiusons;
-- trasporto \\(\\mathbb Z_2\\) e olonomie rotazionali;
-- rappresentazioni Clifford/Majorana e settore bivettoriale;
-- le strutture geometriche già studiate in Q6, B7 e BBGN.
+## 1. Il modello matematico dei tre canali
 
-Questa è una **congettura di collegamento**, non un risultato già dimostrato.
+Nel modello additivo lineare, un pixel è descritto da:
+[
+c=(r,g,b)^T,qquad r,g,b\geq0.
+]
+I tre primari sono i vettori della base canonica:
+[
+e_R=(1,0,0),\quad e_G=(0,1,0),\quad e_B=(0,0,1).
+]
+Il giallo additivo è:
+[
+e_Y=e_R+e_G=(1,1,0).
+]
+Ciano e magenta sono analogamente:
+[
+e_C=e_G+e_B,qquad e_M=e_R+e_B.
+]
 
-## 2. Tre livelli da non confondere
+Per livelli massimi normalizzati, i vertici principali del cubo RGB sono:
+[
+(0,0,0), (1,0,0), (0,1,0), (0,0,1),(1,1,0), (1,0,1), (0,1,1), (1,1,1).
+]
+Dunque il giallo è una faccia/vertice composto nel cubo dei canali, non un quarto asse indipendente.
 
-### 2.1 Codifica cromatica RYB
-Sia \\(c(v)\\in\\{R,Y,B\\}\\) un'etichetta discreta assegnata a un vertice o a una regione. La codifica può essere rappresentata da tre funzioni indicatrici:
-\\[
-\\chi_R,\\chi_Y,\\chi_B:V\\to\\{0,1\\},
-\\qquad
-\\chi_R+\\chi_Y+\\chi_B=1.
-\\]
-Le sovrapposizioni geometriche non sono automaticamente miscele di pigmenti: vanno definite separatamente come regioni d'intersezione di tre domini.
+**Nota di precisione:** le formule valgono per intensità lineari. I valori RGB codificati in sRGB sono sottoposti a una funzione di trasferimento non lineare; non si devono sommare direttamente i codici sRGB come se fossero potenze luminose. Le coordinate cromatiche effettive dipendono inoltre dalle primarie e dal bianco dello spazio (sRGB, Rec.709, Display-P3, Rec.2020).
 
-### 2.2 Geometria della Vesica
-Per due domini piani (D_i,D_j), la regione lente è:
-\\[
-V_{ij}=D_i\\cap D_j.
-\\]
-Per tre domini si studiano le tre intersezioni a coppie e l'intersezione tripla. La disposizione dei tre domini deve essere specificata (centri, raggi, angoli, orientazioni); non si presume che tutte le Vesicae abbiano la stessa forma o area.
+## 2. La struttura trifase: tre generatori e colori composti
 
-La domanda geometrica è se le tre regioni a coppie e la regione tripla definiscano una struttura ciclica/orientata capace di codificare una fase o un trasporto.
+Il punto geometrico da sviluppare è:
+[
+\mathcal B=\{e_R,e_G,e_B\},
+]
+con il giallo come combinazione positiva di due generatori:
+[
+e_Y=e_R+e_G.
+]
 
-### 2.3 Fisica del cristallo liquido
-Nei nematici il direttore è una retta non orientata:
-\\[
-[\\mathbf n]\\in\\mathbb{RP}^2,\\qquad
-\\mathbf n\\sim-\\mathbf n,
-\\qquad
-\\pi_1(\\mathbb{RP}^2)=\\mathbb Z_2.
-\\]
-I colori osservati in microscopia polarizzante dipendono da birifrangenza, spessore, orientazione, lunghezza d'onda e polarizzatori. Non vanno identificati direttamente con tre fasi RYB né con tre specie di difetto.
+La geometria non deve quindi partire da tre settori RYB. Deve partire dai tre canali RGB e studiare le combinazioni a coppie:
+[
+(R,G)\mapsto Y,\quad(G,B)\mapsto C,\quad(B,R)\mapsto M.
+]
+Queste tre coppie costituiscono il ciclo delle sovrapposizioni additive. La Vesica può essere il modello geometrico di una regione d'interazione tra due domini/canali; l'identificazione va però dimostrata con una costruzione di domini e mappe, non dedotta dal solo nome del colore.
 
-## 3. Modello discreto su Q6
+La permutazione ciclica astratta (R\to G\to B\to R) può essere rappresentata da una matrice (P) con (P^3=I). Questa simmetria è una proprietà della rappresentazione dei canali quando la si impone matematicamente; non è una simmetria fisica esatta di ogni spazio colore standard, perché le primarie RGB hanno cromaticità diverse e non sono intercambiabili nel gamut reale.
 
-Si parte dal complesso cubico (Q_6), con 64 vertici, 192 archi, 240 facce quadrate e 160 cubi.
+## 3. Perché i cristalli liquidi sono un ponte sperimentale
 
-Assegnare:
-1. un'etichetta RYB (c(v)) ai vertici o alle celle, secondo una regola dichiarata;
-2. un direttore nematico ([n_v]in RP^2) dove il campo è definito;
-3. una variabile di trasporto \\(a_{uv}\\in\\mathbb Z_2\\) su ogni arco orientato, con (a_{uv}=a_{vu}) per il trasporto non orientato.
+Nei display LCD, la luce retroilluminata attraversa polarizzatori e uno strato di cristallo liquido che controlla la trasmissione; i subpixel con filtri rosso, verde e blu producono il colore del pixel. Il cristallo liquido è quindi parte del meccanismo che modula la luce, mentre i filtri RGB selezionano i canali cromatici.
 
-La trasformazione di gauge locale è:
-\\[
-a_{uv}\\mapsto a_{uv}+\\lambda_u+\\lambda_v
-\\pmod 2.
-\\]
-Per un circuito chiuso (C):
-\\[
-W(C)=(-1)^{\\sum_{e\\in C}a_e}.
-\\]
-Un valore (W(C)=-1) segnala il sollevamento non chiuso del direttore da (RP^2) a (S^2), se la connessione è effettivamente costruita dal campo nematico.
+Nei cristalli liquidi usati per studiare difetti e Möbiusons, la microscopia polarizzata può invece mostrare colori d'interferenza dipendenti da birifrangenza, spessore, orientazione, lunghezza d'onda e polarizzatori. Questi colori osservati non sono automaticamente i tre canali fisici del direttore: sono misure ottiche che possono essere registrate da una camera RGB.
 
-La curvatura discreta su una faccia quadrata (f) è:
-\\[
-(\\delta a)(f)=\\sum_{e\\subset\\partial f}a_e\\pmod 2.
-\\]
-Fuori dai nuclei singolari si richiede \\(\\delta a=0\\). Le facce che intersecano il nucleo vanno rimosse o trattate con una condizione di difetto esplicita. Poiché il cubo completo è contrattile, la topologia non banale deve provenire dal complemento del nucleo o da condizioni al contorno, non dal Q6 integro.
+Perciò distinguiamo:
+1. **RGB del sensore/display:** tre canali di acquisizione o riproduzione.
+2. **Campo nematico:** direttore non orientato ([n]\in\mathbb{RP}^2).
+3. **Colore d'interferenza:** risposta spettrale/polarimetrica del campione e dell'apparato.
 
-## 4. Majorana e bivettori
+L'ipotesi sperimentale è usare i tre canali RGB calibrati per ricostruire o classificare la texture del cristallo liquido, confrontando la classificazione con una ricostruzione indipendente del campo direttore. Non si assegna a priori rosso, verde e blu a tre fasi del materiale.
 
-Sei generatori Majorana \\(\\gamma_i\\) soddisfano:
-\\[
-\\{\\gamma_i,\\gamma_j\\}=2\\delta_{ij}.
-\\]
-I 15 prodotti indipendenti \\(B_{ij}=\\gamma_i\\gamma_j\\), (i<j), costituiscono la base bivettoriale:
-\\[
-\\dim\\Lambda^2(\\mathbb R^6)=\\binom 62=15,
-\\qquad
-\\mathfrak{so}(6)\\simeq\\Lambda^2(\\mathbb R^6).
-\\]
-Essi generano le rotazioni; non rappresentano da soli la riflessione \\(n\\mapsto-n\\) del rappresentante del direttore. Per trattare trasformazioni ortogonali che invertono l'orientazione occorre distinguere Spin da Pin.
+## 4. Möbiusons e topologia nematica
 
-La relazione da testare non è “RYB = Majorana”, ma se una regola geometrica RYB/Vesica selezioni in modo canonico sottospazi o bivettori nella rappresentazione Clifford.
+Nei nematici:
+[
+n\sim-n,qquad[n]\in\mathbb{RP}^2,qquad
+\pi_1(\mathbb{RP}^2)=\mathbb Z_2.
+]
+Zhao et al., “Liquid crystal defect structures with Möbius strip topology”, *Nature Physics* 19 (2023), DOI 10.1038/s41567-022-01851-1, documentano strutture di difetto con topologia Möbius in cristalli liquidi. Il loro lavoro motiva il confronto tra twist, linee vorticali e orientabilità; non dimostra il modello RGB/Q6/Clifford proposto qui.
 
-## 5. Connessione rotazionale e confronto con la classe Z2
+## 5. Modello discreto su Q6
 
-Oltre alla connessione discreta (a), si può introdurre un trasporto rotazionale (R_{uv}in SO(3)) tra direttori vicini, quando il campo e la regola di trasporto lo consentono. La sua olonomia è:
-\\[
-H(C)=\\prod_{(u,v)\\in C}R_{uv}.
-\\]
-I due dati sono distinti:
-- (W(C)\\in\\{+1,-1\\}): classe topologica del sollevamento nematico;
-- (H(C)\\in SO(3)): olonomia della connessione rotazionale.
+Q6 è il complesso cubico con 64 vertici, 192 archi, 240 quadrati e 160 cubi. Si propone di assegnare ai vertici/celle un campo RGB:
+[
+c(v)=(r_v,g_v,b_v),
+]
+e, dove il campo nematico è definito, un direttore:
+[
+[n_v]\in\mathbb{RP}^2.
+]
 
-Non si assume che (W(C)) sia uguale a (H(C)), né che un braiding di Majorana sia automaticamente il moto di un Möbiuson. Si cerca una relazione compatibile e dimostrabile tra i due trasporti.
+Una possibile variabile discreta di orientabilità è una 1-cochain:
+[
+a\in C^1(K';\mathbb Z_2),
+]
+sul complemento (K') di un nucleo singolare esplicitamente definito. Per ogni circuito chiuso:
+[
+W(C)=(-1)^{\langle a,C\rangle}.
+]
+Sotto una scelta locale di rappresentanti:
+[
+a\mapsto a+\delta\lambda,
+]
+e (W(C)) è gauge-invariante. Fuori dal nucleo si richiede (delta a=0) sulle facce del complemento.
 
-## 6. Collegamenti con B7 e BBGN
+**Vincolo topologico:** il cubo completo Q6 è contrattile e non possiede (H^1) non banale. Un'eventuale olonomia (mathbb Z_2) non banale deve derivare dal complemento del difetto o dalle condizioni al contorno. Non basta colorare i vertici.
 
-### B7
-Verificare se il trasporto geometrico e le olonomie già costruite su B7 ammettano una riduzione o un confronto con la connessione nematica \\(\\mathbb Z_2\\). Conservare la distinzione tra risultati B7 già certificati e nuovo ponte ancora aperto.
+Il test RGB deve stabilire se la colorazione sia compatibile con le simmetrie di Q6 e se le regioni d'interazione a coppie (in particolare il settore giallo R+G) definiscano un complesso d'incidenza non arbitrario.
 
-### BBGN
-Studiare se l'operatore di torsione sull'algebra esterna possa essere messo in relazione con la connessione discreta o con il settore bivettoriale. La relazione deve essere espressa da un'intertwining relation esplicita; non identificare a priori l'operatore di torsione con la connessione del Möbiuson.
+## 6. Majorana e bivettori
 
-### Q6
-Usare Q6 come supporto discreto, ma dimostrare che la scelta dei settori RYB, dei nuclei e dei sottospazi Clifford è canonica rispetto alle simmetrie richieste. Evitare scelte arbitrarie non giustificate dalla geometria.
+Sei generatori Majorana soddisfano:
+[
+\{\gamma_i,\gamma_j\}=2\delta_{ij}.
+]
+I 15 bivettori indipendenti:
+[
+B_{ij}=\gamma_i\gamma_j,quad i<j,
+qquad \binom62=15,
+]
+generano (mathfrak{so}(6)), con (operatorname{Spin}(6)\simeq SU(4)).
 
-## 7. Programma di test
+La domanda è se la geometria dei tre canali RGB e delle loro tre sovrapposizioni a coppie possa selezionare in modo canonico sottospazi o bivettori nel settore Clifford a sei generatori. Non si assume che i tre colori siano tre Majorana né che il giallo sia un generatore indipendente.
 
-| Test | Obiettivo | Criterio di accettazione |
+## 7. Collegamenti con B7 e BBGN
+
+- **B7:** confrontare le olonomie geometriche già certificate con la classe nematica (mathbb Z_2); il nuovo ponte resta OPEN.
+- **BBGN:** cercare un'intertwining relation esplicita tra torsione sull'algebra esterna e trasporto/settore bivettoriale; non identificare automaticamente torsione e connessione.
+- **Q6:** derivare la colorazione RGB e i nuclei da una regola geometrica canonica, compatibile con le simmetrie richieste.
+
+## 8. Programma di test
+
+| Test | Obiettivo | Criterio |
 |---|---|---|
-| M1 | Definire la regola RYB su Q6 | Regola esplicita, riproducibile e simmetrie dichiarate |
-| M2 | Definire Vesicae e intersezioni | Coordinate, domini e invarianti calcolabili |
-| M3 | Costruire il complemento del nucleo | Complesso e omologia calcolati esattamente |
-| M4 | Costruire la cochain Z2 | Gauge invariance e olonomie verificate |
-| M5 | Collegare il direttore in RP2 | (W(C)) coincide con il sollevamento del campo |
-| M6 | Inserire i 15 bivettori Majorana | Rappresentazione Clifford esplicita |
-| M7 | Confrontare (W(C)) e (H(C)) | Teorema o controesempio, non analogia |
-| M8 | Collegare B7/BBGN | Mappa d'intertwining verificata esattamente |
+| M1 | Definire RGB lineare su Q6 | Mappa esplicita e simmetrie |
+| M2 | Identificare giallo R+G e le altre coppie | Algebra dei canali verificata |
+| M3 | Definire le Vesicae come interazioni tra domini | Coordinate e incidenze esatte |
+| M4 | Definire il nucleo e il complemento | Omologia calcolata esattamente |
+| M5 | Costruire la cochain Z2 | Gauge invariance e olonomie |
+| M6 | Collegare RGB misurato e direttore nematico | Calibrazione e confronto indipendente |
+| M7 | Inserire i 15 bivettori Majorana | Rappresentazione Clifford esplicita |
+| M8 | Confrontare con B7/BBGN | Mappa d'intertwining o controesempio |
 
-## 8. Ipotesi falsificabili
+## 9. Etichette epistemiche
 
-- **H1:** esiste una colorazione RYB di Q6 compatibile con una simmetria geometrica specificata.
-- **H2:** le intersezioni Vesica definiscono un complesso d'incidenza che induce una connessione discreta non banale.
-- **H3:** il complemento di un nucleo scelto possiede circuiti con olonomia \\(\\mathbb Z_2\\) non banale.
-- **H4:** la connessione può essere rappresentata in modo canonico nel settore Clifford a sei generatori.
-- **H5:** la torsione BBGN e/o il trasporto B7 realizzano una struttura compatibile con tale rappresentazione.
+- Sintesi additiva RGB e composizione giallo = rosso + verde: **EXACT** nel modello lineare RGB.
+- Distinzione tra primari display e colori d'interferenza nei cristalli liquidi: **EXACT** come distinzione fisica.
+- Topologia nematica (mathbb{RP}^2) e (pi_1=\mathbb Z_2): **EXACT**.
+- Mappa RGB/Vesica/Q6: **OPEN**.
+- Ponte Q6/Majorana/Möbiuson/B7/BBGN: **OPEN**.
 
-Ogni ipotesi può fallire separatamente. In particolare, H1 non implica H2, e H3 non implica H4.
-
-## 9. Esito atteso del primo audit
-
-Il primo traguardo non è una simulazione fisica completa. È un certificato esatto che riporti:
-- definizione della colorazione RYB;
-- geometria delle tre Vesicae;
-- scelta del nucleo e del complesso complementare;
-- gruppi di omologia e cicli generatori;
-- cochain (a), curvatura \\(\\delta a\\) e olonomie;
-- invarianti sotto trasformazioni di gauge e simmetrie di Q6.
-
-Solo dopo questo audit si passa alla rappresentazione Majorana e al confronto con B7/BBGN.
-
-## 10. Riferimento fisico iniziale
-
-Zhao et al., “Liquid crystal defect structures with Möbius strip topology”, *Nature Physics* (2023). Il lavoro documenta strutture di difetto nei cristalli liquidi con topologia Möbius. Il presente dossier propone un programma matematico di confronto e non attribuisce agli autori la costruzione Q6/RYB/Clifford qui delineata.
-
----
-
-**Etichetta epistemica complessiva:** OPEN.  
-**Risultati algebrici di base:** EXACT (relazioni Clifford e conteggio dei 15 bivettori).  
-**Topologia nematica:** EXACT (identificazione dello spazio degli orientamenti con (RP^2) e gruppo fondamentale (mathbb Z_2)).  
-**Ponte RYB–Vesica–Q6–Majorana–Möbiuson–B7–BBGN:** CONJECTURAL / OPEN.
+**Conclusione di lavoro:** la triade fondamentale da studiare è RGB. Il giallo è particolarmente interessante proprio perché è la sovrapposizione additiva R+G: può diventare il primo caso di studio per una regione d'interazione/Vesica, senza elevarlo artificiosamente a quarto canale fondamentale.
