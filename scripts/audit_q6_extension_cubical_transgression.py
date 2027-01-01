@@ -85,8 +85,8 @@ def solve_edge_primitive(delta_bits):
         a, b = axes
         row = 0
         # Boundary of the positively oriented (a,b)-square.
-        for edge in ((base, a), (base | (1 << a), b),
-                     (base | (1 << b), a), (base, b)):
+        for edge in ((base, (a,)), (base | (1 << a), (b,)),
+                     (base | (1 << b), (a,)), (base, (b,))):
             row ^= 1 << eidx[edge]
         value = rhs
         while row:
@@ -114,8 +114,8 @@ def solve_edge_primitive(delta_bits):
             solution_mask |= 1 << pivot
 
     def dA(base, a, b):
-        boundary = ((base, a), (base | (1 << a), b),
-                    (base | (1 << b), a), (base, b))
+        boundary = ((base, (a,)), (base | (1 << a), (b,)),
+                    (base | (1 << b), (a,)), (base, (b,)))
         return sum(solution[eidx[e]] for e in boundary) & 1
 
     assert all(dA(base, a, b) == rhs
