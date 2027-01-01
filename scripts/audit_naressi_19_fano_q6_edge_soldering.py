@@ -56,7 +56,7 @@ def run():
     for x in V:
         if sum(x[:3])%2==0:
             pair_reps[x]=sum(1 if x[i]==0 else -1 for i in range(3))
-    assert len(pair_reps)==32 and set(pair_reps.values())=={-3,-1,1,3}
+    assert len(pair_reps)==32 and set(pair_reps.values())=={-1,3}
     print("PASS: 64 vertices and 96 B-block edges enumerated exactly.")
     print("PASS: each coframe channel chi_i=2*x_i-1 defines an exact edge 1-cochain.")
     print("PASS: weighted incidence Laplacian equals V_i=D_i tensor L_B for i=0,1,2.")
