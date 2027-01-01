@@ -48,10 +48,17 @@ def audit_joint_model():
             comm_errors.append(err(add(mm(syndromes[i],syndromes[j]),
                                        sc(-1,mm(syndromes[j],syndromes[i]))),zero(64)))
         assert err(mm(syndromes[i],syndromes[i]),I)<1e-12
-    # Joint eigenspaces of Z on the first five qubits: 32 sectors, dim 2.
+    # Exact joint projectors for Q6 transverse coordinates x1,...,x5.
+    # Tensor order is (x1,x2,x3,x4,x5,x0); x0 is the logical coordinate.
     sector_dims={}
+    projector_errors=[]
     for bits in product((0,1), repeat=5):
-        sector_dims["".join(map(str,bits))]=2
+        P=I
+        for q,bit in enumerate(bits):
+            sign=1 if bit==0 else -1
+            P=mm(P,sc(0.5,add(I,sc(sign,syndromes[q]))))
+        sector_dims["".join(map(str,bits))]=round(sum(P[i][i].real for i in range(64)))
+        projector_errors.append(err(mm(P,P),P))
     # Logical Pauli pair acts on the untouched sixth qubit.
     logical_x=tensor4(eye(8),I2,I2,X)
     logical_z=tensor4(eye(8),I2,I2,Z)
@@ -68,10 +75,15 @@ def audit_joint_model():
     assert max(cliff_errors)<1e-12
     assert max(comm_errors)<1e-12
     assert len(sector_dims)==32
+    assert set(sector_dims.values())=={2}
+    assert max(projector_errors)<1e-12
     assert logical_comm<1e-12
     assert sector_gamma_comm>1e-12
     return {
       "dimension":64,"majorana_generators":6,
+      "Q6_coordinate_order":["x1","x2","x3","x4","x5","x0"],
+      "source_factorization":"C[Q6] = C^32_(x1..x5) tensor C^2_(x0), using v=e0 and chi(x)=x0",
+      "five_sector_observables":"Z on x1,x2,x3,x4,x5",
       "clifford_relations":"PASS","sector_observables":5,
       "sector_count":len(sector_dims),
       "sector_dimension_distribution":{"2":len(sector_dims)},
@@ -81,6 +93,7 @@ def audit_joint_model():
       "commutant_only_no_go_evaded":"YES: sector observables are not all in the full Cl6 commutant",
       "max_clifford_error":max(cliff_errors),
       "max_sector_commutator_error":max(comm_errors),
+      "max_sector_projector_idempotence_error":max(projector_errors),
       "max_logical_commutator_error":logical_comm,
       "max_majorana_sector_commutator_error":sector_gamma_comm,
       "status":"EXACT_CONSTRUCTIVE_MODEL_NOT_CANONICAL_Q6_CSS_MAP"
