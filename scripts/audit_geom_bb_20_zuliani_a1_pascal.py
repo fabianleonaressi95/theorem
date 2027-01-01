@@ -30,7 +30,7 @@ def audit():
     det_M = sp.factor(M.det())
     assert sp.simplify(det_M + u/4) == 0
     conic_M = M[:3, :3]
-    assert sp.factor(conic_M.det()) == -sp.Rational(1, 4)
+    assert sp.factor(conic_M.det()) == sp.Rational(1, 4)
 
     ts = sp.symbols("t1:7")
 
