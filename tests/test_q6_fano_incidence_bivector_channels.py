@@ -18,6 +18,8 @@ class FanoIncidenceBivectorChannelsTests(unittest.TestCase):
         self.assertEqual(self.data["v6_character_norm"], 1)
         self.assertEqual(self.data["v8_character_norm"], 1)
         self.assertEqual(self.data["v6_v8_inner_product"], 0)
+        self.assertEqual(self.data["v6_frobenius_schur_indicator"], 1)
+        self.assertEqual(self.data["v8_frobenius_schur_indicator"], 1)
 
     def test_equivariant_bivector_channels(self):
         self.assertEqual(self.data["v6_multiplicity_in_wedge2_w"], 2)
