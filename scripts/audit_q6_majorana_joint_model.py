@@ -76,8 +76,10 @@ def audit_joint_model():
     for s in syndromes:
         sector_parity=mm(sector_parity,s)
     parity_error=err(fermion_parity,sector_parity)
-    parity_plus_rank=round(sum((sc(0.5,add(I,fermion_parity)))[i][i].real for i in range(64)))
-    parity_minus_rank=round(sum((sc(0.5,add(I,sc(-1,fermion_parity)))[i][i].real for i in range(64)))
+    parity_plus_projector=sc(0.5,add(I,fermion_parity))
+    parity_minus_projector=sc(0.5,add(I,sc(-1,fermion_parity)))
+    parity_plus_rank=round(sum(parity_plus_projector[i][i].real for i in range(64)))
+    parity_minus_rank=round(sum(parity_minus_projector[i][i].real for i in range(64)))
     fixed_parity_sector_count=sum(1 for bits in product((0,1), repeat=5) if ((sum(bits)+1) % 2)==0)
     sector_gamma_comm=max(
         err(add(mm(g,s),sc(-1,mm(s,g))),zero(64))
