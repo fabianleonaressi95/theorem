@@ -24,6 +24,8 @@ on:
       - "research/GEOM_NARESSI_06B_SPLIT_CONIC_LIFT_PASCAL_BRIANCHON.md"
       - "research/GEOM_NARESSI_06C_QUADRIC_TOPOLOGY_TRANSITION.md"
       - "research/GEOM_NARESSI_06D_ORIENTATION_TRANSPORT_CHIROTOPE.md"
+      - "research/GEOM_NARESSI_06E_MOBIUS_MAJORANA_Q6_INTERTWINER.md"
+      - "scripts/audit_geom_naressi_06e_spin_lift.py"
       - "scripts/audit_geom_naressi_06_double_oriented_infinity.py"
       - "scripts/audit_geom_naressi_06b_split_conic.py"
       - "scripts/audit_geom_naressi_06c_quadric_transition.py"
