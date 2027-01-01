@@ -85,7 +85,16 @@ The channel exchange S is a different operation: it interchanges the two three-d
 - a diagonal C2 action D_M on the two Majorana channels;
 - an orientation-compensated channel exchange S whose square is -I_6 and whose induced action on Q is C2.
 
-They do **not** yet prove that the geometric C2 is represented by S rather than D_M, or by a product of the two. A canonical identification requires a specified map from ocular left/right labels to the Majorana channel labels and a rule for how the local 3-frame is transported during the swap.
+A natural candidate, once the same T306 frame identification O is used on both channels, is the product
+E_0=D_M S_0=[[0,M],[M,0]].
+It satisfies E_0^2=I_6 and det(E_0)=-1: it is an involutive Pin-type lift of the eye exchange on the two channels. Its orientation-compensated version
+E=D_M S=[[0,M],[-M,0]]
+satisfies E^2=-I_6 and det(E)=+1. Moreover,
+E_0 J_Q E_0^{-1}=-J_{M Q^T M^{-1}},
+E J_Q E^{-1}=J_{M Q^T M^{-1}}.
+For Q=I, E_0 reverses J_I while E preserves it. Since M=M^{-1}=M^T, the induced map Q -> M Q^T M is an involution. Thus the geometry supplies a concrete candidate C2 action on the channel-pair data; choosing the Pin-type or Spin-type lift amounts to deciding whether the binocular exchange preserves or reverses the chosen complex orientation.
+
+The remaining identification is physiological/geometric rather than matrix-theoretic: we still need to justify that the same T306 frame transport M acts on each Majorana channel when the eyes are exchanged, and whether the physical observer selects the Pin-type or orientation-compensated Spin-type lift.
 
 ## 7. Exact finite audit
 
@@ -118,3 +127,13 @@ This is an exact matrix certificate. The Spin-lift statement follows from the st
 4. Standard Spin/Pin covering theory: Spin is the double cover of SO; Pin is required to lift all of O, including orientation-reversing transformations.
 
 The vision literature motivates the geometric two-view setting; it does not assert the proposed Majorana correspondence. The latter is the mathematical problem isolated here.
+
+
+## 10. Combined geometric/channel exchange (explicit refinement)
+
+Using the same T306 matrix M in both channels, define
+E_0=D_M S_0 and E=D_M S. These are not arbitrary new generators: they are the direct composition of the geometrically derived frame rotation and the corresponding channel exchange. Exact identities are
+E_0^2=I_6, det(E_0)=-1; E^2=-I_6, det(E)=+1,
+E_0 J_Q E_0^{-1}=-J_{M Q^T M^{-1}},
+E J_Q E^{-1}=J_{M Q^T M^{-1}}.
+For Q=I, the first reverses the complex structure and the second preserves it. The two lifts therefore encode the two possible orientation conventions for the channel exchange. The choice is not fixed by the SO(3) tetrahedral rotation alone.
