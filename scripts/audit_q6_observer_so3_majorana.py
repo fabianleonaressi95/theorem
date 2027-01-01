@@ -151,6 +151,7 @@ def so3_data():
     z4 = tensor([Z, I2, I2])
     z5 = tensor([I2, Z, I2])
     z0 = tensor([I2, I2, Z])
+    identity = eye(8)
     pf = sc(-1, mm(mm(z4, z5), z0))
 
     # The SO(3) quadratic Casimir distinguishes a singlet and a vector
