@@ -1,0 +1,56 @@
+# GEOM-BB-32 — Seven local Fano fibres and internal Singer transport
+
+**Parent:** GEOM-BB-30 / PR #2035.  
+**Status:** exact finite construction on the rank-seven cycle-fibre module; extension to the full cubical chain complex remains open.
+
+## 1. Seven disjoint local cycles inside Q6
+
+For each label (i=0,ldots,6), take a 3-cube in the left coordinate block ((0,1,2)), based at the complementary offset encoded by the three bits of (i) in coordinates ((3,4,5)). Let its oriented boundary be (c_i^L).
+
+Apply block exchange to obtain (c_i^R), the corresponding 3-cube boundary in the right coordinate block ((3,4,5)), based at the same bit offset in ((0,1,2)).
+
+Each boundary has six square faces. The seven left supports are pairwise disjoint; the seven right supports are pairwise disjoint; left and right supports are disjoint because they use different coordinate-pair types. Thus the fourteen cycles occupy 84 distinct Q6 squares.
+
+Every (c_i^L,c_i^R) is an integral 2-cycle.
+
+## 2. Local B7-to-Q6 chain map
+
+On the oriented B7 face generators define
+[
+F_2(U_i)=c_i^L,qquad F_2(L_i)=-c_i^R
+quad (i=0,ldots,6),
+]
+and (F_1=0), while (F_0) collapses all B7 vertices to the Q6 origin.
+
+Since all fourteen images are 2-cycles, (F) is an integral chain map. Block exchange sends (c_i^Lleftrightarrow c_i^R), so the map is equivariant under the B7 pole exchange with the corresponding Q6 block exchange.
+
+The B7 fundamental cycle maps to
+[
+F_2(Gamma_{B7})=sum_{i=0}^6(c_i^L-c_i^R),
+]
+a nonzero integral cycle supported on 84 squares. Its reduction modulo two is nonzero because the fourteen supports are disjoint.
+
+This replaces the cap-supported map of GEOM-BB-30 with a facewise assignment on all seven upper and lower Fano-labelled faces.
+
+## 3. Singer transport on the fibre module
+
+Let (E_L=operatorname{span}_{mathbb Z}{c_0^L,ldots,c_6^L}), and similarly (E_R). Define
+[
+P(c_i^L)=c_{i+1pmod 7}^L,qquad
+P(c_i^R)=c_{i+1pmod 7}^R.
+]
+Then (P^7=I), and (P
+e I); since 7 is prime, (P) has exact order seven. It commutes with the left/right block exchange.
+
+Crucially, (P) is an automorphism of the rank-seven cycle-fibre modules (E_L,E_R). It is **not** asserted to be induced by a cubical automorphism of Q6. This is precisely how the construction avoids the GEOM-BB-31 obstruction (7
+mid|operatorname{Aut}_{cub}(Q6)|).
+
+## 4. What is and is not certified
+
+- **EXACT_CERTIFICATE:** seven distinct local upper/lower face images, all integral 2-cycles, pairwise disjoint supports, integral chain-map identities, block-exchange equivariance, nonzero mod-2 fundamental image.
+- **EXACT_CERTIFICATE:** a rank-seven internal fibre transport of exact order seven, commuting with block exchange.
+- **OPEN:** identifying this internal transport with a Singer action on the full B7 chain complex via a specified source representation.
+- **OPEN:** extending (P) from the cycle-fibre modules to a chain automorphism of the full Q6 cubical chain complex.
+- **OPEN:** weighted T386.7 equivariance under Singer, Hodge-Laplacian intertwining, and Cartan-torsion/Q8 obstruction intertwining.
+
+The construction is therefore a local seven-fibre chain map plus an exact internal (C_7) transport, not yet a full geometric equivalence.
