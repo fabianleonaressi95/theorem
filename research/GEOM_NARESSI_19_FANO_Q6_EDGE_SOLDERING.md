@@ -10,7 +10,7 @@ Let \(Q_6=Q_3^A\square Q_3^B\), with vertices \(x=(a,b)\in\{0,1\}^3\times\{0,1\}
 \]
 in the normalized convention. It obeys \(\chi_i(Ja)=-\chi_i(a)\) for \(J(a,b)=(a+(1,1,1),b)\).
 
-Define an edge 1-cochain on the 192 edges in the B-block by
+Define an edge 1-cochain on the 96 edges in the B-block by
 \[
 c_i\big((a,b),(a,b+e_j)\big)=\chi_i(a),\qquad j=0,1,2,
 \]
@@ -82,7 +82,7 @@ What is still not fixed by the present data is the actual identification of the 
 Run the script scripts/audit_naressi_19_fano_q6_edge_soldering.py.
 
 The script checks:
-- all 64 Q6 vertices and 192 B-block edges;
+- all 64 Q6 vertices and 96 B-block edges;
 - exact equality of each edge-incidence Laplacian with \(V_i=D_i\otimes L_B\);
 - J-oddness of all three channels;
 - covariance under all six A-axis permutations;
