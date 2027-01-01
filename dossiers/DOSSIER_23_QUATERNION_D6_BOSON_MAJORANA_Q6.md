@@ -102,7 +102,7 @@ Q_6=(\mathbb Z_2)^6.
 \]
 They preserve Hamming weight and hence the cubical graph structure. The audit enumerates all 64 vertices and checks weight preservation.
 
-This is a concrete six-coordinate Q6 action. It is not yet a proof that this \(D_6\) subgroup is the previously studied Fano/Singer action or that it preserves every additional BBGN structure.
+This is a concrete six-coordinate Q6 action. It is not yet a proof that this \(D_3\) subgroup is the previously studied Fano/Singer action or that it preserves every additional BBGN structure.
 
 ## 5. Relation to Maxwell duality and the optical programme
 
