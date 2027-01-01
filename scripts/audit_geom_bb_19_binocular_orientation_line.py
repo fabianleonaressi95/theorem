@@ -35,8 +35,9 @@ def audit():
         assert det3(U)==eps; det_checks+=1
         rho=tuple(tuple(eps*x for x in row) for row in U)
         assert det3(rho)==1; twist_checks+=1
-        if eps==-1:
-            assert compose(p,p)==identity
+        moved=sum(p[i] != i for i in range(4))
+        if moved==2:
+            assert eps==-1 and compose(p,p)==identity
             transpositions+=1
         for q in S4:
             assert parity(compose(p,q))==parity(p)*parity(q)
