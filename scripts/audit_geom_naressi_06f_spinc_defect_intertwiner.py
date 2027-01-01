@@ -147,6 +147,9 @@ flat=[q for q,k in zip(squares,curv) if k==0]
 bad=[q for q,k in zip(squares,curv) if k==1]
 check(len(edges)==192 and len(squares)==240,"reconstructed cubical Q6 has 192 edges and 240 squares")
 check(len(bad)==5 and len(flat)==235,"selected defect has five non-flat squares and 235 retained flat squares")
+check(all(sum(a[e] for e in q)%2==0 and
+          eq(mat_mul(U,U),Id) for q in flat),
+      "every retained square has trivial Spin-c holonomy")
 path_vertices=[(0,0,0,0,0,0),(1,0,0,0,0,0),(1,1,0,0,0,0),
                (1,1,1,0,0,0),(0,1,1,0,0,0),(0,0,1,0,0,0),
                (0,0,0,0,0,0)]
@@ -167,6 +170,8 @@ check(gm(II,II)==MINUS,"Spin^c determinant of that holonomy equals the Q6 Wilson
 gauge={v:sum((j+1)*v[j] for j in range(N))%2 for v in vertices}
 ag=[a[k]^gauge[u]^gauge[v] for k,(u,v,axis) in enumerate(edges)]
 check(sum(ag[e] for e in loop)%2==loop_parity,"Q6 Wilson character is gauge invariant")
+spin_c_loop_after=U if sum(ag[e] for e in loop)%2 else Id
+check(eq(spin_c_loop_after,spin_c_loop),"Spin-c loop transport is gauge invariant")
 check(all(sum(ag[e] for e in q)%2==sum(a[e] for e in q)%2 for q in squares),
       "all Q6 square curvatures are gauge invariant")
 print("LIMIT: this is a Spin^c representation-theoretic intertwiner candidate.")
