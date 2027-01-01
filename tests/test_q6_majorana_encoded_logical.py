@@ -10,6 +10,7 @@ class TestQ6MajoranaEncodedLogical(unittest.TestCase):
         r=self.result
         self.assertEqual(r["clifford_relations"],"PASS")
         self.assertLess(r["fermion_parity_identity_error"],1e-12)
+        self.assertLess(r["four_majorana_block_parity_error"],1e-12)
         self.assertLess(r["majorana_hermiticity_error"],1e-12)
         self.assertLess(r["majorana_parity_anticommutator_error"],1e-12)
         self.assertEqual(r["fixed_parity_dimension"],32)
