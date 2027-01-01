@@ -128,6 +128,45 @@ def so3_data():
         J[j+3][j] = 1
         J[j][j+3] = -1
     j_comm_errors = [err(mm(A, J), mm(J, A)) for A in actions]
+
+    # Binocular test: allow independent infinitesimal rotations of the two
+    # ordered Majorana triples, then test compatibility with the fixed J_M.
+    # The three diagonal generators are the certified SO(3) action above.
+    so3_basis = []
+    for (p, q) in ((1, 2), (2, 0), (0, 1)):
+        B = zeros(3)
+        B[p][q] = -1
+        B[q][p] = 1
+        so3_basis.append(B)
+
+    def block_action(AL, AR):
+        out = zeros(6)
+        for i in range(3):
+            for j in range(3):
+                out[i][j] = AL[i][j]
+                out[i+3][j+3] = AR[i][j]
+        return out
+
+    diagonal_j_errors = []
+    independent_j_errors = []
+    for AL in so3_basis:
+        for AR in so3_basis:
+            G = block_action(AL, AR)
+            residual = err(mm(G, J), mm(J, G))
+            if AL is AR:
+                diagonal_j_errors.append(residual)
+            else:
+                independent_j_errors.append(residual)
+    # Also test the three corresponding same-axis pairs explicitly.
+    diagonal_j_errors = [
+        err(mm(block_action(B, B), J), mm(J, block_action(B, B)))
+        for B in so3_basis
+    ]
+    independent_j_errors = [
+        err(mm(block_action(so3_basis[i], so3_basis[j]), J),
+            mm(J, block_action(so3_basis[i], so3_basis[j])))
+        for i in range(3) for j in range(3) if i != j
+    ]
     block_errors = []
     for A in actions:
         for i in range(3):
@@ -229,6 +268,16 @@ def so3_data():
         "max_lie_relation_error": max(lie_errors),
         "max_antihermiticity_error": max(hermiticity_errors),
         "max_JM_commutator_error": max(j_comm_errors),
+        "binocular_independent_rotation_test": {
+            "ambient_lie_algebra": "so(3)_L direct_sum so(3)_R",
+            "ambient_dimension": 6,
+            "J_M_compatible_subalgebra": "diagonal so(3)",
+            "compatible_dimension": 3,
+            "diagonal_generator_max_JM_commutator_error": max(diagonal_j_errors),
+            "unequal_axis_pair_min_JM_commutator_error": min(independent_j_errors),
+            "independent_rotations_preserve_fixed_JM": False,
+            "relative_frame_space": "(SO(3)_L x SO(3)_R)/SO(3)_diag is diffeomorphic to SO(3)",
+        },
         "max_same_rotation_on_both_triplets_error": max(block_errors),
         "max_number_conserving_mode_action_error": max(mode_errors),
         "complex_modes_transform_as_real_three_vector": True,
