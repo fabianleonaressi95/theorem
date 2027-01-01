@@ -170,7 +170,7 @@ because \(P_4=+1\) implies \(\gamma_3\gamma_4\) and \(\gamma_5\gamma_6\) have th
 
 Geometrically, a director path from \(n\) to \(-n\) can be realized by a rotation through \(\pi\) about an axis perpendicular to \(n\). This is orientation-preserving in the ambient three-space; it is not the same operation as a single hyperplane reflection. Its natural lift is therefore Spin-even, not necessarily Pin-odd. The candidate \(g=\gamma_3\gamma_4\) is a corresponding \(\pi\)-rotation in one Majorana 2-plane.
 
-**Exact verification:** `scripts/audit_geom_naressi_06e_spin_lift.py` checks the four-Majorana Clifford relations, parity, the square of the Spin lift, and its action as logical \(Z\) on the fixed-parity fibre using Gaussian-integer matrix entries (with the exact half-projector).
+**Exact verification:** `scripts/audit_geom_naressi_06e_spin_lift.py` checks the four-Majorana Clifford relations, parity, the square of the Spin lift, and its action as logical \(Z\) on the fixed-parity fibre using exact Gaussian-integer matrix entries and the unnormalized projector numerator \(I+P_4\), avoiding floating-point arithmetic.
 
 **What remains OPEN:** the Q6 defect cochain of PR #2014 has not yet been shown to select this 2-plane rotation. The loop Wilson sign \(-1\) is a scalar local-system holonomy; identifying it with the above spinorial rotation requires an explicit representation of the defect loop and a path-dependent lift. The chosen Q6 defect is not yet Fano-canonical.
 
