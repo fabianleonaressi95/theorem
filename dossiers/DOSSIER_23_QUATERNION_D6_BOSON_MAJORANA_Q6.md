@@ -1,4 +1,4 @@
-# Dossier 23 — Quaternionic D6, vesica, bosonic quadratures, Majorana and Q6
+# Dossier 23 — Quaternionic D_3, vesica, bosonic quadratures, Majorana and Q6
 
 **Status:** exact finite-dimensional representation audit. This dossier establishes a common finite-group action; it does **not** identify the Clifford and canonical commutation-relation (CCR) algebras, nor does it identify optical spectra with Q6.
 
@@ -48,7 +48,7 @@ Direct multiplication yields
 \[
 R_M^3=I,\quad J_M^2=I,\quad J_MR_MJ_M=R_M^{-1}.
 \]
-These are the defining relations of the dihedral group of order six (isomorphic to \(S_3\)). Both matrices are orthogonal. Consequently they induce automorphisms of \(\mathrm{Cl}(6)\), preserving
+These are the defining relations of the dihedral group of order six, conventionally denoted D_3 (isomorphic to \(S_3\)). Both matrices are orthogonal. Consequently they induce automorphisms of \(\mathrm{Cl}(6)\), preserving
 \(\{\gamma_a,\gamma_b\}=2\delta_{ab}I\).
 
 For
@@ -64,7 +64,7 @@ J_M n_j J_M^{-1}=1-n_j.
 \]
 This is an exact particle-hole transformation on the three fermionic modes.
 
-## 3. The same D6 representation on bosonic quadratures
+## 3. The same D_3 representation on bosonic quadratures
 
 Let \(y=(q_1,q_2,q_3,p_1,p_2,p_3)^T\), with canonical symplectic matrix
 \[
@@ -90,7 +90,7 @@ J_B^T\Omega_0J_B=-\Omega_0.
 \]
 Also \(R_B^3=J_B^2=I\) and \(J_BR_BJ_B=R_B^{-1}\).
 
-Thus the **same abstract D6 representation** is realized on the six Majorana directions and on three bosonic canonical modes. The cyclic generator is symplectic. The reflection/pair-exchange generator is anti-symplectic. On a bosonic Hilbert space, an anti-symplectic transformation is implemented antiunitarily (complex conjugation reverses \(i\)); it is not an ordinary unitary canonical transformation.
+Thus the **same abstract D_3 representation** is realized on the six Majorana directions and on three bosonic canonical modes. The cyclic generator is symplectic. The reflection/pair-exchange generator is anti-symplectic. On a bosonic Hilbert space, an anti-symplectic transformation is implemented antiunitarily (complex conjugation reverses \(i\)); it is not an ordinary unitary canonical transformation.
 
 This is the key compatibility result. It does not map Majorana operators to bosonic operators and does not turn fermions into bosons: it identifies their finite-group representation after choosing the stated Darboux coordinates.
 
@@ -106,7 +106,7 @@ This is a concrete six-coordinate Q6 action. It is not yet a proof that this \(D
 
 ## 5. Relation to Maxwell duality and the optical programme
 
-The quaternionic/D6 construction supplies an internal symmetry candidate. Maxwell duality is a separate transformation on electromagnetic fields. In vacuum, with a consistent normalization, it rotates \(E\) and \(cB\); in a material, a general dispersive tensor \(\varepsilon_{ij}(\omega)\) (and permeability/magnetoelectric response where present) need not preserve that duality.
+The quaternionic/D_3 construction supplies an internal symmetry candidate. Maxwell duality is a separate transformation on electromagnetic fields. In vacuum, with a consistent normalization, it rotates \(E\) and \(cB\); in a material, a general dispersive tensor \(\varepsilon_{ij}(\omega)\) (and permeability/magnetoelectric response where present) need not preserve that duality.
 
 The optical chain remains
 \[
@@ -140,7 +140,7 @@ python tests/q6_quaternion_d6_boson_majorana.py
 \`\`\`
 The script uses only the Python standard library and checks:
 - \(q_*^3=-1\) and the cyclic quaternion conjugation;
-- the D6 relations on the Majorana six-vector;
+- the D_3 relations on the Majorana six-vector;
 - orthogonality and the induced Clifford/CAR preservation;
 - \(a_j\mapsto ia_j^\dagger\);
 - the intertwiner \(T\) to bosonic quadratures;
@@ -150,7 +150,7 @@ The script uses only the Python standard library and checks:
 **Epistemic status**
 - **PROVED / EXACT CERTIFICATE:** the finite-dimensional matrix identities above, including the bosonic anti-symplectic reflection and the Q6 vertex action.
 - **PROVED:** the fourth photon momentum moment is symmetric and trace-free under the stated assumptions.
-- **OPEN:** identification of this D6 subgroup with the Fano/Singer action and compatibility with the full BBGN construction.
+- **OPEN:** identification of this D_3 subgroup with the Fano/Singer action and compatibility with the full BBGN construction.
 - **OPEN:** an intertwiner between Maxwell duality and the Majorana particle-hole operation.
 - **OPEN:** extraction of stable opponent pairs from measured CIE spectra and dispersive dielectric tensors.
 - **NOT CLAIMED:** a boson-fermion algebra isomorphism, a physical RGB–Majorana identification, or a derivation of QCD.
@@ -158,6 +158,6 @@ The script uses only the Python standard library and checks:
 ## References and data entry points
 
 - CIE, *Colorimetry*, CIE 15:2018, and official CIE colour-matching-function datasets.
-- CIE standard illuminants (including D65): official CIE datasets.
+- CIE standard illuminants (including D_35): official CIE datasets.
 - Standard quaternionic double cover \(SU(2)\to SO(3)\), and the Clifford/Spin representation theory.
 - Canonical commutation relations and the symplectic/metaplectic representation; anti-symplectic maps are implemented antiunitarily.
