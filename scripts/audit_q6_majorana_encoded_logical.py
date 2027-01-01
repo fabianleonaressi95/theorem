@@ -25,9 +25,12 @@ def audit_encoded_logical():
     I=eye(64)
     gammas=[]
     # Standard six-generator JW frame on qubits x4,x5,x0 (indices 3,4,5).
-    for k in range(3,6):
+    for k in range(3):
         for mid in (X,Y):
-            factors=[I2]*k+[mid]+[I2]*(5-k)
+            factors=[I2]*6
+            for j in range(k):
+                factors[3+j]=Z
+            factors[3+k]=mid
             gammas.append(tensor(factors))
     cliff=[]
     for i in range(6):
