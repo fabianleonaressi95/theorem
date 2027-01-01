@@ -99,11 +99,21 @@ def audit():
         *[right_cycles[(i + 1) % 7] for i in range(7)]
     )
 
-    # The source Singer permutation rotates U_i and L_i in parallel.
+    # The Singer generator is an actual chain automorphism of the B7
+    # bipyramid: it fixes both poles and cyclically rotates the heptagonal
+    # equator, its three edge families, and both face families.
+    r0 = sp.eye(9)
+    r1 = sp.zeros(21, 21)
     r2 = sp.zeros(14, 14)
     for i in range(7):
+        r0[2 + (i + 1) % 7, 2 + i] = 1
+        for offset in (0, 7, 14):
+            r1[offset + (i + 1) % 7, offset + i] = 1
         r2[(i + 1) % 7, i] = 1
         r2[7 + (i + 1) % 7, 7 + i] = 1
+    assert b1 * r1 == r0 * b1
+    assert b2 * r2 == r1 * b2
+    assert r0**7 == sp.eye(9) and r1**7 == sp.eye(21)
     assert r2**7 == sp.eye(14)
     assert s2 * f2 == f2 * j2  # independent pole/block exchange
 
@@ -134,7 +144,7 @@ def audit():
         "squares_per_cycle": 6,
         "pairwise_disjoint_cycle_supports": 105,
         "all_cycle_boundary_checks": 14,
-        "singer_transport": {
+        "singer_transport": {\n            "source_B7_chain_action": "EXACT_CERTIFICATE",\n            "source_chain_map_identities": 2,\n            "source_generator_seventh_power": True,
             "module_rank": 7,
             "matrix": "cyclic permutation e_i -> e_(i+1 mod 7)",
             "seventh_power_identity": True,
