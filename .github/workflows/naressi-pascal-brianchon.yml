@@ -18,6 +18,8 @@ on:
       - "research/GEOM_NARESSI_04_SINGER_CARTAN_B7_COMPARISON.md"
       - "research/GEOM_NARESSI_05_FANO_PERMUTATION_FOURIER.md"
       - "research/GEOM_NARESSI_06_CONIC_TANGENT_SECTOR.md"
+      - "research/GEOM_NARESSI_07_BGTD_SINGER_CHARACTER_TWISTS.md"
+      - "scripts/audit_naressi_07_bgtd_singer_twists.py"
       - ".github/workflows/naressi-pascal-brianchon.yml"
   pull_request:
     paths:
@@ -57,3 +59,4 @@ jobs:
           python scripts/audit_naressi_04_finite_group_obstruction.py
           python scripts/audit_naressi_05_fano_permutation_fourier.py
           python scripts/audit_naressi_06_conic_tangent_sector.py
+          python scripts/audit_naressi_07_bgtd_singer_twists.py
