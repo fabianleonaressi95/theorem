@@ -175,8 +175,7 @@ and the positive semidefinite coupling
 \[
 K_Z=EE^T\succeq0.
 \]
-For a genuine double-eye modal basis, the joint pupil modes are tensor products
-\(Z_{\nu_L}\otimes Z_{\nu_R}\); the two modal transports act on their respective factors. Equivariance requires the measured coefficient maps to intertwine the local cocycle actions. Then \(K_Z\) transforms by the induced permutation representation on Q6 states, and invariance is a testable matrix identity.
+Double Zernike is pupil-coordinate × field-coordinate expansion **within each optical channel**. The binocular construction therefore retains two separate coefficient tensors \(C^L_{\alpha\beta}\) and \(C^R_{\alpha\beta}\), one for each eye; it does not identify Double Zernike with a left-pupil × right-pupil tensor product. A calibrated cross-eye modal transport \(T_{DZ}:V_R\to V_L\) is then required before residuals can be compared. Equivariance requires the measured coefficient maps and this transport to intertwine the local cocycle actions. The precise metric Gram kernel and covariance law are specified in GEOM-BB-18.
 
 Three cautions are essential:
 1. Zernike counts through radial order \(N\) are \((N+1)(N+2)/2\), giving 3, 6, 10, 15, 21 for \(N=1,2,3,4,5\); there is no natural seven-mode truncation.
