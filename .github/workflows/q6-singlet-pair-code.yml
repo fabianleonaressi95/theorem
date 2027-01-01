@@ -1,5 +1,5 @@
 name: Q6 parity-mixed singlet-pair code audit
-# GEOM-BB-19: full Fano/Singer line cocycle and BBGN torsion audit
+# GEOM-BB-20: full Fano/Singer line cocycle and BBGN torsion audit
 
 on:
   push:
@@ -10,16 +10,20 @@ on:
       - "scripts/audit_q6_singlet_pair_code.py"
       - "scripts/audit_q6_binocular_hodge_fano_torsion.py"
       - "scripts/audit_q6_binocular_discrete_fano_transport.py"
+      - "scripts/audit_q6_double_zernike_equivariance.py"
+      - "scripts/audit_q6_binocular_dz_projection.py"
       - "scripts/audit_q6_cubical_fano_v4_connection.py"
+      - "scripts/audit_q6_quaternion_q8_central_bianchi.py"
       - "research/Q6_BINOCULAR_HODGE_FANO_BBGN_TORSION.md"
       - "research/GEOM_BB_17_BINOCULAR_FANO_HODGE_BBGN_CONNECTION.md"
       - "research/GEOM_BB_18_DISCRETE_BINOCULAR_FANO_TRANSPORT.md"
+      - "research/GEOM_BB_18_DOUBLE_ZERNIKE_FANO_EQUIVARIANCE.md"
+      - "research/GEOM_BB_19_GEOMETRIC_CALIBRATED_BINOCULAR_DZ_TRANSPORT.md"
       - "research/GEOM_BB_19_FANO_V4_CUBICAL_BIANCHI_Q6.md"
+      - "research/GEOM_BB_20_QUATERNION_Q8_CENTRAL_BIANCHI_Q6.md"
       - "tests/test_q6_singlet_pair_code.py"
       - "tests/test_q6_binocular_discrete_fano_transport.py"
       - "tests/test_q6_cubical_fano_v4_connection.py"
-      - "scripts/audit_q6_quaternion_q8_central_bianchi.py"
-      - "research/GEOM_BB_20_QUATERNION_Q8_CENTRAL_BIANCHI_Q6.md"
       - "tests/test_q6_quaternion_q8_central_bianchi.py"
       - ".github/workflows/q6-singlet-pair-code.yml"
   workflow_dispatch:
@@ -40,7 +44,11 @@ jobs:
         run: python scripts/audit_q6_binocular_hodge_fano_torsion.py
       - name: Run discrete binocular Fano transport audit
         run: python scripts/audit_q6_binocular_discrete_fano_transport.py
-      - name: Run full Q6 cubical Fano-V4 connection audit
+      - name: Run Double-Zernike Fano equivariance audit
+        run: python scripts/audit_q6_double_zernike_equivariance.py
+      - name: Run binocular Double-Zernike projection audit
+        run: python scripts/audit_q6_binocular_dz_projection.py
+      - name: Run Q6 cubical Fano-V4 connection audit
         run: python scripts/audit_q6_cubical_fano_v4_connection.py
       - name: Run quaternionic Q8 lift and central Bianchi audit
         run: python scripts/audit_q6_quaternion_q8_central_bianchi.py

@@ -1,4 +1,3 @@
-# GEOM-BB-20 regression family: quaternionic lift is audited in its dedicated test module.
 import unittest
 
 from scripts.audit_q6_cubical_fano_v4_connection import audit
