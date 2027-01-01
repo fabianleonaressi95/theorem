@@ -1,4 +1,4 @@
-# GEOM-NARESSI-06E — Möbiusons, Majorana, Q6 and the parity-lift obstruction
+# GEOM-NARESSI-06E — Möbiusons, Majorana, Q6 and the Spin^c intertwiner
 
 **Role:** synthesis dossier across the existing Naressi geometry and Q6/Majorana work.  
 **No new physical identification is assumed.** This dossier records exact algebraic bridges, their limits, and the next intertwiner that must be constructed.
@@ -174,7 +174,76 @@ Geometrically, a director path from \(n\) to \(-n\) can be realized by a rotatio
 
 **What remains OPEN:** the Q6 defect cochain of PR #2014 has not yet been shown to select this 2-plane rotation. The loop Wilson sign \(-1\) is a scalar local-system holonomy; identifying it with the above spinorial rotation requires an explicit representation of the defect loop and a path-dependent lift. The chosen Q6 defect is not yet Fano-canonical.
 
-## 8. Immediate obstruction test and remaining alternatives
+## 8. Exact Spin^c lift of the certified Q6 defect character
+
+The previous Spin candidate can now be completed at the representation level. The key is to distinguish Spin from Spin^c rather than forcing the order-two defect generator to lift to an order-two element of Spin.
+
+Let
+\\[
+g=\\gamma_3\\gamma_4\\in\\mathrm{Spin}(6),\\qquad g^2=-1,
+\\]
+and let
+\\[
+R=\\operatorname{Ad}_g=\\operatorname{diag}(-1,-1,1,1,1,1)\\in SO(6).
+\\]
+Thus R is a pi rotation in the (3,4)-plane and has order two. Its Spin lift g has order four.
+
+Recall
+\\[
+\\mathrm{Spin}^c(6)=
+(\\mathrm{Spin}(6)\\times U(1))/\\{(1,1),(-1,-1)\\}.
+\\]
+The class
+\\[
+\\widehat R=[g,i]
+\\]
+has order two, because
+\\[
+[g,i]^2=[g^2,i^2]=[-1,-1]=[1,1].
+\\]
+Its determinant character is
+\\[
+\\det_{Spin^c}([s,z])=z^2,
+\\qquad
+\\det_{Spin^c}(\\widehat R)=i^2=-1.
+\\]
+Therefore the original Z2 Wilson sign is exactly the determinant character of this Spin^c lift.
+
+On spinors, the Spin^c representation acts by z times the Spin representation. Hence
+\\[
+\\rho_{Spin^c}(\\widehat R)=i\\rho_{Spin}(g)
+=i\\gamma_3\\gamma_4=U_Z.
+\\]
+This is a genuine order-two unitary on the spinor fibre, not a bare Spin element. It commutes with the four-Majorana parity P4 and, on P4=+1, the exact Clifford identity gives
+\\[
+U_Z=Z_M=i\\gamma_5\\gamma_6.
+\\]
+Consequently the logical two-dimensional fibre decomposes into one trivial and one sign line for the defect generator. The one-dimensional sign line is the -1 eigenspace of Z_M. Under the existing Q6-to-CSS convention Z_M maps to -Z_L.
+
+### Edgewise transport of the actual Q6 cochain
+
+Let a be the specific F2 edge cochain of PR #2014 on the retained defect complement K_flat. Assign to each oriented edge e the Spin^c transport
+\\[
+\\mathcal U_e=\\widehat R^{a(e)}.
+\\]
+Because \\widehat R^2=1 in Spin^c, reversing an edge gives the same inverse transport. On every retained square q, delta a(q)=0, so its Spin^c holonomy is identity. Along the certified six-edge generator C,
+\\[
+\\prod_{e\\in C}\\mathcal U_e
+=\\widehat R^{\\langle a,C\\rangle}
+=\\widehat R,
+\\]
+since \\(\\langle a,C\\rangle=1\\). Applying the determinant character gives
+\\[
+\\det_{Spin^c}\\left(\\prod_{e\\in C}\\mathcal U_e\\right)
+=(-1)^{\\langle a,C\\rangle}=-1=W(C).
+\\]
+This is the desired representation-theoretic intertwining: the discrete defect character is the determinant character of the Spin^c transport, while its spinor action restricts to the Q6 logical Z operation. Gauge changes a -> a+delta lambda alter edge representatives but leave retained-square curvature and closed-loop holonomy unchanged.
+
+The exact standard-library audit is `scripts/audit_geom_naressi_06f_spinc_defect_intertwiner.py`. It uses Gaussian-integer pairs (no floating-point matrix arithmetic), reconstructs the actual 64-vertex cubical Q6 defect and its six-edge generator, checks the five removed non-flat squares and 235 retained flat squares, verifies gauge invariance, the Spin^c order-two quotient relation, determinant Wilson sign, parity preservation, and the one-dimensional sign eigenspace in the fixed-parity logical fibre.
+
+**Scope:** this closes the algebraic lift for the particular defect and the selected Majorana 2-plane. It does not yet prove that this defect/plane is canonical or Fano-equivariant, nor that it is the unique geometric transport selected by the full Naressi construction. It also does not establish a physical liquid-crystal realization or a DQI circuit implementation.
+
+## 9. Immediate obstruction test and remaining alternatives
 
 The one-Majorana reflection lift still fails the fixed-parity requirement because it is odd. The even two-Majorana Spin lift supplies a concrete candidate, but its Spin representative has square \(-I\), while its phase-adjusted logical gate has square \(+I\). This is the central extension/phase issue that the intertwiner must resolve.
 
@@ -183,10 +252,10 @@ Remaining possibilities are:
 - **Parity-doubled fibre:** retain both parity sectors and let a Pin-odd operation exchange them.
 - **Observable-only action:** first establish an automorphism of the even bivector/Pauli algebra, without claiming a physical unitary on the fixed-parity fibre.
 
-## 9. Epistemic ledger
+## 10. Epistemic ledger
 
 - **PROVED / EXACT_CERTIFICATE:** six-Majorana Clifford algebra and 15 bivectors; exact \(su(3)\) Fock representation; the stated Q6 defect-complement \(H_1(\mathbb F_2)=\mathbb F_2\) and Wilson sign; the parity-fixed rank-two Q6 fibres and their CSS Pauli images; the stated \(SU(2)_{23}\) action on the \(x_4=0\) fibres.
 - **PROVED algebraically:** a one-Majorana Pin reflection is parity-odd; its twisted-adjoint action flips exactly the five bivectors containing that Majorana index; an even two-vector lift preserves parity but can square to the central \(-1\).
-- **OPEN:** canonical/Fano-equivariant defect; physical nematic Möbiuson identification; a common Pin/Spin lift compatible with the Q6 logical fibre; a unitary intertwiner and exact logical holonomy; DQI circuit realization and 900-resource bijection; physical zero modes or topological protection.
+- **OPEN:** canonical/Fano-equivariant defect and Majorana 2-plane; uniqueness of the Spin^c lift from the Naressi geometry; physical nematic Möbiuson identification; DQI circuit realization and 900-resource bijection; physical zero modes or topological protection.
 
-**Conclusion:** the strongest new statement is a precise obstruction, not an identification: the natural Pin reflection lift of the nematic sign exchanges Majorana parity sectors, whereas the existing Q6 logical qubit is defined inside a fixed-parity fibre. Any successful Möbiuson–Majorana–Q6 construction must resolve this mismatch explicitly.
+**Conclusion:** the parity obstruction for a one-Majorana Pin reflection is real, but the selected Q6 defect character now has an explicit Spin^c lift. Its determinant character is the certified Wilson sign, and its spinor action is the existing logical \\(Z_M\\) on the fixed-parity fibre. The algebraic bridge is therefore **EXACT_CERTIFICATE for this chosen defect and plane**; canonicality, Fano equivariance and DQI realization remain OPEN.
