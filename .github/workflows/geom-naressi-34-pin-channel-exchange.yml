@@ -1,0 +1,32 @@
+name: GEOM-NARESSI-34 Pin channel exchange and parity obstruction
+
+on:
+  push:
+    branches: [research/geom-naressi-34-pin-channel-exchange-v01]
+    paths:
+      - "research/GEOM_NARESSI_34_PIN_CHANNEL_EXCHANGE_PARITY_OBSTRUCTION.md"
+      - "scripts/audit_geom_naressi_34_pin_channel_exchange.py"
+      - "tests/test_geom_naressi_34_pin_channel_exchange.py"
+      - ".github/workflows/geom-naressi-34-pin-channel-exchange.yml"
+  pull_request:
+    paths:
+      - "research/GEOM_NARESSI_34_PIN_CHANNEL_EXCHANGE_PARITY_OBSTRUCTION.md"
+      - "scripts/audit_geom_naressi_34_pin_channel_exchange.py"
+      - "tests/test_geom_naressi_34_pin_channel_exchange.py"
+      - ".github/workflows/geom-naressi-34-pin-channel-exchange.yml"
+  workflow_dispatch:
+
+jobs:
+  exact-pin-parity-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install exact algebra dependency
+        run: python -m pip install sympy
+      - name: Run exact audit
+        run: python scripts/audit_geom_naressi_34_pin_channel_exchange.py
+      - name: Run regression tests
+        run: python -m unittest tests.test_geom_naressi_34_pin_channel_exchange -v
