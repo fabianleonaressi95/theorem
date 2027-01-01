@@ -301,3 +301,25 @@ VY_jV^\dagger=iE_jS_j=-iS_jE_j,
 so the canonical \(X^{x}Z^{z}\) coefficient is \(-i\) (phase exponent 3
 modulo 4), not \(+i\). The logical-coordinate convention is unchanged:
 \(VY_0V^\dagger=iX_LZ_L\). The transport audit records this sign explicitly.
+
+
+## The factor 15 as Q6 coordinate-plane orientations
+
+With the Clifford frame indexed in the same chosen order as the Q6 source axes
+\((x_1,x_2,x_3,x_4,x_5,x_0)\), the 15 bivectors are indexed by
+\[
+\{(i,j):1\leq i<j\leq6\}.
+\]
+The cubical six-cube also has exactly 15 coordinate-plane *orientation types*,
+one for each unordered pair of axes; each orientation type has 16 translated
+square faces. Thus there is an exact frame-relative bijection between the
+15 Majorana bivector labels and the 15 Q6 coordinate-plane orientation labels.
+
+This gives a meaningful algebraic interpretation of the factor 15 in
+\(5\times12\times15\): it is the bivector/orientation count, not just
+\(\binom62\) written numerically. But the bijection is relative to the
+chosen ordered Clifford frame. It is not yet a proof that each transported
+bivector acts on the corresponding geometric square cells, preserves their
+incidence data, or is equivariant under the full cubical automorphism group.
+In particular, it does not yet turn the 15 orientation types into a
+canonical resource map for DQI.
