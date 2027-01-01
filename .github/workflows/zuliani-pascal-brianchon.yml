@@ -13,7 +13,9 @@ on:
   pull_request:
     paths:
       - "scripts/audit_zuliani_pascal_brianchon.py"
+      - "scripts/audit_zuliani_singer_conic.py"
       - "research/GEOM_ZULIANI_01_PASCAL_BRIANCHON_BOUNDARY.md"
+      - "research/GEOM_ZULIANI_02_SINGER_CONIC_OBSTRUCTION.md"
       - ".github/workflows/zuliani-pascal-brianchon.yml"
   workflow_dispatch:
 
