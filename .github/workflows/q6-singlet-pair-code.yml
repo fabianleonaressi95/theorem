@@ -11,6 +11,9 @@ on:
       - "scripts/audit_q6_binocular_discrete_fano_transport.py"
       - "scripts/audit_q6_double_zernike_equivariance.py"
       - "scripts/audit_q6_binocular_dz_projection.py"
+      - "scripts/audit_q6_cubical_fano_v4_connection.py"
+      - "research/GEOM_BB_19_FANO_V4_CUBICAL_BIANCHI_Q6.md"
+      - "tests/test_q6_cubical_fano_v4_connection.py"
       - "research/Q6_BINOCULAR_HODGE_FANO_BBGN_TORSION.md"
       - "research/GEOM_BB_17_BINOCULAR_FANO_HODGE_BBGN_CONNECTION.md"
       - "research/GEOM_BB_18_DISCRETE_BINOCULAR_FANO_TRANSPORT.md"
@@ -41,5 +44,7 @@ jobs:
         run: python scripts/audit_q6_double_zernike_equivariance.py
       - name: Run binocular Double-Zernike projection audit
         run: python scripts/audit_q6_binocular_dz_projection.py
+      - name: Run Q6 cubical Fano-V4 connection audit
+        run: python scripts/audit_q6_cubical_fano_v4_connection.py
       - name: Run regression tests
-        run: python -m unittest tests.test_q6_singlet_pair_code tests.test_q6_binocular_discrete_fano_transport -v
+        run: python -m unittest tests.test_q6_singlet_pair_code tests.test_q6_binocular_discrete_fano_transport tests.test_q6_cubical_fano_v4_connection -v
