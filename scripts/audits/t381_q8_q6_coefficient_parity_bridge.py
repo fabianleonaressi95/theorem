@@ -6,6 +6,14 @@ The coefficient reduction is defined only on the T380/T381 axial lattice
 cancellation pairings, not a local cochain map on individual faces.
 """
 from fractions import Fraction
+from pathlib import Path
+import sys
+
+# When executed as `python scripts/audits/...py`, Python places only this
+# nested directory on sys.path. Add the repository root for `scripts.*` imports.
+REPO_ROOT = Path(__file__).resolve().parents[2]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
 
 from scripts.audits.t381_fano_singer_torsion_reduction import audit as t381_audit
 from scripts.audit_q6_q8_simplicial_subdivision_transgression import audit as q6_audit
