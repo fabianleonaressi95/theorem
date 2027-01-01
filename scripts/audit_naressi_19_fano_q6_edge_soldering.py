@@ -15,7 +15,7 @@ def edges_B():
         for j in (3,4,5):
             if x[j]==0:
                 y=list(x); y[j]=1; out.append((x,tuple(y),j))
-    assert len(out)==192
+    assert len(out)==96
     return out
 EDGES=edges_B()
 def laplacian_from_weights(weights):
@@ -35,11 +35,11 @@ def expected_V(i):
 def mat_eq(A,B):
     return all(A[i][j]==B[i][j] for i in range(len(A)) for j in range(len(A)))
 def run():
-    assert len(V)==64 and len(EDGES)==192
+    assert len(V)==64 and len(EDGES)==96
     channels=[]
     for i in range(3):
         c={(x,y):chi(x,i) for x,y,j in EDGES}
-        assert len(c)==192 and set(c.values())=={F(-1),F(1)}
+        assert len(c)==96 and set(c.values())=={F(-1),F(1)}
         assert mat_eq(laplacian_from_weights(c),expected_V(i))
         assert all(chi(J(x),i)==-chi(x,i) for x in V)
         channels.append(c)
@@ -57,7 +57,7 @@ def run():
         if sum(x[:3])%2==0:
             pair_reps[x]=sum(1 if x[i]==0 else -1 for i in range(3))
     assert len(pair_reps)==32 and set(pair_reps.values())=={-3,-1,1,3}
-    print("PASS: 64 vertices and 192 B-block edges enumerated exactly.")
+    print("PASS: 64 vertices and 96 B-block edges enumerated exactly.")
     print("PASS: each coframe channel chi_i=2*x_i-1 defines an exact edge 1-cochain.")
     print("PASS: weighted incidence Laplacian equals V_i=D_i tensor L_B for i=0,1,2.")
     print("PASS: all three conductance channels are J-odd.")
