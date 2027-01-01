@@ -126,6 +126,23 @@ def audit():
     assert p14**7 == sp.eye(14)
     # No extension of this operator to all 240 square generators is claimed.
 
+    # T386.7 weighted/sheaf coordinates.  If T_k=A_k^{-1} is the
+    # diagonal gauge and F^wt_k=F_k T_k, the Singer action on weighted
+    # coordinates is the conjugate R^wt_k=T_k^{-1} R_k T_k.
+    # It is not assumed to be the bare permutation matrix.
+    a0, a1, a2 = gauges
+    t0, t1, t2 = a0.inv(), a1.inv(), a2.inv()
+    rw0 = t0.inv() * r0 * t0
+    rw1 = t1.inv() * r1 * t1
+    rw2 = t2.inv() * r2 * t2
+    assert d0.T * rw1 == rw0 * d0.T
+    assert d1.T * rw2 == rw1 * d1.T
+    fw2 = f2 * t2
+    assert fw2 * rw2 == fw2 * p14
+    assert rw0**7 == sp.eye(9)
+    assert rw1**7 == sp.eye(21)
+    assert rw2**7 == sp.eye(14)
+
     # Fundamental B7 cycle maps to a nonzero integral cycle with 84 squares.
     gamma = sp.ones(14, 1)
     image = f2 * gamma
@@ -152,7 +169,12 @@ def audit():
             "seventh_power_identity": True,
             "exact_order": 7,
             "acts_on": "rank-seven cycle-fibre module only",
-            "not_a_cubical_base_automorphism": True
+            "not_a_cubical_base_automorphism": True,
+            "T386_7_weighted_action": "EXACT_CERTIFICATE",
+            "weighted_action_formula": "R_weighted = T^{-1} R T",
+            "weighted_chain_intertwining_identities": 2,
+            "weighted_B7_Q6_fibre_intertwining": True,
+            "bare_unweighted_permutation_is_not_assumed": True
         },
         "b7_q6_map": {
             "integral_chain_map": "EXACT_CERTIFICATE",
@@ -164,8 +186,8 @@ def audit():
         "open": [
             "Singer covariance of the full B7 chain complex with a specified source action",
             "extension of fibre transport to a chain automorphism of the full Q6 cubical complex",
-            "weighted T386.7 equivariance under Singer",
-            "Hodge and Cartan-torsion intertwining"
+            "Hodge-Laplacian intertwining",
+            "Cartan-torsion/Q8 obstruction cochain intertwining"
         ]
     }
 
