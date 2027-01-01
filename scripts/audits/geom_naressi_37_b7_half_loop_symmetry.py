@@ -74,7 +74,7 @@ def main():
     minus_rank=int(round(np.trace((np.eye(4)-A)/2))) if A_invol<1e-6 else None
     result={
       "audit":"GEOM_NARESSI_37_B7_HALF_LOOP_SYMMETRY",
-      "status":"NUMERIC symmetry/holonomy diagnostic; not a Majorana identification",
+      "status":"NUMERIC NO-GO for the cell-only lift with identity local-fibre action; not a Majorana identification",
       "geometric_map":"(x,y,z)->(x,-y,-z), A<->B, v_i->v_(6-i)",
       "cochain_action":"vertices and faces preserve orientation; e_i reverses sign; a_i<->b_(6-i)",
       "S_square_error":involution_error,
@@ -93,7 +93,8 @@ def main():
       "minus_eigenspace_rank_if_involution":minus_rank,
       "interpretation":[
        "This tests the geometrically defined proper half-turn, not a freely selected logical Pauli.",
-       "The candidate rank-two splitting is valid only if the family covariance and induced involution checks pass.",
+       "The tested cell-only lift fails family covariance and does not preserve the rank-four kernel.",
+       "A nontrivial local coframe/fibre action has not been derived or tested; this result does not rule out such a corrected lift.",
        "Even a rank-two eigenspace is not identified with the Majorana logical doublet without an independent intertwiner."
       ]
     }
