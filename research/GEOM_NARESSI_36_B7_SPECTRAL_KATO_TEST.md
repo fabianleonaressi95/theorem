@@ -13,7 +13,7 @@ where tau_eq and tau_apex are the two deformation directions already used in the
 
 ## 2. Measurements
 
-At 97 equally spaced samples: diagonalize the actual symmetric 88x88 operator; isolate the four eigenvectors in the zero cluster; record the smallest nonzero absolute eigenvalue; compute adjacent-subspace overlap singular values; parallel-transport an orthonormal frame using the polar factor of the overlap (discrete Kato transport); compute the resulting 4x4 loop holonomy and check orthogonality and endpoint projector closure.
+At 385 equally spaced samples (384 subdivisions): diagonalize the actual symmetric 88x88 operator; isolate the four eigenvectors in the zero cluster; record the smallest nonzero absolute eigenvalue; compute adjacent-subspace overlap singular values; parallel-transport an orthonormal frame using the polar factor of the overlap (discrete Kato transport); compute the resulting 4x4 loop holonomy and check orthogonality and endpoint projector closure.
 
 This tests a rank-four index sector. It does **not** identify that sector with the rank-two logical Majorana doublet.
 
