@@ -90,3 +90,14 @@ Run:
 `python scripts/audit_geom_naressi_26_defect_logical_restriction.py`
 
 The dependency-free exact test checks all four odd active configurations, the two logical basis loops, the opposite-parity comparison, and the resulting (2\times2) matrices.
+
+
+## 7. Literature cross-check
+
+1. H. Zhao, J.-S. B. Tai, J.-S. Wu, et al., “Liquid crystal defect structures with Möbius strip topology,” *Nature Physics* 19, 451–459 (2023), DOI: [10.1038/s41567-022-01851-1](https://doi.org/10.1038/s41567-022-01851-1). The experimental/numerical object is a three-dimensional nonpolar director texture with a 180-degree twist wall co-assembled with singular vortex/disclination lines; the authors reconstruct the director and minimize a Landau–de Gennes free energy. This supports treating the Möbiuson as a field configuration with energetic and singular-core data, not merely as a Z2 edge cocycle.
+2. “Engineered platforms for topological superconductivity and Majorana zero modes,” *Nature Reviews Materials* (2021), DOI: [10.1038/s41578-021-00336-6](https://doi.org/10.1038/s41578-021-00336-6). Its Majorana-braiding discussion derives an exchange unitary from actual Hermitian zero-mode operators, parity conservation and a maintained ground-state degeneracy. A nematic director loop or a graph Wilson sign alone does not meet those hypotheses and does not establish a Majorana braid or protected gate.
+3. The user's PR #2011 dossier itself explicitly records that no Hamiltonian with `[H,gamma_i]=0`, spatial localization, superconducting gap, braiding, or topological protection has been constructed. The present restriction result is consistent with that scope limit.
+
+## 8. Interpretive consequence
+
+The exact result is not “the Möbiuson is the identity.” It is narrower: **this particular PR #2014 defect cochain, when restricted to the PR #2013 (P_f=+1, x_4=0) logical doublet using the published coordinate convention, has trivial holonomy**. A physical Möbiuson could still induce other transport after a director-field connection and a parity-compatible defect placement are derived. That would be a new construction, not a reinterpretation of the current one-edge certificate.
