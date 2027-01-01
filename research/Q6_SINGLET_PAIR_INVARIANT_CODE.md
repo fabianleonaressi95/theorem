@@ -1,7 +1,7 @@
 # Dossier 23 — Supplement C: Hodge-compatible singlet-pair stabilizer code
 
 **Parent:** PR #2017, observer SO(3) action on the existing six Q6 Majoranas.  
-**Status:** exact finite-dimensional representation and 192-qubit Pauli-stabilizer audit; code distance OPEN.
+**Status:** exact finite-dimensional representation and 192-qubit Pauli-stabilizer audit; exact distance OPEN.
 
 ## 1. The pairing convention matters
 
@@ -60,14 +60,22 @@ Their physical Pauli images provide two further commuting stabilizers. The compl
 \]
 so the common eigenspace has dimension two on the 192 physical qubits.
 
-The code is not CSS in the displayed physical Pauli frame: the two Hodge-pair stabilizers have both X and Z support. This is a genuine stabilizer code, but not the original zero-syndrome \([[192,1,6]]\) CSS code.
+The physical Hodge-pair stabilizer supports are:
+- \(K_1K_2\): X support 10, Z support 6 (a mixed Pauli);
+- \(K_2K_3\): X support 0, Z support 9 (pure Z).
+
+The code is provably not CSS in this physical Pauli frame. The pure-X stabilizer rank is 60 and the pure-Z rank is 130. The X and Z components of the remaining mixed generator are each independent of their respective pure subgroups, so these ranks sum to 190, strictly below the full stabilizer rank 191. No change of stabilizer generators can split the mixed generator into pure X and pure Z factors within this Pauli frame.
 
 A logical pair is
 \[
-\overline Z=K_1=i\gamma_1\gamma_4,\qquad
-\overline X=i\gamma_1\gamma_2\gamma_3.
+\boxed{\overline Z=K_1=i\gamma_1\gamma_4,\qquad
+\overline X=i\gamma_1\gamma_2\gamma_3.}
 \]
-The audit verifies that both commute with all 191 stabilizers and anticommute with one another. The code distance is not inferred from these representatives and remains OPEN.
+The audit verifies that both commute with all 191 stabilizers and anticommute with one another. Their physical Pauli weights are 11 and 6 respectively, giving the rigorous upper bound
+\[
+1\le d_{\rm new}\le 6.
+\]
+The exact distance is OPEN; the upper bound is not a distance certification.
 
 ## 4. Epistemic status
 
@@ -80,8 +88,9 @@ The audit verifies that both commute with all 191 stabilizers and anticommute wi
 | No rank-two invariant subspace exists within one fixed-parity sector | PROVED |
 | 192-qubit stabilizer rank is 191 | EXACT |
 | Logical Pauli pair and anticommutation | EXACT |
-| Code is CSS in the displayed physical frame | FALSE |
-| Code distance / fault tolerance / locality | OPEN |
+| Code is CSS in the displayed physical Pauli frame | FALSE, exact rank obstruction |
+| Distance | OPEN, with upper bound 6 |
+| Fault tolerance / locality / hardware implementation | OPEN |
 | Fano/Singer and BBGN compatibility | OPEN |
 
 This is an alternative symmetry-adapted encoding of the existing Q6 degrees of freedom, not a rediscovery of the original logical qubit. No topological protection or hardware implementation is claimed.
