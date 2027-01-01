@@ -7,7 +7,7 @@ on:
       - "research/GEOM_NARESSI_34_PIN_CHANNEL_EXCHANGE_PARITY_OBSTRUCTION.md"
       - "scripts/audit_geom_naressi_34_pin_channel_exchange.py"
       - "tests/test_geom_naressi_34_pin_channel_exchange.py"
-      - ".github/workflows/geom-naressi-34-pin-channel-exchange.yml"
+      - "research/GEOM_NARESSI_35_COMPENSATED_BINOCULAR_SPIN_LIFT.md"\n      - "scripts/audit_geom_naressi_35_compensated_spin_lift.py"\n      - "tests/test_geom_naressi_35_compensated_spin_lift.py"\n      - ".github/workflows/geom-naressi-34-pin-channel-exchange.yml"
   pull_request:
     paths:
       - "research/GEOM_NARESSI_34_PIN_CHANNEL_EXCHANGE_PARITY_OBSTRUCTION.md"
