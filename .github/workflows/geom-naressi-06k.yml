@@ -27,11 +27,14 @@ jobs:
         run: python scripts/audit_geom_naressi_06l_common_quadratic_twists.py > geom-naressi-06l-common-quadratic-results.json
       - name: Compute Singer-normalizer orthogonal intersection
         run: python scripts/audit_geom_naressi_06m_spread_orthogonal_intersection.py > geom-naressi-06m-singer-orthogonal-results.json
+      - name: Compute per-twist relative Fano profiles
+        run: python scripts/audit_geom_naressi_06n_relative_spread_profiles.py > geom-naressi-06n-relative-profiles.json
       - name: Upload exact audit results
         uses: actions/upload-artifact@v4
         with:
-          name: geom-naressi-06klm-exact-results
+          name: geom-naressi-06klmn-exact-results
           path: |
             geom-naressi-06k-b12-n70-results.json
             geom-naressi-06l-common-quadratic-results.json
             geom-naressi-06m-singer-orthogonal-results.json
+            geom-naressi-06n-relative-profiles.json
