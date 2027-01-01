@@ -8,9 +8,9 @@ class StaticSpectralNoGoTests(unittest.TestCase):
         vals = ([sqrt2] * 2 + [-sqrt2] * 2 + [sp.Integer(1)] * 12
                 + [sp.Integer(-1)] * 12 + [sp.Integer(0)] * 36)
         K0 = sp.diag(*vals)
-        Pplus = sp.diag(*[sp.Integer(v > 0) for v in vals])
-        Pminus = sp.diag(*[sp.Integer(v < 0) for v in vals])
-        Pzero = sp.diag(*[sp.Integer(v == 0) for v in vals])
+        Pplus = sp.diag(*[sp.Integer(int(bool(v > 0))) for v in vals])
+        Pminus = sp.diag(*[sp.Integer(int(bool(v < 0))) for v in vals])
+        Pzero = sp.diag(*[sp.Integer(int(bool(v == 0))) for v in vals])
 
         self.assertEqual(K0.shape, (64, 64))
         self.assertEqual((Pplus.rank(), Pminus.rank(), Pzero.rank()),
