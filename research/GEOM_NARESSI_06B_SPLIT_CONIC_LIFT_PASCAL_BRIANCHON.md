@@ -95,3 +95,38 @@ The determinants must vanish exactly over \(\mathbb Q\).
 - Standard real projective geometry: the antipodal cover \(S^2\to\mathbb{RP}^2\); the split is established here by the explicit degree-two parametrization above.
 
 The key new structural fact is the split real lift of this oval conic. The further Naressi claim is not that Pascal's theorem changes, but that its fixed projective boundary data admits two distinct, globally coherent *vertex* branches. Signed derived incidences still require extra orientation data.
+
+
+## 9. Global sheet exchange: incidence is even, orientation is odd
+
+Let six ordered conic lifts be \(v_i^+=(1,r_i,r_i^2)\) in the affine parameter chart, and let \(v_i^-=-v_i^+\) denote the opposite branch.
+
+For every pair,
+\[
+v_i^-\times v_j^-=(-v_i^+)\times(-v_j^+)=v_i^+\times v_j^+.
+\]
+Thus every chord line, every opposite-side intersection, and the Pascal line obtained from these cross products is unchanged by a simultaneous global sheet exchange. The dual tangent points
+\[
+\ell_i^+=(r_i^2,-2r_i,1),\qquad \ell_i^-=-\ell_i^+
+\]
+have the same property: all dual joining lines are unchanged, so the Brianchon concurrency configuration is also blind to the global branch swap.
+
+By contrast, the oriented point chirotope
+\[
+\chi(i,j,k)=\operatorname{sgn}\det(v_i,v_j,v_k)
+\]
+changes sign:
+\[
+\det(v_i^-,v_j^-,v_k^-)=-\det(v_i^+,v_j^+,v_k^+).
+\]
+For \(v(r)=(1,r,r^2)\) and \(r_i<r_j<r_k\), the determinant is the Vandermonde product
+\[
+(r_j-r_i)(r_k-r_i)(r_k-r_j)>0.
+\]
+Therefore the two conic branches have opposite oriented-matroid chirotopes even though all ordinary Pascal/Brianchon incidences coincide.
+
+**Interpretation boundary:** this is a precise separation between projective incidence (even under global sign reversal) and oriented-matroid data (odd under it). It does not yet identify the branch with positive/negative energy, time direction or an eye. The ordered orientation of the parameter circle and the ambient E–N–Z orientation must be fixed before using the chirotope as a canonical signed invariant.
+
+This is the key reason to retain both data layers:
+- the conic branch label / chirotope records orientation;
+- Pascal and Brianchon record projective incidence and cannot by themselves recover that label.
