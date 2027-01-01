@@ -1,24 +1,27 @@
-# GEOM-NARESSI-09 — Incidence-resolved Singer action and apex holonomy obstruction
+# GEOM-NARESSI-09 — Incidence-resolved Singer action and curvature-preserving data
 
 ## 1. Response to the D1 obstruction
 
 GEOM-NARESSI-08 shows that the fixed C7 action on the 21 edge stalks does not descend to a linear action on the nine aggregated face stalks through the curved D1 operator.
 
-The next construction does not force that quotient. It retains one rank-two copy for every face-edge incidence.
+The resolution is not to force that quotient. It retains one rank-two copy for every face-edge incidence.
 
 There are 42 oriented incidences:
 \[
 7+7+7\cdot4=42.
 \]
-Define
+Define the incidence-resolved target
 \[
 \widetilde C^2=\bigoplus_{(f,e):e\subset\partial f}\mathbb R^2_{(f,e)},
 \qquad \dim\widetilde C^2=84.
 \]
-The incidence differential sends each edge stalk to its incidence copies. The face-specific parallel transport is kept in a separate aggregation map
+The incidence differential sends each edge stalk to its incidence copies with the chosen orientation signs. The face-specific parallel transport is kept in a separate aggregation map
 \[
-A:\widetilde C^2\longrightarrow C^2_{dual},
-\qquad D_1=A\widetilde D_1.
+A:\widetilde C^2\longrightarrow C^2_{dual}.
+\]
+The original face operator factors as
+\[
+D_1=A\widetilde D_1.
 \]
 
 ## 2. Singer action before aggregation
@@ -27,51 +30,44 @@ The cyclic shift acts on edges and incidence pairs:
 \[
 (f,e)\longmapsto(Sf,Se),
 \]
-with A and B fixed as face labels and v_i mapped to v_(i+1). Let P1 be the edge permutation and Q the induced incidence permutation. The audit verifies
+with A and B fixed as face labels and v_i mapped to v_(i+1). Let P1 be the edge permutation and Q the induced incidence permutation.
+
+The incidence differential is exactly equivariant:
 \[
 \boxed{\widetilde D_1P_1=Q\widetilde D_1},
-\qquad Q^7=I
+\qquad Q^7=I.
 \]
-with residual exactly 0 in the floating-point matrix assembly. The factorization D1=A Dtilde1 is also verified with residual 0.
+The audit gives residuals exactly zero in floating-point arithmetic for both identities. This combinatorial identity does not require identifying different paths from an edge frame to a face basepoint.
 
-Thus the incidence-resolved object retains an honest C7 action.
+## 3. Where curvature enters: the aggregation defect
 
-## 3. The obstruction is concentrated at the two apex faces
+The aggregation A contains parallel transports from each incidence frame to its selected face basepoint. It is at this step that path dependence re-enters.
 
-The best local rank-two map B_f is fitted independently on each face orbit, comparing every edge-face incidence transport before and after the Singer shift.
+GitHub Actions run **53177757533** reports:
 
-The seven equatorial faces satisfy:
-\[
-\max_i\;\mathrm{residual}(B_{v_i})<5\times10^{-17},
-\]
-and their best maps are the identity to numerical precision.
+| Test | Residual |
+|---|---:|
+| Incidence differential equivariance | 0 |
+| Incidence action order seven | 0 |
+| Factorization/reconstruction D1 = A Dtilde1 | 0 |
+| Best local face-map incidence defect | 1.1939194803 |
+| Aggregation equivariance defect | **1.8237421308** |
+| Order-seven defect of the fitted 9-face map | 0.7382412091 |
 
-The two apex dual faces do not:
-- apex A maximum incidence residual: **1.1939194803**;
-- apex B maximum incidence residual: **1.1939194803**;
-- best-map orthogonality residual on either apex face: **0.1679901541**.
+The seven lateral face fibres v_i admit identity 2x2 maps to v_(i+1), with residual approximately 4.93e-17 and orthogonality defect approximately 1.94e-17. The two polar faces A and B are different: their best fitted maps have orthogonality defect 0.1679901541 and incidence residual 1.1939194803.
 
-After aggregation, the full naturality defect is
-\[
-\|AQ-P_2A\|_F=1.8237421308,
-\]
-and the fitted local face action has seventh-power residual
-\[
-\|P_2^7-I\|_F=0.7382412091.
-\]
+Thus the defect is localized in the polar-face aggregation in this chosen gauge/path convention; it is not evidence that the whole incidence-level Singer action fails.
 
-This identifies the obstruction more sharply than the aggregate D1 test: the equatorial quadrilateral faces transport naturally under the cyclic shift, while the two seven-sided apex faces fail when their incidence data are collapsed to one stalk. The failure is consistent with the basepoint/holonomy accumulated around each apex face.
+## 4. Mathematical interpretation
 
-## 4. Interpretation
+Two structures must be kept distinct:
 
-Two structures must remain distinct:
+1. **Combinatorial incidence object:** the Singer action is exact and of order seven before aggregation.
+2. **Curved face-stalk object:** aggregation uses basepoint-dependent parallel transport. The two polar face stalks do not admit the tested orthogonal local fibre maps compatible with all their incidence transports.
 
-1. **Incidence-level symmetry:** exact C7 permutation of the 42 oriented face-edge incidences, retaining the separate path labels.
-2. **Aggregated face stalk:** one R2 fibre per face, obtained by summing path-transported incidence data.
+This is the precise content of the bridge: C7 symmetry survives on the incidence-resolved object, while its descent to the nine-face rank-two object is obstructed by the tested polar-face transport data.
 
-The first is equivariant. The second is not equivariant under the same fixed edge action, with the obstruction localized at the apex faces. This is precisely where a curved groupoid or path-enriched sheaf is needed: the path/holonomy labels cannot be discarded without losing naturality.
-
-This is not yet a full groupoid construction, nor a proof that all possible modified C7 actions are impossible.
+The numerical residual does not by itself prove a universal no-go theorem. A different choice of paths, a groupoid action retaining path classes, a modified edge action, or a curvature-enlarged face stalk may change the descent problem.
 
 ## 5. Reproducibility
 
@@ -84,15 +80,13 @@ The audit checks:
 - 42 incidences and 84 real incidence coordinates;
 - incidence equivariance and order seven;
 - factorization D1=A Dtilde1;
-- best local fibre maps for all nine face orbits;
-- the apex/equatorial residual split;
+- best local fibre maps for each of the nine face orbits;
 - aggregation naturality defect and order of the fitted local face action.
 
 ## 6. Epistemic status
 
-- **EXACT_COMBINATORIAL_IDENTITY:** incidence-level Singer equivariance and factorization.
-- **NUMERIC:** the face aggregation and its transport maps for the B7 fitted connection.
-- **NUMERIC_OBSTRUCTION:** non-natural aggregation on the two apex faces; equatorial faces pass.
-- **OPEN:** canonical curved groupoid/sheaf formalism retaining path classes and holonomy, and comparison with the primal weighted BGTD sheaf, Fano incidence and BBGN torsion.
+- **EXACT_COMBINATORIAL_IDENTITY:** the incidence-resolved differential intertwines the C7 edge shift with the induced incidence permutation.
+- **NUMERIC:** the face aggregation and its best local fibre maps are evaluated using the B7 fitted connection.
+- **OPEN:** a canonical curved groupoid/sheaf formalism retaining path classes and holonomy, and its comparison with the primal weighted BGTD sheaf, Fano incidence and BBGN torsion.
 
-This is a resolution of the representation-level obstruction by retaining incidence data, not a proof that the original nine-face sheaf is C7-equivariant.
+This is not a proof that the original nine-face sheaf is C7-equivariant.
