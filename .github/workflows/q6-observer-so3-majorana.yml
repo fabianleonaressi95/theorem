@@ -1,0 +1,32 @@
+name: Q6 observer SO(3) Majorana audit
+
+on:
+  push:
+    branches:
+      - research/q6-observer-so3-majorana-v01
+  pull_request:
+    paths:
+      - "scripts/audit_q6_observer_so3_majorana.py"
+      - "scripts/audit_q6_binocular_listing_stereo.py"
+      - "tests/test_q6_observer_so3_majorana.py"
+      - "tests/test_q6_binocular_listing_stereo.py"
+      - "research/Q6_OBSERVER_SO3_MAJORANA_CSS_BRIDGE.md"
+      - "scripts/audit_q6_majorana_encoded_logical.py"
+      - "scripts/audit_q6_antipodal_isometry.py"
+      - ".github/workflows/q6-observer-so3-majorana.yml"
+  workflow_dispatch:
+
+jobs:
+  exact-observer-so3-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact SO(3) source and CSS transport audit
+        run: python scripts/audit_q6_observer_so3_majorana.py
+      - name: Run regression tests
+        run: python -m unittest tests.test_q6_observer_so3_majorana tests.test_q6_binocular_listing_stereo -v
+      - name: Run binocular Listing and stereo audit
+        run: python scripts/audit_q6_binocular_listing_stereo.py
