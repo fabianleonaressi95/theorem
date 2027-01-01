@@ -111,8 +111,9 @@ def audit():
         (0, 0, 0), (1, 0, 0), (1, 1, 0), (0, 1, 0), (0, 0, 0)
     ]
     rho_cycle = [rho_vertex(v) for v in cycle_vertices]
-    reversed_cycle = list(reversed(cycle_vertices[:-1]))
-    reversed_cycle.append(reversed_cycle[0])
+    reversed_cycle = [
+        (0, 0, 0), (0, 1, 0), (1, 1, 0), (1, 0, 0), (0, 0, 0)
+    ]
     assert rho_cycle == reversed_cycle
 
     # Gaussian-integer 2x2 matrices:
