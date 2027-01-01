@@ -67,3 +67,13 @@ Il risultato sopra riguarda la forma QArena (q_{\rm poly}) nella base polinomial
 - **OPEN:** confronto isometrico fra la forma polinomiale QArena e la forma annidata 06J; identificazione con un settore Majorana o un operatore logico Q6.
 
 Il test 06L, separato, calcola il rango delle differenze quadratiche e il radicale comune delle differenze polari. Il rango delle differenze è la dimensione dell'inviluppo affine della famiglia di forme, non la dimensione di uno spazio di forme quadratiche comuni.
+
+
+## Estensione 06L — forme quadratiche comuni
+
+L'audit complementare [GEOM-NARESSI-06L](GEOM_NARESSI_06L_COMMON_QUADRATIC_TWISTS.md) è stato eseguito con successo nel workflow [#53203262664](https://github.com/fabianleonaressi95/theorem/actions/runs/53203262664). Per le 4095 forme (q_y(v)=q_{\rm poly}(H_yv)):
+- forme distinte: 4095;
+- rango di (\operatorname{span}\{q_y+q_0\}): 78 su 78;
+- dimensione del radicale comune (\bigcap_y\ker(B_y+B_0)): 0.
+
+Quindi le differenze quadratiche generano tutto lo spazio delle forme quadratiche e non esiste una direzione non nulla nel radicale comune delle differenze polari. Questo esclude una forma quadratica identica comune e un vettore comune nel radicale polare; non esclude ogni possibile simmetria non lineare o equivarianza.
