@@ -42,3 +42,20 @@ represented in the transported orthonormal frame. It is tested for orthogonality
 - **Not claimed:** a Majorana gate, a braid, or a physical Berry phase.
 
 The candidate is falsifiable: failure of the covariance test rejects this half-turn as a symmetry of the chosen B7 deformation loop.
+
+
+## CI result and correction (2027-01-01)
+
+The first run exposed an indexing defect in the cyclic edge/face action: the index \(5-i\) must be read modulo 7. After correcting that implementation, the signed cellular map satisfies \(S^2=I\) and \(S^TS=I\) exactly (floating residual 0).
+
+The corrected numerical audit then rejects the *cell-only lift with identity action on each local \(\mathbb R^2\) fibre* as a symmetry of the supplied BGTD–Cartan operator family:
+
+- maximum sampled covariance defect: \(118.98124710037341\);
+- minimum adjacent Kato overlap singular value: \(0.9999985850169895\);
+- endpoint symmetry-to-kernel projector residual: \(1.4343224957042529\);
+- induced 4×4 matrix orthogonality error: \(1.4138107756813079\);
+- induced matrix involution error: \(1.4138899657163275\).
+
+Thus the signed cellular permutation is an **EXACT_CERTIFICATE**, but its trivial local-fibre lift is a **NUMERICALLY REJECTED** operator symmetry. No \(2+2\) eigenspace split is certified. The rank-four Kato transport itself remains as in GEOM-NARESSI-36; it does not imply that this half-turn preserves the kernel.
+
+**Next mathematical task:** derive the induced action on the local Cartan coframe/fibre \(\mathbb R^2\), rather than inserting the identity by convention, and repeat the covariance test. Until that is done, the proposed B7-to-Majorana rank-two identification remains **OPEN**. This is a no-go for the present lift, not for every possible geometrically induced lift.
