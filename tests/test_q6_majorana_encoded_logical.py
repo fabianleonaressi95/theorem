@@ -14,6 +14,13 @@ class TestQ6MajoranaEncodedLogical(unittest.TestCase):
         self.assertEqual(r["sector_dimension_distribution"],{"2":16})
         self.assertTrue(r["encoded_logical_pair"]["commutes_with_four_sector_observables_and_total_parity"])
 
+    def test_six_majoranas_transport_to_css_paulis(self):
+        r=audit_encoded_logical()
+        self.assertEqual(r["transported_majorana_count"],6)
+        self.assertEqual(r["transported_majoranas_anticommute"],"PASS")
+        self.assertEqual(r["all_majoranas_flip_total_parity"],"PASS")
+        self.assertEqual(len(r["transported_majorana_words"]),6)
+
     def test_css_pauli_intertwiner(self):
         self.assertEqual(audit_encoded_logical()["css_transport"]["logical_anticommutation"],"PASS")
         self.assertEqual(audit_encoded_logical()["css_transport"]["both_logicals_commute_with_total_parity"],"PASS")
