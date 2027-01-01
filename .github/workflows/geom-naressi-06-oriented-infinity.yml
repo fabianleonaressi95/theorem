@@ -10,6 +10,7 @@ on:
       - "research/GEOM_NARESSI_06D_ORIENTATION_TRANSPORT_CHIROTOPE.md"
       - "research/GEOM_NARESSI_06E_MOBIUS_MAJORANA_Q6_INTERTWINER.md"
       - "scripts/audit_geom_naressi_06e_spin_lift.py"
+      - "scripts/audit_geom_naressi_06f_spinc_defect_intertwiner.py"
       - "scripts/audit_geom_naressi_06_double_oriented_infinity.py"
       - "scripts/audit_geom_naressi_06b_split_conic.py"
       - "scripts/audit_geom_naressi_06c_quadric_transition.py"
@@ -51,6 +52,8 @@ jobs:
         run: python scripts/audit_geom_naressi_06c_quadric_transition.py
       - name: Run exact four-Majorana Spin-lift audit
         run: python scripts/audit_geom_naressi_06e_spin_lift.py
+      - name: Run exact Spin-c defect intertwiner audit
+        run: python scripts/audit_geom_naressi_06f_spinc_defect_intertwiner.py
       - name: Run regression tests
         env:
           PYTHONPATH: scripts
