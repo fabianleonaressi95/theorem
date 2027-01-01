@@ -65,7 +65,6 @@ def audit():
     q3 = [(base, free) for free in combinations(range(6), 3)
           for base in range(64)
           if not any((base >> axis) & 1 for axis in free)]
-    q3_indices = {cell: i for i, cell in enumerate(q3)}
     qbd3 = sp.zeros(len(q2), len(q3))
     for col, (base, free) in enumerate(q3):
         for row, coeff in boundary_of_cell(base, free, indices[2]).items():
@@ -78,7 +77,6 @@ def audit():
     hodge_residual = delta_fibre - fibre * projected_hodge
     assert hodge_residual.rank() == 2
     assert sum(1 for x in hodge_residual if x != 0) == 36
-    p14_hodge = sp.diag(p if False else sp.eye(7), sp.eye(7))
     # The fibre shift is defined below; form it here independently.
     p7_hodge = sp.zeros(7, 7)
     for i in range(7):
