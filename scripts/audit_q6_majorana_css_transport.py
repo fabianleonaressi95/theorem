@@ -129,6 +129,10 @@ def audit_transport():
     return {
       "source_factorization":"C[Q6] = C^32_(x1..x5) tensor C^2_(x0), same explicit (v=e0, chi=x0) as PR #1522",
       "physical_code":"antipodal relative CSS [[192,1,6]]",
+      "clifford_frame_axis_labels":["x1","x2","x3","x4","x5","x0"],
+      "bivector_orientation_count":15,
+      "Q6_coordinate_plane_orientation_count":15,
+      "bivector_to_plane_indexing":"frame-relative bijection by unordered pairs; not yet an incidence-preserving map to individual cubical faces",
       "source_to_physical_dictionary":{
         "X_j_for_j1_to5":"Z-error representative E_j",
         "Z_j_for_j1_to5":"selected X-check S_j",
