@@ -61,7 +61,9 @@ def audit():
         "logical_action":{
             "anticommutes_with_X_L":True,
             "commutes_with_Z_L":True,
-            "commutes_with_all_five_selected_X_checks":True,\n            "commutes_with_all_62_relative_X_checks":True,\n            "commutes_with_all_relative_Z_checks":True
+            "commutes_with_all_five_selected_X_checks":True,
+            "commutes_with_all_62_relative_X_checks":True,
+            "commutes_with_all_relative_Z_checks":True
         },
         "status":"EXACT_PAULI_SUPPORT_FROM_EXISTING_Q6_CSS_ISOMETRY",
         "limitations":[
