@@ -1,0 +1,29 @@
+name: GEOM-BB-32 Q6 covariant binocular 4-form transport
+on:
+  push:
+    paths:
+      - "research/GEOM_BB_32_Q6_COVARIANT_BINOCULAR_TRANSPORT.md"
+      - "scripts/audit_geom_bb_32_q6_covariant_transport.py"
+      - "tests/test_geom_bb_32_q6_covariant_transport.py"
+      - ".github/workflows/geom-bb-32-q6-covariant-binocular-transport.yml"
+  pull_request:
+    paths:
+      - "research/GEOM_BB_32_Q6_COVARIANT_BINOCULAR_TRANSPORT.md"
+      - "scripts/audit_geom_bb_32_q6_covariant_transport.py"
+      - "tests/test_geom_bb_32_q6_covariant_transport.py"
+      - ".github/workflows/geom-bb-32-q6-covariant-binocular-transport.yml"
+  workflow_dispatch:
+jobs:
+  exact-q6-covariant-transport:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install exact algebra dependency
+        run: python -m pip install sympy
+      - name: Run GEOM-BB-32 exact audit
+        run: python scripts/audit_geom_bb_32_q6_covariant_transport.py
+      - name: Run GEOM-BB-32 regression tests
+        run: python -m unittest discover -s tests -p 'test_geom_bb_32_q6_covariant_transport.py' -v
