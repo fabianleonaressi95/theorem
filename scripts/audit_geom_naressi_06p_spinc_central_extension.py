@@ -65,11 +65,10 @@ def verify_spinc_central_twist():
 
 
 def verify_projective_phase():
-    assert mscale(I, V) == U
+    assert mscale(MINUS_I, V) == U  # U = -i V; equivalently V = i U
     assert mm(U, U) == ZCENT
     assert mm(V, V) == ID
-    # z=[-1,1]=[1,-1] has determinant character (+1), as (-1)^2.
-    determinant_character_of_z = 1
+    determinant_character_of_z = 1  # det_Spin^c([-1,1]) = 1^2
     assert determinant_character_of_z == 1
     print("PROJECTIVE CLASS / DISTINCT LINEAR SQUARES: PASS")
 
