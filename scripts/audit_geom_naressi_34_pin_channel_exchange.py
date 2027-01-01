@@ -52,25 +52,31 @@ def audit():
             assert is_zero(gamma[a] * gamma[b] + gamma[b] * gamma[a] - target)
             clifford_checks += 1
 
-    # +1 eigenspace of the exchange: v_j=(gamma_j+gamma_{j+3})/sqrt(2).
+    # v_j and w_j are orthonormal Clifford bases of the +/- eigenspaces.
     v = [(gamma[j] + gamma[j + 3]) / sp.sqrt(2) for j in range(3)]
     w = [(gamma[j] - gamma[j + 3]) / sp.sqrt(2) for j in range(3)]
 
-    # Pin representative p and phase-normalized Hermitian involution S.
+    # p implements O under ordinary conjugation.
     p = sp.simplify(v[0] * v[1] * v[2])
     S = sp.simplify(I * p)
     Sinv = S.conjugate().T
-
     assert is_zero(p * p + identity)
     assert is_zero(S * S - identity)
     assert is_zero(S.conjugate().T - S)
 
-    # Verify that p fixes v_j and negates w_j, hence swaps each gamma pair.
     for j in range(3):
         assert is_zero(p * v[j] * (-p) - v[j])  # p^{-1}=-p
         assert is_zero(p * w[j] * (-p) + w[j])
         assert is_zero(S * gamma[j] * Sinv - gamma[j + 3])
         assert is_zero(S * gamma[j + 3] * Sinv - gamma[j])
+
+    # q is the standard Pin lift under twisted adjoint:
+    # alpha(q)=-q, so alpha(q) x q^{-1}=-q x (-q) = q x q.
+    q = sp.simplify(w[0] * w[1] * w[2])
+    assert is_zero(q * q + identity)
+    for j in range(3):
+        assert is_zero((-q) * gamma[j] * (-q) - gamma[j + 3])
+        assert is_zero((-q) * gamma[j + 3] * (-q) - gamma[j])
 
     # Fermion parity is (-1)^N = Z tensor Z tensor Z.
     parity = sp.kronecker_product(Z, sp.kronecker_product(Z, Z))
@@ -90,8 +96,10 @@ def audit():
         "clifford_anticommutator_checks": clifford_checks,
         "exchange_square": "I6",
         "exchange_determinant": -1,
-        "pin_representative": "p=v1*v2*v3",
-        "pin_representative_square": "-I8",
+        "standard_pin_lift": "q=w1*w2*w3 under twisted adjoint",
+        "standard_pin_lift_square": "-I8",
+        "ordinary_adjoint_implementer": "p=v1*v2*v3",
+        "ordinary_implementer_square": "-I8",
         "normalized_operator": "S=i*p",
         "S_hermitian": True,
         "S_square": "I8",
