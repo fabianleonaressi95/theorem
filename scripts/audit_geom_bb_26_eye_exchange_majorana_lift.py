@@ -102,6 +102,16 @@ def audit():
     JI=j_matrix(I)
     assert matmul(D,JI)==matmul(JI,D)
 
+    # Compose the geometric pi-rotation in both channels with channel exchange.
+    E0_9=matmul(D,S0)  # 9 * (D_M S0)
+    E9=matmul(D,S)     # 9 * (D_M S)
+    assert matmul(E0_9,E0_9)==scale(I6,81)
+    assert matmul(E9,E9)==scale(minusI6,81)
+    # Both conjugations at Q=I are checked after clearing denominators:
+    # E0 J_I E0^{-1}=-J_I and E J_I E^{-1}=J_I.
+    assert matmul(matmul(E0_9,JI),E0_9)==scale(JI,-81)
+    assert matmul(matmul(E9,JI),E9)==scale(JI,-81)
+
     count=0
     for q in signed_permutation_matrices():
         J=j_matrix(q)
@@ -121,6 +131,11 @@ def audit():
         "M_trace":"-1",
         "D_M_order":"2",
         "D_M_preserves_J_I":True,
+        "combined_plain_exchange_square":"I6",
+        "combined_plain_exchange_determinant":-1,
+        "combined_oriented_exchange_square":"-I6",
+        "combined_oriented_exchange_determinant":1,
+        "combined_exchange_Q_identity_checks":2,
         "plain_channel_swap_square":"I6",
         "plain_channel_swap_determinant":-1,
         "oriented_channel_swap_square":"-I6",
