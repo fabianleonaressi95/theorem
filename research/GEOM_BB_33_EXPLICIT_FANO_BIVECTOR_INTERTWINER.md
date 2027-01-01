@@ -103,7 +103,23 @@ However, its image has dimension 8, whereas the previously selected observer alg
 \]
 has dimension 6. Moreover \(V_6\) is irreducible under the full \(GL(3,2)\) action, so the decomposition into two real three-dimensional Majorana channels is not a full-\(G\)-invariant decomposition. The intertwiner therefore does **not** by itself derive the matrix M or the conjugate-channel link law \(U_e=\operatorname{diag}(R_e,MR_eM)\).
 
-The correct next step is to restrict this 8-dimensional image to the geometric point stabilizer \(S_4\) selected by an observer/baseline and determine whether it contains the two 3-dimensional rotation channels plus a residual 2-dimensional sector. That reduction must use the actual stabilizer and its cocycle, not an arbitrary identification of labels.
+## 4. Restriction to the observer point stabilizer
+
+Fix Fano point 1. Its stabilizer in \(GL(3,2)\) has order 24 and acts faithfully as \(S_4\) on the four Fano lines not containing point 1. Restricting the character of the 8-dimensional image to this concrete stabilizer gives the class values
+\[
+(8,0,0,-1,0)
+\]
+on the five \(S_4\) classes (identity, transposition, double transposition, 3-cycle, 4-cycle). The exact character inner products give
+\[
+\boxed{V_8|_{S_4}\cong \mathbf2\oplus\mathbf3\oplus\mathbf3'.}
+\]
+Thus the explicit Fano bivector image does split, under the observer point stabilizer, into two inequivalent three-dimensional sectors and a residual two-dimensional sector. This is the first concrete representation-theoretic bridge to the two-channel picture.
+
+There are two important qualifications:
+1. The two triplets are the standard and sign-twisted standard representations of \(S_4\). Only the sign-twisted standard has determinant +1 on all of \(S_4\); identifying both with proper spatial rotation channels requires an additional orientation-line convention.
+2. The residual \(\mathbf2\) is the ordinary two-dimensional irreducible of \(S_4\), which factors through \(S_3\). The double-transposition subgroup (including the geometric eye-swap type) acts trivially on it. It is therefore **not** automatically the order-four compensator plane of GEOM-BB-31.
+
+This decomposition does not yet identify the concrete matrices with the observer's Majorana triplets, nor derive the binocular matrix M or the link law \(U_e=\operatorname{diag}(R_e,MR_eM)\). Those require an explicit orthogonal intertwiner and compatible orientation/cocycle data. The restriction is nevertheless canonical once the Fano point is chosen; it is not an arbitrary labeling of the four lines.
 
 ## 5. Exact audit
 
@@ -115,7 +131,8 @@ The companion script uses only Python integer/rational arithmetic and:
 5. checks all 168 intertwining identities exactly;
 6. verifies \(NT^*=0\);
 7. computes the exact rank of N;
-8. checks character multiplicities \((0,1)\) for \((V_6,V_8)\) in \(\Lambda^2V_6\).
+8. checks character multiplicities \((0,1)\) for \((V_6,V_8)\) in \(\Lambda^2V_6\);
+9. restricts the image character to the order-24 point stabilizer and verifies \(\mathbf2\oplus\mathbf3\oplus\mathbf3'\).
 
 No floating-point arithmetic or external dependencies are used.
 
@@ -124,7 +141,9 @@ No floating-point arithmetic or external dependencies are used.
 - **PROVED:** \(\dim\operatorname{Hom}_G(W,\Lambda^2V_6)=1\), with multiplicity zero from V6 and one from V8.
 - **EXACT_CERTIFICATE:** explicit 15-by-14 rational matrix, rank 8, all 168 equivariance identities, and annihilation of the canonical V6 inclusion.
 - **PROVED:** the map reaches physical six-dimensional bivectors but does not yet select a six-dimensional \(\mathfrak{so}(3)\oplus\mathfrak{so}(3)\) observer algebra.
-- **OPEN:** restriction/decomposition of the image under the geometrically selected S4 stabilizer; extraction of the two Majorana triplets and residual plane; derivation of M and the Q6 conjugate-channel connection; Clifford normalization, BBGN coupling, CSS preservation, and continuum/Lorentz extension.
+- **PROVED:** for the point stabilizer of a selected Fano point, the 8-dimensional image restricts as \(\mathbf2\oplus\mathbf3\oplus\mathbf3'\).
+- **EXACT_CERTIFICATE:** all 168 GL(3,2) intertwining identities, rank/kernel, and all 24 stabilizer character values.
+- **OPEN:** explicit orthogonal identification of these two triplets with the observer Majoranas; orientation-line choice for the two SO(3) channels; derivation of M and the Q6 conjugate-channel connection; Clifford normalization, BBGN coupling, CSS preservation, and continuum/Lorentz extension.
 
 ## References
 
