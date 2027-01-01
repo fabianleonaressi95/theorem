@@ -18,6 +18,15 @@ class Q6ObserverSO3MajoranaTests(unittest.TestCase):
         self.assertLess(self.source["max_same_rotation_on_both_triplets_error"], 1e-12)
         self.assertLess(self.source["max_number_conserving_mode_action_error"], 1e-12)
 
+    def test_relative_frame_transports_complex_structure(self):
+        data = self.source["binocular_independent_rotation_test"]
+        self.assertLess(data["JQ_squared_plus_identity_max_error"], 1e-12)
+        self.assertLess(data["JQ_orthogonality_max_error"], 1e-12)
+        self.assertLess(data["JQ_conjugation_max_error"], 1e-12)
+        self.assertLess(data["twisted_diagonal_commutator_max_error"], 1e-12)
+        self.assertGreater(data["untwisted_diagonal_commutator_max_error"], 1e-8)
+        self.assertGreater(data["left_only_rotation_commutator_min_error"], 1e-8)
+
     def test_each_fixed_parity_sector_is_singlet_plus_triplet(self):
         self.assertLess(self.source["max_casimir_idempotence_error"], 1e-12)
         self.assertLess(self.source["max_cubic_generator_polynomial_error"], 1e-12)
