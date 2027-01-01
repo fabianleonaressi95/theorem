@@ -77,6 +77,26 @@ def main():
     rho7_0 = float(np.linalg.norm(np.linalg.matrix_power(rho0, 7) - np.eye(28)))
     rho7_1 = float(np.linalg.norm(np.linalg.matrix_power(rho1, 7) - np.eye(42)))
     equiv_res = float(np.linalg.norm(Dbgtd @ rho0 - rho1 @ Dbgtd))
+
+    # Direct edgewise naturality: A_head U_e = U_{S(e)} A_tail.
+    base_edge_residuals = []
+    for eid, (tail, head, name, idx) in enumerate(E):
+        if name[0] == "e":
+            target_idx = (idx + 1) % N
+        elif name[0] == "a":
+            target_idx = N + ((idx - N + 1) % N)
+        else:
+            target_idx = 2*N + ((idx - 2*N + 1) % N)
+        target_tail, target_head, _, _ = E[target_idx]
+        A_tail = rho0[2*target_tail:2*target_tail+2, 2*tail:2*tail+2]
+        A_head = rho0[2*target_head:2*target_head+2, 2*head:2*head+2]
+        A_edge = rho1[2*target_idx:2*target_idx+2, 2*eid:2*eid+2]
+        # The edge map is the canonical head-frame map induced by the vertex gauge.
+        edge_res = np.linalg.norm(A_head @ rot(alpha[idx]) -
+                                  rot(alpha[target_idx]) @ A_tail)
+        base_edge_residuals.append(float(edge_res))
+    max_base_edge_res = max(base_edge_residuals)
+    assert max_base_edge_res < TOL
     assert max(gauge_res, fit_equiv_res, rho7_0, rho7_1, equiv_res) < TOL
 
     twist_results = []
@@ -88,13 +108,28 @@ def main():
         order0 = float(np.linalg.norm(np.linalg.matrix_power(r0m, 7)-np.eye(28)))
         order1 = float(np.linalg.norm(np.linalg.matrix_power(r1m, 7)-np.eye(42)))
         intertwining = float(np.linalg.norm(Dbgtd @ r0m-r1m @ Dbgtd))
+        edge_residuals = []
+        for eid, (tail, head, name, idx) in enumerate(E):
+            if name[0] == "e":
+                target_idx = (idx + 1) % N
+            elif name[0] == "a":
+                target_idx = N + ((idx - N + 1) % N)
+            else:
+                target_idx = 2*N + ((idx - 2*N + 1) % N)
+            target_tail, target_head, _, _ = E[target_idx]
+            A_tail = r0m[2*target_tail:2*target_tail+2, 2*tail:2*tail+2]
+            A_head = r0m[2*target_head:2*target_head+2, 2*head:2*head+2]
+            edge_residuals.append(float(np.linalg.norm(
+                A_head @ rot(alpha[idx]) - rot(alpha[target_idx]) @ A_tail)))
+        max_edge_res = max(edge_residuals)
         twist_results.append({
             "m": m,
             "order7_vertex_residual": order0,
             "order7_edge_residual": order1,
-            "D0_equivariance_residual": intertwining
+            "D0_equivariance_residual": intertwining,
+            "edge_transport_naturality_max_residual": max_edge_res
         })
-        assert max(order0, order1, intertwining) < TOL
+        assert max(order0, order1, intertwining, max_edge_res) < TOL
 
     # Distinct character twists have distinct 2x2 generator matrices.
     matrices = [rot(TAU*m/7).round(12).tobytes() for m in range(7)]
@@ -107,7 +142,7 @@ def main():
         "base_gauge_identity_residual": gauge_res,
         "fit_C7_equivariance_residual": fit_equiv_res,
         "conjugated_action_order7_residuals": {"C0": rho7_0, "C1": rho7_1},
-        "BGTD_D0_equivariance_residual": equiv_res,
+        "BGTD_D0_equivariance_residual": equiv_res,\n        "base_edge_transport_naturality_max_residual": max_base_edge_res,
         "seven_twists": twist_results,
         "conic_tangent_selects": "m=1",
         "connection_alone_selects_unique_twist": False,
