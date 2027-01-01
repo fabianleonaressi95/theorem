@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - research/q6-singlet-pair-invariant-fiber-v01
+      - research/q6-fano-binary-lift-cocycle-v01
   pull_request:
     paths:
       - "scripts/audit_q6_singlet_pair_code.py"
@@ -27,6 +28,9 @@ on:
       - "scripts/audit_q6_genuine_binary_octahedral_curvature.py"
       - "research/GEOM_BB_23_GENUINE_BINARY_OCTAHEDRAL_Q6_CURVATURE.md"
       - "tests/test_q6_genuine_binary_octahedral_curvature.py"
+      - "scripts/audit_q6_fano_binary_lift_cocycle.py"
+      - "research/GEOM_BB_24_FANO_BINARY_LIFT_COCYCLE.md"
+      - "tests/test_q6_fano_binary_lift_cocycle.py"
       - ".github/workflows/q6-singlet-pair-code.yml"
   workflow_dispatch:
 
@@ -54,5 +58,7 @@ jobs:
         run: python scripts/audit_q6_binary_octahedral_q6_extension.py
       - name: Run genuine non-flat binary-octahedral Q6 curvature audit
         run: python scripts/audit_q6_genuine_binary_octahedral_curvature.py
+      - name: Run Fano binary-lift central cocycle audit
+        run: python scripts/audit_q6_fano_binary_lift_cocycle.py
       - name: Run regression tests
-        run: python -m unittest tests.test_q6_singlet_pair_code tests.test_q6_binocular_discrete_fano_transport tests.test_q6_cubical_fano_v4_connection tests.test_q6_quaternion_q8_central_bianchi tests.test_q6_binary_octahedral_q6_extension tests.test_q6_genuine_binary_octahedral_curvature -v
+        run: python -m unittest tests.test_q6_singlet_pair_code tests.test_q6_binocular_discrete_fano_transport tests.test_q6_cubical_fano_v4_connection tests.test_q6_quaternion_q8_central_bianchi tests.test_q6_binary_octahedral_q6_extension tests.test_q6_genuine_binary_octahedral_curvature tests.test_q6_fano_binary_lift_cocycle -v
