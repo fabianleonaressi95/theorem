@@ -2,7 +2,7 @@ import unittest
 from scripts.audit_q6_extension_cubical_transgression import audit
 
 class Q6ExtensionCubicalTransgressionTests(unittest.TestCase):
-    def test_exact_transgression_and_primitive(self):
+    def test_face_discrepancy_and_exact_primitive(self):
         result = audit()
         self.assertEqual(result["status"], "PASS")
         self.assertEqual(result["cubical_obstruction"]["d_eta_equals_dB_on_cubes"], 160)
@@ -11,6 +11,9 @@ class Q6ExtensionCubicalTransgressionTests(unittest.TestCase):
         self.assertEqual(result["cochain_comparison"]["edge_primitive_support_size"], 64)
         self.assertEqual(result["face_discrepancy"]["normalized_set_theoretic_sections_exhausted"], 8)
         self.assertEqual(result["face_discrepancy"]["section_variant_face_evaluations"], 1920)
+        self.assertEqual(result["face_discrepancy"]["projected_nonidentity_face_holonomies"], 0)
+        self.assertEqual(result["face_discrepancy"]["section_variant_discrepancies"], 0)
+        self.assertTrue(result["face_discrepancy"]["section_independence_for_this_connection"])
 
 if __name__ == "__main__":
     unittest.main()
