@@ -21,6 +21,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install exact algebra dependency
+        run: python -m pip install sympy
       - name: Run exact singlet-pair and stabilizer audit
         run: python scripts/audit_q6_singlet_pair_code.py
       - name: Run binocular Hodge-Fano-BBGN torsion audit
