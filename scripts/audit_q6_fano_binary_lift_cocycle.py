@@ -5,6 +5,11 @@ The audit computes the central +/-1 defect of a chosen set-theoretic lift.
 All quaternion arithmetic is exact in Q(sqrt(2)).
 """
 from __future__ import annotations
+import sys
+from pathlib import Path
+
+# Support both direct execution (python scripts/...) and module execution.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from itertools import combinations, permutations, product
 import json
 
