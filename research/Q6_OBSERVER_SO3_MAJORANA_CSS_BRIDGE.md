@@ -376,3 +376,53 @@ H_{\rm frame}=\exp(2\pi L_z)H_N=H_N.
 The last equality is exact for the already audited Q6 representation, because \(\exp(2\pi L_z)=I\). It is not a statement that the two connection one-forms are equal: they differ by a nontrivial local frame gauge term.
 
 **Status of this test:** exact Cartan calculation for the round \(S^2\), plus exact representation-theoretic equality of the two Q6 transport operators. It checks the spherical \(SO(2)\subset SO(3)\) subgroup only; it does not yet test a general four-dimensional vierbein, a varying observer field, or Lorentz boosts.
+
+
+## 10. Explicit four-dimensional product-vierbein test
+
+Embed the round-sphere calculation into a four-dimensional Lorentzian spacetime:
+\[
+M=\mathbb R_t\times\mathbb R_r\times S^2_R,\qquad
+ds^2=-dt^2+dr^2+R^2d\theta^2+R^2\sin^2\theta\,d\phi^2.
+\]
+Choose the local orthonormal coframe
+\[
+e^0=dt,\quad e^1=dr,\quad e^2=R\,d\theta,\quad
+e^3=R\sin\theta\,d\phi.
+\]
+The static observer is \(n=e_0\) (dual vector \(\partial_t\)). It is unit timelike, and the spatial projector selects the span of the three legs \(e_1,e_2,e_3\).
+
+The torsion-free Cartan equations give the only nonzero independent spatial rotation coefficient
+\[
+\omega^3{}_2=\cos\theta\,d\phi,
+\qquad
+\omega^2{}_3=-\cos\theta\,d\phi.
+\]
+There are no boost coefficients \(\omega^{0i}\) in this product tetrad. With
+\[
+A^k=\frac12\epsilon^k{}_{ij}\omega^{ij},
+\]
+the induced spatial connection is
+\[
+A^1=-\cos\theta\,d\phi,\qquad A^2=A^3=0.
+\]
+The corresponding Q6 connection is therefore
+\[
+\nabla^{Q6}=d-\cos\theta\,d\phi\,L_1.
+\]
+For a latitude at \(\theta_0\), its holonomy in this frame is
+\[
+H_{\rm frame}=\exp(-2\pi\cos\theta_0L_1).
+\]
+On a north-pole patch, rotate the spatial \((e_2,e_3)\) frame by the compensating azimuthal angle so that
+\[
+A_N^1=(1-\cos\theta)d\phi.
+\]
+Then
+\[
+H_N=\exp(2\pi(1-\cos\theta_0)L_1),\qquad
+H_{\rm frame}=\exp(-2\pi L_1)H_N=H_N.
+\]
+The equality follows from the integer-spin Q6 representation, \(\exp(-2\pi L_1)=I\). The precise signs reverse if the orientation of the loop or the spatial frame is reversed; the full-turn difference and the equality of represented holonomies are unchanged.
+
+This is an explicit four-dimensional vierbein example in which the observer-induced spatial connection is fed into the already existing Q6 representation. It verifies the rotational sector in a static product geometry. It does **not** test a general curved four-manifold, nonzero \(\omega^{0i}\), a non-inertial observer, or a full Lorentz representation. In particular, the absence of boost coefficients here is a property of this special product tetrad, not evidence that boosts can be discarded in general.
