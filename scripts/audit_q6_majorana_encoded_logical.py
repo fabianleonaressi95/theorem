@@ -81,13 +81,59 @@ def audit_encoded_logical():
     cert=build_isometry_data()
     data=cert["syndrome_sector_data"]
     edge_errors=data["Z_error_representative_supports"]
-    e5=sum(1<<i for i in edge_errors[4])
+    errors=[sum(1<<i for i in support) for support in edge_errors]
+    e5=errors[4]
     lx,lz=logical_operators()
     hx=edge_incidence_rows()
     selected=[tuple(v) for v in data["selected_X_check_vertex_labels"]]
-    s4=hx[RELATIVE_VERTICES.index(selected[3])]
-    s5=hx[RELATIVE_VERTICES.index(selected[4])]
+    check_masks=[hx[RELATIVE_VERTICES.index(v)] for v in selected]
+    s4=check_masks[3]
+    s5=check_masks[4]
     # X_M = -E_5 X_L, Z_M = -Z_L, P_f = -S_4 S_5 Z_L.
+    def image_pauli(label,q):
+        if q<5:
+            E=errors[q]; S=check_masks[q]
+            if label=="I": return (0,0),0
+            if label=="X": return (0,E),0
+            if label=="Z": return (S,0),0
+            if label=="Y": return (S,E),3
+        else:
+            if label=="I": return (0,0),0
+            if label=="X": return (lx,0),0
+            if label=="Z": return (0,lz),0
+            if label=="Y": return (lx,lz),1
+        raise ValueError(label)
+    words=[]
+    for k in range(3,6):
+        for active in ("X","Y"):
+            row=["I"]*6
+            for j in range(k): row[j]="Z"
+            row[k]=active
+            words.append(row)
+    transported=[]
+    for row in words:
+        xmask=zmask=phase=0
+        for q,label in enumerate(row):
+            (x,z),pwr=image_pauli(label,q)
+            xmask ^= x; zmask ^= z; phase=(phase+pwr)%4
+        assert phase%2==parity(xmask&zmask)
+        transported.append({"source_word":"".join(row),"x":xmask,"z":zmask,"phase":phase})
+    def sp(a,b):
+        ax,az=a; bx,bz=b
+        return parity((ax&bz)^(az&bx))
+    anti=[sp((transported[i]["x"],transported[i]["z"]),
+             (transported[j]["x"],transported[j]["z"]))
+          for i in range(6) for j in range(i+1,6)]
+    assert anti==[1]*15
+    assert all(sp((t["x"],t["z"]),(s4^s5,lz))==1 for t in transported)
+    def product_with_i(i,j):
+        a=transported[i]; b=transported[j]
+        phase=(a["phase"]+b["phase"]+2*parity(a["z"]&b["x"])+1)%4
+        return (a["x"]^b["x"],a["z"]^b["z"]),phase
+    xmaj_pair,xmaj_phase=product_with_i(3,4)
+    zmaj_pair,zmaj_phase=product_with_i(4,5)
+    assert xmaj_pair==(lx,e5) and xmaj_phase==2
+    assert zmaj_pair==(0,lz) and zmaj_phase==2
     phys_x=(lx,e5)
     phys_z=(0,lz)
     phys_parity=(s4^s5,lz)
@@ -122,6 +168,10 @@ def audit_encoded_logical():
         "Z_square_error":logical_z_square,
         "commutes_with_four_sector_observables_and_total_parity":logical_comm<1e-12
       },
+      "transported_majorana_count":len(transported),
+      "transported_majorana_words":[{"source_word":t["source_word"],"X_weight":t["x"].bit_count(),"Z_weight":t["z"].bit_count(),"phase_i_power":t["phase"]} for t in transported],
+      "transported_majoranas_anticommute":"PASS",
+      "all_majoranas_flip_total_parity":"PASS",
       "css_transport":{
         "X_M":"-E5 X_L(CSS)",
         "Z_M":"-Z_L(CSS)",
