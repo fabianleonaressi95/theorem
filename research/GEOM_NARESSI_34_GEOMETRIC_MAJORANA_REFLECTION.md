@@ -135,3 +135,12 @@ This gives a mathematically legitimate domain for the loop/defect construction. 
 Run:
 - `python scripts/audit_geom_naressi_34_geometric_majorana_reflection.py`
 - `python -m unittest tests.test_geom_naressi_34_geometric_majorana_reflection -v`
+
+
+## 9. Seam transition and the two distinct Spin lifts
+
+The adapted compensator frame on the rank-three bundle is F(s)=(c_+(s),c_-(s),n). Since u(1)=-u(0), its endpoint transition is D_seam=diag(-1,-1,+1). Under the fibre isometry this is the same transition on the Majorana frame (gamma_3,gamma_4,gamma_5). Its Spin lift is gamma_3 gamma_4, whose square is -I; in the PR #2013 logical doublet it restricts to i Z_M. Thus the Mobius seam produces the desired logical holonomy.
+
+The geometric reflection itself has matrix D_refl=diag(+1,-1,-1) on that same three-frame. Its Spin lift is gamma_4 gamma_5, and the logical unitary is X_M=i gamma_4 gamma_5. These are different transformations: D_seam is the loop transition, while D_refl is the reflection symmetry. Their induced logical operators satisfy X_M (i Z_M) X_M^-1=(i Z_M)^-1. This recovers the infinite-dihedral relation of GEOM-NARESSI-29 from the two geometric operations, at the bundle-action level.
+
+The seam transition is in SO(3), and its lift is fixed up to the central sign by the chosen Spin structure/path convention. No global Spin structure on the full RP2 is asserted.
