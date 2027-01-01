@@ -173,3 +173,51 @@ PR #1522. It is not a newly proved canonical choice.
 - **OPEN:** Fano orbit 12 and a bijection to the 900 DQI resources.
 - **NOT CLAIMED:** a physical topological-superconductor realization or
   topological protection.
+
+
+## Explicit transport of the six Majorana words to CSS Pauli operators (v0.4)
+
+The previous OPEN item "transport of all six Majorana generators" can be sharpened
+using the concrete five syndrome representatives already certified in PR #1522.
+Let \(E_j\) be its five Z-type edge-Pauli representatives and \(S_j\) the
+five selected X-check operators. They obey
+\[
+[E_i,E_j]=[S_i,S_j]=0,\qquad
+E_iS_j=(-1)^{\delta_{ij}}S_jE_i.
+\]
+They also commute with the antipodal logical pair \(X_L,Z_L\). On the
+64-dimensional isometry image, the source-coordinate dictionary is
+\[
+X_j\mapsto E_j,\quad Z_j\mapsto S_j
+\quad (j=1,\ldots,5),\qquad
+X_0\mapsto X_L,\quad Z_0\mapsto Z_L.
+\]
+For the standard Pauli convention \(Y=iXZ\), the image of \(Y_j\) is
+\(iE_jS_j\) (and analogously on the logical coordinate).
+
+The six Jordan–Wigner Clifford words used in the joint model are therefore
+transported explicitly to six Pauli words on the 192 physical edge qubits.
+The script records their complete X- and Z-supports and phase convention, and
+checks the 15 pairwise symplectic products are all 1. It also checks that all
+six commute with both physical CSS logical operators. Thus they preserve the
+64-dimensional isometry image and realize the same Clifford algebra there.
+
+This is stronger than an abstract 64D existence model: it is an explicit
+Pauli intertwiner through the already-certified Q6-to-CSS isometry. It still
+does **not** show geometric locality: the supports may be extended/nonlocal
+in the cubical edge geometry. Nor does an algebraic Pauli realization imply
+physical Majorana zero modes or topological protection.
+
+### Important convention
+
+The source tensor order is \((x_1,x_2,x_3,x_4,x_5,x_0)\), while the original
+Q6 basis is \(|x_0,x_1,\ldots,x_5\rangle\). The transport script accounts
+for this permutation explicitly. The source split remains the same
+noncanonical \((v,\chi)=(e_0,x_0)\) split as PR #1522.
+
+Updated status:
+- **EXACT_PAULI_INTERTWINER:** six Majorana/Clifford generators are transported
+  to explicit 192-edge Pauli operators preserving the 64D isometry image.
+- **OPEN:** locality, support minimization, symmetry-canonical choice of
+  \((v,\chi)\), and any physical topological-superconductor realization.
+- **OPEN:** a Fano-orbit-12 interpretation and the 900-resource DQI map.
