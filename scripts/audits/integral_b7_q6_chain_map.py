@@ -5,6 +5,13 @@ The two exchanged B7 caps map to the two separate cubical 3-cell boundaries,
 not to half of their anti-invariant difference.
 """
 import sympy as sp
+from pathlib import Path
+import sys
+
+# Support direct execution as `python scripts/audits/integral_b7_q6_chain_map.py`.
+REPO_ROOT = Path(__file__).resolve().parents[2]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
 
 from scripts.audits.q6_b7_q6_equivariant_chain_map import (
     bipyramid_data, q6_data
