@@ -527,3 +527,120 @@ The source audit now constructs the three standard generators of each (\mathfrak
 | A larger model with dynamical (J_M) or additional coupling realizes independent eye rotations | OPEN; not part of the present Q6 representation |
 
 **Conclusion.** The binocular observation does not require inventing another six-dimensional space: Q6 already has two three-dimensional Majorana sectors. The exact algebraic result is subtler: the common observer rotation is the diagonal (SO(3)) already certified, while the relative binocular orientation belongs to a three-dimensional configuration space that the fixed complex structure does not currently promote to an independent symmetry.
+
+
+## 12. Relative binocular frame as a transported complex structure
+
+Section 11 established that independent rotations of the two triples do not preserve the *fixed* pairing (J_M). This does not force the relative orientation to be discarded. The natural refinement is to transport the pairing itself with the relative frame.
+
+### 12.1 A family of compatible complex structures
+
+For (Q\in SO(3)), define
+[
+J_Q=
+\begin{pmatrix}
+0&-Q^T\\
+Q&0
+\end{pmatrix}.
+]
+Since (Q^TQ=QQ^T=I_3),
+[
+J_Q^2=
+\begin{pmatrix}
+-Q^TQ&0\\
+0&-QQ^T
+\end{pmatrix}
+=-I_6,
+\qquad J_Q^T J_Q=I_6.
+]
+Thus every relative orientation determines an orthogonal complex structure on the same real six-dimensional Majorana space. At (Q=I_3), this is exactly the original (J_M).
+
+Equivalently, with
+[
+G_Q=\operatorname{diag}(I_3,Q),
+]
+one has
+[
+J_Q=G_QJ_MG_Q^{-1}.
+]
+The relative frame therefore changes which axes in the second triple are paired with the first triple; it does not require adding another six-dimensional vector space.
+
+### 12.2 The associated cross-bivector and fermionic modes
+
+Let (e_{L,i}) and (e_{R,a}) denote the ordered orthonormal basis vectors of the two triples. The fundamental two-form associated with (J_Q) is
+[
+\Omega_Q(u,v)=\langle J_Qu,v\rangle.
+]
+In this basis it is the cross-bivector
+[
+\Omega_Q=\sum_{i,a}Q_{ai}\,e_{L,i}\wedge e_{R,a},
+]
+up to the conventional overall sign used to identify two-forms and bivectors. No within-left or within-right terms occur.
+
+At the operator level define the rotated right Majoranas
+[
+\widetilde\gamma_{R,i}=\sum_{a=1}^3Q_{ai}\gamma_{a+3}.
+]
+Then
+[
+J_Q\gamma_i=\widetilde\gamma_{R,i},
+\qquad
+J_Q\widetilde\gamma_{R,i}=-\gamma_i,
+]
+and the corresponding modes are
+[
+c_i(Q)=\frac12\left(\gamma_i+i\widetilde\gamma_{R,i}\right).
+]
+Because (Q) is orthogonal, the (widetilde\gamma_{R,i}) satisfy the same right-triple Clifford relations. Hence the six operators remain a valid Majorana frame and the (c_i(Q)) remain canonical fermionic modes. This is a change of pairing, not a claim that the original fixed modes are invariant under arbitrary independent rotations.
+
+### 12.3 The twisted diagonal stabilizer
+
+For infinitesimal rotations
+[
+G=\operatorname{diag}(A_L,A_R),
+\qquad A_L,A_R\in\mathfrak{so}(3),
+]
+the condition ([G,J_Q]=0) is
+[
+A_RQ=QA_L
+\quad\Longleftrightarrow\quad
+A_R=QA_LQ^{-1}.
+]
+At group level the stabilizer is
+[
+\{(R_L,R_R):R_R=QR_LQ^{-1}\}.
+]
+It is a conjugate (twisted) diagonal copy of SO(3). Thus the relative frame is retained while a common, appropriately transported rotation remains number-conserving with respect to the (Q)-dependent modes.
+
+This distinction is important:
+- with (J_M) fixed, the stabilizer is the ordinary diagonal subgroup (R_R=R_L);
+- with (J_Q) transported, the stabilizer is the twisted diagonal subgroup (R_R=QR_LQ^{-1});
+- neither statement says that the full product (SO(3)_L\times SO(3)_R) commutes with one fixed complex structure.
+
+### 12.4 Exact finite audit
+
+The Python audit now tests a nontrivial exact signed-permutation rotation,
+[
+Q=\begin{pmatrix}0&-1&0\\1&0&0\\0&0&1\end{pmatrix},
+]
+a quarter-turn about the third axis. It checks:
+1. (J_Q^2=-I_6);
+2. orthogonality of (J_Q);
+3. (J_Q=G_QJ_MG_Q^{-1});
+4. zero commutator for the twisted diagonal generators (A_R=QA_LQ^T);
+5. nonzero commutator for the untwisted diagonal and left-only test generators.
+
+This is an exact finite-matrix certificate for this signed-permutation (Q), with entries represented exactly as (0,\pm1) in the audit. The displayed general identities for arbitrary (Q\in SO(3)) follow algebraically from (Q^TQ=I); they are not inferred from that single numerical example.
+
+| Claim | Status |
+|---|---|
+| (J_Q^2=-I) and (J_Q) is orthogonal for every (Q\in SO(3)) | PROVED, direct block identity |
+| (J_Q=G_QJ_MG_Q^{-1}) | PROVED, direct conjugation |
+| Cross-bivector (Omega_Q) encodes the rotated pairing | PROVED, definition from (J_Q) |
+| The (Q)-dependent modes obey the Majorana/fermionic relations | PROVED, orthogonality of (Q) |
+| Stabilizer condition (A_R=QA_LQ^{-1}) | PROVED, commutator identity |
+| Exact code audit for the displayed quarter-turn (Q) | EXACT_CERTIFICATE, CI audit |
+| Physical interpretation of (Q) as measured ocular vergence/disparity | OPEN; requires eye calibration, baseline and projection model |
+| A dynamical field (Q(x)) with its own connection/action | OPEN; not yet constructed |
+
+**Conclusion.** The relative binocular orientation can be encoded without destroying the complex structure: one must transport the complex structure along with the relative frame. The resulting object is a (Q)-dependent cross-bivector pairing the two Majorana triples. This gives a precise algebraic candidate for the binocular bridge, while leaving its optical/physiological interpretation and dynamics as separate tests.
