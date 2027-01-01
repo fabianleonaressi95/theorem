@@ -39,6 +39,10 @@ on:
       - "research/GEOM_NARESSI_05_FANO_PERMUTATION_FOURIER.md"
       - "research/GEOM_NARESSI_06_CONIC_TANGENT_SECTOR.md"
       - "research/GEOM_NARESSI_07_BGTD_SINGER_CHARACTER_TWISTS.md"
+      - "scripts/audit_naressi_08_bgtd_singer_dual_D1.py"
+      - "scripts/audit_naressi_09_incidence_resolved_singer.py"
+      - "research/GEOM_NARESSI_08_BGTD_SINGER_DUAL_D1.md"
+      - "research/GEOM_NARESSI_09_INCIDENCE_RESOLVED_SINGER.md"
       - ".github/workflows/naressi-pascal-brianchon.yml"
   workflow_dispatch:
 
