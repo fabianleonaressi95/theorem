@@ -119,6 +119,38 @@ check(eq(mat_mul(plus,minus),[[G0]*4 for _ in range(4)]),
 check(not zero(plus) and not zero(minus),
       "both trivial and sign eigenspaces are nonzero")
 
+# Lift the same identities to the actual six-Majorana Q6 source frame
+# (tensor order x4,x5,x0) used by PR #2011.
+def tensor(fs):
+    out=[[ONE]]
+    for factor in fs: out=mat_kron(out,factor)
+    return out
+G6=[]
+for k in range(3):
+    for mid in (X,Y):
+        G6.append(tensor([Z]*k+[mid]+[I2]*(2-k)))
+Id8=eye(8)
+prod6=Id8
+for gamma in G6: prod6=mat_mul(prod6,gamma)
+Pf=mat_scale((0,-1),prod6)  # i^3 gamma_1 ... gamma_6
+Z4=tensor([Z,I2,I2])
+Z5=tensor([I2,Z,I2])
+Z0=tensor([I2,I2,Z])
+U6=mat_scale(II,mat_mul(G6[2],G6[3]))
+ZM6=mat_scale(II,mat_mul(G6[4],G6[5]))
+P4_6=mat_mul(U6,ZM6)
+check(eq(Pf,mat_scale(MINUS,mat_mul(mat_mul(Z4,Z5),Z0))),
+      "Q6 source total parity is -Z4 Z5 Z0")
+check(eq(P4_6,mat_mul(Z5,Z0)),
+      "four-Majorana block parity is Z5 Z0")
+check(eq(U6,mat_scale(MINUS,Z5)) and eq(ZM6,mat_scale(MINUS,Z0)),
+      "Q6 Majorana logical Z is -Z0 and Spin-c operator is -Z5")
+check(eq(mat_mul(mat_add(U6,mat_neg(mat_mul(Z4,Z0))),mat_add(Id8,Pf)),
+          [[G0]*8 for _ in range(8)]),
+      "on total parity +1, Spin-c action is Z4 Z0")
+check(eq(mat_mul(mat_add(U6,mat_mul(Z4,ZM6)),mat_add(Id8,Pf)),
+          [[G0]*8 for _ in range(8)]),
+      "on total parity +1, Spin-c action is -Z4 times Z_M")
 # Rebuild the specific cubical-Q6 defect cocycle from PR #2014 and check that
 # the Spin^c transport reproduces its Wilson character on the certified generator.
 from itertools import product, combinations
