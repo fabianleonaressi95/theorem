@@ -3,7 +3,7 @@ name: Naressi Pascal-Brianchon exact audit
 on:
   push:
     branches:
-      - research/naressi-pascal-brianchon-boundary-v01
+      - research/zuliani-pascal-brianchon-boundary-v01
     paths:
       - "scripts/audit_naressi_pascal_brianchon.py"
       - "scripts/audit_naressi_singer_conic.py"
@@ -16,8 +16,10 @@ on:
     paths:
       - "scripts/audit_naressi_pascal_brianchon.py"
       - "scripts/audit_naressi_singer_conic.py"
+      - "scripts/audit_naressi_fano_equivariant_bundle.py"
       - "research/GEOM_NARESSI_01_PASCAL_BRIANCHON_BOUNDARY.md"
       - "research/GEOM_NARESSI_02_SINGER_CONIC_OBSTRUCTION.md"
+      - "research/GEOM_NARESSI_03_FANO_EQUIVARIANT_BUNDLE.md"
       - ".github/workflows/naressi-pascal-brianchon.yml"
   workflow_dispatch:
 
