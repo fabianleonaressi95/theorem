@@ -1,0 +1,29 @@
+name: GEOM-BB-21 Pascal-Fano incidence obstruction
+
+on:
+  push:
+    paths:
+      - "research/GEOM_BB_21_PASCAL_FANO_INCIDENCE_OBSTRUCTION.md"
+      - "scripts/audit_geom_bb_21_pascal_fano_obstruction.py"
+      - "tests/test_geom_bb_21_pascal_fano_obstruction.py"
+      - ".github/workflows/geom-bb-21-pascal-fano-obstruction.yml"
+  pull_request:
+    paths:
+      - "research/GEOM_BB_21_PASCAL_FANO_INCIDENCE_OBSTRUCTION.md"
+      - "scripts/audit_geom_bb_21_pascal_fano_obstruction.py"
+      - "tests/test_geom_bb_21_pascal_fano_obstruction.py"
+      - ".github/workflows/geom-bb-21-pascal-fano-obstruction.yml"
+  workflow_dispatch:
+
+jobs:
+  exact-incidence-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact Fano incidence audit
+        run: python scripts/audit_geom_bb_21_pascal_fano_obstruction.py
+      - name: Run GEOM-BB-21 tests
+        run: python -m unittest discover -s tests -p 'test_geom_bb_21_pascal_fano_obstruction.py' -v

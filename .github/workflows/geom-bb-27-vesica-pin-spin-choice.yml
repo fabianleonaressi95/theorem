@@ -1,0 +1,27 @@
+name: GEOM-BB-27 Vesica Pin Spin choice
+on:
+  push:
+    paths:
+      - "research/GEOM_BB_27_VESICA_PIN_SPIN_CHOICE.md"
+      - "scripts/audit_geom_bb_27_vesica_pin_spin_choice.py"
+      - "tests/test_geom_bb_27_vesica_pin_spin_choice.py"
+      - ".github/workflows/geom-bb-27-vesica-pin-spin-choice.yml"
+  pull_request:
+    paths:
+      - "research/GEOM_BB_27_VESICA_PIN_SPIN_CHOICE.md"
+      - "scripts/audit_geom_bb_27_vesica_pin_spin_choice.py"
+      - "tests/test_geom_bb_27_vesica_pin_spin_choice.py"
+      - ".github/workflows/geom-bb-27-vesica-pin-spin-choice.yml"
+  workflow_dispatch:
+jobs:
+  exact-pin-spin-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact matrix and Clifford-sign audit
+        run: python scripts/audit_geom_bb_27_vesica_pin_spin_choice.py
+      - name: Run GEOM-BB-27 tests
+        run: python -m unittest discover -s tests -p 'test_geom_bb_27_vesica_pin_spin_choice.py' -v

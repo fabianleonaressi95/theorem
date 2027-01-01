@@ -1,0 +1,27 @@
+name: GEOM-BB-28 local connection and Spin selection
+on:
+  push:
+    paths:
+      - "research/GEOM_BB_28_LOCAL_CONNECTION_SPIN_SELECTION.md"
+      - "scripts/audit_geom_bb_28_local_connection_spin_selection.py"
+      - "tests/test_geom_bb_28_local_connection_spin_selection.py"
+      - ".github/workflows/geom-bb-28-local-connection-spin-selection.yml"
+  pull_request:
+    paths:
+      - "research/GEOM_BB_28_LOCAL_CONNECTION_SPIN_SELECTION.md"
+      - "scripts/audit_geom_bb_28_local_connection_spin_selection.py"
+      - "tests/test_geom_bb_28_local_connection_spin_selection.py"
+      - ".github/workflows/geom-bb-28-local-connection-spin-selection.yml"
+  workflow_dispatch:
+jobs:
+  exact-connection-spin-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact rational connection and Pin Spin audit
+        run: python scripts/audit_geom_bb_28_local_connection_spin_selection.py
+      - name: Run GEOM-BB-28 tests
+        run: python -m unittest discover -s tests -p 'test_geom_bb_28_local_connection_spin_selection.py' -v

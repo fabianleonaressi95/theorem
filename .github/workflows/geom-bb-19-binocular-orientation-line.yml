@@ -1,0 +1,27 @@
+name: GEOM-BB-19 binocular orientation line
+on:
+  push:
+    paths:
+      - "research/GEOM_BB_19_BINOCULAR_ORIENTATION_LINE.md"
+      - "scripts/audit_geom_bb_19_binocular_orientation_line.py"
+      - "tests/test_geom_bb_19_binocular_orientation_line.py"
+      - ".github/workflows/geom-bb-19-binocular-orientation-line.yml"
+  pull_request:
+    paths:
+      - "research/GEOM_BB_19_BINOCULAR_ORIENTATION_LINE.md"
+      - "scripts/audit_geom_bb_19_binocular_orientation_line.py"
+      - "tests/test_geom_bb_19_binocular_orientation_line.py"
+      - ".github/workflows/geom-bb-19-binocular-orientation-line.yml"
+  workflow_dispatch:
+jobs:
+  determinant-line-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact determinant-line audit
+        run: python scripts/audit_geom_bb_19_binocular_orientation_line.py
+      - name: Run GEOM-BB-19 tests
+        run: python -m unittest tests.test_geom_bb_19_binocular_orientation_line -v

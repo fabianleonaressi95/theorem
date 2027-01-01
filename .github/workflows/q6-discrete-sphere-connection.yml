@@ -1,0 +1,29 @@
+name: Q6 discrete sphere connection
+
+on:
+  push:
+    paths:
+      - "research/Q6_DISCRETE_SPHERE_CONNECTION.md"
+      - "scripts/audit_q6_discrete_sphere_connection.py"
+      - "tests/test_q6_discrete_sphere_connection.py"
+      - ".github/workflows/q6-discrete-sphere-connection.yml"
+  pull_request:
+    paths:
+      - "research/Q6_DISCRETE_SPHERE_CONNECTION.md"
+      - "scripts/audit_q6_discrete_sphere_connection.py"
+      - "tests/test_q6_discrete_sphere_connection.py"
+      - ".github/workflows/q6-discrete-sphere-connection.yml"
+  workflow_dispatch:
+
+jobs:
+  discrete-connection:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run exact Q6 link and plaquette audit
+        run: python scripts/audit_q6_discrete_sphere_connection.py
+      - name: Run regression tests
+        run: python -m unittest discover -s tests -p "test_q6_discrete_sphere_connection.py" -v

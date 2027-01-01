@@ -1,0 +1,29 @@
+name: GEOM-BB-29 Fock exchange and BBGN torsion audit
+on:
+  push:
+    paths:
+      - "research/GEOM_BB_29_FOCK_EXCHANGE_TORSION.md"
+      - "scripts/audit_geom_bb_29_fock_exchange_torsion.py"
+      - "tests/test_geom_bb_29_fock_exchange_torsion.py"
+      - ".github/workflows/geom-bb-29-fock-exchange-torsion.yml"
+  pull_request:
+    paths:
+      - "research/GEOM_BB_29_FOCK_EXCHANGE_TORSION.md"
+      - "scripts/audit_geom_bb_29_fock_exchange_torsion.py"
+      - "tests/test_geom_bb_29_fock_exchange_torsion.py"
+      - ".github/workflows/geom-bb-29-fock-exchange-torsion.yml"
+  workflow_dispatch:
+jobs:
+  exact-fock-torsion-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install exact algebra dependency
+        run: python -m pip install sympy
+      - name: Run GEOM-BB-29 exact audit
+        run: python scripts/audit_geom_bb_29_fock_exchange_torsion.py
+      - name: Run GEOM-BB-29 regression tests
+        run: python -m unittest discover -s tests -p 'test_geom_bb_29_fock_exchange_torsion.py' -v

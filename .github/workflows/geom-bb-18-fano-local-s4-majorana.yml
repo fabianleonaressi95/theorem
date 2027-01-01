@@ -1,0 +1,32 @@
+name: GEOM-BB-18 Fano local S4 Majorana bridge
+
+on:
+  push:
+    paths:
+      - "research/GEOM_BB_18_FANO_LOCAL_S4_MAJORANA_BRIDGE.md"
+      - "scripts/audit_geom_bb_18_fano_local_s4_majorana.py"
+      - "tests/test_geom_bb_18_fano_local_s4_majorana.py"
+      - ".github/workflows/geom-bb-18-fano-local-s4-majorana.yml"
+      - "scripts/audit_t306_fano_stabilizer_frame_cocycle.py"
+  pull_request:
+    paths:
+      - "research/GEOM_BB_18_FANO_LOCAL_S4_MAJORANA_BRIDGE.md"
+      - "scripts/audit_geom_bb_18_fano_local_s4_majorana.py"
+      - "tests/test_geom_bb_18_fano_local_s4_majorana.py"
+      - ".github/workflows/geom-bb-18-fano-local-s4-majorana.yml"
+      - "scripts/audit_t306_fano_stabilizer_frame_cocycle.py"
+  workflow_dispatch:
+jobs:
+  exact-local-majorana-bridge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact Fano stabilizer and Majorana bridge audit
+        run: python scripts/audit_geom_bb_18_fano_local_s4_majorana.py
+      - name: Run GEOM-BB-18 regression tests
+        run: python -m unittest tests.test_geom_bb_18_fano_local_s4_majorana -v
+      - name: Re-run T306 cocycle audit
+        run: python scripts/audit_t306_fano_stabilizer_frame_cocycle.py

@@ -1,0 +1,29 @@
+name: GEOM-BB-22 Pascal triple Fano S3 bridge
+
+on:
+  push:
+    paths:
+      - "research/GEOM_BB_22_PASCAL_TRIPLE_FANO_S3.md"
+      - "scripts/audit_geom_bb_22_pascal_triple_fano_s3.py"
+      - "tests/test_geom_bb_22_pascal_triple_fano_s3.py"
+      - ".github/workflows/geom-bb-22-pascal-triple-fano-s3.yml"
+  pull_request:
+    paths:
+      - "research/GEOM_BB_22_PASCAL_TRIPLE_FANO_S3.md"
+      - "scripts/audit_geom_bb_22_pascal_triple_fano_s3.py"
+      - "tests/test_geom_bb_22_pascal_triple_fano_s3.py"
+      - ".github/workflows/geom-bb-22-pascal-triple-fano-s3.yml"
+  workflow_dispatch:
+
+jobs:
+  exact-pascal-fano-s3:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact F2 representation audit
+        run: python scripts/audit_geom_bb_22_pascal_triple_fano_s3.py
+      - name: Run GEOM-BB-22 tests
+        run: python -m unittest discover -s tests -p 'test_geom_bb_22_pascal_triple_fano_s3.py' -v

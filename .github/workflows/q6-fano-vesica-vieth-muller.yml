@@ -1,0 +1,29 @@
+name: Q6 Fano Vesica Vieth-Muller binocular reduction
+
+on:
+  push:
+    paths:
+      - "research/GEOM_BB_17_FANO_VESICA_VIETH_MULLER.md"
+      - "scripts/audit_q6_fano_vesica_vieth_muller.py"
+      - "tests/test_q6_fano_vesica_vieth_muller.py"
+      - ".github/workflows/q6-fano-vesica-vieth-muller.yml"
+  pull_request:
+    paths:
+      - "research/GEOM_BB_17_FANO_VESICA_VIETH_MULLER.md"
+      - "scripts/audit_q6_fano_vesica_vieth_muller.py"
+      - "tests/test_q6_fano_vesica_vieth_muller.py"
+      - ".github/workflows/q6-fano-vesica-vieth-muller.yml"
+  workflow_dispatch:
+
+jobs:
+  exact-binocular-reduction-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run exact Fano and binocular geometry audit
+        run: python scripts/audit_q6_fano_vesica_vieth_muller.py
+      - name: Run regression tests
+        run: python -m unittest discover -s tests -p "test_q6_fano_vesica_vieth_muller.py" -v

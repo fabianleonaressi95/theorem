@@ -1,0 +1,29 @@
+name: GEOM-BB-24 explicit Pascal S3 T306 intertwiner
+
+on:
+  push:
+    paths:
+      - "research/GEOM_BB_24_EXPLICIT_S3_T306_INTERTWINER.md"
+      - "scripts/audit_geom_bb_24_explicit_s3_t306_intertwiner.py"
+      - "tests/test_geom_bb_24_explicit_s3_t306_intertwiner.py"
+      - ".github/workflows/geom-bb-24-explicit-s3-t306-intertwiner.yml"
+  pull_request:
+    paths:
+      - "research/GEOM_BB_24_EXPLICIT_S3_T306_INTERTWINER.md"
+      - "scripts/audit_geom_bb_24_explicit_s3_t306_intertwiner.py"
+      - "tests/test_geom_bb_24_explicit_s3_t306_intertwiner.py"
+      - ".github/workflows/geom-bb-24-explicit-s3-t306-intertwiner.yml"
+  workflow_dispatch:
+
+jobs:
+  exact-intertwiner:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact integer intertwiner audit
+        run: python scripts/audit_geom_bb_24_explicit_s3_t306_intertwiner.py
+      - name: Run GEOM-BB-24 tests
+        run: python -m unittest discover -s tests -p 'test_geom_bb_24_explicit_s3_t306_intertwiner.py' -v

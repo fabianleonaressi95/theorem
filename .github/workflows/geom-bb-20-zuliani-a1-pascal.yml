@@ -1,0 +1,31 @@
+name: GEOM-BB-20 Zuliani A1 and Pascal bridge
+
+on:
+  push:
+    paths:
+      - "research/GEOM_BB_20_ZULIANI_A1_PASCAL_QUADRIC_BRIDGE.md"
+      - "scripts/audit_geom_bb_20_zuliani_a1_pascal.py"
+      - "tests/test_geom_bb_20_zuliani_a1_pascal.py"
+      - ".github/workflows/geom-bb-20-zuliani-a1-pascal.yml"
+  pull_request:
+    paths:
+      - "research/GEOM_BB_20_ZULIANI_A1_PASCAL_QUADRIC_BRIDGE.md"
+      - "scripts/audit_geom_bb_20_zuliani_a1_pascal.py"
+      - "tests/test_geom_bb_20_zuliani_a1_pascal.py"
+      - ".github/workflows/geom-bb-20-zuliani-a1-pascal.yml"
+  workflow_dispatch:
+
+jobs:
+  exact-a1-pascal-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install exact algebra dependency
+        run: python -m pip install sympy
+      - name: Run exact algebraic audit
+        run: python scripts/audit_geom_bb_20_zuliani_a1_pascal.py
+      - name: Run GEOM-BB-20 tests
+        run: python -m unittest discover -s tests -p 'test_geom_bb_20_zuliani_a1_pascal.py' -v
