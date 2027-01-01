@@ -272,21 +272,18 @@ def fano_audit():
     assert len(axis_permutations) == 24
 
     singer = fano_singer_cocycle()
+    def det3(matrix):
+        return (
+            matrix[0][0] * (matrix[1][1] * matrix[2][2] - matrix[1][2] * matrix[2][1])
+            - matrix[0][1] * (matrix[1][0] * matrix[2][2] - matrix[1][2] * matrix[2][0])
+            + matrix[0][2] * (matrix[1][0] * matrix[2][1] - matrix[1][1] * matrix[2][0])
+        )
+
+    assert all(det3(g) == 1 for g in S4)
     torsion_checks = 0
     for left in S4:
         for right in S4:
-            assert determinant_signed_permutation(
-                next(p for p in permutations(range(3))
-                     if all(left[r][p[r]] != 0 for r in range(3))),
-                tuple(next(left[r][c] for c in range(3) if left[r][c] != 0)
-                      for r in range(3))
-            ) == 1
-            assert determinant_signed_permutation(
-                next(p for p in permutations(range(3))
-                     if all(right[r][p[r]] != 0 for r in range(3))),
-                tuple(next(right[r][c] for c in range(3) if right[r][c] != 0)
-                      for r in range(3))
-            ) == 1
+            assert det3(left) == det3(right) == 1
             torsion_checks += 1
 
     return {
