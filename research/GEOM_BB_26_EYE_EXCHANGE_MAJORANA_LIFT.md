@@ -107,7 +107,7 @@ The companion audit uses rational/integer arithmetic and verifies:
 6. for every signed permutation Q in O(3), S J_Q S^{-1}=J_{Q^T} and S_0 J_Q S_0^{-1}=-J_{Q^T};
 7. both induced maps Q -> Q^T and Q -> Q^T (with the additional complex-structure sign for S_0) are involutive on the parameter family.
 
-This is an exact matrix certificate. The Spin-lift statement follows from the standard Clifford volume-element calculation; the script does not claim a new physical implementation or a protected CSS logical gate.
+The updated companion audit also checks the combined candidates E_0=D_M S_0 and E=D_M S, including their squares, orientation signs and action on the reference complex structure J_I. This is an exact matrix certificate. The Spin-lift statement follows from the standard Clifford volume-element calculation; the script does not claim a new physical implementation or a protected CSS logical gate.
 
 ## 8. Epistemic status
 
