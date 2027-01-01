@@ -68,6 +68,17 @@ def audit_joint_model():
         [err(mm(logical_x,s),mm(s,logical_x)) for s in syndromes] +
         [err(mm(logical_z,s),mm(s,logical_z)) for s in syndromes]
     )
+    # Fermion parity for three complex modes: P_f=(i gamma_1 gamma_2)(i gamma_3 gamma_4)(i gamma_5 gamma_6)=i^3 gamma_1...gamma_6.
+    fermion_parity=sc((1j)**3,I)
+    for g in gammas:
+        fermion_parity=mm(fermion_parity,g)
+    sector_parity=sc(-1,I)
+    for s in syndromes:
+        sector_parity=mm(sector_parity,s)
+    parity_error=err(fermion_parity,sector_parity)
+    parity_plus_rank=round(sum((sc(0.5,add(I,fermion_parity)))[i][i].real for i in range(64)))
+    parity_minus_rank=round(sum((sc(0.5,add(I,sc(-1,fermion_parity)))[i][i].real for i in range(64)))
+    fixed_parity_sector_count=16
     sector_gamma_comm=max(
         err(add(mm(g,s),sc(-1,mm(s,g))),zero(64))
         for g in gammas for s in syndromes
@@ -78,6 +89,8 @@ def audit_joint_model():
     assert set(sector_dims.values())=={2}
     assert max(projector_errors)<1e-12
     assert logical_comm<1e-12
+    assert parity_error<1e-12
+    assert (parity_plus_rank,parity_minus_rank)==(32,32)
     assert sector_gamma_comm>1e-12
     return {
       "dimension":64,"majorana_generators":6,
@@ -88,6 +101,11 @@ def audit_joint_model():
       "sector_count":len(sector_dims),
       "sector_dimension_distribution":{"2":len(sector_dims)},
       "logical_qubit":"sixth tensor factor",
+      "fermion_parity_operator":"i^3 gamma_1 gamma_2 gamma_3 gamma_4 gamma_5 gamma_6 = -S_1 S_2 S_3 S_4 S_5",
+      "fermion_parity_identity_error":parity_error,
+      "fixed_parity_subspace_dimensions":{"even":parity_plus_rank,"odd":parity_minus_rank},
+      "sectors_per_fixed_parity":fixed_parity_sector_count,
+      "logical_qubit_dimension_per_sector":2,
       "logical_X_Z_commute_with_majoranas_and_sectors":True,
       "majoranas_commute_with_all_sector_observables":False,
       "commutant_only_no_go_evaded":"YES: sector observables are not all in the full Cl6 commutant",
