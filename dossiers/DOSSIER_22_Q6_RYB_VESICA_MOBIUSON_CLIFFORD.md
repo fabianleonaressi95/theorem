@@ -161,3 +161,59 @@ La domanda è se la geometria dei tre canali RGB e delle loro tre sovrapposizion
 - Ponte Q6/Majorana/Möbiuson/B7/BBGN: **OPEN**.
 
 **Conclusione di lavoro:** la triade fondamentale da studiare è RGB. Il giallo è particolarmente interessante proprio perché è la sovrapposizione additiva R+G: può diventare il primo caso di studio per una regione d'interazione/Vesica, senza elevarlo artificiosamente a quarto canale fondamentale.
+
+
+## 10. Quantum Dot: stessa triade RGB, migliore selettività spettrale
+
+I Quantum Dot non aggiungono un quarto primario. Nei display QD-LCD/QLED, una sorgente blu eccita nanocristalli che convertono parte della luce in emissioni rosse e verdi relativamente strette; la componente blu residua completa RGB. Nei QD-OLED, una sorgente OLED blu è convertita in rosso e verde da strati/regioni a Quantum Dot. I dettagli architetturali variano tra prodotti e generazioni.
+
+In una famiglia di materiali data, la dimensione dei nanocristalli contribuisce a determinare la lunghezza d'onda: dots più grandi tendono a emissioni più rosse, più piccoli a emissioni più verdi. La composizione chimica e la struttura del nanocristallo contano anch'esse. La conseguenza ottica è una maggiore selettività spettrale (picchi di emissione più stretti), che può aumentare purezza dei primari e gamut riproducibile. Non garantisce da sola copertura completa Rec.2020 né volume colore elevato in ogni TV: servono misure del dispositivo completo.
+
+Fonti tecniche:
+- Samsung, “What is Quantum Dot display technology?” https://insights.samsung.com/2021/12/29/what-is-quantum-dot-display-technology/
+- Bae, “The Virtues of Quantum Dots”, *MRS Bulletin* (2013): https://sid.onlinelibrary.wiley.com/doi/10.1002/j.2637-496X.2014.tb00715.x
+- Samsung Display, QD-OLED e conversione della luce blu: https://global.samsungdisplay.com/31506
+- U.S. Department of Energy, “Cd-Free Quantum Dots for Lighting and Displays”: https://www.energy.gov/sites/prod/files/2021/02/f82/ssl-rd21-ma-qd.pdf
+
+Formalmente, descrivere le emissioni con tre spettri normalizzati:
+[
+S_R(\lambda),\quad S_G(\lambda),\quad S_B(\lambda).
+]
+La luce emessa idealizzata da un pixel è:
+[
+L(\lambda)=rS_R(\lambda)+gS_G(\lambda)+bS_B(\lambda),
+]
+dove (r,g,b\) sono intensità lineari non negative. I Quantum Dot modificano soprattutto forma e larghezza di (S_R,S_G), non il numero dei canali logici. La risposta colorimetrica si ottiene integrando (L(\lambda)) con le funzioni di sensibilità CIE; quindi i codici RGB non sono direttamente lunghezze d'onda.
+
+## 11. Sei colori cromatici e tre coppie complementari
+
+Nel cubo RGB lineare normalizzato, oltre ai tre primari:
+[
+R=(1,0,0),\quad G=(0,1,0),\quad B=(0,0,1),
+]
+compaiono i tre secondari:
+[
+Y=(1,1,0),\quad C=(0,1,1),\quad M=(1,0,1).
+]
+Il nero (K=(0,0,0)) e il bianco (W=(1,1,1)) sono i due vertici acromatici.
+
+Rispetto al grigio neutro (g_0=(1/2,1/2,1/2)), i sei vertici cromatici formano tre coppie opposte:
+[
+R-g_0=-(C-g_0),\quad
+G-g_0=-(M-g_0),\quad
+B-g_0=-(Y-g_0).
+]
+Quindi i sei colori (R,G,B,C,M,Y) sono sei vertici di un ottaedro affine centrato sul grigio (in generale deformato dalla metrica RGB scelta), organizzati in tre coppie complementari. Questo fornisce una struttura combinatoria a **sei direzioni cromatiche**, ma non sei canali indipendenti: la dimensione lineare resta tre.
+
+Questa è una possibile interfaccia concettuale con Q6: confrontare le sei direzioni cromatiche (tre primarie e le rispettive complementari) con i sei assi discreti di Q6. Il confronto deve preservare il fatto che le sei direzioni cromatiche vivono in uno spazio di rango tre e non sono una base ortogonale di (\mathbb R^6). Qualunque mappa verso i sei assi Q6 dovrà dichiarare metrica, rango e simmetrie; non basta contare sei etichette.
+
+La struttura a coppie è particolarmente pertinente alla geometria trifase: tre canali generatori, tre combinazioni complementari, più l'asse acromatico nero-bianco. Va verificato se questa decomposizione possa essere ricavata dalla costruzione Vesica e non semplicemente sovrapposta ad essa.
+
+## 12. Nota storica: Sharp Quattron
+
+Sharp commercializzò pannelli Quattron con un quarto subpixel giallo, aggiunto ai tre subpixel RGB. È quindi un controesempio all'affermazione assoluta che nessun display abbia mai usato un subpixel giallo. La documentazione Sharp del 2010 descrive esplicitamente la tecnologia a quattro primari. Non assumiamo qui una singola causa tecnica per la sua successiva uscita dal mercato: la spiegazione “abbandonata perché i contenuti sono RGB e la calibrazione era problematica” richiede fonti indipendenti e non viene trattata come fatto accertato.
+
+Fonte primaria:
+- Sharp, annuncio AQUOS Quattron, 31 maggio 2010: https://global.sharp/corporate/news/100531_1.html
+
+**Conseguenza:** Quattron mostra che un quarto subpixel può essere progettato; non dimostra che il giallo sia un primario necessario né che il quarto canale migliori sempre la riproduzione. Il modello RGB standard rimane una codifica a tre primari, mentre la fisica del display può usare architetture di emissione/filtraggio più articolate.
