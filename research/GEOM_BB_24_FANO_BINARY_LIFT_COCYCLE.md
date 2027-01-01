@@ -31,7 +31,7 @@ The exact reproduction gives 71,344 (+1) defects and 126,224 (-1) defects, total
 \]
 composable triples ((g_1,g_2,L)), using exact quaternion arithmetic in (\mathbb Q(\sqrt2)). It verifies the projected (S_4) cocycle exactly and that every lift defect lies in the central kernel.
 
-The counts depend on the chosen set-theoretic section. Their nonzero value is evidence of the binary obstruction in this chosen gauge, not by itself a proof of a section-independent global cohomology class. The local nonsplitting result above is the stronger invariant statement.
+The sign counts depend on the chosen set-theoretic section, but the **cohomology class of the obstruction is section-independent**. Indeed, the action groupoid \(GL(3,2)\\ltimes\\mathcal L\) is transitive and its isotropy at the selected line is precisely \(S_4\). If the pulled-back central extension of this groupoid split, restriction to that isotropy would split \(1\\to C_2\\to2O\\to S_4\\to1\), contradicting the transposition-lift calculation. Thus the groupoid obstruction class is nonzero. The displayed \(\omega\) is one section-dependent representative of that nonzero class.
 
 ## 3. BBGN compatibility
 
@@ -49,7 +49,8 @@ Exchanging left and right channels sends (H\mapsto-H).
 | The local extension is non-split | **EXACT_CERTIFICATE** |
 | The selected Fano cocycle projects correctly in all 197,568 cases | **EXACT_CERTIFICATE** |
 | The chosen lift defect is central and has a nonzero (-1) sector | **EXACT_CERTIFICATE** |
-| Section-independent global cohomology class and canonical lift | **OPEN** |
+| Nontrivial action-groupoid lifting obstruction (independent of section) | **EXACT_CERTIFICATE** |
+| Canonical global lift / canonical cocycle representative | **OPEN** |
 | Full fixed-chart (GL(3,2)) cubical equivariance | **OPEN** |
 | B7 T381 chain-level torsion equivalence | **OPEN** |
 
