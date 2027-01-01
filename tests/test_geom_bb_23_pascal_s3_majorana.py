@@ -15,11 +15,11 @@ class GeomBB23PascalS3MajoranaTests(unittest.TestCase):
         self.assertEqual(self.data["representation_law_checks"], 36)
 
     def test_two_channel_complex_structure_covariance(self):
-        self.assertEqual(self.data["two_channel_covariance_checks"], 36)
+        self.assertEqual(self.data["two_channel_covariance_checks"], 216)
         self.assertGreater(self.data["independent_pairs_moving_Q_equals_I"], 0)
 
     def test_relative_frame_action_is_a_group_action(self):
-        self.assertEqual(self.data["relative_frame_action_composition_checks"], 1296)
+        self.assertEqual(self.data["relative_frame_action_composition_checks"], 7776)
 
     def test_diagonal_action_preserves_reference_frame(self):
         self.assertEqual(self.data["diagonal_Q_equals_I_fixed_checks"], 6)
