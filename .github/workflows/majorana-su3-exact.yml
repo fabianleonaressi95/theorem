@@ -1,0 +1,29 @@
+name: Majorana exact algebra certificates
+
+on:
+  push:
+    branches:
+      - dossier-22-q6-ryb-mobiuson
+  pull_request:
+    paths:
+      - "tests/majorana_su3_exact.py"
+      - "tests/majorana_bosonic_mobius.py"
+      - "tests/q6_z2_defect_transport.py"
+      - ".github/workflows/majorana-su3-exact.yml"
+
+jobs:
+  exact-algebra-certificates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install exact algebra dependency
+        run: python -m pip install sympy
+      - name: Verify Clifford, CAR, su(3), number and parity
+        run: python tests/majorana_su3_exact.py
+      - name: Verify so(6), pair sector and Z2/Pin toy transport
+        run: python tests/majorana_bosonic_mobius.py
+      - name: Verify exact Z2 defect transport on cubical Q6
+        run: python tests/q6_z2_defect_transport.py
