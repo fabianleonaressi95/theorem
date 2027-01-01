@@ -1,0 +1,29 @@
+name: Q6 quaternionic D6 boson-Majorana exact audit
+
+on:
+  push:
+    branches: [main, dossier-23-quaternion-d6-boson-majorana-q6]
+    paths:
+      - "tests/q6_quaternion_d6_boson_majorana.py"
+      - "dossiers/DOSSIER_23_QUATERNION_D6_BOSON_MAJORANA_Q6.md"
+      - ".github/workflows/q6-quaternion-d6-boson-majorana.yml"
+  pull_request:
+    paths:
+      - "tests/q6_quaternion_d6_boson_majorana.py"
+      - "dossiers/DOSSIER_23_QUATERNION_D6_BOSON_MAJORANA_Q6.md"
+      - ".github/workflows/q6-quaternion-d6-boson-majorana.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-matrix-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run dependency-free exact matrix audit
+        run: python tests/q6_quaternion_d6_boson_majorana.py
