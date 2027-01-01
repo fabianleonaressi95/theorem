@@ -405,3 +405,16 @@ chosen sector labels and the combined parity \(-S_4S_5Z_L\). This is
 precisely why it acts as a Pauli X on each two-dimensional parity-fixed
 fiber without contradicting the original CSS code's single protected
 logical qubit.
+
+
+The literature distinguishes a Majorana *operator* from a physical Majorana
+*zero mode*: in addition to self-adjointness, \(\gamma^2=1\), and the
+Clifford anticommutators, a zero-mode operator must commute with the physical
+Hamiltonian and be spatially localized/protected by a gap. No Hamiltonian,
+spatial localization, gap, or braiding protocol is constructed here. The
+four-Majorana fixed-parity qubit algebra is standard; the new result is its
+explicit realization as a sector-fiber inside the Q6-to-CSS isometry image.
+For \(2n\) physical zero modes, fixing total fermion parity reduces the
+idealized degeneracy from \(2^n\) to \(2^{n-1}\); four modes are the
+smallest fixed-parity block encoding one qubit, while six modes leave a
+four-dimensional spinor/fusion space before additional Q6 multiplicities.
