@@ -138,7 +138,11 @@ def audit():
     assert d0.T * rw1 == rw0 * d0.T
     assert d1.T * rw2 == rw1 * d1.T
     fw2 = f2 * t2
-    assert fw2 * rw2 == fw2 * p14
+    # The target fibre coordinates are weighted by the same T2
+    # identification, so its induced action is conjugated as well.
+    pw14 = t2.inv() * p14 * t2
+    assert fw2 * rw2 == fw2 * pw14
+    assert pw14**7 == sp.eye(14)
     assert rw0**7 == sp.eye(9)
     assert rw1**7 == sp.eye(21)
     assert rw2**7 == sp.eye(14)
@@ -173,9 +177,10 @@ def audit():
             "acts_on": "rank-seven cycle-fibre module only",
             "not_a_cubical_base_automorphism": True,
             "T386_7_weighted_action": "EXACT_CERTIFICATE",
-            "weighted_action_formula": "R_weighted = T^{-1} R T",
+            "weighted_action_formula": "R_weighted = T^{-1} R T; P_weighted = T^{-1} P T",
             "weighted_chain_intertwining_identities": 2,
             "weighted_B7_Q6_fibre_intertwining": True,
+            "weighted_target_transport_formula": "P_weighted = T2^{-1} P14 T2",
             "bare_unweighted_permutation_is_not_assumed": True
         },
         "b7_q6_map": {
