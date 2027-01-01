@@ -1,118 +1,113 @@
-# GEOM-NARESSI-28 — symmetry-controlled punctures and logical holonomy
+# GEOM-NARESSI-28 — Fano-subgroup-symmetric punctures and logical holonomy
 
 ## Purpose
 
 GEOM-NARESSI-27 proved that the unpunctured parity-preserving logical
-complex has no nontrivial flat scalar Z2 character. This dossier asks
-whether removing a defect core, identically in both basis-state fibres
-of the logical SU(2)23 doublet, creates a controlled nontrivial
-holonomy.
+complex has no nontrivial flat scalar Z2 character. We now ask whether
+a puncture pattern invariant under the coordinate-permutation subgroup
+of the Fano linear group can create a nontrivial scalar holonomy on the
+logical SU(2)23 doublet.
 
-We retain the fixed active occupations 010 and 001 and the spectator
-coordinates (x1,x2,x3). Each logical basis state carries a spectator
-cube Q3.
+Each of the two logical basis states, with active occupations 010 and
+001, carries a spectator cube Q3 on coordinates (x1,x2,x3). The group
+S3 permuting these three coordinates is a subgroup of GL(3,2), the
+Fano linear group.
 
-## One paired puncture: exact construction
+## Why a single square is not enough
 
-In each of the two logical spectator cubes, remove the same square
-2-cell
+The spectator cube has
 \[
-F_3^- = \{(x_1,x_2,x_3):x_3=0\},
+(V,E,F_2)=(8,12,6),\qquad
+\dim Z_1=E-V+1=5.
 \]
-while retaining its four boundary edges. The puncture is therefore a
-missing 2-cell, not a deleted graph edge. The two copies are punctured
-identically, so the construction is invariant under the operation
-exchanging the two logical basis fibres.
-
-For one copy, the 1-skeleton has
+The six square boundaries have rank five, with their sole relation
+being the sum of all six boundaries. Removing only one square leaves
+the other five boundaries, which still have rank five. Thus
 \[
-(V,E)=(8,12),\qquad \beta_1(Q_3^{(1)})=12-8+1=5.
+\dim H_1=5-5=0.
 \]
-The five retained square boundaries have rank four over F2 (the six
-oriented cube faces have one total boundary relation, and the five
-remaining faces are independent). Thus
+A single missing square does **not** create a homology class. This
+corrects the tempting but false "one-face puncture" argument: the
+boundary of the missing square is still the sum of the five retained
+square boundaries.
+
+## Orbit punctures and the exact symmetry test
+
+First remove one S3 orbit of faces, namely the three faces xi=0, while
+retaining the three faces xi=1. The retained square-boundary rank is
+three, so
 \[
-\dim H_1(Q_3\setminus F_3^-;\mathbb F_2)=5-4=1.
+\dim H_1=5-3=2.
 \]
-Equivalently, the puncture boundary is now a nontrivial homology class.
+But an exhaustive cochain calculation modulo vertex gauge finds no
+nonzero S3-invariant class in H^1. Therefore this smaller S3-invariant
+puncture pattern does not support a nontrivial scalar character that
+is itself S3-equivariant.
 
-The exact audit constructs a 1-cochain alpha with zero evaluation on
-each retained square boundary and evaluation one on the puncture
-boundary. It therefore defines a flat scalar Z2 connection on the
-punctured complex with Wilson sign
+Now remove the full set of six square 2-cells, retaining all twelve
+edges and eight vertices. This is the full S3-symmetric puncture of the
+spectator cube. Its exact counts are
 \[
-W(F_3^-)=-1.
+(V,E,F_{2,\mathrm{retained}})=(8,12,0),\qquad
+\dim H_1=5.
 \]
-Its cohomology class is invariant under the stabilizer S2 which swaps
-x1 and x2 and fixes x3. The same construction in both logical fibres
-gives
+The script enumerates all 4096 edge 1-cochains, all 128 vertex-gauge
+coboundaries, and the six coordinate permutations. It tests invariance
+of a cohomology class by requiring the transformed cochain difference
+to be a vertex coboundary (not by demanding a strictly invariant
+representative). The result is
 \[
-\boxed{U_{\rm log}=\operatorname{diag}(-1,-1)=-I_2.}
+\boxed{\dim H^1(Q_3^{(1)};\mathbb F_2)^{S_3}=1.}
 \]
-This is a nontrivial central holonomy on the two-dimensional Hilbert
-fibre and it commutes with the SU(2)23 action.
+There is exactly one nonzero S3-invariant scalar cohomology class.
 
-**Important physical distinction:** -I2 is a global phase on an
-isolated qubit. Its conjugation action on every logical observable is
-trivial:
+The audit provides an explicit representative supported on four
+spectator edges and an explicit square boundary on which it evaluates
+to one. Hence its Wilson sign on that puncture loop is
 \[
-U_{\rm log}X_MU_{\rm log}^{-1}=X_M,\qquad
-U_{\rm log}Z_MU_{\rm log}^{-1}=Z_M.
+W=-1.
 \]
-Thus this construction gives a nontrivial scalar bundle holonomy, but
-not a nontrivial projective single-qubit gate. It could be observable
-only relative to another coherent sector/reference, with a specified
-interferometric protocol.
+The class is invariant under S3 up to vertex gauge, which is the
+correct notion of equivariance for a line-bundle connection.
 
-## Fano/cubical symmetry audit
+## Logical doublet
 
-There is a necessary limitation. The automorphism group of the
-spectator cube graph is the hyperoctahedral group
+Use the same S3-invariant cohomology class in both logical spectator
+fibres, active states 010 and 001. Since the scalar transport is
+identical on both components, its induced holonomy on the logical
+doublet is
 \[
-B_3=(\mathbb Z_2)^3\rtimes S_3.
+\boxed{U_{\mathrm{log}}=\operatorname{diag}(-1,-1)=-I_2.}
 \]
-The linear transformations in GL(3,2) that preserve the Hamming
-adjacency of Q3 are only coordinate permutations, namely the S3
-subgroup: a linear graph automorphism must send each weight-one vector
-to another weight-one vector, so its matrix is a permutation matrix.
-Consequently the full Fano group GL(3,2) is not an automorphism group
-of this cubical spectator graph. A claim of full GL(3,2) covariance
-would silently change the adjacency structure.
+This is central and commutes with the irreducible SU(2)23 action.
 
-We tested the maximal coordinate-permutation subgroup S3 separately.
-The S3 orbit of the chosen x3=0 puncture consists of all three square
-faces xi=0. Removing that orbit leaves three square 2-cells. The exact
-ranks are
+**It is not a nontrivial projective single-qubit gate.** On an isolated
+qubit, -I2 is a global phase:
 \[
-\beta_1(Q_3^{(1)})=5,\qquad \operatorname{rank}d_2=3,
-\qquad \dim H_1=2.
+U_{\mathrm{log}}X_MU_{\mathrm{log}}^{-1}=X_M,\qquad
+U_{\mathrm{log}}Z_MU_{\mathrm{log}}^{-1}=Z_M.
 \]
-However, an exhaustive F2 quotient calculation shows that the S3-fixed
-subspace of H1 has no nonzero class. Thus the full coordinate-permutation
-symmetry preserves the punctured complex but does not preserve any
-nontrivial scalar Z2 character. The single-puncture construction
-preserves a smaller S2 stabilizer and carries a nonzero invariant class.
+It could be observable only as a relative phase against another
+coherent sector/reference in a specified interferometric protocol.
 
-This gives a precise trade-off:
-- identical punctures in the two logical fibres preserve the logical
-  doublet exchange and yield -I2;
-- one puncture preserves only its S2 spectator-axis stabilizer;
-- the full cubical S3 permutation symmetry admits no nonzero invariant
-  scalar class for the tested orbit puncture;
-- full GL(3,2) Fano covariance is not defined as a cubical graph
-  symmetry without a new, explicitly specified transport graph.
+Schur's lemma explains the limitation: any holonomy commuting with the
+full irreducible SU(2)23 action is scalar. Thus a noncentral projective
+logical gate requires relaxing full SU(2) equivariance, the scalar
+Z2-only model, or the irreducible-doublet assumption.
 
-## Relation to SU(2) and the no-go for a noncentral equivariant gate
+## Fano symmetry: exact scope
 
-If the logical doublet is the irreducible defining representation of
-SU(2)23 and a holonomy commutes with the full SU(2) action, Schur's
-lemma forces that holonomy to be scalar. For a Z2 generator, the
-unitary scalar choices are +I2 and -I2. The puncture above realizes
-the latter. Therefore a noncentral projective logical gate cannot be
-obtained while retaining exact commutation with the full irreducible
-SU(2)23 action. To obtain a nontrivial projective gate, one must
-explicitly relax at least one of: full SU(2) equivariance, scalar
-Z2 transport, or the irreducible-doublet assumption.
+The coordinate-permutation S3 is a genuine subgroup of GL(3,2), so
+this construction is equivariant under that Fano subgroup. However,
+the full GL(3,2) does not act by automorphisms of the cubical Q3 graph.
+A linear graph automorphism must send each weight-one vector to another
+weight-one vector; hence its matrix must be a permutation matrix. The
+intersection of GL(3,2) with the linear automorphism group of the
+spectator cube is therefore S3.
+
+Full GL(3,2) Fano covariance would require a separately defined
+transport graph or a different adjacency structure. It must not be
+claimed for the present cubical graph.
 
 ## Reproducible certificate
 
@@ -120,27 +115,27 @@ Run:
 - `python scripts/audit_geom_naressi_28_punctured_logical_holonomy.py`
 - `python -m unittest tests.test_geom_naressi_28_punctured_logical_holonomy -v`
 
-The script uses exhaustive finite enumeration and exact arithmetic over
-F2; it constructs the puncture cocycle, checks its Wilson exponent,
-checks invariance under the S2 stabilizer modulo vertex gauge, computes
-the punctured boundary ranks, and enumerates S3-fixed cohomology classes
-for the full orbit puncture.
+The audit performs exact enumeration over F2, computes graph cycle
+rank and square-boundary ranks, enumerates cochains and vertex gauges,
+checks S3-invariance modulo gauge, and finds a Wilson-minus-one
+puncture-boundary witness.
 
 ## Epistemic status
 
-- **EXACT_CERTIFICATE:** one paired puncture gives dim H1=1 per logical
-  fibre, a nonzero puncture Wilson class, and U_log=-I2.
-- **EXACT_CERTIFICATE:** the full S3 orbit puncture has dim H1=2 but
-  no nonzero S3-invariant scalar class.
-- **PROVED:** -I2 is central and induces the identity by conjugation on
-  all logical observables; Schur's lemma excludes noncentral holonomy
-  commuting with irreducible SU(2)23.
-- **OPEN:** physical realization and energetic stability of the defect
-  core; a canonical identification of the spectator S3 with a Fano
-  subgroup in the full model; full GL(3,2)-equivariant transport;
-  an interferometric protocol making the central phase observable;
-  any noncentral projective logical gate after symmetry relaxation.
+- **EXACT_CERTIFICATE:** one S3 orbit of three punctures gives H1
+  dimension two but no nonzero S3-invariant scalar class.
+- **EXACT_CERTIFICATE:** the full six-face puncture gives H1 dimension
+  five and exactly one nonzero S3-invariant scalar class.
+- **EXACT_CERTIFICATE:** the explicit invariant class has a
+  Wilson-minus-one square-boundary witness; identical copies induce
+  U_log=-I2.
+- **PROVED:** -I2 is projectively trivial on an isolated qubit;
+  Schur's lemma excludes a noncentral holonomy commuting with the
+  irreducible SU(2)23 doublet.
+- **OPEN:** physical realization and energetic stability of the
+  six-face defect core; extension from Fano S3 to full GL(3,2) using
+  another transport graph; relative-phase interferometry; a
+  noncentral projective gate after symmetry relaxation.
 
-This dossier does not claim a physical Majorana braid or a protected
-logical gate. It identifies exactly what a parity-compatible puncture
-can and cannot achieve in the scalar Z2 model.
+No physical Majorana braid or protected nontrivial logical gate is
+claimed.
