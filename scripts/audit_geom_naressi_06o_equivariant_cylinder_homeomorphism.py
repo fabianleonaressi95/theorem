@@ -20,6 +20,11 @@ def p(q):
     return (F(0), 4 - q)
 
 
+def cylinder_map(s, t):
+    """F(s,t)=(p(4t),s), with t normalized modulo one."""
+    return (p(4*t), s)
+
+
 def swap(xy):
     return (xy[1], xy[0])
 
@@ -54,14 +59,14 @@ def verify_reflection_intertwining():
 
 
 def verify_cylinder_boundary_correspondence():
-    # F(s,t)=(p(4t),s): the two interval boundary circles map to
-    # the two square perimeters at x3=0 and x3=1.
+    # The two cut banks map to the two square perimeters surrounding
+    # the removed faces x3=0 and x3=1.
     for t in (F(0), F(1, 7), F(1, 2), F(6, 7)):
-        assert (p(4*t), F(0))[1] == 0
-        assert (p(4*t), F(1))[1] == 1
-    # The product form and bijective perimeter map give a product
-    # homeomorphism; this check records the exact interval coordinate.
-    assert F(0) == 0 and F(1) == 1
+        lower = cylinder_map(F(0), t)
+        upper = cylinder_map(F(1), t)
+        assert lower[1] == 0
+        assert upper[1] == 1
+        assert lower[0] == upper[0]
     print("CUT BANKS <-> REMOVED-FACE BOUNDARIES: PASS")
 
 
