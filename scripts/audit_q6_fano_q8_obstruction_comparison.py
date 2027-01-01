@@ -15,8 +15,8 @@ from scripts.audit_q6_binary_octahedral_q6_extension import (
     rotation_matrix, line_permutation, lift_q8
 )
 from scripts.audit_q6_quaternion_q8_central_bianchi import (
-    Q8 as HAMILTON_Q8, QI, QNEG_I, q8_B, cube_faces, bianchi, prodq,
-    qinv as q8_inv, CUBES
+    Q8 as HAMILTON_Q8, QI, QNEG_I, central_2cochain, bianchi, prodq,
+    inv as q8_inv, CUBES
 )
 
 PERM_ID=(0,1,2,3)
@@ -90,28 +90,23 @@ def audit():
         for channel in ("L","R"):
             raw=bianchi(channel,base,axes,corrected=False)
             corrected=bianchi(channel,base,axes,corrected=True)
-            faces=cube_faces(channel,base,axes,corrected=False)
             bfaces=[]
-            for sign,(face_base,pair,h) in zip(
-                [entry[0] for entry in faces],
-                [(entry[1],entry[2],entry[3]) for entry in faces]
-            ):
-                a,b=pair
-                bv=q8_B(channel,face_base,a,b)
-                bfaces.append(bv if sign==1 else q8_inv(bv))
+            for position,missing in enumerate(axes):
+                a,b=tuple(d for d in axes if d!=missing)
+                for upper in (False,True):
+                    face_base=base|((1<<missing) if upper else 0)
+                    sign=((-1)**position) if upper else -((-1)**position)
+                    bv=central_2cochain(channel,face_base,a,b)
+                    bfaces.append(bv if sign==1 else q8_inv(bv))
             db=prodq(bfaces)
-            assert corrected==raw and db in (QI,QNEG_I)
-            # corrected Bianchi = raw Bianchi times the central cubical coboundary.
-            assert corrected==raw  # placeholder replaced below with explicit sign comparison
+            assert db in (QI,QNEG_I)
+            # Central B correction multiplies the raw cube product by dB.
+            assert corrected==prodq((raw,db))
             if raw==QNEG_I:
                 raw_defects+=1
                 defect_support.append((channel,base,axes))
             if corrected==QNEG_I: corrected_defects+=1
             if db==QNEG_I: b_coboundary_minus+=1
-            assert corrected==(
-                QI if raw==QI and db==QI or raw==QNEG_I and db==QNEG_I
-                else QNEG_I
-            )
             checks+=1
     assert checks==320 and raw_defects==16
     assert corrected_defects==0 and b_coboundary_minus==16
