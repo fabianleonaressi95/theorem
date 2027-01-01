@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact audit of the parity-mixed SU(3)/SO(3)/Hodge singlet-pair code."""
+"""Exact audit of the Hodge-complex-structure singlet pair in Q6/CSS."""
 from __future__ import annotations
 
 try:
@@ -8,6 +8,7 @@ try:
         dagger, trace,
     )
     from scripts.audit_q6_majorana_su3_fiber import make_gell_mann
+    from scripts.audit_q6_majorana_encoded_logical import audit_encoded_logical
     from scripts.audit_q6_antipodal_isometry import (
         build_isometry_data, edge_incidence_rows, face_boundary_rows,
         RELATIVE_VERTICES, logical_operators, parity, gf2_rank,
@@ -18,23 +19,15 @@ except ModuleNotFoundError:
         dagger, trace,
     )
     from audit_q6_majorana_su3_fiber import make_gell_mann
+    from audit_q6_majorana_encoded_logical import audit_encoded_logical
     from audit_q6_antipodal_isometry import (
         build_isometry_data, edge_incidence_rows, face_boundary_rows,
         RELATIVE_VERTICES, logical_operators, parity, gf2_rank,
     )
 
 
-def apply(a, v):
-    return [sum(a[i][j] * v[j] for j in range(len(v))) for i in range(len(a))]
-
-
-def basis_vector(k, n=8):
-    return [1+0j if i == k else 0j for i in range(n)]
-
-
 def independent_gf2(rows):
-    pivots = {}
-    out = []
+    pivots, out = {}, []
     for value in rows:
         x = value
         while x:
@@ -54,14 +47,27 @@ def symplectic(a, b):
     return parity((ax & bz) ^ (az & bx))
 
 
+def multiply_words(a, b):
+    ax, az, ap = a
+    bx, bz, bp = b
+    return (ax ^ bx, az ^ bz, (ap + bp + 2 * parity(az & bx)) % 4)
+
+
+def pauli_from_support(item):
+    x = sum(1 << i for i in item["physical_X_support"])
+    z = sum(1 << i for i in item["physical_Z_support"])
+    return x, z, item["phase_i_power"]
+
+
 def audit_singlet_pair_code():
     g = active_majoranas()
     I = eye(8)
-    c = [sc(0.5, madd(g[2*j], sc(1j, g[2*j+1]))) for j in range(3)]
+    # Crucial convention: the Hodge complex structure pairs gamma_j with
+    # gamma_(j+3), not the adjacent-pair convention of the earlier SU(3) audit.
+    c = [sc(0.5, madd(g[j], sc(1j, g[j+3]))) for j in range(3)]
     cd = [dagger(a) for a in c]
-    lambdas = make_gell_mann()
     su3 = []
-    for lam in lambdas:
+    for lam in make_gell_mann():
         T = zeros(8)
         for a in range(3):
             for b in range(3):
@@ -73,28 +79,36 @@ def audit_singlet_pair_code():
         sc(-0.5, madd(mm(g[2], g[0]), mm(g[5], g[3]))),
         sc(-0.5, madd(mm(g[0], g[1]), mm(g[3], g[4]))),
     ]
+    K = [sc(1j, mm(g[j], g[j+3])) for j in range(3)]
+    P0 = I
+    P3 = I
+    for Kj in K:
+        P0 = mm(P0, sc(0.5, msub(I, Kj)))
+        P3 = mm(P3, sc(0.5, madd(I, Kj)))
+    P = madd(P0, P3)
+    Q = msub(I, P)
 
-    # U_H = product_j exp(-pi gamma_j gamma_(j+3)/4).
+    projector_errors = [
+        err(mm(P0, P0), P0), err(mm(P3, P3), P3),
+        err(mm(P0, P3), zeros(8)),
+    ]
+    assert max(projector_errors) < 1e-12
+    assert round(trace(P0).real) == round(trace(P3).real) == 1
+    su3_annihilation = [err(mm(T, P0), zeros(8)) + err(mm(T, P3), zeros(8)) for T in su3]
+    so3_annihilation = [err(mm(A, P0), zeros(8)) + err(mm(A, P3), zeros(8)) for A in L]
+    assert max(su3_annihilation + so3_annihilation) < 1e-12
+
+    # Hodge Spin lift; the two singlets are its N=0 and N=3 eigenstates.
     U = I
     for j in range(3):
         U = mm(U, sc(1/(2**0.5), msub(I, mm(g[j], g[j+3]))))
-
-    v0, v7 = basis_vector(0), basis_vector(7)
-    P = zeros(8)
-    P[0][0] = P[7][7] = 1
-    Q = msub(I, P)
-    su3_annihilation = [max(abs(z) for z in apply(T, v0)+apply(T, v7)) for T in su3]
-    so3_annihilation = [max(abs(z) for z in apply(A, v0)+apply(A, v7)) for A in L]
-    su3_comm = [err(comm(T, P), zeros(8)) for T in su3]
-    so3_comm = [err(comm(A, P), zeros(8)) for A in L]
     hodge_leakage = err(mm(Q, mm(U, P)), zeros(8))
-    phase0, phase7 = apply(U, v0)[0], apply(U, v7)[7]
-    assert max(su3_annihilation + so3_annihilation) < 1e-12
-    assert max(su3_comm + so3_comm) < 1e-12
+    phase0 = trace(mm(U, P0))
+    phase3 = trace(mm(U, P3))
     assert hodge_leakage < 1e-12
 
-    # Fixed-parity sectors are 3+1, so no rank-two invariant subspace exists
-    # inside either sector. The parity-mixed pair instead uses both singlets.
+    # Fixed-parity SO(3) sectors are 3+1, ruling out rank-two invariant
+    # fibers inside either one. The Hodge-paired singlets instead mix parity.
     casimir = sc(-1, madd(madd(mm(L[0], L[0]), mm(L[1], L[1])), mm(L[2], L[2])))
     pf = zeros(8)
     for k in range(8):
@@ -114,95 +128,99 @@ def audit_singlet_pair_code():
                x["singlet_rank"] == 1 and x["projector_residual"] < 1e-12
                for x in parity_decomposition)
 
-    # Q6 -> CSS isometry: |000> -> |0_L>;
-    # |111> -> E4 E5 X_L |0_L>.
+    # CSS transport. The six JW Majorana words are already certified by PR #2011.
+    encoded = audit_encoded_logical()
+    gammas = [pauli_from_support(x) for x in encoded["transported_majorana_words"]]
+    Kphys = []
+    for j in range(3):
+        word = multiply_words(gammas[j], gammas[j+3])
+        Kphys.append((word[0], word[1], (word[2]+1) % 4))
+    K12 = multiply_words(Kphys[0], Kphys[1])
+    K23 = multiply_words(Kphys[1], Kphys[2])
+
     cert = build_isometry_data()
     data = cert["syndrome_sector_data"]
-    errors = [sum(1 << i for i in support)
-              for support in data["Z_error_representative_supports"]]
-    e4, e5 = errors[3], errors[4]
-    logical_x, logical_z = logical_operators()
     hx = edge_incidence_rows()
     hz = face_boundary_rows()
     selected = [tuple(v) for v in data["selected_X_check_vertex_labels"]]
-    checks = [hx[RELATIVE_VERTICES.index(v)] for v in selected]
-    s4, s5 = checks[3], checks[4]
-    D = (logical_x, e4 ^ e5)       # logical X between the two singlets
-    logical_z_pair = (s4, 0)       # distinguishes |0_L> and D|0_L>
-    mixed = (s4, logical_z)        # common stabilizer S4 Z_L
+    selected_indices = {RELATIVE_VERTICES.index(v) for v in selected}
+    # The 64D isometry image is fixed by the 57 unselected X checks and
+    # all 129 independent Z checks.
+    image_x = independent_gf2([row for i, row in enumerate(hx) if i not in selected_indices])
+    image_z = independent_gf2(hz)
+    assert len(image_x) == 57 and len(image_z) == 129
 
-    # The common X-check subgroup is the codimension-one kernel of
-    # commutation with E4 E5. Its rank is 61.
-    functional = [parity(row & (e4 ^ e5)) for row in hx]
-    assert any(functional)
-    pivot = next(i for i, bit in enumerate(functional) if bit)
-    common_x = []
-    for i, row in enumerate(hx):
-        if i == pivot:
-            continue
-        common_x.append(row if not functional[i] else row ^ hx[pivot])
-    common_x = independent_gf2(common_x)
-    common_z = independent_gf2(hz)
-    assert len(common_x) == 61
-    assert len(common_z) == 129
+    # Fix spectator source labels x1=x2=x3=0 via the first three selected X checks.
+    spectator_checks = [hx[RELATIVE_VERTICES.index(v)] for v in selected[:3]]
+    stabilizers = [(row, 0) for row in image_x]
+    stabilizers += [(0, row) for row in image_z]
+    stabilizers += [(row, 0) for row in spectator_checks]
+    stabilizers += [(K12[0], K12[1]), (K23[0], K23[1])]
 
-    stabilizers = [(row, 0) for row in common_x]
-    stabilizers += [(0, row) for row in common_z]
-    stabilizers += [mixed]
-    packed = [(x | (z << 192)) for x, z in stabilizers]
+    packed = [x | (z << 192) for x, z in stabilizers]
     stabilizer_rank = gf2_rank(packed)
     assert stabilizer_rank == 191
     assert all(symplectic(a, b) == 0
                for i, a in enumerate(stabilizers)
                for b in stabilizers[i+1:])
-    assert all(symplectic(D, s) == 0 for s in stabilizers)
-    assert all(symplectic(logical_z_pair, s) == 0 for s in stabilizers)
-    assert symplectic(D, logical_z_pair) == 1
-    assert gf2_rank(packed + [D[0] | (D[1] << 192)]) == 192
-    assert gf2_rank(packed + [logical_z_pair[0] | (logical_z_pair[1] << 192)]) == 192
 
-    # The two basis states have opposite total Majorana parity; parity acts
-    # as minus the new logical Z on this code subspace.
+    # Logical Z is any one K_j. Logical X is i gamma1 gamma2 gamma3:
+    # it flips all three K_j eigenvalues and interchanges the two singlets.
+    logical_z = (Kphys[0][0], Kphys[0][1])
+    lxword = multiply_words(multiply_words(gammas[0], gammas[1]), gammas[2])
+    lxword = (lxword[0], lxword[1], (lxword[2]+1) % 4)
+    logical_x = (lxword[0], lxword[1])
+    assert all(symplectic(logical_x, s) == 0 for s in stabilizers)
+    assert all(symplectic(logical_z, s) == 0 for s in stabilizers)
+    assert symplectic(logical_x, logical_z) == 1
+    assert gf2_rank(packed + [logical_x[0] | (logical_x[1] << 192)]) == 192
+    assert gf2_rank(packed + [logical_z[0] | (logical_z[1] << 192)]) == 192
+
+    # At least one of the two new active stabilizers is genuinely mixed X/Z.
+    assert K12[0] and K12[1] and K23[0] and K23[1]
+
     return {
-        "source_subspace": "span{|000>,|111>} on (x4,x5,x0), x1=x2=x3=0",
-        "rank": 2,
-        "SU3_all_eight_generators_annihilate_both_singlets": True,
-        "SO3_all_three_generators_annihilate_both_singlets": True,
-        "SU3_projector_commutator_max": max(su3_comm),
-        "SO3_projector_commutator_max": max(so3_comm),
-        "Hodge_Spin_lift_preserves_subspace": hodge_leakage < 1e-12,
-        "Hodge_phase_vacuum": [phase0.real, phase0.imag],
-        "Hodge_phase_full": [phase7.real, phase7.imag],
+        "complex_mode_convention": "c_j=(gamma_j+i gamma_(j+3))/2; Hodge-compatible pairing",
+        "singlet_projector_ranks": [round(trace(P0).real), round(trace(P3).real)],
+        "singlet_projector_residual_max": max(projector_errors),
+        "all_eight_SU3_generators_annihilate_both_singlets": max(su3_annihilation) < 1e-12,
+        "all_three_observer_SO3_generators_annihilate_both_singlets": max(so3_annihilation) < 1e-12,
+        "Hodge_Spin_lift_preserves_pair": hodge_leakage < 1e-12,
+        "Hodge_phase_N0": [phase0.real, phase0.imag],
+        "Hodge_phase_N3": [phase3.real, phase3.imag],
         "fixed_parity_decomposition": parity_decomposition,
-        "no_rank2_invariant_subspace_within_one_fixed_parity_sector": True,
-        "CSS_isometry_images": {
-            "vacuum": "|0_L>",
-            "full_occupation": "E4 E5 X_L |0_L>",
-            "syndrome_difference": "the selected X-check syndromes 4 and 5",
+        "no_rank2_invariant_subspace_in_one_fixed_parity_sector": True,
+        "CSS_isometry_image": {
+            "code_construction": "source constraints Z1=Z2=Z3=+1 and K1K2=K2K3=+1",
+            "image_code_stabilizers": {
+                "unselected_X_checks": 57,
+                "Z_face_checks": 129,
+                "spectator_checks": 3,
+                "Hodge_pair_stabilizers": 2
+            },
+            "total_stabilizer_rank": stabilizer_rank,
+            "code_parameters": "[[192,1,d_new]], d_new OPEN",
+            "Hodge_pair_stabilizer_words": [
+                {"X_weight": K12[0].bit_count(), "Z_weight": K12[1].bit_count(), "phase_i_power": K12[2]},
+                {"X_weight": K23[0].bit_count(), "Z_weight": K23[1].bit_count(), "phase_i_power": K23[2]}
+            ],
+            "CSS_in_displayed_frame": False
         },
-        "new_code_stabilizers": {
-            "common_X_check_rank": len(common_x),
-            "Z_check_rank": len(common_z),
-            "additional_mixed_stabilizer": "S4 Z_L",
-            "total_independent_stabilizer_rank": stabilizer_rank,
-            "parameters": "[[192,1,d_new]] with d_new OPEN",
-            "CSS": False,
+        "logical_pair": {
+            "X": "i gamma1 gamma2 gamma3",
+            "Z": "K1=i gamma1 gamma4",
+            "physical_X_weight": logical_x[0].bit_count() + logical_x[1].bit_count(),
+            "physical_Z_weight": logical_z[0].bit_count() + logical_z[1].bit_count(),
+            "symplectic_product": 1
         },
-        "new_logical_pair": {
-            "X": "E4 E5 X_L",
-            "Z": "S4",
-            "symplectic_product": 1,
-        },
-        "total_parity_on_new_code": "P_f = -Z_new",
-        "SU3_and_SO3_action_on_new_code": "trivial on both singlet basis states",
-        "Hodge_action_on_new_code": "diagonal logical phase with relative phase -i",
-        "distance": "OPEN; no error-correction or protection claim",
+        "total_parity": "P_f=-K1 K2 K3; the code spans opposite parity singlets",
+        "distance": "OPEN; no fault-tolerance or protection claim",
         "interpretation": (
-            "This is a parity-mixed, symmetry-invariant stabilizer code on the "
-            "existing 192 physical qubits. It is not the old zero-syndrome "
-            "CSS code and is not CSS in the displayed Pauli frame; one mixed "
-            "stabilizer S4 Z_L is required. Its distance remains OPEN."
-        ),
+            "The Hodge-complex-structure singlet pair defines a rank-two "
+            "stabilizer code invariant under SU(3), observer SO(3), and Hodge "
+            "Spin. It is parity-mixed and non-CSS in the displayed physical "
+            "Pauli frame; its distance is OPEN."
+        )
     }
 
 
