@@ -7,135 +7,135 @@ This is an exact finite-field incidence bridge. It is not yet a physical identif
 ## 1. The GF(8) subfield and the Fano line
 
 Use the benchmark field
-\\[
-F=\\mathbb F_2[z]/(z^{12}+z^6+z^4+z+1),
-\\]
-with \\(p_{12}=0x1053\\) and primitive element \\(\\alpha=z\\). Define
-\\[
-\\beta=\\alpha^{65},\\qquad
-\\gamma=\\beta^9=\\alpha^{585}.
-\\]
+\[
+F=\mathbb F_2[z]/(z^{12}+z^6+z^4+z+1),
+\]
+with \(p_{12}=0x1053\) and primitive element \(\alpha=z\). Define
+\[
+\beta=\alpha^{65},\qquad
+\gamma=\beta^9=\alpha^{585}.
+\]
 Then:
-- \\(\\beta\\) has order 63 and generates the unique \\(\\mathbb F_{64}^{\\times}\\);
-- \\(\\gamma\\) has order 7 and generates the unique \\(\\mathbb F_8^{\\times}\\);
-- \\(\\gamma^3+\\gamma+1=0\\), hence \\(\\gamma^3=\\gamma+1\\).
+- \(\beta\) has order 63 and generates the unique \(\mathbb F_{64}^{\times}\);
+- \(\gamma\) has order 7 and generates the unique \(\mathbb F_8^{\times}\);
+- \(\gamma^3+\gamma+1=0\), hence \(\gamma^3=\gamma+1\).
 
 Label the seven Fano points by exponents
-\\[
-P_j=\\gamma^j,\\qquad j\\in\\mathbb Z/7.
-\\]
+\[
+P_j=\gamma^j,\qquad j\in\mathbb Z/7.
+\]
 The triple
-\\[
-\\{P_0,P_1,P_3\\}=\\{1,\\gamma,\\gamma^3\\}
-\\]
-is a line because \\(1+\\gamma=\\gamma^3\\). Its exponent set is exactly
-\\[
-D=\\{0,1,3\\}.
-\\]
+\[
+\{P_0,P_1,P_3\}=\{1,\gamma,\gamma^3\}
+\]
+is a line because \(1+\gamma=\gamma^3\). Its exponent set is exactly
+\[
+D=\{0,1,3\}.
+\]
 The seven cyclic translates
-\\[
-D+k=\\{k,k+1,k+3\\}\\pmod 7
-\\]
-are the seven lines of the Fano plane. Every unordered pair of points occurs in exactly one translate. Thus the cyclic \\((7,3,1)\\) difference set used in the Naressi Fano incidence is realized literally by the multiplicative group of the DQI subfield GF(8), under the standard exponent labeling.
+\[
+D+k=\{k,k+1,k+3\}\pmod 7
+\]
+are the seven lines of the Fano plane. Every unordered pair of points occurs in exactly one translate. Thus the cyclic \((7,3,1)\) difference set used in the Naressi Fano incidence is realized literally by the multiplicative group of the DQI subfield GF(8), under the standard exponent labeling.
 
 ## 2. Nested tower and four Fano coordinates per DQI symbol
 
 The field tower is
-\\[
-\\mathbb F_2
-\\subset \\mathbb F_8
-\\subset \\mathbb F_{64}
-\\subset \\mathbb F_{4096}.
-\\]
+\[
+\mathbb F_2
+\subset \mathbb F_8
+\subset \mathbb F_{64}
+\subset \mathbb F_{4096}.
+\]
 A concrete nested basis is obtained as follows.
 
 Let
-\\[
-\\delta=\\frac{\\beta}{\\beta+\\beta^8},\\qquad
-\\nu=\\delta^9=1+\\gamma+\\gamma^2.
-\\]
+\[
+\delta=\frac{\beta}{\beta+\beta^8},\qquad
+\nu=\delta^9=1+\gamma+\gamma^2.
+\]
 Exact arithmetic gives
-\\[
-\\delta+\\delta^8=1,\\qquad
-\\delta^2+\\delta+\\nu=0,\\qquad
-\\beta=\\nu\\delta.
-\\]
-Hence \\(\\mathbb F_{64}=\\mathbb F_8(\\delta)\\). From GEOM-NARESSI-06G, let
-\\[
-\\theta=\\frac{\\alpha}{\\alpha+\\alpha^{64}},
-\\qquad
-\\theta^2+\\theta+\\beta^4=0.
-\\]
-Then \\(F=\\mathbb F_{64}(\\theta)\\), and every DQI field element has a unique expression
-\\[
-x=(a+b\\delta)+(c+d\\delta)\\theta,
-\\qquad a,b,c,d\\in\\mathbb F_8.
-\\]
-Each of \\(a,b,c,d\\) is a 3-bit word. Thus a 12-bit field symbol is four Fano coordinates, or equivalently two 6-bit Q6 labels:
-\\[
-(a,b)\\in\\mathbb F_8^2\\cong\\mathbb F_{64},
-\\qquad
-(c,d)\\in\\mathbb F_8^2\\cong\\mathbb F_{64}.
-\\]
+\[
+\delta+\delta^8=1,\qquad
+\delta^2+\delta+\nu=0,\qquad
+\beta=\nu\delta.
+\]
+Hence \(\mathbb F_{64}=\mathbb F_8(\delta)\). From GEOM-NARESSI-06G, let
+\[
+\theta=\frac{\alpha}{\alpha+\alpha^{64}},
+\qquad
+\theta^2+\theta+\beta^4=0.
+\]
+Then \(F=\mathbb F_{64}(\theta)\), and every DQI field element has a unique expression
+\[
+x=(a+b\delta)+(c+d\delta)\theta,
+\qquad a,b,c,d\in\mathbb F_8.
+\]
+Each of \(a,b,c,d\) is a 3-bit word. Thus a 12-bit field symbol is four Fano coordinates, or equivalently two 6-bit Q6 labels:
+\[
+(a,b)\in\mathbb F_8^2\cong\mathbb F_{64},
+\qquad
+(c,d)\in\mathbb F_8^2\cong\mathbb F_{64}.
+\]
 This is the exact additive decomposition into two Q6-sized channels. Field multiplication is the nested tower multiplication, not componentwise multiplication.
 
 In the 12-bit polynomial basis, the columns of the nested basis
-\\[
-(1,\\gamma,\\gamma^2,\\delta,\\delta\\gamma,\\delta\\gamma^2,
-\\theta,\\theta\\gamma,\\theta\\gamma^2,
-\\theta\\delta,\\theta\\delta\\gamma,\\theta\\delta\\gamma^2)
-\\]
+\[
+(1,\gamma,\gamma^2,\delta,\delta\gamma,\delta\gamma^2,
+\theta,\theta\gamma,\theta\gamma^2,
+\theta\delta,\theta\delta\gamma,\theta\delta\gamma^2)
+\]
 are
-\\[
+\[
 (001,3a9,4ae,3ef,46a,609,290,08e,6da,9d0,6d8,54c)_{16}.
-\\]
+\]
 They have binary rank 12. A verified Gaussian-elimination decomposition gives a 63-CNOT network mapping each 12-bit polynomial-basis word to its four 3-bit GF(8) coordinates. Applying it to the 70 syndrome registers costs 4410 CNOTs for this one-way basis conversion. This is a concrete reversible encoding change, not a compilation of the nonlinear decoder.
 
 ## 3. The 4095 evaluation points are 585 Fano planes
 
 The DQI Reed–Solomon evaluation domain is
-\\[
-F^*=\\{\\alpha^j:0\\le j<4095\\}.
-\\]
-Since \\(\\gamma=\\alpha^{585}\\), partition the points by
-\\[
-\\Pi_r=\\{\\alpha^{r+585k}:0\\le k<7\\},
-\\qquad 0\\le r<585.
-\\]
+\[
+F^*=\{\alpha^j:0\le j<4095\}.
+\]
+Since \(\gamma=\alpha^{585}\), partition the points by
+\[
+\Pi_r=\{\alpha^{r+585k}:0\le k<7\},
+\qquad 0\le r<585.
+\]
 Each block is
-\\[
-\\Pi_r=\\alpha^r\\{1,\\gamma,\\gamma^2,\\ldots,\\gamma^6\\},
-\\]
-the seven nonzero points of the 3-dimensional binary subspace \\(\\alpha^r\\mathbb F_8\\). Multiplication by \\(\\alpha^r\\) is \\(\\mathbb F_2\\)-linear, so it preserves the Fano line triples:
-\\[
-\\{\\alpha^r\\gamma^k,
-\\alpha^r\\gamma^{k+1},
-\\alpha^r\\gamma^{k+3}\\},
-\\qquad k\\in\\mathbb Z/7.
-\\]
+\[
+\Pi_r=\alpha^r\{1,\gamma,\gamma^2,\ldots,\gamma^6\},
+\]
+the seven nonzero points of the 3-dimensional binary subspace \(\alpha^r\mathbb F_8\). Multiplication by \(\alpha^r\) is \(\mathbb F_2\)-linear, so it preserves the Fano line triples:
+\[
+\{\alpha^r\gamma^k,
+\alpha^r\gamma^{k+1},
+\alpha^r\gamma^{k+3}\},
+\qquad k\in\mathbb Z/7.
+\]
 These are precisely the seven translates of D in each block.
 
 There are
-\\[
-\\frac{2^{12}-1}{2^3-1}=\\frac{4095}{7}=585
-\\]
-blocks, and they are pairwise disjoint away from zero. Equivalently, the blocks are the points of \\(\\mathbb P^3(\\mathbb F_8)\\), whose cardinality is 585. The quotient
-\\[
-\\mathbb F_{4096}^{\\times}/\\mathbb F_8^{\\times}
-\\]
-is cyclic of order 585, generated by the class of \\(\\alpha\\): this is a Singer cycle on \\(\\mathbb P^3(\\mathbb F_8)\\). Therefore the DQI evaluation domain is a Desarguesian 3-spread of \\(PG(11,2)\\) into 585 Fano planes.
+\[
+\frac{2^{12}-1}{2^3-1}=\frac{4095}{7}=585
+\]
+blocks, and they are pairwise disjoint away from zero. Equivalently, the blocks are the points of \(\mathbb P^3(\mathbb F_8)\), whose cardinality is 585. The quotient
+\[
+\mathbb F_{4096}^{\times}/\mathbb F_8^{\times}
+\]
+is cyclic of order 585, generated by the class of \(\alpha\): this is a Singer cycle on \(\mathbb P^3(\mathbb F_8)\). Therefore the DQI evaluation domain is a Desarguesian 3-spread of \(PG(11,2)\) into 585 Fano planes.
 
-The earlier 65-point \\(\\mathbb P^1(\\mathbb F_{64})\\) description is the coarser level: each of its 65 directions contains 9 Fano planes, since \\(63/7=9\\). Thus
-\\[
-4095=65\\cdot9\\cdot7.
-\\]
+The earlier 65-point \(\mathbb P^1(\mathbb F_{64})\) description is the coarser level: each of its 65 directions contains 9 Fano planes, since \(63/7=9\). Thus
+\[
+4095=65\cdot9\cdot7.
+\]
 
 ## 4. What is now genuinely connected
 
-- The DQI field symbol \\(\\mathbb F_{2^{12}}\\) is exactly two 6-bit Q6 state labels.
+- The DQI field symbol \(\mathbb F_{2^{12}}\) is exactly two 6-bit Q6 state labels.
 - Each 6-bit Q6 label is exactly two 3-bit GF(8) coordinates.
 - The seven nonzero GF(8) values are the seven points of a Fano plane.
-- The user's cyclic Fano difference set \\(D=\\{0,1,3\\}\\) is the line \\(\\{1,\\gamma,\\gamma^3\\}\\).
+- The user's cyclic Fano difference set \(D=\{0,1,3\}\) is the line \(\{1,\gamma,\gamma^3\}\).
 - The 4095 DQI evaluation points partition into 585 such Fano planes, and the primitive field element generates their Singer cycle.
 
 This is substantially stronger than a numerical count match: it is an explicit field embedding, basis change, incidence structure and projective orbit.
@@ -143,15 +143,15 @@ This is substantially stronger than a numerical count match: it is an explicit f
 ## 5. Boundaries that remain open
 
 1. **Q6 physical identification:** map the four GF(8) coordinate blocks to the user's two geometric channels and their Fano fibres, including the exact E–N–Z orientation convention.
-2. **CSS/DQI gate intertwiner:** the existing 192-edge Pauli \\(S_4Z_L\\) remains to be embedded into the 893-wire DQI circuit. The 63-CNOT basis transform only re-encodes each 12-bit field symbol.
-3. **Möbiusons:** the finite projective Singer cycle on \\(PG(3,8)\\) is not automatically the real \\(\\mathbb{RP}^2\\) director monodromy.
-4. **DQI parameters:** (n=70=2t) is the RS syndrome length; (r=2016) is the OPI allowed-set size. Although \\(2016=\\binom{64}{2}\\), no pair-incidence interpretation has been proved.
+2. **CSS/DQI gate intertwiner:** the existing 192-edge Pauli \(S_4Z_L\) remains to be embedded into the 893-wire DQI circuit. The 63-CNOT basis transform only re-encodes each 12-bit field symbol.
+3. **Möbiusons:** the finite projective Singer cycle on \(PG(3,8)\) is not automatically the real \(\mathbb{RP}^2\) director monodromy.
+4. **DQI parameters:** (n=70=2t) is the RS syndrome length; (r=2016) is the OPI allowed-set size. Although \(2016=\binom{64}{2}\), no pair-incidence interpretation has been proved.
 
 ## 6. Exact audit and epistemic ledger
 
 The standard-library audit is `scripts/audit_geom_naressi_06h_dqi_fano_3spread.py`. It verifies:
-- the GF(8) subfield and \\(\\gamma^3+\\gamma+1=0\\);
-- the cyclic difference-set lines \\(D+k\\), all seven line sums, and all 21 point-pairs;
+- the GF(8) subfield and \(\gamma^3+\gamma+1=0\);
+- the cyclic difference-set lines \(D+k\), all seven line sums, and all 21 point-pairs;
 - the nested GF(8)/GF(64)/GF(4096) tower and rank-12 basis;
 - the 63-CNOT basis conversion on all 4096 field elements;
 - the partition of the 4095 evaluation points into 585 Fano planes and all line incidences;
