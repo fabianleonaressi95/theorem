@@ -205,12 +205,13 @@ for r, block in enumerate(blocks):
     intersection_distribution[count] = intersection_distribution.get(count, 0) + 1
 check(intersection_distribution == {0: 45, 2: 180, 4: 252, 6: 108},
       "Q6 target/Fano-spread intersection distribution is 45,180,252,108")
-for r, block in enumerate(blocks):
-    q0_indices = [k for k in range(7)
-                  if not q6_target_bit(evaluation[r + 585*k])]
-    if len(q0_indices) == 3:
-        check(tuple(q0_indices) in FANO_LINES,
-              "every 3-point q=0 section is a Fano line")
+fano_line_sets = {frozenset(line) for line in FANO_LINES}
+check(all(
+    frozenset([k for k in range(7)
+               if not q6_target_bit(evaluation[r + 585*k])]) in fano_line_sets
+    for r in range(585)
+    if sum(q6_target_bit(evaluation[r + 585*k]) for k in range(7)) == 4
+), "every 3-point q=0 section is one of the seven Fano lines")
 
 check(585 == (8**4 - 1) // (8 - 1),
       "585 is the number of points of PG(3,8)")
