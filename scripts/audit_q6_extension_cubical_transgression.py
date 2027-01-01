@@ -118,7 +118,7 @@ def solve_edge_primitive(delta_bits):
                     (base | (1 << b), (a,)), (base, (b,)))
         return sum(solution[eidx[e]] for e in boundary) & 1
 
-    assert all(dA(base, a, b) == rhs
+    assert all(dA(base, axes[0], axes[1]) == rhs
                for (base, axes), rhs in zip(FACES, delta_bits))
     return solution, len(basis), dA
 
