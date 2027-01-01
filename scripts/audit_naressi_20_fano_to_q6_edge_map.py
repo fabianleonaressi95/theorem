@@ -83,7 +83,7 @@ def run():
     s3=[item for item in group if item[1][0]==0]
     a4=[item for item in group if item[3]==1]
     assert len(s3)==6 and len(a4)==12
-    assert len({item[1] for item in s3 if item in a4})==3
+    assert len([item for item in s3 if item[3]==1])==3
     source3=[]; source3p=[]; target3=[]; target3p=[]
     for g,q,H,sgn in group:
         source3.append(rep_basis(g,B3,GW))
@@ -95,18 +95,19 @@ def run():
     GH=sp.eye(3)+sp.ones(3)
     U3,c3=normalize_isometry(X3,G3,GH)
     U3p,c3p=normalize_isometry(X3p,G3p,GH)
+    for S,T in zip(source3,target3): assert T*U3==U3*S
+    for S,T in zip(source3p,target3p): assert T*U3p==U3p*S
     # Isometry H0 -> the Euclidean coframe triplet, S3-equivariantly.
     C=sp.eye(3)+sp.ones(3)/3
     assert C.T*C==GH
     # In the chosen S3, H0 acts as the natural permutation triplet.
-    for g,q,H,sgn in group:
+    for k,(g,q,H,sgn) in enumerate(group):
         if q[0]==0:
             P=sp.Matrix([[int(q[j+1]==i+1) for j in range(3)] for i in range(3)])
             assert H==P
             assert C*H==P*C
-            S3idx=group.index((g,q,H,sgn))
-            assert sp.simplify(C*U3*source3[S3idx]-P*C*U3)==sp.zeros(3)
-            assert sp.simplify(C*U3p*source3p[S3idx]-sgn*P*C*U3p)==sp.zeros(3)
+            assert sp.simplify(C*U3*source3[k]-P*C*U3)==sp.zeros(3)
+            assert sp.simplify(C*U3p*source3p[k]-sgn*P*C*U3p)==sp.zeros(3)
     # The Fano map Phi is injective on both triplets, so this is a map
     # from the physical bivector image as well as from the incidence module.
     N=sp.Matrix(data33["intertwiner_integer_matrix_N"])/168
@@ -119,15 +120,15 @@ def run():
     for g,q,H,sgn in group:
         if sgn==1:
             # Both transported channels carry the same H action.
-            D=sp.diag(H,H)
+            Rco=C*H*C.inv()
+            assert sp.simplify(Rco.T*Rco-sp.eye(3))==sp.zeros(3)
+            D=sp.diag(Rco,Rco)
             assert D*E==E*D
     # The selected S3 and A4 generate all S4: intersection has order 3.
     # Therefore no untwisted common intertwiner can extend both structures.
-    assert len(s3)==6 and len(a4)==12 and len([z for z in group if z[1][0]==0 and z[3]==1])==3
+    assert len(s3)==6 and len(a4)==12 and len([z for z in s3 if z[3]==1])==3
     # The standard coframe edge map C0 sends coordinate e_i to chi_i on
     # each B-block edge. Verify exact graph-Laplacian identity on Q6.
-    vertices=[tuple(map(int,f"{n:06b}")) for n in range(64)]
-    # Use integer bit order x_0,...,x_5 consistently.
     vertices=list(__import__("itertools").product((0,1),repeat=6))
     idx={x:i for i,x in enumerate(vertices)}
     edges=[]
