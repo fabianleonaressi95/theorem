@@ -38,6 +38,17 @@ Therefore
 ]
 This is an exact fibrewise real-linear isomorphism, once the observer (u) and its spatial orthonormal triad are chosen.
 
+For a duality angle (theta), the intertwining identity gives
+[
+Phi_u(F_theta)=exp(theta J_M) Phi_u(F),
+qquad exp(theta J_M)=cos(theta) I+sin(theta) J_M.
+]
+On the associated complex fermion coordinates/operators
+[
+c_i=(gamma_i+i gamma_{i+3})/2,
+]
+the paired-plane rotation acts as (c_i -> exp(-i theta)c_i) in this convention. It is number-conserving and preserves fermion parity. This identifies the representation of the duality phase on the three paired modes; it does not identify photons with fermions or prove a dynamical coupling.
+
 Equip the electromagnetic fibre with the observer-dependent positive metric
 [
 h_u(F,F)=|E_u|^2+|B_u|^2.
