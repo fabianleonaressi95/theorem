@@ -103,7 +103,7 @@ However, its image has dimension 8, whereas the previously selected observer alg
 \]
 has dimension 6. Moreover \(V_6\) is irreducible under the full \(GL(3,2)\) action, so the decomposition into two real three-dimensional Majorana channels is not a full-\(G\)-invariant decomposition. The intertwiner therefore does **not** by itself derive the matrix M or the conjugate-channel link law \(U_e=\operatorname{diag}(R_e,MR_eM)\).
 
-## 4. Restriction to the observer point stabilizer
+## 5. Restriction to the observer point stabilizer
 
 Fix Fano point 1. Its stabilizer in \(GL(3,2)\) has order 24 and acts faithfully as \(S_4\) on the four Fano lines not containing point 1. Restricting the character of the 8-dimensional image to this concrete stabilizer gives the class values
 \[
@@ -121,7 +121,7 @@ There are two important qualifications:
 
 This decomposition does not yet identify the concrete matrices with the observer's Majorana triplets, nor derive the binocular matrix M or the link law \(U_e=\operatorname{diag}(R_e,MR_eM)\). Those require an explicit orthogonal intertwiner and compatible orientation/cocycle data. The restriction is nevertheless canonical once the Fano point is chosen; it is not an arbitrary labeling of the four lines.
 
-## 5. Exact audit
+## 6. Exact audit
 
 The companion script uses only Python integer/rational arithmetic and:
 1. enumerates all 168 elements of \(GL(3,2)\);
@@ -136,7 +136,7 @@ The companion script uses only Python integer/rational arithmetic and:
 
 No floating-point arithmetic or external dependencies are used.
 
-## 6. Epistemic status
+## 7. Epistemic status
 
 - **PROVED:** \(\dim\operatorname{Hom}_G(W,\Lambda^2V_6)=1\), with multiplicity zero from V6 and one from V8.
 - **EXACT_CERTIFICATE:** explicit 15-by-14 rational matrix, rank 8, all 168 equivariance identities, and annihilation of the canonical V6 inclusion.
