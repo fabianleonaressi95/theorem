@@ -33,5 +33,20 @@ class VierbeinBridgeFiniteAlgebraTests(unittest.TestCase):
                                            AUDIT.identity(6)))
 
 
+    def test_observer_map_intertwines_hodge_and_majorana_J(self):
+        field = [1.0, -2.0, 0.5, 3.0, 0.25, -1.5]
+        lhs = AUDIT.phi_observer(AUDIT.hodge_em(field))
+        rhs = AUDIT.majorana_j(AUDIT.phi_observer(field))
+        self.assertTrue(all(abs(x-y) < 1e-12 for x, y in zip(lhs, rhs)))
+
+    def test_boost_preserves_split_not_observer_euclidean_metric(self):
+        field = [0.0, 1.0, 0.0, 0.0, 0.0, 0.0]
+        boosted = AUDIT.boost_x_em(field, 0.6)
+        self.assertAlmostEqual(AUDIT.split_bivector_norm(boosted),
+                               AUDIT.split_bivector_norm(field), places=12)
+        self.assertGreater(AUDIT.euclidean_norm(boosted),
+                           AUDIT.euclidean_norm(field))
+
+
 if __name__ == "__main__":
     unittest.main()
