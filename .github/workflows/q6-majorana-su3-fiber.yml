@@ -1,6 +1,9 @@
 name: Q6 Majorana SU3 logical-fiber audit
 
 on:
+  push:
+    branches:
+      - research/q6-su3-logical-fiber-v01
   pull_request:
     paths:
       - "research/Q6_MAJORANA_SU3_LOGICAL_FIBER_V01.md"
