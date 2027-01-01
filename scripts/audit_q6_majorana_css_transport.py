@@ -19,7 +19,7 @@ def bitmask(indices):
 
 def symplectic(a,b):
     ax,az=a; bx,bz=b
-    return parity((ax & bz).bit_count() ^ (az & bx).bit_count())
+    return parity((ax & bz) ^ (az & bx))
 
 def xor_pairs(*pairs):
     x=z=0
