@@ -206,12 +206,15 @@ for r, block in enumerate(blocks):
 check(intersection_distribution == {0: 45, 2: 180, 4: 252, 6: 108},
       "Q6 target/Fano-spread intersection distribution is 45,180,252,108")
 fano_line_sets = {frozenset(line) for line in FANO_LINES}
-check(all(
+q0_triples = [
     frozenset([k for k in range(7)
-               if not q6_target_bit(evaluation[r + 585*k])]) in fano_line_sets
+               if not q6_target_bit(evaluation[r + 585*k])])
     for r in range(585)
     if sum(q6_target_bit(evaluation[r + 585*k]) for k in range(7)) == 4
-), "every 3-point q=0 section is one of the seven Fano lines")
+]
+q0_line_count = sum(triple in fano_line_sets for triple in q0_triples)
+check(len(q0_triples) == 252 and q0_line_count == 60,
+      "among 252 three-point q=0 sections, 60 are Fano lines and 192 are triangles")
 
 check(585 == (8**4 - 1) // (8 - 1),
       "585 is the number of points of PG(3,8)")
@@ -245,5 +248,6 @@ print("nested 12-bit basis columns:", [hex(x) for x in FULL_BASIS])
 print("CNOT count for one 12-bit basis conversion:", len(cnot_ops))
 print("Fano spread blocks:", len(blocks), "x 7 points =", 4095)
 print("Q6 target/Fano intersection distribution:", intersection_distribution)
+print("three-point q=0 sections: 60 Fano lines, 192 non-collinear triples")
 print("Fano cyclic difference set:", D)
 print("LIMIT: this is an exact finite-field/Fano spread, not yet the 192-edge Q6 CSS-to-DQI gate intertwiner.")
