@@ -426,3 +426,104 @@ H_{\rm frame}=\exp(-2\pi L_1)H_N=H_N.
 The equality follows from the integer-spin Q6 representation, \(\exp(-2\pi L_1)=I\). The precise signs reverse if the orientation of the loop or the spatial frame is reversed; the full-turn difference and the equality of represented holonomies are unchanged.
 
 This is an explicit four-dimensional vierbein example in which the observer-induced spatial connection is fed into the already existing Q6 representation. It verifies the rotational sector in a static product geometry. It does **not** test a general curved four-manifold, nonzero \(\omega^{0i}\), a non-inertial observer, or a full Lorentz representation. In particular, the absence of boost coefficients here is a property of this special product tetrad, not evidence that boosts can be discarded in general.
+
+
+## 11. Binocular decomposition: two spatial frames and the diagonal Majorana action
+
+The observer model is refined here by distinguishing the two eye-associated spatial frames from the common spatial frame of the observer. Each eye is associated with a local three-dimensional orientation frame; this is a geometric frame model, not the claim that the retina itself is three-dimensional (the retinal sensor surface is two-dimensional).
+
+### 11.1 Two triples already present in Q6
+
+The six existing Majoranas are ordered as two real triples,
+[
+V_L=\operatorname{span}_{\mathbb R}(\gamma_1,\gamma_2,\gamma_3),
+\qquad
+V_R=\operatorname{span}_{\mathbb R}(\gamma_4,\gamma_5,\gamma_6).
+]
+This gives the candidate binocular decomposition
+[
+V_M=V_L\oplus V_R\simeq\mathbb R^3\oplus\mathbb R^3.
+]
+The labels (L,R) are geometric bookkeeping labels for the proposed left/right frame interpretation. Their identification with anatomical eye degrees of freedom is **CONDITIONAL**, not a consequence of the Clifford algebra alone.
+
+The fixed Majorana complex structure is
+[
+J_M=\begin{pmatrix}0&-I_3\\ I_3&0\end{pmatrix},
+\qquad J_M^2=-I_6,
+]
+in the ordered basis ((\gamma_1,\gamma_2,\gamma_3,\gamma_4,\gamma_5,\gamma_6)). It pairs corresponding axes of the two triples.
+
+### 11.2 Exact obstruction to independent left/right rotations
+
+An infinitesimal independent rotation of the two triples has block form
+[
+G=\begin{pmatrix}A_L&0\\0&A_R\end{pmatrix},
+\qquad A_L,A_R\in\mathfrak{so}(3).
+]
+Direct block multiplication gives
+[
+[G,J_M]
+=\begin{pmatrix}
+0&A_R-A_L\\
+A_R-A_L&0
+\end{pmatrix}.
+]
+Therefore
+[
+[G,J_M]=0\quad\Longleftrightarrow\quad A_L=A_R.
+]
+At the group level, for (R_L,R_R\in SO(3)),
+[
+\operatorname{diag}(R_L,R_R)J_M
+=J_M\operatorname{diag}(R_L,R_R)
+\quad\Longleftrightarrow\quad R_L=R_R.
+]
+Thus the subgroup of (SO(3)_L\times SO(3)_R) compatible with the **fixed** (J_M) is precisely the diagonal subgroup
+[
+SO(3)_{\rm diag}=\{(R,R):R\in SO(3)\}.
+]
+This is exactly the common rotation already represented by the audited generators (L_x,L_y,L_z). It preserves the three complex modes (c_j=(\gamma_j+i\gamma_{j+3})/2) and acts on them by the same real three-vector rotation.
+
+The full product Lie algebra has dimension six, while its (J_M)-compatible diagonal subalgebra has dimension three. The other three infinitesimal directions change the fixed pairing/complex structure. They are not additional number-conserving symmetries of the existing three-mode realization.
+
+### 11.3 Relative orientation is a configuration, not an extra symmetry
+
+If (R_L) and (R_R) describe the two eye-associated frames relative to a common external frame, define
+[
+Q_{\rm bin}=R_L^{-1}R_R\in SO(3).
+]
+Under a common change of external frame (R_L\mapsto SR_L), (R_R\mapsto SR_R), this relative matrix is unchanged:
+[
+(SR_L)^{-1}(SR_R)=R_L^{-1}R_R.
+]
+The space of relative configurations is correspondingly
+[
+(SO(3)_L\times SO(3)_R)/SO(3)_{\rm diag}\simeq SO(3),
+]
+where the diagonal subgroup removes common-frame orientation. This quotient describes a relative configuration space; it does **not** mean that Q6's present fixed-(J_M) representation implements independent left and right rotations.
+
+A physical binocular model would also need eye positions/baseline and two sight directions. For eye positions (r_L,r_R\in\mathbb R^3) and a target (p\in\mathbb R^3),
+[
+b=r_R-r_L,\qquad
+u_L=\frac{p-r_L}{\lVert p-r_L\rVert},\qquad
+u_R=\frac{p-r_R}{\lVert p-r_R\rVert}.
+]
+These data encode vergence and disparity. They are not determined by the six Majoranas or by (Q_{\rm bin}) alone.
+
+### 11.4 Exact audit and epistemic status
+
+The source audit now constructs the three standard generators of each (\mathfrak{so}(3)) factor and evaluates the commutator with the actual (J_M) used by the Q6 Jordan--Wigner construction. It checks that equal left/right generators commute with (J_M), whereas unequal-axis left/right generator pairs do not. This is a finite-dimensional matrix identity and does not rely on an anatomical analogy.
+
+| Claim | Status |
+|---|---|
+| Q6 Majorana space splits as two ordered real triples | EXACT, by the chosen six-generator basis |
+| The fixed complex structure pairs corresponding axes of the triples | EXACT |
+| The (J_M)-compatible infinitesimal rotations are exactly diagonal (\mathfrak{so}(3)) | EXACT, block commutator identity |
+| The existing (L_i) implement this diagonal action | EXACT, Sections 1--3 |
+| Relative frame space modulo common orientation is (SO(3)) | STANDARD GROUP GEOMETRY |
+| The relative frame is an independent symmetry of the fixed three-mode structure | FALSE |
+| The two triples represent anatomical left/right eye frames | CONDITIONAL; requires a physical identification map |
+| Binocular depth/vergence follows from Q6 alone | OPEN; eye baseline, projection and calibration data are still needed |
+| A larger model with dynamical (J_M) or additional coupling realizes independent eye rotations | OPEN; not part of the present Q6 representation |
+
+**Conclusion.** The binocular observation does not require inventing another six-dimensional space: Q6 already has two three-dimensional Majorana sectors. The exact algebraic result is subtler: the common observer rotation is the diagonal (SO(3)) already certified, while the relative binocular orientation belongs to a three-dimensional configuration space that the fixed complex structure does not currently promote to an independent symmetry.
