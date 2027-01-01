@@ -23,7 +23,7 @@ def s3_matrices():
 
 
 def compose_perm(a, b):
-    # a after b
+    # a after b; permutations use the labels 1,2,3.
     return tuple(a[b[i] - 1] for i in range(3))
 
 
@@ -62,20 +62,21 @@ def audit():
             assert target_after == phi[source_after]
             equivariance_checks += 1
 
-    # Embed S3 in S4 by fixing the fourth label (the T306 comparison is
-    # abstract; no canonical identification of the two S4 stabilizers).
-    s4 = {p: (p[0], p[1], p[2], 3) for p in mats}
+    # Embed S3 in S4 by fixing label 4. This is an abstract comparison
+    # with T306, not a canonical identification of the two S4 stabilizers.
+    s4 = {p: tuple(x - 1 for x in p) + (3,) for p in mats}
     assert len(set(s4.values())) == 6
     sign_checks = 0
     for p, q in s4.items():
-        assert sign(p) == sign(q)
+        assert sign(tuple(x - 1 for x in p)) == sign(q)
         sign_checks += 1
 
     s4_hom_checks = 0
-    for a, b in s4.items():
-        c = compose_perm(a, b)
-        assert tuple(a[b[i] - 1] for i in range(3)) == c
-        s4_hom_checks += 1
+    for a, ma in s4.items():
+        for b, mb in s4.items():
+            c = compose_perm(a, b)
+            assert tuple(ma[mb[i]] for i in range(4)) == s4[c]
+            s4_hom_checks += 1
 
     return {
         "status": "PASS",
