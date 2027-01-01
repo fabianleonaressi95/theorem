@@ -20,7 +20,7 @@ from scripts.audit_q6_binary_octahedral_q6_extension import (
     rotation_matrix, line_permutation, lift_q8
 )
 from scripts.audit_q6_quaternion_q8_central_bianchi import (
-    Q8 as HAMILTON_Q8, QI, QNEG_I, central_2cochain, bianchi, prodq,
+    Q8 as HAMILTON_Q8, I as QI, NEG_I as QNEG_I, central_2cochain, bianchi, prod as prodq,
     inv as q8_inv, CUBES
 )
 
