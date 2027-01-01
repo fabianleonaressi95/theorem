@@ -119,6 +119,19 @@ def audit_su2(g, U):
     for A in L:
         assert close(A, dagger(A))
         assert close(comm(U, A), scale(0, eye(8)))
+    # In the actual (x4,x5,x0) frame, the connected spatial generators
+    # do not centralize the selected sector labels Z4,Z5 or both logical
+    # observables X0,Z0. Hence this SU(2) mixes the chosen CSS fibres.
+    Z4 = tensor3(Z, I2, I2)
+    Z5 = tensor3(I2, Z, I2)
+    X0 = tensor3(I2, I2, X)
+    Z0 = tensor3(I2, I2, Z)
+    for A in L:
+        assert not close(comm(A, Z5), scale(0, eye(8)))
+        assert (not close(comm(A, Z4), scale(0, eye(8))) or
+                not close(comm(A, Z5), scale(0, eye(8))))
+        assert (not close(comm(A, X0), scale(0, eye(8))) or
+                not close(comm(A, Z0), scale(0, eye(8))))
     # [L_1,L_2]=iL_3 and cyclic permutations.
     for a, b, c in ((0, 1, 2), (1, 2, 0), (2, 0, 1)):
         assert close(comm(L[a], L[b]), scale(1j, L[c]))
@@ -225,6 +238,7 @@ def run():
     print("PASS: actual Q6 JW frame satisfies Cl(6)")
     print("PASS: Hodge J_H^2=-I; Spin lift implements gamma_i->gamma_i+3 and U_H^2=i P_f, U_H^4=-I")
     print("PASS: diagonal observer su(2) acts on both Majorana triplets and commutes with Hodge U(1)")
+    print("EXACT OBSTRUCTION: this su(2) mixes selected sector labels and does not preserve the CSS logical pair fibrewise")
     print("PASS: spinor Casimir decomposition is 2 x spin-1 plus 2 x spin-0")
     print("PASS: Hodge lift preserves total fermion parity and the 64D source/CSS image")
     print("EXACT OBSTRUCTION: Hodge lift sends S4 to E5 X_L and Z_L to E4 E5")
