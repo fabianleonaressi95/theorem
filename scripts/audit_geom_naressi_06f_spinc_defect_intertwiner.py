@@ -79,6 +79,16 @@ check(eq(mat_mul(mat_add(U,mat_neg(ZL)),mat_add(Id,P)),
           [[G0]*4 for _ in range(4)]),
       "on P4=+1, Spin^c operator equals Majorana logical Z")
 
+def trace(a):
+    z=G0
+    for i in range(len(a)): z=ga(z,a[i][i])
+    return z
+# The joint projectors have numerator (I+P4)(I +/- U); denominator 4.
+plus_n=mat_mul(mat_add(Id,P),mat_add(Id,U))
+minus_n=mat_mul(mat_add(Id,P),mat_add(Id,mat_neg(U)))
+check(trace(plus_n)==(4,0) and trace(minus_n)==(4,0),
+      "fixed-parity fibre splits into one +1 and one -1 logical line")
+
 # A Z2 defect cocycle a on K_flat maps edgewise to [g,i]^a.
 # Since [g,i]^2=1 in Spin^c, this is a genuine Z2 representation.
 edge_zero=[Id,ONE]
