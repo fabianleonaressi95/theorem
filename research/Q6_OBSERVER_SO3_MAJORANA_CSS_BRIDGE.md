@@ -136,3 +136,60 @@ python -m unittest tests.test_q6_observer_so3_majorana -v
 \`\`\`
 
 The dedicated GitHub Actions workflow runs both checks on pushes and pull requests. The current successful run is linked in PR #2017.
+
+
+## 7. Spherical frame, polar singularity and the 2π holonomy ambiguity
+
+This subsection records the observer-frame qualification needed before identifying the internal SO(3) action with spatial parallel transport.
+
+### 7.1 The orthonormal frame is local, not global
+
+On a round sphere of radius \(R\), the usual spherical orthonormal coframe is
+\[
+e^1=R\,d\theta,\qquad e^2=R\sin\theta\,d\phi.
+\]
+The azimuthal leg degenerates at the poles, where \(\sin\theta=0\). This is a frame singularity, not a curvature singularity. There is no globally smooth orthonormal frame on \(S^2\), consistently with the non-triviality of its tangent bundle (equivalently, the hairy-ball obstruction). One must use local frames and their transition rotations on overlaps.
+
+### 7.2 Latitude holonomy and sign conventions
+
+For the latitude \(\theta=\theta_0\), the oriented spherical-cap area is
+\[
+\mathcal A(\theta_0)=2\pi R^2(1-\cos\theta_0),
+\qquad
+\frac{\mathcal A}{R^2}=2\pi(1-\cos\theta_0).
+\]
+Gauss--Bonnet gives the Levi-Civita parallel-transport angle modulo \(2\pi\). In a chosen spherical frame, the connection integral is represented by an angle proportional to \(2\pi\cos\theta_0\), with its sign depending on the orientation of the loop, the ordering of the frame legs, and the convention for the connection one-form.
+
+To make the full-turn comparison unambiguous, choose the paired signed conventions
+\[
+\Omega_{\rm frame}=2\pi\cos\theta_0,
+\qquad
+\Omega_{\rm geom}=-2\pi(1-\cos\theta_0).
+\]
+Then
+\[
+\Omega_{\rm frame}-\Omega_{\rm geom}=2\pi.
+\]
+Equivalently, reversing both orientations gives a difference of \(-2\pi\). The often-written positive cap angle \(2\pi(1-\cos\theta_0)\) and the positive frame expression \(2\pi\cos\theta_0\) must **not** be subtracted as if they used the same signed convention: their raw difference is not generally \(2\pi\). The invariant statement is equality of the corresponding holonomies modulo a full turn, after the orientation convention is fixed.
+
+### 7.3 Why the Majorana representation gives the same operator
+
+The generators \(L_i\) used in this dossier are anti-Hermitian. Thus the eigenvalues of \(L_z\) in a fixed-parity four-dimensional sector are
+\[
+\operatorname{spec}(L_z)=\{-i,0,+i,0\}.
+\]
+Equivalently, the Hermitian angular-momentum generator \(J_z=-iL_z\) has weights \(\{-1,0,+1,0\}\). This is the integer-spin \(\mathbf3\oplus\mathbf1\) representation certified by the Casimir.
+
+Consequently,
+\[
+\exp(\pm2\pi L_z)=I
+\]
+on each fixed-parity sector, and hence on their direct sum. The two frame descriptions whose signed angles differ by one full turn therefore induce the same operator on the six-Majorana representation. A half-integer-spin representation would not have this property: a \(2\pi\) turn acts as \(-I\) there.
+
+### 7.4 Scope of the robustness statement
+
+This establishes robustness under the specific full-turn ambiguity between the local spherical-frame connection integral and the geometric parallel-transport angle. It does not say that the connection one-forms are identical, that the frame is globally regular, or that arbitrary changes of local frame leave a connection matrix unchanged. Under a general local frame rotation, the connection transforms by its gauge-transformation law and the parallel-transport operator is compared with the appropriate endpoint-frame transformations.
+
+It also does not yet identify the internal SO(3) with the full spacetime spin connection, nor establish boost covariance, non-inertial compatibility, or preservation of the protected CSS code. Those remain separate open obligations.
+
+**Epistemic status:** the frame obstruction and Gauss--Bonnet full-turn comparison are standard differential geometry; the identity \(\exp(\pm2\pi L_z)=I\) is an exact consequence of the already audited integer-spin Majorana representation. The identification with a physical observer connection remains **OPEN**.
