@@ -106,11 +106,14 @@ def audit():
         r2[7 + (i + 1) % 7, 7 + i] = 1
     assert r2**7 == sp.eye(14)
     assert s2 * f2 == f2 * j2  # independent pole/block exchange
-    assert sp.Matrix.hstack(*left_cycles, *(-c for c in right_cycles)) * r2 == (
-        sp.Matrix.hstack(*left_cycles, *(-c for c in right_cycles)) * r2
-    )
-    # Facewise Singer covariance is expressed by the target fibre transport
-    # P on each channel; it is not claimed to be a Q6 base automorphism.
+
+    # On E_L direct-sum E_R the target transport is diag(P,P).
+    # Verify the actual intertwining identity against the cyclic action on
+    # the fourteen B7 face labels. This is a fibre-module identity only.
+    p14 = sp.diag(p, p)
+    assert f2 * r2 == f2 * p14
+    assert p14**7 == sp.eye(14)
+    # No extension of this operator to all 240 square generators is claimed.
 
     # Fundamental B7 cycle maps to a nonzero integral cycle with 84 squares.
     gamma = sp.ones(14, 1)
