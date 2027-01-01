@@ -114,7 +114,7 @@ def audit():
     ])
     assert compressed_Xi == expected_compressed
     assert compressed_Xi.H == compressed_Xi
-    assert compressed_Xi * compressed_Xi == sp.eye(2)
+    assert sp.simplify(compressed_Xi * compressed_Xi - sp.eye(2)) == sp.zeros(2)
     leakage = sp.simplify((I8 - P_log) * C_Xi * P_log)
     assert leakage.rank() == 2
     assert leakage != sp.zeros(8)
