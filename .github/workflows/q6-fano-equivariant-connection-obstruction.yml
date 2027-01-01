@@ -1,0 +1,29 @@
+name: Q6 Fano-equivariant connection obstruction
+
+on:
+  push:
+    paths:
+      - "research/GEOM_BB_15_FANO_EQUIVARIANT_CONNECTION_OBSTRUCTION.md"
+      - "scripts/audit_q6_fano_equivariant_connection_obstruction.py"
+      - "tests/test_q6_fano_equivariant_connection_obstruction.py"
+      - ".github/workflows/q6-fano-equivariant-connection-obstruction.yml"
+  pull_request:
+    paths:
+      - "research/GEOM_BB_15_FANO_EQUIVARIANT_CONNECTION_OBSTRUCTION.md"
+      - "scripts/audit_q6_fano_equivariant_connection_obstruction.py"
+      - "tests/test_q6_fano_equivariant_connection_obstruction.py"
+      - ".github/workflows/q6-fano-equivariant-connection-obstruction.yml"
+  workflow_dispatch:
+
+jobs:
+  exact-character-obstruction:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run exact GL(3,2) character audit
+        run: python scripts/audit_q6_fano_equivariant_connection_obstruction.py
+      - name: Run regression tests
+        run: python -m unittest discover -s tests -p "test_q6_fano_equivariant_connection_obstruction.py" -v
