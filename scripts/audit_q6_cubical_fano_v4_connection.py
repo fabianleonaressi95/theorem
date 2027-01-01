@@ -64,7 +64,7 @@ def octahedral_s4():
             group.append(matrix)
     group = tuple(sorted(set(group)))
     assert len(group) == 24
-    assert len({mm(a, b) for a in group for b in group}) == 24
+    assert {mm(a, b) for a in group for b in group} == set(group)
     assert all(mm(g, transpose(g)) == IDENTITY for g in group)
     return group
 
