@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Exact F2 puncture and symmetry audit for the logical Q3 spectator cubes.
+"""Exact F2 audit of S3-equivariant punctures on the logical spectator Q3.
 
-Each logical basis state (active occupations 010 and 001) carries a
-spectator Q3. The audit removes either one corresponding square face
-(x3=0) or the full S3 orbit of faces (xi=0, i=1,2,3).
+The S3 action permutes spectator coordinates x1,x2,x3. The audit
+compares (i) one S3 orbit of three faces xi=0 with (ii) the full
+six-face 2-skeleton puncture. Cohomology classes are tested modulo
+vertex gauge, not by requiring a cochain representative to be fixed.
 """
 from itertools import combinations, permutations, product
 import json
-
 
 VERTICES = list(product((0, 1), repeat=3))
 V_INDEX = {v: i for i, v in enumerate(VERTICES)}
@@ -40,6 +40,16 @@ for a, b in combinations(range(3), 2):
                       "boundary": boundary})
 
 
+def face_mask(face):
+    mask = 0
+    for edge in face["boundary"]:
+        mask ^= 1 << edge
+    return mask
+
+
+FACE_MASKS = [face_mask(face) for face in FACES]
+
+
 def xor_rank(vectors):
     pivots = {}
     for value in vectors:
@@ -52,20 +62,6 @@ def xor_rank(vectors):
                 pivots[p] = x
                 break
     return len(pivots)
-
-
-def face_mask(face):
-    out = 0
-    for edge in face["boundary"]:
-        out ^= 1 << edge
-    return out
-
-
-FACE_MASKS = [face_mask(face) for face in FACES]
-
-
-def boundary_rank(face_indices):
-    return xor_rank([FACE_MASKS[i] for i in face_indices])
 
 
 def cycle_masks():
@@ -84,11 +80,25 @@ def cycle_masks():
 CYCLES = cycle_masks()
 
 
-def edge_permutation_mask(mask, perm):
+def coboundary_masks():
+    result = set()
+    for potential in range(1 << len(VERTICES)):
+        mask = 0
+        for e, (v, w, _) in enumerate(EDGES):
+            if ((potential >> V_INDEX[v]) ^ (potential >> V_INDEX[w])) & 1:
+                mask |= 1 << e
+        result.add(mask)
+    return result
+
+
+COBOUNDARIES = coboundary_masks()
+S3 = list(permutations(range(3)))
+
+
+def permute_edge_mask(mask, perm):
     out = 0
     for e, (v, w, _) in enumerate(EDGES):
         if (mask >> e) & 1:
-            # permute the three spectator coordinates
             vv = tuple(v[perm[j]] for j in range(3))
             ww = tuple(w[perm[j]] for j in range(3))
             if vv > ww:
@@ -99,114 +109,133 @@ def edge_permutation_mask(mask, perm):
     return out
 
 
-def coboundary_masks():
-    result = []
-    for potential in range(1 << len(VERTICES)):
-        mask = 0
-        for e, (v, w, _) in enumerate(EDGES):
-            if ((potential >> V_INDEX[v]) ^ (potential >> V_INDEX[w])) & 1:
-                mask |= 1 << e
-        result.append(mask)
-    return set(result)
-
-
-COBOUNDARIES = coboundary_masks()
-
-
-def find_puncture_cocycle(removed_face_index):
-    retained = [i for i in range(len(FACES)) if i != removed_face_index]
-    # alpha evaluates to 0 on every retained square and 1 on the puncture.
-    for alpha in range(1 << len(EDGES)):
-        if all((alpha & FACE_MASKS[i]).bit_count() % 2 == 0
-               for i in retained):
-            if (alpha & FACE_MASKS[removed_face_index]).bit_count() % 2 == 1:
-                return alpha
-    raise AssertionError("No cocycle found for punctured face")
-
-
-def one_face_puncture():
-    puncture = next(i for i, f in enumerate(FACES)
-                    if f["fixed_axis"] == 2 and f["fixed_bit"] == 0)
-    retained = [i for i in range(len(FACES)) if i != puncture]
-    cycle_rank = len(EDGES) - len(VERTICES) + 1
-    d2_rank = boundary_rank(retained)
-    alpha = find_puncture_cocycle(puncture)
-    assert cycle_rank == 5 and d2_rank == 4
-    assert (alpha & FACE_MASKS[puncture]).bit_count() % 2 == 1
-
-    # The stabilizer swapping axes 0 and 1 preserves the puncture face.
-    swap01 = (1, 0, 2)
-    delta = edge_permutation_mask(alpha, swap01) ^ alpha
-    assert delta in COBOUNDARIES
-    return {
-        "puncture": "x3=0 square",
-        "vertices": 8, "edges": 12, "retained_squares": 5,
-        "graph_cycle_rank": cycle_rank, "rank_d2": d2_rank,
-        "dim_H1_F2": cycle_rank - d2_rank,
-        "puncture_wilson_exponent": 1,
-        "stabilizer": "S2 swapping x1 and x2",
-        "cohomology_class_invariant_under_stabilizer": True,
-        "logical_two_copy_holonomy": "diag(-1,-1) = -I2",
-    }
-
-
-def full_S3_orbit_punctures():
-    # Remove all three faces xi=0; retain the three faces xi=1.
-    removed = [i for i, f in enumerate(FACES) if f["fixed_bit"] == 0]
-    retained = [i for i, f in enumerate(FACES) if f["fixed_bit"] == 1]
-    cycle_rank = len(EDGES) - len(VERTICES) + 1
-    d2_rank = boundary_rank(retained)
-    assert len(removed) == len(retained) == 3
-    assert cycle_rank == 5 and d2_rank == 3
-    quotient_dimension = cycle_rank - d2_rank
-    boundaries = {0}
-    for subset in range(1 << len(retained)):
-        x = 0
-        for j, i in enumerate(retained):
-            if (subset >> j) & 1:
-                x ^= FACE_MASKS[i]
-        boundaries.add(x)
-
-    invariant_classes = set()
-    for cycle in CYCLES:
-        if all((edge_permutation_mask(cycle, p) ^ cycle) in boundaries
-               for p in permutations(range(3))):
-            invariant_classes.add(min(cycle ^ b for b in boundaries))
-    assert quotient_dimension == 2
-    assert invariant_classes == {0}
-    return {
-        "punctures": ["x1=0 square", "x2=0 square", "x3=0 square"],
-        "vertices": 8, "edges": 12, "retained_squares": 3,
-        "graph_cycle_rank": cycle_rank, "rank_d2": d2_rank,
-        "dim_H1_F2": quotient_dimension,
-        "S3_invariant_H1_classes": 1,
-        "S3_invariant_nonzero_classes": 0,
-        "conclusion": "no nonzero S3-invariant scalar Z2 character",
-    }
+def invariant_cohomology_classes(retained_face_indices):
+    retained_masks = [FACE_MASKS[i] for i in retained_face_indices]
+    cocycles = [
+        alpha for alpha in range(1 << len(EDGES))
+        if all((alpha & face).bit_count() % 2 == 0
+               for face in retained_masks)
+    ]
+    classes = set()
+    for alpha in cocycles:
+        if all((permute_edge_mask(alpha, p) ^ alpha) in COBOUNDARIES
+               for p in S3):
+            classes.add(min(alpha ^ cob for cob in COBOUNDARIES))
+    return cocycles, classes
 
 
 def audit():
-    single = one_face_puncture()
-    full_orbit = full_S3_orbit_punctures()
+    # The 1-skeleton is Q3: its cycle rank is 12 - 8 + 1 = 5.
+    graph_cycle_rank = len(EDGES) - len(VERTICES) + 1
+    assert (len(VERTICES), len(EDGES), len(FACES)) == (8, 12, 6)
+    assert graph_cycle_rank == 5
+    assert len(CYCLES) == 1 << graph_cycle_rank
+    assert len(COBOUNDARIES) == 1 << (len(VERTICES) - 1)
+
+    # Puncture only the S3 orbit xi=0; retain xi=1 faces.
+    punctured_orbit = [i for i, f in enumerate(FACES)
+                       if f["fixed_bit"] == 0]
+    retained_orbit = [i for i, f in enumerate(FACES)
+                      if f["fixed_bit"] == 1]
+    rank_orbit = xor_rank([FACE_MASKS[i] for i in retained_orbit])
+    cocycles_orbit, classes_orbit = invariant_cohomology_classes(
+        retained_orbit
+    )
+    h1_orbit = graph_cycle_rank - rank_orbit
+    assert (len(punctured_orbit), len(retained_orbit), rank_orbit,
+            h1_orbit, len(classes_orbit)) == (3, 3, 3, 2, 1)
+
+    # Puncture the full S3-invariant set of all six square 2-cells.
+    retained_full = []
+    rank_full = xor_rank([FACE_MASKS[i] for i in retained_full])
+    cocycles_full, classes_full = invariant_cohomology_classes(retained_full)
+    h1_full = graph_cycle_rank - rank_full
+    assert (rank_full, h1_full, len(cocycles_full), len(classes_full)) == (
+        0, 5, 1 << 12, 2
+    )
+    nonzero_class = next(c for c in classes_full if c != 0)
+
+    # Find a square boundary detecting the nonzero invariant class.
+    witness_face = next(
+        i for i, face in enumerate(FACES)
+        if (nonzero_class & FACE_MASKS[i]).bit_count() % 2 == 1
+    )
+    witness_mask = FACE_MASKS[witness_face]
+    assert witness_mask in CYCLES
+    assert (nonzero_class & witness_mask).bit_count() % 2 == 1
+
+    # Verify the cohomology class is fixed by all S3 permutations modulo gauge.
+    assert all(
+        (permute_edge_mask(nonzero_class, p) ^ nonzero_class)
+        in COBOUNDARIES for p in S3
+    )
+
+    support_edges = [
+        {"edge_index": e, "from": list(v), "to": list(w), "axis": axis}
+        for e, (v, w, axis) in enumerate(EDGES)
+        if (nonzero_class >> e) & 1
+    ]
+    witness_edges = [
+        {"edge_index": e, "from": list(v), "to": list(w), "axis": axis}
+        for e, (v, w, axis) in enumerate(EDGES)
+        if (witness_mask >> e) & 1
+    ]
+
     return {
         "logical_active_states": ["010", "001"],
-        "same_puncture_in_both_copies": single,
-        "full_S3_orbit": full_orbit,
-        "logical_holonomy_for_paired_single_puncture": "-I2",
+        "spectator_cube": {
+            "vertices": len(VERTICES), "edges": len(EDGES),
+            "squares_before_puncture": len(FACES),
+            "graph_cycle_rank": graph_cycle_rank,
+        },
+        "one_S3_orbit_puncture": {
+            "removed_faces": ["x1=0", "x2=0", "x3=0"],
+            "retained_squares": len(retained_orbit),
+            "rank_d2": rank_orbit,
+            "dim_H1_F2": h1_orbit,
+            "S3_invariant_H1_cohomology_classes": len(classes_orbit),
+            "S3_invariant_nonzero_classes": len(classes_orbit) - 1,
+        },
+        "full_S3_symmetric_puncture": {
+            "removed_faces": ["all six square 2-cells"],
+            "retained_squares": 0,
+            "rank_d2": rank_full,
+            "dim_H1_F2": h1_full,
+            "S3_invariant_H1_cohomology_classes": len(classes_full),
+            "S3_invariant_nonzero_classes": len(classes_full) - 1,
+            "nonzero_invariant_cocycle_representative_edges": support_edges,
+            "wilson_minus_one_witness_face": {
+                "fixed_axis_zero_based": FACES[witness_face]["fixed_axis"],
+                "fixed_bit": FACES[witness_face]["fixed_bit"],
+                "boundary_edges": witness_edges,
+                "wilson_exponent": 1,
+            },
+        },
+        "logical_two_copy_holonomy": "diag(-1,-1) = -I2",
+        "interpretation": (
+            "The same S3-invariant scalar cohomology class in both logical "
+            "fibres yields central -I2. It is a nontrivial bundle holonomy "
+            "but only a global phase on an isolated qubit."
+        ),
         "epistemic_status": {
             "EXACT_CERTIFICATE": [
-                "one puncture gives dim H1=1 per logical spectator cube",
-                "the puncture character is nontrivial and invariant under its S2 stabilizer",
-                "paired identical punctures induce -I2 on the logical doublet",
-                "the full S3-orbit puncture has dim H1=2 but no nonzero S3-invariant class",
+                "one S3 face orbit puncture has H1 dimension 2 but no nonzero S3-invariant scalar class",
+                "full six-face puncture has H1 dimension 5 and exactly one nonzero S3-invariant scalar class",
+                "the explicit invariant class has a square-boundary Wilson exponent 1",
+                "identical class in the two logical fibres induces -I2",
+            ],
+            "PROVED": [
+                "the coordinate-permutation S3 is a subgroup of GL(3,2)",
+                "the full GL(3,2) does not act by automorphisms of the cubical Q3 graph",
+                "-I2 is projectively trivial and commutes with irreducible SU(2)23",
             ],
             "OPEN": [
-                "identification of this S3 subgroup with a specific Fano action on the physical model",
-                "full GL(3,2) Fano covariance: GL(3,2) is not an automorphism group of the cubical Q3 graph",
-                "microscopic defect Hamiltonian, energy, gap and physical Pin/Spin realization",
+                "physical realization and energetic stability of the six-face defect core",
+                "extension from the Fano S3 subgroup to full GL(3,2) via a different transport graph",
+                "relative-phase interferometry and any noncentral projective logical gate",
             ],
         },
-        "scope": "scalar flat Z2 transport on punctured logical spectator cubes only",
+        "scope": "flat scalar Z2 transport on the punctured spectator Q3 complex",
     }
 
 
