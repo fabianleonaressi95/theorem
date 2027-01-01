@@ -160,7 +160,7 @@ The spacetime electromagnetic bundle and the internal Majorana bundle are differ
 \\mathcal E_M=M\\times\\mathbb R^6
 \\quad\\text{(in the simplest trivial internal model).}
 \\]
-A proposed map (\Phi:\mathcal E_{EM}\to\mathcal E_M) cannot be an isomorphism of full real fibres: the dimensions are 6 and 6, but the representations and invariant forms differ. Equal dimension is necessary, not sufficient.
+A fibrewise real-linear isomorphism (\Phi:\mathcal E_{EM}\to\mathcal E_M) does exist once bases are chosen, because both fibres have dimension six. What does **not** follow is that it is an equivariant isometry or a connection-preserving bundle map: the representations and invariant forms differ. Equal dimension is necessary, not sufficient.
 
 A valid construction must specify:
 - the Lorentz/spin group acting on each bundle;
