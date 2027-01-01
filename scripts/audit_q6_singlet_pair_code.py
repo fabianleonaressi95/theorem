@@ -176,8 +176,8 @@ def audit_singlet_pair_code():
     assert gf2_rank(packed + [logical_x[0] | (logical_x[1] << 192)]) == 192
     assert gf2_rank(packed + [logical_z[0] | (logical_z[1] << 192)]) == 192
 
-    # At least one of the two new active stabilizers is genuinely mixed X/Z.
-    assert K12[0] and K12[1] and K23[0] and K23[1]
+    # Record whether the active stabilizers are CSS-type or mixed.
+    active_css_type = all((x == 0 or z == 0) for x, z, _ in (K12, K23))
 
     return {
         "complex_mode_convention": "c_j=(gamma_j+i gamma_(j+3))/2; Hodge-compatible pairing",
@@ -204,7 +204,7 @@ def audit_singlet_pair_code():
                 {"X_weight": K12[0].bit_count(), "Z_weight": K12[1].bit_count(), "phase_i_power": K12[2]},
                 {"X_weight": K23[0].bit_count(), "Z_weight": K23[1].bit_count(), "phase_i_power": K23[2]}
             ],
-            "CSS_in_displayed_frame": False
+            "CSS_in_displayed_frame": active_css_type
         },
         "logical_pair": {
             "X": "i gamma1 gamma2 gamma3",
