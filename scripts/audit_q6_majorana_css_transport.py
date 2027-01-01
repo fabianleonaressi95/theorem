@@ -54,7 +54,7 @@ def audit_transport():
             if label=="I": return (0,0),0
             if label=="X": return (0,E),0
             if label=="Z": return (S,0),0
-            if label=="Y": return (S,E),1  # global phase i
+            if label=="Y": return (S,E),3  # i E S = -i S E in canonical X...Z order
         else:
             if label=="I": return (0,0),0
             if label=="X": return (lx,0),0
