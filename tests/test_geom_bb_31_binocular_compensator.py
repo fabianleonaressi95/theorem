@@ -13,11 +13,15 @@ class GeomBB31BinocularCompensatorTests(unittest.TestCase):
         self.assertTrue(self.result["projector_exchange_invariant"])
 
     def test_induced_action_is_order_four(self):
-        self.assertEqual(self.result["E_action_on_C"], "B=A=[[0,1],[-1,0]], B^2=-I2")
+        self.assertEqual(self.result["E_action_on_C"], "B=-A=[[0,-1],[1,0]], B^2=-I2")
 
     def test_tensor_cancels_central_obstruction(self):
         self.assertEqual(self.result["tensor_action_square"], "I4")
         self.assertTrue(self.result["fixed_tensor_nonzero"])
+        self.assertEqual(
+            self.result["fixed_tensor"],
+            "Hminus tensor c2 + Hplus tensor c1",
+        )
         self.assertEqual(self.result["plus_minus_eigenspace_dimensions"], [2, 2])
 
     def test_projected_connection_and_normal_coupling_are_distinguished(self):
