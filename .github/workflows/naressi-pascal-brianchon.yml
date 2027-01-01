@@ -21,6 +21,7 @@ on:
       - "scripts/audit_naressi_14_q6_coframe_green_coupling.py"
       - "scripts/audit_naressi_15_q6_coframe_triplet_green.py"
       - "scripts/audit_naressi_16_s3_majorana_intertwiner.py"
+      - "scripts/audit_naressi_17_s3_binocular_exchange.py"
       - "scripts/audit_naressi_12_q6_antitwin_green_kubo.py"
       - "research/GEOM_NARESSI_01_PASCAL_BRIANCHON_BOUNDARY.md"
       - "research/GEOM_NARESSI_02_SINGER_CONIC_OBSTRUCTION.md"
@@ -37,6 +38,7 @@ on:
       - "research/GEOM_NARESSI_14_Q6_COFRAME_GREEN_COUPLING.md"
       - "research/GEOM_NARESSI_15_Q6_COFRAME_TRIPLET_GREEN.md"
       - "research/GEOM_NARESSI_16_S3_MAJORANA_INTERTWINER.md"
+      - "research/GEOM_NARESSI_17_PASCAL_FANO_COFRAME_MAJORANA_GREEN.md"
       - "research/GEOM_NARESSI_12_Q6_ANTITWIN_GREEN_KUBO.md"
       - ".github/workflows/naressi-pascal-brianchon.yml"
   pull_request:
@@ -105,3 +107,4 @@ jobs:
           python scripts/audit_naressi_14_q6_coframe_green_coupling.py
           python scripts/audit_naressi_15_q6_coframe_triplet_green.py
           python scripts/audit_naressi_16_s3_majorana_intertwiner.py
+          python scripts/audit_naressi_17_s3_binocular_exchange.py
