@@ -60,6 +60,29 @@ def verify_brianchon():
     print("BRIANCHON: PASS (exact rational concurrency determinant = 0)")
 
 
+
+def verify_sheet_exchange_and_chirotope():
+    ts = [F(i) for i in range(6)]
+    plus = [conic_point(t) for t in ts]
+    minus = [tuple(-x for x in v) for v in plus]
+
+    # Global sheet exchange leaves every chord line unchanged.
+    for i in range(6):
+        for j in range(i+1, 6):
+            assert cross(plus[i], plus[j]) == cross(minus[i], minus[j])
+
+    # But every ordered triple determinant changes sign.
+    for i in range(6):
+        for j in range(i+1, 6):
+            for k in range(j+1, 6):
+                d_plus = det3(plus[i], plus[j], plus[k])
+                d_minus = det3(minus[i], minus[j], minus[k])
+                assert d_plus != 0
+                assert d_minus == -d_plus
+                assert d_plus > 0
+    print("SHEET EXCHANGE: PASS (Pascal chords unchanged; chirotope reverses)")
+
+
 def verify_fixed_boundary():
     # Q_u|_{W=0} = XZ-Y^2 for all u: the u coefficient is -W^2 = 0.
     for u in (F(-7), F(0), F(1), F(13)):
@@ -73,6 +96,7 @@ def main():
     verify_split_lift()
     verify_pascal()
     verify_brianchon()
+    verify_sheet_exchange_and_chirotope()
     verify_fixed_boundary()
     print("NOTE: exact finite certificates; general Pascal/Brianchon statements use their classical theorems.")
     print("NOTE: signs of derived intersection/concurrency lifts remain OPEN.")
