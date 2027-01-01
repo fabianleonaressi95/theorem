@@ -30,6 +30,8 @@ on:
       - "scripts/audit_naressi_23_green_spin_fock_normalization.py"
       - "scripts/audit_naressi_24_fock_vacuum_constitutive_map.py"
       - "scripts/audit_naressi_25_fock_bundle_selection_rule.py"
+      - "scripts/audit_naressi_26_fock_schur_complement.py"
+      - "research/GEOM_NARESSI_26_FOCK_SCHUR_COMPLEMENT.md"
       - "research/GEOM_NARESSI_25_FOCK_BUNDLE_SELECTION_RULE.md"
       - "research/GEOM_NARESSI_24_FOCK_VACUUM_CONSTITUTIVE_MAP.md"
       - "research/GEOM_NARESSI_23_GREEN_SPIN_FOCK_NORMALIZATION.md"
@@ -128,6 +130,8 @@ on:
       - "scripts/audit_naressi_23_green_spin_fock_normalization.py"
       - "scripts/audit_naressi_24_fock_vacuum_constitutive_map.py"
       - "scripts/audit_naressi_25_fock_bundle_selection_rule.py"
+      - "scripts/audit_naressi_26_fock_schur_complement.py"
+      - "research/GEOM_NARESSI_26_FOCK_SCHUR_COMPLEMENT.md"
       - "research/GEOM_NARESSI_25_FOCK_BUNDLE_SELECTION_RULE.md"
       - "research/GEOM_NARESSI_20_FANO_TO_Q6_EDGE_MAP.md"
       - "research/GEOM_NARESSI_21_Q6_LINK_TRANSPORT_NONIDENTIFIABILITY.md"
@@ -176,3 +180,4 @@ jobs:
           python scripts/audit_naressi_23_green_spin_fock_normalization.py
           python scripts/audit_naressi_24_fock_vacuum_constitutive_map.py
           python scripts/audit_naressi_25_fock_bundle_selection_rule.py
+          python scripts/audit_naressi_26_fock_schur_complement.py
