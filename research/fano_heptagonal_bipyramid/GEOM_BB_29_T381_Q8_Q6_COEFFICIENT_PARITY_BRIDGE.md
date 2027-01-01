@@ -57,7 +57,7 @@ Therefore the normalized T380/T381 axial cap reduction and the Q8 obstruction ha
 
 This is a global pairing comparison only. It does not identify the individual seven northern and seven southern B7 face values with individual Q6 square values, and does not construct a local facewise cochain map.
 
-## 4. Integral obstruction in the existing T386.7 representative
+## 4. Restricted factor-two obstruction in the existing T386.7 representative
 
 The T386.7 chain map is rational: (F_2(U_0)=z/2), (F_2(L_0)=z/2). This half is forced if the selected anti-invariant target line is required to receive the primitive fundamental image (z).
 
@@ -67,7 +67,7 @@ F_2(U_0)=a z,qquad F_2(L_0)=a z
 ]
 sends the fundamental cycle contribution (U_0+L_0) to (2a z). If the map is integral, (ainmathbb Z), so the coefficient is even. It cannot equal the primitive coefficient 1. T386.7 chooses (a=1/2).
 
-Consequently this particular rational chain map does **not** reduce modulo 2 and does not induce the desired (mathbb F_2) cochain pullback. This is a genuine coefficient obstruction, not merely a missing implementation detail.
+Consequently this particular rational chain map does **not** reduce modulo 2 and does not induce the desired (mathbb F_2) cochain pullback. This is an obstruction only for this particular representative and the extra ansatz that both cap images lie in the line Qz. It is not a general obstruction to an integral B7→Q6 chain map. GEOM-BB-30 constructs an integral exchange-equivariant map by sending the two caps to the separate cycles c_L and -c_R, whose sum is the primitive z.
 
 ## 5. Status
 
@@ -75,7 +75,7 @@ Consequently this particular rational chain map does **not** reduce modulo 2 and
 - **EXACT_CERTIFICATE:** axial lattice reduction (L_arepsilon	omathbb F_2) for (arepsilon
 e0).
 - **EXACT_CERTIFICATE:** zero global parity pairing on (z) for all eight Q8 sections.
-- **EXACT_NO_GO:** the existing primitive-(z), exchange-equivariant T386.7 representative is necessarily rational and cannot be reduced mod 2.
+- **RESTRICTED_NO_GO:** the particular T386.7 representative with both cap images z/2 cannot be reduced mod 2; the full integral chain-map problem is solved by GEOM-BB-30.
 - **OPEN:** a local/integral B7-to-Q6 chain map with a compatible coefficient system; a facewise map from the seven Fano cap amplitudes to Q6 square defects; a genuine torsion-sensitive Cartan/Bochner operator intertwiner.
 
 ## 6. Reproduction
