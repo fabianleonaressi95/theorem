@@ -97,6 +97,28 @@ def audit_transport():
             anti.append(symplectic(transported[i]["symplectic_pair"],
                                    transported[j]["symplectic_pair"]))
     logical_x=(lx,0); logical_z=(0,lz)
+    # Physical image of total fermion parity is minus the product of the
+    # five selected X-checks. The scalar minus sign does not affect support.
+    parity_x=0
+    for s in check_masks: parity_x ^= s
+    bivectors=[]
+    for i in range(6):
+        xi,zi=transported[i]["symplectic_pair"]
+        pi=transported[i]["global_phase_i_power"]
+        for j in range(i+1,6):
+            xj,zj=transported[j]["symplectic_pair"]
+            pj=transported[j]["global_phase_i_power"]
+            phase=(pi+pj+2*parity(zi & xj))%4
+            x=xi^xj; z=zi^zj
+            assert phase in (1,3)  # gamma_i gamma_j is anti-Hermitian
+            assert symplectic((x,z),(parity_x,0))==0
+            bivectors.append({
+                "pair":[i+1,j+1],
+                "physical_X_support":[k for k in range(192) if (x>>k)&1],
+                "physical_Z_support":[k for k in range(192) if (z>>k)&1],
+                "global_phase_i_power":phase,
+                "X_weight":x.bit_count(),"Z_weight":z.bit_count()
+            })
     logical_comm=[symplectic(t["symplectic_pair"],logical_x) |
                   symplectic(t["symplectic_pair"],logical_z)
                   for t in transported]
@@ -116,6 +138,9 @@ def audit_transport():
       "majorana_source_words":["".join(r) for r in labels],
       "transported_majoranas": [{k:v for k,v in t.items() if k!="symplectic_pair"} for t in transported],
       "pairwise_anticommutators":"PASS: all 15 pairs anticommute",
+      "so6_bivectors":bivectors,
+      "so6_bivector_count":len(bivectors),
+      "bivectors_commute_with_total_fermion_parity":"PASS",
       "commutes_with_both_CSS_logicals":"PASS",
       "exact_transport_status":"EXACT_PAULI_INTERTWINER_ON_64D_ISOMETRY_IMAGE",
       "limitations":[
