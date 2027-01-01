@@ -36,6 +36,7 @@ on:
       - "scripts/audit_naressi_05_fano_permutation_fourier.py"
       - "scripts/audit_naressi_06_conic_tangent_sector.py"
       - "scripts/audit_naressi_07_bgtd_singer_twists.py"
+      - "scripts/audit_naressi_10_q6_antitwin_caps.py"
       - "research/GEOM_NARESSI_01_PASCAL_BRIANCHON_BOUNDARY.md"
       - "research/GEOM_NARESSI_02_SINGER_CONIC_OBSTRUCTION.md"
       - "research/GEOM_NARESSI_03_FANO_EQUIVARIANT_BUNDLE.md"
@@ -48,7 +49,7 @@ on:
       - "research/GEOM_NARESSI_08_BGTD_SINGER_DUAL_D1.md"
       - "research/GEOM_NARESSI_09_INCIDENCE_RESOLVED_SINGER.md"
       - "research/GEOM_NARESSI_10_Q6_ANTITWIN_EQUIVARIANT_CAP_COMPLETION.md"
-      - ".github/workflows/naressi-pascal-brianchion.yml"
+      - ".github/workflows/naressi-pascal-brianchon.yml"
   workflow_dispatch:
 
 permissions:
