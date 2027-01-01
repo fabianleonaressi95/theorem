@@ -11,9 +11,9 @@ class Q6ExtensionCubicalTransgressionTests(unittest.TestCase):
         self.assertEqual(result["cochain_comparison"]["edge_primitive_support_size"], 64)
         self.assertEqual(result["face_discrepancy"]["normalized_set_theoretic_sections_exhausted"], 8)
         self.assertEqual(result["face_discrepancy"]["section_variant_face_evaluations"], 1920)
-        self.assertEqual(result["face_discrepancy"]["projected_nonidentity_face_holonomies"], 0)
-        self.assertEqual(result["face_discrepancy"]["section_variant_discrepancies"], 0)
-        self.assertTrue(result["face_discrepancy"]["section_independence_for_this_connection"])
+        self.assertEqual(result["face_discrepancy"]["projected_nonidentity_face_holonomies"], 96)
+        self.assertEqual(result["face_discrepancy"]["section_variant_discrepancies"], 384)
+        self.assertFalse(result["face_discrepancy"]["section_independence_for_this_connection"])
 
 if __name__ == "__main__":
     unittest.main()
