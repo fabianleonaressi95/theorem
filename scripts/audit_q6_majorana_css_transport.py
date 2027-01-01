@@ -59,17 +59,17 @@ def audit_transport():
     # Six JW Majoranas on the first three sector coordinates, dressed by
     # the fourth/fifth sector-coordinate Z observables.
     labels=[]
+    # Exact same dressing table as audit_q6_majorana_joint_model.py:
+    # (I,I), (Z,I), (I,Z), (Z,Z), (Z,I), (I,Z).
+    dressings=[(0,0),(1,0),(0,1),(1,1),(1,0),(0,1)]
     for k in range(3):
         for active in ("X","Y"):
             row=["I"]*6
             for j in range(k): row[j]="Z"
             row[k]=active
-            if k in (1,): row[3]="Z"
-            if k in (2,): row[4]="Z"
-            # Additional commuting diagonal dressing words, fixed explicitly.
-            if (k,active)==(0,"Y"): row[3]="Z"
-            if (k,active)==(1,"Y"): row[4]="Z"
-            if (k,active)==(2,"Y"): row[3]="Z"; row[4]="Z"
+            d=dressings[2*k+(0 if active=="X" else 1)]
+            if d[0]: row[3]="Z"
+            if d[1]: row[4]="Z"
             labels.append(row)
 
     transported=[]
