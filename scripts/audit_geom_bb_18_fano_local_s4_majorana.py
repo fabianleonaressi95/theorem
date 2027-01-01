@@ -2,6 +2,9 @@
 """Exact GEOM-BB-18 audit: S4 restriction, orientation twist, and Majorana J bundle."""
 from __future__ import annotations
 from fractions import Fraction as F
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.audit_t306_fano_stabilizer_frame_cocycle import (
     E1, act, gl32, inverse_table, build_local_rotation_representation,
     local_s4_permutation,
