@@ -27,9 +27,9 @@ jobs:
           python-version: "3.11"
       - name: Run exact exhaustive audit
         run: |
-          python scripts/audit_geom_naressi_06p_full_spread_orthogonal_intersection.py | tee geom-naressi-06p-result.json
+          python scripts/audit_geom_naressi_06p_full_spread_orthogonal_intersection.py | tee geom-naressi-06p-result.txt
       - name: Upload exact result
         uses: actions/upload-artifact@v4
         with:
           name: geom-naressi-06p-exact-result
-          path: geom-naressi-06p-result.json
+          path: geom-naressi-06p-result.txt
