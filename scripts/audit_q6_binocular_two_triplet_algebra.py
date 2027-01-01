@@ -44,7 +44,10 @@ def commutator(x, y):
 
 
 def bivector(i, j):
-    return {((1 << i) | (1 << j)): Fraction(-1, 2)}
+    # Store blades in ascending-index canonical order while retaining
+    # the sign of the requested ordered product gamma_i gamma_j.
+    orientation = 1 if i < j else -1
+    return {((1 << i) | (1 << j)): Fraction(-orientation, 2)}
 
 
 def eq(x, y):
