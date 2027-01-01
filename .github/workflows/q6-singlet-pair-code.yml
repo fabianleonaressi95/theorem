@@ -6,6 +6,7 @@ on:
     branches:
       - research/q6-singlet-pair-invariant-fiber-v01
       - research/q6-fano-binary-lift-cocycle-v01
+      - research/q6-fano-q8-obstruction-comparison-v01
   pull_request:
     paths:
       - "scripts/audit_q6_singlet_pair_code.py"
