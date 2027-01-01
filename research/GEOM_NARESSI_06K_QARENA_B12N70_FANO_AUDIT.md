@@ -82,3 +82,8 @@ Quindi le differenze quadratiche generano tutto lo spazio delle forme quadratich
 ## Ponte 06M — normalizzatore di Singer
 
 L'audit [GEOM-NARESSI-06M](GEOM_NARESSI_06M_SINGER_ORTHOGONAL_INTERSECTION.md) verifica tutti i 49,140 elementi del normalizzatore (\Gamma L(1,4096)), che preserva la spread Fano. Soltanto l'identità preserva anche (q_{\rm poly}). Questo esclude una simmetria comune non banale dentro il normalizzatore di Singer, ma non calcola l'intersezione completa (\Gamma L(4,8)\cap O(q_{\rm poly})).
+
+
+## Profili per singolo twist — 06N
+
+L'audit [GEOM-NARESSI-06N](GEOM_NARESSI_06N_RELATIVE_FANO_PROFILES.md) calcola il vettore ((n_0,n_2,n_4,n_6)) per ciascuno dei 4095 twist. Risultano 142 profili distinti; ogni profilo soddisfa (n_0+n_2+n_4+n_6=585) e (2n_2+4n_4+6n_6=2016). Questo raffina l'istogramma aggregato 06K, ma non costituisce una classificazione completa delle orbite.
