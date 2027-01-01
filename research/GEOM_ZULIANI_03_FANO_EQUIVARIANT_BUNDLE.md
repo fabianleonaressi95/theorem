@@ -62,15 +62,11 @@ Questa è la distinzione cercata:
 
 ## 3. Cociclo e stabilizzatori
 
-Il sollevamento del generatore alla fibra è \(s\). Il cociclo è costante:
+Il sollevamento del generatore alla fibra è \(s\). Il sollevamento definisce un **1-cociclo del gruppoide d'azione** (equivalentemente, una rappresentazione di \(C_7\) nella struttura di gruppo \(G\)):
 \[
-c(k,\ell)=S^kS^\ell=S^{k+\ell\ {\rm mod}\ 7}.
+\rho(k)=S^k,\qquad \rho(k)\rho(\ell)=\rho(k+\ell\ {\rm mod}\ 7).
 \]
-La condizione di cociclo segue direttamente dalla legge di gruppo:
-\[
-c(k,\ell)c(k+\ell,r)=c(\ell,r)c(k,\ell+r),
-\]
-e la relazione di chiusura è \(c(7,0)=S^7=I\).
+Per due frecce composabili del gruppoide, la matrice assegnata alla freccia composta è quindi il prodotto delle matrici assegnate alle due frecce. La relazione di chiusura è \(\rho(7)=S^7=I\). Non si sta introducendo un 2-cociclo indipendente.
 
 Gli stabilizzatori \(H_P,H_L\) hanno indice sette. Inoltre \(S\) e \(H_P\) generano \(G\): lo script verifica la chiusura del sottogruppo generato e ottiene tutti i 168 elementi. Quindi la fibra non è riducibile al solo ciclo \(C_7\): il ciclo descrive il monodromo/sollevamento selezionato, mentre lo stabilizzatore \(S_4\) e i suoi coniugati ricostruiscono l'intera azione Fano.
 
@@ -104,4 +100,4 @@ Eseguire:
 \`\`\`bash
 python scripts/audit_zuliani_fano_equivariant_bundle.py
 \`\`\`
-Lo script enumera le matrici invertibili \(3\times3\) su \(\mathbb F_2\), verifica gli ordini e gli stabilizzatori, la transitività del Singer, la generazione di \(G\), l'incidenza Fano e le identità del cociclo.
+Lo script enumera le matrici invertibili \(3\times3\) su \(\mathbb F_2\), verifica gli ordini e gli stabilizzatori, la transitività del Singer, la generazione di \(G\), l'incidenza Fano e la legge del 1-cociclo del gruppoide d'azione.
