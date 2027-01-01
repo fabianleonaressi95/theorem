@@ -230,3 +230,23 @@ These are results of the existing Q6 branches/PRs. The present dossier does not 
 ## 10. Decision rule
 
 Do not claim a unified physical theory from matching dimensions. The dossier advances only when an explicit map, group action, invariant form, and connection law have been specified and tested. Keep standard identities, exact finite-dimensional certificates, numerical experiments, conditional constructions, and open conjectures visibly distinct.
+
+
+## 11. Binocular observer correction — Supplement C
+
+The observer model is extended from one spatial triad to two coupled eye-frame triples. The six Q6 Majoranas are organized as \\(V_L\\oplus V_R\\cong\\mathbb R^3\\oplus\\mathbb R^3\\), with the already constructed \\(SO(3)_{\\rm diag}\\) acting simultaneously on both triples. For eye frames \\(R_L,R_R\\in SO(3)\\) and origins \\(r_L,r_R\\), the common-frame invariants are
+\\[
+Q_{\\rm bin}=R_L^{-1}R_R,\\qquad
+b_L=R_L^{-1}(r_R-r_L).
+\\]
+The first is relative orientation; the second is the baseline in the left-eye frame. Together they encode the relative pose in \\(SE(3)\\). Local image bearings give the two rays and the standard nonparallel-ray triangulation formulas.
+
+The two triples also admit commuting infinitesimal \\(\\mathfrak{so}(3)_L\\) and \\(\\mathfrak{so}(3)_R\\) actions. Their diagonal sums are exactly the previously constructed observer generators. A crucial spinorial qualification is now explicit: a \\(2\\pi\\) rotation in only one triple lifts to \\(-I\\) on Fock spinors, whereas the simultaneous diagonal \\(2\\pi\\) rotation lifts to \\(+I\\). Thus the full independent \\(SO(3)_L\\times SO(3)_R\\) does not act honestly on the Fock module; its appropriate double cover does, while the diagonal subgroup descends.
+
+See `research/Q6_BINOCULAR_OBSERVER_SUPPLEMENT_C.md` for the complete model, exact Clifford audit, triangulation, group-cover distinction, and epistemic boundaries.
+
+**Verification:** exact two-triplet Clifford audit and regression passed:
+- push [#53169325633](https://github.com/fabianleonaressi95/theorem/actions/runs/53169325633)
+- pull request [#53169333704](https://github.com/fabianleonaressi95/theorem/actions/runs/53169333704)
+
+The identification of the two Majorana triples with biological left/right eyes remains **CONDITIONAL / OPEN**. No Rindler or boost dynamics is introduced in this supplement; that is deliberately postponed until the binocular spatial observer and its relative pose are fixed.
