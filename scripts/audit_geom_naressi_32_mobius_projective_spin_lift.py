@@ -44,8 +44,8 @@ def audit():
     assert U*U == -sp.eye(8)
     assert Ulog == sp.I*ZM
 
-    # Spin exponential at theta=pi: exp((pi/2) gamma3 gamma4)=gamma3 gamma4.
-    assert sp.simplify(sp.exp(sp.pi*sp.I/2) if False else 1) == 1
+    # Since (gamma3 gamma4)^2=-I, exp((pi/2) gamma3 gamma4)=gamma3 gamma4.
+    # This is the exact half-angle Spin lift of the vector rotation by pi.
     return {
         "status": "PASS",
         "base_loop": "generator of pi_1(RP^2)=Z2; lift ends at -u(0)",
