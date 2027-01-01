@@ -50,14 +50,10 @@ in dual coordinates \([A:B:C]\). Its normalized lifts likewise split into two an
 
 ## 3. Pascal incidence on the lifted conic
 
-Choose six distinct parameters \([s_i:t_i]\) on one fixed branch \(C_+\), and use their projective images as the vertices of a hexagon. The chord through parameters \(i,j\) has coefficients
-\[
-L_{ij}=(s_it_j-s_jt_i)\,(s_it_j+s_jt_i,\;-(s_it_j+s_jt_i)? ,\ldots)
-\]
-For computation, use the affine chart \(s_i=s_j=1\), parameters \(r_i=t_i/s_i\), and the simpler exact chord vector
-\[
+Choose six distinct parameters \\([s_i:t_i]\\) on one fixed branch \\(C_+\\), and use their projective images as the vertices of a hexagon. In the affine chart \\([s_i:t_i]=[1:r_i]\\), the chord through parameters \\(r_i,r_j\\) has the exact line-coordinate vector
+\\[
 L(r_i,r_j)=(r_ir_j,-(r_i+r_j),1).
-\]
+\\]
 The three opposite-side intersections are collinear by Pascal's theorem. The covering map sends every projective line to its full preimage, a great circle in \(S^2\). Hence the three intersection points have lifts lying on the great circle over the Pascal line. Each intersection point has two antipodal lifts; the incidence lift is set-valued until a sign convention for those derived intersection points is chosen.
 
 The conic branch supplies a consistent choice for the six vertices, but does **not** by itself choose signs for every constructed intersection. This distinction prevents an unjustified claim of a globally canonical signed Pascal line.
