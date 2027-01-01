@@ -101,9 +101,58 @@ def audit():
     # by P on E and by the same P on Delta_2 E. Check that the relations
     # among the 28 generators are preserved by diag(P14,P14).
     coefficient_shift = sp.diag(p14_hodge, p14_hodge)
+    # Build the Q6 block exchange on C2 for the Hodge-Krylov representation.
+    s2_hodge = sp.zeros(len(q2))
+    for col, cell in enumerate(q2):
+        image_cell, image_sign = map_cell_under_swap(cell)
+        s2_hodge[indices[2][image_cell], col] = image_sign
+
     relation_rank = krylov.col_join(krylov * coefficient_shift).rank()
     assert relation_rank == 24
     assert relation_rank > krylov.rank()
+
+    # Although the prescribed P14 cannot extend, the 16-dimensional closure
+    # admits other orthogonal C7 actions commuting with both Delta_2 and the
+    # left/right exchange. Compute the joint eigenspace dimensions exactly.
+    _, krylov_pivots = krylov.rref()
+    krylov_basis = krylov[:, list(krylov_pivots)]
+    d_restricted = sp.Matrix.hstack(*[
+        sp.Matrix(krylov_basis.gauss_jordan_solve(
+            delta2 * krylov_basis[:, j]
+        )[0]) for j in range(16)
+    ])
+    s_restricted = sp.Matrix.hstack(*[
+        sp.Matrix(krylov_basis.gauss_jordan_solve(
+            s2_hodge * krylov_basis[:, j]
+        )[0]) for j in range(16)
+    ])
+    joint_exchange_dimensions = {}
+    for eigenvalue in (6, 8, 10, 12):
+        eigvecs = (d_restricted - eigenvalue * sp.eye(16)).nullspace()
+        eigbasis = sp.Matrix.hstack(*eigvecs)
+        exchange_on_eigenspace = sp.Matrix.hstack(*[
+            sp.Matrix(eigbasis.gauss_jordan_solve(
+                s_restricted * eigbasis[:, j]
+            )[0]) for j in range(eigbasis.cols)
+        ])
+        even_dim = len((exchange_on_eigenspace - sp.eye(eigbasis.cols)).nullspace())
+        odd_dim = len((exchange_on_eigenspace + sp.eye(eigbasis.cols)).nullspace())
+        joint_exchange_dimensions[str(eigenvalue)] = {
+            "exchange_even": even_dim,
+            "exchange_odd": odd_dim
+        }
+    assert joint_exchange_dimensions == {
+        "6": {"exchange_even": 1, "exchange_odd": 1},
+        "8": {"exchange_even": 3, "exchange_odd": 3},
+        "10": {"exchange_even": 3, "exchange_odd": 3},
+        "12": {"exchange_even": 1, "exchange_odd": 1}
+    }
+    # Each 3D joint eigenspace admits an orthogonal rotation by 2*pi/7 on
+    # any chosen 2-plane, fixing its orthogonal line. The four rotations,
+    # identity on the four 1D joint eigenspaces, define an order-seven
+    # orthogonal action commuting with Delta_2 and block exchange. It is
+    # deliberately recorded as noncanonical: the 2-planes are not selected
+    # by the current Fano data.
 
     # The block exchange sends the left labelled fibre to the corresponding
     # right fibre (same complementary offset).
@@ -233,6 +282,16 @@ def audit():
             "relation_space_rank_after_candidate_shift": 24,
             "original_relation_space_rank": 16,
             "status": "EXACT_OBSTRUCTION_TO_EXTENDING_THIS_PRESCRIBED_SINGER_SHIFT"
+        },
+        "alternative_Hodge_exchange_compatible_C7": {
+            "joint_eigenspace_dimensions_by_Delta2_eigenvalue": joint_exchange_dimensions,
+            "orthogonal_order_seven_action_exists": True,
+            "construction": "on each of the four 3D joint eigenspaces (Delta2 eigenvalue 8 or 10, exchange parity +/-), rotate an arbitrary orthonormal 2-plane by 2*pi/7 and fix its orthogonal line; act trivially on the four 1D joint eigenspaces",
+            "commutes_with_standard_Delta2": True,
+            "commutes_with_block_exchange": True,
+            "exact_order": 7,
+            "canonical_plane_selection_from_Fano_data": False,
+            "status": "EXACT_EXISTENCE_NONCANONICAL"
         },
         "singer_transport": {
             "source_B7_chain_action": "EXACT_CERTIFICATE",
