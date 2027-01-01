@@ -97,8 +97,8 @@ check(eq(mm(mm(h,ZL),h),ZL),
       "even lift fixes logical Z")
 
 # On the P=+1 subspace, h is exactly the existing logical Z operator.
-Pi_plus = sc(0.5,add(Id,P))
-check(eq(mm(add(h,sc(-1,ZL)),Pi_plus),[[0j]*4 for _ in range(4)]),
+Pi_plus_numerator = add(Id,P)
+check(eq(mm(add(h,sc(-1,ZL)),Pi_plus_numerator),[[0j]*4 for _ in range(4)]),
       "phase-adjusted Spin lift equals logical Z on the even-parity fibre")
 
 print("LIMIT: this is an exact four-Majorana representation certificate;")
