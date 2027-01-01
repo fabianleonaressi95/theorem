@@ -7,10 +7,16 @@ source Z_j maps to the selected X-check S_j. The logical coordinate x0 maps
 to the certified antipodal logical Pauli pair.
 """
 import json
-from scripts.audit_q6_antipodal_isometry import (
-    RELATIVE_VERTICES, RELATIVE_EDGES, edge_incidence_rows,
-    build_isometry_data, logical_operators, parity,
-)
+try:
+    from scripts.audit_q6_antipodal_isometry import (
+        RELATIVE_VERTICES, edge_incidence_rows,
+        build_isometry_data, logical_operators, parity,
+    )
+except ModuleNotFoundError:  # direct execution from scripts/
+    from audit_q6_antipodal_isometry import (
+        RELATIVE_VERTICES, edge_incidence_rows,
+        build_isometry_data, logical_operators, parity,
+    )
 
 def bitmask(indices):
     out=0
