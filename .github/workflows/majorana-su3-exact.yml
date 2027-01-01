@@ -8,6 +8,7 @@ on:
     paths:
       - "tests/majorana_su3_exact.py"
       - "tests/majorana_bosonic_mobius.py"
+      - "tests/q6_z2_defect_transport.py"
       - ".github/workflows/majorana-su3-exact.yml"
 
 jobs:
@@ -24,3 +25,5 @@ jobs:
         run: python tests/majorana_su3_exact.py
       - name: Verify so(6), pair sector and Z2/Pin toy transport
         run: python tests/majorana_bosonic_mobius.py
+      - name: Verify exact Z2 defect transport on cubical Q6
+        run: python tests/q6_z2_defect_transport.py
