@@ -17,7 +17,7 @@ class Q6SingletPairCodeTests(unittest.TestCase):
         self.assertLess(r["singlet_projector_residual_max"], 1e-12)
 
     def test_fixed_parity_rank_two_no_go(self):
-        self.assertTrue(r["no_rank2_invariant_subspace_in_one_fixed_parity_sector"])
+        self.assertTrue(self.result["no_rank2_invariant_subspace_in_one_fixed_parity_sector"])
         for sector in self.result["fixed_parity_decomposition"]:
             self.assertEqual((sector["dimension"], sector["triplet_rank"], sector["singlet_rank"]), (4, 3, 1))
 
