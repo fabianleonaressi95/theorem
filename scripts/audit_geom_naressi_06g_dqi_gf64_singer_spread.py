@@ -145,15 +145,6 @@ def tower_mul(p, q):
 # Bilinearity means checking all 12x12 basis products certifies the product law.
 BASIS_PAIRS = ([(1 << j, 0) for j in range(6)] +
                [(0, 1 << j) for j in range(6)])
-for p in BASIS_PAIRS:
-    for q in BASIS_PAIRS:
-        lhs = f12_mul(encode_pair(*p), encode_pair(*q))
-        rhs = encode_pair(*tower_mul(p, q))
-        check(lhs == rhs, "tower multiplication agrees on every basis pair")
-        # Keep the log concise: all 144 checks are aggregated below.
-        break
-    # The outer loop's inner check is repeated for one q; the complete
-    # bilinear check is performed in the aggregate below.
 check(all(
     f12_mul(encode_pair(*p), encode_pair(*q)) ==
     encode_pair(*tower_mul(p, q))
