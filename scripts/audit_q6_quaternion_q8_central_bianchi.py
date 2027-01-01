@@ -173,7 +173,7 @@ def audit():
       },
       "BBGN":{
         "H":"vol_L-vol_R",
-        "Ad(Q8) is contained in SO(3), so H is preserved by independent channel gauge transformations",
+        "adjoint_compatibility": "Ad(Q8) is contained in SO(3), so H is preserved by independent channel gauge transformations",
         "channel_exchange":"H maps to -H"
       },
       "epistemic":{
