@@ -10,6 +10,8 @@ on:
       - "research/GEOM_NARESSI_06D_ORIENTATION_TRANSPORT_CHIROTOPE.md"
       - "research/GEOM_NARESSI_06E_MOBIUS_MAJORANA_Q6_INTERTWINER.md"
       - "research/GEOM_NARESSI_06G_DQI_GF64_SINGER_SPREAD.md"
+      - "research/GEOM_NARESSI_06H_DQI_FANO_3SPREAD.md"
+      - "scripts/audit_geom_naressi_06h_dqi_fano_3spread.py"
       - "scripts/audit_geom_naressi_06g_dqi_gf64_singer_spread.py"
       - "scripts/audit_geom_naressi_06e_spin_lift.py"
       - "scripts/audit_geom_naressi_06f_spinc_defect_intertwiner.py"
@@ -66,6 +68,8 @@ jobs:
         run: python scripts/audit_geom_naressi_06f_spinc_css_support.py
       - name: Run exact GF64 tower and Singer-spread audit
         run: python scripts/audit_geom_naressi_06g_dqi_gf64_singer_spread.py
+      - name: Run exact GF8 Fano difference-set and 3-spread audit
+        run: python scripts/audit_geom_naressi_06h_dqi_fano_3spread.py
       - name: Run regression tests
         env:
           PYTHONPATH: scripts
