@@ -2,8 +2,12 @@ import unittest
 from scripts.audit_q6_majorana_encoded_logical import audit_encoded_logical
 
 class TestQ6MajoranaEncodedLogical(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.result = audit_encoded_logical()
+
     def test_six_majoranas_and_fixed_parity(self):
-        r=audit_encoded_logical()
+        r=self.result
         self.assertEqual(r["clifford_relations"],"PASS")
         self.assertLess(r["fermion_parity_identity_error"],1e-12)
         self.assertEqual(r["fixed_parity_dimension"],32)
@@ -22,7 +26,7 @@ class TestQ6MajoranaEncodedLogical(unittest.TestCase):
         self.assertEqual(len(r["transported_majorana_words"]),6)
 
     def test_css_pauli_intertwiner(self):
-        self.assertEqual(audit_encoded_logical()["css_transport"]["logical_anticommutation"],"PASS")
+        self.assertEqual(self.result["css_transport"]["logical_anticommutation"],"PASS")
         self.assertEqual(audit_encoded_logical()["css_transport"]["both_logicals_commute_with_total_parity"],"PASS")
 
 if __name__=="__main__": unittest.main()
