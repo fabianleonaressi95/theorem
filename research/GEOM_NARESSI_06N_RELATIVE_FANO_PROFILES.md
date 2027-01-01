@@ -75,3 +75,8 @@ Tutti rispettano i due vincoli lineari sopra. L'artefatto contiene l'elenco comp
 - **EXACT_CERTIFICATE:** 4095 twist rigenerati, 142 profili distinti, vincoli cardinali verificati.
 - **PROVED:** il profilo è invariante rispetto a una ri-etichettatura dei piani della spread.
 - **OPEN:** classificazione delle orbite complete di coppie (forma quadratica, spread); intersezione completa (Gamma L(4,8)\cap O(q_{\rm poly})); sottogruppi comuni non contenuti nel normalizzatore di Singer; intertwiners con Q6 CSS e Majorana.
+
+
+## Ponte di trasporto 06O
+
+Il dossier [GEOM-NARESSI-06O](GEOM_NARESSI_06O_TRANSPORT_GROUPoid_FORM_SPREAD.md) costruisce il gruppoide esatto degli oggetti ((V,q_y,\mathcal S_y)), con (\mathcal S_y=H_y^{-1}\mathcal S), e frecce (A_{z\leftarrow y}=H_z^{-1}H_y). La legge di composizione è telescopica. I 142 profili 06N descrivono invece il disallineamento rispetto alla spread mantenuta fissa.
