@@ -75,27 +75,33 @@ def audit():
     weighted_fundamental = t2.inv() * fundamental
     assert fw2 * weighted_fundamental == z
 
-    # Reduction mod 2 is now defined because all entries are integral.
-    f0_mod2 = f0.applyfunc(lambda x: int(x) % 2)
-    f1_mod2 = f1.applyfunc(lambda x: int(x) % 2)
-    f2_mod2 = f2.applyfunc(lambda x: int(x) % 2)
-    b1_mod2 = b1.applyfunc(lambda x: int(x) % 2)
-    b2_mod2 = b2.applyfunc(lambda x: int(x) % 2)
-    qb1_mod2 = qbd1.applyfunc(lambda x: int(x) % 2)
-    qb2_mod2 = qbd2.applyfunc(lambda x: int(x) % 2)
-    s0_mod2 = s0.applyfunc(lambda x: int(x) % 2)
-    s1_mod2 = s1.applyfunc(lambda x: int(x) % 2)
-    s2_mod2 = s2.applyfunc(lambda x: int(x) % 2)
-    j0_mod2 = j0.applyfunc(lambda x: int(x) % 2)
-    j1_mod2 = j1.applyfunc(lambda x: int(x) % 2)
-    j2_mod2 = j2.applyfunc(lambda x: int(x) % 2)
-    assert qb1_mod2 * f1_mod2 == f0_mod2 * b1_mod2
-    assert qb2_mod2 * f2_mod2 == f1_mod2 * b2_mod2
-    assert s0_mod2 * f0_mod2 == f0_mod2 * j0_mod2
-    assert s1_mod2 * f1_mod2 == f1_mod2 * j1_mod2
-    assert s2_mod2 * f2_mod2 == f2_mod2 * j2_mod2
-    assert (f2_mod2 * fundamental.applyfunc(lambda x: int(x) % 2)
-            - z.applyfunc(lambda x: int(x) % 2)).applyfunc(lambda x: int(x) % 2) == sp.zeros(240, 1)
+    # Reduction mod 2 is legitimate for the integral cellular chain map.
+    # Check integrality explicitly, then reduce the already-verified integer
+    # chain-map/equivariance residuals. This avoids treating SymPy's ordinary
+    # integer matrix multiplication as arithmetic in the quotient ring.
+    integral_matrices = (
+        f0, f1, f2, b1, b2, qbd1, qbd2, s0, s1, s2, j0, j1, j2
+    )
+    assert all(sp.denom(entry) == 1
+               for matrix in integral_matrices for entry in matrix)
+
+    def mod2_matrix(matrix):
+        return matrix.applyfunc(lambda entry: int(entry) % 2)
+
+    def mod2_residual_is_zero(residual):
+        return mod2_matrix(residual) == sp.zeros(*residual.shape)
+
+    assert mod2_residual_is_zero(qbd1 * f1 - f0 * b1)
+    assert mod2_residual_is_zero(qbd2 * f2 - f1 * b2)
+    assert mod2_residual_is_zero(s0 * f0 - f0 * j0)
+    assert mod2_residual_is_zero(s1 * f1 - f1 * j1)
+    assert mod2_residual_is_zero(s2 * f2 - f2 * j2)
+
+    f2_mod2 = mod2_matrix(f2)
+    fundamental_mod2 = mod2_matrix(fundamental)
+    z_mod2 = mod2_matrix(z)
+    image_mod2 = mod2_matrix(f2 * fundamental)
+    assert image_mod2 == z_mod2
     assert any(int(x) % 2 for x in z)
 
     return {
