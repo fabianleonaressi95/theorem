@@ -86,6 +86,25 @@ def audit():
     assert hodge_commutator.rank() == 14
     assert sum(1 for x in hodge_commutator if x != 0) == 48
 
+    # Close the selected fibre under the standard Hodge operator. Since
+    # Delta_2 preserves cycles, the Krylov span <E, Delta_2 E, ...> is a
+    # finite-dimensional Hodge-invariant subspace. In this example it
+    # stabilizes after the first image, at dimension 16.
+    krylov = fibre.row_join(delta_fibre)
+    assert krylov.rank() == 16
+    delta_krylov = delta2 * krylov
+    assert delta_krylov.rank() == 16
+    assert krylov.row_join(delta_krylov).rank() == 16
+
+    # Test whether the original Singer shift on E can extend to this closure
+    # while commuting with Delta_2. Such an extension would necessarily act
+    # by P on E and by the same P on Delta_2 E. Check that the relations
+    # among the 28 generators are preserved by diag(P14,P14).
+    coefficient_shift = sp.diag(p14_hodge, p14_hodge)
+    relation_rank = krylov.col_join(krylov * coefficient_shift).rank()
+    assert relation_rank == 24
+    assert relation_rank > krylov.rank()
+
     # The block exchange sends the left labelled fibre to the corresponding
     # right fibre (same complementary offset).
     for i in range(7):
@@ -204,6 +223,16 @@ def audit():
             "compressed_Hodge_commutator_rank": 14,
             "compressed_Hodge_commutator_nonzero_entries": 48,
             "status": "EXACT_OBSTRUCTION_FOR_THIS_LOCAL_FIBRE_SHIFT"
+        },
+        "Hodge_Krylov_closure": {
+            "definition": "span(E, Delta2*E, Delta2^2*E, ...)",
+            "dimension": 16,
+            "stabilizes_after_first_Hodge_image": True,
+            "Hodge_invariant": True,
+            "Singer_extension_preserving_Delta2_relations": False,
+            "relation_space_rank_after_candidate_shift": 24,
+            "original_relation_space_rank": 16,
+            "status": "EXACT_OBSTRUCTION_TO_EXTENDING_THIS_PRESCRIBED_SINGER_SHIFT"
         },
         "singer_transport": {
             "source_B7_chain_action": "EXACT_CERTIFICATE",
