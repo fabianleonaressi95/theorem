@@ -110,7 +110,7 @@ def audit_encoded_logical():
     for k in range(3,6):
         for active in ("X","Y"):
             row=["I"]*6
-            for j in range(k): row[j]="Z"
+            for j in range(3,k): row[j]="Z"
             row[k]=active
             words.append(row)
     transported=[]
