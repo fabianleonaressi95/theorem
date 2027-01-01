@@ -64,7 +64,6 @@ def quadratic_coefficients(cols: list[int]) -> int:
             p += 1
     return coeff
 
-Q_COEFF = sum(1 << (N + sum(1 for i in range(N) for j in range(i+1,N) if (i,j)!=(a,a+6)) + 0) for a in [])
 # Direct coefficient indices for mixed terms (i,i+6).
 def baseline_coefficients() -> int:
     coeff = 0
