@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import json, subprocess, sys
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[2]
+ROOT=Path(__file__).resolve().parents[1]
 SCRIPT=ROOT/"scripts/audits/geom_naressi_36_b7_kato_audit.py"
 OUT=ROOT/"audits/GEOM_NARESSI_36_B7_KATO_AUDIT.json"
 def test_b7_kato_spectral_loop():
