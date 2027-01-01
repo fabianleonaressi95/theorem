@@ -193,3 +193,118 @@ This establishes robustness under the specific full-turn ambiguity between the l
 It also does not yet identify the internal SO(3) with the full spacetime spin connection, nor establish boost covariance, non-inertial compatibility, or preservation of the protected CSS code. Those remain separate open obligations.
 
 **Epistemic status:** the frame obstruction and Gauss--Bonnet full-turn comparison are standard differential geometry; the identity \(\exp(\pm2\pi L_z)=I\) is an exact consequence of the already audited integer-spin Majorana representation. The identification with a physical observer connection remains **OPEN**.
+
+
+## 8. Local observer covariance and the induced spatial connection
+
+This is the next geometric step: make the already certified internal SO(3) action local, while keeping separate an observer-adapted spatial connection from a representation of the full Lorentz group.
+
+### 8.1 The Q6 associated connection
+
+Let \(L_i\) be the anti-Hermitian matrices/operators already fixed in Sections 1--3, with
+\[
+[L_i,L_j]=\epsilon_{ij}{}^kL_k.
+\]
+For an \(\mathfrak{so}(3)\)-valued one-form
+\[
+A=A^iL_i,
+\]
+define on a local Q6 state section \(\Psi\)
+\[
+\nabla^{Q6}\Psi=(d+A)\Psi.
+\]
+Its curvature is
+\[
+F=dA+A\wedge A=F^iL_i,
+\qquad
+F^i=dA^i+\frac12\epsilon^i{}_{jk}A^j\wedge A^k.
+\]
+In components,
+\[
+[\nabla_\mu^{Q6},\nabla_\nu^{Q6}]
+=F_{\mu\nu}^iL_i.
+\]
+This is an exact associated-bundle construction once a genuine SO(3) connection \(A\) has been supplied. It does not by itself identify \(A\) with a gravitational connection.
+
+### 8.2 Local SO(3) gauge covariance
+
+For a local rotation \(g(x)\in SO(3)\), let \(U(x)=\rho(g(x))\) be its already constructed Q6 representation and transform \(\Psi'=U\Psi\). The connection must transform as
+\[
+A'=UAU^{-1}-(dU)U^{-1}.
+\]
+Then
+\[
+\nabla'^{Q6}\Psi'=U\nabla^{Q6}\Psi,
+\qquad
+F'=UFU^{-1}.
+\]
+Infinitesimally, for \(U=I+\lambda+O(\lambda^2)\),
+\[
+\delta A=[\lambda,A]-d\lambda,
+\qquad
+\delta F=[\lambda,F].
+\]
+These identities are the local covariance test. They show why simply replacing constant rotation parameters by functions of position while leaving \(A\) unchanged would be incorrect.
+
+For a closed loop based at \(x_0\), the holonomy transforms by conjugation at \(x_0\). Its conjugacy class and traces in the Q6 representation are gauge invariant. A change of local frame is therefore not the same thing as changing the physical parallel-transport holonomy.
+
+### 8.3 From a Lorentz vierbein to an observer's spatial SO(3)
+
+Let the spacetime signature be \((-+++)\), let \(e^a{}_\mu\) be a vierbein, and let \(\omega_\mu{}^{ab}=-\omega_\mu{}^{ba}\) be its Lorentz spin connection. A unit future timelike observer field \(n^a(x)\) satisfies
+\[
+n^an_a=-1.
+\]
+It selects the rank-three spatial subbundle orthogonal to itself, with projector
+\[
+h^a{}_b=\delta^a{}_b+n^an_b.
+\]
+The Lorentz covariant derivative \(D^\omega\) induces a metric-compatible connection on this spatial subbundle by projection:
+\[
+D^{(n)}X^a=h^a{}_bD^\omega X^b,
+\qquad n_aX^a=0.
+\]
+In a local tetrad adapted to the observer, \(e_0=n\), this induced connection is represented by the spatial rotation coefficients \(\omega_\mu{}^{ij}\). With the convention
+\[
+A_\mu^k=\frac12\epsilon^k{}_{ij}\omega_\mu{}^{ij},
+\]
+the candidate Q6 connection is
+\[
+\nabla_\mu^{Q6}=\partial_\mu+A_\mu^kL_k.
+\]
+The sign of this identification must be fixed against the chosen convention for \(D^\omega\), the Lorentz generators, and the orientation of the spatial triad; changing all three consistently leaves the geometry unchanged.
+
+The observer field is essential. It reduces the local Lorentz frame freedom to the subgroup preserving \(n^a\), whose proper orthochronous part is SO(3). On overlaps of observer-adapted frames, the transition functions are local spatial rotations, exactly the gauge transformations covered in §8.2.
+
+### 8.4 What this does not prove: boosts and full Lorentz covariance
+
+The six components of the Lorentz connection split in an adapted frame into rotations \(\omega^{ij}\) and boosts \(\omega^{0i}\). The rotational subgroup is closed under commutators, but the boost generators are not represented by the present construction. In particular,
+\[
+[J_i,J_j]=\epsilon_{ij}{}^kJ_k,\qquad
+[J_i,K_j]=\epsilon_{ij}{}^kK_k,\qquad
+[K_i,K_j]=-\epsilon_{ij}{}^kJ_k
+\]
+(up to the fixed convention for Lorentz generators). Thus the \(L_i\) alone give no representation of \(\mathfrak{so}(3,1)\).
+
+Under a general local Lorentz transformation mixing boosts and rotations, the six \(\omega^{ab}\) mix. The three coefficients \(\omega^{ij}\) cannot simply be treated as a stand-alone Lorentz-covariant connection unless the observer field and its induced spatial bundle are transformed as well. The projected connection \(D^{(n)}\) is the geometrically meaningful observer-dependent object; it is not the same as a demonstrated six-generator Lorentz action on Q6.
+
+**Next exact target:** choose an explicit observer field \(n^a(x)\) and vierbein, compute \(\omega[e]\), form the projected spatial connection, and compare its Q6 curvature and loop holonomy with direct parallel transport. Only after this test should an extension to boosts be attempted.
+
+### 8.5 Epistemic status
+
+| Statement | Status |
+|---|---|
+| Local SO(3) transformation law for \(A\) | EXACT identity |
+| Covariance of \(d+A\) and \(F\) | EXACT identity |
+| Q6 representation \(\rho\) of SO(3) from the six Majoranas | EXACT (Sections 1--3) |
+| Observer field reduces the Lorentz frame bundle to its spatial stabilizer | STANDARD GEOMETRY |
+| Projected connection \(hD^\omega\) on \(n^\perp\) | STANDARD CONSTRUCTION |
+| Identification of its coefficients with the Q6 \(A^iL_i\) | CONDITIONAL on conventions and explicit observer/vierbein |
+| Full local SO(3,1) representation on these six Majoranas | OPEN; not implied by this dossier |
+| Boost covariance, non-inertial and curved-spacetime Q6 transport | OPEN |
+| Preservation of the zero-syndrome CSS code | FALSE for the current generators |
+
+### 8.6 References for the vierbein and spin-connection step
+
+- D. Samtleben, *Introduction to Geometry and Gravity* (lecture notes), discussion of the vielbein postulate, Lorentz spin connection and curvature: https://saalburg.aei.mpg.de/wp-content/uploads/sites/25/2017/03/samtleben.pdf
+- *Teleparallel Gravity: From Theory to Cosmology*, section 2.2.3, for the simultaneous local Lorentz transformation of tetrad and spin connection: https://doi.org/10.1088/1361-6633/ac9cef
+- *Loop Quantum Gravity: Quantum Space and New Coherent States from Twisted Geometries*, section on time gauge and the reduction from local Lorentz symmetry to the compact spatial subgroup: https://amslaurea.unibo.it/id/eprint/20474/1/Loop%20Quantum%20Gravity%EF%BC%9A%20Quantum%20Space%20and%20New%20Coherent%20States%20from%20Twisted%20Geometries.pdf
