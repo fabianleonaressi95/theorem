@@ -8,9 +8,11 @@ on:
       - "scripts/audit_naressi_pascal_brianchon.py"
       - "scripts/audit_naressi_singer_conic.py"
       - "scripts/audit_naressi_fano_equivariant_bundle.py"
+      - "scripts/audit_naressi_04_finite_group_obstruction.py"
       - "research/GEOM_NARESSI_01_PASCAL_BRIANCHON_BOUNDARY.md"
       - "research/GEOM_NARESSI_02_SINGER_CONIC_OBSTRUCTION.md"
       - "research/GEOM_NARESSI_03_FANO_EQUIVARIANT_BUNDLE.md"
+      - "research/GEOM_NARESSI_04_SINGER_CARTAN_B7_COMPARISON.md"
       - ".github/workflows/naressi-pascal-brianchon.yml"
   pull_request:
     paths:
@@ -41,3 +43,4 @@ jobs:
           python scripts/audit_naressi_pascal_brianchon.py
           python scripts/audit_naressi_singer_conic.py
           python scripts/audit_naressi_fano_equivariant_bundle.py
+          python scripts/audit_naressi_04_finite_group_obstruction.py
