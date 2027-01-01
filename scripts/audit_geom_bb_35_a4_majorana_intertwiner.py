@@ -64,6 +64,16 @@ def run():
             if Gs[i,j]!=0: c=sp.factor(pulled[i,j]/Gs[i,j]); break
         if c is not None: break
     assert c is not None and c>0 and pulled==c*Gs
+    # Normalize the intertwiner and construct the actual order-four exchange.
+    M=X/sp.sqrt(c); Minv=M.inv()
+    Z=sp.zeros(3); I3=sp.eye(3)
+    E=Z.row_join(Minv).col_join((-M).row_join(Z))
+    G6sum=sp.diag(Gs,Gt)
+    assert E*E == -sp.eye(6)
+    assert E.T*G6sum*E == G6sum
+    for R,S in reps:
+        D=sp.diag(R,S)
+        assert D*E == E*D
     eye_g=next(g for g,ct in s4 if ct==(2,2) and
       tuple(nonincident.index(tuple(sorted(g[x] for x in L))) for L in nonincident)==(2,3,0,1))
     Re3=rep_on_basis(eye_g,B3,GW); Re3p=rep_on_basis(eye_g,B3p,GW)
