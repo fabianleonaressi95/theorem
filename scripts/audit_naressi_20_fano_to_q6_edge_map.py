@@ -17,6 +17,8 @@ from scripts.audit_geom_bb_33_explicit_fano_bivector_intertwiner import (
 from scripts.audit_geom_bb_34_fano_s4_orthogonal_projectors import run as run34
 
 def mat(a):
+    if isinstance(a, sp.MatrixBase):
+        return sp.Matrix(a)
     return sp.Matrix([[sp.Rational(x.numerator,x.denominator) if isinstance(x,F) else sp.Rational(x)
                        for x in row] for row in a])
 def basis_of(P):
