@@ -6,9 +6,14 @@ Cl_6 acts on a three-qubit spinor factor, is diagonally dressed on two
 additional sector qubits, and acts trivially on the sixth logical qubit.
 """
 from itertools import product
-from scripts.audit_q6_majorana_clifford import (
-    I2, X, Y, Z, kron, mm, add, sc, err, eye, zero, make_gammas,
-)
+try:
+    from scripts.audit_q6_majorana_clifford import (
+        I2, X, Z, kron, mm, add, sc, err, eye, zero, make_gammas,
+    )
+except ModuleNotFoundError:  # direct execution: python scripts/audit_q6_majorana_joint_model.py
+    from audit_q6_majorana_clifford import (
+        I2, X, Z, kron, mm, add, sc, err, eye, zero, make_gammas,
+    )
 
 def tensor4(a,b,c,d):
     out=kron(kron(kron(a,b),c),d)
