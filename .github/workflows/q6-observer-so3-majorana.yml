@@ -1,6 +1,9 @@
 name: Q6 observer SO(3) Majorana audit
 
 on:
+  push:
+    branches:
+      - research/q6-observer-so3-majorana-v01
   pull_request:
     paths:
       - "scripts/audit_q6_observer_so3_majorana.py"
