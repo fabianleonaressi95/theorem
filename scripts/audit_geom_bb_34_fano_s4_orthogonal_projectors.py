@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Exact GEOM-BB-34 Fano S4 projectors and eye-swap spectrum."""
 from fractions import Fraction as F
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.audit_geom_bb_33_explicit_fano_bivector_intertwiner import enumerate_gl32, LINES, w_rep, tstar_times_three, run as run33
 
 def eye(n): return [[F(int(i==j)) for j in range(n)] for i in range(n)]
