@@ -15,6 +15,7 @@ on:
       - "scripts/audit_naressi_07_bgtd_singer_twists.py"
       - "scripts/audit_naressi_08_bgtd_singer_dual_D1.py"
       - "scripts/audit_naressi_09_incidence_resolved_singer.py"
+      - "scripts/audit_naressi_10_q6_antitwin_caps.py"
       - "research/GEOM_NARESSI_01_PASCAL_BRIANCHON_BOUNDARY.md"
       - "research/GEOM_NARESSI_02_SINGER_CONIC_OBSTRUCTION.md"
       - "research/GEOM_NARESSI_03_FANO_EQUIVARIANT_BUNDLE.md"
@@ -22,6 +23,9 @@ on:
       - "research/GEOM_NARESSI_05_FANO_PERMUTATION_FOURIER.md"
       - "research/GEOM_NARESSI_06_CONIC_TANGENT_SECTOR.md"
       - "research/GEOM_NARESSI_07_BGTD_SINGER_CHARACTER_TWISTS.md"
+      - "research/GEOM_NARESSI_08_BGTD_SINGER_DUAL_D1.md"
+      - "research/GEOM_NARESSI_09_INCIDENCE_RESOLVED_SINGER.md"
+      - "research/GEOM_NARESSI_10_Q6_ANTITWIN_EQUIVARIANT_CAP_COMPLETION.md"
       - ".github/workflows/naressi-pascal-brianchon.yml"
   pull_request:
     paths:
@@ -43,7 +47,8 @@ on:
       - "scripts/audit_naressi_09_incidence_resolved_singer.py"
       - "research/GEOM_NARESSI_08_BGTD_SINGER_DUAL_D1.md"
       - "research/GEOM_NARESSI_09_INCIDENCE_RESOLVED_SINGER.md"
-      - ".github/workflows/naressi-pascal-brianchon.yml"
+      - "research/GEOM_NARESSI_10_Q6_ANTITWIN_EQUIVARIANT_CAP_COMPLETION.md"
+      - ".github/workflows/naressi-pascal-brianchion.yml"
   workflow_dispatch:
 
 permissions:
@@ -70,3 +75,4 @@ jobs:
           python scripts/audit_naressi_07_bgtd_singer_twists.py
           python scripts/audit_naressi_08_bgtd_singer_dual_D1.py
           python scripts/audit_naressi_09_incidence_resolved_singer.py
+          python scripts/audit_naressi_10_q6_antitwin_caps.py
