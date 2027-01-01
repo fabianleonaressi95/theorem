@@ -91,6 +91,14 @@ plus_n=mat_mul(mat_add(Id,P),mat_add(Id,U))
 minus_n=mat_mul(mat_add(Id,P),mat_add(Id,mat_neg(U)))
 check(trace(plus_n)==(4,0) and trace(minus_n)==(4,0),
       "fixed-parity fibre splits into one +1 and one -1 logical line")
+joint_traces=[]
+for psgn in (1,-1):
+    for usgn in (1,-1):
+        pp=mat_add(Id,mat_scale((psgn,0),P))
+        uu=mat_add(Id,mat_scale((usgn,0),U))
+        joint_traces.append(trace(mat_mul(pp,uu)))
+check(joint_traces==[(4,0)]*4,
+      "each block-parity sector has one +1 and one -1 Spin-c eigenspace")
 
 # A Z2 defect cocycle a on K_flat maps edgewise to [g,i]^a.
 # Since [g,i]^2=1 in Spin^c, this is a genuine Z2 representation.
