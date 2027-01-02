@@ -143,6 +143,7 @@ def main():
     assert loop_h==7
 
     images=set()
+    generator_actions={}
     for A in stabilizer:
         for B in G:
             vmap=[vid[(act3(A,x),act3(B,y))] for x,y in vertices]
@@ -156,16 +157,20 @@ def main():
                 cols.append(quotient_coords(cycle_coords(moved)))
             rows=tuple(sum(((cols[c]>>r)&1)<<c for c in range(3)) for r in range(3))
             images.add(rows)
+            if B==(1,2,4): generator_actions.setdefault(rows, A)
     expected={(1,2,4),(1,4,2),(2,1,4),(2,4,1),(4,1,2),(4,2,1)}
     assert images==expected
     # The Fano-loop class is the all-ones vector, fixed by all coordinate permutations.
     for M in images:
-        assert sum(((M[r] >> c)&1) << r for r in range(3)) == 7
+        assert sum(((M[r].bit_count() & 1) << r) for r in range(3)) == 7
 
     print("GL(3,2) order:",len(G))
     print("Fano-line stabilizer order:",len(stabilizer))
     print("H1 dimension:",3)
     print("induced image on H1: S3, order",len(images))
+    print("canonical quotient basis: qreps are standard chord-coordinate representatives in greedy extension order")
+    for M,A in sorted(generator_actions.items()):
+        print("left stabilizer columns",A,"induced H1 rows",M)
     print("distinguished Fano-loop class coordinates:",format(loop_h,"03b"))
     print("distinguished class fixed by stabilizer: YES")
     print("H1 = <111> direct_sum even-weight plane over F2")
