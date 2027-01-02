@@ -53,8 +53,9 @@ def gl3_matrices():
     return out
 
 def fano_lines():
-    return [frozenset((a, b, a ^ b))
-            for a, b in combinations(range(1, 8), 2) if a < b]
+    lines = {frozenset((a, b, a ^ b))
+             for a, b in combinations(range(1, 8), 2)}
+    return sorted(lines, key=lambda line: tuple(sorted(line)))
 
 def build_complex(line):
     vertices = [(x, y) for x in range(8) for y in range(8)]
