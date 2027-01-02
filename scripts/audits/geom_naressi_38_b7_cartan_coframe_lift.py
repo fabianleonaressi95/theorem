@@ -86,6 +86,12 @@ def build_coframe_lift(geom,alpha_target):
     def ref_face(v):
         return next(fn for fn,vf,_ in faces if v in vf)
 
+    edge_LR=[]
+    for i in range(7): edge_LR.append((f"U{i}",f"L{i}"))
+    for i in range(7): edge_LR.append((f"U{i}",f"U{(i-1)%7}"))
+    for i in range(7): edge_LR.append((f"L{(i-1)%7}",f"L{i}"))
+    edge_names=[f"e{i}" for i in range(7)]+[f"a{i}" for i in range(7)]+[f"b{i}" for i in range(7)]
+
     S=np.zeros((88,88))
     # C0: the source reference face is carried by the half-turn, then transported
     # inside the target vertex star to the target's canonical reference face.
@@ -103,7 +109,7 @@ def build_coframe_lift(geom,alpha_target):
     # to the target left frame is essential (not the identity).
     for name,j in ei.items():
         target=emap[name]; jt=ei[target]
-        Lsrc=next(L for (L,R),en in zip(edge_LR,[f"e{i}" for i in range(7)]+[f"a{i}" for i in range(7)]+[f"b{i}" for i in range(7)]) if en==name)
+        Lsrc=next(L for (L,R),en in zip(edge_LR,edge_names) if en==name)
         Limage=fmap[Lsrc]
         Ltarget=next(L for (L,R),en in zip(edge_LR,[f"e{i}" for i in range(7)]+[f"a{i}" for i in range(7)]+[f"b{i}" for i in range(7)]) if en==target)
         if Limage==Ltarget:
