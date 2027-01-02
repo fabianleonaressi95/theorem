@@ -113,6 +113,7 @@ def audit() -> dict:
             "conjugation_permutations": len(elements),
             "all_induced_permutations_even": True,
         },
+        "induced_permutations": [list(p) for p in sorted(permutations)],
         "epistemic_status": "EXACT_CERTIFICATE",
         "scope": (
             "Certifies the five conjugate binary tetrahedral subgroups and the "
