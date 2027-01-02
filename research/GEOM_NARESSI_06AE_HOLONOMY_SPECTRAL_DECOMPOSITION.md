@@ -116,28 +116,38 @@ e il coseno fra i due vettori. Si controllano inoltre separatamente le risposte 
 
 ## 5. Risultato CI e interpretazione
 
-Il primo run di 06AE ha eseguito il calcolo completo e i tre test di regressione; il controllo dei job ha mostrato tutti gli step di calcolo e test conclusi con successo. La correzione successiva del diagnostico ha reso esplicito il confronto vettoriale tra le direzioni x,y,z; il workflow viene rilanciato su questa versione aggiornata.
+Il workflow aggiornato **06AE** è **PASS** sul run [53300226633](https://github.com/fabianleonaressi95/theorem/actions/runs/53300226633): calcolo completo, tre test di regressione e caricamento dell'artefatto conclusi con successo. Il controllo di convergenza **06AD** è anch'esso **PASS** sul run [53299796831](https://github.com/fabianleonaressi95/theorem/actions/runs/53299796831), dopo la correzione del denominatore.
 
-Dai valori di pendenza già prodotti dal calcolo completo (\(\epsilon=10^{-5}\)):
+Per \\(\\epsilon=10^{-5}\\), la versione finale del calcolo produce i seguenti vettori di risposta direzionale:
 
-| Direzione | Derivata totale di \(\lambda_{\min}\) | Derivata da olonomia |
+| Direzione | Derivata totale di \\(\\lambda_{\\min}\\) | Derivata da olonomia |
 |---|---:|---:|
-| \(e_x\) | \(+0.170080319258\) | \(+0.170080319263\) |
-| \(e_y\) | \(-0.079969228319\) | \(-0.079969228318\) |
-| \(e_z\) | \(-2.34627890\times10^{-5}\) | \(-2.34628271\times10^{-5}\) |
-| \((1,1,1)\) | \(+0.090087627970\) | \(+0.090087627941\) |
+| \\(e_x\\) | \\(+0.170080319278\\) | \\(+0.170080319267\\) |
+| \\(e_y\\) | \\(-0.079969228283\\) | \\(-0.079969228317\\) |
+| \\(e_z\\) | \\(-2.34627902\\times10^{-5}\\) | \\(-2.34628243\\times10^{-5}\\) |
+| \\((1,1,1)\\) | \\(+0.090087627964\\) | \\(+0.090087628009\\) |
 
 Il confronto sugli assi dà
-\[
-c_{\rm tot}\simeq
-(0.170080319258,-0.079969228319,-2.34627890\cdot10^{-5}),
-\]
-\[
-c_{\rm hol}\simeq
-(0.170080319263,-0.079969228318,-2.34628271\cdot10^{-5}).
-\]
-Il residuo relativo fra i due vettori, calcolato sui valori numerici di output, è circa \(2.05\times10^{-10}\), con coseno di allineamento indistinguibile da 1 alla precisione mostrata. Le componenti scalari geometrica e di gauge ristrette all'autospazio minimo sono dell'ordine di \(10^{-11}\). Il residuo relativo della regola della catena è compreso fra circa \(1.7\times10^{-10}\) e \(1.5\times10^{-9}\) nelle quattro direzioni.
-
+\\[
+c_{\\rm tot}=(0.17008031927790085,-0.07996922828294797,
+-2.346279015455824\\cdot10^{-5}),
+\\]
+\\[
+c_{\\rm hol}=(0.1700803192672895,-0.07996922831654128,
+-2.3462824298021252\\cdot10^{-5}).
+\\]
+Il residuo relativo fra i due vettori è
+\\[
+r_{\\rm hol}=2.6103743926081226\\times10^{-10},
+\\]
+con coseno di allineamento numericamente pari a 1. Le risposte scalari geometriche e di gauge sono rispettivamente
+\\[
+c_{\\rm geom}=(2.16\\cdot10^{-13},-5.22\\cdot10^{-12},8.16\\cdot10^{-13}),
+\\]
+\\[
+c_{\\rm gauge}=(-5.50\\cdot10^{-12},-6.61\\cdot10^{-12},-4.12\\cdot10^{-12}).
+\\]
+Il test aggiuntivo \\(g=(1,1,1)\\) dà residui di linearità \\(-2.41\\cdot10^{-10}\\) per la risposta totale e \\(-1.18\\cdot10^{-10}\\) per quella olonomica. Il residuo relativo della regola della catena resta dell'ordine \\(10^{-10}\\)-\\(10^{-9}\\).
 Questi dati sostengono una conclusione precisa ma ancora **NUMERIC**: nel modello T386.5 e per la deformazione 06AA, la risposta direzionale del bordo spettrale minimo è spiegata quasi interamente dalla componente di olonomia della connessione BGTD. La componente puramente di gauge può avere una derivata matriciale grande in norma di Frobenius, ma la sua restrizione spettrale sul minimo autospazio è trascurabile, come richiesto dalla covarianza di gauge. Non si conclude che l'intero spettro, a tutti gli ordini e per ogni deformazione, sia determinato dall'olonomia.
 
 ## 6. Limiti epistemici
