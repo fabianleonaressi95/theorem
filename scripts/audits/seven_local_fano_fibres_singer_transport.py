@@ -560,7 +560,7 @@ def audit():
             "status": "EXACT_OBSTRUCTION_TO_NAIVE_16D_EXTERIOR_MONOMIAL_INTERTWINER"
         },
         "exchange_odd_BBGN_torsion_Krylov_bridge_candidate": {
-            "seed": "omega_N wedge e_A - omega_S wedge e_B for matched complementary offsets",
+            "seed": "omega_N wedge e_A - (-1)^|A| omega_S wedge e_B for matched complementary offsets",
             "offsets_used": 8,
             "seven_Fano_label_seed_closure_rank": seven_label_closure.rank(),
             "rank_profile_with_eight_offsets": paired_rank_profile,
