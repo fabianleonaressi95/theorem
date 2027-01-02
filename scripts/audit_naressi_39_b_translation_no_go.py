@@ -7,7 +7,7 @@ I6 = sp.eye(6)
 a_symbols = sp.symbols("a0:3")
 b_symbols = sp.symbols("b0:3")
 j_symbols = sp.symbols("j0:3")
-T_symbols = sp.symbols("t00:33")
+T_symbols = sp.symbols("t0:9")
 T = sp.Matrix(3, 3, T_symbols)
 
 
