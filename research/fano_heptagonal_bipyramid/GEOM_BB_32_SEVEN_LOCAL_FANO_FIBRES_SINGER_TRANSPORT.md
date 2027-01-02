@@ -541,3 +541,74 @@ There is an important limitation: the construction uses **all eight** complement
 **What remains OPEN:** a canonical identification/intertwiner between this exterior closure and the cubical 16D Hodge closure of §13; the geometric interpretation of the eighth offset relative to the seven Fano labels; and a Singer action on \(\mathcal K_\tau\) that intertwines the labelled seven-cycle while preserving \(K_\tau\). Equal dimension and matching parity dimensions alone do not prove an isomorphism of the geometric structures.
 
 **Status:** exact 16D BBGN torsion-invariant exterior subspace: **EXACT_CERTIFICATE**. Identification with the cubical Hodge closure and Fano/Singer compatibility: **OPEN**.
+
+
+## 17. Exact Singer C7 action on the BBGN torsion closure
+
+Section 16 gives a 16-dimensional invariant exterior subspace. We can now construct a nontrivial order-seven action on that subspace which commutes simultaneously with the BBGN torsion and the signed polar exchange. This is not the naive cyclic shift of all eight offsets.
+
+Write the eight exchange-odd seed vectors as (x_0,\ldots,x_7), indexed by the masks (A\subseteq\{3,4,5\}), and use the Krylov basis
+\[
+\mathcal B_\tau=(x_0,\ldots,x_7,K_\tau x_0,\ldots,K_\tau x_7).
+\]
+In this basis the restricted torsion and its square have the exact block forms
+\[
+[K_\tau]=
+\begin{pmatrix}0&D\\I_8&0\end{pmatrix},
+\qquad
+D=\operatorname{diag}(2,1,1,1,1,1,1,2),
+\]
+\[
+[K_\tau^2]=\operatorname{diag}(D,D).
+\]
+The signed exchange is (-I_8\oplus I_8). Thus offsets (0) and (7) are the two distinguished eigenlines of (K_\tau^2) with eigenvalue (2), while offsets (1,\ldots,6) form its six-dimensional eigenvalue-(1) sector.
+
+To put the seven-cycle on the latter sector, start with the augmentation representation of the oriented seven-cycle. In
+\[
+W=\{(a_0,\ldots,a_6)\in\mathbb R^7:\sum a_i=0\},
+\]
+take the basis (d_i=e_i-e_0), (i=1,\ldots,6). The cyclic permutation (e_j\mapsto e_{j+1\pmod 7}) induces the integer matrix (R\) in this basis. Its Gram matrix is
+\[
+A=I_6+J_6,
+\]
+and direct exact identities give
+\[
+R^7=I_6,\qquad R^TAR=A.
+\]
+The positive square root is
+\[
+L=A^{1/2}=I_6+\frac{\sqrt7-1}{6}J_6,
+\qquad L^2=A.
+\]
+Consequently
+\[
+Q=LRL^{-1}
+\]
+is an exactly orthogonal real matrix with (Q^7=I_6\), (Q\ne I_6\). This is the real (V_1\oplus V_2\oplus V_3) part of the regular real (C_7)-module.
+
+Now define (A_8=\operatorname{diag}(1,Q,1)) on the eight seed coordinates and
+\[
+P_\tau=\operatorname{diag}(A_8,A_8)
+\]
+on the Krylov basis. Exact matrix checks establish
+\[
+P_\tau^7=I_{16},\qquad P_\tau\ne I_{16},
+\]
+\[
+[P_\tau,K_\tau|_{\mathcal K_\tau}]=0,
+\qquad
+[P_\tau,S_{\rm ext}|_{\mathcal K_\tau}]=0,
+\]
+and
+\[
+P_\tau^T G_\tau P_\tau=G_\tau,
+\]
+where (G_\tau) is the Gram matrix induced from the standard exterior monomial inner product.
+
+The seven-dimensional summand consisting of offset (0) together with offsets (1,\ldots,6) is therefore the real regular permutation module of the oriented seven-cycle, expressed in its (1\oplus V_1\oplus V_2\oplus V_3) decomposition. Offset (7) is a second fixed line, retained as a distinguished residual sector. The action is Fourier-conjugate to the seven-label cycle; it is not a raw shift on the eight offset coordinates.
+
+**What is now exact:** an order-seven, nontrivial, metric-orthogonal action on the BBGN 16D torsion closure, commuting with both (K_\tau) and signed exchange. This supplies the Singer symmetry missing from Section 16 at the level of the exterior closure.
+
+**What remains OPEN:** identifying the fixed offset-0 line and the residual offset-7 line canonically with the geometric Fano data; constructing an intertwiner from the cubical Hodge-Krylov closure to this BBGN closure which transports the corresponding Singer action; and deciding whether the cubical Hodge operator must be replaced by the Reynolds-symmetrized operator or a genuinely torsion-derived Hodge operator.
+
+**Status:** exact C7 action commuting with BBGN torsion and exchange: **EXACT_CERTIFICATE**. Canonical B7/Fano identification and cubical-to-exterior Hodge intertwining: **OPEN**.
