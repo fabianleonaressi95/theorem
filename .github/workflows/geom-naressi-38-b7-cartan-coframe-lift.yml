@@ -5,6 +5,7 @@ on:
     paths:
       - "scripts/audits/geom_naressi_38_b7_cartan_coframe_lift.py"
       - "tests/test_geom_naressi_38_b7_cartan_coframe_lift.py"
+      - "research/GEOM_NARESSI_38_B7_CARTAN_COFRAME_LIFT.md"
       - "scripts/audits/geom_naressi_36_b7_kato_audit.py"
       - "scripts/audits/b7_covariant_cartan_sheaf_connection.py"
       - "scripts/audits/b7_bgtd_sheaf_torsion_bridge.py"
