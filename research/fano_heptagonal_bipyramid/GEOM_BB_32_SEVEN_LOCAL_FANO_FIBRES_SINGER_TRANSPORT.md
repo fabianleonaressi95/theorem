@@ -216,7 +216,36 @@ This gives a concrete test for whether BBGN torsion can remove the noncanonicity
 
 The dimensions match, and the odd-parity law is structurally compatible, but the cubical-to-exterior intertwiner and the torsion singular-value calculation have not yet been established. Thus **torsion selection of the Hodge-compatible C7 planes remains OPEN**. In particular, the earlier noncanonical C7 existence result is not yet a BBGN-derived Singer symmetry.
 
-## 8. What is and is not certified
+## 8. First polar-symbol map: why the naive exterior identification loses the Fano labels
+
+There is a natural *coordinate-symbol* map on the fourteen labelled generators, once the two Q6 coordinate blocks and their orientations have been fixed:
+\[
+\sigma(c_i^L)=e_0\wedge e_1\wedge e_2=:\omega_N,
+\qquad
+\sigma(c_i^R)=e_3\wedge e_4\wedge e_5=:\omega_S
+\quad(i=0,\ldots,6).
+\]
+It records the oriented 3-cube direction, but forgets the complementary base offset that distinguishes the seven local fibres. Its image is exactly
+\[
+\operatorname{im}\sigma=\operatorname{span}\{\omega_N,\omega_S\},
+\qquad \operatorname{rank}\sigma=2,
+\]
+so its kernel on \(E_L\oplus E_R\) has dimension 12. This is an exact rank obstruction to using the direction-only symbol as an identification with the Hodge-Krylov closure \(K\), whose dimension is 16. In particular, applying the exterior torsion operator
+\[
+K_\tau=\varepsilon(\omega_N-\omega_S)
+       +\varepsilon(\omega_N-\omega_S)^*
+\]
+after this collapse cannot recover the seven Fano labels or select the four Hodge planes.
+
+The lost information is precisely the polar-sector offset. A viable bridge must retain both the oriented 3-volume and a function of the seven complementary offsets, rather than mapping every northern cycle to one volume form and every southern cycle to the other. The next candidate is therefore a labelled symbol module (offset functions tensored with the two polar volume lines), together with an explicitly defined extension to the two extra Hodge-closure directions. It must be tested for:
+- injectivity on the 16-dimensional closure (or a precisely stated quotient if injectivity is impossible);
+- intertwining of block/pole exchange with the odd parity of \(H_\tau\);
+- compatibility with \(\Delta_2\), or with a separately defined self-adjoint torsion-modified Hodge operator;
+- whether the resulting torsion singular spectrum has a genuine repeated-pair/isolated-line split on each 3-dimensional joint eigenspace.
+
+**Status:** the rank-two direction-symbol collapse is an exact obstruction to the naive identification. A label-retaining cubical-to-exterior intertwiner and canonical torsion selection remain **OPEN**.
+
+## 9. What is and is not certified
 
 - **EXACT_CERTIFICATE:** seven distinct local upper/lower face images, all integral 2-cycles, pairwise disjoint supports, integral chain-map identities, block-exchange equivariance, nonzero mod-2 fundamental image.
 - **EXACT_CERTIFICATE:** the order-seven Singer generator acts on the full B7 cellular chain complex; the local B7→Q6 map intertwines it with the order-seven transport on the fourteen-dimensional direct sum of left/right cycle-fibre modules. The fibre transport commutes with block exchange.
