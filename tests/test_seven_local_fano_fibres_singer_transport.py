@@ -39,6 +39,12 @@ class TestSevenLocalFanoFibresSingerTransport(unittest.TestCase):
         self.assertFalse(closure["Singer_extension_preserving_Delta2_relations"])
         self.assertGreater(closure["relation_space_rank_after_candidate_shift"], 16)
         self.assertEqual(closure["original_relation_space_rank"], 16)
+        obstruction = result["simultaneous_C7_Hodge_exchange_obstruction"]
+        self.assertEqual(obstruction["joint_Hodge_eigenspace_dimensions_per_exchange_parity"], [1, 3, 3, 1])
+        self.assertEqual(obstruction["required_distinct_nontrivial_real_C7_planes_per_parity"], 3)
+        self.assertEqual(obstruction["maximum_planes_that_fit_in_Hodge_eigenspaces"], 2)
+        self.assertFalse(obstruction["exchange_commuting_C7_regular_label_embedding_exists"])
+        self.assertEqual(obstruction["status"], "EXACT_DIMENSION_OBSTRUCTION")
         alternative = result["alternative_Hodge_exchange_compatible_C7"]
         self.assertTrue(alternative["orthogonal_order_seven_action_exists"])
         self.assertTrue(alternative["commutes_with_standard_Delta2"])
