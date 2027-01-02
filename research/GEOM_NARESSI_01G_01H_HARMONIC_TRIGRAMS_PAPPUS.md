@@ -1,6 +1,6 @@
 # GEOM-NARESSI-01G/01H — Quadrangolo armonico, trigrammi e Pappo
 
-**Repository:** \`fabianleonaressi95/theorem\`  
+**Repository:** `fabianleonaressi95/theorem`  
 **Status:** dossier documentale; branch dedicato; nessun merge richiesto.  
 **Ambito:** fondazione geometrica e combinatoria, senza identificazioni fisiche non dimostrate.
 
@@ -210,7 +210,7 @@ V_4\rtimes C_3\simeq A_4
 - **PROVED / EXACT_COMBINATORIAL:** \(H\cong V_4\), due orbite regolari di quattro trigrammi, azione ciclica \(C_3\), gruppi \(A_4\) e \(S_4\) sulle tetradi.
 - **PROVED / PROJECTIVE (char \(\ne2\)):** la costruzione ausiliaria restituisce il coniugato armonico \(D=(1,-1,0)\).
 - **CLASSICAL THEOREM:** stabilizzatore proiettivo \(D_8\) della quaterna armonica su campo commutativo di caratteristica diversa da \(2\); Pappo equivale alla commutatività del corpo coordinatizzante di un piano desarguesiano.
-- **OPEN — audit esplicito:** calcolo coordinato completo della configurazione di Pappo su un corpo con divisione non commutativo, con residuo espresso come commutatore.
+- **EXACT_COORDINATE_CERTIFICATE:** il §8 calcola le intersezioni di Pappo su un corpo con divisione arbitrario e dimostra che la chiusura equivale a \\(ab=ba\\). Il test quaternionico è un witness esatto di non-chiusura.
 - **OPEN:** qualsiasi identificazione ulteriore fra questi automorfismi combinatori e operatori fisici/Q6 richiede un intertwiner e una verifica separata; non è implicata dal presente dossier.
 
 ## Riproducibilità
@@ -222,3 +222,96 @@ L'audit combinatorio associato controlla:
 4. la chiusura dei gruppi generati e le cardinalità \(12\) e \(24\) sulle tetradi.
 
 Questi controlli certificano la parte finita combinatoria, non sostituiscono le dimostrazioni proiettive o il teorema di Pappo.
+
+
+## 8. Configurazione coordinata: il residuo è il commutatore
+
+Questa sezione fissa un sistema di coordinate omogenee valido su un corpo con divisione \(K\), senza usare la commutatività. I punti sono colonne, le rette sono righe, e l'incidenza è
+\[
+[\ell_1,\ell_2,\ell_3]\,(x,y,z)^T=0.
+\]
+Le coordinate di un punto possono essere moltiplicate a destra per uno scalare non nullo; i coefficienti di una retta possono essere moltiplicati a sinistra.
+
+Scegliamo come riferimento proiettivo i quattro punti in posizione generale
+\[
+A_1=(1,0,0),\quad A_2=(0,1,0),\quad
+A_3=(0,0,1),\quad B_3=(1,1,1).
+\]
+Le rette \(A_1B_3,A_2B_3,A_3B_3\) hanno equazioni rispettivamente
+\[
+[0,1,-1],\quad[1,0,-1],\quad[1,-1,0].
+\]
+Scegliamo due parametri \(a,b\in K\), con \(a\ne1\), \(b\ne1\), e poniamo
+\[
+C_2=(a,1,1)\in A_1B_3,\qquad
+C_1=(1,b,1)\in A_2B_3.
+\]
+Le rette ausiliarie risultano
+\[
+A_3C_2=[1,-a,0],\quad A_3C_1=[b,-1,0],
+\]
+\[
+A_1C_1=[0,1,-b],\quad A_2C_2=[1,0,-a].
+\]
+Definiamo le prime due intersezioni incrociate:
+\[
+B_1=A_1C_1\cap A_3C_2=(ab,b,1),
+\]
+\[
+B_2=A_2C_2\cap A_3C_1=(a,ba,1).
+\]
+Le due uguaglianze sono ottenute sostituendo nelle equazioni delle rette, mantenendo l'ordine dei fattori. In particolare \(B_1\) contiene \(ab\), mentre \(B_2\) contiene \(ba\).
+
+Le rette che definiscono la terza intersezione sono
+\[
+A_1B_2=[0,1,-ba],\qquad
+A_2B_1=[1,0,-ab].
+\]
+Pertanto
+\[
+C_3=A_1B_2\cap A_2B_1=(ab,ba,1).
+\]
+La terza retta della configurazione è
+\[
+A_3B_3=[1,-1,0].
+\]
+La sua incidenza con \(C_3\) è dunque
+\[
+[1,-1,0]\,(ab,ba,1)^T=ab-ba.
+\]
+Otteniamo la formula esatta
+\[
+\boxed{C_3\in A_3B_3\iff ab=ba.}
+\]
+
+Non è stata usata la commutatività in nessuna intersezione: è precisamente l'ultima incidenza a richiederla. Poiché \(a,b\) sono arbitrari (con le esclusioni di posizione generale indicate), la proprietà di Pappo per tutte le configurazioni equivale alla commutatività del corpo coordinatizzante.
+
+### Traduzione nella convenzione del dossier 01E
+
+Nel dossier 01E il prodotto geometrico è scritto
+\[
+a\star b=ba.
+\]
+La formula del residuo, scritta con il prodotto originario di \(K\), diventa quindi
+\[
+ab-ba=b\star a-a\star b.
+\]
+Il difetto di chiusura è l'opposto del commutatore rispetto alla convenzione \(\star\); il suo annullamento è indipendente dal segno e equivale a
+\[
+a\star b=b\star a.
+\]
+
+### Witness esatto nei quaternioni
+
+Nel corpo con divisione dei quaternioni \(\mathbb H\), scegliamo \(a=i\), \(b=j\). Allora
+\[
+ab=ij=k,\qquad ba=ji=-k,
+\]
+e il residuo è
+\[
+ab-ba=2k\ne0.
+\]
+Questa configurazione di Pappo non chiude nel piano proiettivo quaternionico. Il calcolo è esatto, non numerico, e fornisce un controesempio concreto alla proprietà pappiana per \(\mathbb H\).
+
+**Stato:** la derivazione simbolica nel corpo con divisione è **PROVED**; il witness quaternionico è **EXACT_CERTIFICATE**. Il test automatico allegato controlla tutte le incidenze della configurazione e verifica il residuo \(2k\).
+
