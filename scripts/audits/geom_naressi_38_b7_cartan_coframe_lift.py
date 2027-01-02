@@ -222,7 +222,8 @@ def incidence_intertwiner_audit(geom,alpha0,alpha1,S):
     return {
       "D0_intertwiner_frobenius":float(np.linalg.norm(R0)),
       "D1_cartan_intertwiner_frobenius":float(np.linalg.norm(R1)),
-      "D0_by_edge":sorted(edge_rows,key=lambda x:-x["residual"]),\n      "D0_by_incidence":sorted(incidence_rows,key=lambda x:-x["residual"]),
+      "D0_by_edge":sorted(edge_rows,key=lambda x:-x["residual"]),
+      "D0_by_incidence":sorted(incidence_rows,key=lambda x:-x["residual"]),
       "D1_by_face":sorted(face_rows,key=lambda x:-x["residual"]),
       "cartan_torsion_covariance_frobenius":float(np.linalg.norm(S2@T0.reshape(-1)-T1.reshape(-1)))
     }
