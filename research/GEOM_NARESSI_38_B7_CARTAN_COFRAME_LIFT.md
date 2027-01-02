@@ -26,3 +26,21 @@ The half-loop audit tests family covariance, orthogonality, Kato seam, and the c
 ## Epistemic status
 
 All reported numerical checks are finite-dimensional numerical diagnostics. Even if the covariance and involution pass, a rank-two sector is not identified with the Majorana logical doublet until an independent exact intertwiner is constructed and verified.
+
+
+## GEOM-NARESSI-38 numerical outcome (2027-01-02)
+
+The frame-aware transformation law for the **BGTD dual-edge connection itself** is verified on all 21 dual edges under the proper B7 half-turn. The maximum wrapped angle residual is
+\[
+4.440892098500626\times 10^{-16},
+\]
+consistent with floating-point roundoff. Thus the connection-angle assignment is half-turn covariant after including the induced face-coframe phases.
+
+This does **not** make the current 88-dimensional stalk lift an operator intertwiner. The CI run on commit `66fa37331881b965198f98e4379a989514225261` gives:
+- block orthogonality error: \(3.83\times10^{-15}\);
+- reverse-composition error: \(4.3132709107\);
+- operator covariance Frobenius error: \(66.9445658141\);
+- endpoint kernel seam residual: \(1.4092514033\);
+- induced 4D involution error: \(1.4035795184\).
+
+The revised regression test **passes by certifying this distinction**: the coframe blocks are orthogonal and the present candidate demonstrably fails the stronger intertwining/half-loop conditions. It is not a PASS for a geometric Majorana lift. The exact connection-angle covariance is a positive result; the stalk-level operator lift remains OPEN. The residual may be caused by the way canonical vertex reference faces and BGTD star paths are assembled in build_coframe_lift; the next audit must isolate the C0, C1 and C2 block intertwining defects separately before proposing another lift.
