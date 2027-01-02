@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - "research/GEOM_NARESSI_01G_01H_HARMONIC_TRIGRAMS_PAPPUS.md"
+      - "research/GEOM_NARESSI_01H_FORMAL_PAPPUS_DEFECT.md"
       - "scripts/audit_geom_naressi_01g_01h_harmonic_trigrams.py"
       - "tests/test_geom_naressi_01g_01h_harmonic_trigrams.py"
       - "scripts/audit_pappus_quaternion_witness.py"
