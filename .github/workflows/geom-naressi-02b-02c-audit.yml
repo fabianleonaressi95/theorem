@@ -1,0 +1,28 @@
+name: GEOM-NARESSI-02B-02C exact audit
+
+on:
+  pull_request:
+    paths:
+      - "research/GEOM_NARESSI_02B_PASCAL_BRIANCHON_EXACT_CERTIFICATE.md"
+      - "research/GEOM_NARESSI_02C_BRIANCHON_TANGENTS_AND_DIAGONALS.md"
+      - "scripts/audit_naressi_02b_pascal.py"
+      - "scripts/audit_naressi_02c_brianchon.py"
+      - ".github/workflows/geom-naressi-02b-02c-audit.yml"
+  workflow_dispatch:
+
+jobs:
+  exact-symbolic-audits:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install SymPy
+        run: python -m pip install sympy
+      - name: Audit Pascal
+        run: python scripts/audit_naressi_02b_pascal.py
+      - name: Audit Brianchon
+        run: python scripts/audit_naressi_02c_brianchon.py
