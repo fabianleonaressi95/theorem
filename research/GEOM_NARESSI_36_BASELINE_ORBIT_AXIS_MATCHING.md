@@ -44,7 +44,7 @@ Any of the six bijections can be imposed as an extra relabelling, but the cochai
 
 ## 6. Exact audit
 
-Run: python scripts/audit_naressi_34_baseline_orbit_axis_matching.py
+Run: python scripts/audit_naressi_36_baseline_orbit_axis_matching.py
 
 The script verifies all six automorphisms of S3, exactly one equivariant bijection for each fixed automorphism, six candidate matchings when the group identification is unspecified, uniqueness after fixing the identity group identification, the 3/3 orientation-parity split, and the absence of a distinguished B-edge index in the stated cochain formula.
 
