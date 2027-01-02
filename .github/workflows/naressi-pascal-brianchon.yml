@@ -162,6 +162,8 @@ on:
       - "research/GEOM_NARESSI_24_FOCK_VACUUM_CONSTITUTIVE_MAP.md"
       - "scripts/audit_naressi_32_fano_b_cube_orientation_obstruction.py"
       - "research/GEOM_NARESSI_32_FANO_B_CUBE_ORIENTATION_OBSTRUCTION.md"
+      - "scripts/audit_naressi_36_baseline_orbit_axis_matching.py"
+      - "research/GEOM_NARESSI_36_BASELINE_ORBIT_AXIS_MATCHING.md"
   workflow_dispatch:
 
 permissions:
