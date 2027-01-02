@@ -185,6 +185,54 @@ def audit():
     )
     assert seven_label_closure.rank() == 14
 
+    # A canonical real C7 module on the six-dimensional K_tau^2=1 sector.
+    # In the augmentation basis d_i=e_i-e_0 (i=1,...,6), the seven-cycle
+    # acts by R. Its invariant Gram matrix is A=I+J. Conjugating by the
+    # positive square root L=A^(1/2) gives an exactly orthogonal action
+    # on the Euclidean middle-offset coordinates.
+    singer_augmentation = sp.zeros(6, 6)
+    for i in range(1, 7):
+        col = i - 1
+        singer_augmentation[0, col] = -1
+        if i < 6:
+            singer_augmentation[i, col] = 1
+    augmentation_gram = sp.eye(6) + sp.ones(6, 6)
+    augmentation_isometry = (
+        sp.eye(6) + (sp.sqrt(7) - 1) * sp.ones(6, 6) / 6
+    )
+    singer_middle = (
+        augmentation_isometry
+        * singer_augmentation
+        * augmentation_isometry.inv()
+    )
+    assert singer_augmentation**7 == sp.eye(6)
+    assert singer_augmentation.T * augmentation_gram * singer_augmentation == augmentation_gram
+    assert augmentation_isometry**2 == augmentation_gram
+    assert singer_middle**7 == sp.eye(6)
+    assert singer_middle.T * singer_middle == sp.eye(6)
+
+    # K_tau^2 has eigenvalue 2 on the two endpoint offsets and 1 on
+    # the six middle offsets. The seven-dimensional C7 module is the
+    # fixed offset-0 line plus the six-dimensional augmentation module;
+    # offset-7 is the distinguished residual line.
+    singer_seed_block = sp.eye(8)
+    singer_seed_block[1:7, 1:7] = singer_middle
+    singer_closure_action = sp.diag(singer_seed_block, singer_seed_block)
+    paired_gram = paired_closure.T * paired_closure
+    assert paired_closure == sp.Matrix.hstack(paired_seed, k_tau_exterior * paired_seed)
+    assert singer_closure_action**7 == sp.eye(16)
+    assert singer_closure_action != sp.eye(16)
+    assert singer_closure_action * k_tau_exterior * paired_closure == (
+        k_tau_exterior * paired_closure * singer_closure_action
+    )
+    assert singer_closure_action * exterior_exchange * paired_closure == (
+        exterior_exchange * paired_closure * singer_closure_action
+    )
+    assert singer_closure_action.T * paired_gram * singer_closure_action == paired_gram
+    assert singer_closure_action * paired_exchange_matrix == (
+        paired_exchange_matrix * singer_closure_action
+    )
+
     # Standard unweighted cubical Hodge Laplacian on Q6 C2:
     # Delta_2 = partial_2^T partial_2 + partial_3 partial_3^T.
     # This tests whether the selected 14-dimensional fibre module is
@@ -525,6 +573,21 @@ def audit():
             "seed_formula": "omega_N wedge e_A - (-1)^|A| omega_S wedge e_B",
             "closure_exchange_parity_dimensions": {"even": paired_exchange_even, "odd": paired_exchange_odd},
             "status": "EXACT_16D_TORSION_INVARIANT_CLOSURE_WITH_EIGHT_OFFSETS_NOT_YET_FANO_INTERTWINER"
+        },
+        "BBGN_K_tau_Singer_C7_action": {
+            "construction": "fixed offset-0 line + real augmentation representation on offsets 1..6 + fixed residual offset-7 line",
+            "augmentation_basis": "d_i=e_i-e_0 for i=1,...,6 in the sum-zero subspace of R^7",
+            "augmentation_gram": "I_6 + J_6",
+            "orthogonalization": "L=I_6+(sqrt(7)-1)J_6/6; L^2=I_6+J_6",
+            "exact_order": 7,
+            "nontrivial": singer_closure_action != sp.eye(16),
+            "commutes_with_K_tau": True,
+            "commutes_with_signed_exchange": True,
+            "orthogonal_for_induced_exterior_metric": True,
+            "regular_seven_label_module_up_to_Fourier_conjugacy": True,
+            "raw_eight_offset_shift": False,
+            "geometric_identification_of_fixed_offset_and_residual_line": "OPEN",
+            "status": "EXACT_C7_ACTION_COMMUTING_WITH_BBGN_TORSION_AND_EXCHANGE"
         },
         "standard_Q6_cubical_Hodge": {
             "operator": "Delta2 = d2.T*d2 + d3*d3.T",
