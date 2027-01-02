@@ -48,9 +48,16 @@ def main():
     assert det(R)==1 and det(S)==-1
     assert mod2(R)==((0,1),(1,1))
     assert mod2(S)==((1,1),(0,1))
-    assert len({tuple(sum(mod2(A)[i][j]*v[j] for j in range(2))%2 for i in range(2))
-                for A in (ident(),R,mm(R,R),S,mm(S,R),mm(R,mm(R,S)))
-                for v in ((1,0),(0,1),(1,1))})==3
+    gens=(mod2(R),mod2(S))
+    group={ident()}
+    frontier=[ident()]
+    while frontier:
+        A=frontier.pop()
+        for B in gens:
+            C=tuple(tuple(x%2 for x in row) for row in mm(A,B))
+            if C not in group:
+                group.add(C); frontier.append(C)
+    assert len(group)==6
     assert mm(transpose(R),mm(G,R))==G
     assert mm(transpose(S),mm(G,S))==G
 
