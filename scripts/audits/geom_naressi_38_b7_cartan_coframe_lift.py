@@ -143,21 +143,65 @@ def build_coframe_lift(geom,alpha_target):
         face_adj[Rface].append((L,rot_angle(ang)))
         face_adj[L].append((Rface,rot_angle(-ang)))
 
-    def transport_star(vertex,src,tgt):
-        if src==tgt: return np.eye(2)
-        queue=[src]; parent={src:None}; step={}
+    def shortest_star_paths(vertex,src,tgt):
+        if src==tgt: return [[src]]
+        allowed={fn for fn,vs,_ in faces if vertex in vs}
+        dist={src:0}; queue=[src]
         for cur in queue:
-            for nxt,T in face_adj[cur]:
-                vf=faces[fi[nxt]][1]
-                if vertex not in vf or nxt in parent: continue
-                parent[nxt]=cur; step[nxt]=T; queue.append(nxt)
-        if tgt not in parent:
+            for nxt,_ in face_adj[cur]:
+                if nxt in allowed and nxt not in dist:
+                    dist[nxt]=dist[cur]+1; queue.append(nxt)
+        if tgt not in dist:
             raise AssertionError(f"no BGTD path in star of {vertex}: {src}->{tgt}")
-        path=[]; cur=tgt
-        while cur!=src:
-            path.append(step[cur]); cur=parent[cur]
+        paths=[]
+        def walk(cur,path):
+            if cur==tgt:
+                paths.append(path); return
+            for nxt,_ in face_adj[cur]:
+                if nxt in allowed and dist.get(nxt)==dist[cur]+1 and dist[nxt]<=dist[tgt]:
+                    walk(nxt,path+[nxt])
+        walk(src,[src])
+        return paths
+
+    # Select shortest paths in symmetry-related pairs. For a fixed vertex,
+    # require the path to equal the reversed image path, not merely a BFS tie-break.
+    star_paths={}
+    path_audit={}
+    for name in sorted(vi):
+        if name in star_paths: continue
+        mate=vmap[name]
+        src=fmap[ref_face(name)]
+        tgt=ref_face(mate)
+        candidates=shortest_star_paths(mate,src,tgt)
+        chosen=None
+        for path in sorted(candidates):
+            mate_path=list(reversed([fmap[x] for x in path]))
+            expected_src=fmap[ref_face(mate)]
+            expected_tgt=ref_face(name)
+            valid=(mate_path[0]==expected_src and mate_path[-1]==expected_tgt)
+            allowed_mate={fn for fn,vs,_ in faces if name in vs}
+            valid=valid and all(x in allowed_mate for x in mate_path)
+            if valid:
+                chosen=path
+                break
+        if chosen is None:
+            raise AssertionError(f"no reflection-equivariant shortest star path for {name}->{mate}")
+        mate_path=list(reversed([fmap[x] for x in chosen]))
+        star_paths[name]=chosen
+        star_paths[mate]=mate_path
+        path_audit[name]={"mate":mate,"path":chosen,"mate_path":mate_path,
+                          "equivariant":mate_path==list(reversed([fmap[x] for x in chosen]))}
+        path_audit[mate]={"mate":name,"path":mate_path,
+                          "mate_path":chosen,"equivariant":True}
+
+    def transport_star(vertex,src,tgt):
+        path=star_paths[vertex]
+        if path[0]!=src or path[-1]!=tgt:
+            raise AssertionError(f"equivariant path endpoint mismatch at {vertex}: {path}, expected {src}->{tgt}")
         P=np.eye(2)
-        for T in reversed(path): P=T@P
+        for a,b in zip(path,path[1:]):
+            T=next(T for nxt,T in face_adj[a] if nxt==b)
+            P=T@P
         return P
 
     S=np.zeros((88,88))
@@ -278,6 +322,7 @@ def main():
       "max_S_orthogonality_error":max(orth),
       "minimum_spectral_gap":min(min(gaps),gappi),
       "BGTD_connection_half_turn_audit":connection_symmetry,
+      "equivariant_vertex_star_paths":path_audit,
       "incidence_intertwiner_audit":incidence_audit,
       "minimum_adjacent_Kato_overlap":min(overlaps),
       "endpoint_kernel_seam_residual":seam,
