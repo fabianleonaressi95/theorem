@@ -301,3 +301,32 @@ Thus the three Fourier 2-planes are canonical in the *label module*, but cannot 
 - **OPEN:** an explicit cubical-Hodge-closure to BBGN exterior-fibre intertwiner, torsion preservation/covariance on that identified subspace, and a torsion singular-spectrum split that canonically selects the four rotation planes.
 
 The construction is therefore a local seven-fibre chain map plus an exact internal (C_7) transport, not yet a full geometric equivalence.
+
+## 11. Exact dimension obstruction to simultaneous Singer, Hodge, and pole-exchange symmetry
+
+The exact joint spectrum already computed on the 16-dimensional Hodge-Krylov closure has, in **each** pole-exchange parity,
+[
+dim K_{6,pm}=1,quad
+dim K_{8,pm}=3,quad
+dim K_{10,pm}=3,quad
+dim K_{12,pm}=1.
+]
+The labelled seven-sector module in either exchange parity is the real regular representation
+[
+mathbb R^7=mathbf 1oplus V_1oplus V_2oplus V_3,
+qquad dim V_k=2,
+]
+where the three (V_k) are pairwise non-isomorphic real irreducible representations of (C_7).
+
+Suppose an injective label-retaining map embeds this (mathbb R^7) into each exchange-parity sector of (K), and suppose its Singer action commutes with both the standard (Delta_2) and pole exchange. Commutation with pole exchange makes each parity sector invariant. Commutation with (Delta_2) then forces every (V_k) to lie in a single (Delta_2)-eigenspace (the three eigenvalues are distinct across the joint eigenspace decomposition). The one-dimensional eigenspaces at eigenvalues 6 and 12 cannot contain a two-dimensional irreducible. Each three-dimensional eigenspace at eigenvalues 8 and 10 can contain at most one such irreducible, since two distinct two-dimensional irreducibles would require dimension at least four. Thus at most two of (V_1,V_2,V_3) can occur, whereas all three are required.
+
+Equivalently, the exact capacity count in either parity is
+[
+leftlfloorrac12ightfloor+
+leftlfloorrac32ightfloor+
+leftlfloorrac32ightfloor+
+leftlfloorrac12ightfloor=2<3.
+]
+Therefore no such injective, exchange-compatible, standard-Hodge-commuting embedding of the full seven-label regular module exists in either parity.
+
+**Status: EXACT_DIMENSION_OBSTRUCTION**, conditional on the stated simultaneous intertwining requirements and on retaining all seven labels injectively in each exchange parity. This is not a no-go for a torsion-modified Hodge operator, for a quotient that discards some label modes, or for a construction in which the Singer action fails to commute with pole exchange. In particular, it does not rule out BBGN torsion coupling the even and odd sectors; it identifies exactly which compatibility requirement must be relaxed or modified.
