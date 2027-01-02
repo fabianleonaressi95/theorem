@@ -222,8 +222,8 @@ def audit():
     assert krylov_gram * d_singer_hodge == d_singer_hodge.T * krylov_gram
     assert d_singer_hodge != d_restricted
     reynolds_correction = d_singer_hodge - d_restricted
-    # These are operator matrices in the Krylov basis. Compute their
-    # eigenvalues directly; G-self-adjointness guarantees a real spectrum.
+    # The matrices are operators in the Krylov basis; use their operator
+    # trace and rank directly, with self-adjointness checked in the G metric.
     correction_charpoly = sp.factor(reynolds_correction.charpoly().as_expr())
     correction_trace = sp.trace(reynolds_correction)
     correction_rank = reynolds_correction.rank()
