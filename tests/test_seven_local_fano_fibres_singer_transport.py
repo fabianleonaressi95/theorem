@@ -26,6 +26,20 @@ class TestSevenLocalFanoFibresSingerTransport(unittest.TestCase):
             exterior["status"],
             "EXACT_OBSTRUCTION_TO_NAIVE_16D_EXTERIOR_MONOMIAL_INTERTWINER"
         )
+        torsion_bridge = result["exchange_odd_BBGN_torsion_Krylov_bridge_candidate"]
+        self.assertEqual(torsion_bridge["offsets_used"], 8)
+        self.assertEqual(torsion_bridge["seven_Fano_label_seed_closure_rank"], 14)
+        self.assertEqual(torsion_bridge["rank_profile_with_eight_offsets"], [8, 16, 16, 16, 16, 16])
+        self.assertEqual(torsion_bridge["K_tau_Krylov_closure_dimension"], 16)
+        self.assertTrue(torsion_bridge["K_tau_invariant"])
+        self.assertTrue(torsion_bridge["exterior_exchange_is_involution"])
+        self.assertTrue(torsion_bridge["K_tau_anticommutes_with_exterior_exchange"])
+        self.assertEqual(torsion_bridge["seed_exchange_parity"], "odd")
+        self.assertEqual(torsion_bridge["closure_exchange_parity"], "odd")
+        self.assertEqual(
+            torsion_bridge["status"],
+            "EXACT_16D_TORSION_INVARIANT_CLOSURE_WITH_EIGHT_OFFSETS_NOT_YET_FANO_INTERTWINER"
+        )
         fourier = result["polar_C7_real_Fourier_decomposition"]
         self.assertEqual(sum(fourier["dimensions"].values()), 7)
         self.assertEqual(fourier["projector_ranks_from_real_C7_representation"], [1, 2, 2, 2])
