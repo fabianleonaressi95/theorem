@@ -377,7 +377,7 @@ M B_1(ab,b,1)^t=(b,ab,1)^t
 M B_2(a,ba,1)^t=(ba,a,1)^t
 =(a'b',b',1)^t=B'_1,
 \\]
-\\[M C_3(ab,ba,1)^t=(ba,ab,1)^t
+\\[\nM C_3(ab,ba,1)^t=(ba,ab,1)^t
 =(a'b',b'a',1)^t=C'_3.
 \]
 Qui \(a'=b\), \(b'=a\); l'ordine dei fattori è stato mantenuto in ogni uguaglianza. Le intersezioni della costruzione sono quindi equivarianti rispetto a questa permutazione.
