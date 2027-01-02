@@ -318,3 +318,88 @@ r' = \mu r\lambda,
 mentre il trasporto coerente di punto e retta dà \(l'x'=lx\). Questo è un dato sufficiente per formulare il problema di gluing, ma non per dichiarare costruito un fibrato canonico: occorre specificare il gruppo strutturale e le funzioni di transizione indotte dalle normalizzazioni geometriche effettivamente realizzate.
 
 La prossima verifica non è quindi una classificazione astratta di \(S_6\), ma il calcolo esplicito dei generatori del gruppo di automorfismi del diagramma d'incidenza adottato in 01G/01H.
+
+
+## 10. GEOM-NARESSI-02B.5 — Una permutazione geometrica esplicita: scambio dei due assi coordinati
+
+Il dossier 01H fissa le due terne iniziali
+\[
+(A_1,B_3,C_2),\qquad (A_2,B_3,C_1),
+\]
+con
+\[
+C_2=(a,1,1)^t,\qquad C_1=(1,b,1)^t.
+\]
+Questo consente ora di realizzare geometricamente, e non solo formalmente, lo scambio dei parametri di §8.1.
+
+### Teorema 02B.5 — Scambio coordinato e scambio delle due terne
+
+Sia
+\[
+M=\begin{pmatrix}
+0&1&0\\
+1&0&0\\
+0&0&1
+\end{pmatrix}\in GL_3(K).
+\]
+La collineazione \(T_M:x\mapsto Mx\) induce
+\[
+A_1\leftrightarrow A_2,\qquad
+A_3\mapsto A_3,\qquad B_3\mapsto B_3,
+\]
+e scambia i due punti parametrici secondo
+\[
+M C_2(a)=(1,a,1)^t=C_1(b'),\quad b'=a,
+\]
+\[
+M C_1(b)=(b,1,1)^t=C_2(a'),\quad a'=b.
+\]
+Pertanto la configurazione trasformata è nuovamente nella carta normalizzata del §1 con
+\[
+(a',b')=(b,a).
+\]
+
+**Dimostrazione.** Le immagini dei quattro punti di riferimento sono quelle indicate per moltiplicazione matriciale. Le immagini dei punti parametrici sono
+\[
+M(a,1,1)^t=(1,a,1)^t,\qquad
+M(1,b,1)^t=(b,1,1)^t.
+\]
+Sono precisamente i rappresentanti normalizzati di \(C_1(b')\) e \(C_2(a')\), con \(b'=a\) e \(a'=b\). La matrice è involutiva, dunque la rinormalizzazione è già esatta e non richiede ulteriori riscalamenti. \(\square\)
+
+### Controllo delle intersezioni derivate
+
+La verifica non si ferma ai sei punti iniziali. Applicando \(M\) ai punti derivati:
+\[
+M B_1(ab,b,1)^t=(b,ab,1)^t
+=(a'b',b',1)^t=B'_1,
+\]
+\[
+M B_2(a,ba,1)^t=(ba,a,1)^t
+=(a',b'a',1)^t=B'_2,
+\]
+\[
+M C_3(ab,ba,1)^t=(ba,ab,1)^t
+=(a'b',b'a',1)^t=C'_3.
+\]
+Qui \(a'=b\), \(b'=a\); l'ordine dei fattori è stato mantenuto in ogni uguaglianza. Le intersezioni della costruzione sono quindi equivarianti rispetto a questa permutazione.
+
+### Legge sul residuo
+
+Nella carta trasformata:
+\[
+\begin{aligned}
+\Delta'_P
+&=a'b'-b'a'\\
+&=ba-ab\\
+&=-\Delta_P(a,b).
+\end{aligned}
+\]
+Quindi questa specifica collineazione realizza davvero lo scambio geometrico dei parametri e inverte il rappresentante del difetto. La sua nullità resta invariata. In caratteristica 2 il segno è indistinguibile, come già osservato in §8.1.
+
+### Portata esatta del risultato
+
+- **PROVED:** la matrice coordinata \(M\) induce lo scambio geometrico \(A_1\leftrightarrow A_2\), \(C_2\leftrightarrow C_1\), mantenendo \(A_3,B_3\).
+- **PROVED:** la rinormalizzazione dà esattamente \((a',b')=(b,a)\).
+- **PROVED:** anche \(B_1,B_2,C_3\) sono trasportati nei punti derivati della configurazione rinormalizzata.
+- **EXACT_IDENTITY:** \(\Delta'_P=-\Delta_P\), senza ipotesi di commutatività.
+- **OPEN:** classificazione dell'intero gruppo di automorfismi del diagramma d'incidenza e determinazione degli altri generatori; questa singola involuzione non autorizza a concludere che tutto \(S_6\) agisca sulla carta normalizzata.
