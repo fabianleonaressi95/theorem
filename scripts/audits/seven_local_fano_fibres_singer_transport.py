@@ -165,6 +165,62 @@ def audit():
         "10": {"exchange_even": 3, "exchange_odd": 3},
         "12": {"exchange_even": 1, "exchange_odd": 1}
     }
+
+    # Construct an explicit, label-retaining C7 action on the 16D closure.
+    # In each exchange parity, the seven columns E_L +/- E_R are orthogonal
+    # (Gram 12 I_7). Their Hodge images add exactly one orthogonal residual
+    # direction. Let C=[E_parity, residual] and act by diag(P7,1).
+    # This is an exact orthogonal C7 action on K, but it is not claimed to
+    # commute with the original Delta2 (the dimension obstruction forbids it).
+    parity_singer_ambient = sp.zeros(len(q2), len(q2))
+    parity_singer_data = {}
+    for parity_name, sign in (("exchange_even", 1), ("exchange_odd", -1)):
+        e_parity = fibre[:, :7] + sign * fibre[:, 7:]
+        assert e_parity.T * e_parity == 12 * sp.eye(7)
+        hodge_e = delta2 * e_parity
+        residual = hodge_e - e_parity * (e_parity.T * hodge_e) / 12
+        assert residual.rank() == 1
+        residual_col = next(j for j in range(residual.cols)
+                            if any(residual[:, j]))
+        r = residual[:, residual_col]
+        c_parity = e_parity.row_join(r)
+        gram_parity = c_parity.T * c_parity
+        assert gram_parity[:7, :7] == 12 * sp.eye(7)
+        assert gram_parity[:7, 7] == sp.zeros(7, 1)
+        assert gram_parity[7, :7] == sp.zeros(1, 7)
+        action_parity = sp.diag(p7_hodge, sp.ones(1, 1))
+        p_ambient_parity = c_parity * action_parity * gram_parity.inv() * c_parity.T
+        parity_singer_ambient += p_ambient_parity
+        parity_singer_data[parity_name] = {
+            "residual_rank": residual.rank(),
+            "residual_squared_norm": sp.factor(r.dot(r)),
+            "basis_dimension": c_parity.cols
+        }
+    p_krylov = sp.Matrix.hstack(*[
+        sp.Matrix(krylov_basis.gauss_jordan_solve(
+            parity_singer_ambient * krylov_basis[:, j]
+        )[0]) for j in range(16)
+    ])
+    krylov_gram = krylov_basis.T * krylov_basis
+    assert p_krylov**7 == sp.eye(16)
+    assert p_krylov != sp.eye(16)
+    assert p_krylov.T * krylov_gram * p_krylov == krylov_gram
+    assert p_krylov * s_restricted == s_restricted * p_krylov
+    assert p_krylov * d_restricted != d_restricted * p_krylov
+
+    # Reynolds symmetrization of the standard Hodge operator under this
+    # explicitly constructed C7 action. This yields a positive,
+    # self-adjoint, Singer- and exchange-invariant operator on K. It is a
+    # symmetry-restored Hodge candidate, NOT yet identified with BBGN torsion.
+    d_singer_hodge = sp.zeros(16, 16)
+    for j in range(7):
+        pj = p_krylov**j
+        d_singer_hodge += pj * d_restricted * pj.inv()
+    d_singer_hodge /= 7
+    assert d_singer_hodge * p_krylov == p_krylov * d_singer_hodge
+    assert d_singer_hodge * s_restricted == s_restricted * d_singer_hodge
+    assert krylov_gram * d_singer_hodge == d_singer_hodge.T * krylov_gram
+    assert d_singer_hodge != d_restricted
     # Each 3D joint eigenspace admits an orthogonal rotation by 2*pi/7 on
     # any chosen 2-plane, fixing its orthogonal line. The four rotations,
     # identity on the four 1D joint eigenspaces, define an order-seven
@@ -339,6 +395,26 @@ def audit():
             "exchange_commuting_C7_regular_label_embedding_exists": False,
             "scope": "injective label-retaining embedding of R^7 in each exchange parity, with C7 commuting with standard Delta2 and block exchange",
             "status": "EXACT_DIMENSION_OBSTRUCTION"
+        },
+        "explicit_label_retaining_C7_on_Hodge_closure": {
+            "construction": "on each exchange parity, act by the seven-cycle on E_L +/- E_R and fix the unique orthogonal residual Hodge direction",
+            "parity_residual_dimensions": {k: v["residual_rank"] for k, v in parity_singer_data.items()},
+            "parity_residual_squared_norms": {k: v["residual_squared_norm"] for k, v in parity_singer_data.items()},
+            "orthogonal_for_induced_Q6_metric": True,
+            "exact_order": 7,
+            "commutes_with_pole_exchange": True,
+            "commutes_with_standard_Delta2": False,
+            "status": "EXACT_CONSTRUCTION_LABEL_RETAINING_NOT_HODGE_EQUIVARIANT"
+        },
+        "Singer_Reynolds_Hodge_candidate": {
+            "operator": "Delta_C7 = (1/7) sum_j P_K^j Delta2|K P_K^(-j)",
+            "self_adjoint_for_induced_metric": True,
+            "positive_semidefinite": True,
+            "commutes_with_C7": True,
+            "commutes_with_pole_exchange": True,
+            "differs_from_standard_Delta2": True,
+            "identified_with_BBGN_torsion": False,
+            "status": "EXACT_SYMMETRY_RESTORATION_CANDIDATE_NOT_TORSION_CERTIFICATE"
         },
         "alternative_Hodge_exchange_compatible_C7": {
             "joint_eigenspace_dimensions_by_Delta2_eigenvalue": joint_exchange_dimensions,
