@@ -160,3 +160,94 @@ L'ordine dei fattori è mantenuto: (d_1^{-1}d_1ab=ab) e (d_2^{-1}d_2ba=ba). Non 
 - **OPEN:** la legge d'azione sui parametri (a,b) quando si riporta una configurazione trasformata alla forma normalizzata iniziale; le permutazioni dei sei punti e i generatori proiettivi che cambiano la normalizzazione richiedono calcoli separati. Non si conclude ancora che esista un tensore canonico del difetto o un fibrato associato già identificato.
 
 La convenzione destra adottata deve essere confrontata riga per riga con le convenzioni dei dossier 01G/01H prima di estendere automaticamente i risultati a tutte le loro formule di costruzione. Le identità qui dimostrate sono autonome una volta assunti i rappresentanti e la formula (C_3=(ab,ba,1)^t).
+
+
+## 8. GEOM-NARESSI-02B.3 — Simmetrie algebriche del residuo
+
+Poniamo
+\[
+\Delta(a,b)=ab-ba.
+\]
+In questa sezione si classificano tre operazioni algebriche sui parametri. È essenziale distinguere tali operazioni da una permutazione geometrica dei sei punti: l'identificazione fra le due richiede una verifica della costruzione d'incidenza e della rinormalizzazione.
+
+### 8.1 Scambio dei parametri
+
+Per l'involuzione algebrica \(\tau(a,b)=(b,a)\),
+\[
+\Delta(\tau(a,b))=ba-ab=-\Delta(a,b).
+\]
+Quindi lo scambio dei due parametri inverte il residuo. In caratteristica diversa da 2, se \(\Delta\ne0\), il residuo è distinto dal suo opposto. In caratteristica 2, invece, \(-\Delta=\Delta\), perciò il segno non distingue le due configurazioni.
+
+**Stato:** PROVED come identità algebrica. OPEN quanto all'identificazione di \(\tau\) con una specifica permutazione dei punti della configurazione geometrica di Pappo.
+
+### 8.2 Coniugazione interna simultanea
+
+Sia \(u\in K^\times\) e si ponga
+\[
+a'=uau^{-1},\qquad b'=ubu^{-1}.
+\]
+Allora
+\[
+\begin{aligned}
+\Delta(a',b')
+&=(uau^{-1})(ubu^{-1})-(ubu^{-1})(uau^{-1})\\
+&=u(ab-ba)u^{-1}\\
+&=u\Delta(a,b)u^{-1}.
+\end{aligned}
+\]
+La nullità è preservata e il residuo si trasforma per coniugazione interna. Non è in generale invariato come elemento di \(K\), salvo che \(u\) commuti con \(\Delta\).
+
+**Stato:** PROVED come identità algebrica per ogni corpo con divisione.
+
+### 8.3 Anti-automorfismi e inversione dell'ordine
+
+Sia \(\varphi:K\to K\) un anti-automorfismo, cioè
+\[
+\varphi(xy)=\varphi(y)\varphi(x),\qquad
+\varphi(x-y)=\varphi(x)-\varphi(y).
+\]
+Applicandolo al residuo:
+\[
+\begin{aligned}
+\varphi(\Delta(a,b))
+&=\varphi(ab)-\varphi(ba)\\
+&=\varphi(b)\varphi(a)-\varphi(a)\varphi(b)\\
+&=-\Delta(\varphi(a),\varphi(b)).
+\end{aligned}
+\]
+L'anti-automorfismo inverte dunque l'ordine del commutatore. Anche qui la nullità è preservata.
+
+Per i quaternioni di Hamilton, la coniugazione quaternionica \(q\mapsto\bar q\) è un anti-automorfismo. Con \(a=i\), \(b=j\):
+\[
+\Delta(i,j)=2k,\qquad
+\Delta(\bar i,\bar j)=\Delta(-i,-j)=2k,
+\]
+mentre
+\[
+\overline{\Delta(i,j)}=-2k
+=-\Delta(\bar i,\bar j).
+\]
+Questo esempio rende visibile la distinzione tra applicare l'anti-automorfismo al valore del residuo e ricalcolare il residuo sugli argomenti trasformati.
+
+**Stato:** PROVED per ogni anti-automorfismo; EXACT_CERTIFICATE per il test quaternionico.
+
+### 8.4 Tabella delle leggi
+
+| Operazione sui parametri | Legge del residuo | Effetto sulla nullità |
+|---|---|---|
+| Scambio \(a\leftrightarrow b\) | \(\Delta'=-\Delta\) | preservata |
+| Coniugazione simultanea per \(u\) | \(\Delta'=u\Delta u^{-1}\) | preservata |
+| Anti-automorfismo \(\varphi\) | \(\varphi(\Delta)=-\Delta(\varphi(a),\varphi(b))\) | preservata |
+
+### 8.5 Limite geometrico e compito successivo
+
+Le identità sopra sono dimostrate nell'algebra dei parametri e non autorizzano ancora a dire che:
+1. lo scambio \(a\leftrightarrow b\) sia indotto da uno specifico elemento del gruppo di permutazioni della configurazione di Pappo;
+2. la coniugazione interna sia sempre una collineazione del piano coordinatizzato nella convenzione destra adottata;
+3. un anti-automorfismo definisca automaticamente una collineazione anziché, eventualmente, una correlazione o una dualità.
+
+Per chiudere questo punto occorre partire dai sei punti etichettati, applicare una permutazione concreta, ricostruire le intersezioni e normalizzare nuovamente la configurazione. Solo il confronto finale dei nuovi parametri con \((a,b)\) stabilirà quale delle leggi precedenti è geometricamente realizzata.
+
+- **PROVED:** le tre identità algebriche e la preservazione della nullità.
+- **EXACT_CERTIFICATE:** il test \(\mathbb H\), \(a=i,b=j\).
+- **OPEN:** realizzazione delle operazioni mediante permutazioni/dualità geometriche e classificazione del sottogruppo che agisce sul residuo.
