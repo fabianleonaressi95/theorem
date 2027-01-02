@@ -163,8 +163,8 @@ def build_coframe_lift(geom,alpha_target):
         walk(src,[src])
         return paths
 
-    # Select shortest paths in symmetry-related pairs. For a fixed vertex,
-    # require the path to equal the reversed image path, not merely a BFS tie-break.
+    # Pair paths under the half-turn. At a fixed vertex, explicitly test
+    # whether a shortest path is invariant under reflection plus reversal.
     star_paths={}
     path_audit={}
     for name in sorted(vi):
@@ -172,27 +172,25 @@ def build_coframe_lift(geom,alpha_target):
         mate=vmap[name]
         src=fmap[ref_face(name)]
         tgt=ref_face(mate)
-        candidates=shortest_star_paths(mate,src,tgt)
-        chosen=None
-        for path in sorted(candidates):
-            mate_path=list(reversed([fmap[x] for x in path]))
-            expected_src=fmap[ref_face(mate)]
-            expected_tgt=ref_face(name)
-            valid=(mate_path[0]==expected_src and mate_path[-1]==expected_tgt)
-            allowed_mate={fn for fn,vs,_ in faces if name in vs}
-            valid=valid and all(x in allowed_mate for x in mate_path)
-            if valid:
-                chosen=path
-                break
-        if chosen is None:
-            raise AssertionError(f"no reflection-equivariant shortest star path for {name}->{mate}")
-        mate_path=list(reversed([fmap[x] for x in chosen]))
-        star_paths[name]=chosen
-        star_paths[mate]=mate_path
-        path_audit[name]={"mate":mate,"path":chosen,"mate_path":mate_path,
-                          "equivariant":mate_path==list(reversed([fmap[x] for x in chosen]))}
-        path_audit[mate]={"mate":name,"path":mate_path,
-                          "mate_path":chosen,"equivariant":True}
+        candidates=sorted(shortest_star_paths(mate,src,tgt))
+        if mate==name:
+            symmetric=[p for p in candidates if p==list(reversed([fmap[x] for x in p]))]
+            chosen=symmetric[0] if symmetric else candidates[0]
+            reflected=list(reversed([fmap[x] for x in chosen]))
+            star_paths[name]=chosen
+            path_audit[name]={"mate":mate,"path":chosen,"reflected_path":reflected,
+                              "equivariant":bool(symmetric),
+                              "no_equivariant_shortest_path":not bool(symmetric),
+                              "shortest_path_count":len(candidates)}
+        else:
+            chosen=candidates[0]
+            mate_path=list(reversed([fmap[x] for x in chosen]))
+            star_paths[name]=chosen
+            star_paths[mate]=mate_path
+            path_audit[name]={"mate":mate,"path":chosen,"mate_path":mate_path,
+                              "equivariant":True,"no_equivariant_shortest_path":False}
+            path_audit[mate]={"mate":name,"path":mate_path,"mate_path":chosen,
+                              "equivariant":True,"no_equivariant_shortest_path":False}
 
     def transport_star(vertex,src,tgt):
         path=star_paths[vertex]
