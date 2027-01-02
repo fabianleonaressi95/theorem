@@ -7,6 +7,13 @@ class TestSevenLocalFanoFibresSingerTransport(unittest.TestCase):
         result = audit()
         self.assertEqual(result["status"], "PASS")
         self.assertEqual(result["local_fibres"], 7)
+        polar_symbol = result["direction_only_polar_symbol"]
+        self.assertEqual(polar_symbol["image_rank"], 2)
+        self.assertEqual(polar_symbol["kernel_dimension"], 12)
+        self.assertEqual(
+            polar_symbol["status"],
+            "EXACT_OBSTRUCTION_TO_DIRECTION_ONLY_IDENTIFICATION"
+        )
         self.assertTrue(result["singer_transport"]["seventh_power_identity"])
         self.assertEqual(result["singer_transport"]["T386_7_weighted_action"], "EXACT_CERTIFICATE")
         self.assertEqual(result["singer_transport"]["weighted_chain_intertwining_identities"], 2)
