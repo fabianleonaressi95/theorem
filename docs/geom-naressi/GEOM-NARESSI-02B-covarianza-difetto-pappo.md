@@ -402,3 +402,29 @@ Quindi questa specifica collineazione realizza davvero lo scambio geometrico dei
 - **PROVED:** anche \(B_1,B_2,C_3\) sono trasportati nei punti derivati della configurazione rinormalizzata.
 - **EXACT_IDENTITY:** \(\Delta'_P=-\Delta_P\), senza ipotesi di commutatività.
 - **OPEN:** classificazione dell'intero gruppo di automorfismi del diagramma d'incidenza e determinazione degli altri generatori; questa singola involuzione non autorizza a concludere che tutto \(S_6\) agisca sulla carta normalizzata.
+
+
+## 10. Correzione critica — la carta di §1 è degenere come configurazione di Pappo
+
+L'audit GEOM-NARESSI-02C ha rilevato che le due terne iniziali di §1 sono
+\[
+(A_1,B_3,C_2)\subset A_1B_3,\qquad
+(A_2,B_3,C_1)\subset A_2B_3.
+\]
+Le rette portanti condividono \(B_3\), il loro punto d'intersezione. Le due terne non sono disgiunte: la configurazione contiene cinque punti distinti, non sei.
+
+Di conseguenza, le sezioni 1–9 di questo dossier dimostrano proprietà del residuo di una costruzione d'incidenza **degenere**, non la covarianza del difetto di una configurazione classica di Pappo a sei punti. Il calcolo
+\[
+\Delta_{\mathrm{deg}}(a,b)=ab-ba
+\]
+e il witness quaternionico \(2k\ne0\) restano esatti come calcoli della costruzione scritta, ma non costituiscono da soli un certificato di non-pappianità.
+
+La legge di rappresentante \(r'=\mu r\lambda\) e l'invarianza della valutazione quando punto e retta sono trasportati insieme restano fatti algebrici corretti per una valutazione lineare fissata; non riparano la degenerazione della configurazione di partenza e non trasformano \(\Delta_{\mathrm{deg}}\) in un invariante canonico del teorema di Pappo.
+
+**Stato corretto:**
+- **PROVED:** degenerazione a cinque punti della configurazione §1.
+- **PROVED:** formula della valutazione finale \(ab-ba\) nella carta fissata.
+- **EXACT_CERTIFICATE:** specializzazione quaternionica \(2k\ne0\) per la costruzione degenere.
+- **OPEN:** una derivazione del residuo su una configurazione classica non degenere con sei punti distinti su due rette distinte.
+
+Vedere GEOM-NARESSI-02C e lo script audit_naressi_02c_pappus_degeneracy.py.
