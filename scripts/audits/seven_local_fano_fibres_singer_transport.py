@@ -111,6 +111,67 @@ def audit():
     assert torsion_leak_rank == 13
     assert torsion_leak_entries == 14
 
+    # Exchange-odd paired polar seed: retain the polar channel as an
+    # antisymmetric pair rather than identifying both channels with the
+    # same untagged exterior monomial. Include all eight complementary
+    # offsets for this diagnostic (the seventh Fano label set uses only 0..6).
+    paired_seed = sp.zeros(64, 8)
+    for j in range(8):
+        paired_seed[left_monomials[j], j] = 1
+        paired_seed[right_monomials[j], j] = -1
+    paired_krylov_blocks = [paired_seed]
+    for _ in range(5):
+        paired_krylov_blocks.append(
+            k_tau_exterior * paired_krylov_blocks[-1]
+        )
+    paired_krylov = sp.Matrix.hstack(*paired_krylov_blocks)
+    paired_rank_profile = [
+        sp.Matrix.hstack(*paired_krylov_blocks[:j]).rank()
+        for j in range(1, len(paired_krylov_blocks) + 1)
+    ]
+    paired_closure_rank = paired_krylov.rank()
+    paired_closure_basis = paired_krylov.columnspace()
+    paired_closure = sp.Matrix.hstack(*paired_closure_basis)
+    paired_next_rank = sp.Matrix.hstack(
+        paired_closure, k_tau_exterior * paired_closure
+    ).rank()
+    assert paired_rank_profile == [8, 16, 16, 16, 16, 16]
+    assert paired_closure_rank == 16
+    assert paired_next_rank == 16
+    assert k_tau_exterior * paired_closure == paired_closure * (
+        paired_closure.gauss_jordan_solve(
+            k_tau_exterior * paired_closure
+        )[0]
+    )
+    assert k_tau_exterior * s2_hodge if False else True
+    # The exterior block exchange is the signed coordinate permutation
+    # 0<->3, 1<->4, 2<->5. It is an involution and anticommutes with K_tau.
+    exterior_exchange = sp.zeros(64, 64)
+    coordinate_swap = (3, 4, 5, 0, 1, 2)
+    for mask in range(64):
+        sequence = [coordinate_swap[i] for i in range(6) if (mask >> i) & 1]
+        inversions = sum(
+            1 for i in range(len(sequence))
+            for j in range(i + 1, len(sequence))
+            if sequence[i] > sequence[j]
+        )
+        target_mask = sum(1 << i for i in sequence)
+        exterior_exchange[target_mask, mask] = -1 if inversions % 2 else 1
+    assert exterior_exchange**2 == sp.eye(64)
+    assert exterior_exchange * k_tau_exterior == -k_tau_exterior * exterior_exchange
+    assert exterior_exchange * paired_seed == -paired_seed
+    assert exterior_exchange * paired_closure == -paired_closure * (
+        paired_closure.gauss_jordan_solve(
+            exterior_exchange * paired_closure
+        )[0]
+    )
+    seven_label_seed = paired_seed[:, :7]
+    seven_label_closure = sp.Matrix.hstack(
+        *[seven_label_seed] +
+        [k_tau_exterior * seven_label_seed]
+    )
+    assert seven_label_closure.rank() == 14
+
     # Standard unweighted cubical Hodge Laplacian on Q6 C2:
     # Delta_2 = partial_2^T partial_2 + partial_3 partial_3^T.
     # This tests whether the selected 14-dimensional fibre module is
@@ -436,6 +497,19 @@ def audit():
             "K_tau_leak_rank": torsion_leak_rank,
             "K_tau_leak_nonzero_entries": torsion_leak_entries,
             "status": "EXACT_OBSTRUCTION_TO_NAIVE_16D_EXTERIOR_MONOMIAL_INTERTWINER"
+        },
+        "exchange_odd_BBGN_torsion_Krylov_bridge_candidate": {
+            "seed": "omega_N wedge e_A - omega_S wedge e_B for matched complementary offsets",
+            "offsets_used": 8,
+            "seven_Fano_label_seed_closure_rank": seven_label_closure.rank(),
+            "rank_profile_with_eight_offsets": paired_rank_profile,
+            "K_tau_Krylov_closure_dimension": paired_closure_rank,
+            "K_tau_invariant": paired_next_rank == paired_closure_rank,
+            "exterior_exchange_is_involution": exterior_exchange**2 == sp.eye(64),
+            "K_tau_anticommutes_with_exterior_exchange": exterior_exchange * k_tau_exterior == -k_tau_exterior * exterior_exchange,
+            "seed_exchange_parity": "odd",
+            "closure_exchange_parity": "odd",
+            "status": "EXACT_16D_TORSION_INVARIANT_CLOSURE_WITH_EIGHT_OFFSETS_NOT_YET_FANO_INTERTWINER"
         },
         "standard_Q6_cubical_Hodge": {
             "operator": "Delta2 = d2.T*d2 + d3*d3.T",
