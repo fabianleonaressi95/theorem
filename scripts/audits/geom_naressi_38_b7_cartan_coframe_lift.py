@@ -200,6 +200,8 @@ def main():
     te=np.zeros(21); te[:7]=0.25
     ta=np.zeros(21); ta[7:14]=0.25; ta[14:21]=-0.25
     cov=[]; invol=[]; orth=[]; seams=[]; overlaps=[]; gaps=[]
+    block_cov={f"{a}{b}":[] for a in range(3) for b in range(3)}
+    block_slices=[slice(0,18),slice(18,60),slice(60,88)]
     V0,_=zero_frame(operator_at(geom,alpha_at(base,te,ta,0.0)))
     W=V0.copy()
     S0=None
@@ -209,7 +211,11 @@ def main():
         a1=alpha_at(base,te,ta,th+math.pi)
         H0=operator_at(geom,a0); H1=operator_at(geom,a1)
         S=build_coframe_lift(geom,a1)
-        cov.append(float(np.linalg.norm(S@H0@S.T-H1,ord="fro")))
+        residual=S@H0@S.T-H1
+        cov.append(float(np.linalg.norm(residual,ord="fro")))
+        for a in range(3):
+            for b in range(3):
+                block_cov[f"{a}{b}"].append(float(np.linalg.norm(residual[block_slices[a],block_slices[b]],ord="fro")))
         S_reverse=build_coframe_lift(geom,a0)
         invol.append(float(np.linalg.norm(S_reverse@S-np.eye(88),ord="fro")))
         orth.append(float(np.linalg.norm(S.T@S-np.eye(88),ord="fro")))
@@ -229,6 +235,7 @@ def main():
       "status":"NUMERIC diagnostic; coframe action derived from stalk reference frames and BGTD transport",
       "lift":"C0/C1/C2 induced embedded coframe coordinate maps F_target^T R F_source",
       "max_family_covariance_frobenius":max(cov),
+      "max_covariance_by_C0_C1_C2_block":{k:max(v) for k,v in block_cov.items()},
       "min_family_covariance_frobenius":min(cov),
       "max_S_reverse_composition_error":max(invol),
       "max_S_orthogonality_error":max(orth),
@@ -254,5 +261,6 @@ def main():
     print("seam residual:",seam,"A orth:",Aorth,"A invol:",Ainvol)
     print("A eigenvalues:",result["induced_eigenvalues_real_imag"])
     print("BGTD half-turn connection residual:",connection_symmetry["max_abs_wrapped_residual"])
+    print("max covariance by (C0,C1,C2) block:",result["max_covariance_by_C0_C1_C2_block"])
 
 if __name__=="__main__":main()
