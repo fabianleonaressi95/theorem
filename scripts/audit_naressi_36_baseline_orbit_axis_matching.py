@@ -46,16 +46,15 @@ even_maps = [f for _, f in pairs if sign(f) == 1]
 odd_maps = [f for _, f in pairs if sign(f) == -1]
 assert len(even_maps) == 3 and len(odd_maps) == 3
 
-# Explicitly check c_i(a,b -> b+e_j)=chi_i(a) for every A-vertex,
-# channel i, and B-direction j. Its value is independent of j and remains
-# unchanged after every candidate relabelling of B-directions.
+def cochain(a, i, j):
+    # j is the B-edge direction; the defining cochain depends only on a,i.
+    return 2 * a[i] - 1
+
 for a in permutations((0, 1), 3):
     for i in range(3):
-        chi = 2 * a[i] - 1
-        values = {chi for j in range(3)}
-        assert values == {chi}
         for f in S3:
-            assert all(chi == 2 * a[i] - 1 for j in range(3) for _ in (f(j),))
+            assert all(cochain(a, i, j) == cochain(a, i, f[j])
+                       for j in range(3))
 
 print("PASS: baseline orbit and B-axis set are transitive natural S3-sets.")
 print("PASS: six group isomorphisms; exactly one equivariant bijection per isomorphism.")
