@@ -1,0 +1,34 @@
+name: GEOM-NARESSI-38 B7 Cartan coframe lift
+
+on:
+  push:
+    paths:
+      - "scripts/audits/geom_naressi_38_b7_cartan_coframe_lift.py"
+      - "tests/test_geom_naressi_38_b7_cartan_coframe_lift.py"
+      - "scripts/audits/geom_naressi_36_b7_kato_audit.py"
+      - "scripts/audits/b7_covariant_cartan_sheaf_connection.py"
+      - "scripts/audits/b7_bgtd_sheaf_torsion_bridge.py"
+      - "scripts/audits/b7_intrinsic_sheaf_exact_verify.py"
+      - "scripts/audits/q6_b7_bgtd_connection_spectrum.py"
+      - ".github/workflows/geom-naressi-38-b7-cartan-coframe-lift.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/geom_naressi_38_b7_cartan_coframe_lift.py"
+      - "tests/test_geom_naressi_38_b7_cartan_coframe_lift.py"
+      - "scripts/audits/geom_naressi_36_b7_kato_audit.py"
+      - "scripts/audits/b7_covariant_cartan_sheaf_connection.py"
+      - "scripts/audits/b7_bgtd_sheaf_torsion_bridge.py"
+      - "scripts/audits/b7_intrinsic_sheaf_exact_verify.py"
+      - "scripts/audits/q6_b7_bgtd_connection_spectrum.py"
+      - ".github/workflows/geom-naressi-38-b7-cartan-coframe-lift.yml"
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install numpy pytest
+      - run: python scripts/audits/geom_naressi_38_b7_cartan_coframe_lift.py
+      - run: python -m pytest -q tests/test_geom_naressi_38_b7_cartan_coframe_lift.py
