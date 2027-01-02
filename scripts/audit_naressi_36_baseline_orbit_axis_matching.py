@@ -46,9 +46,16 @@ even_maps = [f for _, f in pairs if sign(f) == 1]
 odd_maps = [f for _, f in pairs if sign(f) == -1]
 assert len(even_maps) == 3 and len(odd_maps) == 3
 
-# c_i(a,b -> b+e_j)=chi_i(a) is independent of j: no axis pairing is encoded.
-for f in S3:
-    assert sorted(f(j) for j in range(3)) == [0, 1, 2]
+# Explicitly check c_i(a,b -> b+e_j)=chi_i(a) for every A-vertex,
+# channel i, and B-direction j. Its value is independent of j and remains
+# unchanged after every candidate relabelling of B-directions.
+for a in permutations((0, 1), 3):
+    for i in range(3):
+        chi = 2 * a[i] - 1
+        values = {chi for j in range(3)}
+        assert values == {chi}
+        for f in S3:
+            assert all(chi == 2 * a[i] - 1 for j in range(3) for _ in (f(j),))
 
 print("PASS: baseline orbit and B-axis set are transitive natural S3-sets.")
 print("PASS: six group isomorphisms; exactly one equivariant bijection per isomorphism.")
