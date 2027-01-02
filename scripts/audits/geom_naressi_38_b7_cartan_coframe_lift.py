@@ -193,6 +193,35 @@ def build_coframe_lift(geom,alpha_target):
         S[60+2*jt:60+2*jt+2,60+2*j:60+2*j+2]=frame_map(name,fmap[name])
     return S
 
+def incidence_intertwiner_audit(geom,alpha0,alpha1,S):
+    """Resolve Dirac off-diagonal defects into individual edge/face incidences."""
+    D00,D10=build_twisted_operators(geom,alpha0)
+    D01,D11=build_twisted_operators(geom,alpha1)
+    T0=compute_face_cartan_vectors(geom,alpha0)
+    T1=compute_face_cartan_vectors(geom,alpha1)
+    D10k=build_cartan_coupled_D1(geom,D10,T0,KAPPA)
+    D11k=build_cartan_coupled_D1(geom,D11,T1,KAPPA)
+    S0=S[:18,:18]; S1=S[18:60,18:60]; S2=S[60:88,60:88]
+    R0=S1@D00-D01@S0
+    R1=S2@D10k-D11k@S1
+    edge_names=[name for name,_,_ in geom["edges"]]
+    face_names=[name for name,_,_ in geom["faces"]]
+    edge_rows=[]
+    for i,name in enumerate(edge_names):
+        block=R0[2*i:2*i+2,:]
+        edge_rows.append({"edge":name,"residual":float(np.linalg.norm(block))})
+    face_rows=[]
+    for i,name in enumerate(face_names):
+        block=R1[2*i:2*i+2,:]
+        face_rows.append({"face":name,"residual":float(np.linalg.norm(block))})
+    return {
+      "D0_intertwiner_frobenius":float(np.linalg.norm(R0)),
+      "D1_cartan_intertwiner_frobenius":float(np.linalg.norm(R1)),
+      "D0_by_edge":sorted(edge_rows,key=lambda x:-x["residual"]),
+      "D1_by_face":sorted(face_rows,key=lambda x:-x["residual"]),
+      "cartan_torsion_covariance_frobenius":float(np.linalg.norm(S2@np.kron(np.eye(14),np.eye(2))@np.zeros((28,1)))) if False else float(np.linalg.norm(S2@T0.reshape(-1)-T1.reshape(-1)))
+    }
+
 def main():
     geom=build_b7_geometry()
     base,_=get_bgtd_lc_angles()
@@ -211,6 +240,8 @@ def main():
         a1=alpha_at(base,te,ta,th+math.pi)
         H0=operator_at(geom,a0); H1=operator_at(geom,a1)
         S=build_coframe_lift(geom,a1)
+        if j==0:
+            incidence_audit=incidence_intertwiner_audit(geom,a0,a1,S)
         residual=S@H0@S.T-H1
         cov.append(float(np.linalg.norm(residual,ord="fro")))
         for a in range(3):
@@ -241,6 +272,7 @@ def main():
       "max_S_orthogonality_error":max(orth),
       "minimum_spectral_gap":min(min(gaps),gappi),
       "BGTD_connection_half_turn_audit":connection_symmetry,
+      "incidence_intertwiner_audit":incidence_audit,
       "minimum_adjacent_Kato_overlap":min(overlaps),
       "endpoint_kernel_seam_residual":seam,
       "induced_4x4_matrix":A.tolist(),
@@ -262,5 +294,8 @@ def main():
     print("A eigenvalues:",result["induced_eigenvalues_real_imag"])
     print("BGTD half-turn connection residual:",connection_symmetry["max_abs_wrapped_residual"])
     print("max covariance by (C0,C1,C2) block:",result["max_covariance_by_C0_C1_C2_block"])
+    print("D0 incidence defect:",incidence_audit["D0_intertwiner_frobenius"],"largest:",incidence_audit["D0_by_edge"][:5])
+    print("D1 incidence defect:",incidence_audit["D1_cartan_intertwiner_frobenius"],"largest:",incidence_audit["D1_by_face"][:5])
+    print("Cartan torsion covariance defect:",incidence_audit["cartan_torsion_covariance_frobenius"])
 
 if __name__=="__main__":main()
