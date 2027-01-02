@@ -45,6 +45,20 @@ class TestSevenLocalFanoFibresSingerTransport(unittest.TestCase):
         self.assertEqual(obstruction["maximum_planes_that_fit_in_Hodge_eigenspaces"], 2)
         self.assertFalse(obstruction["exchange_commuting_C7_regular_label_embedding_exists"])
         self.assertEqual(obstruction["status"], "EXACT_DIMENSION_OBSTRUCTION")
+        label_c7 = result["explicit_label_retaining_C7_on_Hodge_closure"]
+        self.assertEqual(label_c7["parity_residual_dimensions"], {"exchange_even": 1, "exchange_odd": 1})
+        self.assertTrue(label_c7["orthogonal_for_induced_Q6_metric"])
+        self.assertEqual(label_c7["exact_order"], 7)
+        self.assertTrue(label_c7["commutes_with_pole_exchange"])
+        self.assertFalse(label_c7["commutes_with_standard_Delta2"])
+        self.assertEqual(label_c7["status"], "EXACT_CONSTRUCTION_LABEL_RETAINING_NOT_HODGE_EQUIVARIANT")
+        averaged = result["Singer_Reynolds_Hodge_candidate"]
+        self.assertTrue(averaged["self_adjoint_for_induced_metric"])
+        self.assertTrue(averaged["positive_semidefinite"])
+        self.assertTrue(averaged["commutes_with_C7"])
+        self.assertTrue(averaged["commutes_with_pole_exchange"])
+        self.assertTrue(averaged["differs_from_standard_Delta2"])
+        self.assertFalse(averaged["identified_with_BBGN_torsion"])
         alternative = result["alternative_Hodge_exchange_compatible_C7"]
         self.assertTrue(alternative["orthogonal_order_seven_action_exists"])
         self.assertTrue(alternative["commutes_with_standard_Delta2"])
