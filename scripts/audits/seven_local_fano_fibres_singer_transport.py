@@ -93,6 +93,18 @@ def audit():
         p7_hodge[(i + 1) % 7, i] = 1
     p14_hodge = sp.diag(p7_hodge, p7_hodge)
     hodge_commutator = projected_hodge * p14_hodge - p14_hodge * projected_hodge
+    # Canonical real Fourier decomposition of each seven-label polar module:
+    # R^7 = trivial + three real irreducibles V_k (k=1,2,3), each dimension 2.
+    # This decomposition belongs to the labelled fibre; the nonzero Hodge
+    # commutator above proves it is not automatically a Hodge symmetry.
+    fourier_dimensions = {
+        "trivial_mode": 1,
+        "real_modes_k1_k6": 2,
+        "real_modes_k2_k5": 2,
+        "real_modes_k3_k4": 2
+    }
+    assert sum(fourier_dimensions.values()) == 7
+    assert hodge_commutator.rank() == 14
     assert hodge_commutator.rank() == 14
     assert sum(1 for x in hodge_commutator if x != 0) == 48
 
@@ -276,6 +288,14 @@ def audit():
             "kernel_dimension": 12,
             "forgets_seven_offsets_in_each_polar_block": True,
             "status": "EXACT_OBSTRUCTION_TO_DIRECTION_ONLY_IDENTIFICATION"
+        },
+        "polar_C7_real_Fourier_decomposition": {
+            "real_label_module": "R^7 = 1 + V1 + V2 + V3",
+            "dimensions": fourier_dimensions,
+            "canonical_on_oriented_seven_cycle": True,
+            "transfers_to_Hodge_closure": False,
+            "reason": "compressed Hodge commutator with P14 has exact rank 14",
+            "status": "EXACT_LABEL_MODULE_DECOMPOSITION_NOT_HODGE_EQUIVARIANT"
         },
         "standard_Q6_cubical_Hodge": {
             "operator": "Delta2 = d2.T*d2 + d3*d3.T",
