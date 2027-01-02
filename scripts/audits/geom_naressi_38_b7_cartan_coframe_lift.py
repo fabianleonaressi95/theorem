@@ -207,9 +207,14 @@ def incidence_intertwiner_audit(geom,alpha0,alpha1,S):
     edge_names=[name for name,_,_ in geom["edges"]]
     face_names=[name for name,_,_ in geom["faces"]]
     edge_rows=[]
-    for i,name in enumerate(edge_names):
+    incidence_rows=[]
+    for i,(name,u,v) in enumerate(geom["edges"]):
         block=R0[2*i:2*i+2,:]
         edge_rows.append({"edge":name,"residual":float(np.linalg.norm(block))})
+        for endpoint in (u,v):
+            j=geom["v_idx"][endpoint]
+            local=R0[2*i:2*i+2,2*j:2*j+2]
+            incidence_rows.append({"edge":name,"vertex":endpoint,"residual":float(np.linalg.norm(local))})
     face_rows=[]
     for i,name in enumerate(face_names):
         block=R1[2*i:2*i+2,:]
@@ -217,7 +222,7 @@ def incidence_intertwiner_audit(geom,alpha0,alpha1,S):
     return {
       "D0_intertwiner_frobenius":float(np.linalg.norm(R0)),
       "D1_cartan_intertwiner_frobenius":float(np.linalg.norm(R1)),
-      "D0_by_edge":sorted(edge_rows,key=lambda x:-x["residual"]),
+      "D0_by_edge":sorted(edge_rows,key=lambda x:-x["residual"]),\n      "D0_by_incidence":sorted(incidence_rows,key=lambda x:-x["residual"]),
       "D1_by_face":sorted(face_rows,key=lambda x:-x["residual"]),
       "cartan_torsion_covariance_frobenius":float(np.linalg.norm(S2@np.kron(np.eye(14),np.eye(2))@np.zeros((28,1)))) if False else float(np.linalg.norm(S2@T0.reshape(-1)-T1.reshape(-1)))
     }
@@ -294,7 +299,7 @@ def main():
     print("A eigenvalues:",result["induced_eigenvalues_real_imag"])
     print("BGTD half-turn connection residual:",connection_symmetry["max_abs_wrapped_residual"])
     print("max covariance by (C0,C1,C2) block:",result["max_covariance_by_C0_C1_C2_block"])
-    print("D0 incidence defect:",incidence_audit["D0_intertwiner_frobenius"],"largest:",incidence_audit["D0_by_edge"][:5])
+    print("D0 incidence defect:",incidence_audit["D0_intertwiner_frobenius"],"largest edges:",incidence_audit["D0_by_edge"][:5],"largest endpoint incidences:",incidence_audit["D0_by_incidence"][:10])
     print("D1 incidence defect:",incidence_audit["D1_cartan_intertwiner_frobenius"],"largest:",incidence_audit["D1_by_face"][:5])
     print("Cartan torsion covariance defect:",incidence_audit["cartan_torsion_covariance_frobenius"])
 
