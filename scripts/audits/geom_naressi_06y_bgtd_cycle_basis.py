@@ -19,7 +19,7 @@ B = [unit(14+i) for i in range(7)]
 
 # Spanning tree: e0..e6 and a1..a6.
 tree = [*range(7), *range(8, 14)]
-chords = [7, *range(14, 21)]
+chords = [7, *range(15, 21), 14]
 assert len(tree) == 13 and len(set(tree)) == 13
 assert len(chords) == 8 and not (set(tree) & set(chords))
 
@@ -60,4 +60,5 @@ for name, vec, omega in zip(
 assert abs(omegas[0] - 7*(-0.7504774294866516)) < 1e-10
 for value in omegas[1:7]:
     assert abs(value - 2*(-0.7504774294866516)) < 1e-10
+assert abs(omegas[7] - (-0.7504774294866516 - 6*(-0.7504774294866516))) < 1e-10
 print("RESULT: GRAPH_CYCLE_BASIS_EXACT; HOLONOMY_ANGLES_NUMERIC")
