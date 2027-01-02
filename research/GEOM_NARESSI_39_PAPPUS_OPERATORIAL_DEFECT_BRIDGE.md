@@ -166,3 +166,16 @@ The next experiment is not another norm comparison. It is to preserve the **sign
 
 ---
 This dossier preserves the observed defect, gives the complete reproducible numerical block report, and states the evidence still required to decide whether the Pappus and B7 operator defects are manifestations of one structure.
+
+
+## 9. Fresh-branch regression after the archived numerical run
+
+A later revision of the GEOM-NARESSI-38 source on PR #2030 was tested on head commit `2743605fc679f5bdd5e80cc820d3c968b60085e7` by Actions run [#59](https://github.com/fabianleonaressi95/theorem/actions/runs/53300547506). That run **failed before producing new numerical output**. The audit stopped in `build_coframe_lift` while transporting the vertex-star frame at (B):
+`
+AssertionError: equivariant path endpoint mismatch at B: ['U5', 'U6', 'U0'], expected L5->L0
+`
+The regression test was skipped because the audit script exited first.
+
+This is a new source-level failure introduced by the later path-equivariance check; it does not retroactively erase the successful run #31 on commit `955132e`, from which the nine-block table above was recovered. It does mean the numerical table is a reproducible result for that earlier commit, not a result of the current PR #2030 head. The next correction must inspect the vertex-star path/action convention at (B), especially the expected image path (L5\to L0) versus the returned (U5\to U6\to U0), and then rerun the full audit and test. Do not patch by weakening or deleting the assertion without proving the correct equivariant path map.
+
+**Current state:** PR #2042 remains draft/open/unmerged. PR #2030 remains draft/open/unmerged. No merge was performed.
