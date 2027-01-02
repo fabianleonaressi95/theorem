@@ -251,3 +251,70 @@ Per chiudere questo punto occorre partire dai sei punti etichettati, applicare u
 - **PROVED:** le tre identità algebriche e la preservazione della nullità.
 - **EXACT_CERTIFICATE:** il test \(\mathbb H\), \(a=i,b=j\).
 - **OPEN:** realizzazione delle operazioni mediante permutazioni/dualità geometriche e classificazione del sottogruppo che agisce sul residuo.
+
+
+## 9. GEOM-NARESSI-02B.4 — Audit delle permutazioni geometriche
+
+Questa sezione separa tre oggetti che non vanno identificati senza calcolo:
+
+- una permutazione delle etichette dei sei punti iniziali;
+- la configurazione di rette e intersezioni ricostruita dopo tale permutazione;
+- la coppia di parametri ottenuta riportando la configurazione alla carta normalizzata di §1.
+
+### 9.1 Dato coordinato effettivamente disponibile
+
+La carta fissata fornisce i sei rappresentanti iniziali
+\[
+A_1=e_1,\quad A_2=e_2,\quad A_3=e_3,\quad
+B_3=(1,1,1)^t,\quad
+C_2=(a,1,1)^t,\quad C_1=(1,b,1)^t,
+\]
+e le tre intersezioni derivate
+\[
+B_1=(ab,b,1)^t,\quad B_2=(a,ba,1)^t,\quad
+C_3=(ab,ba,1)^t.
+\]
+Questi dati bastano a verificare il residuo finale, ma non bastano da soli a identificare l'azione di tutto il gruppo simmetrico sui parametri: occorre anche sapere, per ogni permutazione ammessa, quali coppie di punti definiscono le due rette iniziali e quali intersezioni devono essere ricalcolate.
+
+### 9.2 Test di normalizzazione obbligatorio
+
+Per una permutazione concreta \(\pi\) dei sei punti, la procedura corretta è:
+
+1. permutare i sei punti, senza permutare formalmente \(a,b\) a priori;
+2. ricostruire le rette-generatrici secondo la definizione geometrica originaria;
+3. ricalcolare, nell'ordine, le intersezioni che definiscono i tre punti derivati;
+4. verificare che la configurazione risultante sia ancora nella stessa classe di configurazioni non degeneri;
+5. trovare una collineazione di rinormalizzazione che riporti i punti di riferimento a \(A_1,A_2,A_3,B_3\);
+6. leggere i parametri normalizzati \((a_\pi,b_\pi)\) e calcolare
+\[
+\Delta_\pi=a_\pi b_\pi-b_\pi a_\pi.
+\]
+
+Solo a questo punto è lecito assegnare alla permutazione la legge \(\Delta_\pi=\Delta\), \(-\Delta\), una coniugazione, o un'altra trasformazione.
+
+### 9.3 Perché non si dichiara ancora un'azione di \(S_6\)
+
+La sola lista dei sei rappresentanti e delle tre intersezioni non specifica in modo autosufficiente:
+- l'incidenza originaria che determina le due rette portanti;
+- la corrispondenza esatta fra le etichette \(A_i,B_i,C_i\) e i sei vertici del diagramma classico;
+- la regola di normalizzazione dopo una permutazione, inclusi i lati delle moltiplicazioni nel caso non commutativo.
+
+In particolare, lo scambio algebrico \((a,b)\mapsto(b,a)\) di §8.1 non viene promosso a permutazione geometrica. Farlo senza ricostruire le intersezioni sarebbe precisamente il salto logico che questo dossier intende evitare.
+
+### 9.4 Risultato e blocco residuo
+
+- **PROVED:** il protocollo di rinormalizzazione è necessario; una volta ottenuta una collineazione di rinormalizzazione, la nullità del residuo è preservata per §2 e §7.
+- **EXACT_CERTIFICATE:** la carta iniziale ha residuo \(ab-ba\), con witness quaternionico \(2k\ne0\).
+- **OPEN:** l'azione concreta delle permutazioni geometriche sui parametri; il sottogruppo che preserva o inverte il residuo; il gluing dei residui in un fibrato associato.
+
+**Dato necessario per chiudere il calcolo:** la definizione completa del diagramma di Pappo adottata in 01G/01H, ossia le sei incidenze che identificano le due rette portanti e le coppie di punti usate per ciascuna intersezione. Non viene sostituita da una convenzione ricostruita per supposizione.
+
+### 9.5 Conseguenza per il fibrato del difetto
+
+Il risultato di §7 dà già una legge locale di rappresentante
+\[
+r' = \mu r\lambda,
+\]
+mentre il trasporto coerente di punto e retta dà \(l'x'=lx\). Questo è un dato sufficiente per formulare il problema di gluing, ma non per dichiarare costruito un fibrato canonico: occorre specificare il gruppo strutturale e le funzioni di transizione indotte dalle normalizzazioni geometriche effettivamente realizzate.
+
+La prossima verifica non è quindi una classificazione astratta di \(S_6\), ma il calcolo esplicito dei generatori del gruppo di automorfismi del diagramma d'incidenza adottato in 01G/01H.
