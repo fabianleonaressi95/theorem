@@ -54,8 +54,9 @@ class TestSevenLocalFanoFibresSingerTransport(unittest.TestCase):
         self.assertEqual(label_c7["status"], "EXACT_CONSTRUCTION_LABEL_RETAINING_NOT_HODGE_EQUIVARIANT")
         correction = result["Reynolds_correction_spectrum"]
         self.assertTrue(correction["indefinite"])
-        self.assertGreater(correction["inertia"]["positive"], 0)
-        self.assertGreater(correction["inertia"]["negative"], 0)
+        self.assertEqual(correction["trace"], 0)
+        self.assertGreater(correction["rank"], 0)
+        self.assertIn("zero trace", correction["inertia_proof"])
         self.assertFalse(correction["can_equal_nonzero_scalar_times_TstarT"])
         self.assertEqual(correction["status"], "EXACT_OBSTRUCTION_TO_SCALAR_TORSION_SQUARE_IDENTIFICATION")
         averaged = result["Singer_Reynolds_Hodge_candidate"]
