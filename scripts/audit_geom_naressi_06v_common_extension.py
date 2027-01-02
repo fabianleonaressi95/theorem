@@ -37,7 +37,7 @@ zeta=((F(1,2),C0),(C0,(F(-1,2),F(0))))
 zetabar=((F(1,2),C0),(C0,(F(1,2),F(0))))
 R=(zeta,F0,F0,zetabar)
 # S=-i X_M, d=-Z_M (the active x4=0 Spin^c defect action).
-minus_i=(F0,((F(0),F(-1)),C0))
+minus_i=((F(0),F(-1)),C0)
 S=(F0,minus_i,minus_i,F0)
 minus_one=( (F(-1),F(0)), C0 )
 plus_one=F1
