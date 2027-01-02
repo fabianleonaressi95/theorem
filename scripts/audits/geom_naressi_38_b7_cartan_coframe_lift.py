@@ -55,7 +55,13 @@ def face_data(geom):
     return verts,frames
 
 def build_coframe_lift(geom,alpha_target):
-    """Map each source stalk frame to the target stalk frame via BGTD transport."""
+    """Lift the spatial half-turn by comparing embedded source/target coframes.
+
+    The half-turn is a proper 3D rotation R with R^2=I.  For any source
+    coframe F_s and target coframe F_t, the induced fibre map is
+    F_t^T R F_s.  This is the canonical coordinate change; it avoids
+    path-dependent dual-star transport around curved BGTD stars.
+    """
     vi,ei=geom["v_idx"],geom["e_idx"]
     faces=geom["faces"]
     fi={name:i for i,(name,_,_) in enumerate(faces)}
@@ -71,29 +77,11 @@ def build_coframe_lift(geom,alpha_target):
         emap[f"a{i}"]=f"b{6-i}"; esign[f"a{i}"]=1
         emap[f"b{i}"]=f"a{6-i}"; esign[f"b{i}"]=1
 
-    # Face adjacency: R-frame -> L-frame is rot(+alpha); L -> R is rot(-alpha).
-    edge_LR=[]
-    for i in range(7): edge_LR.append((f"U{i}",f"L{i}"))
-    for i in range(7): edge_LR.append((f"U{i}",f"U{(i-1)%7}"))
-    for i in range(7): edge_LR.append((f"L{(i-1)%7}",f"L{i}"))
-    adj={fn:[] for fn,_,_ in faces}
-    for (L,R),a in zip(edge_LR,alpha_target):
-        adj[R].append((L,rot(a)))
-        adj[L].append((R,rot(-a)))
-    def transport_at_vertex(v,src,tgt):
-        if src==tgt:return np.eye(2)
-        queue=[src]; parent={src:None}; step={}
-        for cur in queue:
-            for nxt,T in adj[cur]:
-                if v not in next(vf for fn,vf,_ in faces if fn==nxt) or nxt in parent: continue
-                parent[nxt]=cur; step[nxt]=T; queue.append(nxt)
-        if tgt not in parent: raise AssertionError(f"no dual-star path {v}: {src}->{tgt}")
-        path=[]; cur=tgt
-        while cur!=src:
-            path.append(step[cur]); cur=parent[cur]
-        P=np.eye(2)
-        for T in reversed(path): P=T@P
-        return P
+    verts,frames=face_data(geom)
+    c,s=math.cos(12*math.pi/7),math.sin(12*math.pi/7)
+    R=np.array([[c,s,0.0],[s,-c,0.0],[0.0,0.0,-1.0]])
+    def frame_map(source_face,target_face):
+        return frames[target_face].T @ R @ frames[source_face]
 
     def ref_face(v):
         return next(fn for fn,vf,_ in faces if v in vf)
@@ -106,7 +94,7 @@ def build_coframe_lift(geom,alpha_target):
         fsrc=ref_face(name)
         fimage=fmap[fsrc]
         ftgt=ref_face(target)
-        Q=transport_at_vertex(target,fimage,ftgt)
+        Q=frame_map(fsrc,ftgt)
         jt=vi[target]
         S[2*jt:2*jt+2,2*j:2*j+2]=Q
 
@@ -119,15 +107,15 @@ def build_coframe_lift(geom,alpha_target):
         Limage=fmap[Lsrc]
         Ltarget=next(L for (L,R),en in zip(edge_LR,[f"e{i}" for i in range(7)]+[f"a{i}" for i in range(7)]+[f"b{i}" for i in range(7)]) if en==target)
         if Limage==Ltarget:
-            Q=np.eye(2)
+            Q=frame_map(Lsrc,Ltarget)
         else:
-            Q=next(T for nxt,T in adj[Limage] if nxt==Ltarget)
+            Q=frame_map(Lsrc,Ltarget)
         S[18+2*jt:18+2*jt+2,18+2*j:18+2*j+2]=esign[name]*Q
 
     # C2 stalks are already expressed in their own oriented face frames.
     for name,j in fi.items():
         jt=fi[fmap[name]]
-        S[60+2*jt:60+2*jt+2,60+2*j:60+2*j+2]=np.eye(2)
+        S[60+2*jt:60+2*jt+2,60+2*j:60+2*j+2]=frame_map(name,fmap[name])
     return S
 
 def main():
@@ -163,7 +151,7 @@ def main():
     result={
       "audit":"GEOM_NARESSI_38_B7_CARTAN_COFRAME_LIFT",
       "status":"NUMERIC diagnostic; coframe action derived from stalk reference frames and BGTD transport",
-      "lift":"C0 vertex reference-face transport; C1 left-face transport for reversed equatorial edges; C2 oriented face frames",
+      "lift":"C0/C1/C2 induced embedded coframe coordinate maps F_target^T R F_source",
       "max_family_covariance_frobenius":max(cov),
       "min_family_covariance_frobenius":min(cov),
       "max_S_reverse_composition_error":max(invol),
@@ -178,7 +166,7 @@ def main():
       "plus_rank_if_involution":int(round(np.trace((np.eye(4)+A)/2))) if Ainvol<1e-6 else None,
       "minus_rank_if_involution":int(round(np.trace((np.eye(4)-A)/2))) if Ainvol<1e-6 else None,
       "interpretation":[
-       "The fibre maps are not selected freely: they are computed from the canonical reference-face frames and the BGTD dual-star transport.",
+       "The fibre maps are not selected freely: they are induced by the ambient proper half-turn between canonical embedded coframes.",
        "A rank-two split is reported only if the induced matrix is numerically an orthogonal involution.",
        "A Majorana identification still requires an independent exact intertwiner."
       ]
