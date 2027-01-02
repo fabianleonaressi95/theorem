@@ -106,3 +106,23 @@ This is an **EXACT_CERTIFICATE** of non-closure for this quaternionic instance, 
 - **EXACT_CERTIFICATE:** \(a=i,b=j\) gives residual \(2k\ne0\).
 - **CLASSICAL THEOREM:** for a Desarguesian projective plane coordinatized by a division ring, the plane is Pappian exactly when the coordinate division ring is commutative.
 - **NOT CLAIMED:** the Python audit is not a Lean/Coq proof assistant kernel proof, nor does it independently formalize the coordinatization theorem or every projective-plane axiom. It is an executable exact symbolic certificate of this coordinate derivation.
+
+
+## 7. Critical correction — the displayed setup is degenerate as a Pappus configuration
+
+The two initial carrier triples used above are
+\[
+(A_1,B_3,C_2)\subset A_1B_3,\qquad
+(A_2,B_3,C_1)\subset A_2B_3.
+\]
+Both carrier lines contain \(B_3\), and their intersection is \(B_3\). Hence the two triples are not disjoint: the displayed setup has five distinct points, not six.
+
+The exact substitutions and the final evaluation \(ab-ba\) remain valid for this incidence construction. However, this construction is **not** a nondegenerate six-point Pappus configuration. Its quaternion specialization \(2k\ne0\) is therefore not, by itself, a counterexample to the Pappus theorem or a proof of the classical equivalence between Pappianity and commutativity.
+
+Correct status:
+- **PROVED:** all displayed intermediate incidences and final residual \(ab-ba\) for the stated construction.
+- **EXACT_CERTIFICATE:** \(a=i,b=j\) gives \(2k\ne0\) for that construction.
+- **NOT ESTABLISHED:** that this residual is the defect of a valid six-point Pappus configuration.
+- **OPEN:** rebuild the coordinate calculation from two distinct carrier lines carrying six distinct points, with all intersections nondegenerate.
+
+See GEOM-NARESSI-02C for the structural degeneracy audit. The classical theorem “Desarguesian plane over a division ring is Pappian iff the division ring is commutative” remains a separate classical result and is not proved by the present degenerate coordinate setup.
