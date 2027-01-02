@@ -16,6 +16,8 @@ class TestSevenLocalFanoFibresSingerTransport(unittest.TestCase):
         )
         fourier = result["polar_C7_real_Fourier_decomposition"]
         self.assertEqual(sum(fourier["dimensions"].values()), 7)
+        self.assertEqual(fourier["projector_ranks"], [1, 2, 2, 2])
+        self.assertTrue(fourier["projectors_exact_orthogonal_resolution_of_identity"])
         self.assertTrue(fourier["canonical_on_oriented_seven_cycle"])
         self.assertFalse(fourier["transfers_to_Hodge_closure"])
         self.assertEqual(
