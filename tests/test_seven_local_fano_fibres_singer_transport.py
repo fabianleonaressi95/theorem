@@ -40,6 +40,18 @@ class TestSevenLocalFanoFibresSingerTransport(unittest.TestCase):
             torsion_bridge["status"],
             "EXACT_16D_TORSION_INVARIANT_CLOSURE_WITH_EIGHT_OFFSETS_NOT_YET_FANO_INTERTWINER"
         )
+        bbgn_c7 = result["BBGN_K_tau_Singer_C7_action"]
+        self.assertEqual(bbgn_c7["exact_order"], 7)
+        self.assertTrue(bbgn_c7["nontrivial"])
+        self.assertTrue(bbgn_c7["commutes_with_K_tau"])
+        self.assertTrue(bbgn_c7["commutes_with_signed_exchange"])
+        self.assertTrue(bbgn_c7["orthogonal_for_induced_exterior_metric"])
+        self.assertTrue(bbgn_c7["regular_seven_label_module_up_to_Fourier_conjugacy"])
+        self.assertFalse(bbgn_c7["raw_eight_offset_shift"])
+        self.assertEqual(
+            bbgn_c7["status"],
+            "EXACT_C7_ACTION_COMMUTING_WITH_BBGN_TORSION_AND_EXCHANGE"
+        )
         fourier = result["polar_C7_real_Fourier_decomposition"]
         self.assertEqual(sum(fourier["dimensions"].values()), 7)
         self.assertEqual(fourier["projector_ranks_from_real_C7_representation"], [1, 2, 2, 2])
