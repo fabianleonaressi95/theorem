@@ -252,14 +252,18 @@ def analyse_direction(name, g, base_data, Delta0, evals0, U0):
             "holonomy_connection": np.linalg.eigvalsh(H_hol).tolist(),
             "pure_gauge_connection": np.linalg.eigvalsh(H_gauge).tolist(),
         },
-        "anisotropy_on_minimal_eigenspace": {
+        "mean_min_eigenvalue_shift": {
+            "full": float(np.trace(H_total)/mult),
+            "geometry_at_fixed_connection": float(np.trace(H_geom)/mult),
+            "holonomy_connection": float(np.trace(H_hol)/mult),
+            "pure_gauge_connection": float(np.trace(H_gauge)/mult),
+        },
+        "internal_eigenspace_splitting_control": {
             "total_traceless_norm": norm_total_0,
             "holonomy_traceless_norm": norm_hol_0,
-            "holonomy_projection_coefficient": projection,
-            "holonomy_cosine_similarity": cosine,
-            "relative_residual_after_subtracting_holonomy": residual_ratio,
             "pure_gauge_traceless_norm": float(np.linalg.norm(traceless(H_gauge))),
             "geometry_traceless_norm": float(np.linalg.norm(traceless(H_geom))),
+            "note": "Near-zero traceless parts mean no first-order splitting inside the double eigenspace; directional anisotropy is compared across x,y,z below.",
         },
     }
 
@@ -270,6 +274,39 @@ def main():
     results = {}
     for name, g in DIRECTIONS.items():
         results[name] = analyse_direction(name, g, base_data, Delta0, evals0, U0)
+
+    parts = ("full", "geometry_at_fixed_connection",
+             "holonomy_connection", "pure_gauge_connection")
+    axis_names = ("x", "y", "z")
+    axis_vectors = {
+        part: np.asarray([results[k]["mean_min_eigenvalue_shift"][part]
+                          for k in axis_names], dtype=float)
+        for part in parts
+    }
+    total_vec = axis_vectors["full"]
+    hol_vec = axis_vectors["holonomy_connection"]
+    total_norm = float(np.linalg.norm(total_vec))
+    hol_residual = float(np.linalg.norm(total_vec-hol_vec))
+    directional_summary = {
+        "meaning": "coefficients of the first-order directional response g -> d lambda_min(g)",
+        "axis_order": list(axis_names),
+        "response_vectors": {k: v.tolist() for k, v in axis_vectors.items()},
+        "holonomy_relative_vector_residual": hol_residual/max(total_norm, 1e-14),
+        "holonomy_vector_cosine_similarity": float(np.dot(total_vec, hol_vec) /
+            max(np.linalg.norm(total_vec)*np.linalg.norm(hol_vec), 1e-14)),
+        "xyz_linearity_check": {
+            "full_xyz": results["xyz"]["mean_min_eigenvalue_shift"]["full"],
+            "full_x_plus_y_plus_z": float(np.sum(axis_vectors["full"])),
+            "holonomy_xyz": results["xyz"]["mean_min_eigenvalue_shift"]["holonomy_connection"],
+            "holonomy_x_plus_y_plus_z": float(np.sum(axis_vectors["holonomy_connection"])),
+        },
+        "xyz_linearity_residuals": {
+            "full": float(results["xyz"]["mean_min_eigenvalue_shift"]["full"] -
+                          np.sum(axis_vectors["full"])),
+            "holonomy": float(results["xyz"]["mean_min_eigenvalue_shift"]["holonomy_connection"] -
+                              np.sum(axis_vectors["holonomy_connection"])),
+        },
+    }
     print(json.dumps({
         "audit": "GEOM-NARESSI-06AE",
         "status": "NUMERIC_HODGE_HOLONOMY_SPECTRAL_DECOMPOSITION",
@@ -282,11 +319,13 @@ def main():
         "base_min_eigenvalue": float(evals0[0]),
         "base_min_eigenvalue_multiplicity": int(np.sum(np.abs(evals0-evals0[0]) < 2e-7)),
         "directions": results,
+        "directional_anisotropy_summary": directional_summary,
         "interpretation_rule": (
-            "Holonomy explains the first-order spectral anisotropy only if its "
-            "traceless restriction aligns with the total traceless restriction, "
-            "the residual ratio is small, and the pure-gauge control is spectrally "
-            "negligible. The numerical output, not this script, decides this."
+            "Directional anisotropy is the vector of first-order responses along x,y,z, "
+            "not a splitting of the two-dimensional minimal eigenspace. Holonomy explains "
+            "it when its response vector matches the total vector, while geometry-at-fixed-"
+            "connection and pure-gauge spectral shifts are negligible and the chain-rule "
+            "residual is small."
         ),
     }, indent=2, sort_keys=True))
 
