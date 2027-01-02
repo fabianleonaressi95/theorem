@@ -33,8 +33,8 @@ def mat_eq(A,B): return A==B
 I=(F1,F0,F0,F1)
 minusI=matneg(I)
 # zeta=exp(-i*pi/3)=(1-i*sqrt(3))/2.
-zeta=((F(1,2),C0),(C0,(F(-1,2),F(0))))
-zetabar=((F(1,2),C0),(C0,(F(1,2),F(0))))
+zeta=((F(1,2),F(0)),(F(0),F(-1,2)))
+zetabar=((F(1,2),F(0)),(F(0),F(1,2)))
 R=(zeta,F0,F0,zetabar)
 # S=-i X_M, d=-Z_M (the active x4=0 Spin^c defect action).
 minus_i=((F(0),F(-1)),C0)
