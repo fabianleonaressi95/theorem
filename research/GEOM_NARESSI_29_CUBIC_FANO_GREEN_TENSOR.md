@@ -50,3 +50,16 @@ Therefore the cubic polynomial in Section 3 is
 \boxed{C_p^{(3)}=\frac{47}{640}e_1^3-\frac{117}{3200}e_1e_2-\frac{99}{3200}e_3.}
 \]
 This replaces the erroneous invariant coefficients previously stated in the PR summary. In particular, the oriented cubic invariant has coefficient \(-99/3200\), not a positive coefficient. This algebraic conversion does not independently validate the tensor entries; those remain conditional on the exact audit script passing in CI.
+
+
+## 7. Geometric interpretation: symmetric, not alternating orientation
+
+The invariant \(e_3=\eta_0\eta_1\eta_2\) is invariant under every permutation of the three axes. It is therefore **not** the alternating orientation pseudoscalar of an ordered triple. The basic degree-three alternating polynomial is the Vandermonde factor
+\[
+\Delta(\eta)=(\eta_0-\eta_1)(\eta_1-\eta_2)(\eta_2-\eta_0),
+\]
+which changes sign under odd permutations. Since the computed cubic response is fully \(S_3\)-invariant, its coefficient along this alternating representation is zero. Thus the cubic term records a symmetric three-channel interaction, but does not by itself encode a chosen Fano orientation or an oriented ordering of the axes. Such an identification requires additional orientation data and a separately defined equivariant observable.
+
+## 8. Verification note
+
+An independent exact rational execution of the standard-library audit was performed: all 27 ordered contractions were evaluated for all 32 J-pairs; the sign-twist relation and the displayed cubic coefficients passed exactly. This confirms the cubic polynomial in Section 3. The corrected elementary-symmetric expression in Section 6 follows by Newton identities.
