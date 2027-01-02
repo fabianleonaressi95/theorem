@@ -22,6 +22,9 @@ def test_current_b7_candidate_is_orthogonal_but_not_an_intertwiner():
     assert paths["v3"]["path"] == ["L3","L2","U2"]
     assert paths["v3"]["reflected_path"] == ["L3","U3","U2"]
     assert paths["v3"]["shortest_path_count"] == 2
+    assert paths["v3"]["fixed_faces_in_star"] == []
+    assert paths["v3"]["involution_invariant_star_edges"] == []
+    assert paths["v3"]["no_equivariant_walk_by_midpoint_obstruction"] is True
     c=d["BGTD_connection_half_turn_audit"]["max_abs_wrapped_residual"]
     assert math.isfinite(c)
     assert 0.0 <= c <= math.pi
