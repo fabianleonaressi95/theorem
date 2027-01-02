@@ -54,6 +54,49 @@ def face_data(geom):
         frames[fn]=np.column_stack((ex,ey))
     return verts,frames
 
+def connection_half_turn_audit(geom,alpha):
+    """Compare BGTD angles with the connection pushed forward by the
+    ambient half-turn, including the induced rotations of face coframes.
+    Residuals are wrapped modulo 2*pi.
+    """
+    _,frames=face_data(geom)
+    c,s=math.cos(12*math.pi/7),math.sin(12*math.pi/7)
+    R=np.array([[c,s,0.0],[s,-c,0.0],[0.0,0.0,-1.0]])
+    fmap={}
+    for i in range(7):
+        fmap[f"U{i}"]=f"L{(5-i)%7}"
+        fmap[f"L{i}"]=f"U{(5-i)%7}"
+    chi={}
+    for src,tgt in fmap.items():
+        Q=frames[tgt].T @ R @ frames[src]
+        chi[src]=math.atan2(float(Q[1,0]),float(Q[0,0]))
+    # Source dual edge orientation and target edge index.
+    edge_LR=[]
+    for i in range(7): edge_LR.append((f"U{i}",f"L{i}"))
+    for i in range(7): edge_LR.append((f"U{i}",f"U{(i-1)%7}"))
+    for i in range(7): edge_LR.append((f"L{(i-1)%7}",f"L{i}"))
+    target_index={}
+    for i in range(7):
+        target_index[i]=(5-i)%7
+        target_index[7+i]=14+(6-i)
+        target_index[14+i]=7+(6-i)
+    predicted=np.zeros(21)
+    for k,(L,Rface) in enumerate(edge_LR):
+        j=target_index[k]
+        TL,TR=edge_LR[j]
+        imageL,imageR=fmap[L],fmap[Rface]
+        if imageL==TL and imageR==TR:
+            predicted[j]=alpha[k]+chi[L]-chi[Rface]
+        elif imageL==TR and imageR==TL:
+            predicted[j]=-alpha[k]+chi[Rface]-chi[L]
+        else:
+            raise AssertionError(f"face incidence map mismatch on edge {k}: {imageL,imageR} vs {TL,TR}")
+    delta=(predicted-alpha+math.pi)%(2*math.pi)-math.pi
+    return {"predicted_angles":predicted.tolist(),
+            "actual_angles":np.asarray(alpha).tolist(),
+            "wrapped_residuals":delta.tolist(),
+            "max_abs_wrapped_residual":float(np.max(np.abs(delta)))}
+
 def build_coframe_lift(geom,alpha_target):
     """Induce the half-turn on the canonical stalk frames, including BGTD
     transport inside target vertex stars and across target edges.
@@ -189,6 +232,7 @@ def main():
       "max_S_reverse_composition_error":max(invol),
       "max_S_orthogonality_error":max(orth),
       "minimum_spectral_gap":min(min(gaps),gappi),
+      "BGTD_connection_half_turn_audit":connection_symmetry,
       "minimum_adjacent_Kato_overlap":min(overlaps),
       "endpoint_kernel_seam_residual":seam,
       "induced_4x4_matrix":A.tolist(),
