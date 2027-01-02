@@ -319,7 +319,7 @@ Questa configurazione di Pappo non chiude nel piano proiettivo quaternionico. Il
 
 ## 9. Raccordo esatto fra il gruppo armonico \\(D_8\\) e le tetradi di trigrammi
 
-Sia \\(X=\\{x_0,x_1,x_2,x_3\\}\\) la quaterna armonica su un campo commutativo di caratteristica diversa da \\(2,3\\), e sia \\(G_X\\cong D_8\\) il suo stabilizzatore proiettivo setwise, nel quadro del §3. La sua azione fedele su \\(X\\) identifica \\(G_X\\) con un sottogruppo di \\(S_4\\). Il sottogruppo delle tre doppie trasposizioni è
+Sia \\(X=\\{x_0,x_1,x_2,x_3\\}\\) la quaterna armonica su un campo commutativo di caratteristica diversa da \\(2,3\\), e su un campo di caratteristica diversa da \\(2,3\\), e sia \\(G_X\\cong D_8\\) il suo stabilizzatore proiettivo setwise, nel quadro del §3. La sua azione fedele su \\(X\\) identifica \\(G_X\\) con un sottogruppo di \\(S_4\\). Il sottogruppo delle tre doppie trasposizioni è
 \\[
 V=\\{e,(x_0x_1)(x_2x_3),(x_0x_2)(x_1x_3),(x_0x_3)(x_1x_2)\\},
 \\]
