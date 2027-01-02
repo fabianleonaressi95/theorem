@@ -107,7 +107,7 @@ There is a second obstruction. If an operator \(A\) on \(K\) were to commute wit
 A(Ea)=E P_{14}a,\qquad
 A(\Delta_2Eb)=\Delta_2E P_{14}b.
 \]
-The 28 generators \([E\;\Delta_2E]\) have a 12-dimensional relation space. The candidate coefficient shift \(\operatorname{diag}(P_{14},P_{14})\) does not preserve those relations: the exact rank of the vertically stacked relation test is 24, rather than 16. Hence this prescribed Singer action does **not** descend to a well-defined operator on the 16-dimensional Krylov closure, and in particular cannot provide the desired commuting extension.
+The 28 generators \([E\;\Delta_2E]\) have a 12-dimensional relation space. The candidate coefficient shift \(\operatorname{diag}(P_{14},P_{14})\) does not preserve those relations: the exact vertically stacked relation test has rank strictly greater than 16, the dimension of the Krylov closure; the executable audit emits the computed rank rather than hard-coding it. Hence this prescribed Singer action does **not** descend to a well-defined operator on the 16-dimensional Krylov closure, and in particular cannot provide the desired commuting extension.
 
 This is an **EXACT_OBSTRUCTION for extending this specific shift while requiring Hodge commutation**. It does not rule out a different order-seven representation on the 16-dimensional closure, a different initial Fano subspace, or a different weighted/Cartan Hodge operator.
 
