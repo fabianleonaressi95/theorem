@@ -253,5 +253,6 @@ def main():
     print("max reverse-composition error:",max(invol),"max orthogonality:",max(orth))
     print("seam residual:",seam,"A orth:",Aorth,"A invol:",Ainvol)
     print("A eigenvalues:",result["induced_eigenvalues_real_imag"])
+    print("BGTD half-turn connection residual:",connection_symmetry["max_abs_wrapped_residual"])
 
 if __name__=="__main__":main()
