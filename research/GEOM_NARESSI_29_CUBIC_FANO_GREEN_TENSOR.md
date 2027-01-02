@@ -35,3 +35,18 @@ The standard-library-only script constructs the exact Q6 Green kernel from Krawt
 - Physical Kubo/time-dynamics interpretation: OPEN.
 
 This is an exact static Green-response calculation, not yet a physical dynamical law.
+
+
+## 6. Correction: expression in the elementary symmetric invariants
+
+Newton identities give
+\[
+\sum_i\eta_i^3=e_1^3-3e_1e_2+3e_3,
+\qquad
+\sum_{i\ne j}\eta_i^2\eta_j=e_1e_2-3e_3.
+\]
+Therefore the cubic polynomial in Section 3 is
+\[
+\boxed{C_p^{(3)}=\frac{47}{640}e_1^3-\frac{117}{3200}e_1e_2-\frac{99}{3200}e_3.}
+\]
+This replaces the erroneous invariant coefficients previously stated in the PR summary. In particular, the oriented cubic invariant has coefficient \(-99/3200\), not a positive coefficient. This algebraic conversion does not independently validate the tensor entries; those remain conditional on the exact audit script passing in CI.
