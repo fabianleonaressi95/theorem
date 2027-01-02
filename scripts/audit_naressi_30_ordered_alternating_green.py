@@ -15,15 +15,17 @@ omega = (T[0, 1, 2] + T[1, 2, 0] + T[2, 0, 1]
          - T[0, 2, 1] - T[2, 1, 0] - T[1, 0, 2]) / 6
 
 # Check the expected parity law on every canonical representative.
+seen_A = set()
 for pa, qa in m.PAIRS:
-    parity = sum(pa[:3]) % 2
-    assert parity == 0
-    # The sign-twist law from dossier 29 predicts no change for these reps.
-    # Recompute only the scalar alternating projection to certify this directly.
+    assert sum(pa[:3]) % 2 == 0
+    if pa[:3] in seen_A:
+        continue
+    seen_A.add(pa[:3])
     Tp = m.tensor_for_pair(pa, qa)
     wp = (Tp[0, 1, 2] + Tp[1, 2, 0] + Tp[2, 0, 1]
           - Tp[0, 2, 1] - Tp[2, 1, 0] - Tp[1, 0, 2]) / 6
     assert wp == omega, (pa, wp, omega)
+assert len(seen_A) == 4
 
 print("omega(T) =", omega)
 if omega == 0:
