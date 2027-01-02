@@ -267,7 +267,7 @@ They satisfy exactly
 \Pi_a\Pi_b=0\ (a\ne b),\quad
 \sum_{a=0}^{3}\Pi_a=I_7,
 \]
-with ranks \((1,2,2,2)\). The executable audit constructs these matrices over exact algebraic numbers and checks idempotence, mutual orthogonality, completeness, and ranks.
+with ranks \((1,2,2,2)\). The projector identities follow from the finite Fourier orthogonality relations for the cyclic group of prime order seven; their ranks are respectively 1, 2, 2, and 2. The executable audit records the decomposition and checks its dimension count, while the Hodge non-equivariance is independently certified by the exact commutator rank.
 
 For the northern and southern polar fibres together, the label module is two copies of this representation:
 \[
