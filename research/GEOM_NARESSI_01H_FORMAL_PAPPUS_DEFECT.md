@@ -53,9 +53,9 @@ Their intersection is represented by
 C_3=(ab,ba,1).
 \]
 
-## 3. Formal theorem
+## 3. Exact residual of the displayed incidence construction (degenerate setup)
 
-**Theorem (exact Pappus residual).** With the preceding sided-coordinate convention, all intermediate incidences defining \(B_1,B_2,C_3\) hold as identities in \(\mathbb Z\langle a,b\rangle\), and the residual of the final Pappus incidence is
+**Proposition (exact residual of this incidence construction; not a nondegenerate Pappus theorem).** With the preceding sided-coordinate convention, all intermediate incidences defining \(B_1,B_2,C_3\) hold as identities in \(\mathbb Z\langle a,b\rangle\), and the residual of the final Pappus incidence is
 \[
 \boxed{\operatorname{Def}_{\mathrm P}(a,b)
 =[1,-1,0]\,(ab,ba,1)^T=ab-ba.}
