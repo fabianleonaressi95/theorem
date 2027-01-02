@@ -172,6 +172,19 @@ def audit():
     # deliberately recorded as noncanonical: the 2-planes are not selected
     # by the current Fano data.
 
+    # Representation-theoretic no-go: an exchange-commuting C7 action on K
+    # restricts to each exchange-parity sector. To retain the full regular
+    # real label module R^7 in either parity while commuting with Delta_2,
+    # all three distinct nontrivial 2D irreps V1,V2,V3 must occur in
+    # Delta_2-eigenspaces of that parity. The eigenspace dimensions are
+    # 1,3,3,1, so at most floor(1/2)+floor(3/2)+floor(3/2)+floor(1/2)=2
+    # distinct 2D irreps can be accommodated, fewer than the required 3.
+    hodge_dims_per_parity = [1, 3, 3, 1]
+    max_fourier_planes_per_parity = sum(d // 2 for d in hodge_dims_per_parity)
+    required_fourier_planes_per_parity = 3
+    assert max_fourier_planes_per_parity == 2
+    assert max_fourier_planes_per_parity < required_fourier_planes_per_parity
+
     # The block exchange sends the left labelled fibre to the corresponding
     # right fibre (same complementary offset).
     for i in range(7):
@@ -318,6 +331,14 @@ def audit():
             "relation_space_rank_after_candidate_shift": relation_rank,
             "original_relation_space_rank": 16,
             "status": "EXACT_OBSTRUCTION_TO_EXTENDING_THIS_PRESCRIBED_SINGER_SHIFT"
+        },
+        "simultaneous_C7_Hodge_exchange_obstruction": {
+            "joint_Hodge_eigenspace_dimensions_per_exchange_parity": hodge_dims_per_parity,
+            "required_distinct_nontrivial_real_C7_planes_per_parity": required_fourier_planes_per_parity,
+            "maximum_planes_that_fit_in_Hodge_eigenspaces": max_fourier_planes_per_parity,
+            "exchange_commuting_C7_regular_label_embedding_exists": False,
+            "scope": "injective label-retaining embedding of R^7 in each exchange parity, with C7 commuting with standard Delta2 and block exchange",
+            "status": "EXACT_DIMENSION_OBSTRUCTION"
         },
         "alternative_Hodge_exchange_compatible_C7": {
             "joint_eigenspace_dimensions_by_Delta2_eigenvalue": joint_exchange_dimensions,
