@@ -174,6 +174,7 @@ def main():
     print("canonical quotient basis: qreps are standard chord-coordinate representatives in greedy extension order")
     for M,A in sorted(generator_actions.items()):
         print("left stabilizer columns",A,"induced H1 rows",M)
+    print("06W pinned generators: A_R=(3,1,4)->M_R=(4,1,2); A_S=(1,3,4)->M_S=(2,1,4)")
     print("distinguished Fano-loop class coordinates:",format(loop_h,"03b"))
     print("distinguished class fixed by stabilizer: YES")
     print("H1 = <111> direct_sum even-weight plane over F2")
