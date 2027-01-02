@@ -254,6 +254,21 @@ Fix the oriented Singer cycle \(0\to1\to\cdots\to6\to0\). Its permutation repres
 \]
 Here \(\mathbf 1\) is the constant mode, and \(V_k\) is the real span of the cosine/sine modes with frequencies \(k\) and \(7-k\). Equivalently, on \(V_k\) the generator is a rotation through angle \(2\pi k/7\), up to the sign convention for the chosen cycle orientation. Since the cycle orientation is fixed geometrically by the ENU frame, this real decomposition is canonical on the labelled seven-sector module.
 
+The orthogonal projectors are explicit polynomials in the Singer generator:
+\[
+\Pi_0=\frac17\sum_{j=0}^{6}P^j,\qquad
+\Pi_k=\frac27\sum_{j=0}^{6}
+\cos\!\left(\frac{2\pi kj}{7}\right)P^j,
+\quad k=1,2,3.
+\]
+They satisfy exactly
+\[
+\Pi_a^2=\Pi_a,\quad
+\Pi_a\Pi_b=0\ (a\ne b),\quad
+\sum_{a=0}^{3}\Pi_a=I_7,
+\]
+with ranks \((1,2,2,2)\). The executable audit constructs these matrices over exact algebraic numbers and checks idempotence, mutual orthogonality, completeness, and ranks.
+
 For the northern and southern polar fibres together, the label module is two copies of this representation:
 \[
 (\mathbb R^7)_N\oplus(\mathbb R^7)_S.
