@@ -196,6 +196,7 @@ def build_coframe_lift(geom,alpha_target):
 def main():
     geom=build_b7_geometry()
     base,_=get_bgtd_lc_angles()
+    connection_symmetry=connection_half_turn_audit(geom,base)
     te=np.zeros(21); te[:7]=0.25
     ta=np.zeros(21); ta[7:14]=0.25; ta[14:21]=-0.25
     cov=[]; invol=[]; orth=[]; seams=[]; overlaps=[]; gaps=[]
