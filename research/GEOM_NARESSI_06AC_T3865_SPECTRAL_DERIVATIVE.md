@@ -29,3 +29,23 @@ Il test controlla dimensioni D0=(42,18), D1=(28,42), simmetria di \dot\Delta, ca
 - **OPEN:** limite rigoroso dell'errore O(\epsilon^2), derivata simbolica, interpretazione geometrica dei modi spettrali e separazione gauge/olonomia a livello dell'operatore.
 
 **Nota di audit:** GEOM-NARESSI-06AB è il test precedente sulle connessioni/cicli. 06AC è il primo audit che differenzia l'intero operatore T386.5, includendo il trasporto vertex-star in D0.
+
+
+## Risultato CI — run 53298086808
+
+**PASS** (job `audit`, concluso il 2 gennaio 2027). Il calcolo è stato eseguito sul sorgente T386.5 con \(\epsilon=10^{-5}\).
+
+La minima autovalore di base è \(\lambda_{\min}=16.748792702867743\), con molteplicità 2. Le derivate direzionali di primo ordine del suo autospazio sono:
+
+| Direzione \(g\) | Derivata direzionale di \(\lambda_{\min}\) |
+|---|---:|
+| \(e_x\) | \(+0.17008031925162984\) |
+| \(e_y\) | \(-0.07996922832620447\) |
+| \(e_z\) | \(-2.346279644696814\times10^{-5}\) |
+| \((1,1,1)\) | \(+0.09008762796725496\) |
+
+Le norme di Frobenius di \(\dot\Delta_1\) sono rispettivamente 113.4886785, 90.2872293, 10.4931184 e 120.3384274 per x,y,z,(1,1,1). I residui di simmetria sono zero nella precisione macchina. Il test a gradiente nullo dà \(\|\dot\Delta_1\|_F=0\). Gauss–Bonnet restituisce \(4\pi\) per tutti gli embedding perturbati, entro l'errore floating-point.
+
+**Interpretazione:** la risposta spettrale è anisotropa: la direzione x aumenta al primo ordine il bordo inferiore dello spettro, y lo diminuisce, mentre z produce una pendenza molto piccola ma non certificata come esattamente nulla. La positività dell'operatore a \(\tau=0\) è robusta localmente per continuità, ma questo audit non fornisce ancora un intervallo quantitativo di \(\tau\) su cui il gap resta positivo.
+
+I valori sono **NUMERIC** (differenze finite), non certificati esatti. Il PASS certifica l'esecuzione dei controlli implementati, non une stima rigorosa dell'errore di troncamento né una formula simbolica della derivata.
