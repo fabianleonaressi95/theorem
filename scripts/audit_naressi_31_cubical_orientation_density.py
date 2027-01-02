@@ -29,10 +29,11 @@ for a in BITS:
 
 # The top cubical orientation changes by det(P_sigma)=sgn(sigma).
 for sigma in permutations(range(3)):
-    assert parity(sigma) in (-1, 1)
-    assert parity(sigma) * omega((0, 0, 0)) == (
-        -1 if parity(sigma) == 1 else 1
-    )
+    sign = parity(sigma)
+    for a in BITS:
+        x = SIGNS[a]
+        reordered_aw = sign * x[sigma[0]] * x[sigma[1]] * x[sigma[2]]
+        assert reordered_aw == sign * omega(a)
 
 assert len(BITS) == 8
 print("PASS: exact AW cup density on the eight B 3-cubes, one over each A-vertex.")
