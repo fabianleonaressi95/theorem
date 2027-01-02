@@ -1,0 +1,30 @@
+name: GEOM-NARESSI-06T Fano H1 stabilizer representation
+on:
+  push:
+    branches:
+      - geom-naressi-06-double-oriented-infinity
+    paths:
+      - "scripts/audit_geom_naressi_06t_fano_h1_representation.py"
+      - "research/GEOM_NARESSI_06T_FANO_H1_REPRESENTATION.md"
+      - "scripts/audit_geom_naressi_06w_explicit_a2_intertwiner.py"
+      - "research/GEOM_NARESSI_06W_EXPLICIT_FANO_A2_INTERTWINER.md"
+      - ".github/workflows/geom-naressi-06t.yml"
+  pull_request:
+    paths:
+      - "scripts/audit_geom_naressi_06w_explicit_a2_intertwiner.py"
+      - "research/GEOM_NARESSI_06W_EXPLICIT_FANO_A2_INTERTWINER.md"
+      - "scripts/audit_geom_naressi_06t_fano_h1_representation.py"
+      - "research/GEOM_NARESSI_06T_FANO_H1_REPRESENTATION.md"
+      - ".github/workflows/geom-naressi-06t.yml"
+jobs:
+  exact-homology-representation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Audit induced Fano stabilizer representation
+        run: python scripts/audit_geom_naressi_06t_fano_h1_representation.py
+      - name: Audit explicit quotient-to-A2 intertwiner
+        run: python scripts/audit_geom_naressi_06w_explicit_a2_intertwiner.py

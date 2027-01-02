@@ -1,0 +1,31 @@
+name: GEOM-NARESSI-06N cut-torus dihedral Spin bridge
+
+on:
+  push:
+    branches: [geom-naressi-06-double-oriented-infinity]
+    paths:
+      - "research/GEOM_NARESSI_06N_CUT_TORUS_DIHEDRAL_SPIN_BRIDGE.md"
+      - "scripts/audit_geom_naressi_06n_dihedral_spin_bridge.py"
+      - "tests/test_geom_naressi_06n_dihedral_spin_bridge.py"
+      - ".github/workflows/geom-naressi-06n-cut-torus-dihedral-spin.yml"
+  pull_request:
+    paths:
+      - "research/GEOM_NARESSI_06N_CUT_TORUS_DIHEDRAL_SPIN_BRIDGE.md"
+      - "scripts/audit_geom_naressi_06n_dihedral_spin_bridge.py"
+      - "tests/test_geom_naressi_06n_dihedral_spin_bridge.py"
+      - ".github/workflows/geom-naressi-06n-cut-torus-dihedral-spin.yml"
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact Spin and Spin-c phase audit
+        run: python scripts/audit_geom_naressi_06n_dihedral_spin_bridge.py
+      - name: Run regression tests
+        env:
+          PYTHONPATH: scripts
+        run: python -m unittest discover -s tests -p "test_geom_naressi_06n_dihedral_spin_bridge.py" -v

@@ -1,0 +1,24 @@
+name: GEOM-NARESSI-06Q independent Q6 holonomy
+on:
+  push:
+    branches: [geom-naressi-06-double-oriented-infinity]
+    paths:
+      - 'research/GEOM_NARESSI_06Q_INDEPENDENT_Q6_HOLONOMY.md'
+      - 'scripts/audit_geom_naressi_06q_independent_q6_holonomy.py'
+      - '.github/workflows/geom-naressi-06q.yml'
+  pull_request:
+    paths:
+      - 'research/GEOM_NARESSI_06Q_INDEPENDENT_Q6_HOLONOMY.md'
+      - 'scripts/audit_geom_naressi_06q_independent_q6_holonomy.py'
+      - '.github/workflows/geom-naressi-06q.yml'
+  workflow_dispatch:
+jobs:
+  exact-q6-holonomy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run exact independent-connection audit
+        run: python scripts/audit_geom_naressi_06q_independent_q6_holonomy.py

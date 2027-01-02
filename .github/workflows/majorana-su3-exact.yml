@@ -1,0 +1,23 @@
+name: Majorana SU3 exact certificate
+
+on:
+  push:
+    branches:
+      - dossier-22-q6-ryb-mobiuson
+  pull_request:
+    paths:
+      - "tests/majorana_su3_exact.py"
+      - ".github/workflows/majorana-su3-exact.yml"
+
+jobs:
+  exact-matrix-certificate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install exact algebra dependency
+        run: python -m pip install sympy
+      - name: Verify Clifford, CAR, su(3), number and parity
+        run: python tests/majorana_su3_exact.py

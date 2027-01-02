@@ -1,0 +1,31 @@
+name: GEOM-NARESSI-06O equivariant cylinder homeomorphism
+
+on:
+  push:
+    branches: [geom-naressi-06-double-oriented-infinity]
+    paths:
+      - "research/GEOM_NARESSI_06O_EQUIVARIANT_CYLINDER_HOMEOMORPHISM.md"
+      - "scripts/audit_geom_naressi_06o_equivariant_cylinder_homeomorphism.py"
+      - "tests/test_geom_naressi_06o_equivariant_cylinder_homeomorphism.py"
+      - ".github/workflows/geom-naressi-06o-equivariant-cylinder.yml"
+  pull_request:
+    paths:
+      - "research/GEOM_NARESSI_06O_EQUIVARIANT_CYLINDER_HOMEOMORPHISM.md"
+      - "scripts/audit_geom_naressi_06o_equivariant_cylinder_homeomorphism.py"
+      - "tests/test_geom_naressi_06o_equivariant_cylinder_homeomorphism.py"
+      - ".github/workflows/geom-naressi-06o-equivariant-cylinder.yml"
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact rational audit
+        run: python scripts/audit_geom_naressi_06o_equivariant_cylinder_homeomorphism.py
+      - name: Run regression tests
+        env:
+          PYTHONPATH: scripts
+        run: python -m unittest discover -s tests -p "test_geom_naressi_06o_equivariant_cylinder_homeomorphism.py" -v

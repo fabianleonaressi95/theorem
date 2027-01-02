@@ -1,0 +1,76 @@
+name: GEOM-NARESSI-06 oriented infinity audit
+
+on:
+  push:
+    branches: [geom-naressi-06-double-oriented-infinity]
+    paths:
+      - "research/GEOM_NARESSI_06_DOUBLE_ORIENTED_INFINITY.md"
+      - "research/GEOM_NARESSI_06B_SPLIT_CONIC_LIFT_PASCAL_BRIANCHON.md"
+      - "research/GEOM_NARESSI_06C_QUADRIC_TOPOLOGY_TRANSITION.md"
+      - "research/GEOM_NARESSI_06D_ORIENTATION_TRANSPORT_CHIROTOPE.md"
+      - "research/GEOM_NARESSI_06E_MOBIUS_MAJORANA_Q6_INTERTWINER.md"
+      - "research/GEOM_NARESSI_06G_DQI_GF64_SINGER_SPREAD.md"
+      - "research/GEOM_NARESSI_06H_DQI_FANO_3SPREAD.md"
+      - "scripts/audit_geom_naressi_06h_dqi_fano_3spread.py"
+      - "scripts/audit_geom_naressi_06g_dqi_gf64_singer_spread.py"
+      - "scripts/audit_geom_naressi_06e_spin_lift.py"
+      - "scripts/audit_geom_naressi_06f_spinc_defect_intertwiner.py"
+      - "scripts/audit_geom_naressi_06f_spinc_css_support.py"
+      - "scripts/audit_geom_naressi_06_double_oriented_infinity.py"
+      - "scripts/audit_geom_naressi_06b_split_conic.py"
+      - "scripts/audit_geom_naressi_06c_quadric_transition.py"
+      - "tests/test_geom_naressi_06_double_oriented_infinity.py"
+      - "tests/test_geom_naressi_06b_split_conic.py"
+      - "tests/test_geom_naressi_06c_quadric_transition.py"
+      - "tests/test_geom_naressi_06d_orientation_transport.py"
+      - ".github/workflows/geom-naressi-06-oriented-infinity.yml"
+  pull_request:
+    paths:
+      - "research/GEOM_NARESSI_06_DOUBLE_ORIENTED_INFINITY.md"
+      - "research/GEOM_NARESSI_06B_SPLIT_CONIC_LIFT_PASCAL_BRIANCHON.md"
+      - "research/GEOM_NARESSI_06C_QUADRIC_TOPOLOGY_TRANSITION.md"
+      - "research/GEOM_NARESSI_06D_ORIENTATION_TRANSPORT_CHIROTOPE.md"
+      - "research/GEOM_NARESSI_06E_MOBIUS_MAJORANA_Q6_INTERTWINER.md"
+      - "research/GEOM_NARESSI_06G_DQI_GF64_SINGER_SPREAD.md"
+      - "scripts/audit_geom_naressi_06g_dqi_gf64_singer_spread.py"
+      - "scripts/audit_geom_naressi_06e_spin_lift.py"
+      - "scripts/audit_geom_naressi_06f_spinc_defect_intertwiner.py"
+      - "scripts/audit_geom_naressi_06_double_oriented_infinity.py"
+      - "scripts/audit_geom_naressi_06b_split_conic.py"
+      - "scripts/audit_geom_naressi_06c_quadric_transition.py"
+      - "tests/test_geom_naressi_06_double_oriented_infinity.py"
+      - "tests/test_geom_naressi_06b_split_conic.py"
+      - "tests/test_geom_naressi_06c_quadric_transition.py"
+      - "tests/test_geom_naressi_06d_orientation_transport.py"
+      - ".github/workflows/geom-naressi-06-oriented-infinity.yml"
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run hemisphere compactification audit
+        run: python scripts/audit_geom_naressi_06_double_oriented_infinity.py
+      - name: Run exact split-conic and incidence audit
+        run: python scripts/audit_geom_naressi_06b_split_conic.py
+      - name: Run quadric topology transition audit
+        run: python scripts/audit_geom_naressi_06c_quadric_transition.py
+      - name: Run exact four-Majorana Spin-lift audit
+        run: python scripts/audit_geom_naressi_06e_spin_lift.py
+      - name: Run exact Spin-c defect intertwiner audit
+        run: python scripts/audit_geom_naressi_06f_spinc_defect_intertwiner.py
+      - name: Run exact CSS support audit for Spin-c holonomy
+        env:
+          PYTHONPATH: scripts
+        run: python scripts/audit_geom_naressi_06f_spinc_css_support.py
+      - name: Run exact GF64 tower and Singer-spread audit
+        run: python scripts/audit_geom_naressi_06g_dqi_gf64_singer_spread.py
+      - name: Run exact GF8 Fano difference-set and 3-spread audit
+        run: python scripts/audit_geom_naressi_06h_dqi_fano_3spread.py
+      - name: Run regression tests
+        env:
+          PYTHONPATH: scripts
+        run: python -m unittest discover -s tests -p "test_geom_naressi_06*.py" -v

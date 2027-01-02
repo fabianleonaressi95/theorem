@@ -1,0 +1,24 @@
+name: GEOM-NARESSI-06V common Fano Spin-c extension
+on:
+  push:
+    branches:
+      - geom-naressi-06-double-oriented-infinity
+    paths:
+      - "scripts/audit_geom_naressi_06v_common_extension.py"
+      - "research/GEOM_NARESSI_06V_COMMON_EXTENSION.md"
+      - ".github/workflows/geom-naressi-06v.yml"
+  pull_request:
+    paths:
+      - "scripts/audit_geom_naressi_06v_common_extension.py"
+      - "research/GEOM_NARESSI_06V_COMMON_EXTENSION.md"
+      - ".github/workflows/geom-naressi-06v.yml"
+jobs:
+  exact-common-extension:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Audit exact common Fano Spin-c extension
+        run: python scripts/audit_geom_naressi_06v_common_extension.py

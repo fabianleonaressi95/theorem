@@ -1,0 +1,24 @@
+name: GEOM-NARESSI-06R Fano-cubical obstruction
+on:
+  push:
+    branches:
+      - geom-naressi-06-double-oriented-infinity
+    paths:
+      - "scripts/audit_geom_naressi_06r_fano_cube_obstruction.py"
+      - "research/GEOM_NARESSI_06R_FANO_CUBICAL_OBSTRUCTION.md"
+      - ".github/workflows/geom-naressi-06r.yml"
+  pull_request:
+    paths:
+      - "scripts/audit_geom_naressi_06r_fano_cube_obstruction.py"
+      - "research/GEOM_NARESSI_06R_FANO_CUBICAL_OBSTRUCTION.md"
+      - ".github/workflows/geom-naressi-06r.yml"
+jobs:
+  exact-obstruction:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify exact Fano/cubical adjacency obstruction
+        run: python scripts/audit_geom_naressi_06r_fano_cube_obstruction.py

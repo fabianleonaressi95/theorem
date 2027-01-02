@@ -1,0 +1,17 @@
+name: GEOM-NARESSI-06AD spectral derivative step-size stability
+on:
+  push:
+    branches: [geom-naressi-06-double-oriented-infinity]
+    paths: ["scripts/audits/geom_naressi_06ad_spectral_step_stability.py", "research/GEOM_NARESSI_06AD_SPECTRAL_STEP_STABILITY.md", ".github/workflows/geom-naressi-06ad-spectral-stability.yml"]
+  pull_request:
+    paths: ["scripts/audits/geom_naressi_06ad_spectral_step_stability.py", "research/GEOM_NARESSI_06AD_SPECTRAL_STEP_STABILITY.md", ".github/workflows/geom-naressi-06ad-spectral-stability.yml"]
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy
+      - run: python scripts/audits/geom_naressi_06ad_spectral_step_stability.py

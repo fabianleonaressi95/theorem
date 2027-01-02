@@ -1,0 +1,28 @@
+name: GEOM-NARESSI-06AH Spin3 hinge lift
+on:
+  push:
+    branches: [geom-naressi-06-double-oriented-infinity]
+    paths:
+      - "research/GEOM_NARESSI_06AH_SPIN3_HINGE_LIFT.md"
+      - "scripts/audits/geom_naressi_06ah_spin3_hinge_lift.py"
+      - "tests/test_geom_naressi_06ah_spin3_hinge_lift.py"
+      - ".github/workflows/geom-naressi-06ah-spin3-hinge-lift.yml"
+  pull_request:
+    paths:
+      - "research/GEOM_NARESSI_06AH_SPIN3_HINGE_LIFT.md"
+      - "scripts/audits/geom_naressi_06ah_spin3_hinge_lift.py"
+      - "tests/test_geom_naressi_06ah_spin3_hinge_lift.py"
+      - ".github/workflows/geom-naressi-06ah-spin3-hinge-lift.yml"
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy
+      - name: Geometric SO3 and Spin3 lift
+        run: python scripts/audits/geom_naressi_06ah_spin3_hinge_lift.py
+      - name: Regression tests
+        run: python -m unittest discover -s tests -p "test_geom_naressi_06ah_spin3_hinge_lift.py" -v

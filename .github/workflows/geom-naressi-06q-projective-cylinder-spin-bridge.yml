@@ -1,0 +1,27 @@
+name: GEOM-NARESSI-06Q projective cylinder Spin bridge
+on:
+  push:
+    branches: [geom-naressi-06-double-oriented-infinity]
+    paths:
+      - "research/GEOM_NARESSI_06Q_PROJECTIVE_CYLINDER_SPIN_BRIDGE.md"
+      - "scripts/audit_geom_naressi_06q_projective_cylinder_spin_bridge.py"
+      - "tests/test_geom_naressi_06q_projective_cylinder_spin_bridge.py"
+      - ".github/workflows/geom-naressi-06q-projective-cylinder-spin-bridge.yml"
+  pull_request:
+    paths:
+      - "research/GEOM_NARESSI_06Q_PROJECTIVE_CYLINDER_SPIN_BRIDGE.md"
+      - "scripts/audit_geom_naressi_06q_projective_cylinder_spin_bridge.py"
+      - "tests/test_geom_naressi_06q_projective_cylinder_spin_bridge.py"
+      - ".github/workflows/geom-naressi-06q-projective-cylinder-spin-bridge.yml"
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact bridge audit
+        run: python scripts/audit_geom_naressi_06q_projective_cylinder_spin_bridge.py
+      - name: Run regression tests
+        run: python -m unittest tests.test_geom_naressi_06q_projective_cylinder_spin_bridge -v

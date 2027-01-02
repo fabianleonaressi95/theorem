@@ -1,0 +1,35 @@
+name: GEOM-NARESSI-06AE holonomy-spectral decomposition
+on:
+  push:
+    branches: [geom-naressi-06-double-oriented-infinity]
+    paths:
+      - "scripts/audits/geom_naressi_06ae_holonomy_spectral_decomposition.py"
+      - "tests/test_geom_naressi_06ae_holonomy_spectral_decomposition.py"
+      - "research/GEOM_NARESSI_06AE_HOLONOMY_SPECTRAL_DECOMPOSITION.md"
+      - ".github/workflows/geom-naressi-06ae-holonomy-spectral-decomposition.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/geom_naressi_06ae_holonomy_spectral_decomposition.py"
+      - "tests/test_geom_naressi_06ae_holonomy_spectral_decomposition.py"
+      - "research/GEOM_NARESSI_06AE_HOLONOMY_SPECTRAL_DECOMPOSITION.md"
+      - ".github/workflows/geom-naressi-06ae-holonomy-spectral-decomposition.yml"
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy
+      - name: Run Hodge and spectral decomposition
+        run: python scripts/audits/geom_naressi_06ae_holonomy_spectral_decomposition.py | tee geom-naressi-06ae-results.json
+      - name: Run exact graph and Hodge regression tests
+        env:
+          PYTHONPATH: scripts/audits
+        run: python -m unittest discover -s tests -p "test_geom_naressi_06ae_holonomy_spectral_decomposition.py" -v
+      - name: Upload decomposition results
+        uses: actions/upload-artifact@v4
+        with:
+          name: geom-naressi-06ae-holonomy-spectral-results
+          path: geom-naressi-06ae-results.json

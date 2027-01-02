@@ -1,0 +1,29 @@
+name: GEOM-NARESSI-06AG Pappus-holonomy bridge
+on:
+  push:
+    branches: [geom-naressi-06-double-oriented-infinity]
+    paths:
+      - "research/GEOM_NARESSI_06AG_PAPPUS_HOLONOMY_BRIDGE.md"
+      - "scripts/audits/geom_naressi_06ag_pappus_holonomy_bridge.py"
+      - "tests/test_geom_naressi_06ag_pappus_holonomy_bridge.py"
+      - ".github/workflows/geom-naressi-06ag-pappus-holonomy-bridge.yml"
+  pull_request:
+    paths:
+      - "research/GEOM_NARESSI_06AG_PAPPUS_HOLONOMY_BRIDGE.md"
+      - "scripts/audits/geom_naressi_06ag_pappus_holonomy_bridge.py"
+      - "tests/test_geom_naressi_06ag_pappus_holonomy_bridge.py"
+      - ".github/workflows/geom-naressi-06ag-pappus-holonomy-bridge.yml"
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Exact quaternionic bridge and abelian no-go
+        run: python scripts/audits/geom_naressi_06ag_pappus_holonomy_bridge.py
+      - name: Regression tests
+        env:
+          PYTHONPATH: scripts/audits
+        run: python -m unittest discover -s tests -p "test_geom_naressi_06ag_pappus_holonomy_bridge.py" -v

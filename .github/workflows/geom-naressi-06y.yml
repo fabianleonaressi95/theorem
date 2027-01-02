@@ -1,0 +1,25 @@
+name: GEOM-NARESSI-06Y B7 BGTD cycle basis
+
+on:
+  push:
+    branches: [geom-naressi-06-double-oriented-infinity]
+    paths:
+      - "research/GEOM_NARESSI_06Y_B7_BGTD_FUNDAMENTAL_CYCLE_BASIS.md"
+      - "scripts/audits/geom_naressi_06y_bgtd_cycle_basis.py"
+      - ".github/workflows/geom-naressi-06y.yml"
+  pull_request:
+    paths:
+      - "research/GEOM_NARESSI_06Y_B7_BGTD_FUNDAMENTAL_CYCLE_BASIS.md"
+      - "scripts/audits/geom_naressi_06y_bgtd_cycle_basis.py"
+      - ".github/workflows/geom-naressi-06y.yml"
+
+jobs:
+  cycle-basis:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify deterministic fundamental-cycle basis
+        run: python scripts/audits/geom_naressi_06y_bgtd_cycle_basis.py

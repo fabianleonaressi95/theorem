@@ -1,0 +1,40 @@
+name: GEOM-NARESSI-06K QArena Fano audit
+
+on:
+  push:
+    branches:
+      - geom-naressi-06-double-oriented-infinity
+
+permissions:
+  contents: read
+
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Identity regression
+        run: python scripts/audit_geom_naressi_06k_qarena_b12n70.py --self-test
+      - name: Regenerate and audit all 4095 QArena twists
+        run: python scripts/audit_geom_naressi_06k_qarena_b12n70.py --audit-instance > geom-naressi-06k-b12-n70-results.json
+      - name: Compute common quadratic and polar invariants
+        run: python scripts/audit_geom_naressi_06l_common_quadratic_twists.py > geom-naressi-06l-common-quadratic-results.json
+      - name: Compute Singer-normalizer orthogonal intersection
+        run: python scripts/audit_geom_naressi_06m_spread_orthogonal_intersection.py > geom-naressi-06m-singer-orthogonal-results.json
+      - name: Compute per-twist relative Fano profiles
+        run: python scripts/audit_geom_naressi_06n_relative_spread_profiles.py > geom-naressi-06n-relative-profiles.json
+      - name: Upload exact audit results
+        uses: actions/upload-artifact@v4
+        with:
+          name: geom-naressi-06klmn-exact-results
+          path: |
+            geom-naressi-06k-b12-n70-results.json
+            geom-naressi-06l-common-quadratic-results.json
+            geom-naressi-06m-singer-orthogonal-results.json
+            geom-naressi-06n-relative-profiles.json
