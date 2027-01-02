@@ -315,3 +315,44 @@ Questa configurazione di Pappo non chiude nel piano proiettivo quaternionico. Il
 
 **Stato:** la derivazione simbolica nel corpo con divisione è **PROVED**; il witness quaternionico è **EXACT_CERTIFICATE**. Il test automatico allegato controlla tutte le incidenze della configurazione e verifica il residuo \(2k\).
 
+
+
+## 9. Raccordo esatto fra il gruppo armonico \\(D_8\\) e le tetradi di trigrammi
+
+Sia \\(X=\\{x_0,x_1,x_2,x_3\\}\\) la quaterna armonica e sia \\(G_X\\cong D_8\\) il suo stabilizzatore proiettivo setwise, nel quadro del §3. La sua azione fedele su \\(X\\) identifica \\(G_X\\) con un sottogruppo di \\(S_4\\). Il sottogruppo delle tre doppie trasposizioni è
+\\[
+V=\\{e,(x_0x_1)(x_2x_3),(x_0x_2)(x_1x_3),(x_0x_3)(x_1x_2)\\},
+\\]
+ed è normale in \\(G_X\\).
+
+Sia ora \\(T_0=H\\) una delle tetradi del §4, vista come torsore regolare per \\(H\\cong V_4\\). Per trasferire l'azione da \\(X\\) a \\(T_0\\) occorre scegliere:
+1. un isomorfismo di gruppi \\(\\varphi:V\\to H\\);
+2. un punto base \\(x_*\\in X\\) e un punto base \\(t_*\\in T_0\\).
+
+Queste scelte definiscono un'unica biiezione equivarante
+\\[
+F:X\\to T_0,\\qquad F(vx_*)=\\varphi(v)t_*.
+\\]
+La formula è ben definita perché entrambe le azioni di \\(V\\) e \\(H\\) sono libere e transitive. Trasportando per coniugio l'azione di \\(G_X\\), otteniamo un'immersione
+\\[
+\\rho_F:G_X\\hookrightarrow\\operatorname{Sym}(T_0)\\cong S_4.
+\\]
+
+La struttura è più precisa di una semplice uguaglianza di ordini. Poiché \\(V\\triangleleft G_X\\), l'azione per coniugio induce
+\\[
+G_X/V\\longrightarrow\\operatorname{Aut}(V)\\cong GL(2,\\mathbb F_2)\\cong S_3.
+\\]
+Il nucleo è \\(V\\), e l'immagine è un sottogruppo di ordine due. Quindi l'immagine affine su \\(T_0\\) è
+\\[
+H\\rtimes\\langle s\\rangle,
+\\]
+dove \\(s\\) è una specifica involuzione non banale di \\(\\operatorname{Aut}(H)\\). È un sottogruppo di ordine otto, isomorfo a \\(D_8\\), dentro
+\\[
+\\operatorname{AGL}(2,\\mathbb F_2)=H\\rtimes GL(2,\\mathbb F_2)\\cong S_4.
+\\]
+
+**Conclusione:** il gruppo armonico proiettivo può essere realizzato come un sottogruppo affine \\(D_8\\) che agisce su una tetrade di trigrammi, ma l'identificazione richiede la scelta di \\(\\varphi\\) e dei punti base. Non è canonica senza tali dati. Il gruppo completo \\(S_4\\) della tetrade è più grande; il gruppo ciclico \\(C_3\\) del §5 non appartiene a questo particolare \\(D_8\\) come sottogruppo, perché \\(D_8\\) non contiene elementi di ordine tre. L'azione \\(A_4=V_4\\rtimes C_3\\) e quella armonica \\(D_8\\) sono dunque due estensioni diverse dello stesso nucleo di Klein.
+
+La stessa costruzione si applica a \\(T_1\\), scegliendo un suo punto base. Le due realizzazioni sono isomorfe, ma nessuna identificazione fra \\(T_0\\) e \\(T_1\\) è selezionata dai soli dati del gruppo armonico.
+
+**Stato epistemico:** **PROVED**, dato il gruppo armonico \\(D_8\\) del §3 e la struttura di torsore dei §§4–5. **NON CANONICO** rispetto alle scelte di identificazione. Non viene affermata una trasformazione proiettiva che agisca direttamente sui bit senza passare per il trasporto di struttura.
