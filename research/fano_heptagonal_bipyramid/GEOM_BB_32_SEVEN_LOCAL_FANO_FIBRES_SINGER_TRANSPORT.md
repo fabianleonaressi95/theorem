@@ -612,3 +612,66 @@ The seven-dimensional summand consisting of offset (0) together with offsets (1,
 **What remains OPEN:** identifying the fixed offset-0 line and the residual offset-7 line canonically with the geometric Fano data; constructing an intertwiner from the cubical Hodge-Krylov closure to this BBGN closure which transports the corresponding Singer action; and deciding whether the cubical Hodge operator must be replaced by the Reynolds-symmetrized operator or a genuinely torsion-derived Hodge operator.
 
 **Status:** exact C7 action commuting with BBGN torsion and exchange: **EXACT_CERTIFICATE**. Canonical B7/Fano identification and cubical-to-exterior Hodge intertwining: **OPEN**.
+
+
+## 18. Spectral match with cubical Hodge, and the exact Singer obstruction
+
+The BBGN Singer action of §17 commutes with (K_\tau) and exchange, but it does not automatically provide the desired cubical Hodge intertwiner. The standard cubical Hodge-Krylov closure has, in each exchange parity, joint ((\Delta_2,S))-eigenspace dimensions
+\[
+(1,3,3,1)\quad\text{for }\Delta_2\text{-eigenvalues }(6,8,10,12).
+\]
+The BBGN torsion closure has two endpoint lines (offsets (0,7)) and the six-dimensional middle sector. The C7 action on each exchange parity is
+\[
+\mathbf 1\oplus\mathbf 1\oplus V_1\oplus V_2\oplus V_3,
+\]
+where each (V_k) is a real irreducible two-dimensional representation of (C_7).
+
+### 18.1 A noncanonical exchange- and torsion-compatible Hodge model
+
+In the Krylov basis of §17, define
+\[
+H_{\rm BBGN}^{(8)}
+=\operatorname{diag}(6,8,8,8,10,10,10,12),
+\qquad
+H_{\rm BBGN}
+=\operatorname{diag}(H_{\rm BBGN}^{(8)},H_{\rm BBGN}^{(8)}).
+\]
+Because (H_{\rm BBGN}^{(8)}) commutes with (D=\operatorname{diag}(2,1,1,1,1,1,1,2)), exact matrix multiplication gives
+\[
+[H_{\rm BBGN},K_\tau|_{\mathcal K_\tau}]=0,
+\qquad
+[H_{\rm BBGN},S_{\rm ext}|_{\mathcal K_\tau}]=0.
+\]
+It is self-adjoint for the induced exterior Gram matrix. Its joint eigenspace dimensions in each exchange parity are exactly ((1,3,3,1)), matching those of the cubical (Delta_2)-closure.
+
+Therefore, by matching orthonormal bases in the corresponding joint eigenspaces, **there exists a real isometry**
+\[
+\Phi:\mathcal K_{\rm cub}\longrightarrow\mathcal K_\tau
+\]
+such that
+\[
+\Phi\Delta_2=H_{\rm BBGN}\Phi,
+\qquad
+\Phi S_{\rm cub}=S_{\rm ext}\Phi.
+\]
+This is an existence statement, not yet a canonical geometric formula for (\Phi). The displayed diagonal split of the six middle offsets into three and three is a choice.
+
+### 18.2 Why this isometry cannot also preserve the constructed Singer action
+
+The C7 representation on each BBGN exchange parity contains three distinct nontrivial real planes (V_1,V_2,V_3). If an operator commutes with this C7 action, each of its eigenspaces must be C7-invariant. A one-dimensional eigenspace cannot contain any (V_k), and a three-dimensional eigenspace can contain at most one such plane. For the four cubical Hodge eigenspaces, the total capacity is therefore
+\[
+\left\lfloor\frac12\right\rfloor
++\left\lfloor\frac32\right\rfloor
++\left\lfloor\frac32\right\rfloor
++\left\lfloor\frac12\right\rfloor
+=2<3.
+\]
+Hence the three nontrivial real C7 planes cannot all fit. Equivalently, the explicit model above has a nonzero Singer commutator (exact rank (8), with (36) nonzero entries).
+
+Thus no isometry can simultaneously intertwine the **standard cubical** (\Delta_2), the exchange involution, and the specific regular C7 module constructed in §17. This is an **EXACT_DIMENSION_OBSTRUCTION** for that simultaneous structure; it does not rule out a different Hodge operator, a different C7 module, or an enlarged space.
+
+**What is now exact:** matching joint Hodge/exchange spectra; existence of a noncanonical Hodge/exchange isometry; a BBGN-side self-adjoint operator commuting with torsion and exchange; and the obstruction to making this match Singer-equivariant.
+
+**What remains OPEN:** an explicit canonical matrix for (\Phi); a geometrically selected (3+3) split of the six middle offsets; and a torsion-derived, Singer-invariant replacement for the standard cubical Hodge operator (the Reynolds candidate remains to be identified with the BBGN geometry).
+
+**Status:** noncanonical Hodge/exchange isometry existence: **EXACT_EXISTENCE**. Simultaneous standard-Hodge/exchange/Singer intertwiner for the §17 C7 module: **EXACT_DIMENSION_OBSTRUCTION**.
