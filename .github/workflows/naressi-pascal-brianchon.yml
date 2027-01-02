@@ -49,6 +49,8 @@ on:
       - "research/GEOM_NARESSI_36_BASELINE_ORBIT_AXIS_MATCHING.md"
       - "scripts/audit_naressi_38_mixed_ab_transport_obstruction.py"
       - "research/GEOM_NARESSI_38_MIXED_AB_TRANSPORT_OBSTRUCTION.md"
+      - "scripts/audit_naressi_39_b_translation_no_go.py"
+      - "research/GEOM_NARESSI_39_B_TRANSLATION_SYMMETRY_NO_GO.md"
       - "scripts/audit_naressi_37_projective_baseline_fano_axis_map.py"
       - "research/GEOM_NARESSI_37_PROJECTIVE_BASELINE_FANO_AXIS_MAP.md"
       - "scripts/audit_naressi_38_mixed_ab_transport_obstruction.py"
@@ -223,3 +225,4 @@ jobs:
           python scripts/audit_naressi_36_baseline_orbit_axis_matching.py
           python scripts/audit_naressi_37_projective_baseline_fano_axis_map.py
           python scripts/audit_naressi_38_mixed_ab_transport_obstruction.py
+          python scripts/audit_naressi_39_b_translation_no_go.py
