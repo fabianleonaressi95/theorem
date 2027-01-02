@@ -178,10 +178,18 @@ def build_coframe_lift(geom,alpha_target):
             chosen=symmetric[0] if symmetric else candidates[0]
             reflected=list(reversed([fmap[x] for x in chosen]))
             star_paths[name]=chosen
+            star_faces={fn for fn,vs,_ in faces if name in vs}
+            star_edges={(a,b) for a in star_faces for b,_ in face_adj[a] if b in star_faces}
+            fixed_faces=[x for x in star_faces if fmap[x]==x]
+            invariant_edges=[(a,b) for a,b in star_edges if fmap[a]==b and fmap[b]==a]
+            no_equivariant_walk=(len(fixed_faces)==0 and len(invariant_edges)==0)
             path_audit[name]={"mate":mate,"path":chosen,"reflected_path":reflected,
                               "equivariant":bool(symmetric),
                               "no_equivariant_shortest_path":not bool(symmetric),
-                              "shortest_path_count":len(candidates)}
+                              "shortest_path_count":len(candidates),
+                              "fixed_faces_in_star":fixed_faces,
+                              "involution_invariant_star_edges":invariant_edges,
+                              "no_equivariant_walk_by_midpoint_obstruction":no_equivariant_walk}
         else:
             chosen=candidates[0]
             mate_path=list(reversed([fmap[x] for x in chosen]))
