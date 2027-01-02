@@ -36,11 +36,13 @@ on:
       - "scripts/audit_naressi_29_cubic_fano_green_tensor.py"
       - "scripts/audit_naressi_30_ordered_alternating_green.py"
       - "scripts/audit_naressi_31_cubical_orientation_density.py"
+      - "scripts/audit_naressi_32_fano_b_cube_orientation_obstruction.py"
       - "research/GEOM_NARESSI_27_EXACT_TWO_CHANNEL_CLOSURE.md"
       - "research/GEOM_NARESSI_28_EXACT_SPECTRAL_REDUCTION.md"
       - "research/GEOM_NARESSI_29_CUBIC_FANO_GREEN_TENSOR.md"
       - "research/GEOM_NARESSI_30_ORDERED_ALTERNATING_GREEN.md"
       - "research/GEOM_NARESSI_31_CUBICAL_ORIENTATION_DENSITY.md"
+      - "research/GEOM_NARESSI_32_FANO_B_CUBE_ORIENTATION_OBSTRUCTION.md"
       - "research/GEOM_NARESSI_26_FOCK_SCHUR_COMPLEMENT.md"
       - "research/GEOM_NARESSI_25_FOCK_BUNDLE_SELECTION_RULE.md"
       - "research/GEOM_NARESSI_24_FOCK_VACUUM_CONSTITUTIVE_MAP.md"
@@ -154,6 +156,8 @@ on:
       - "research/GEOM_NARESSI_22_FANO_COFRAME_GEODESIC_SPIN_CONNECTION.md"
       - "research/GEOM_NARESSI_23_GREEN_SPIN_FOCK_NORMALIZATION.md"
       - "research/GEOM_NARESSI_24_FOCK_VACUUM_CONSTITUTIVE_MAP.md"
+      - "scripts/audit_naressi_32_fano_b_cube_orientation_obstruction.py"
+      - "research/GEOM_NARESSI_32_FANO_B_CUBE_ORIENTATION_OBSTRUCTION.md"
   workflow_dispatch:
 
 permissions:
@@ -202,3 +206,4 @@ jobs:
           python scripts/audit_naressi_29_cubic_fano_green_tensor.py
           python scripts/audit_naressi_30_ordered_alternating_green.py
           python scripts/audit_naressi_31_cubical_orientation_density.py
+          python scripts/audit_naressi_32_fano_b_cube_orientation_obstruction.py
