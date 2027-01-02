@@ -104,6 +104,23 @@ def audit():
         "real_modes_k3_k4": 2
     }
     assert sum(fourier_dimensions.values()) == 7
+    q0 = sum((p7_hodge**j for j in range(7)), sp.zeros(7, 7)) / 7
+    fourier_projectors = [q0]
+    for k in (1, 2, 3):
+        qk = sum((
+            2 * sp.cos(2 * sp.pi * k * j / 7) * (p7_hodge**j)
+            for j in range(7)
+        ), sp.zeros(7, 7)) / 7
+        fourier_projectors.append(qk)
+    assert [q.rank() for q in fourier_projectors] == [1, 2, 2, 2]
+    for i, qi in enumerate(fourier_projectors):
+        assert (qi * qi - qi).applyfunc(sp.simplify) == sp.zeros(7, 7)
+        for j, qj in enumerate(fourier_projectors):
+            if i != j:
+                assert (qi * qj).applyfunc(sp.simplify) == sp.zeros(7, 7)
+    assert (sum(fourier_projectors, sp.zeros(7, 7)) - sp.eye(7)).applyfunc(
+        sp.simplify
+    ) == sp.zeros(7, 7)
     assert hodge_commutator.rank() == 14
     assert hodge_commutator.rank() == 14
     assert sum(1 for x in hodge_commutator if x != 0) == 48
@@ -292,6 +309,8 @@ def audit():
         "polar_C7_real_Fourier_decomposition": {
             "real_label_module": "R^7 = 1 + V1 + V2 + V3",
             "dimensions": fourier_dimensions,
+            "projector_ranks": [q.rank() for q in fourier_projectors],
+            "projectors_exact_orthogonal_resolution_of_identity": True,
             "canonical_on_oriented_seven_cycle": True,
             "transfers_to_Hodge_closure": False,
             "reason": "compressed Hodge commutator with P14 has exact rank 14",
