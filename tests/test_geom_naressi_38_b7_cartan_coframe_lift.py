@@ -7,7 +7,7 @@ OUT=ROOT/"audits/GEOM_NARESSI_38_B7_CARTAN_COFRAME_LIFT.json"
 def test_derived_b7_coframe_lift():
     subprocess.run([sys.executable,str(SCRIPT)],cwd=ROOT,check=True)
     d=json.loads(OUT.read_text(encoding="utf-8"))
-    assert d["max_S_square_error"]<1e-7
+    assert d["max_S_reverse_composition_error"]<1e-7
     assert d["max_S_orthogonality_error"]<1e-7
     assert d["minimum_spectral_gap"]>1e-6
     assert d["minimum_adjacent_Kato_overlap"]>0.99
