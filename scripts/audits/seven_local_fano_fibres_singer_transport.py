@@ -116,9 +116,15 @@ def audit():
     # same untagged exterior monomial. Include all eight complementary
     # offsets for this diagnostic (the seventh Fano label set uses only 0..6).
     paired_seed = sp.zeros(64, 8)
+    paired_exchange_signs = []
     for j in range(8):
-        paired_seed[left_monomials[j], j] = 1
-        paired_seed[right_monomials[j], j] = -1
+        # Under the signed block exchange,
+        # S(omega_N wedge e_A) = (-1)^|A| (omega_S wedge e_B).
+        # The compensating coefficient makes every paired seed odd.
+        exchange_sign = (-1) ** j.bit_count()
+        paired_exchange_signs.append(exchange_sign)
+        paired_seed[left_monomials[j], j] += 1
+        paired_seed[right_monomials[j], j] += -exchange_sign
     paired_krylov_blocks = [paired_seed]
     for _ in range(5):
         paired_krylov_blocks.append(
@@ -515,6 +521,8 @@ def audit():
             "exterior_exchange_is_involution": exterior_exchange**2 == sp.eye(64),
             "K_tau_anticommutes_with_exterior_exchange": exterior_exchange * k_tau_exterior == -k_tau_exterior * exterior_exchange,
             "seed_exchange_parity": "odd",
+            "signed_exchange_coefficients_by_offset_mask": paired_exchange_signs,
+            "seed_formula": "omega_N wedge e_A - (-1)^|A| omega_S wedge e_B",
             "closure_exchange_parity_dimensions": {"even": paired_exchange_even, "odd": paired_exchange_odd},
             "status": "EXACT_16D_TORSION_INVARIANT_CLOSURE_WITH_EIGHT_OFFSETS_NOT_YET_FANO_INTERTWINER"
         },
