@@ -35,7 +35,7 @@ class TestSevenLocalFanoFibresSingerTransport(unittest.TestCase):
         self.assertTrue(torsion_bridge["exterior_exchange_is_involution"])
         self.assertTrue(torsion_bridge["K_tau_anticommutes_with_exterior_exchange"])
         self.assertEqual(torsion_bridge["seed_exchange_parity"], "odd")
-        self.assertEqual(torsion_bridge["closure_exchange_parity"], "odd")
+        self.assertEqual(torsion_bridge["closure_exchange_parity_dimensions"], {"even": 8, "odd": 8})
         self.assertEqual(
             torsion_bridge["status"],
             "EXACT_16D_TORSION_INVARIANT_CLOSURE_WITH_EIGHT_OFFSETS_NOT_YET_FANO_INTERTWINER"
