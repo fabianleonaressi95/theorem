@@ -17,9 +17,9 @@ A_R^3=A_S^2=I,\qquad A_SA_RA_S=A_R^{-1}.
 
 The 06T chain-homology computation induces the following matrices on its canonical quotient coordinates \(q=(q_1,q_2,q_3)^T\), with matrices displayed by rows:
 \[
-M_R=\begin{pmatrix}0&0&1\\0&0&0\\0&1&0\end{pmatrix}
+M_R=\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix}
 \quad\text{(row bit encodings }(4,1,2)\text{)},\qquad
-M_S=\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix}
+M_S=\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix}
 \quad\text{(row bit encodings }(2,1,4)\text{)}.
 \]
 A row encoding \(m\in\{0,\ldots,7\}\) represents its three binary digits, least-significant bit first.
