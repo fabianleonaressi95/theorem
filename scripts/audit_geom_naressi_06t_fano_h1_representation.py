@@ -63,7 +63,7 @@ def main():
     for a,b in pairs:
         for c,d in pairs:
             d2.append(sum(1<<i for i in (E((a,c),(b,c)),E((a,d),(b,d)),
-                                           E((a,c),(a,d)),E((b,c),(b,d))))
+                                           E((a,c),(a,d)),E((b,c),(b,d)))))
     assert len(edges)==448 and len(d2)==1448
 
     # Spanning tree and fundamental-cycle coordinates (one coordinate per chord).
