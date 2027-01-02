@@ -1,0 +1,22 @@
+name: GEOM-NARESSI-01O quaternionic Pappus bridge
+
+on:
+  push:
+    branches: [geom-naressi-01o-a5-pappus-bridge]
+  pull_request:
+    branches: [main]
+    paths:
+      - "audits/t039_quaternionic_pappus_bridge.py"
+      - "docs/geometry/GEOM-NARESSI-01O-a5-pappus-bridge.md"
+      - ".github/workflows/geom-naressi-01o-pappus.yml"
+
+jobs:
+  exact-pappus-obstruction:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact quaternionic Pappus audit
+        run: python audits/t039_quaternionic_pappus_bridge.py
