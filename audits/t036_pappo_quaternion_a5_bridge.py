@@ -89,8 +89,11 @@ def main() -> None:
     assert t035.quaternion_mul(I, J) == K
     assert t035.quaternion_mul(J, I) == minus_K
 
+    def quaternion_neg_t035(q):
+        return tuple(t035.quadratic_neg(component) for component in q)
+
     def central_class(q):
-        return min(q, t035.quaternion_neg(q))
+        return min(q, quaternion_neg_t035(q))
 
     classes = {central_class(q) for q in elements}
     assert len(classes) == 60
@@ -101,10 +104,10 @@ def main() -> None:
         for right in elements:
             expected = central_class(t035.quaternion_mul(left, right))
             assert expected == central_class(t035.quaternion_mul(
-                t035.quaternion_neg(left), right
+                quaternion_neg_t035(left), right
             ))
             assert expected == central_class(t035.quaternion_mul(
-                left, t035.quaternion_neg(right)
+                left, quaternion_neg_t035(right)
             ))
             assert expected == central_class(t035.quaternion_mul(
                 t035.quaternion_neg(left), t035.quaternion_neg(right)
