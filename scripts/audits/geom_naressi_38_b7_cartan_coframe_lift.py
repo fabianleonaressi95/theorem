@@ -146,7 +146,8 @@ def main():
         H0=operator_at(geom,a0); H1=operator_at(geom,a1)
         S=build_coframe_lift(geom,a1)
         cov.append(float(np.linalg.norm(S@H0@S.T-H1,ord="fro")))
-        invol.append(float(np.linalg.norm(S@S-np.eye(88),ord="fro")))
+        S_reverse=build_coframe_lift(geom,a0)
+        invol.append(float(np.linalg.norm(S_reverse@S-np.eye(88),ord="fro")))
         orth.append(float(np.linalg.norm(S.T@S-np.eye(88),ord="fro")))
         if j==0:S0=S
         V,gap=zero_frame(H0); gaps.append(gap)
@@ -165,7 +166,7 @@ def main():
       "lift":"C0 vertex reference-face transport; C1 left-face transport for reversed equatorial edges; C2 oriented face frames",
       "max_family_covariance_frobenius":max(cov),
       "min_family_covariance_frobenius":min(cov),
-      "max_S_square_error":max(invol),
+      "max_S_reverse_composition_error":max(invol),
       "max_S_orthogonality_error":max(orth),
       "minimum_spectral_gap":min(min(gaps),gappi),
       "minimum_adjacent_Kato_overlap":min(overlaps),
@@ -184,7 +185,7 @@ def main():
     }
     OUT.write_text(json.dumps(result,indent=2),encoding="utf-8")
     print("max covariance:",max(cov))
-    print("max S^2 error:",max(invol),"max orthogonality:",max(orth))
+    print("max reverse-composition error:",max(invol),"max orthogonality:",max(orth))
     print("seam residual:",seam,"A orth:",Aorth,"A invol:",Ainvol)
     print("A eigenvalues:",result["induced_eigenvalues_real_imag"])
 
