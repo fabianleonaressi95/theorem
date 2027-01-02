@@ -143,7 +143,6 @@ def audit():
             k_tau_exterior * paired_closure
         )[0]
     )
-    assert k_tau_exterior * s2_hodge if False else True
     # The exterior block exchange is the signed coordinate permutation
     # 0<->3, 1<->4, 2<->5. It is an involution and anticommutes with K_tau.
     exterior_exchange = sp.zeros(64, 64)
