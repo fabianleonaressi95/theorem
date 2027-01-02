@@ -1,0 +1,224 @@
+# GEOM-NARESSI-01G/01H — Quadrangolo armonico, trigrammi e Pappo
+
+**Repository:** \`fabianleonaressi95/theorem\`  
+**Status:** dossier documentale; branch dedicato; nessun merge richiesto.  
+**Ambito:** fondazione geometrica e combinatoria, senza identificazioni fisiche non dimostrate.
+
+## 0. Correzione di orientamento della rotazione
+
+Si fissa la rotazione ciclica già usata nella convenzione dei trigrammi:
+\[
+U(b_1,b_2,b_3)=(b_3,b_1,b_2).
+\]
+Con questa convenzione:
+\[
+110\longmapsto011\longmapsto101\longmapsto110.
+\]
+Quindi, con l'etichettatura \(\alpha=110,\ \beta=101,\ \gamma=011\), la coniugazione ciclica è
+\[
+\alpha\longmapsto\gamma\longmapsto\beta\longmapsto\alpha.
+\]
+La direzione opposta si ottiene usando \(U^{-1}\). L'identificazione astratta con \(C_3\) e il risultato \(V_4\rtimes C_3\simeq A_4\) non cambiano.
+
+---
+
+# Parte I — GEOM-NARESSI-01G: quadrangolo e gruppo armonico
+
+## 1. Quadrangolo completo e punti diagonali
+
+Siano \(P_1,P_2,P_3,P_4\) quattro punti distinti di un piano proiettivo, senza tre allineati. I tre punti diagonali del quadrangolo completo sono
+\[
+D_1=P_1P_2\cap P_3P_4,\quad
+D_2=P_1P_3\cap P_2P_4,\quad
+D_3=P_1P_4\cap P_2P_3.
+\]
+Le tre coppie di lati opposti definiscono le tre doppie trasposizioni sui quattro vertici:
+\[
+\alpha=(P_1P_2)(P_3P_4),\quad
+\beta=(P_1P_3)(P_2P_4),\quad
+\gamma=(P_1P_4)(P_2P_3).
+\]
+Come permutazioni dei quattro vertici:
+\[
+V_4=\{e,\alpha,\beta,\gamma\},\qquad
+\alpha^2=\beta^2=\gamma^2=e,\qquad
+\alpha\beta=\gamma.
+\]
+In particolare \(V_4\cong C_2\times C_2\). Le tre doppie trasposizioni costituiscono il nucleo di Klein dentro \(S_4\).
+
+**Precisazione:** \(V_4\) è il gruppo delle tre doppie trasposizioni. Non coincide con l'intero stabilizzatore proiettivo della quaterna armonica.
+
+## 2. Costruzione d'incidenza del coniugato armonico
+
+Siano \(A,B,C\) tre punti distinti della retta \(r=AB\), e siano \(P,Q\) punti ausiliari in posizione generale. Definiamo
+\[
+X=AP\cap BQ,\qquad Y=AQ\cap BP,\qquad D=XY\cap AB.
+\]
+La costruzione è puramente d'incidenza. Nella normalizzazione omogenea
+\[
+A=(1,0,0),\quad B=(0,1,0),\quad C=(1,1,0),
+\]
+\[
+P=(0,0,1),\quad Q=(1,1,t),\quad t\ne0,
+\]
+si ottiene
+\[
+X=(1,0,t),\qquad Y=(0,1,t),\qquad D=(1,-1,0).
+\]
+Pertanto, se la caratteristica del campo è diversa da \(2\),
+\[
+(A,B;C,D)=-1.
+\]
+La posizione di \(D\) non dipende dal parametro ausiliario \(t\ne0\): la costruzione restituisce il coniugato armonico di \(C\) rispetto ad \(A,B\).
+
+In caratteristica \(2\), \(-1=1\), dunque \(D=C\) nella normalizzazione. La quaterna armonica non degenere collassa: non si deve trasferire senza ipotesi il risultato di caratteristica diversa da \(2\).
+
+## 3. Stabilizzatore della quaterna armonica: distinzione necessaria
+
+Su una retta proiettiva sopra un **campo commutativo** di caratteristica diversa da \(2\), la quaterna normalizzata
+\[
+\{\infty,0,1,-1\}
+\]
+ha stabilizzatore setwise in \(PGL(2,K)\) di ordine \(8\), isomorfo al gruppo diedrale \(D_8\) (con la convenzione che \(D_8\) abbia otto elementi). Il sottogruppo delle doppie trasposizioni è \(V_4\), normale in \(D_8\).
+
+Non si identifica questo \(D_8\) con \(V_4\), né si estende automaticamente questa descrizione a un corpo con divisione non commutativo senza fissare una convenzione per la retta e il birapporto.
+
+---
+
+# Parte II — Realizzazione dei trigrammi
+
+## 4. Il gruppo di Klein come sottogruppo pari di tre bit
+
+Poniamo
+\[
+T=\mathbb F_2^3,\qquad
+H=\{000,110,101,011\}.
+\]
+Con la somma bit-a-bit \(\oplus\), \(H\) è un sottogruppo di \(T\) e
+\[
+H\cong V_4.
+\]
+Fissiamo l'etichettatura
+\[
+\alpha\leftrightarrow110,\quad
+\beta\leftrightarrow101,\quad
+\gamma\leftrightarrow011.
+\]
+L'azione di \(H\) sui trigrammi è per traslazione:
+\[
+h\cdot b=b\oplus h.
+\]
+Ogni elemento non nullo di \(H\) cambia esattamente due bit e preserva la parità del peso di Hamming.
+
+Le due orbite sono
+\[
+T_0=\{000,110,101,011\},\qquad
+T_1=\{111,001,010,100\}.
+\]
+L'azione è libera e transitiva su ciascuna orbita. Dunque ciascuna tetrade è un torsore regolare di \(V_4\); non è corretto dire che tutti gli otto trigrammi costituiscano il gruppo \(V_4\).
+
+## 5. Rotazioni, \(A_4\) e \(S_4\)
+
+La rotazione
+\[
+U(b_1,b_2,b_3)=(b_3,b_1,b_2)
+\]
+preserva \(H\), \(T_0\) e \(T_1\), e induce un automorfismo di ordine tre su \(V_4\). Con la scelta di etichette del §4:
+\[
+110\to011\to101\to110,
+\]
+ossia \(\alpha\to\gamma\to\beta\to\alpha\).
+
+Ne segue
+\[
+V_4\rtimes C_3\cong A_4.
+\]
+Ammettendo tutte le permutazioni delle tre posizioni, il gruppo lineare indotto su \(H\) è
+\[
+GL(2,\mathbb F_2)\cong S_3,
+\]
+e quindi
+\[
+V_4\rtimes S_3\cong AGL(2,\mathbb F_2)\cong S_4.
+\]
+Su ciascuna delle due tetradi \(T_0,T_1\), questa è l'azione affine naturale su quattro elementi.
+
+**Confine interpretativo:** \(A_4\) e \(S_4\) qui descrivono automorfismi della struttura combinatoria dei trigrammi. Non si afferma che ogni elemento sia una trasformazione proiettiva della retta che preserva la quaterna armonica: lo stabilizzatore proiettivo del §3 è \(D_8\).
+
+---
+
+# Parte III — GEOM-NARESSI-01H: aritmetica geometrica e Pappo
+
+## 6. Dalla geometria alle operazioni coordinate
+
+Nel piano desarguesiano coordinatizzato su un corpo con divisione \(K\), le costruzioni d'incidenza fissano le operazioni coordinate una volta scelta una convenzione coerente per coordinate omogenee e ordine dei fattori.
+
+La convenzione già adottata nel dossier 01E è:
+\[
+a\star b=ba.
+\]
+Il prodotto geometrico così scritto è il prodotto nel corpo opposto \(K^{op}\). Nel caso non commutativo non è lecito scambiare l'ordine dei fattori.
+
+La costruzione armonica realizza l'opposto
+\[
+a\longmapsto-a
+\]
+quando la quaterna armonica è non degenere (in particolare, nella normalizzazione precedente, caratteristica diversa da \(2\)). Le costruzioni di traslazione/prospettività del piano desarguesiano forniscono somma e prodotto coordinati. Queste operazioni non richiedono già la commutatività.
+
+| Struttura | Fondamento | Stato |
+|---|---|---|
+| Opposto \(a\mapsto-a\) | Coniugio armonico | **PROVED**, con ipotesi di non degenerazione |
+| Somma | Costruzione d'incidenza nel piano coordinatizzato | **PROVED** nel quadro desarguesiano di 01E |
+| Prodotto ordinato \(a\star b=ba\) | Costruzione proiettiva/Talete con convenzione fissata | **PROVED** nel quadro di 01E |
+| Commutatività | Pappo | **EQUIVALENZA CLASSICA** |
+
+## 7. Pappo e commutatività
+
+Per un piano desarguesiano coordinatizzato su un corpo con divisione \(K\), vale il teorema classico:
+\[
+\boxed{\text{Piano pappiano}\iff K\text{ è commutativo}.}
+\]
+Quindi Pappo è precisamente il passaggio dal corpo con divisione generale al campo commutativo. Non è un requisito per definire le operazioni coordinate in un piano desarguesiano.
+
+Con la convenzione \(a\star b=ba\), la commutatività equivale a
+\[
+a\star b=b\star a\qquad\forall a,b\in K,
+\]
+ossia \(ab=ba\) per ogni coppia.
+
+Il dossier non dichiara ancora una specifica configurazione coordinata non commutativa come certificato autonomo del commutatore: la derivazione esplicita delle tre intersezioni di Pappo e l'isolamento del termine \(ab-ba\), con tutte le convenzioni di lato fissate, costituiscono il prossimo audit algebrico.
+
+---
+
+# Sintesi strutturale e stato epistemico
+
+\[
+\text{quadrangolo completo}
+\longrightarrow V_4
+\longrightarrow
+\text{due torsori di trigrammi}
+\longrightarrow
+V_4\rtimes C_3\simeq A_4
+\]
+\[
+\longrightarrow
+\text{aritmetica del piano desarguesiano}
+\longrightarrow
+\text{Pappo}\iff\text{commutatività}.
+\]
+
+- **PROVED / EXACT_COMBINATORIAL:** \(H\cong V_4\), due orbite regolari di quattro trigrammi, azione ciclica \(C_3\), gruppi \(A_4\) e \(S_4\) sulle tetradi.
+- **PROVED / PROJECTIVE (char \(\ne2\)):** la costruzione ausiliaria restituisce il coniugato armonico \(D=(1,-1,0)\).
+- **CLASSICAL THEOREM:** stabilizzatore proiettivo \(D_8\) della quaterna armonica su campo commutativo di caratteristica diversa da \(2\); Pappo equivale alla commutatività del corpo coordinatizzante di un piano desarguesiano.
+- **OPEN — audit esplicito:** calcolo coordinato completo della configurazione di Pappo su un corpo con divisione non commutativo, con residuo espresso come commutatore.
+- **OPEN:** qualsiasi identificazione ulteriore fra questi automorfismi combinatori e operatori fisici/Q6 richiede un intertwiner e una verifica separata; non è implicata dal presente dossier.
+
+## Riproducibilità
+
+L'audit combinatorio associato controlla:
+1. chiusura di \(H\) e tavola di gruppo di \(V_4\);
+2. le due orbite e la libertà/transitività dell'azione;
+3. l'azione della rotazione \(U\) e il suo verso esatto;
+4. la chiusura dei gruppi generati e le cardinalità \(12\) e \(24\) sulle tetradi.
+
+Questi controlli certificano la parte finita combinatoria, non sostituiscono le dimostrazioni proiettive o il teorema di Pappo.
