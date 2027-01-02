@@ -431,7 +431,7 @@ We now compare the actual correction produced in §13 with the proposed BBGN Gra
 \[
 D_{C_7}=\Delta_{C_7}-\Delta_2|_K.
 \]
-The auditor computes its exact characteristic polynomial and inertia using the induced Gram matrix \(G_K\), i.e. the eigenvalue signs of \(G_K^{-1}D_{C_7}\). The new assertions require both a strictly positive and a strictly negative eigenvalue.
+The auditor computes the exact characteristic polynomial and eigenvalue signs of the operator matrix \(D_{C_7}\) in the Krylov basis. Self-adjointness is checked separately in the induced Gram metric \(G_K\), through \(G_KD_{C_7}=D_{C_7}^TG_K\); no multiplication by \(G_K^{-1}\) is used when reading the operator spectrum. The new assertions require both a strictly positive and a strictly negative eigenvalue.
 
 Consequently \(D_{C_7}\) is indefinite. For every real linear map \(T\), the operator \(T^*T\) is positive semidefinite. Therefore, for every real scalar \(\mu\), the operator \(\mu T^*T\) is either positive semidefinite, negative semidefinite, or zero. It cannot equal an indefinite operator. Hence
 \[
