@@ -60,3 +60,20 @@ The corrected audit script now executes and its regression test passes in GitHub
 The concentration at the fixed equatorial vertex \(v_3\) is a strong diagnostic clue, not yet a proof of the cause. The current implementation chooses a canonical reference face by first-match ordering (ref_face) and then chooses a BFS path in the target vertex star (transport_star). Under the half-turn, these choices need not be paired as inverse paths. Since the BGTD connection is curved, changing the star path can change the induced fibre map. The next mathematical test should compare the source and reflected target star paths incidence-by-incidence, especially at \(v_3\), and determine whether an equivariant path/gauge choice exists while preserving one well-defined stalk map at each vertex. Do not repair this by fitting arbitrary O(2) matrices.
 
 **Current status:** connection-angle covariance NUMERIC; local coframe orthogonality NUMERIC; candidate stalk intertwiner FAILED; a geometric Majorana lift remains OPEN.
+
+
+## Fixed-vertex path-symmetry obstruction (2027-01-02; code awaiting CI)
+
+At the half-turn-fixed equatorial vertex \(v_3\), the canonical reference face is \(U_2\), while its image under the half-turn is \(L_3\). The dual face-adjacency graph inside the star of \(v_3\) is the four-cycle
+\[
+U_2-U_3-L_3-L_2-U_2.
+\]
+There are exactly two shortest paths from \(L_3\) to \(U_2\):
+\[
+P_1=(L_3,L_2,U_2),\qquad P_2=(L_3,U_3,U_2).
+\]
+The face involution is \(U_i\leftrightarrow L_{5-i}\). Applying the involution to a path and reversing its order exchanges \(P_1\) and \(P_2\). Hence **neither shortest path is fixed by reflection followed by reversal**. This is an exact finite combinatorial obstruction to choosing a reflection-equivariant *shortest* BGTD star path at \(v_3\). It is not a no-go for longer paths, a different gauge, or a path-independent fibre map.
+
+The audit code now enumerates shortest paths and records this obstruction rather than silently treating a BFS tie-break as geometric. For the other vertex orbits it pairs paths by the reflection-reversal rule. At \(v_3\), it retains a deterministic representative only to keep the existing candidate lift executable; the lift is still not claimed equivariant there. A regression assertion checks the two paths and their exchange. The commits containing this diagnostic are 8d80eee, fafd39e, and c3f4dd4; a fresh GitHub Actions run for the latest commit has not yet been returned, so this code-level certificate remains **pending CI**.
+
+**Mathematical consequence:** the dominant \(D_0\) defect at \((e_2,v_3)\) is now linked to a precise ambiguity in the canonical shortest-path prescription. The next step is not to change an arbitrary fibre matrix: it is to test whether a longer reflection-symmetric path, together with the induced curvature holonomy, yields a well-defined stalk map and simultaneously restores the incidence intertwiner. If not, the correct object may need to be a path groupoid/local system rather than one path-selected map per stalk.
