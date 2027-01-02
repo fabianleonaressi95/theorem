@@ -52,17 +52,17 @@ F:W_B\longrightarrow V
 \]
 vanishes on \(W_{\mathrm{std}}\), and hence factors through the symmetric quotient \(W_B/W_{\mathrm{std}}\cong\mathbf1\).
 
-**Proof.** For \(z\in W_{\mathrm{std}}\), the average
+**Proof.** For \(z\in W_{\mathrm{std}}\), the Reynolds average is zero:
 \[
-\Pi_{\mathrm{inv}}z=\frac1{6}\sum_{\sigma\in S_3}\sigma z
+\frac1{6}\sum_{\sigma\in S_3}\sigma z=0.
 \]
-is zero. Equivariance and triviality on \(V\) give
+By linearity, equivariance, and the trivial action on \(V\),
 \[
-F(z)=F(\Pi_{\mathrm{inv}}z)
+F(z)=F\!\left(\frac1{6}\sum_\sigma\sigma z\right)
 =\frac1{6}\sum_\sigma F(\sigma z)
 =\frac1{6}\sum_\sigma F(z)=F(z),
 \]
-which by itself is tautological; the decisive representation statement is that \(F(z)\) must be fixed by all of \(S_3^B\), while the domain standard summand has no trivial quotient. Equivalently, \(\operatorname{Hom}_{S_3^B}(W_{\mathrm{std}},V)=0\), since \(V\) is a direct sum of trivial representations. Thus \(F|_{W_{\mathrm{std}}}=0\). \(\square\)
+where the leftmost expression is \(F(0)=0\). Hence \(F(z)=0\) on \(W_{\mathrm{std}}\). Therefore \(F\) factors through the invariant line. \square\)
 
 In matrix terms, if a proposed channel-to-direction tensor \(T\in\mathbb R^{m\times3}\) is invariant under every B-axis permutation, then
 \[
