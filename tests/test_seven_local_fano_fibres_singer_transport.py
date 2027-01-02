@@ -52,6 +52,20 @@ class TestSevenLocalFanoFibresSingerTransport(unittest.TestCase):
             bbgn_c7["status"],
             "EXACT_C7_ACTION_COMMUTING_WITH_BBGN_TORSION_AND_EXCHANGE"
         )
+        bbgn_hodge = result["BBGN_Hodge_exchange_model"]
+        self.assertTrue(bbgn_hodge["commutes_with_K_tau"])
+        self.assertTrue(bbgn_hodge["commutes_with_signed_exchange"])
+        self.assertTrue(bbgn_hodge["self_adjoint_for_induced_exterior_metric"])
+        self.assertTrue(bbgn_hodge["matches_cubical_Hodge_joint_spectrum"])
+        self.assertEqual(bbgn_hodge["Singer_commutator_rank"], 8)
+        self.assertEqual(bbgn_hodge["Singer_commutator_nonzero_entries"], 36)
+        self.assertTrue(bbgn_hodge["isometry_to_cubical_Hodge_exchange_module_exists"])
+        self.assertFalse(bbgn_hodge["isometry_is_canonical"])
+        c7_hodge_obstruction = result["BBGN_C7_Hodge_dimension_obstruction"]
+        self.assertEqual(c7_hodge_obstruction["nontrivial_real_C7_planes_per_exchange_parity"], 3)
+        self.assertEqual(c7_hodge_obstruction["maximum_planes_fit_in_joint_Hodge_eigenspaces"], 2)
+        self.assertFalse(c7_hodge_obstruction["simultaneous_C7_Hodge_exchange_intertwiner_exists"])
+        self.assertEqual(c7_hodge_obstruction["status"], "EXACT_DIMENSION_OBSTRUCTION")
         fourier = result["polar_C7_real_Fourier_decomposition"]
         self.assertEqual(sum(fourier["dimensions"].values()), 7)
         self.assertEqual(fourier["projector_ranks_from_real_C7_representation"], [1, 2, 2, 2])
