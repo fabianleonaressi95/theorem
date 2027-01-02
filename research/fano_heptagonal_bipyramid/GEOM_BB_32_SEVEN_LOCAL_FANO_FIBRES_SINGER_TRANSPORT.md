@@ -447,3 +447,46 @@ This is an exact obstruction to the *scalar torsion-square ansatz* in §12, not 
 The auditor records the characteristic polynomial, rank and inertia; the unit test asserts strict indefiniteness and the exclusion of every scalar multiple of a positive-semidefinite Gram square. The actual numerical inertia and polynomial are to be read from the completed CI artifact/log, not inferred from the assertion itself.
 
 **Status:** exact no-go for \(D_{C_7}=\mu T^*T\) on this \(K\): **EXACT_OBSTRUCTION**, conditional on the explicit Reynolds operator and induced metric of §13. Identification of a different BBGN torsion correction remains **OPEN**.
+
+
+## 15. Exact obstruction to the naive labelled exterior lift of the 16D Hodge closure
+
+The direction-only symbol of §8 loses all seven-sector offsets. A more informative first attempt is to encode each complementary offset by its exterior monomial. With
+\[
+\omega_N=e_0\wedge e_1\wedge e_2,\qquad
+\omega_S=e_3\wedge e_4\wedge e_5,
+\]
+the eight possible left offsets give
+\[
+\omega_N\wedge e_A,
+\qquad A\subseteq\{3,4,5\},
+\]
+and the eight right offsets give
+\[
+\omega_S\wedge e_B,
+\qquad B\subseteq\{0,1,2\}.
+\]
+This appears to provide sixteen generators, matching \(\dim K=16\). But the two eight-element families have the common element
+\[
+e_0\wedge e_1\wedge e_2\wedge e_3\wedge e_4\wedge e_5.
+\]
+The exact exterior-symbol matrix therefore has rank
+\[
+8+8-1=15,
+\]
+not 16. The collision is not numerical: it is the same top-degree basis vector, counted once as the full southern offset of the northern polar volume and once as the full northern offset of the southern polar volume. Thus this natural monomial completion cannot be an injective map from the 16D Hodge-Krylov closure into \(\Lambda^*(\mathbb R^6)\).
+
+There is a second, independent failure. Apply the actual BBGN exterior torsion operator
+\[
+K_\tau=\varepsilon(\omega_N-\omega_S)
+       +\varepsilon(\omega_N-\omega_S)^*
+\]
+to the 15D image of this monomial symbol. The exact exterior-basis calculation gives an outside-image leakage matrix of rank 13 with 14 nonzero entries. Hence even the 15D candidate image is not invariant under \(K_\tau\). The auditor constructs wedge multiplication with its signed exterior-basis convention and obtains the adjoint as the transpose; the rank and support assertions are exact integer/rational matrix checks.
+
+These two facts rule out this *specific* direct exterior-monomial bridge:
+- it identifies two distinct polar-channel generators with the same top form, so its rank is 15 rather than 16;
+- its image is not preserved by the BBGN polar torsion operator.
+
+They do **not** rule out every cubical-to-exterior or Clifford-module intertwiner. A valid replacement must retain a separate polar-channel degree of freedom (or use a different coefficient/module construction), resolve the missing sixteenth direction, and prove torsion invariance/intertwining rather than infer it from the global spectrum of \(K_\tau\). No such replacement is asserted here.
+
+**Status:** exact rank-15 collision and exact torsion-leakage obstruction for the naive monomial lift: **EXACT_OBSTRUCTION**. A label-retaining, injective 16D cubical-to-BBGN exterior intertwiner remains **OPEN**.
