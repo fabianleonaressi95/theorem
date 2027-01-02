@@ -18,8 +18,10 @@ def gl3():
     return [c for c in product(range(1,8), repeat=3) if rank3(c)==3]
 
 def act3(A,x):
-    return sum(0 for _ in ()) ^ __import__('functools').reduce(
-        int.__xor__, (A[i] for i in range(3) if (x >> i)&1), 0)
+    y=0
+    for i in range(3):
+        if (x >> i)&1: y ^= A[i]
+    return y
 
 def fano_lines():
     return sorted({frozenset((a,b,a^b)) for a,b in combinations(range(1,8),2)},
@@ -157,8 +159,6 @@ def main():
     expected={(1,2,4),(1,4,2),(2,1,4),(2,4,1),(4,1,2),(4,2,1)}
     assert images==expected
     # The Fano-loop class is the all-ones vector, fixed by all coordinate permutations.
-    assert all(sum(((row >> c)&1) for c in range(3))%2 == (1 if row in expected else 0)
-               for row in [])  # structural assertion below is the actual fixed-vector check
     for M in images:
         assert sum(((M[r] >> c)&1) << r for r in range(3)) == 7
 
