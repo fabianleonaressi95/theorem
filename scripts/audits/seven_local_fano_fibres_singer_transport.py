@@ -222,9 +222,10 @@ def audit():
     assert krylov_gram * d_singer_hodge == d_singer_hodge.T * krylov_gram
     assert d_singer_hodge != d_restricted
     reynolds_correction = d_singer_hodge - d_restricted
-    correction_operator = krylov_gram.inv() * reynolds_correction
-    correction_charpoly = sp.factor(correction_operator.charpoly().as_expr())
-    correction_eigenvalues = correction_operator.eigenvals()
+    # These are operator matrices in the Krylov basis. Compute their
+    # eigenvalues directly; G-self-adjointness guarantees a real spectrum.
+    correction_charpoly = sp.factor(reynolds_correction.charpoly().as_expr())
+    correction_eigenvalues = reynolds_correction.eigenvals()
     correction_inertia = {
         "positive": sum(mult for val, mult in correction_eigenvalues.items() if val.is_positive),
         "negative": sum(mult for val, mult in correction_eigenvalues.items() if val.is_negative),
