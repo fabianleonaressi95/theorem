@@ -245,7 +245,32 @@ The lost information is precisely the polar-sector offset. A viable bridge must 
 
 **Status:** the rank-two direction-symbol collapse is an exact obstruction to the naive identification. A label-retaining cubical-to-exterior intertwiner and canonical torsion selection remain **OPEN**.
 
-## 9. What is and is not certified
+## 9. Canonical real Fourier decomposition of the seven polar labels
+
+Fix the oriented Singer cycle \(0\to1\to\cdots\to6\to0\). Its permutation representation on the real label module is
+\[
+\mathbb R^7=\mathbf 1\oplus V_1\oplus V_2\oplus V_3,
+\qquad \dim V_k=2.
+\]
+Here \(\mathbf 1\) is the constant mode, and \(V_k\) is the real span of the cosine/sine modes with frequencies \(k\) and \(7-k\). Equivalently, on \(V_k\) the generator is a rotation through angle \(2\pi k/7\), up to the sign convention for the chosen cycle orientation. Since the cycle orientation is fixed geometrically by the ENU frame, this real decomposition is canonical on the labelled seven-sector module.
+
+For the northern and southern polar fibres together, the label module is two copies of this representation:
+\[
+(\mathbb R^7)_N\oplus(\mathbb R^7)_S.
+\]
+Pole exchange interchanges the two copies. Passing to exchange parity gives one northern/southern even copy and one odd copy of \(\mathbb R^7\). This is a precise representation-theoretic formulation of the two polar channels.
+
+However, this Fourier decomposition is **not yet a decomposition of the Hodge-Krylov closure**. The exact compressed-Hodge computation gives
+\[
+\operatorname{rank}[H_E,P_{14}]=14,
+\]
+so the compressed Hodge operator does not commute with the prescribed Singer action on the local fibre. The stronger relation test also shows that this prescribed action does not extend to the 16-dimensional Hodge closure while commuting with \(\Delta_2\).
+
+Thus the three Fourier 2-planes are canonical in the *label module*, but cannot simply be declared to be the four planes in the 3-dimensional joint Hodge eigenspaces. The missing step is an equivariant map from the polar label module into the Hodge closure, or a new torsion-modified Hodge operator for which such an intertwiner exists. The BBGN odd polar torsion may couple the even and odd polar copies, but its ability to select Hodge planes remains unproved.
+
+**Status:** exact real representation decomposition on the seven labels; exact obstruction to its naive Hodge transfer; canonical Singer planes inside the 16-dimensional Hodge closure remain **OPEN**.
+
+## 10. What is and is not certified
 
 - **EXACT_CERTIFICATE:** seven distinct local upper/lower face images, all integral 2-cycles, pairwise disjoint supports, integral chain-map identities, block-exchange equivariance, nonzero mod-2 fundamental image.
 - **EXACT_CERTIFICATE:** the order-seven Singer generator acts on the full B7 cellular chain complex; the local B7→Q6 map intertwines it with the order-seven transport on the fourteen-dimensional direct sum of left/right cycle-fibre modules. The fibre transport commutes with block exchange.
