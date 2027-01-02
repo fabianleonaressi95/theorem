@@ -52,6 +52,12 @@ class TestSevenLocalFanoFibresSingerTransport(unittest.TestCase):
         self.assertTrue(label_c7["commutes_with_pole_exchange"])
         self.assertFalse(label_c7["commutes_with_standard_Delta2"])
         self.assertEqual(label_c7["status"], "EXACT_CONSTRUCTION_LABEL_RETAINING_NOT_HODGE_EQUIVARIANT")
+        correction = result["Reynolds_correction_spectrum"]
+        self.assertTrue(correction["indefinite"])
+        self.assertGreater(correction["inertia"]["positive"], 0)
+        self.assertGreater(correction["inertia"]["negative"], 0)
+        self.assertFalse(correction["can_equal_nonzero_scalar_times_TstarT"])
+        self.assertEqual(correction["status"], "EXACT_OBSTRUCTION_TO_SCALAR_TORSION_SQUARE_IDENTIFICATION")
         averaged = result["Singer_Reynolds_Hodge_candidate"]
         self.assertTrue(averaged["self_adjoint_for_induced_metric"])
         self.assertTrue(averaged["positive_semidefinite"])
