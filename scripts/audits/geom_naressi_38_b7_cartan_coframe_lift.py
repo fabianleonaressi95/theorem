@@ -193,11 +193,14 @@ def build_coframe_lift(geom,alpha_target):
         else:
             chosen=candidates[0]
             mate_path=list(reversed([fmap[x] for x in chosen]))
-            star_paths[name]=chosen
-            star_paths[mate]=mate_path
-            path_audit[name]={"mate":mate,"path":chosen,"mate_path":mate_path,
+            # The path is computed in the STAR OF mate (the target vertex).
+            # Store it under mate, because transport_star(target, ...) indexes
+            # by the target vertex. Its reflected/reversed partner belongs to name.
+            star_paths[mate]=chosen
+            star_paths[name]=mate_path
+            path_audit[name]={"mate":mate,"path":mate_path,"mate_path":chosen,
                               "equivariant":True,"no_equivariant_shortest_path":False}
-            path_audit[mate]={"mate":name,"path":mate_path,"mate_path":chosen,
+            path_audit[mate]={"mate":name,"path":chosen,"mate_path":mate_path,
                               "equivariant":True,"no_equivariant_shortest_path":False}
 
     def transport_star(vertex,src,tgt):
