@@ -44,16 +44,16 @@ However, this does not prove that the Fano incidence structure selects the B-cub
 
 ## 5. Exact finite audit
 
-The audit checks all 64 vertices and all 8 B-cubes:
+The audit checks all 64 vertices and all 8 B-fibre 3-cubes, one over each A-vertex:
 - exact equality of the cup-product formula with \(\chi_0\chi_1\chi_2\);
-- independence from the B-basepoint;
+- the same local formula on each A-fibre's B 3-cube;
 - values in \(\{-1,+1\}\);
 - oddness under \(J\);
 - sign reversal under each odd permutation of the ordered B-frame.
 
 ## 6. Epistemic status
 
-- **EXACT_CERTIFICATE:** local cubical density \(\Omega_{31}=\chi_0\chi_1\chi_2\), its unit magnitude, B-fibre constancy, and J-oddness.
+- **EXACT_CERTIFICATE:** local cubical density \(\Omega_{31}=\chi_0\chi_1\chi_2\), its unit magnitude, B-fibre constancy (the three edge factors are constant along each B-fibre), and J-oddness.
 - **PROVED (relative to a marked ordered frame):** it transforms as an orientation-line section under permutations of the B-frame.
 - **CONDITIONAL:** pairing with the Fano orientation line after a specified Fano-flag-to-B-frame soldering.
 - **OPEN:** whether the geometry of the marked Fano flag / binocular baseline canonically determines that soldering.
