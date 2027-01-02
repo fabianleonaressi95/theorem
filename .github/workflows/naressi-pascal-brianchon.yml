@@ -33,8 +33,10 @@ on:
       - "scripts/audit_naressi_26_fock_schur_complement.py"
       - "scripts/audit_naressi_27_exact_two_channel_closure.py"
       - "scripts/audit_naressi_28_spectral_blocks.py"
+      - "scripts/audit_naressi_29_cubic_fano_green_tensor.py"
       - "research/GEOM_NARESSI_27_EXACT_TWO_CHANNEL_CLOSURE.md"
       - "research/GEOM_NARESSI_28_EXACT_SPECTRAL_REDUCTION.md"
+      - "research/GEOM_NARESSI_29_CUBIC_FANO_GREEN_TENSOR.md"
       - "research/GEOM_NARESSI_26_FOCK_SCHUR_COMPLEMENT.md"
       - "research/GEOM_NARESSI_25_FOCK_BUNDLE_SELECTION_RULE.md"
       - "research/GEOM_NARESSI_24_FOCK_VACUUM_CONSTITUTIVE_MAP.md"
@@ -137,8 +139,10 @@ on:
       - "scripts/audit_naressi_26_fock_schur_complement.py"
       - "scripts/audit_naressi_27_exact_two_channel_closure.py"
       - "scripts/audit_naressi_28_spectral_blocks.py"
+      - "scripts/audit_naressi_29_cubic_fano_green_tensor.py"
       - "research/GEOM_NARESSI_27_EXACT_TWO_CHANNEL_CLOSURE.md"
       - "research/GEOM_NARESSI_28_EXACT_SPECTRAL_REDUCTION.md"
+      - "research/GEOM_NARESSI_29_CUBIC_FANO_GREEN_TENSOR.md"
       - "research/GEOM_NARESSI_26_FOCK_SCHUR_COMPLEMENT.md"
       - "research/GEOM_NARESSI_25_FOCK_BUNDLE_SELECTION_RULE.md"
       - "research/GEOM_NARESSI_20_FANO_TO_Q6_EDGE_MAP.md"
@@ -191,3 +195,4 @@ jobs:
           python scripts/audit_naressi_26_fock_schur_complement.py
           python scripts/audit_naressi_27_exact_two_channel_closure.py
           python scripts/audit_naressi_28_spectral_blocks.py
+          python scripts/audit_naressi_29_cubic_fano_green_tensor.py
