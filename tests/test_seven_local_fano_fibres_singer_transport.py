@@ -14,6 +14,18 @@ class TestSevenLocalFanoFibresSingerTransport(unittest.TestCase):
             polar_symbol["status"],
             "EXACT_OBSTRUCTION_TO_DIRECTION_ONLY_IDENTIFICATION"
         )
+        exterior = result["naive_labelled_exterior_torsion_bridge"]
+        self.assertEqual(exterior["formal_generators"], 16)
+        self.assertEqual(exterior["exterior_image_rank"], 15)
+        self.assertEqual(exterior["common_monomial"], "e012345")
+        self.assertFalse(exterior["injective"])
+        self.assertFalse(exterior["K_tau_preserves_candidate_image"])
+        self.assertEqual(exterior["K_tau_leak_rank"], 13)
+        self.assertEqual(exterior["K_tau_leak_nonzero_entries"], 14)
+        self.assertEqual(
+            exterior["status"],
+            "EXACT_OBSTRUCTION_TO_NAIVE_16D_EXTERIOR_MONOMIAL_INTERTWINER"
+        )
         fourier = result["polar_C7_real_Fourier_decomposition"]
         self.assertEqual(sum(fourier["dimensions"].values()), 7)
         self.assertEqual(fourier["projector_ranks_from_real_C7_representation"], [1, 2, 2, 2])
