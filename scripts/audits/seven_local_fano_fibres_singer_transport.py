@@ -159,11 +159,19 @@ def audit():
     assert exterior_exchange**2 == sp.eye(64)
     assert exterior_exchange * k_tau_exterior == -k_tau_exterior * exterior_exchange
     assert exterior_exchange * paired_seed == -paired_seed
-    assert exterior_exchange * paired_closure == -paired_closure * (
+    paired_exchange_matrix = sp.Matrix.hstack(*[
         paired_closure.gauss_jordan_solve(
-            exterior_exchange * paired_closure
-        )[0]
+            exterior_exchange * paired_closure[:, j]
+        )[0] for j in range(paired_closure.cols)
+    ])
+    assert paired_exchange_matrix**2 == sp.eye(16)
+    paired_exchange_even = len(
+        (paired_exchange_matrix - sp.eye(16)).nullspace()
     )
+    paired_exchange_odd = len(
+        (paired_exchange_matrix + sp.eye(16)).nullspace()
+    )
+    assert (paired_exchange_even, paired_exchange_odd) == (8, 8)
     seven_label_seed = paired_seed[:, :7]
     seven_label_closure = sp.Matrix.hstack(
         *[seven_label_seed] +
@@ -507,7 +515,7 @@ def audit():
             "exterior_exchange_is_involution": exterior_exchange**2 == sp.eye(64),
             "K_tau_anticommutes_with_exterior_exchange": exterior_exchange * k_tau_exterior == -k_tau_exterior * exterior_exchange,
             "seed_exchange_parity": "odd",
-            "closure_exchange_parity": "odd",
+            "closure_exchange_parity_dimensions": {"even": paired_exchange_even, "odd": paired_exchange_odd},
             "status": "EXACT_16D_TORSION_INVARIANT_CLOSURE_WITH_EIGHT_OFFSETS_NOT_YET_FANO_INTERTWINER"
         },
         "standard_Q6_cubical_Hodge": {
