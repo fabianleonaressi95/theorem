@@ -330,3 +330,44 @@ leftlfloorrac12ightfloor=2<3.
 Therefore no such injective, exchange-compatible, standard-Hodge-commuting embedding of the full seven-label regular module exists in either parity.
 
 **Status: EXACT_DIMENSION_OBSTRUCTION**, conditional on the stated simultaneous intertwining requirements and on retaining all seven labels injectively in each exchange parity. This is not a no-go for a torsion-modified Hodge operator, for a quotient that discards some label modes, or for a construction in which the Singer action fails to commute with pole exchange. In particular, it does not rule out BBGN torsion coupling the even and odd sectors; it identifies exactly which compatibility requirement must be relaxed or modified.
+
+## 12. Torsion-even Hodge correction: precise next candidate
+
+The dimension obstruction in §11 concerns the *standard* cubical Hodge operator. A torsion correction is a legitimate escape only if it is defined on the 16-dimensional closure itself and has the required covariance. The bare exterior-algebra operator on \(\Lambda^*(\mathbb R^6)\) cannot be silently identified with an operator on this cubical subspace.
+
+Let \(K=K_+\oplus K_-\) be the pole-exchange parity decomposition, with exchange involution \(S\). Seek a real linear torsion transport
+\[
+T:K\longrightarrow K
+\]
+such that
+\[
+S T S^{-1}=-T,\qquad PT=TP,
+\]
+where \(P\) is the sought Singer action on \(K\). The first identity says that torsion exchanges the two polar parities; the second is the still-to-be-built Singer covariance. Then
+\[
+Q=T^*T
+\]
+is self-adjoint, positive semidefinite, and exchange-even:
+\[
+SQS^{-1}=Q.
+\]
+If \(T\) is Singer-equivariant, then \([Q,P]=0\) as well. This gives the torsion-even candidate
+\[
+\boxed{\Delta_\tau(\mu)=\Delta_2+\mu T^*T,\qquad \mu\in\mathbb R.}
+\]
+It is self-adjoint for real \(\mu\), and it commutes with pole exchange whenever the standard \(\Delta_2\) does. It commutes with Singer only if both \([\Delta_2,P]=0\) and \([T^*T,P]=0\); the former is exactly what failed for the prescribed old shift. Thus this formula does **not** by itself repair the old Singer action. The construction must first produce a new action \(P\) on \(K\), or a label-retaining isomorphism that transports the regular \(C_7\) action to \(K\), and then build \(T\) equivariantly for that action.
+
+There is a sharp dimension target. Since \(\dim K_+=\dim K_-=8\), an injective copy of the seven-label regular representation in each parity would leave one additional real line:
+\[
+K_\pm\cong
+\mathbf1^{\oplus 2}\oplus V_1\oplus V_2\oplus V_3
+\]
+as real \(C_7\)-modules (one trivial line from the regular representation and one residual trivial line). Hence a Singer-equivariant torsion-corrected self-adjoint operator must preserve three real 2-planes in each parity, with a two-dimensional trivial isotypic remainder. Unlike the standard-Hodge spectrum \((1,3,3,1)\), this representation type is dimensionally possible on an 8-dimensional parity sector. It is not yet geometrically constructed.
+
+The next exact test, once the matrix of \(T\) is available, is:
+1. verify \(S T S^{-1}=-T\) and \(PT=TP\);
+2. compute \(Q=T^*T\) exactly and verify \([Q,S]=[Q,P]=0\);
+3. form \(\Delta_\tau(\mu)\) and determine whether its eigenspaces carry the required \(1+1+2+2+2\) decomposition in each parity;
+4. check whether the three 2-planes are selected by distinct singular values of \(T|_{K_+}:K_+\to K_-\), rather than by arbitrary orthonormal choices.
+
+**Status:** the covariance identities and the torsion-even correction are an exact algebraic *criterion/candidate*, not a computed BBGN construction. The required cubical-to-exterior intertwiner, the matrix \(T\), its singular spectrum on \(K\), and a Singer action compatible with the corrected operator remain **OPEN**. In particular, the known global exterior-algebra spectrum of \(K_\tau\) is not evidence for the required singular-value pattern on this 16-dimensional space.
