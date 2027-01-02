@@ -1,0 +1,26 @@
+name: GEOM-NARESSI-01N A5 augmentation module
+
+on:
+  pull_request:
+    paths:
+      - "audits/t037_a5_five_a4_classes.py"
+      - "audits/t038_a5_augmentation_module.py"
+      - "docs/geometry/GEOM-NARESSI-01N-a5-augmentation-module.md"
+      - ".github/workflows/geom-naressi-01n-a5.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-augmentation-module:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Audit five A4 classes and exact permutation action
+        run: python audits/t037_a5_five_a4_classes.py
+      - name: Audit rational augmentation module
+        run: python audits/t038_a5_augmentation_module.py
