@@ -55,12 +55,12 @@ def face_data(geom):
     return verts,frames
 
 def build_coframe_lift(geom,alpha_target):
-    """Lift the spatial half-turn by comparing embedded source/target coframes.
+    """Induce the half-turn on the canonical stalk frames, including BGTD
+    transport inside target vertex stars and across target edges.
 
-    The half-turn is a proper 3D rotation R with R^2=I.  For any source
-    coframe F_s and target coframe F_t, the induced fibre map is
-    F_t^T R F_s.  This is the canonical coordinate change; it avoids
-    path-dependent dual-star transport around curved BGTD stars.
+    First carry a source face frame by the ambient half-turn to its image
+    face. Then use the BGTD connection at alpha_target to express that
+    carried vector in the target stalk's canonical reference frame.
     """
     vi,ei=geom["v_idx"],geom["e_idx"]
     faces=geom["faces"]
@@ -86,39 +86,65 @@ def build_coframe_lift(geom,alpha_target):
     def ref_face(v):
         return next(fn for fn,vf,_ in faces if v in vf)
 
+    # The BGTD dual connection is used only after the ambient map has
+    # landed in the image face. This is the missing change of frame in v0.
     edge_LR=[]
     for i in range(7): edge_LR.append((f"U{i}",f"L{i}"))
     for i in range(7): edge_LR.append((f"U{i}",f"U{(i-1)%7}"))
     for i in range(7): edge_LR.append((f"L{(i-1)%7}",f"L{i}"))
-    edge_names=[f"e{i}" for i in range(7)]+[f"a{i}" for i in range(7)]+[f"b{i}" for i in range(7)]
+    def rot_angle(a):
+        return rot(a)
+    face_adj={fn:[] for fn,_,_ in faces}
+    for eid,(L,Rface) in enumerate(edge_LR):
+        ang=float(alpha_target[eid])
+        face_adj[Rface].append((L,rot_angle(ang)))
+        face_adj[L].append((Rface,rot_angle(-ang)))
+
+    def transport_star(vertex,src,tgt):
+        if src==tgt: return np.eye(2)
+        queue=[src]; parent={src:None}; step={}
+        for cur in queue:
+            for nxt,T in face_adj[cur]:
+                vf=faces[fi[nxt]][1]
+                if vertex not in vf or nxt in parent: continue
+                parent[nxt]=cur; step[nxt]=T; queue.append(nxt)
+        if tgt not in parent:
+            raise AssertionError(f"no BGTD path in star of {vertex}: {src}->{tgt}")
+        path=[]; cur=tgt
+        while cur!=src:
+            path.append(step[cur]); cur=parent[cur]
+        P=np.eye(2)
+        for T in reversed(path): P=T@P
+        return P
 
     S=np.zeros((88,88))
-    # C0: the source reference face is carried by the half-turn, then transported
-    # inside the target vertex star to the target's canonical reference face.
+    # C0: ambient half-turn to the image face, then BGTD transport in
+    # the target vertex star to its canonical reference face.
     for name,j in vi.items():
         target=vmap[name]
         fsrc=ref_face(name)
         fimage=fmap[fsrc]
         ftgt=ref_face(target)
-        Q=frame_map(fsrc,ftgt)
+        Q=transport_star(target,fimage,ftgt) @ frame_map(fsrc,fimage)
         jt=vi[target]
         S[2*jt:2*jt+2,2*j:2*j+2]=Q
 
-    # C1: edge stalks are framed by their left face. For reversed equatorial
-    # edges the image left face is the target right face, so BGTD transport
-    # to the target left frame is essential (not the identity).
+    # C1: carry the source left-face frame to its image, then cross the
+    # target edge if the image face is its right face.
+    edge_names=[f"e{i}" for i in range(7)]+[f"a{i}" for i in range(7)]+[f"b{i}" for i in range(7)]
     for name,j in ei.items():
         target=emap[name]; jt=ei[target]
-        Lsrc=next(L for (L,R),en in zip(edge_LR,edge_names) if en==name)
+        Lsrc=edge_LR[j][0]
         Limage=fmap[Lsrc]
-        Ltarget=next(L for (L,R),en in zip(edge_LR,[f"e{i}" for i in range(7)]+[f"a{i}" for i in range(7)]+[f"b{i}" for i in range(7)]) if en==target)
-        if Limage==Ltarget:
-            Q=frame_map(Lsrc,Ltarget)
-        else:
-            Q=frame_map(Lsrc,Ltarget)
+        Ltarget,Rtarget=edge_LR[jt]
+        Q=frame_map(Lsrc,Limage)
+        if Limage==Rtarget:
+            Q=rot_angle(float(alpha_target[jt])) @ Q
+        elif Limage!=Ltarget:
+            raise AssertionError(f"image face {Limage} is not incident to target edge {target}")
         S[18+2*jt:18+2*jt+2,18+2*j:18+2*j+2]=esign[name]*Q
 
-    # C2 stalks are already expressed in their own oriented face frames.
+    # C2: the face stalk is already in its own oriented face frame.
     for name,j in fi.items():
         jt=fi[fmap[name]]
         S[60+2*jt:60+2*jt+2,60+2*j:60+2*j+2]=frame_map(name,fmap[name])
