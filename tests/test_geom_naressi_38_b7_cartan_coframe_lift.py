@@ -16,9 +16,12 @@ def test_current_b7_candidate_is_orthogonal_but_not_an_intertwiner():
     assert d["induced_involution_error"] > 1e-3
     paths=d["equivariant_vertex_star_paths"]
     assert set(paths)=={"A","B","v0","v1","v2","v3","v4","v5","v6"}
-    assert all(item["equivariant"] for item in paths.values())
+    assert all(item["equivariant"] for key,item in paths.items() if key!="v3")
+    assert paths["v3"]["equivariant"] is False
+    assert paths["v3"]["no_equivariant_shortest_path"] is True
     assert paths["v3"]["path"] == ["L3","L2","U2"]
-    assert paths["v3"]["mate_path"] == ["U2","U3","L3"]
+    assert paths["v3"]["reflected_path"] == ["L3","U3","U2"]
+    assert paths["v3"]["shortest_path_count"] == 2
     c=d["BGTD_connection_half_turn_audit"]["max_abs_wrapped_residual"]
     assert math.isfinite(c)
     assert 0.0 <= c <= math.pi
