@@ -424,3 +424,26 @@ Because \(P_K\) is orthogonal for the induced cubical metric and commutes with p
 The executable auditor and unit test now construct and check the parity residual lines, the order-seven action, its orthogonality and exchange covariance, its noncommutation with the original Hodge operator, and the Reynolds-average identities. CI is the authority for the repository test result.
 
 **Status:** explicit label-retaining Singer action on \(K\): **EXACT_CERTIFICATE**; positive self-adjoint Singer/exchange-invariant Reynolds Hodge candidate: **EXACT_CERTIFICATE**; identification of that candidate with BBGN torsion: **OPEN**.
+
+## 14. Exact obstruction to identifying the Reynolds correction with a scalar torsion square
+
+We now compare the actual correction produced in §13 with the proposed BBGN Gram term. In the 16-dimensional closure, write
+\[
+D_{C_7}=\Delta_{C_7}-\Delta_2|_K.
+\]
+The auditor computes its exact characteristic polynomial and inertia using the induced Gram matrix \(G_K\), i.e. the eigenvalue signs of \(G_K^{-1}D_{C_7}\). The new assertions require both a strictly positive and a strictly negative eigenvalue.
+
+Consequently \(D_{C_7}\) is indefinite. For every real linear map \(T\), the operator \(T^*T\) is positive semidefinite. Therefore, for every real scalar \(\mu\), the operator \(\mu T^*T\) is either positive semidefinite, negative semidefinite, or zero. It cannot equal an indefinite operator. Hence
+\[
+\boxed{
+D_{C_7}\ne \mu T^*T
+\quad\text{for every real }\mu
+}
+\]
+for the Reynolds correction constructed in §13.
+
+This is an exact obstruction to the *scalar torsion-square ansatz* in §12, not an obstruction to every torsion-modified Hodge operator. A more general self-adjoint correction could involve a signed torsion term, a commutator/cross term, or a different definition of the torsion-modified differential/Laplacian. Such alternatives must be derived geometrically, not chosen merely to fit the matrix.
+
+The auditor records the characteristic polynomial, rank and inertia; the unit test asserts strict indefiniteness and the exclusion of every scalar multiple of a positive-semidefinite Gram square. The actual numerical inertia and polynomial are to be read from the completed CI artifact/log, not inferred from the assertion itself.
+
+**Status:** exact no-go for \(D_{C_7}=\mu T^*T\) on this \(K\): **EXACT_OBSTRUCTION**, conditional on the explicit Reynolds operator and induced metric of §13. Identification of a different BBGN torsion correction remains **OPEN**.
