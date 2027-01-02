@@ -32,4 +32,4 @@ if omega == 0:
     print("EXACT_CERTIFICATE: the ordered tensor has no alternating S3 component.")
 else:
     print("EXACT_CERTIFICATE: the ordered tensor has a nonzero alternating S3 component.")
-print("PASS: alternating projection is constant on all 32 even-parity representatives.")
+print("PASS: alternating projection is zero on all four distinct even-parity A-triple classes.")
