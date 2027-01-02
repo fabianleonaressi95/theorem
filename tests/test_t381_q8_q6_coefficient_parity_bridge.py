@@ -25,7 +25,9 @@ class T381Q8Q6CoefficientParityBridgeTests(unittest.TestCase):
         no_go = result["integral_chain_lift_obstruction"]
         self.assertTrue(no_go["integer_a_gives_only_even_coefficients"])
         self.assertEqual(no_go["primitive_z_requires_a"], "1/2")
-        self.assertEqual(no_go["induced_F2_chain_map_from_this_T386_7_representative"], "NOT_DEFINED")
+        self.assertEqual(no_go["this_specific_rational_representative_reduces_mod2"], "NO; an alternative integral representative is constructed in GEOM-BB-30")
+        self.assertEqual(no_go["status"], "RESTRICTED_NO_GO_FOR_THE_SINGLE_LINE_ANSATZ_ONLY")
+        self.assertIn("EXISTS in the full Q6 chain group", result["epistemic"]["integral_exchange_equivariant_chain_map_to_primitive_z"])
 
     def test_zero_epsilon_is_not_normalized(self):
         with self.assertRaises(ValueError):
