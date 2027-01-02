@@ -14,6 +14,8 @@ on:
       - "research/GEOM_NARESSI_01G_01H_HARMONIC_TRIGRAMS_PAPPUS.md"
       - "scripts/audit_geom_naressi_01g_01h_harmonic_trigrams.py"
       - "tests/test_geom_naressi_01g_01h_harmonic_trigrams.py"
+      - "scripts/audit_pappus_quaternion_witness.py"
+      - "tests/test_pappus_quaternion_witness.py"
       - ".github/workflows/geom-naressi-01g-01h-harmonic-trigrams.yml"
 
 jobs:
