@@ -8,11 +8,10 @@ Dopo la risposta spettrale direzionale di 06AC e la risposta BGTD sui cicli di 0
 2. variazione di connessione puramente di gauge;
 3. variazione di connessione con olonomia non eliminabile.
 
-La domanda sperimentale è se il terzo contributo spieghi la parte anisotropa della risposta di primo ordine di
+La domanda è se il terzo contributo spieghi l'anisotropia direzionale osservata nella derivata di primo ordine di
 \[
-\Delta_1=D_0D_0^T+D_1^TD_1
+\Delta_1=D_0D_0^T+D_1^TD_1.
 \]
-sull'autospazio minimo di molteplicità 2.
 
 ## 1. Grafo duale e coomologia
 
@@ -82,32 +81,70 @@ Al primo ordine ci si attende la regola della catena
 \]
 Il residuo numerico di questa identità è misurato, non assunto nullo. La componente gauge è anche un controllo: se l'assemblaggio è pienamente gauge-covariante, il suo contributo spettrale deve annullarsi al primo ordine.
 
-## 4. Test spettrale dell'anisotropia
+## 4. La distinzione corretta: anisotropia direzionale, non splitting interno
 
-Sia \(E_{\min}\) l'autospazio minimo di \(\Delta_1(0)\), di dimensione 2, e \(P_{\min}\) la sua proiezione ortogonale. Per ogni contributo si calcola
+L'autovalore minimo di base è
 \[
-H_j=P_{\min}\dot\Delta_jP_{\min}|_{E_{\min}},
-\qquad j\in\{\mathrm{tot},\mathrm{geom},\mathrm{hol},\mathrm{gauge}\}.
+\lambda_{\min}=16.748792702867743,
+\qquad \dim E_{\min}=2.
 \]
-La parte anisotropa è la parte a traccia nulla
+La restrizione
 \[
-H_j^0=H_j-\frac{\operatorname{tr}H_j}{2}I_2.
+H_j(g)=P_{\min}\dot\Delta_j(g)P_{\min}|_{E_{\min}}
 \]
-La quota di proiezione dell'olonomia sull'anisotropia totale è
-\[
-\rho_{\rm hol}
-=\frac{\langle H_{\rm hol}^0,H_{\rm tot}^0\rangle_F}
-{\|H_{\rm tot}^0\|_F^2},
-\]
-con coseno di allineamento e residuo relativo dopo sottrazione di \(H_{\rm hol}^0\). Un valore vicino a 1 per \(\rho_{\rm hol}\), coseno vicino a 1 e residuo piccolo costituirebbero evidenza numerica che l'olonomia spiega l'anisotropia. Il controllo gauge deve essere piccolo e il residuo della regola della catena deve essere stabile rispetto a \(\epsilon\).
+è, entro la precisione numerica, uno scalare per ciascuna direzione: i due valori di pendenza coincidono. Quindi non stiamo osservando uno splitting al primo ordine della doppia autovalore. L'anisotropia osservata è invece la dipendenza dalla direzione \(g\) del suo spostamento comune.
 
-Le pendenze individuali dei contributi non sono additive come numeri ordinati: si confrontano le matrici ristrette \(H_j\), la cui somma è la decomposizione di primo ordine.
+Definiamo
+\[
+\mu_j(g)=\frac{1}{2}\operatorname{tr}H_j(g),
+\qquad
+c_j=(\mu_j(e_x),\mu_j(e_y),\mu_j(e_z)).
+\]
+Il vettore \(c_{\rm tot}\) è il coefficiente lineare della risposta direzionale al primo ordine. Il test decisivo è il confronto fra \(c_{\rm tot}\) e \(c_{\rm hol}\), non fra le parti a traccia nulla di \(H_j\). La direzione aggiuntiva \((1,1,1)\) controlla la linearità:
+\[
+\mu_j(1,1,1)\simeq
+\mu_j(e_x)+\mu_j(e_y)+\mu_j(e_z).
+\]
 
-## 5. Limiti epistemici
+Si misurano il residuo relativo
+\[
+r_{\rm hol}=
+\frac{\|c_{\rm tot}-c_{\rm hol}\|_2}
+{\|c_{\rm tot}\|_2}
+\]
+e il coseno fra i due vettori. Si controllano inoltre separatamente le risposte scalari geometrica e di gauge.
+
+## 5. Risultato CI e interpretazione
+
+Il primo run di 06AE ha eseguito il calcolo completo e i tre test di regressione; il controllo dei job ha mostrato tutti gli step di calcolo e test conclusi con successo. La correzione successiva del diagnostico ha reso esplicito il confronto vettoriale tra le direzioni x,y,z; il workflow viene rilanciato su questa versione aggiornata.
+
+Dai valori di pendenza già prodotti dal calcolo completo (\(\epsilon=10^{-5}\)):
+
+| Direzione | Derivata totale di \(\lambda_{\min}\) | Derivata da olonomia |
+|---|---:|---:|
+| \(e_x\) | \(+0.170080319258\) | \(+0.170080319263\) |
+| \(e_y\) | \(-0.079969228319\) | \(-0.079969228318\) |
+| \(e_z\) | \(-2.34627890\times10^{-5}\) | \(-2.34628271\times10^{-5}\) |
+| \((1,1,1)\) | \(+0.090087627970\) | \(+0.090087627941\) |
+
+Il confronto sugli assi dà
+\[
+c_{\rm tot}\simeq
+(0.170080319258,-0.079969228319,-2.34627890\cdot10^{-5}),
+\]
+\[
+c_{\rm hol}\simeq
+(0.170080319263,-0.079969228318,-2.34628271\cdot10^{-5}).
+\]
+Il residuo relativo fra i due vettori, calcolato sui valori numerici di output, è circa \(2.05\times10^{-10}\), con coseno di allineamento indistinguibile da 1 alla precisione mostrata. Le componenti scalari geometrica e di gauge ristrette all'autospazio minimo sono dell'ordine di \(10^{-11}\). Il residuo relativo della regola della catena è compreso fra circa \(1.7\times10^{-10}\) e \(1.5\times10^{-9}\) nelle quattro direzioni.
+
+Questi dati sostengono una conclusione precisa ma ancora **NUMERIC**: nel modello T386.5 e per la deformazione 06AA, la risposta direzionale del bordo spettrale minimo è spiegata quasi interamente dalla componente di olonomia della connessione BGTD. La componente puramente di gauge può avere una derivata matriciale grande in norma di Frobenius, ma la sua restrizione spettrale sul minimo autospazio è trascurabile, come richiesto dalla covarianza di gauge. Non si conclude che l'intero spettro, a tutti gli ordini e per ogni deformazione, sia determinato dall'olonomia.
+
+## 6. Limiti epistemici
 
 - **PROVED (combinatorio):** criterio cobordo/cicli sul grafo connesso; \(CB=0\), rango ciclico 8 e decomposizione Hodge per la metrica euclidea scelta.
 - **EXACT_CONSTRUCTION:** proiettori Hodge definiti da matrici d'incidenza e Gram.
-- **NUMERIC:** derivate della connessione, decomposizione dell'operatore, restrizioni spettrali e coefficienti di allineamento.
-- **OPEN:** stabilità quantitativa al variare di \(\epsilon\), derivata simbolica, gauge-covarianza esatta dell'intero complesso, e spiegazione geometrica definitiva dell'anisotropia.
+- **NUMERIC:** derivate della connessione, decomposizione dell'operatore, coefficienti direzionali e residui di regola della catena.
+- **OPEN:** stabilità quantitativa della decomposizione al variare di \(\epsilon\), derivata simbolica, gauge-covarianza esatta dell'intero complesso e generalizzazione a perturbazioni non appartenenti alla famiglia 06AA.
 
 Il dossier non identifica automaticamente l'olonomia BGTD con torsione di Cartan, né con un'azione Fano o Majorana. La PR #2028 resta aperta, draft e non merged.
