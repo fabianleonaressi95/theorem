@@ -1,0 +1,24 @@
+name: GEOM-NARESSI-06S Fano-equivariant Z2 defect family
+on:
+  push:
+    branches:
+      - geom-naressi-06-double-oriented-infinity
+    paths:
+      - "scripts/audit_geom_naressi_06s_fano_equivariant_z2.py"
+      - "research/GEOM_NARESSI_06S_FANO_EQUIVARIANT_Z2.md"
+      - ".github/workflows/geom-naressi-06s.yml"
+  pull_request:
+    paths:
+      - "scripts/audit_geom_naressi_06s_fano_equivariant_z2.py"
+      - "research/GEOM_NARESSI_06S_FANO_EQUIVARIANT_Z2.md"
+      - ".github/workflows/geom-naressi-06s.yml"
+jobs:
+  exact-fano-defect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify Fano-equivariant defect family
+        run: python scripts/audit_geom_naressi_06s_fano_equivariant_z2.py
