@@ -22,7 +22,7 @@ Nella carta s=1, con parametro x=t/s:
 \[
 A(x)=[1:x:x^2],\qquad \tau_x:x^2X-2xY+Z=0.
 \]
-La formula omogenea include il parametro infinito [0:1], la cui tangente è X=0.
+La formula omogenea include il parametro infinito [0:1], la cui tangente è X=0. Lo script di audit verifica inoltre esplicitamente il caso di bordo in cui il primo parametro è [0:1] e gli altri cinque sono generici e finiti, controllando con identità polinomiali esatte la proporzionalità polare e la concorrenza.
 
 ## 2. Vertici consecutivi dell'esagono circoscritto
 
