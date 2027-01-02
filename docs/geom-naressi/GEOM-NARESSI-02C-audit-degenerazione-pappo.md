@@ -29,7 +29,7 @@ Le terne dichiarate sono
 
 Per definizione \(B_3\in L\cap M\). Poiché \(L\ne M\), la loro intersezione è proprio \(B_3\). Dunque le due terne non sono disgiunte: il loro insieme complessivo contiene al massimo cinque punti distinti.
 
-Con \(a\ne1\) e \(b\ne1\), \(C_2\ne B_3\) e \(C_1\ne B_3\); in condizioni non degeneri si hanno esattamente i cinque punti distinti \(A_1,A_2,B_3,C_1,C_2\), non sei.
+Con \(a\ne1\) e \(b\ne1\), \(C_2\ne B_3\) e \(C_1\ne B_3\); in condizioni non degeneri si hanno esattamente i cinque punti distinti \(A_1,A_2,B_3,C_1,C_2\), non sei. Inoltre, se \(a=0\), il punto \(B_2=(a,ba,1)\) coincide con \(A_3\); se \(b=0\), \(B_1=(ab,b,1)\) coincide con \(A_3\). Quindi, per evitare anche queste ulteriori coincidenze interne, la carta richiede almeno \(a,b\notin\{0,1\}\). Tali esclusioni non eliminano però il punto condiviso \(B_3\), che è la degenerazione strutturale decisiva.
 
 ## 2. Cosa resta esatto
 
