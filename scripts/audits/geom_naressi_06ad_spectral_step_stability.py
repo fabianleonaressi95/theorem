@@ -35,7 +35,6 @@ for i in range(N):
     D0=np.asarray(data["D0_matrix"]); D1=np.asarray(data["D1_matrix"])
     Delta=D0@D0.T+D1.T@D1
     return data,0.5*(Delta+Delta.T)
-def angle_diff(x,y): return math.atan2(math.sin(x-y),math.cos(x-y))
 def group_slopes(evals,U,dDelta,tol=2e-7):
     groups=[]; start=0
     while start<len(evals):
@@ -50,7 +49,7 @@ def group_slopes(evals,U,dDelta,tol=2e-7):
     return groups
 def one_direction(g,eps):
     dm,mm=build(g,-eps); d0,m0=build(g,0.0); dp,mp=build(g,eps)
-    dDelta=(mp-mm)/(2*EPS)
+    dDelta=(mp-mm)/(2*eps)
     asym=float(np.linalg.norm(dDelta-dDelta.T))
     evals,U=np.linalg.eigh(m0)
     groups=group_slopes(evals,U,dDelta)
