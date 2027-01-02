@@ -38,6 +38,7 @@ on:
       - "scripts/audit_naressi_31_cubical_orientation_density.py"
       - "scripts/audit_naressi_32_fano_b_cube_orientation_obstruction.py"
       - "scripts/audit_naressi_33_binocular_baseline_stabilizer.py"
+      - "scripts/audit_naressi_34_baseline_orbit_axis_matching.py"
       - "research/GEOM_NARESSI_27_EXACT_TWO_CHANNEL_CLOSURE.md"
       - "research/GEOM_NARESSI_28_EXACT_SPECTRAL_REDUCTION.md"
       - "research/GEOM_NARESSI_29_CUBIC_FANO_GREEN_TENSOR.md"
@@ -45,6 +46,7 @@ on:
       - "research/GEOM_NARESSI_31_CUBICAL_ORIENTATION_DENSITY.md"
       - "research/GEOM_NARESSI_32_FANO_B_CUBE_ORIENTATION_OBSTRUCTION.md"
       - "research/GEOM_NARESSI_33_BINOCULAR_BASELINE_STABILIZER.md"
+      - "research/GEOM_NARESSI_34_BASELINE_ORBIT_AXIS_MATCHING.md"
       - "research/GEOM_NARESSI_26_FOCK_SCHUR_COMPLEMENT.md"
       - "research/GEOM_NARESSI_25_FOCK_BUNDLE_SELECTION_RULE.md"
       - "research/GEOM_NARESSI_24_FOCK_VACUUM_CONSTITUTIVE_MAP.md"
@@ -210,3 +212,4 @@ jobs:
           python scripts/audit_naressi_31_cubical_orientation_density.py
           python scripts/audit_naressi_32_fano_b_cube_orientation_obstruction.py
           python scripts/audit_naressi_33_binocular_baseline_stabilizer.py
+          python scripts/audit_naressi_34_baseline_orbit_axis_matching.py
