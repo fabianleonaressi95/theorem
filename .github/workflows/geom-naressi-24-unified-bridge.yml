@@ -1,0 +1,27 @@
+name: GEOM-NARESSI-24 unified bridge exact audit
+
+on:
+  push:
+    branches: [geom-naressi-24-unified-bridge]
+  pull_request:
+    branches: [main]
+    paths:
+      - "research/GEOM_NARESSI_24_UNIFIED_BRIDGE.md"
+      - "scripts/audit_geom_naressi_24_signed_clifford.py"
+      - "tests/test_geom_naressi_24_signed_clifford.py"
+      - ".github/workflows/geom-naressi-24-unified-bridge.yml"
+
+jobs:
+  exact-signed-clifford:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact audit
+        run: python scripts/audit_geom_naressi_24_signed_clifford.py
+      - name: Run regression test
+        run: |
+          python -m pip install pytest
+          python -m pytest -q tests/test_geom_naressi_24_signed_clifford.py

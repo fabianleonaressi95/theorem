@@ -1,0 +1,31 @@
+name: GEOM-NARESSI-28 punctured logical holonomy
+
+on:
+  push:
+    branches:
+      - geom-naressi-24-unified-bridge
+    paths:
+      - "research/GEOM_NARESSI_28_PUNCTURED_LOGICAL_HOLONOMY.md"
+      - "scripts/audit_geom_naressi_28_punctured_logical_holonomy.py"
+      - "tests/test_geom_naressi_28_punctured_logical_holonomy.py"
+      - ".github/workflows/geom-naressi-28-punctured-logical-holonomy.yml"
+  pull_request:
+    paths:
+      - "research/GEOM_NARESSI_28_PUNCTURED_LOGICAL_HOLONOMY.md"
+      - "scripts/audit_geom_naressi_28_punctured_logical_holonomy.py"
+      - "tests/test_geom_naressi_28_punctured_logical_holonomy.py"
+      - ".github/workflows/geom-naressi-28-punctured-logical-holonomy.yml"
+  workflow_dispatch:
+
+jobs:
+  exact-puncture-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact puncture and symmetry audit
+        run: python scripts/audit_geom_naressi_28_punctured_logical_holonomy.py
+      - name: Run regression tests
+        run: python -m unittest tests.test_geom_naressi_28_punctured_logical_holonomy -v

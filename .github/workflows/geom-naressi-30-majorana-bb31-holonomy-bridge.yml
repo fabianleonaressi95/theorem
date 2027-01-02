@@ -1,0 +1,36 @@
+# Re-run after exact-algebra audit correction.
+name: GEOM-NARESSI-30 Majorana BB31 holonomy bridge
+
+on:
+  push:
+    branches:
+      - geom-naressi-24-unified-bridge
+    paths:
+      - "research/GEOM_NARESSI_30_MAJORANA_BB31_HOLONOMY_BRIDGE.md"
+      - "research/GEOM_NARESSI_30_CI_TRIGGER.md"
+      - "scripts/audit_geom_naressi_30_majorana_bb31_holonomy_bridge.py"
+      - "tests/test_geom_naressi_30_majorana_bb31_holonomy_bridge.py"
+      - ".github/workflows/geom-naressi-30-majorana-bb31-holonomy-bridge.yml"
+  pull_request:
+    paths:
+      - "research/GEOM_NARESSI_30_MAJORANA_BB31_HOLONOMY_BRIDGE.md"
+      - "research/GEOM_NARESSI_30_CI_TRIGGER.md"
+      - "scripts/audit_geom_naressi_30_majorana_bb31_holonomy_bridge.py"
+      - "tests/test_geom_naressi_30_majorana_bb31_holonomy_bridge.py"
+      - ".github/workflows/geom-naressi-30-majorana-bb31-holonomy-bridge.yml"
+  workflow_dispatch:
+
+jobs:
+  exact-majorana-bb31-bridge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install exact algebra dependency
+        run: python -m pip install sympy
+      - name: Run exact Clifford and holonomy audit
+        run: python scripts/audit_geom_naressi_30_majorana_bb31_holonomy_bridge.py
+      - name: Run regression tests
+        run: python -m unittest tests.test_geom_naressi_30_majorana_bb31_holonomy_bridge -v

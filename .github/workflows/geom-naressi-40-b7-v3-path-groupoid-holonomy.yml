@@ -1,0 +1,30 @@
+name: GEOM-NARESSI-40 B7 v3 path-groupoid holonomy
+on:
+  push:
+    branches: [geom-naressi-24-unified-bridge]
+    paths:
+      - "scripts/audits/geom_naressi_40_b7_v3_path_groupoid_holonomy.py"
+      - "tests/test_geom_naressi_40_b7_v3_path_groupoid_holonomy.py"
+      - "research/GEOM_NARESSI_40_B7_V3_PATH_GROUPOID_HOLONOMY.md"
+      - ".github/workflows/geom-naressi-40-b7-v3-path-groupoid-holonomy.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/geom_naressi_40_b7_v3_path_groupoid_holonomy.py"
+      - "tests/test_geom_naressi_40_b7_v3_path_groupoid_holonomy.py"
+      - "research/GEOM_NARESSI_40_B7_V3_PATH_GROUPOID_HOLONOMY.md"
+      - ".github/workflows/geom-naressi-40-b7-v3-path-groupoid-holonomy.yml"
+  workflow_dispatch:
+jobs:
+  path-groupoid-holonomy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install numpy pytest
+      - name: Run audit
+        run: python scripts/audits/geom_naressi_40_b7_v3_path_groupoid_holonomy.py
+      - name: Run regression test
+        run: python -m pytest -q tests/test_geom_naressi_40_b7_v3_path_groupoid_holonomy.py

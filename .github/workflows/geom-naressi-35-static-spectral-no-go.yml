@@ -1,0 +1,26 @@
+name: GEOM-NARESSI-35 static spectral no-go
+on:
+  push:
+    branches: [geom-naressi-24-unified-bridge]
+    paths:
+      - "research/GEOM_NARESSI_35_STATIC_SPECTRAL_NO_GO_BERRY_CONNECTION.md"
+      - "scripts/audit_geom_naressi_35_static_spectral_no_go.py"
+      - "tests/test_geom_naressi_35_static_spectral_no_go.py"
+      - ".github/workflows/geom-naressi-35-static-spectral-no-go.yml"
+  pull_request:
+    paths:
+      - "research/GEOM_NARESSI_35_STATIC_SPECTRAL_NO_GO_BERRY_CONNECTION.md"
+      - "scripts/audit_geom_naressi_35_static_spectral_no_go.py"
+      - "tests/test_geom_naressi_35_static_spectral_no_go.py"
+      - ".github/workflows/geom-naressi-35-static-spectral-no-go.yml"
+  workflow_dispatch:
+jobs:
+  exact-static-spectral-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python -m pip install sympy
+      - run: python scripts/audit_geom_naressi_35_static_spectral_no_go.py
+      - run: python -m unittest tests.test_geom_naressi_35_static_spectral_no_go -v

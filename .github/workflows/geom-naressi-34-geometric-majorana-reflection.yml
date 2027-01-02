@@ -1,0 +1,26 @@
+name: GEOM-NARESSI-34 geometric Majorana reflection
+on:
+  push:
+    branches: [geom-naressi-24-unified-bridge]
+    paths:
+      - "research/GEOM_NARESSI_34_GEOMETRIC_MAJORANA_REFLECTION.md"
+      - "scripts/audit_geom_naressi_34_geometric_majorana_reflection.py"
+      - "tests/test_geom_naressi_34_geometric_majorana_reflection.py"
+      - ".github/workflows/geom-naressi-34-geometric-majorana-reflection.yml"
+  pull_request:
+    paths:
+      - "research/GEOM_NARESSI_34_GEOMETRIC_MAJORANA_REFLECTION.md"
+      - "scripts/audit_geom_naressi_34_geometric_majorana_reflection.py"
+      - "tests/test_geom_naressi_34_geometric_majorana_reflection.py"
+      - ".github/workflows/geom-naressi-34-geometric-majorana-reflection.yml"
+  workflow_dispatch:
+jobs:
+  exact-geometric-reflection:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python -m pip install sympy
+      - run: python scripts/audit_geom_naressi_34_geometric_majorana_reflection.py
+      - run: python -m unittest tests.test_geom_naressi_34_geometric_majorana_reflection -v

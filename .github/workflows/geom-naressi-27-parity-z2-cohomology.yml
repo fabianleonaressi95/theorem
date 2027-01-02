@@ -1,0 +1,31 @@
+name: GEOM-NARESSI-27 parity Z2 cohomology
+
+on:
+  push:
+    branches:
+      - geom-naressi-24-unified-bridge
+    paths:
+      - "research/GEOM_NARESSI_27_PARITY_Z2_COHOMOLOGY.md"
+      - "scripts/audit_geom_naressi_27_parity_z2_cohomology.py"
+      - "tests/test_geom_naressi_27_parity_z2_cohomology.py"
+      - ".github/workflows/geom-naressi-27-parity-z2-cohomology.yml"
+  pull_request:
+    paths:
+      - "research/GEOM_NARESSI_27_PARITY_Z2_COHOMOLOGY.md"
+      - "scripts/audit_geom_naressi_27_parity_z2_cohomology.py"
+      - "tests/test_geom_naressi_27_parity_z2_cohomology.py"
+      - ".github/workflows/geom-naressi-27-parity-z2-cohomology.yml"
+  workflow_dispatch:
+
+jobs:
+  exact-parity-z2-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact F2 cohomology audit
+        run: python scripts/audit_geom_naressi_27_parity_z2_cohomology.py
+      - name: Run regression tests
+        run: python -m unittest tests.test_geom_naressi_27_parity_z2_cohomology -v

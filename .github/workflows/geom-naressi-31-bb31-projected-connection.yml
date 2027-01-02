@@ -1,0 +1,29 @@
+name: GEOM-NARESSI-31 BB-31 projected connection audit
+on:
+  push:
+    paths:
+      - "research/GEOM_NARESSI_31_BB31_PROJECTED_CONNECTION_NO_GO.md"
+      - "scripts/audit_geom_naressi_31_bb31_projected_connection.py"
+      - "tests/test_geom_naressi_31_bb31_projected_connection.py"
+      - ".github/workflows/geom-naressi-31-bb31-projected-connection.yml"
+  pull_request:
+    paths:
+      - "research/GEOM_NARESSI_31_BB31_PROJECTED_CONNECTION_NO_GO.md"
+      - "scripts/audit_geom_naressi_31_bb31_projected_connection.py"
+      - "tests/test_geom_naressi_31_bb31_projected_connection.py"
+      - ".github/workflows/geom-naressi-31-bb31-projected-connection.yml"
+  workflow_dispatch:
+jobs:
+  exact-projected-connection-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install exact algebra dependency
+        run: python -m pip install sympy
+      - name: Run GEOM-NARESSI-31 exact audit
+        run: python scripts/audit_geom_naressi_31_bb31_projected_connection.py
+      - name: Run GEOM-NARESSI-31 regression tests
+        run: python -m unittest discover -s tests -p 'test_geom_naressi_31_bb31_projected_connection.py' -v
