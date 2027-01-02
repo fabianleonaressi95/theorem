@@ -310,7 +310,7 @@ def audit():
         parity_singer_ambient += p_ambient_parity
         parity_singer_data[parity_name] = {
             "residual_rank": residual.rank(),
-            "residual_squared_norm": sp.factor(r.dot(r)),
+            "residual_squared_norm": str(sp.factor(r.dot(r)),),
             "basis_dimension": c_parity.cols
         }
     p_krylov = sp.Matrix.hstack(*[
@@ -521,7 +521,7 @@ def audit():
             "exterior_exchange_is_involution": exterior_exchange**2 == sp.eye(64),
             "K_tau_anticommutes_with_exterior_exchange": exterior_exchange * k_tau_exterior == -k_tau_exterior * exterior_exchange,
             "seed_exchange_parity": "odd",
-            "signed_exchange_coefficients_by_offset_mask": paired_exchange_signs,
+            "signed_exchange_coefficients_by_offset_mask": [int(x) for x in paired_exchange_signs],
             "seed_formula": "omega_N wedge e_A - (-1)^|A| omega_S wedge e_B",
             "closure_exchange_parity_dimensions": {"even": paired_exchange_even, "odd": paired_exchange_odd},
             "status": "EXACT_16D_TORSION_INVARIANT_CLOSURE_WITH_EIGHT_OFFSETS_NOT_YET_FANO_INTERTWINER"
@@ -567,7 +567,7 @@ def audit():
         "Reynolds_correction_spectrum": {
             "rank": reynolds_correction.rank(),
             "characteristic_polynomial": str(correction_charpoly),
-            "trace": correction_trace,
+            "trace": int(correction_trace),
             "inertia_proof": "nonzero G-self-adjoint operator with zero trace has both positive and negative eigenvalues",
             "indefinite": True,
             "can_equal_nonzero_scalar_times_TstarT": False,
