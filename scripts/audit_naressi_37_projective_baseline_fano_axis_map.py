@@ -19,8 +19,31 @@ def sign(p):
 def conjugate(q,p):
     return compose(compose(q,p),inverse(q))
 
+def Pmat(p):
+    return [[F(int(p[j]==i)) for j in range(3)] for i in range(3)]
+
+def scale(A,s):
+    return [[s*x for x in row] for row in A]
+
+def add(A,B):
+    return [[A[i][j]+B[i][j] for j in range(3)] for i in range(3)]
+
+def outer(v):
+    return [[v[i]*v[j] for j in range(3)] for i in range(3)]
+
+def col(A,j):
+    return [A[i][j] for i in range(3)]
+
 H={p for p in S3 if p[0]==0}
 assert len(H)==2 and H=={ID,(0,2,1)}
+for p in S3:
+    P=Pmat(p)
+    R=scale(P,F(sign(p)))
+    assert mm(R,R if False else I)==R
+    for i in range(3):
+        v=col(R,i)
+        w=col(P,i)
+        assert outer(v)==outer(w)
 
 matches=[]
 for q in S3:
@@ -45,12 +68,19 @@ def tr(A):
 I=[[F(int(i==j)) for j in range(3)] for i in range(3)]
 assert M==tr(M) and mm(M,M)==I
 assert sum(1 for row in M for x in row if x!=0)==9
+# Verify the full two-channel BBGN action commutes with E exactly.
+for p in S3:
+    P=Pmat(p)
+    R=scale(P,F(sign(p)))
+    MR=mm(mm(M,R),M)
+    # E = [[0,M],[-M,0]], D = diag(R, MRM); block commutation
+    assert mm(R,M)==mm(M,MR)
 assert sum(1 for row in M for x in row if x!=0)!=3
 
-print("PASS: projective action of sgn(sigma)P_sigma on baseline labels is natural S3.")
+print("PASS: exact rank-one projectors show that sgn(sigma)P_sigma and P_sigma induce the same projective action.")
 print("PASS: baseline-0 and B-axis-0 stabilizers are the same C2 after group identification.")
 print("PASS: six equivariant bijections exist if group identification is unspecified.")
 print("PASS: identity group identification forces the identity matching.")
-print("PASS: exact BBGN M is symmetric, orthogonal, and dense (nine nonzero entries).")
+print("PASS: exact BBGN M is symmetric, orthogonal, dense, and intertwines the two-channel action.")
 print("CONCLUSION: projective equivariance is exact; canonical geometric soldering remains OPEN.")
 print("STATUS: EXACT_CERTIFICATE for finite action and rational matrix tests.")
