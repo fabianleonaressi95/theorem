@@ -58,6 +58,16 @@ def audit():
             assert supports[i].isdisjoint(supports[j])
     assert all(len(s) == 6 for s in supports)
 
+    # Direction-only polar symbol: every northern local cycle is sent to
+    # omega_N=e012 and every southern one to omega_S=e345. This forgets the
+    # seven complementary offsets in each block and has exact rank two.
+    polar_symbol = sp.zeros(2, 14)
+    for i in range(7):
+        polar_symbol[0, i] = 1
+        polar_symbol[1, 7 + i] = 1
+    assert polar_symbol.rank() == 2
+    assert polar_symbol.nullspace().__len__() == 12
+
     # Standard unweighted cubical Hodge Laplacian on Q6 C2:
     # Delta_2 = partial_2^T partial_2 + partial_3 partial_3^T.
     # This tests whether the selected 14-dimensional fibre module is
@@ -259,6 +269,14 @@ def audit():
         "squares_per_cycle": 6,
         "pairwise_disjoint_cycle_supports": 91,
         "all_cycle_boundary_checks": 14,
+        "direction_only_polar_symbol": {
+            "map": "c_i^L -> omega_N=e012; c_i^R -> omega_S=e345",
+            "domain_dimension": 14,
+            "image_rank": polar_symbol.rank(),
+            "kernel_dimension": 12,
+            "forgets_seven_offsets_in_each_polar_block": True,
+            "status": "EXACT_OBSTRUCTION_TO_DIRECTION_ONLY_IDENTIFICATION"
+        },
         "standard_Q6_cubical_Hodge": {
             "operator": "Delta2 = d2.T*d2 + d3*d3.T",
             "fibre_module_Hodge_invariant": False,
