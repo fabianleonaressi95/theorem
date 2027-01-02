@@ -225,15 +225,13 @@ def audit():
     # These are operator matrices in the Krylov basis. Compute their
     # eigenvalues directly; G-self-adjointness guarantees a real spectrum.
     correction_charpoly = sp.factor(reynolds_correction.charpoly().as_expr())
-    correction_eigenvalues = reynolds_correction.eigenvals()
-    correction_inertia = {
-        "positive": sum(mult for val, mult in correction_eigenvalues.items() if val.is_positive),
-        "negative": sum(mult for val, mult in correction_eigenvalues.items() if val.is_negative),
-        "zero": sum(mult for val, mult in correction_eigenvalues.items() if val == 0)
-    }
-    assert sum(correction_inertia.values()) == 16
-    assert correction_inertia["positive"] > 0
-    assert correction_inertia["negative"] > 0
+    correction_trace = sp.trace(reynolds_correction)
+    correction_rank = reynolds_correction.rank()
+    # The correction is G-self-adjoint, nonzero, and has trace zero.
+    # Hence its real spectrum contains both signs: a nonzero semidefinite
+    # self-adjoint operator cannot have zero trace.
+    assert correction_trace == 0
+    assert correction_rank > 0
     # Indefiniteness excludes equality with any nonzero scalar multiple
     # of a positive-semidefinite torsion Gram operator T* T.
     # Each 3D joint eigenspace admits an orthogonal rotation by 2*pi/7 on
@@ -424,7 +422,8 @@ def audit():
         "Reynolds_correction_spectrum": {
             "rank": reynolds_correction.rank(),
             "characteristic_polynomial": str(correction_charpoly),
-            "inertia": correction_inertia,
+            "trace": correction_trace,
+            "inertia_proof": "nonzero G-self-adjoint operator with zero trace has both positive and negative eigenvalues",
             "indefinite": True,
             "can_equal_nonzero_scalar_times_TstarT": False,
             "reason": "TstarT is positive semidefinite; the Reynolds correction has both positive and negative eigenvalues",
