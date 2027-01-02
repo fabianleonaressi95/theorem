@@ -14,6 +14,14 @@ class TestSevenLocalFanoFibresSingerTransport(unittest.TestCase):
             polar_symbol["status"],
             "EXACT_OBSTRUCTION_TO_DIRECTION_ONLY_IDENTIFICATION"
         )
+        fourier = result["polar_C7_real_Fourier_decomposition"]
+        self.assertEqual(sum(fourier["dimensions"].values()), 7)
+        self.assertTrue(fourier["canonical_on_oriented_seven_cycle"])
+        self.assertFalse(fourier["transfers_to_Hodge_closure"])
+        self.assertEqual(
+            fourier["status"],
+            "EXACT_LABEL_MODULE_DECOMPOSITION_NOT_HODGE_EQUIVARIANT"
+        )
         self.assertTrue(result["singer_transport"]["seventh_power_identity"])
         self.assertEqual(result["singer_transport"]["T386_7_weighted_action"], "EXACT_CERTIFICATE")
         self.assertEqual(result["singer_transport"]["weighted_chain_intertwining_identities"], 2)
