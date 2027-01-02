@@ -91,3 +91,72 @@ Questi sono obiettivi successivi, non conseguenze del teorema 02B.1.
 - GEOM-NARESSI-01L, PR #2038: witness quaternionico e collegamento con il quoziente centrale (2I/\{\pm1\}\cong A_5).
 
 Nessun risultato qui autorizza il merge automatico dei dossier precedenti.
+
+
+## 7. GEOM-NARESSI-02B.2 — Convenzione destra e legge di rappresentante
+
+Da questa sezione in poi si fissa il seguente modello, che rende espliciti i lati delle moltiplicazioni.
+
+Sia (K) un corpo con divisione. I vettori di (K^3) sono colonne e formano uno spazio vettoriale **destro**: la moltiplicazione per uno scalare è (x\mapsto x\lambda). Le matrici agiscono a sinistra. Un punto è una retta vettoriale destra, dunque (x\sim x\lambda) per (\lambda\in K^\times). Una retta è rappresentata da una riga (l\in M_{1,3}(K)) e ha equazione (lx=0). Questa equazione è compatibile con la relazione di equivalenza perché (l(x\lambda)=(lx)\lambda).
+
+### Lemma 02B.2a — Dipendenza dai rappresentanti
+
+Se si sostituiscono i rappresentanti con
+\[
+x'=x\lambda,\qquad l'=\mu l,
+\qquad \lambda,\mu\in K^\times,
+\]
+allora il residuo di valutazione diventa
+\[
+r'=l'x'=\mu(lx)\lambda=\mu r\lambda.
+\]
+In particolare (r'=0\iff r=0). Il valore (r\in K) non è quindi uno scalare proiettivo assoluto; la sua classe di nullità è ben definita. La formula non richiede commutatività.
+
+### Lemma 02B.2b — Covarianza sotto cambiamento lineare di coordinate
+
+Sia (M\in GL_3(K)) e si effettui il cambiamento di coordinate
+\[
+x'=Mx.
+\]
+La riga che rappresenta la stessa retta nelle nuove coordinate è
+\[
+l'=lM^{-1}.
+\]
+Di conseguenza
+\[
+l'x'=(lM^{-1})(Mx)=lx.
+\]
+Quindi, se si trasportano insieme punto e retta e si usano i rappresentanti indotti da (M), il residuo di valutazione è esattamente invariato. Se poi si scelgono nuovi rappresentanti omogenei, si ricade nella legge (r'=\mu r\lambda) del Lemma 02B.2a.
+
+### Verifica esplicita: trasformazioni diagonali
+
+Per (D=\operatorname{diag}(d_1,d_2,d_3)\), con (d_i\in K^\times), la configurazione iniziale contiene
+\[
+A_3=e_3,\quad B_3=(1,1,1)^t,\quad C_3=(ab,ba,1)^t,
+\]
+e la retta (A_3B_3) è rappresentata da (l=(1,-1,0)). Nelle coordinate trasformate:
+\[
+A'_3=DA_3,\quad B'_3=DB_3,\quad C'_3=DC_3,
+\]
+\[
+l'=lD^{-1}=(d_1^{-1},-d_2^{-1},0).
+\]
+La valutazione è
+\[
+l'C'_3
+=(d_1^{-1},-d_2^{-1},0)
+(d_1ab,d_2ba,d_3)^t
+=ab-ba.
+\]
+L'ordine dei fattori è mantenuto: (d_1^{-1}d_1ab=ab) e (d_2^{-1}d_2ba=ba). Non si è usata la commutatività di (K).
+
+**Conclusione certificata per questa classe:** il residuo (ab-ba), con i rappresentanti trasportati canonicamente, è invariato sotto ogni cambiamento diagonale invertibile di coordinate. Con riscalamenti indipendenti dei rappresentanti di punto e retta, la legge generale è (r\mapsto\mu r\lambda), dunque è preservata esattamente la sua nullità.
+
+### Portata e limiti
+
+- **PROVED:** legge (r' = \mu r\lambda) per il cambio dei rappresentanti, nel modello destro qui fissato.
+- **PROVED:** invarianza esatta (l'x'=lx) sotto ogni (M\in GL_3(K)), quando punto e retta sono trasportati insieme con i rappresentanti indotti.
+- **EXACT_CERTIFICATE:** calcolo diagonale esplicito per il residuo di Pappo della configurazione fissata.
+- **OPEN:** la legge d'azione sui parametri (a,b) quando si riporta una configurazione trasformata alla forma normalizzata iniziale; le permutazioni dei sei punti e i generatori proiettivi che cambiano la normalizzazione richiedono calcoli separati. Non si conclude ancora che esista un tensore canonico del difetto o un fibrato associato già identificato.
+
+La convenzione destra adottata deve essere confrontata riga per riga con le convenzioni dei dossier 01G/01H prima di estendere automaticamente i risultati a tutte le loro formule di costruzione. Le identità qui dimostrate sono autonome una volta assunti i rappresentanti e la formula (C_3=(ab,ba,1)^t).
