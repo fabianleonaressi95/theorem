@@ -221,6 +221,20 @@ def audit():
     assert d_singer_hodge * s_restricted == s_restricted * d_singer_hodge
     assert krylov_gram * d_singer_hodge == d_singer_hodge.T * krylov_gram
     assert d_singer_hodge != d_restricted
+    reynolds_correction = d_singer_hodge - d_restricted
+    correction_operator = krylov_gram.inv() * reynolds_correction
+    correction_charpoly = sp.factor(correction_operator.charpoly().as_expr())
+    correction_eigenvalues = correction_operator.eigenvals()
+    correction_inertia = {
+        "positive": sum(mult for val, mult in correction_eigenvalues.items() if val.is_positive),
+        "negative": sum(mult for val, mult in correction_eigenvalues.items() if val.is_negative),
+        "zero": sum(mult for val, mult in correction_eigenvalues.items() if val == 0)
+    }
+    assert sum(correction_inertia.values()) == 16
+    assert correction_inertia["positive"] > 0
+    assert correction_inertia["negative"] > 0
+    # Indefiniteness excludes equality with any nonzero scalar multiple
+    # of a positive-semidefinite torsion Gram operator T* T.
     # Each 3D joint eigenspace admits an orthogonal rotation by 2*pi/7 on
     # any chosen 2-plane, fixing its orthogonal line. The four rotations,
     # identity on the four 1D joint eigenspaces, define an order-seven
@@ -405,6 +419,15 @@ def audit():
             "commutes_with_pole_exchange": True,
             "commutes_with_standard_Delta2": False,
             "status": "EXACT_CONSTRUCTION_LABEL_RETAINING_NOT_HODGE_EQUIVARIANT"
+        },
+        "Reynolds_correction_spectrum": {
+            "rank": reynolds_correction.rank(),
+            "characteristic_polynomial": str(correction_charpoly),
+            "inertia": correction_inertia,
+            "indefinite": True,
+            "can_equal_nonzero_scalar_times_TstarT": False,
+            "reason": "TstarT is positive semidefinite; the Reynolds correction has both positive and negative eigenvalues",
+            "status": "EXACT_OBSTRUCTION_TO_SCALAR_TORSION_SQUARE_IDENTIFICATION"
         },
         "Singer_Reynolds_Hodge_candidate": {
             "operator": "Delta_C7 = (1/7) sum_j P_K^j Delta2|K P_K^(-j)",
