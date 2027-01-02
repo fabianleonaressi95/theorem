@@ -37,7 +37,7 @@ Scegliendo il prodotto vettoriale nell'ordine indicato, otteniamo:
 \begin{aligned}
 P_1={}&[t_4+t_5-t_1-t_2:\
 & t_4t_5-t_1t_2:\
-& t_1t_2(t_1+t_2-t_4-t_5)+t_4t_5(t_1+t_2)], 
+& -t_1t_2(t_4+t_5)+t_4t_5(t_1+t_2)], 
 \end{aligned}
 \]
 equivalentemente, per l'ultima coordinata,
