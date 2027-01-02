@@ -331,6 +331,48 @@ def audit():
         "12": {"exchange_even": 1, "exchange_odd": 1}
     }
 
+    # A noncanonical BBGN-side Hodge model with the same joint spectrum.
+    # It commutes with K_tau and signed exchange, but the exact dimension
+    # count below proves it cannot also commute with the regular C7 action.
+    bbgn_hodge_seed = sp.diag(6, 8, 8, 8, 10, 10, 10, 12)
+    bbgn_hodge_model = sp.diag(bbgn_hodge_seed, bbgn_hodge_seed)
+    paired_k_tau_matrix = paired_closure.gauss_jordan_solve(
+        k_tau_exterior * paired_closure
+    )[0]
+    assert bbgn_hodge_model * paired_k_tau_matrix == (
+        paired_k_tau_matrix * bbgn_hodge_model
+    )
+    assert bbgn_hodge_model * paired_exchange_matrix == (
+        paired_exchange_matrix * bbgn_hodge_model
+    )
+    assert paired_gram * bbgn_hodge_model == (
+        bbgn_hodge_model.T * paired_gram
+    )
+    bbgn_hodge_joint_dimensions = {
+        str(value): {
+            "exchange_even": sum(
+                1 for j in range(8) if bbgn_hodge_seed[j, j] == value
+            ),
+            "exchange_odd": sum(
+                1 for j in range(8) if bbgn_hodge_seed[j, j] == value
+            )
+        }
+        for value in (6, 8, 10, 12)
+    }
+    assert bbgn_hodge_joint_dimensions == joint_exchange_dimensions
+    bbgn_hodge_singer_commutator = (
+        singer_closure_action * bbgn_hodge_model
+        - bbgn_hodge_model * singer_closure_action
+    )
+    assert bbgn_hodge_singer_commutator.rank() == 8
+    assert sum(1 for value in bbgn_hodge_singer_commutator if value != 0) == 36
+    required_c7_planes_per_parity = 3
+    maximum_c7_planes_per_parity = sum(
+        dimension // 2 for dimension in (1, 3, 3, 1)
+    )
+    assert maximum_c7_planes_per_parity == 2
+    assert maximum_c7_planes_per_parity < required_c7_planes_per_parity
+
     # Construct an explicit, label-retaining C7 action on the 16D closure.
     # In each exchange parity, the seven columns E_L +/- E_R are orthogonal
     # (Gram 12 I_7). Their Hodge images add exactly one orthogonal residual
@@ -608,6 +650,27 @@ def audit():
             "relation_space_rank_after_candidate_shift": relation_rank,
             "original_relation_space_rank": 16,
             "status": "EXACT_OBSTRUCTION_TO_EXTENDING_THIS_PRESCRIBED_SINGER_SHIFT"
+        },
+        "BBGN_Hodge_exchange_model": {
+            "operator": "diag(6,8,8,8,10,10,10,12) on each exchange parity",
+            "commutes_with_K_tau": True,
+            "commutes_with_signed_exchange": True,
+            "self_adjoint_for_induced_exterior_metric": True,
+            "joint_eigenspace_dimensions_per_exchange_parity": bbgn_hodge_joint_dimensions,
+            "matches_cubical_Hodge_joint_spectrum": True,
+            "Singer_commutator_rank": bbgn_hodge_singer_commutator.rank(),
+            "Singer_commutator_nonzero_entries": sum(1 for value in bbgn_hodge_singer_commutator if value != 0),
+            "isometry_to_cubical_Hodge_exchange_module_exists": True,
+            "isometry_is_canonical": False,
+            "status": "EXACT_NONCANONICAL_HODGE_EXCHANGE_MODEL_NOT_SINGER_EQUIVARIANT"
+        },
+        "BBGN_C7_Hodge_dimension_obstruction": {
+            "nontrivial_real_C7_planes_per_exchange_parity": required_c7_planes_per_parity,
+            "maximum_planes_fit_in_joint_Hodge_eigenspaces": maximum_c7_planes_per_parity,
+            "joint_eigenspace_dimensions": [1, 3, 3, 1],
+            "simultaneous_C7_Hodge_exchange_intertwiner_exists": False,
+            "scope": "the constructed regular real C7 module on each BBGN exchange parity and the standard cubical Delta2 joint spectrum",
+            "status": "EXACT_DIMENSION_OBSTRUCTION"
         },
         "simultaneous_C7_Hodge_exchange_obstruction": {
             "joint_Hodge_eigenspace_dimensions_per_exchange_parity": hodge_dims_per_parity,
