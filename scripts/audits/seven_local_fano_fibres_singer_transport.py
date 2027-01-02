@@ -68,6 +68,49 @@ def audit():
     assert polar_symbol.rank() == 2
     assert polar_symbol.nullspace().__len__() == 12
 
+    # Label-retaining exterior monomial candidate. Complete each polar channel
+    # by its eight complementary-offset monomials in Lambda*(R^6):
+    # e012 wedge e_A (A subset {3,4,5}) and e345 wedge e_B
+    # (B subset {0,1,2}). The two 8-element families intersect in the
+    # common top form e012345, so the proposed 16-column symbol has rank 15.
+    omega_n, omega_s = 0b000111, 0b111000
+    left_monomials = [omega_n | (offset << 3) for offset in range(8)]
+    right_monomials = [omega_s | offset for offset in range(8)]
+    exterior_masks = sorted(set(left_monomials + right_monomials))
+    exterior_symbol = sp.zeros(64, 16)
+    for j, mask in enumerate(left_monomials + right_monomials):
+        exterior_symbol[mask, j] = 1
+    assert len(set(left_monomials)) == 8
+    assert len(set(right_monomials)) == 8
+    assert set(left_monomials) & set(right_monomials) == {0b111111}
+    assert exterior_symbol.rank() == 15
+
+    # Global BBGN polar torsion K_tau = epsilon(H_tau)+epsilon(H_tau)^*,
+    # H_tau=e012-e345. Test whether this naive 15D monomial image is invariant.
+    def wedge_sign(mask, added):
+        if mask & added:
+            return 0
+        inversions = sum(
+            1 for i in range(6) if (mask >> i) & 1
+            for j in range(6) if (added >> j) & 1 and i > j
+        )
+        return -1 if inversions % 2 else 1
+
+    wedge_h = sp.zeros(64, 64)
+    for mask in range(64):
+        for volume, coefficient in ((omega_n, 1), (omega_s, -1)):
+            sign = wedge_sign(mask, volume)
+            if sign:
+                wedge_h[mask | volume, mask] += coefficient * sign
+    k_tau_exterior = wedge_h + wedge_h.T
+    torsion_image = k_tau_exterior * exterior_symbol
+    outside_rows = [i for i in range(64) if i not in set(exterior_masks)]
+    torsion_leak = torsion_image[outside_rows, :]
+    torsion_leak_rank = torsion_leak.rank()
+    torsion_leak_entries = sum(1 for value in torsion_leak if value != 0)
+    assert torsion_leak_rank == 13
+    assert torsion_leak_entries == 14
+
     # Standard unweighted cubical Hodge Laplacian on Q6 C2:
     # Delta_2 = partial_2^T partial_2 + partial_3 partial_3^T.
     # This tests whether the selected 14-dimensional fibre module is
@@ -380,6 +423,19 @@ def audit():
             "transfers_to_Hodge_closure": False,
             "reason": "compressed Hodge commutator with P14 has exact rank 14",
             "status": "EXACT_LABEL_MODULE_DECOMPOSITION_NOT_HODGE_EQUIVARIANT"
+        },
+        "naive_labelled_exterior_torsion_bridge": {
+            "construction": "e012 wedge e_A and e345 wedge e_B over all eight complementary offsets in each polar channel",
+            "formal_generators": 16,
+            "exterior_image_rank": exterior_symbol.rank(),
+            "common_monomial": "e012345",
+            "common_monomial_multiplicity": 2,
+            "injective": False,
+            "K_tau": "epsilon(e012-e345) + epsilon(e012-e345)^*",
+            "K_tau_preserves_candidate_image": False,
+            "K_tau_leak_rank": torsion_leak_rank,
+            "K_tau_leak_nonzero_entries": torsion_leak_entries,
+            "status": "EXACT_OBSTRUCTION_TO_NAIVE_16D_EXTERIOR_MONOMIAL_INTERTWINER"
         },
         "standard_Q6_cubical_Hodge": {
             "operator": "Delta2 = d2.T*d2 + d3*d3.T",
