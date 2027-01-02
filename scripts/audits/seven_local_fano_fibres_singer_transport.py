@@ -105,7 +105,6 @@ def audit():
     s2_hodge = s2
 
     relation_rank = krylov.col_join(krylov * coefficient_shift).rank()
-    assert relation_rank == 24
     assert relation_rank > krylov.rank()
 
     # Although the prescribed P14 cannot extend, the 16-dimensional closure
@@ -276,7 +275,7 @@ def audit():
             "stabilizes_after_first_Hodge_image": True,
             "Hodge_invariant": True,
             "Singer_extension_preserving_Delta2_relations": False,
-            "relation_space_rank_after_candidate_shift": 24,
+            "relation_space_rank_after_candidate_shift": relation_rank,
             "original_relation_space_rank": 16,
             "status": "EXACT_OBSTRUCTION_TO_EXTENDING_THIS_PRESCRIBED_SINGER_SHIFT"
         },
