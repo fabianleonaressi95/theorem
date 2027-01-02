@@ -110,7 +110,7 @@ def main() -> None:
                 left, quaternion_neg_t035(right)
             ))
             assert expected == central_class(t035.quaternion_mul(
-                t035.quaternion_neg(left), t035.quaternion_neg(right)
+                quaternion_neg_t035(left), quaternion_neg_t035(right)
             ))
 
     class_ij = central_class(t035.quaternion_mul(I, J))
