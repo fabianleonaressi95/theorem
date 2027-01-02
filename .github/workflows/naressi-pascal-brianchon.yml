@@ -47,8 +47,12 @@ on:
       - "research/GEOM_NARESSI_32_FANO_B_CUBE_ORIENTATION_OBSTRUCTION.md"
       - "research/GEOM_NARESSI_33_BINOCULAR_BASELINE_STABILIZER.md"
       - "research/GEOM_NARESSI_36_BASELINE_ORBIT_AXIS_MATCHING.md"
+      - "scripts/audit_naressi_38_mixed_ab_transport_obstruction.py"
+      - "research/GEOM_NARESSI_38_MIXED_AB_TRANSPORT_OBSTRUCTION.md"
       - "scripts/audit_naressi_37_projective_baseline_fano_axis_map.py"
       - "research/GEOM_NARESSI_37_PROJECTIVE_BASELINE_FANO_AXIS_MAP.md"
+      - "scripts/audit_naressi_38_mixed_ab_transport_obstruction.py"
+      - "research/GEOM_NARESSI_38_MIXED_AB_TRANSPORT_OBSTRUCTION.md"
       - "research/GEOM_NARESSI_26_FOCK_SCHUR_COMPLEMENT.md"
       - "research/GEOM_NARESSI_25_FOCK_BUNDLE_SELECTION_RULE.md"
       - "research/GEOM_NARESSI_24_FOCK_VACUUM_CONSTITUTIVE_MAP.md"
@@ -218,3 +222,4 @@ jobs:
           python scripts/audit_naressi_33_binocular_baseline_stabilizer.py
           python scripts/audit_naressi_36_baseline_orbit_axis_matching.py
           python scripts/audit_naressi_37_projective_baseline_fano_axis_map.py
+          python scripts/audit_naressi_38_mixed_ab_transport_obstruction.py
