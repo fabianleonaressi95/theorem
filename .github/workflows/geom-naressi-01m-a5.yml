@@ -1,0 +1,29 @@
+name: GEOM-NARESSI-01M A5 five A4 classes
+on:
+  push:
+    paths:
+      - "audits/t035_exact_binary_icosahedral_model.py"
+      - "audits/t037_a5_five_a4_classes.py"
+      - "docs/geometry/GEOM-NARESSI-01M-a5-five-a4-classes.md"
+      - ".github/workflows/geom-naressi-01m-a5.yml"
+  pull_request:
+    paths:
+      - "audits/t035_exact_binary_icosahedral_model.py"
+      - "audits/t037_a5_five_a4_classes.py"
+      - "docs/geometry/GEOM-NARESSI-01M-a5-five-a4-classes.md"
+      - ".github/workflows/geom-naressi-01m-a5.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-a5-action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install exact algebra dependency
+        run: python -m pip install sympy
+      - name: Audit five A4 classes and quotient action
+        run: python audits/t037_a5_five_a4_classes.py
