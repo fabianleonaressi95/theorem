@@ -44,3 +44,19 @@ This does **not** make the current 88-dimensional stalk lift an operator intertw
 - induced 4D involution error: \(1.4035795184\).
 
 The revised regression test **passes by certifying this distinction**: the coframe blocks are orthogonal and the present candidate demonstrably fails the stronger intertwining/half-loop conditions. It is not a PASS for a geometric Majorana lift. The exact connection-angle covariance is a positive result; the stalk-level operator lift remains OPEN. The residual may be caused by the way canonical vertex reference faces and BGTD star paths are assembled in build_coframe_lift; the next audit must isolate the C0, C1 and C2 block intertwining defects separately before proposing another lift.
+
+
+## Incidence-resolved rerun (2027-01-02, commit b26b149b3218adc39f5d9d7f3749ff3107825069)
+
+The corrected audit script now executes and its regression test passes in GitHub Actions (run 53298641930; 1 test passed). This is a **software PASS**, not a geometric-lift PASS. The numerical output sharpens the diagnosis:
+
+- BGTD connection half-turn angle residual: \(4.44\times10^{-16}\).
+- Orthogonality of local coframe blocks: \(3.83\times10^{-15}\).
+- Full operator covariance: \(66.9445658141\); reverse composition: \(4.3132709107\).
+- Degree blocks: \(R_{01}=R_{10}=47.3369564507\), \(R_{12}=R_{21}=3.1113051811\); diagonal and non-adjacent blocks vanish in this audit.
+- Incidence-resolved \(D_0\) defect: Frobenius norm \(46.5725795129\). The largest individual endpoint incidence is \((e_2,v_3)\), residual \(21.2184873160\); the next is \((b_3,v_3)\), residual \(5.7868601771\). Other listed endpoint incidences are at or below \(1.9289533924\).
+- \(D_1\) Cartan defect: \(3.1113051811\), led by faces \(L_3,U_3,L_2,U_2\) (each about \(1.06814\)). Cartan torsion covariance defect: \(0.2028975097\).
+
+The concentration at the fixed equatorial vertex \(v_3\) is a strong diagnostic clue, not yet a proof of the cause. The current implementation chooses a canonical reference face by first-match ordering (ref_face) and then chooses a BFS path in the target vertex star (transport_star). Under the half-turn, these choices need not be paired as inverse paths. Since the BGTD connection is curved, changing the star path can change the induced fibre map. The next mathematical test should compare the source and reflected target star paths incidence-by-incidence, especially at \(v_3\), and determine whether an equivariant path/gauge choice exists while preserving one well-defined stalk map at each vertex. Do not repair this by fitting arbitrary O(2) matrices.
+
+**Current status:** connection-angle covariance NUMERIC; local coframe orthogonality NUMERIC; candidate stalk intertwiner FAILED; a geometric Majorana lift remains OPEN.
