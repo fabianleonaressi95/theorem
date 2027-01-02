@@ -1,0 +1,24 @@
+name: GEOM-NARESSI-02C Pappus degeneracy audit
+
+on:
+  push:
+    paths:
+      - "docs/geom-naressi/GEOM-NARESSI-02C-audit-degenerazione-pappo.md"
+      - "scripts/audit_naressi_02c_pappus_degeneracy.py"
+      - ".github/workflows/geom-naressi-02c-pappus-degeneracy.yml"
+  pull_request:
+    paths:
+      - "docs/geom-naressi/GEOM-NARESSI-02C-audit-degenerazione-pappo.md"
+      - "scripts/audit_naressi_02c_pappus_degeneracy.py"
+      - ".github/workflows/geom-naressi-02c-pappus-degeneracy.yml"
+
+jobs:
+  exact-degeneracy-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run exact degeneracy audit
+        run: python scripts/audit_naressi_02c_pappus_degeneracy.py
