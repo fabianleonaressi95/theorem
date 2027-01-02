@@ -160,6 +160,9 @@ def main():
             if B==(1,2,4): generator_actions.setdefault(rows, A)
     expected={(1,2,4),(1,4,2),(2,1,4),(2,4,1),(4,1,2),(4,2,1)}
     assert images==expected
+    # Fixed geometric generators used by GEOM-NARESSI-06W.
+    assert generator_actions[(4,1,2)]==(3,1,4)  # order-three left Fano automorphism
+    assert generator_actions[(2,1,4)]==(1,3,4)  # order-two left Fano automorphism
     # The Fano-loop class is the all-ones vector, fixed by all coordinate permutations.
     for M in images:
         assert sum(((M[r].bit_count() & 1) << r) for r in range(3)) == 7
